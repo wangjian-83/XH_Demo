@@ -1,0 +1,23 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 地图文档可打开
+  PASS 存档宽高有效 512×512
+  PASS 文档 options 宽一致（512）
+  PASS 文档 options 高一致（512）
+  PASS 模式读回一致
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest"]
+  PASS Kernel.boot
+  PASS 世界场景可加载
+WORLD SEED 1854252640
+PASSAGE 整块占地清掉 2 件物件
+INTERACT_DATA buildings=2026-11-05T04:46:27 temple_passage=8 temple_blocked=1 temple_art=auto
+  PASS 世界加载完成
+  PASS 游戏地图宽 == 编辑器 512（实测 512）
+  PASS 游戏地图高 == 编辑器 512（实测 512）
+  PASS 水密度一致
+  PASS 区格数一致
+RESULT: 12 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

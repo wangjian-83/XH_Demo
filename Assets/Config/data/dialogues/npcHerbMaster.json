@@ -1,0 +1,214 @@
+{
+  "Tag": "npcHerbMaster",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "百草堂·沈药师",
+      "Text": "老朽这里只传手艺，不卖图纸。想学哪一门？",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "请师父传授",
+          "NextNodeId": null,
+          "TriggerEventId": "openTeach"
+        },
+        {
+          "Text": "领取测试材料",
+          "NextNodeId": null,
+          "TriggerEventId": "grant_test_materials"
+        },
+        {
+          "Text": "学习测试技能",
+          "NextNodeId": null,
+          "TriggerEventId": "learn_test_skill"
+        },
+        {
+          "Text": "开炉炼丹",
+          "NextNodeId": null,
+          "TriggerEventId": "open_alchemy_craft"
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "Constraints": [],
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "openTeach": {
+      "Id": "openTeach",
+      "Type": "panel",
+      "Name": "打开传授列表",
+      "PanelId": "learn_list",
+      "PanelArgs": {
+        "teach": "百草堂 · 传授"
+      },
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        120
+      ]
+    },
+    "grant_test_materials": {
+      "Id": "grant_test_materials",
+      "Type": "reward",
+      "Name": "领取副业测试材料",
+      "Rewards": [
+        {
+          "Type": "item",
+          "Id": "通用零件",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "奥术之尘",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "隐秘水晶",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "铁矿石",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "皮革",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "亚麻布",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "亚麻布卷",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "粗线",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "丝绸",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "细线",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "梦境之尘",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "星光红宝石",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "符文线",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "宁神花",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "银叶草",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "野刺草",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "魔皇草",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "荆棘藻",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "空瓶",
+          "Value": 20
+        },
+        {
+          "Type": "item",
+          "Id": "皇家红宝石",
+          "Value": 20
+        }
+      ],
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        320
+      ]
+    },
+    "learn_test_skill": {
+      "Id": "learn_test_skill",
+      "Type": "reward",
+      "Name": "学习技能：撕咬",
+      "Rewards": [
+        {
+          "Type": "skill",
+          "Id": "6"
+        }
+      ],
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        560
+      ]
+    },
+    "open_alchemy_craft": {
+      "Id": "open_alchemy_craft",
+      "Type": "panel",
+      "Name": "开炉炼丹",
+      "PanelId": "craft",
+      "PanelArgs": {
+        "door": "alchemy"
+      },
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        700
+      ]
+    }
+  }
+}

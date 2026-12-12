@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Static function "code_of()" not found in base "WorldSimModel".
+   at: GDScript::reload (res://tests/sim/_netE_world_sim_probe.gd:170)
+SCRIPT ERROR: Parse Error: Static function "code_of()" not found in base "WorldSimModel".
+   at: GDScript::reload (res://tests/sim/_netE_world_sim_probe.gd:184)
+ERROR: Failed to load script "res://tests/sim/_netE_world_sim_probe.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)

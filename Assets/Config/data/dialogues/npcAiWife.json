@@ -1,0 +1,50 @@
+{
+  "Tag": "npcAiWife",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "",
+      "Text": "客官见笑了，门口那泼皮又来了……他若再闹，我便回屋去，眼不见心不烦。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "需要帮忙吗？",
+          "NextNodeId": "n_help",
+          "TriggerEventId": null
+        },
+        {
+          "Text": "我先走了。",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    },
+    "n_help": {
+      "Id": "n_help",
+      "SpeakerName": "",
+      "Text": "多谢好意。街坊间的事，躲一躲便过去了。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "告辞。",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        420,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {}
+}

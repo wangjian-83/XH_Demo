@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "敌方英雄测试队",
+    "desc": "固定刷出的敌方英雄队伍",
+    "leader": "妖姬",
+    "members": [
+      "妖蛮",
+      "无面剑主",
+      "麒麟"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 3,
+    "engageMode": "passive",
+    "respawnDays": 0
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "id": 1,
+    "name": "山脉（大山）",
+    "world_key": "mountain:big",
+    "icon": "",
+    "sprite": "art/world/mountains/mountain_big.webp",
+    "desc": "连绵山岭的主峰。红格=不可走，蓝格=山口通道；一格不画时按立绘整图采样自动算占地。",
+    "trigger": "mouse",
+    "tag": "mountain_big",
+    "interact": {
+      "blocked": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ]
+      ]
+    },
+    "art_offset_y": 20.0
+  },
+  {
+    "id": 2,
+    "name": "山丘（小）",
+    "world_key": "mountain:small",
+    "icon": "",
+    "sprite": "art/world/mountains/hill_small.webp",
+    "desc": "山岭链上的小山头。红格=不可走，蓝格=山口通道；一格不画时按立绘整图采样自动算占地。",
+    "trigger": "mouse",
+    "tag": "mountain_small",
+    "art_offset_y": 30.0,
+    "interact": {
+      "blocked": [
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "石堆",
+    "world_key": "rock:group",
+    "icon": "",
+    "sprite": "art/world/mountains/rock_group.webp",
+    "desc": "生成器撒的成片碎石。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "tag": "rock_group",
+    "interact": {
+      "blocked": [
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "art_offset_y": 30.0
+  },
+  {
+    "id": 4,
+    "name": "单石",
+    "world_key": "rock:one",
+    "icon": "",
+    "sprite": "art/world/mountains/rock_one.webp",
+    "desc": "生成器撒的独立山石。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "interact": {
+      "blocked": [
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "tag": "rock_one",
+    "art_offset_y": 40.0
+  },
+  {
+    "id": 5,
+    "name": "假山",
+    "world_key": "prop:rockery",
+    "icon": "",
+    "sprite": "art/world/props/rockery.webp",
+    "desc": "当景物摆的假山石。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "tag": "rockery",
+    "interact": {
+      "blocked": [
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          0.0
+        ]
+      ]
+    },
+    "art_offset_x": -40.0,
+    "art_offset_y": 20.0
+  },
+  {
+    "id": 6,
+    "name": "石阵",
+    "world_key": "prop:rock_formation",
+    "icon": "",
+    "sprite": "art/world/props/rock_formation.webp",
+    "desc": "当景物摆的石阵。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "interact": {
+      "passage": [],
+      "blocked": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          -1.0
+        ],
+        [
+          0.0,
+          -1.0
+        ]
+      ]
+    },
+    "art_offset_y": 42.0,
+    "tag": "rock_formation",
+    "art_width": 312.6,
+    "art_height": 400.0
+  },
+  {
+    "id": 7,
+    "name": "山石",
+    "world_key": "prop:rocks_a",
+    "icon": "",
+    "sprite": "art/world/props/rocks_a.webp",
+    "desc": "当景物摆的山石，也会长在水里。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "interact": {
+      "blocked": [
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "tag": "rocks_a",
+    "art_offset_y": 50.0,
+    "art_offset_x": -10.0
+  },
+  {
+    "id": 8,
+    "name": "石丛",
+    "world_key": "prop:bush_rock",
+    "icon": "",
+    "sprite": "art/world/props/bush_rock.webp",
+    "desc": "带草的石丛。红格=不可走；一格不画时只封锚点那一格。",
+    "trigger": "mouse",
+    "tag": "bush_rock",
+    "art_offset_y": 50.0,
+    "interact": {
+      "blocked": [
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "art_offset_x": 0.0
+  }
+]

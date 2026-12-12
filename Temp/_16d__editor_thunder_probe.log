@@ -1,0 +1,23 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE slider min=0.0 max=100.0 step=1.0 default=7.0 label=7%
+PASS slider_range
+PROBE locked={ "chance": 0.12 } label=12%
+PASS locked_writes_chance
+PASS locked_chance_value
+PASS label_syncs
+PASS unlocked_no_chance
+PROBE applied slider=3.0 lock=true label=3%
+PASS apply_sets_slider
+PASS apply_locks
+PASS apply_label
+PROBE legacy slider=17.0 lock=false
+PASS legacy_unlocked
+PASS legacy_keeps_slider
+SCRIPT ERROR: Invalid assignment of property or key 'value' with value of type 'float' on a base object of type 'Nil'.
+   at: _run (res://tests/_editor_thunder_probe.gd:94)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_editor_thunder_probe.gd:94)
+       [1] _ready (res://tests/_editor_thunder_probe.gd:26)

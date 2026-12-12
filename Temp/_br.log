@@ -1,0 +1,42 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] InstallUIScenes (res://Assets/Scripts/Adventure/WorldHudBridge.gd:449)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _run (res://tests/_b11_reveal_probe.gd:34)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 11614642
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,506)
+GROUP_OBJ prop watchtower group=grp_test_npc (128,306)
+GROUP_OBJ prop inn group=grp_test_npc (123,303)
+GROUP_OBJ prop cottage group=grp_test_npc (126,298)
+GROUP_OBJ prop paifang group=grp_test_npc (116,298)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (128,300)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (118,302)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (121,298)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (140,298)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (134,308)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (143,308)
+INTERACT_DATA buildings=2026-12-08T06:10:17 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+SCRIPT ERROR: Invalid access to property or key 'CellsRevealed' on a base object of type 'Nil'.
+   at: _run (res://tests/_b11_reveal_probe.gd:53)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_b11_reveal_probe.gd:53)
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:116)

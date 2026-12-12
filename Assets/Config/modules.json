@@ -1,0 +1,17 @@
+{
+  "enabled": [
+    "input",
+    "data",
+    "pool",
+    "util",
+    "clock",
+    "ui",
+    "ai",
+    "meta",
+    "battle",
+    "adventure",
+    "quest",
+    "audio"
+  ],
+  "disabled": []
+}

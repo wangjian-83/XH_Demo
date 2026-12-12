@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "sub": true,
+  "id": "贤妻生气Bt",
+  "name": "贤妻·生气",
+  "desc": "被挑逗到生气：守在门口小幅踱步，不再走远；再被挑逗过头就切躲藏。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "talkBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condDialogue",
+              "type": "dialogueActive",
+              "props": {}
+            },
+            {
+              "id": "leafWaitTalk",
+              "type": "action",
+              "props": {
+                "action": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWander",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 1,
+            "pause": [
+              2,
+              4
+            ],
+            "speed": 110
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "talkBranch": [
+        340,
+        80
+      ],
+      "condDialogue": [
+        620,
+        80
+      ],
+      "leafWaitTalk": [
+        900,
+        80
+      ],
+      "leafWander": [
+        340,
+        260
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+=== DECL per file ===
+Assets/Scripts/Quest/NullQuestService.gd {'_quest_id': 9, '_loot_bonus': 1, '_item_id': 1, '_qty': 1}
+Assets/Scripts/Quest/QuestMgr.gd {'quest_id': 18, 'loot_bonus': 2, 'item_id': 2, 'result': 12}
+Assets/Scripts/Quest/QuestService.gd {'tracker_anchor': 4, 'detail_anchor': 4, 'quest_id': 41, 'loot_bonus': 3, 'item_id': 2, '_quest_id': 3, '_objective_lines': 3, '_condition_lines': 3, '_numeric_sums': 5, '_numeric_order': 3, '_item_groups': 6, '_item_order': 3, '_numeric_key': 5, '_numeric_group': 7, '_numeric_texts': 3, '_numeric_text': 2, '_reward_view': 4, '_tier_name': 3, '_category_name': 3, '_roll_rng': 2, 'QuestStoreScript': 5}
+Assets/Scripts/Quest/QuestStore.gd {'quest_id': 38, 'loot_bonus': 2, 'reset_progress': 2, 'item_id': 6, 'enemy_id': 4, 'file_name': 2, '_quest_id': 21, '_raw_id': 3, '_accepted_raw': 6, '_is_kill': 3, '_raw_objective': 2, '_raw_condition': 2, '_raw_reward': 2, '"loot_multiplier"': 2}
+=== PROBES ===
+tests/_quest_loot_editor_probe.gd {'loot_multiplier': 2}
+TOTAL files changed: 5 APPLIED

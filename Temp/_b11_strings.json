@@ -1,0 +1,4271 @@
+{
+"WorldHosts.gd": [
+[
+33,
+"map_w",
+"\"map_w\": func() -> int: return view.loader.MapW,"
+],
+[
+34,
+"map_h",
+"\"map_h\": func() -> int: return view.loader.MapH,"
+],
+[
+37,
+"hero_facing",
+"\"hero_facing\": func() -> int: return view.HeroView.HeroFacing,"
+],
+[
+38,
+"hero_ground_point",
+"\"hero_ground_point\": Callable(view, \"HeroGroundPoint\"),"
+],
+[
+39,
+"hero_pos",
+"\"hero_pos\": Callable(view, \"HeroPos\"),"
+],
+[
+40,
+"hero_token",
+"\"hero_token\": func(): return view.HeroView.HeroToken,"
+],
+[
+41,
+"hero_controller",
+"\"hero_controller\": func(): return view.HeroView.HeroController,"
+],
+[
+43,
+"objects_by_cell",
+"\"objects_by_cell\": func() -> Dictionary: return view.loader.ObjectsByCell,"
+],
+[
+45,
+"set_hint",
+"\"set_hint\": func(text: String) -> void: view.HudView.SetHint(text),"
+],
+[
+46,
+"cancel_path_job",
+"\"cancel_path_job\": func() -> void: view.InputView.CancelPathJob(),"
+],
+[
+47,
+"cancel_floating_stick",
+"\"cancel_floating_stick\": func() -> void: view.InputView.CancelFloatingStick(),"
+],
+[
+48,
+"apply_hero_cell",
+"\"apply_hero_cell\": func(cell: Vector2i) -> void: view.InputView.ApplyHeroCell(cell),"
+],
+[
+49,
+"hero_stun_until",
+"\"hero_stun_until\": func() -> int: return view.HeroView.HeroStunUntilMinute,"
+],
+[
+50,
+"set_hero_stun_until",
+"\"set_hero_stun_until\": func(value: int) -> void: view.HeroView.HeroStunUntilMinute = value,"
+],
+[
+51,
+"hero_stun_tint",
+"\"hero_stun_tint\": func() -> Color: return view.HeroView.HeroStunTint,"
+],
+[
+52,
+"set_hero_stun_tint",
+"\"set_hero_stun_tint\": func(value: Color) -> void: view.HeroView.HeroStunTint = value,"
+],
+[
+53,
+"set_moving",
+"\"set_moving\": func(value: bool) -> void: view.HeroView.moving = value,"
+],
+[
+54,
+"set_direct_walking",
+"\"set_direct_walking\": func(value: bool) -> void: view.InputView.DirectWalking = value,"
+],
+[
+55,
+"set_free_blocked",
+"\"set_free_blocked\": func(value: bool) -> void: view.InputView.FreeBlocked = value,"
+],
+[
+56,
+"push_event",
+"\"push_event\": Callable(view, \"EnvPushEvent\"),"
+],
+[
+62,
+"objects_layer",
+"\"objects_layer\": func(): return view.ObjectsLayer,"
+],
+[
+65,
+"map_w",
+"\"map_w\": func() -> int: return view.loader.MapW,"
+],
+[
+66,
+"map_h",
+"\"map_h\": func() -> int: return view.loader.MapH,"
+],
+[
+69,
+"hero_token",
+"\"hero_token\": func(): return view.HeroView.HeroToken,"
+],
+[
+70,
+"hero_points",
+"\"hero_points\": func(): return view.HeroView.HeroPoints,"
+],
+[
+71,
+"hero_local_rect",
+"\"hero_local_rect\": func() -> Rect2: return view.HeroView.HeroLocalRect,"
+],
+[
+72,
+"hero_ground_point",
+"\"hero_ground_point\": Callable(view, \"HeroGroundPoint\"),"
+],
+[
+73,
+"set_hero_glow",
+"\"set_hero_glow\": Callable(view, \"SetHeroGlow\"),"
+],
+[
+74,
+"set_hero_xray",
+"\"set_hero_xray\": func(on: bool) -> void: view.HeroView.SetHeroXray(on),"
+],
+[
+80,
+"dig_glow",
+"\"dig_glow\": func(): return view.DigGlow,"
+],
+[
+84,
+"map_h",
+"\"map_h\": func() -> int: return view.loader.MapH,"
+],
+[
+85,
+"visible_rect",
+"\"visible_rect\": func() -> Rect2i:"
+],
+[
+91,
+"has_reveal_buff",
+"\"has_reveal_buff\": func() -> bool:"
+],
+[
+98,
+"get__direct_walking",
+"\"get__direct_walking\": func() -> Variant: return view.InputView.DirectWalking,"
+],
+[
+99,
+"set__direct_walking",
+"\"set__direct_walking\": func(value: Variant) -> void: view.InputView.DirectWalking = value,"
+],
+[
+100,
+"get__free_blocked",
+"\"get__free_blocked\": func() -> Variant: return view.InputView.FreeBlocked,"
+],
+[
+101,
+"set__free_blocked",
+"\"set__free_blocked\": func(value: Variant) -> void: view.InputView.FreeBlocked = value,"
+],
+[
+104,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+105,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+106,
+"get__hero_controller",
+"\"get__hero_controller\": func() -> Variant: return view.HeroView.HeroController,"
+],
+[
+107,
+"set__hero_controller",
+"\"set__hero_controller\": func(value: Variant) -> void: view.HeroView.HeroController = value,"
+],
+[
+108,
+"get__hero_speed_px",
+"\"get__hero_speed_px\": func() -> Variant: return view.loader.HeroSpeedPx,"
+],
+[
+109,
+"set__hero_speed_px",
+"\"set__hero_speed_px\": func(value: Variant) -> void: view.loader.HeroSpeedPx = value,"
+],
+[
+110,
+"get__hero_token",
+"\"get__hero_token\": func() -> Variant: return view.HeroView.HeroToken,"
+],
+[
+111,
+"set__hero_token",
+"\"set__hero_token\": func(value: Variant) -> void: view.HeroView.HeroToken = value,"
+],
+[
+114,
+"get__map_h",
+"\"get__map_h\": func() -> Variant: return view.loader.MapH,"
+],
+[
+115,
+"set__map_h",
+"\"set__map_h\": func(value: Variant) -> void: view.loader.MapH = value,"
+],
+[
+116,
+"get__map_w",
+"\"get__map_w\": func() -> Variant: return view.loader.MapW,"
+],
+[
+117,
+"set__map_w",
+"\"set__map_w\": func(value: Variant) -> void: view.loader.MapW = value,"
+],
+[
+120,
+"get__pending_encounter_id",
+"\"get__pending_encounter_id\": func() -> Variant: return view.PendingEncounterId,"
+],
+[
+121,
+"set__pending_encounter_id",
+"\"set__pending_encounter_id\": func(value: Variant) -> void: view.PendingEncounterId = value,"
+],
+[
+122,
+"get__turn_move",
+"\"get__turn_move\": func() -> Variant: return view.InputView.TurnMove,"
+],
+[
+123,
+"set__turn_move",
+"\"set__turn_move\": func(value: Variant) -> void: view.InputView.TurnMove = value,"
+],
+[
+124,
+"get__weather_debug_allowed",
+"\"get__weather_debug_allowed\": func() -> Variant: return view.loader.WeatherDebugAllowed,"
+],
+[
+125,
+"set__weather_debug_allowed",
+"\"set__weather_debug_allowed\": func(value: Variant) -> void: view.loader.WeatherDebugAllowed = value,"
+],
+[
+126,
+"get_objects_layer",
+"\"get_objects_layer\": func() -> Variant: return view.ObjectsLayer,"
+],
+[
+127,
+"set_objects_layer",
+"\"set_objects_layer\": func(value: Variant) -> void: view.ObjectsLayer = value,"
+],
+[
+128,
+"get_team_slot_bar",
+"\"get_team_slot_bar\": func() -> Variant: return view.HudView.TeamSlotBar,"
+],
+[
+129,
+"set_team_slot_bar",
+"\"set_team_slot_bar\": func(value: Variant) -> void: view.HudView.TeamSlotBar = value,"
+],
+[
+130,
+"get_team_edit_panel",
+"\"get_team_edit_panel\": func() -> Variant: return view.HudView.TeamEditPanel,"
+],
+[
+131,
+"set_team_edit_panel",
+"\"set_team_edit_panel\": func(value: Variant) -> void: view.HudView.TeamEditPanel = value,"
+],
+[
+132,
+"get_team_toggle",
+"\"get_team_toggle\": func() -> Variant: return view.HudView.TeamToggle,"
+],
+[
+133,
+"set_team_toggle",
+"\"set_team_toggle\": func(value: Variant) -> void: view.HudView.TeamToggle = value,"
+],
+[
+134,
+"get_ai_button",
+"\"get_ai_button\": func() -> Variant: return view.HudView.AIButton,"
+],
+[
+135,
+"get_ai_panel",
+"\"get_ai_panel\": func() -> Variant: return view.HudView.AIPanel,"
+],
+[
+136,
+"set_ai_panel",
+"\"set_ai_panel\": func(value: Variant) -> void: view.HudView.AIPanel = value,"
+],
+[
+137,
+"get_debug_panel",
+"\"get_debug_panel\": func() -> Variant: return view.HudView.DebugPanel,"
+],
+[
+138,
+"set_debug_panel",
+"\"set_debug_panel\": func(value: Variant) -> void: view.HudView.DebugPanel = value,"
+],
+[
+139,
+"get_room_mode",
+"\"get_room_mode\": func() -> Variant: return view.RoomMode,"
+],
+[
+140,
+"set_room_mode",
+"\"set_room_mode\": func(value: Variant) -> void: view.RoomMode = value,"
+],
+[
+143,
+"apply_hero_cell",
+"\"apply_hero_cell\": func(cell) -> void: view.InputView.ApplyHeroCell(cell),"
+],
+[
+144,
+"cancel_path_job",
+"\"cancel_path_job\": func() -> void: view.InputView.CancelPathJob(),"
+],
+[
+145,
+"center_on",
+"\"center_on\": func(cell) -> void: view.InputView.CenterOn(cell),"
+],
+[
+146,
+"find_path",
+"\"find_path\": func(_fromCell, _toCell) -> Array: return view.FindPath(_fromCell, _toCell),"
+],
+[
+147,
+"hero_hip_point",
+"\"hero_hip_point\": func(layer, size) -> Vector2: return view.HeroView.HeroHipPoint(layer, size),"
+],
+[
+148,
+"hero_pos",
+"\"hero_pos\": func(cell) -> Vector2: return view.HeroPos(cell),"
+],
+[
+149,
+"hero_rig_textures",
+"\"hero_rig_textures\": func(_spritePath) -> Dictionary: return view.HeroView.HeroRigTextures(_spritePath),"
+],
+[
+150,
+"idle_hint",
+"\"idle_hint\": func() -> String: return view.HudView.IdleHint(),"
+],
+[
+151,
+"make_hero_layer",
+"\"make_hero_layer\": func(texture, pos, size) -> TextureRect: return view.HeroView.MakeHeroLayer(texture, pos, size),"
+],
+[
+152,
+"nearest_open_cell",
+"\"nearest_open_cell\": func(cell) -> Vector2i: return view.NearestOpenCell(cell),"
+],
+[
+153,
+"rebuild_hero",
+"\"rebuild_hero\": func() -> void: view.HeroView.RebuildHero(),"
+],
+[
+154,
+"resort_sprites",
+"\"resort_sprites\": func() -> void: view.objects.ResortSprites(),"
+],
+[
+155,
+"set_hint",
+"\"set_hint\": func(text) -> void: view.HudView.SetHint(text),"
+],
+[
+156,
+"sync_hero_cell_to_pixels",
+"\"sync_hero_cell_to_pixels\": func() -> void: view.InputView.SyncHeroCellToPixels(),"
+],
+[
+157,
+"soft_shadow_texture",
+"\"soft_shadow_texture\": func() -> GradientTexture2D: return view.HeroView.SoftShadowTexture(),"
+],
+[
+163,
+"get_controlled_id",
+"\"get_controlled_id\": func() -> Variant: return view.team.ControlledId,"
+],
+[
+164,
+"set_controlled_id",
+"\"set_controlled_id\": func(value: Variant) -> void: view.team.ControlledId = value,"
+],
+[
+165,
+"get__object_stream",
+"\"get__object_stream\": func() -> Variant: return view.loader.ObjectStream,"
+],
+[
+166,
+"set__object_stream",
+"\"set__object_stream\": func(value: Variant) -> void: view.loader.ObjectStream = value,"
+],
+[
+167,
+"get_objects_layer",
+"\"get_objects_layer\": func() -> Variant: return view.ObjectsLayer,"
+],
+[
+168,
+"set_objects_layer",
+"\"set_objects_layer\": func(value: Variant) -> void: view.ObjectsLayer = value,"
+],
+[
+169,
+"get_map_root",
+"\"get_map_root\": func() -> Variant: return view.MapRoot,"
+],
+[
+170,
+"set_map_root",
+"\"set_map_root\": func(value: Variant) -> void: view.MapRoot = value,"
+],
+[
+173,
+"alpha_at",
+"\"alpha_at\": func(texture, drawn, local) -> float: return view.objects.AlphaAt(texture, drawn, local),"
+],
+[
+174,
+"fit_texture",
+"\"fit_texture\": func(_controlSize, texture, offset) -> Rect2: return view.FitTexture(_controlSize, texture, offset),"
+],
+[
+175,
+"hero_pos",
+"\"hero_pos\": func(cell) -> Vector2: return view.HeroPos(cell),"
+],
+[
+176,
+"cell_center_world",
+"\"cell_center_world\": Callable(view, \"CellCenterWorld\"),"
+],
+[
+177,
+"init_controlled_id",
+"\"init_controlled_id\": func(roster) -> void: view.team.InitControlledId(roster),"
+],
+[
+178,
+"resort_sprites",
+"\"resort_sprites\": func() -> void: view.objects.ResortSprites(),"
+],
+[
+179,
+"setup_locomotion",
+"\"setup_locomotion\": func() -> void: view.InputView.SetupHeroLocomotion(),"
+],
+[
+180,
+"update_hero_label",
+"\"update_hero_label\": func() -> void: view.HudView.UpdateHeroLabel(),"
+],
+[
+181,
+"update_minimap",
+"\"update_minimap\": func() -> void: view.HudView.UpdateMinimap(),"
+],
+[
+182,
+"update_occlusion",
+"\"update_occlusion\": func() -> void: view.objects.UpdateOcclusion(),"
+],
+[
+183,
+"world_roster",
+"\"world_roster\": func() -> Array: return view.team.WorldRoster(),"
+],
+[
+184,
+"switch_control",
+"\"switch_control\": func(target: String) -> void: view.team.SwitchControlTo(target),"
+],
+[
+185,
+"refresh_followers",
+"\"refresh_followers\": func() -> void: view.team.RefreshFollowers(),"
+],
+[
+186,
+"refresh_team_slot_bar",
+"\"refresh_team_slot_bar\": func() -> void: view.team.RefreshTeamSlotBar(),"
+],
+[
+187,
+"refresh_hero_speed",
+"\"refresh_hero_speed\": Callable(view, \"RefreshHeroSpeedHost\"),"
+],
+[
+208,
+"c_tile",
+"\"c_tile\": view.TILE, \"c_move_range\": view.MOVE_RANGE, \"c_hero_size\": view.HERO_SIZE,"
+],
+[
+208,
+"c_move_range",
+"\"c_tile\": view.TILE, \"c_move_range\": view.MOVE_RANGE, \"c_hero_size\": view.HERO_SIZE,"
+],
+[
+208,
+"c_hero_size",
+"\"c_tile\": view.TILE, \"c_move_range\": view.MOVE_RANGE, \"c_hero_size\": view.HERO_SIZE,"
+],
+[
+209,
+"c_cam_step",
+"\"c_cam_step\": view.CAMERA_ZOOM_STEP, \"c_cam_min\": view.CAMERA_ZOOM_MIN, \"c_cam_max\": view.CAMERA_ZOOM_MAX,"
+],
+[
+209,
+"c_cam_min",
+"\"c_cam_step\": view.CAMERA_ZOOM_STEP, \"c_cam_min\": view.CAMERA_ZOOM_MIN, \"c_cam_max\": view.CAMERA_ZOOM_MAX,"
+],
+[
+209,
+"c_cam_max",
+"\"c_cam_step\": view.CAMERA_ZOOM_STEP, \"c_cam_min\": view.CAMERA_ZOOM_MIN, \"c_cam_max\": view.CAMERA_ZOOM_MAX,"
+],
+[
+210,
+"c_path_margin",
+"\"c_path_margin\": view.PATH_WINDOW_MARGIN, \"c_path_step_us\": view.PATH_STEP_BUDGET_US,"
+],
+[
+210,
+"c_path_step_us",
+"\"c_path_margin\": view.PATH_WINDOW_MARGIN, \"c_path_step_us\": view.PATH_STEP_BUDGET_US,"
+],
+[
+211,
+"c_touch_grace",
+"\"c_touch_grace\": view.TOUCH_MOUSE_GRACE_MS, \"c_stick_threshold\": view.STICK_DRAG_THRESHOLD,"
+],
+[
+211,
+"c_stick_threshold",
+"\"c_touch_grace\": view.TOUCH_MOUSE_GRACE_MS, \"c_stick_threshold\": view.STICK_DRAG_THRESHOLD,"
+],
+[
+212,
+"c_hero_speed_px",
+"\"c_hero_speed_px\": view.HERO_SPEED_PX, \"c_around_neighbors\": view.AROUND_NEIGHBORS,"
+],
+[
+212,
+"c_around_neighbors",
+"\"c_hero_speed_px\": view.HERO_SPEED_PX, \"c_around_neighbors\": view.AROUND_NEIGHBORS,"
+],
+[
+213,
+"fn_try_player_move",
+"\"fn_try_player_move\": Callable(view, \"TryPlayerMove\"),"
+],
+[
+214,
+"fn_hero_pos",
+"\"fn_hero_pos\": Callable(view, \"HeroPos\"),"
+],
+[
+215,
+"fn_clock_minute",
+"\"fn_clock_minute\": Callable(view, \"ClockGameMinute\"),"
+],
+[
+216,
+"fn_sync_range_scale",
+"\"fn_sync_range_scale\": Callable(view, \"SyncRangeScale\"),"
+],
+[
+217,
+"fn_world_visible",
+"\"fn_world_visible\": Callable(view, \"is_visible_in_tree\"),"
+],
+[
+217,
+"is_visible_in_tree",
+"\"fn_world_visible\": Callable(view, \"is_visible_in_tree\"),"
+],
+[
+218,
+"fn_hero_ground",
+"\"fn_hero_ground\": Callable(view, \"HeroGroundPoint\"),"
+],
+[
+219,
+"get__bird_layer",
+"\"get__bird_layer\": func() -> Variant: return view.loader.BirdLayer,"
+],
+[
+220,
+"set__bird_layer",
+"\"set__bird_layer\": func(value: Variant) -> void: view.loader.BirdLayer = value,"
+],
+[
+221,
+"get__disaster_layer",
+"\"get__disaster_layer\": func() -> Variant: return view.loader.DisasterLayer,"
+],
+[
+222,
+"set__disaster_layer",
+"\"set__disaster_layer\": func(value: Variant) -> void: view.loader.DisasterLayer = value,"
+],
+[
+223,
+"get__fish_layer",
+"\"get__fish_layer\": func() -> Variant: return view.loader.FishLayer,"
+],
+[
+224,
+"set__fish_layer",
+"\"set__fish_layer\": func(value: Variant) -> void: view.loader.FishLayer = value,"
+],
+[
+225,
+"get__fog_layer",
+"\"get__fog_layer\": func() -> Variant: return view.FogLayer,"
+],
+[
+226,
+"set__fog_layer",
+"\"set__fog_layer\": func(value: Variant) -> void: view.FogLayer = value,"
+],
+[
+227,
+"get__gate_pairs",
+"\"get__gate_pairs\": func() -> Variant: return view.loader.GatePairs,"
+],
+[
+228,
+"set__gate_pairs",
+"\"set__gate_pairs\": func(value: Variant) -> void: view.loader.GatePairs = value,"
+],
+[
+231,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+232,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+233,
+"get__hero_controller",
+"\"get__hero_controller\": func() -> Variant: return view.HeroView.HeroController,"
+],
+[
+234,
+"set__hero_controller",
+"\"set__hero_controller\": func(value: Variant) -> void: view.HeroView.HeroController = value,"
+],
+[
+235,
+"get__hero_def",
+"\"get__hero_def\": func() -> Variant: return view.HeroView.HeroDef,"
+],
+[
+236,
+"set__hero_def",
+"\"set__hero_def\": func(value: Variant) -> void: view.HeroView.HeroDef = value,"
+],
+[
+237,
+"get__hero_facing",
+"\"get__hero_facing\": func() -> Variant: return view.HeroView.HeroFacing,"
+],
+[
+238,
+"set__hero_facing",
+"\"set__hero_facing\": func(value: Variant) -> void: view.HeroView.HeroFacing = value,"
+],
+[
+239,
+"get__hero_speed_px",
+"\"get__hero_speed_px\": func() -> Variant: return view.loader.HeroSpeedPx,"
+],
+[
+240,
+"set__hero_speed_px",
+"\"set__hero_speed_px\": func(value: Variant) -> void: view.loader.HeroSpeedPx = value,"
+],
+[
+241,
+"get__hero_stun_until_minute",
+"\"get__hero_stun_until_minute\": func() -> Variant: return view.HeroView.HeroStunUntilMinute,"
+],
+[
+242,
+"set__hero_stun_until_minute",
+"\"set__hero_stun_until_minute\": func(value: Variant) -> void: view.HeroView.HeroStunUntilMinute = value,"
+],
+[
+243,
+"get__hero_token",
+"\"get__hero_token\": func() -> Variant: return view.HeroView.HeroToken,"
+],
+[
+244,
+"set__hero_token",
+"\"set__hero_token\": func(value: Variant) -> void: view.HeroView.HeroToken = value,"
+],
+[
+251,
+"get__map_h",
+"\"get__map_h\": func() -> Variant: return view.loader.MapH,"
+],
+[
+252,
+"set__map_h",
+"\"set__map_h\": func(value: Variant) -> void: view.loader.MapH = value,"
+],
+[
+253,
+"get__map_size",
+"\"get__map_size\": func() -> Variant: return view.loader.MapSize,"
+],
+[
+254,
+"set__map_size",
+"\"set__map_size\": func(value: Variant) -> void: view.loader.MapSize = value,"
+],
+[
+255,
+"get__map_w",
+"\"get__map_w\": func() -> Variant: return view.loader.MapW,"
+],
+[
+256,
+"set__map_w",
+"\"set__map_w\": func(value: Variant) -> void: view.loader.MapW = value,"
+],
+[
+259,
+"get__object_stream",
+"\"get__object_stream\": func() -> Variant: return view.loader.ObjectStream,"
+],
+[
+260,
+"set__object_stream",
+"\"set__object_stream\": func(value: Variant) -> void: view.loader.ObjectStream = value,"
+],
+[
+263,
+"get__pending_encounter_id",
+"\"get__pending_encounter_id\": func() -> Variant: return view.PendingEncounterId,"
+],
+[
+264,
+"set__pending_encounter_id",
+"\"set__pending_encounter_id\": func(value: Variant) -> void: view.PendingEncounterId = value,"
+],
+[
+267,
+"get__team_edit_open",
+"\"get__team_edit_open\": func() -> Variant: return view.team.TeamEditOpen,"
+],
+[
+268,
+"set__team_edit_open",
+"\"set__team_edit_open\": func(value: Variant) -> void: view.team.TeamEditOpen = value,"
+],
+[
+269,
+"get__walk_last_pos",
+"\"get__walk_last_pos\": func() -> Variant: return view.HeroView.WalkLastPos,"
+],
+[
+270,
+"set__walk_last_pos",
+"\"set__walk_last_pos\": func(value: Variant) -> void: view.HeroView.WalkLastPos = value,"
+],
+[
+271,
+"get_ai_panel",
+"\"get_ai_panel\": func() -> Variant: return view.HudView.AIPanel,"
+],
+[
+272,
+"set_ai_panel",
+"\"set_ai_panel\": func(value: Variant) -> void: view.HudView.AIPanel = value,"
+],
+[
+273,
+"get_big_map",
+"\"get_big_map\": func() -> Variant: return view.HudView.BigMap,"
+],
+[
+274,
+"set_big_map",
+"\"set_big_map\": func(value: Variant) -> void: view.HudView.BigMap = value,"
+],
+[
+275,
+"get_ground",
+"\"get_ground\": func() -> Variant: return view.ground,"
+],
+[
+276,
+"set_ground",
+"\"set_ground\": func(value: Variant) -> void: view.ground = value,"
+],
+[
+277,
+"get_map",
+"\"get_map\": func() -> Variant: return view.loader.Map,"
+],
+[
+278,
+"set_map",
+"\"set_map\": func(value: Variant) -> void: view.loader.Map = value,"
+],
+[
+279,
+"get_map_clip",
+"\"get_map_clip\": func() -> Variant: return view.MapClip,"
+],
+[
+280,
+"set_map_clip",
+"\"set_map_clip\": func(value: Variant) -> void: view.MapClip = value,"
+],
+[
+281,
+"get_map_root",
+"\"get_map_root\": func() -> Variant: return view.MapRoot,"
+],
+[
+282,
+"set_map_root",
+"\"set_map_root\": func(value: Variant) -> void: view.MapRoot = value,"
+],
+[
+283,
+"get_range_edge",
+"\"get_range_edge\": func() -> Variant: return view.RangeEdge,"
+],
+[
+284,
+"set_range_edge",
+"\"set_range_edge\": func(value: Variant) -> void: view.RangeEdge = value,"
+],
+[
+285,
+"get_range_overlay",
+"\"get_range_overlay\": func() -> Variant: return view.RangeOverlay,"
+],
+[
+286,
+"set_range_overlay",
+"\"set_range_overlay\": func(value: Variant) -> void: view.RangeOverlay = value,"
+],
+[
+287,
+"get_room_mode",
+"\"get_room_mode\": func() -> Variant: return view.RoomMode,"
+],
+[
+288,
+"set_room_mode",
+"\"set_room_mode\": func(value: Variant) -> void: view.RoomMode = value,"
+],
+[
+289,
+"get_virtual_joystick",
+"\"get_virtual_joystick\": func() -> Variant: return view.HudView.VirtualJoystick,"
+],
+[
+290,
+"set_virtual_joystick",
+"\"set_virtual_joystick\": func(value: Variant) -> void: view.HudView.VirtualJoystick = value,"
+],
+[
+291,
+"get_weather_layer",
+"\"get_weather_layer\": func() -> Variant: return view.WeatherLayer,"
+],
+[
+292,
+"set_weather_layer",
+"\"set_weather_layer\": func(value: Variant) -> void: view.WeatherLayer = value,"
+],
+[
+304,
+"fn_hero_pos",
+"\"fn_hero_pos\": Callable(view, \"HeroPos\"),"
+],
+[
+305,
+"fn_interact_art_rect",
+"\"fn_interact_art_rect\": Callable(view, \"InteractArtRect\"),"
+],
+[
+306,
+"fn_fit_texture",
+"\"fn_fit_texture\": Callable(view, \"FitTexture\"),"
+],
+[
+307,
+"fn_find_path",
+"\"fn_find_path\": Callable(view, \"FindPath\"),"
+],
+[
+308,
+"fn_cell_in_rain",
+"\"fn_cell_in_rain\": Callable(view, \"CellInRain\"),"
+],
+[
+309,
+"get__camera_zoom",
+"\"get__camera_zoom\": func() -> Variant: return view.InputView.CameraZoom,"
+],
+[
+310,
+"set__camera_zoom",
+"\"set__camera_zoom\": func(value: Variant) -> void: view.InputView.CameraZoom = value,"
+],
+[
+313,
+"get__fog_layer",
+"\"get__fog_layer\": func() -> Variant: return view.FogLayer,"
+],
+[
+314,
+"set__fog_layer",
+"\"set__fog_layer\": func(value: Variant) -> void: view.FogLayer = value,"
+],
+[
+317,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+318,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+319,
+"get__hero_speed_px",
+"\"get__hero_speed_px\": func() -> Variant: return view.loader.HeroSpeedPx,"
+],
+[
+320,
+"set__hero_speed_px",
+"\"set__hero_speed_px\": func(value: Variant) -> void: view.loader.HeroSpeedPx = value,"
+],
+[
+325,
+"get__map_h",
+"\"get__map_h\": func() -> Variant: return view.loader.MapH,"
+],
+[
+326,
+"set__map_h",
+"\"set__map_h\": func(value: Variant) -> void: view.loader.MapH = value,"
+],
+[
+327,
+"get__map_w",
+"\"get__map_w\": func() -> Variant: return view.loader.MapW,"
+],
+[
+328,
+"set__map_w",
+"\"set__map_w\": func(value: Variant) -> void: view.loader.MapW = value,"
+],
+[
+329,
+"get__object_store",
+"\"get__object_store\": func() -> Variant: return view.loader.ObjectStore,"
+],
+[
+330,
+"set__object_store",
+"\"set__object_store\": func(value: Variant) -> void: view.loader.ObjectStore = value,"
+],
+[
+333,
+"get_ground",
+"\"get_ground\": func() -> Variant: return view.ground,"
+],
+[
+334,
+"set_ground",
+"\"set_ground\": func(value: Variant) -> void: view.ground = value,"
+],
+[
+335,
+"get_map_clip",
+"\"get_map_clip\": func() -> Variant: return view.MapClip,"
+],
+[
+336,
+"set_map_clip",
+"\"set_map_clip\": func(value: Variant) -> void: view.MapClip = value,"
+],
+[
+337,
+"get_map_root",
+"\"get_map_root\": func() -> Variant: return view.MapRoot,"
+],
+[
+338,
+"set_map_root",
+"\"set_map_root\": func(value: Variant) -> void: view.MapRoot = value,"
+],
+[
+339,
+"get_objects_layer",
+"\"get_objects_layer\": func() -> Variant: return view.ObjectsLayer,"
+],
+[
+340,
+"set_objects_layer",
+"\"set_objects_layer\": func(value: Variant) -> void: view.ObjectsLayer = value,"
+],
+[
+355,
+"fn_is_stunned",
+"\"fn_is_stunned\": Callable(view, \"IsWorldUnitStunned\"),"
+],
+[
+356,
+"fn_cell_in_rain",
+"\"fn_cell_in_rain\": Callable(view, \"CellInRain\"),"
+],
+[
+357,
+"fn_ai_view_tier",
+"\"fn_ai_view_tier\": Callable(view, \"AIViewTier\"),"
+],
+[
+358,
+"get__ai_items_cache",
+"\"get__ai_items_cache\": func() -> Variant: return view.npc.AiItemsCache,"
+],
+[
+359,
+"set__ai_items_cache",
+"\"set__ai_items_cache\": func(value: Variant) -> void: view.npc.AiItemsCache = value,"
+],
+[
+360,
+"get__ai_quests_cache",
+"\"get__ai_quests_cache\": func() -> Variant: return view.npc.AiQuestsCache,"
+],
+[
+361,
+"set__ai_quests_cache",
+"\"set__ai_quests_cache\": func(value: Variant) -> void: view.npc.AiQuestsCache = value,"
+],
+[
+362,
+"get__battle_active",
+"\"get__battle_active\": func() -> Variant: return view.battle.BattleActive,"
+],
+[
+363,
+"set__battle_active",
+"\"set__battle_active\": func(value: Variant) -> void: view.battle.BattleActive = value,"
+],
+[
+368,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+369,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+372,
+"get__map_h",
+"\"get__map_h\": func() -> Variant: return view.loader.MapH,"
+],
+[
+373,
+"set__map_h",
+"\"set__map_h\": func(value: Variant) -> void: view.loader.MapH = value,"
+],
+[
+374,
+"get__map_w",
+"\"get__map_w\": func() -> Variant: return view.loader.MapW,"
+],
+[
+375,
+"set__map_w",
+"\"set__map_w\": func(value: Variant) -> void: view.loader.MapW = value,"
+],
+[
+376,
+"get__object_store",
+"\"get__object_store\": func() -> Variant: return view.loader.ObjectStore,"
+],
+[
+377,
+"set__object_store",
+"\"set__object_store\": func(value: Variant) -> void: view.loader.ObjectStore = value,"
+],
+[
+378,
+"get__object_stream",
+"\"get__object_stream\": func() -> Variant: return view.loader.ObjectStream,"
+],
+[
+379,
+"set__object_stream",
+"\"set__object_stream\": func(value: Variant) -> void: view.loader.ObjectStream = value,"
+],
+[
+380,
+"get__settlement_cells",
+"\"get__settlement_cells\": func() -> Variant: return view.loader.SettlementCells,"
+],
+[
+381,
+"set__settlement_cells",
+"\"set__settlement_cells\": func(value: Variant) -> void: view.loader.SettlementCells = value,"
+],
+[
+395,
+"fn_set_world_frozen",
+"\"fn_set_world_frozen\": Callable(view, \"SetWorldFrozen\"),"
+],
+[
+396,
+"get__hero_controller",
+"\"get__hero_controller\": func() -> Variant: return view.HeroView.HeroController,"
+],
+[
+397,
+"set__hero_controller",
+"\"set__hero_controller\": func(value: Variant) -> void: view.HeroView.HeroController = value,"
+],
+[
+398,
+"get__monster_battle_rounds",
+"\"get__monster_battle_rounds\": func() -> Variant: return view.loader.MonsterBattleRounds,"
+],
+[
+399,
+"set__monster_battle_rounds",
+"\"set__monster_battle_rounds\": func(value: Variant) -> void: view.loader.MonsterBattleRounds = value,"
+],
+[
+402,
+"get__objects_by_cell",
+"\"get__objects_by_cell\": func() -> Variant: return view.loader.ObjectsByCell,"
+],
+[
+403,
+"set__objects_by_cell",
+"\"set__objects_by_cell\": func(value: Variant) -> void: view.loader.ObjectsByCell = value,"
+],
+[
+404,
+"get__pending_encounter_id",
+"\"get__pending_encounter_id\": func() -> Variant: return view.PendingEncounterId,"
+],
+[
+405,
+"set__pending_encounter_id",
+"\"set__pending_encounter_id\": func(value: Variant) -> void: view.PendingEncounterId = value,"
+],
+[
+408,
+"get_battle_center",
+"\"get_battle_center\": func() -> Variant: return view.BattleCenter,"
+],
+[
+409,
+"set_battle_center",
+"\"set_battle_center\": func(value: Variant) -> void: view.BattleCenter = value,"
+],
+[
+410,
+"get_other_center",
+"\"get_other_center\": func() -> Variant: return view.OtherCenter,"
+],
+[
+411,
+"set_other_center",
+"\"set_other_center\": func(value: Variant) -> void: view.OtherCenter = value,"
+],
+[
+412,
+"get_scene_center",
+"\"get_scene_center\": func() -> Variant: return view.SceneCenter,"
+],
+[
+413,
+"set_scene_center",
+"\"set_scene_center\": func(value: Variant) -> void: view.SceneCenter = value,"
+],
+[
+414,
+"get_ui_center",
+"\"get_ui_center\": func() -> Variant: return view.UiCenter,"
+],
+[
+415,
+"set_ui_center",
+"\"set_ui_center\": func(value: Variant) -> void: view.UiCenter = value,"
+],
+[
+422,
+"fn_stick_direction",
+"\"fn_stick_direction\": func(direction: Vector2) -> void: view.InputView.OnStickDirection(direction),"
+],
+[
+423,
+"fn_dig_ground",
+"\"fn_dig_ground\": Callable(view, \"DigGround\"),"
+],
+[
+424,
+"fn_reveal_all_fog",
+"\"fn_reveal_all_fog\": Callable(view, \"DebugRevealAllFog\"),"
+],
+[
+425,
+"fn_toggle_free_camera",
+"\"fn_toggle_free_camera\": Callable(view, \"DebugToggleFreeCamera\"),"
+],
+[
+426,
+"fn_free_camera_center",
+"\"fn_free_camera_center\": Callable(view, \"DebugCenterCamera\"),"
+],
+[
+427,
+"fn_big_map_path_to",
+"\"fn_big_map_path_to\": Callable(view, \"BigMapPathTo\"),"
+],
+[
+428,
+"fn_fish_report",
+"\"fn_fish_report\": Callable(view, \"DebugFishReport\"),"
+],
+[
+429,
+"fn_add_child",
+"\"fn_add_child\": func(node: Node) -> void: view.add_child(node),"
+],
+[
+430,
+"fn_effective_move_mode",
+"\"fn_effective_move_mode\": func() -> Variant: return view.InputView.EffectiveMoveMode(),"
+],
+[
+431,
+"fn_hero_ground",
+"\"fn_hero_ground\": Callable(view, \"HeroGroundPoint\"),"
+],
+[
+432,
+"fn_cancel_path_job",
+"\"fn_cancel_path_job\": func() -> void: view.InputView.CancelPathJob(),"
+],
+[
+433,
+"fn_teleport_hero",
+"\"fn_teleport_hero\": func(cell: Vector2i) -> void: view.InputView.TeleportHero(cell),"
+],
+[
+434,
+"get__fog_layer",
+"\"get__fog_layer\": func() -> Variant: return view.FogLayer,"
+],
+[
+435,
+"set__fog_layer",
+"\"set__fog_layer\": func(value: Variant) -> void: view.FogLayer = value,"
+],
+[
+436,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+437,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+438,
+"get__hero_name",
+"\"get__hero_name\": func() -> Variant: return view.HeroView.HeroName,"
+],
+[
+439,
+"set__hero_name",
+"\"set__hero_name\": func(value: Variant) -> void: view.HeroView.HeroName = value,"
+],
+[
+444,
+"get__map_h",
+"\"get__map_h\": func() -> Variant: return view.loader.MapH,"
+],
+[
+445,
+"set__map_h",
+"\"set__map_h\": func(value: Variant) -> void: view.loader.MapH = value,"
+],
+[
+446,
+"get__map_w",
+"\"get__map_w\": func() -> Variant: return view.loader.MapW,"
+],
+[
+447,
+"set__map_w",
+"\"set__map_w\": func(value: Variant) -> void: view.loader.MapW = value,"
+],
+[
+448,
+"get__object_store",
+"\"get__object_store\": func() -> Variant: return view.loader.ObjectStore,"
+],
+[
+449,
+"set__object_store",
+"\"set__object_store\": func(value: Variant) -> void: view.loader.ObjectStore = value,"
+],
+[
+450,
+"get__object_stream",
+"\"get__object_stream\": func() -> Variant: return view.loader.ObjectStream,"
+],
+[
+451,
+"set__object_stream",
+"\"set__object_stream\": func(value: Variant) -> void: view.loader.ObjectStream = value,"
+],
+[
+452,
+"get__objects_by_cell",
+"\"get__objects_by_cell\": func() -> Variant: return view.loader.ObjectsByCell,"
+],
+[
+453,
+"set__objects_by_cell",
+"\"set__objects_by_cell\": func(value: Variant) -> void: view.loader.ObjectsByCell = value,"
+],
+[
+454,
+"get_map",
+"\"get_map\": func() -> Variant: return view.loader.Map,"
+],
+[
+455,
+"set_map",
+"\"set_map\": func(value: Variant) -> void: view.loader.Map = value,"
+],
+[
+456,
+"get_ui_center",
+"\"get_ui_center\": func() -> Variant: return view.UiCenter,"
+],
+[
+457,
+"set_ui_center",
+"\"set_ui_center\": func(value: Variant) -> void: view.UiCenter = value,"
+],
+[
+460,
+"get__hero_token",
+"\"get__hero_token\": func() -> Variant: return view.HeroView.HeroToken,"
+],
+[
+461,
+"set__hero_token",
+"\"set__hero_token\": func(value: Variant) -> void: view.HeroView.HeroToken = value,"
+],
+[
+462,
+"get__npc_units",
+"\"get__npc_units\": func() -> Variant: return view.npc.NpcUnits,"
+],
+[
+463,
+"set__npc_units",
+"\"set__npc_units\": func(value: Variant) -> void: view.npc.NpcUnits = value,"
+],
+[
+481,
+"fn_title_text",
+"\"fn_title_text\": Callable(view, \"TitleText\"),"
+],
+[
+482,
+"fn_set_world_frozen",
+"\"fn_set_world_frozen\": Callable(view, \"SetWorldFrozen\"),"
+],
+[
+483,
+"fn_back",
+"\"fn_back\": Callable(view, \"OnBack\"),"
+],
+[
+484,
+"fn_clock_day_changed",
+"\"fn_clock_day_changed\": Callable(view, \"OnClockDayChanged\"),"
+],
+[
+485,
+"fn_clock_minute_changed",
+"\"fn_clock_minute_changed\": Callable(view, \"OnClockMinuteChanged\"),"
+],
+[
+486,
+"fn_nearest_open_cell",
+"\"fn_nearest_open_cell\": Callable(view, \"NearestOpenCell\"),"
+],
+[
+487,
+"fn_hero_pos",
+"\"fn_hero_pos\": Callable(view, \"HeroPos\"),"
+],
+[
+488,
+"fn_fit_texture",
+"\"fn_fit_texture\": Callable(view, \"FitTexture\"),"
+],
+[
+489,
+"fn_game_hours",
+"\"fn_game_hours\": Callable(view, \"GameHours\"),"
+],
+[
+490,
+"fn_hero_cell_now",
+"\"fn_hero_cell_now\": Callable(view, \"HeroCellNow\"),"
+],
+[
+491,
+"fn_range_active_now",
+"\"fn_range_active_now\": Callable(view, \"RangeActiveNow\"),"
+],
+[
+492,
+"fn_interaction_cell_walkable",
+"\"fn_interaction_cell_walkable\": Callable(view, \"InteractionCellWalkable\"),"
+],
+[
+493,
+"fn_interact_art_rect",
+"\"fn_interact_art_rect\": Callable(view, \"InteractArtRect\"),"
+],
+[
+494,
+"fn_interact_cell_center",
+"\"fn_interact_cell_center\": Callable(view, \"InteractCellCenter\"),"
+],
+[
+495,
+"fn_interact_cell_at",
+"\"fn_interact_cell_at\": Callable(view, \"InteractCellAt\"),"
+],
+[
+496,
+"fn_apply_room_mode",
+"\"fn_apply_room_mode\": Callable(view, \"ApplyRoomMode\"),"
+],
+[
+497,
+"fn_sync_range_scale",
+"\"fn_sync_range_scale\": Callable(view, \"SyncRangeScale\"),"
+],
+[
+499,
+"fn_weather_nodes",
+"\"fn_weather_nodes\": func() -> Array: return [view.WeatherRain, view.WeatherSnow,"
+],
+[
+501,
+"fn_minimap_nodes",
+"\"fn_minimap_nodes\": func() -> Array: return [view.HudView.Minimap, view.HudView.MiniTexture,"
+],
+[
+504,
+"get_battle_center",
+"\"get_battle_center\": func() -> Variant: return view.BattleCenter,"
+],
+[
+505,
+"get__camera_zoom",
+"\"get__camera_zoom\": func() -> Variant: return view.InputView.CameraZoom,"
+],
+[
+506,
+"set__camera_zoom",
+"\"set__camera_zoom\": func(value: Variant) -> void: view.InputView.CameraZoom = value,"
+],
+[
+507,
+"get__fog_layer",
+"\"get__fog_layer\": func() -> Variant: return view.FogLayer,"
+],
+[
+508,
+"set__fog_layer",
+"\"set__fog_layer\": func(value: Variant) -> void: view.FogLayer = value,"
+],
+[
+509,
+"get__hero_cell",
+"\"get__hero_cell\": func() -> Variant: return view.HeroView.HeroCell,"
+],
+[
+510,
+"set__hero_cell",
+"\"set__hero_cell\": func(value: Variant) -> void: view.HeroView.HeroCell = value,"
+],
+[
+511,
+"get__hero_controller",
+"\"get__hero_controller\": func() -> Variant: return view.HeroView.HeroController,"
+],
+[
+512,
+"set__hero_controller",
+"\"set__hero_controller\": func(value: Variant) -> void: view.HeroView.HeroController = value,"
+],
+[
+513,
+"get__hero_stun_tint",
+"\"get__hero_stun_tint\": func() -> Variant: return view.HeroView.HeroStunTint,"
+],
+[
+514,
+"set__hero_stun_tint",
+"\"set__hero_stun_tint\": func(value: Variant) -> void: view.HeroView.HeroStunTint = value,"
+],
+[
+515,
+"get__hero_stun_until_minute",
+"\"get__hero_stun_until_minute\": func() -> Variant: return view.HeroView.HeroStunUntilMinute,"
+],
+[
+516,
+"set__hero_stun_until_minute",
+"\"set__hero_stun_until_minute\": func(value: Variant) -> void: view.HeroView.HeroStunUntilMinute = value,"
+],
+[
+521,
+"get_back_button",
+"\"get_back_button\": func() -> Variant: return view.HudView.BackButton,"
+],
+[
+522,
+"set_back_button",
+"\"set_back_button\": func(value: Variant) -> void: view.HudView.BackButton = value,"
+],
+[
+523,
+"get_big_map_close",
+"\"get_big_map_close\": func() -> Variant: return view.HudView.BigMapClose,"
+],
+[
+524,
+"set_big_map_close",
+"\"set_big_map_close\": func(value: Variant) -> void: view.HudView.BigMapClose = value,"
+],
+[
+525,
+"get_fog",
+"\"get_fog\": func() -> Variant: return view.fog,"
+],
+[
+526,
+"set_fog",
+"\"set_fog\": func(value: Variant) -> void: view.fog = value,"
+],
+[
+527,
+"get_ground",
+"\"get_ground\": func() -> Variant: return view.ground,"
+],
+[
+528,
+"set_ground",
+"\"set_ground\": func(value: Variant) -> void: view.ground = value,"
+],
+[
+529,
+"get_map_button",
+"\"get_map_button\": func() -> Variant: return view.HudView.MapButton,"
+],
+[
+530,
+"set_map_button",
+"\"set_map_button\": func(value: Variant) -> void: view.HudView.MapButton = value,"
+],
+[
+531,
+"get_map_clip",
+"\"get_map_clip\": func() -> Variant: return view.MapClip,"
+],
+[
+532,
+"set_map_clip",
+"\"set_map_clip\": func(value: Variant) -> void: view.MapClip = value,"
+],
+[
+533,
+"get_map_root",
+"\"get_map_root\": func() -> Variant: return view.MapRoot,"
+],
+[
+534,
+"set_map_root",
+"\"set_map_root\": func(value: Variant) -> void: view.MapRoot = value,"
+],
+[
+535,
+"get_objects_layer",
+"\"get_objects_layer\": func() -> Variant: return view.ObjectsLayer,"
+],
+[
+536,
+"set_objects_layer",
+"\"set_objects_layer\": func(value: Variant) -> void: view.ObjectsLayer = value,"
+],
+[
+537,
+"get_other_center",
+"\"get_other_center\": func() -> Variant: return view.OtherCenter,"
+],
+[
+538,
+"set_other_center",
+"\"set_other_center\": func(value: Variant) -> void: view.OtherCenter = value,"
+],
+[
+539,
+"get_range_edge",
+"\"get_range_edge\": func() -> Variant: return view.RangeEdge,"
+],
+[
+540,
+"set_range_edge",
+"\"set_range_edge\": func(value: Variant) -> void: view.RangeEdge = value,"
+],
+[
+541,
+"get_range_overlay",
+"\"get_range_overlay\": func() -> Variant: return view.RangeOverlay,"
+],
+[
+542,
+"set_range_overlay",
+"\"set_range_overlay\": func(value: Variant) -> void: view.RangeOverlay = value,"
+],
+[
+543,
+"get_room_mode",
+"\"get_room_mode\": func() -> Variant: return view.RoomMode,"
+],
+[
+544,
+"set_room_mode",
+"\"set_room_mode\": func(value: Variant) -> void: view.RoomMode = value,"
+],
+[
+545,
+"get_title_label",
+"\"get_title_label\": func() -> Variant: return view.HudView.TitleLabel,"
+],
+[
+546,
+"set_title_label",
+"\"set_title_label\": func(value: Variant) -> void: view.HudView.TitleLabel = value,"
+],
+[
+547,
+"get_weather_layer",
+"\"get_weather_layer\": func() -> Variant: return view.WeatherLayer,"
+],
+[
+548,
+"set_weather_layer",
+"\"set_weather_layer\": func(value: Variant) -> void: view.WeatherLayer = value,"
+],
+[
+549,
+"get_weather_rain",
+"\"get_weather_rain\": func() -> Variant: return view.WeatherRain,"
+],
+[
+550,
+"set_weather_rain",
+"\"set_weather_rain\": func(value: Variant) -> void: view.WeatherRain = value,"
+],
+[
+551,
+"get_weather_typhoon",
+"\"get_weather_typhoon\": func() -> Variant: return view.WeatherTyphoon,"
+],
+[
+552,
+"set_weather_typhoon",
+"\"set_weather_typhoon\": func(value: Variant) -> void: view.WeatherTyphoon = value,"
+],
+[
+553,
+"get_big_map",
+"\"get_big_map\": func() -> Variant: return view.HudView.BigMap,"
+],
+[
+554,
+"set_big_map",
+"\"set_big_map\": func(value: Variant) -> void: view.HudView.BigMap = value,"
+],
+[
+555,
+"get_bottom_bar",
+"\"get_bottom_bar\": func() -> Variant: return view.HudView.BottomBar,"
+],
+[
+556,
+"set_bottom_bar",
+"\"set_bottom_bar\": func(value: Variant) -> void: view.HudView.BottomBar = value,"
+],
+[
+557,
+"get_chat_popup",
+"\"get_chat_popup\": func() -> Variant: return view.HudView.ChatPopup,"
+],
+[
+558,
+"set_chat_popup",
+"\"set_chat_popup\": func(value: Variant) -> void: view.HudView.ChatPopup = value,"
+],
+[
+559,
+"get_debug_panel",
+"\"get_debug_panel\": func() -> Variant: return view.HudView.DebugPanel,"
+],
+[
+560,
+"set_debug_panel",
+"\"set_debug_panel\": func(value: Variant) -> void: view.HudView.DebugPanel = value,"
+],
+[
+561,
+"get_minimap",
+"\"get_minimap\": func() -> Variant: return view.HudView.Minimap,"
+],
+[
+562,
+"set_minimap",
+"\"set_minimap\": func(value: Variant) -> void: view.HudView.Minimap = value,"
+],
+[
+563,
+"get_settings_button",
+"\"get_settings_button\": func() -> Variant: return view.HudView.SettingsButton,"
+],
+[
+564,
+"set_settings_button",
+"\"set_settings_button\": func(value: Variant) -> void: view.HudView.SettingsButton = value,"
+],
+[
+565,
+"get__arrival_cell",
+"\"get__arrival_cell\": func() -> Variant: return view.InputView.ArrivalCell,"
+],
+[
+566,
+"set__arrival_cell",
+"\"set__arrival_cell\": func(value: Variant) -> void: view.InputView.ArrivalCell = value,"
+],
+[
+567,
+"get__arrival_msec",
+"\"get__arrival_msec\": func() -> Variant: return view.InputView.ArrivalMsec,"
+],
+[
+568,
+"set__arrival_msec",
+"\"set__arrival_msec\": func(value: Variant) -> void: view.InputView.ArrivalMsec = value,"
+],
+[
+569,
+"get__range_active",
+"\"get__range_active\": func() -> Variant: return view.InputView.RangeActive,"
+],
+[
+570,
+"set__range_active",
+"\"set__range_active\": func(value: Variant) -> void: view.InputView.RangeActive = value,"
+],
+[
+571,
+"get__range_cells",
+"\"get__range_cells\": func() -> Variant: return view.InputView.RangeCells,"
+],
+[
+572,
+"set__range_cells",
+"\"set__range_cells\": func(value: Variant) -> void: view.InputView.RangeCells = value,"
+],
+[
+573,
+"get__range_image",
+"\"get__range_image\": func() -> Variant: return view.InputView.RangeImage,"
+],
+[
+574,
+"set__range_image",
+"\"set__range_image\": func(value: Variant) -> void: view.InputView.RangeImage = value,"
+],
+[
+575,
+"get__range_texture",
+"\"get__range_texture\": func() -> Variant: return view.InputView.RangeTexture,"
+],
+[
+576,
+"set__range_texture",
+"\"set__range_texture\": func(value: Variant) -> void: view.InputView.RangeTexture = value,"
+],
+[
+577,
+"get__hero_token",
+"\"get__hero_token\": func() -> Variant: return view.HeroView.HeroToken,"
+],
+[
+578,
+"set__hero_token",
+"\"set__hero_token\": func(value: Variant) -> void: view.HeroView.HeroToken = value,"
+],
+[
+579,
+"get__hero_facing",
+"\"get__hero_facing\": func() -> Variant: return view.HeroView.HeroFacing,"
+],
+[
+580,
+"set__hero_facing",
+"\"set__hero_facing\": func(value: Variant) -> void: view.HeroView.HeroFacing = value,"
+],
+[
+581,
+"get__member_cells",
+"\"get__member_cells\": func() -> Variant: return view.team.MemberCells,"
+],
+[
+582,
+"set__member_cells",
+"\"set__member_cells\": func(value: Variant) -> void: view.team.MemberCells = value,"
+]
+],
+"WorldView.gd": [
+[
+42,
+"res://Assets/Scripts/Audio/audio_prefs.gd",
+"const AUDIO_PREFS := preload(\"res://Assets/Scripts/Audio/audio_prefs.gd\")"
+],
+[
+591,
+"in_view_candidates",
+"int(_report.get(\"in_view_candidates\", 0)), int(_report.get(\"spots\", 0)),"
+],
+[
+727,
+"try_interact_key",
+"loader.interaction.call_deferred(\"try_interact_key\", HeroView.HeroCell)"
+]
+],
+"WorldLoader.gd": [
+[
+4,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+7,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+81,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+215,
+"fn_title_text",
+"fnTitleText = self.host.get(\"fn_title_text\", Callable())"
+],
+[
+216,
+"fn_set_world_frozen",
+"fnSetWorldFrozen = self.host.get(\"fn_set_world_frozen\", Callable())"
+],
+[
+217,
+"fn_back",
+"fnBack = self.host.get(\"fn_back\", Callable())"
+],
+[
+218,
+"fn_clock_day_changed",
+"fnClockDayChanged = self.host.get(\"fn_clock_day_changed\", Callable())"
+],
+[
+219,
+"fn_clock_minute_changed",
+"fnClockMinuteChanged = self.host.get(\"fn_clock_minute_changed\", Callable())"
+],
+[
+220,
+"fn_nearest_open_cell",
+"fnNearestOpenCell = self.host.get(\"fn_nearest_open_cell\", Callable())"
+],
+[
+221,
+"fn_hero_pos",
+"fnHeroPos = self.host.get(\"fn_hero_pos\", Callable())"
+],
+[
+222,
+"fn_fit_texture",
+"fnFitTexture = self.host.get(\"fn_fit_texture\", Callable())"
+],
+[
+223,
+"fn_game_hours",
+"fnGameHours = self.host.get(\"fn_game_hours\", Callable())"
+],
+[
+224,
+"fn_hero_cell_now",
+"fnHeroCellNow = self.host.get(\"fn_hero_cell_now\", Callable())"
+],
+[
+225,
+"fn_range_active_now",
+"fnRangeActiveNow = self.host.get(\"fn_range_active_now\", Callable())"
+],
+[
+226,
+"fn_interaction_cell_walkable",
+"fnInteractionCellWalkable = self.host.get(\"fn_interaction_cell_walkable\", Callable())"
+],
+[
+227,
+"fn_interact_art_rect",
+"fnInteractArtRect = self.host.get(\"fn_interact_art_rect\", Callable())"
+],
+[
+228,
+"fn_interact_cell_center",
+"fnInteractCellCenter = self.host.get(\"fn_interact_cell_center\", Callable())"
+],
+[
+229,
+"fn_interact_cell_at",
+"fnInteractCellAt = self.host.get(\"fn_interact_cell_at\", Callable())"
+],
+[
+230,
+"fn_apply_room_mode",
+"fnApplyRoomMode = self.host.get(\"fn_apply_room_mode\", Callable())"
+],
+[
+231,
+"fn_sync_range_scale",
+"fnSyncRangeScale = self.host.get(\"fn_sync_range_scale\", Callable())"
+],
+[
+258,
+"fn_weather_nodes",
+"var _weatherNodes: Array = Call(\"fn_weather_nodes\")"
+],
+[
+270,
+"fn_minimap_nodes",
+"var _miniNodes: Array = Call(\"fn_minimap_nodes\")"
+],
+[
+315,
+"get__arrival_cell",
+"return Call(\"get__arrival_cell\")"
+],
+[
+317,
+"set__arrival_cell",
+"CallArg(\"set__arrival_cell\", value)"
+],
+[
+323,
+"get__arrival_msec",
+"return Call(\"get__arrival_msec\")"
+],
+[
+325,
+"set__arrival_msec",
+"CallArg(\"set__arrival_msec\", value)"
+],
+[
+335,
+"get__camera_zoom",
+"return Call(\"get__camera_zoom\")"
+],
+[
+337,
+"set__camera_zoom",
+"CallArg(\"set__camera_zoom\", value)"
+],
+[
+364,
+"get__fog_layer",
+"return Call(\"get__fog_layer\")"
+],
+[
+366,
+"set__fog_layer",
+"CallArg(\"set__fog_layer\", value)"
+],
+[
+387,
+"get__hero_cell",
+"return Call(\"get__hero_cell\")"
+],
+[
+389,
+"set__hero_cell",
+"CallArg(\"set__hero_cell\", value)"
+],
+[
+395,
+"get__hero_controller",
+"return Call(\"get__hero_controller\")"
+],
+[
+397,
+"set__hero_controller",
+"CallArg(\"set__hero_controller\", value)"
+],
+[
+407,
+"get__hero_stun_tint",
+"return Call(\"get__hero_stun_tint\")"
+],
+[
+409,
+"set__hero_stun_tint",
+"CallArg(\"set__hero_stun_tint\", value)"
+],
+[
+415,
+"get__hero_stun_until_minute",
+"return Call(\"get__hero_stun_until_minute\")"
+],
+[
+417,
+"set__hero_stun_until_minute",
+"CallArg(\"set__hero_stun_until_minute\", value)"
+],
+[
+423,
+"get__hero_token",
+"return Call(\"get__hero_token\")"
+],
+[
+425,
+"set__hero_token",
+"CallArg(\"set__hero_token\", value)"
+],
+[
+507,
+"get__member_cells",
+"return Call(\"get__member_cells\")"
+],
+[
+509,
+"set__member_cells",
+"CallArg(\"set__member_cells\", value)"
+],
+[
+559,
+"get__range_active",
+"return Call(\"get__range_active\")"
+],
+[
+561,
+"set__range_active",
+"CallArg(\"set__range_active\", value)"
+],
+[
+567,
+"get__range_cells",
+"return Call(\"get__range_cells\")"
+],
+[
+569,
+"set__range_cells",
+"CallArg(\"set__range_cells\", value)"
+],
+[
+575,
+"get__range_image",
+"return Call(\"get__range_image\")"
+],
+[
+577,
+"set__range_image",
+"CallArg(\"set__range_image\", value)"
+],
+[
+583,
+"get__range_texture",
+"return Call(\"get__range_texture\")"
+],
+[
+585,
+"set__range_texture",
+"CallArg(\"set__range_texture\", value)"
+],
+[
+628,
+"get_back_button",
+"return Call(\"get_back_button\")"
+],
+[
+630,
+"set_back_button",
+"CallArg(\"set_back_button\", value)"
+],
+[
+636,
+"get_big_map_close",
+"return Call(\"get_big_map_close\")"
+],
+[
+638,
+"set_big_map_close",
+"CallArg(\"set_big_map_close\", value)"
+],
+[
+644,
+"get_fog",
+"return Call(\"get_fog\")"
+],
+[
+646,
+"set_fog",
+"CallArg(\"set_fog\", value)"
+],
+[
+652,
+"get_ground",
+"return Call(\"get_ground\")"
+],
+[
+654,
+"set_ground",
+"CallArg(\"set_ground\", value)"
+],
+[
+664,
+"get_map_button",
+"return Call(\"get_map_button\")"
+],
+[
+666,
+"set_map_button",
+"CallArg(\"set_map_button\", value)"
+],
+[
+672,
+"get_map_clip",
+"return Call(\"get_map_clip\")"
+],
+[
+674,
+"set_map_clip",
+"CallArg(\"set_map_clip\", value)"
+],
+[
+680,
+"get_map_root",
+"return Call(\"get_map_root\")"
+],
+[
+682,
+"set_map_root",
+"CallArg(\"set_map_root\", value)"
+],
+[
+688,
+"get_objects_layer",
+"return Call(\"get_objects_layer\")"
+],
+[
+690,
+"set_objects_layer",
+"CallArg(\"set_objects_layer\", value)"
+],
+[
+696,
+"get_other_center",
+"return Call(\"get_other_center\")"
+],
+[
+698,
+"set_other_center",
+"CallArg(\"set_other_center\", value)"
+],
+[
+704,
+"get_range_edge",
+"return Call(\"get_range_edge\")"
+],
+[
+706,
+"set_range_edge",
+"CallArg(\"set_range_edge\", value)"
+],
+[
+712,
+"get_range_overlay",
+"return Call(\"get_range_overlay\")"
+],
+[
+714,
+"set_range_overlay",
+"CallArg(\"set_range_overlay\", value)"
+],
+[
+720,
+"get_room_mode",
+"return Call(\"get_room_mode\")"
+],
+[
+722,
+"set_room_mode",
+"CallArg(\"set_room_mode\", value)"
+],
+[
+728,
+"get_title_label",
+"return Call(\"get_title_label\")"
+],
+[
+730,
+"set_title_label",
+"CallArg(\"set_title_label\", value)"
+],
+[
+736,
+"get_weather_layer",
+"return Call(\"get_weather_layer\")"
+],
+[
+738,
+"set_weather_layer",
+"CallArg(\"set_weather_layer\", value)"
+],
+[
+744,
+"get_weather_rain",
+"return Call(\"get_weather_rain\")"
+],
+[
+746,
+"set_weather_rain",
+"CallArg(\"set_weather_rain\", value)"
+],
+[
+752,
+"get_weather_typhoon",
+"return Call(\"get_weather_typhoon\")"
+],
+[
+754,
+"set_weather_typhoon",
+"CallArg(\"set_weather_typhoon\", value)"
+],
+[
+808,
+"INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s",
+"print(\"INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s\" % ["
+],
+[
+850,
+"dig_cells",
+"sim.SetupDig(Map.get(\"dig_cells\", []), Callable(sim, \"DayNow\"))"
+],
+[
+923,
+"ENCOUNTER_RULE bump-1114 build=1114b",
+"print(\"ENCOUNTER_RULE bump-1114 build=1114b\")"
+],
+[
+1008,
+"clock_running",
+"\"clock_running\": false,"
+],
+[
+1009,
+"growth_enabled",
+"\"growth_enabled\": mapGrowthEnabled,"
+],
+[
+1011,
+"monster_dynamic_level",
+"\"monster_dynamic_level\": mapDynamicLevel,"
+],
+[
+1016,
+"area_has_tree",
+"\"area_has_tree\": _treePort,"
+],
+[
+1017,
+"wind_liftable",
+"\"wind_liftable\": _liftPort,"
+],
+[
+1054,
+"show_weather_debug",
+"WeatherDebugAllowed = bool(_options.get(\"show_weather_debug\", true))"
+],
+[
+1056,
+"content_mode",
+"_options[\"content_mode\"] = _document.ContentMode"
+],
+[
+1057,
+"fixed_monsters",
+"_options[\"fixed_monsters\"] = _document.FixedMonsters"
+],
+[
+1058,
+"monster_density",
+"_options[\"monster_density\"] = _document.MonsterDensity"
+],
+[
+1060,
+"monster_respawn_days",
+"_options[\"monster_respawn_days\"] = _document.MonsterRespawnDays"
+],
+[
+1061,
+"monster_base",
+"_options[\"monster_base\"] = _document.MonsterBase"
+],
+[
+1062,
+"monster_battle_rounds",
+"_options[\"monster_battle_rounds\"] = _document.MonsterBattleRounds"
+],
+[
+1063,
+"monster_dynamic_level",
+"_options[\"monster_dynamic_level\"] = _document.MonsterDynamicLevel"
+],
+[
+1064,
+"monster_dynamic_spread",
+"_options[\"monster_dynamic_spread\"] = _document.MonsterDynamicSpread"
+],
+[
+1065,
+"monster_level_min",
+"_options[\"monster_level_min\"] = _document.MonsterLevelMin"
+],
+[
+1066,
+"monster_level_max",
+"_options[\"monster_level_max\"] = _document.MonsterLevelMax"
+],
+[
+1067,
+"map_level_cap",
+"_options[\"map_level_cap\"] = _document.MapLevelCap"
+],
+[
+1074,
+"dynamic_level_base",
+"_options[\"dynamic_level_base\"] = _baseLevel"
+],
+[
+1075,
+"growth_enabled",
+"_options[\"growth_enabled\"] = _document.GrowthEnabled"
+],
+[
+1079,
+"mine_per_zone",
+"_options[\"mine_per_zone\"] = _document.MinePerZone"
+],
+[
+1080,
+"mine_spacing",
+"_options[\"mine_spacing\"] = _document.MineSpacing"
+],
+[
+1083,
+"chest_placements",
+"_options[\"chest_placements\"] = mapInteractables.get(\"chests\", [])"
+],
+[
+1085,
+"monster_battle_rounds",
+"MonsterBattleRounds = maxi(0, int(_options.get(\"monster_battle_rounds\", 0)))"
+],
+[
+1135,
+"type_map",
+"_material.set_shader_parameter(\"type_map\", typeTexture)"
+],
+[
+1137,
+"rect_size",
+"_material.set_shader_parameter(\"rect_size\", MapSize)"
+],
+[
+1138,
+"origin_offset",
+"_material.set_shader_parameter(\"origin_offset\", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))"
+],
+[
+1139,
+"half_w",
+"_material.set_shader_parameter(\"half_w\", TILE_W * 0.5)"
+],
+[
+1140,
+"half_h",
+"_material.set_shader_parameter(\"half_h\", TILE_H * 0.5)"
+],
+[
+1141,
+"region_seed",
+"_material.set_shader_parameter(\"region_seed\", float(absi(int(Map.get(\"seed\", 0))) % 997) * 1.37)"
+],
+[
+1177,
+"explored_map",
+"_fogMaterial.set_shader_parameter(\"explored_map\", FogLayer.FogTexture())"
+],
+[
+1215,
+"range_map",
+"_rangeMaterial.set_shader_parameter(\"range_map\", RangeTexture)"
+],
+[
+1218,
+"range_map",
+"_edgeMaterial.set_shader_parameter(\"range_map\", RangeTexture)"
+],
+[
+1219,
+"block_only",
+"_edgeMaterial.set_shader_parameter(\"block_only\", true)"
+],
+[
+1235,
+"rect_size",
+"_material.set_shader_parameter(\"rect_size\", MapSize)"
+],
+[
+1236,
+"origin_offset",
+"_material.set_shader_parameter(\"origin_offset\", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))"
+],
+[
+1237,
+"half_w",
+"_material.set_shader_parameter(\"half_w\", TILE_W * 0.5)"
+],
+[
+1238,
+"half_h",
+"_material.set_shader_parameter(\"half_h\", TILE_H * 0.5)"
+],
+[
+1322,
+"old_cell",
+"OnStoreObjectMoved(_event.get(\"obj\", {}), _event.get(\"old_cell\", Vector2i(-1, -1)),"
+],
+[
+1323,
+"new_cell",
+"_event.get(\"new_cell\", Vector2i(-1, -1)))"
+],
+[
+1386,
+"duration_hours",
+"float(_event.get(\"duration_hours\", 0.0)))"
+],
+[
+1472,
+"objects_total",
+"var _total := maxi(MapH + int(info.get(\"objects_total\", 0)), 1)"
+],
+[
+1473,
+"done_count",
+"return 0.95 + 0.03 * float(int(info.get(\"done_count\", 0))) / float(_total)"
+],
+[
+1480,
+"scan_y",
+"return \"分析水面 %d/%d 行\" % [mini(int(info.get(\"scan_y\", 0)) + 1, MapH), MapH]"
+],
+[
+1484,
+"objects_done",
+"return \"标记障碍 %d/%d\" % [int(info.get(\"objects_done\", 0)),"
+],
+[
+1485,
+"objects_total",
+"int(info.get(\"objects_total\", 0))]"
+],
+[
+1519,
+"get__hero_facing",
+"return Call(\"get__hero_facing\")"
+],
+[
+1521,
+"set__hero_facing",
+"CallArg(\"set__hero_facing\", value)"
+],
+[
+1533,
+"forest_tree",
+"if str(obj.get(\"type\", \"\")) == \"forest_tree\":"
+],
+[
+1662,
+"get_battle_center",
+"Call(\"get_battle_center\").add_child(_node)"
+],
+[
+1849,
+"get_big_map",
+"return Call(\"get_big_map\")"
+],
+[
+1851,
+"set_big_map",
+"CallArg(\"set_big_map\", value)"
+],
+[
+1857,
+"get_bottom_bar",
+"return Call(\"get_bottom_bar\")"
+],
+[
+1859,
+"set_bottom_bar",
+"CallArg(\"set_bottom_bar\", value)"
+],
+[
+1865,
+"get_chat_popup",
+"return Call(\"get_chat_popup\")"
+],
+[
+1867,
+"set_chat_popup",
+"CallArg(\"set_chat_popup\", value)"
+],
+[
+1873,
+"get_debug_panel",
+"return Call(\"get_debug_panel\")"
+],
+[
+1875,
+"set_debug_panel",
+"CallArg(\"set_debug_panel\", value)"
+],
+[
+1881,
+"get_minimap",
+"return Call(\"get_minimap\")"
+],
+[
+1883,
+"set_minimap",
+"CallArg(\"set_minimap\", value)"
+],
+[
+1889,
+"get_settings_button",
+"return Call(\"get_settings_button\")"
+],
+[
+1891,
+"set_settings_button",
+"CallArg(\"set_settings_button\", value)"
+]
+],
+"WorldLogic.gd": [
+[
+5,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+312,
+"click_px",
+"\"click_px\": _clickPx,"
+],
+[
+313,
+"from_px",
+"\"from_px\": _fromPx,"
+],
+[
+314,
+"from_click",
+"\"from_click\": _fromPx.distance_to(_clickPx),"
+],
+[
+315,
+"has_goal",
+"\"has_goal\": _goalOk,"
+],
+[
+317,
+"goal_px",
+"\"goal_px\": _clickPx,"
+],
+[
+319,
+"best_g",
+"\"best_g\": {from: 0.0},"
+],
+[
+323,
+"max_expanded",
+"\"max_expanded\": maxExpanded,"
+],
+[
+347,
+"best_g",
+"var _bestG: Dictionary = state[\"best_g\"]"
+],
+[
+359,
+"goal_px",
+"var _goalPx: Vector2 = state[\"goal_px\"]"
+],
+[
+360,
+"has_goal",
+"var _hasGoal := bool(state[\"has_goal\"])"
+],
+[
+377,
+"max_expanded",
+"var _cap := int(state[\"max_expanded\"])"
+],
+[
+430,
+"has_goal",
+"\"has_goal\": bool(state.get(\"has_goal\", false)),"
+],
+[
+430,
+"has_goal",
+"\"has_goal\": bool(state.get(\"has_goal\", false)),"
+],
+[
+432,
+"path_len",
+"\"path_len\": _path.size(),"
+],
+[
+442,
+"best_g",
+"var _bestG: Dictionary = state[\"best_g\"]"
+],
+[
+446,
+"click_px",
+"var _clickPx: Vector2 = state[\"click_px\"]"
+],
+[
+447,
+"from_click",
+"var _fromClick := float(state[\"from_click\"])"
+],
+[
+746,
+"leg_l_y",
+"\"leg_l_y\": -legLift * maxf(0.0, _swing),"
+],
+[
+747,
+"leg_r_y",
+"\"leg_r_y\": -legLift * maxf(0.0, -_swing),"
+],
+[
+748,
+"body_bob",
+"\"body_bob\": bodyBob * amount * (0.5 - 0.5 * cos(phase * 2.0)),"
+]
+],
+"WorldInput.gd": [],
+"WorldInputView.gd": [
+[
+4,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+14,
+"res://Assets/Scripts/Locomotion/locomotion_model.gd",
+"const LOCOMOTION_MODEL := preload(\"res://Assets/Scripts/Locomotion/locomotion_model.gd\")"
+],
+[
+16,
+"res://Assets/Scripts/Locomotion/hero_controller.gd",
+"const HERO_CONTROLLER := preload(\"res://Assets/Scripts/Locomotion/hero_controller.gd\")"
+],
+[
+18,
+"res://Assets/Scripts/Locomotion/medium_ground.gd",
+"const MEDIUM_GROUND := preload(\"res://Assets/Scripts/Locomotion/medium_ground.gd\")"
+],
+[
+113,
+"c_tile",
+"tile = self.host.get(\"c_tile\", tile)"
+],
+[
+114,
+"c_move_range",
+"moveRange = int(self.host.get(\"c_move_range\", moveRange))"
+],
+[
+115,
+"c_hero_size",
+"HeroSize = self.host.get(\"c_hero_size\", HeroSize)"
+],
+[
+116,
+"c_cam_step",
+"camStep = float(self.host.get(\"c_cam_step\", camStep))"
+],
+[
+117,
+"c_cam_min",
+"camMin = float(self.host.get(\"c_cam_min\", camMin))"
+],
+[
+118,
+"c_cam_max",
+"camMax = float(self.host.get(\"c_cam_max\", camMax))"
+],
+[
+119,
+"c_path_margin",
+"pathMargin = int(self.host.get(\"c_path_margin\", pathMargin))"
+],
+[
+120,
+"c_path_step_us",
+"pathStepUs = int(self.host.get(\"c_path_step_us\", pathStepUs))"
+],
+[
+121,
+"c_touch_grace",
+"touchGrace = int(self.host.get(\"c_touch_grace\", touchGrace))"
+],
+[
+122,
+"c_stick_threshold",
+"stickThreshold = float(self.host.get(\"c_stick_threshold\", stickThreshold))"
+],
+[
+123,
+"c_hero_speed_px",
+"heroSpeedConst = float(self.host.get(\"c_hero_speed_px\", heroSpeedConst))"
+],
+[
+124,
+"c_around_neighbors",
+"aroundNeighbors = self.host.get(\"c_around_neighbors\", aroundNeighbors)"
+],
+[
+125,
+"fn_try_player_move",
+"fnTryPlayerMove = self.host.get(\"fn_try_player_move\", Callable())"
+],
+[
+126,
+"fn_hero_pos",
+"fnHeroPos = self.host.get(\"fn_hero_pos\", Callable())"
+],
+[
+127,
+"fn_clock_minute",
+"fnClockMinute = self.host.get(\"fn_clock_minute\", Callable())"
+],
+[
+128,
+"fn_sync_range_scale",
+"fnSyncRangeScale = self.host.get(\"fn_sync_range_scale\", Callable())"
+],
+[
+129,
+"fn_world_visible",
+"fnWorldVisible = self.host.get(\"fn_world_visible\", Callable())"
+],
+[
+130,
+"fn_hero_ground",
+"fnHeroGround = self.host.get(\"fn_hero_ground\", Callable())"
+],
+[
+162,
+"get__bird_layer",
+"return Call(\"get__bird_layer\")"
+],
+[
+164,
+"set__bird_layer",
+"CallArg(\"set__bird_layer\", value)"
+],
+[
+187,
+"get__disaster_layer",
+"return Call(\"get__disaster_layer\")"
+],
+[
+189,
+"set__disaster_layer",
+"CallArg(\"set__disaster_layer\", value)"
+],
+[
+195,
+"get__fish_layer",
+"return Call(\"get__fish_layer\")"
+],
+[
+197,
+"set__fish_layer",
+"CallArg(\"set__fish_layer\", value)"
+],
+[
+203,
+"get__fog_layer",
+"return Call(\"get__fog_layer\")"
+],
+[
+205,
+"set__fog_layer",
+"CallArg(\"set__fog_layer\", value)"
+],
+[
+215,
+"get__gate_pairs",
+"return Call(\"get__gate_pairs\")"
+],
+[
+217,
+"set__gate_pairs",
+"CallArg(\"set__gate_pairs\", value)"
+],
+[
+231,
+"get__hero_cell",
+"return Call(\"get__hero_cell\")"
+],
+[
+233,
+"set__hero_cell",
+"CallArg(\"set__hero_cell\", value)"
+],
+[
+239,
+"get__hero_controller",
+"return Call(\"get__hero_controller\")"
+],
+[
+241,
+"set__hero_controller",
+"CallArg(\"set__hero_controller\", value)"
+],
+[
+247,
+"get__hero_def",
+"return Call(\"get__hero_def\")"
+],
+[
+249,
+"set__hero_def",
+"CallArg(\"set__hero_def\", value)"
+],
+[
+255,
+"get__hero_facing",
+"return Call(\"get__hero_facing\")"
+],
+[
+257,
+"set__hero_facing",
+"CallArg(\"set__hero_facing\", value)"
+],
+[
+263,
+"get__hero_speed_px",
+"return Call(\"get__hero_speed_px\")"
+],
+[
+265,
+"set__hero_speed_px",
+"CallArg(\"set__hero_speed_px\", value)"
+],
+[
+271,
+"get__hero_stun_until_minute",
+"return Call(\"get__hero_stun_until_minute\")"
+],
+[
+273,
+"set__hero_stun_until_minute",
+"CallArg(\"set__hero_stun_until_minute\", value)"
+],
+[
+283,
+"get__hero_token",
+"return Call(\"get__hero_token\")"
+],
+[
+285,
+"set__hero_token",
+"CallArg(\"set__hero_token\", value)"
+],
+[
+323,
+"get__map_h",
+"return Call(\"get__map_h\")"
+],
+[
+325,
+"set__map_h",
+"CallArg(\"set__map_h\", value)"
+],
+[
+331,
+"get__map_size",
+"return Call(\"get__map_size\")"
+],
+[
+333,
+"set__map_size",
+"CallArg(\"set__map_size\", value)"
+],
+[
+339,
+"get__map_w",
+"return Call(\"get__map_w\")"
+],
+[
+341,
+"set__map_w",
+"CallArg(\"set__map_w\", value)"
+],
+[
+359,
+"get__object_stream",
+"return Call(\"get__object_stream\")"
+],
+[
+361,
+"set__object_stream",
+"CallArg(\"set__object_stream\", value)"
+],
+[
+375,
+"get__pending_encounter_id",
+"return Call(\"get__pending_encounter_id\")"
+],
+[
+377,
+"set__pending_encounter_id",
+"CallArg(\"set__pending_encounter_id\", value)"
+],
+[
+435,
+"get__team_edit_open",
+"return Call(\"get__team_edit_open\")"
+],
+[
+437,
+"set__team_edit_open",
+"CallArg(\"set__team_edit_open\", value)"
+],
+[
+447,
+"get__walk_last_pos",
+"return Call(\"get__walk_last_pos\")"
+],
+[
+449,
+"set__walk_last_pos",
+"CallArg(\"set__walk_last_pos\", value)"
+],
+[
+455,
+"get_ai_panel",
+"return Call(\"get_ai_panel\")"
+],
+[
+457,
+"set_ai_panel",
+"CallArg(\"set_ai_panel\", value)"
+],
+[
+463,
+"get_big_map",
+"return Call(\"get_big_map\")"
+],
+[
+465,
+"set_big_map",
+"CallArg(\"set_big_map\", value)"
+],
+[
+471,
+"get_ground",
+"return Call(\"get_ground\")"
+],
+[
+473,
+"set_ground",
+"CallArg(\"set_ground\", value)"
+],
+[
+479,
+"get_map",
+"return Call(\"get_map\")"
+],
+[
+481,
+"set_map",
+"CallArg(\"set_map\", value)"
+],
+[
+487,
+"get_map_clip",
+"return Call(\"get_map_clip\")"
+],
+[
+489,
+"set_map_clip",
+"CallArg(\"set_map_clip\", value)"
+],
+[
+495,
+"get_map_root",
+"return Call(\"get_map_root\")"
+],
+[
+497,
+"set_map_root",
+"CallArg(\"set_map_root\", value)"
+],
+[
+503,
+"get_range_edge",
+"return Call(\"get_range_edge\")"
+],
+[
+505,
+"set_range_edge",
+"CallArg(\"set_range_edge\", value)"
+],
+[
+511,
+"get_range_overlay",
+"return Call(\"get_range_overlay\")"
+],
+[
+513,
+"set_range_overlay",
+"CallArg(\"set_range_overlay\", value)"
+],
+[
+519,
+"get_room_mode",
+"return Call(\"get_room_mode\")"
+],
+[
+521,
+"set_room_mode",
+"CallArg(\"set_room_mode\", value)"
+],
+[
+527,
+"get_virtual_joystick",
+"return Call(\"get_virtual_joystick\")"
+],
+[
+529,
+"set_virtual_joystick",
+"CallArg(\"set_virtual_joystick\", value)"
+],
+[
+535,
+"get_weather_layer",
+"return Call(\"get_weather_layer\")"
+],
+[
+537,
+"set_weather_layer",
+"CallArg(\"set_weather_layer\", value)"
+],
+[
+616,
+"CLICK_IGNORED_STUN remain=%d now=%d until=%d",
+"print(\"CLICK_IGNORED_STUN remain=%d now=%d until=%d\" % ["
+],
+[
+642,
+"walk_to",
+"var _walkTo: Vector2i = _action.get(\"walk_to\", _cell)"
+],
+[
+825,
+"no_path",
+"return \"no_path\""
+],
+[
+830,
+"was_moving",
+"\"window\": _window, \"was_moving\": _wasMoving,"
+],
+[
+831,
+"require_walkable",
+"\"require_walkable\": requireWalkable, \"max_expanded\": maxExpanded,"
+],
+[
+831,
+"max_expanded",
+"\"require_walkable\": requireWalkable, \"max_expanded\": maxExpanded,"
+],
+[
+834,
+"step_budget_us",
+"_cmd[\"step_budget_us\"] = stepBudgetUs"
+],
+[
+836,
+"sync_budget_us",
+"_cmd[\"sync_budget_us\"] = syncBudgetUs"
+],
+[
+1059,
+"by_mode",
+"var _byMode: Dictionary = _model[\"by_mode\"]"
+],
+[
+1181,
+"hero_click",
+"battleMod.RequestMonsterBattle(_monster, \"hero_click\")"
+],
+[
+1638,
+"walk_to",
+"fnTryPlayerMove.call(_action.get(\"walk_to\", cell))"
+],
+[
+1861,
+"line_width",
+"_material.set_shader_parameter(\"line_width\", _width)"
+],
+[
+1864,
+"line_width",
+"_edgeMaterial.set_shader_parameter(\"line_width\", _width)"
+]
+],
+"WorldHeroView.gd": [
+[
+5,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+14,
+"res://Assets/Resources/Shaders/hero_outline.gdshader",
+"const HERO_GLOW_SHADER := preload(\"res://Assets/Resources/Shaders/hero_outline.gdshader\")"
+],
+[
+76,
+"get_controlled_id",
+"return Call(\"get_controlled_id\")"
+],
+[
+78,
+"set_controlled_id",
+"CallArg(\"set_controlled_id\", value)"
+],
+[
+200,
+"get__object_stream",
+"return Call(\"get__object_stream\")"
+],
+[
+202,
+"set__object_stream",
+"CallArg(\"set__object_stream\", value)"
+],
+[
+208,
+"get_objects_layer",
+"return Call(\"get_objects_layer\")"
+],
+[
+210,
+"set_objects_layer",
+"CallArg(\"set_objects_layer\", value)"
+],
+[
+216,
+"get_map_root",
+"return Call(\"get_map_root\")"
+],
+[
+218,
+"set_map_root",
+"CallArg(\"set_map_root\", value)"
+],
+[
+267,
+"alpha_at",
+"return float(Callv(\"alpha_at\", [texture, drawn, local], 0.0))"
+],
+[
+272,
+"fit_texture",
+"var _rect: Variant = Callv(\"fit_texture\", [controlSize, texture, offset])"
+],
+[
+278,
+"hero_pos",
+"var _pos: Variant = CallArg(\"hero_pos\", cell)"
+],
+[
+284,
+"init_controlled_id",
+"CallArg(\"init_controlled_id\", roster)"
+],
+[
+289,
+"resort_sprites",
+"Call(\"resort_sprites\")"
+],
+[
+294,
+"setup_locomotion",
+"Call(\"setup_locomotion\")"
+],
+[
+299,
+"update_hero_label",
+"Call(\"update_hero_label\")"
+],
+[
+304,
+"update_minimap",
+"Call(\"update_minimap\")"
+],
+[
+309,
+"update_occlusion",
+"Call(\"update_occlusion\")"
+],
+[
+314,
+"world_roster",
+"var _roster: Variant = Call(\"world_roster\")"
+],
+[
+359,
+"leg_l_y",
+"heroLegL.position = heroLayerOrigin + Vector2(0.0, float(_pose[\"leg_l_y\"]))"
+],
+[
+360,
+"leg_r_y",
+"heroLegR.position = heroLayerOrigin + Vector2(0.0, float(_pose[\"leg_r_y\"]))"
+],
+[
+361,
+"body_bob",
+"heroUpper.position = heroLayerOrigin + Vector2(0.0, float(_pose[\"body_bob\"]))"
+],
+[
+512,
+"_leg_l.webp",
+"var _legL := Kernel.Assets.LoadTexture(HERO_RIG_DIR + _base + \"_leg_l.webp\")"
+],
+[
+513,
+"_leg_r.webp",
+"var _legR := Kernel.Assets.LoadTexture(HERO_RIG_DIR + _base + \"_leg_r.webp\")"
+],
+[
+516,
+"leg_l",
+"var _rig := {\"upper\": _upper, \"leg_l\": _legL, \"leg_r\": _legR}"
+],
+[
+516,
+"leg_r",
+"var _rig := {\"upper\": _upper, \"leg_l\": _legL, \"leg_r\": _legR}"
+],
+[
+522,
+"_fish_pose.webp",
+"var _fishPose := Kernel.Assets.LoadTexture(HERO_RIG_DIR + _base + \"_fish_pose.webp\")"
+],
+[
+524,
+"fish_pose",
+"_rig[\"fish_pose\"] = _fishPose"
+],
+[
+549,
+"leg_l",
+"var _legL := MakeHeroLayer(rig[\"leg_l\"], _pos, _size)"
+],
+[
+550,
+"leg_r",
+"var _legR := MakeHeroLayer(rig[\"leg_r\"], _pos, _size)"
+],
+[
+576,
+"fish_pose",
+"if rig.has(\"fish_pose\"):"
+],
+[
+577,
+"fish_pose",
+"var _pose := MakeHeroLayer(rig[\"fish_pose\"], _pos, _size)"
+],
+[
+631,
+"step_uv",
+"_material.set_shader_parameter(\"step_uv\", Vector2(HERO_GLOW_WIDTH, HERO_GLOW_WIDTH) / size)"
+],
+[
+824,
+"cell_center_world",
+"var _world := Callv(\"cell_center_world\", [fishingTarget], Vector2.ZERO)"
+],
+[
+964,
+"switch_control",
+"CallArg(\"switch_control\", _target)"
+],
+[
+966,
+"refresh_followers",
+"Call(\"refresh_followers\")"
+],
+[
+967,
+"refresh_team_slot_bar",
+"Call(\"refresh_team_slot_bar\")"
+],
+[
+968,
+"refresh_hero_speed",
+"Call(\"refresh_hero_speed\")"
+]
+],
+"WorldHudBridge.gd": [
+[
+5,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+8,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+63,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+169,
+"get__fog_layer",
+"return Call(\"get__fog_layer\")"
+],
+[
+171,
+"set__fog_layer",
+"CallArg(\"set__fog_layer\", value)"
+],
+[
+189,
+"get__hero_cell",
+"return Call(\"get__hero_cell\")"
+],
+[
+191,
+"set__hero_cell",
+"CallArg(\"set__hero_cell\", value)"
+],
+[
+197,
+"get__hero_name",
+"return Call(\"get__hero_name\")"
+],
+[
+199,
+"set__hero_name",
+"CallArg(\"set__hero_name\", value)"
+],
+[
+205,
+"get__hero_token",
+"return Call(\"get__hero_token\")"
+],
+[
+207,
+"set__hero_token",
+"CallArg(\"set__hero_token\", value)"
+],
+[
+257,
+"get__map_h",
+"return Call(\"get__map_h\")"
+],
+[
+259,
+"set__map_h",
+"CallArg(\"set__map_h\", value)"
+],
+[
+265,
+"get__map_w",
+"return Call(\"get__map_w\")"
+],
+[
+267,
+"set__map_w",
+"CallArg(\"set__map_w\", value)"
+],
+[
+273,
+"get__npc_units",
+"return Call(\"get__npc_units\")"
+],
+[
+275,
+"set__npc_units",
+"CallArg(\"set__npc_units\", value)"
+],
+[
+281,
+"get__object_store",
+"return Call(\"get__object_store\")"
+],
+[
+283,
+"set__object_store",
+"CallArg(\"set__object_store\", value)"
+],
+[
+289,
+"get__object_stream",
+"return Call(\"get__object_stream\")"
+],
+[
+291,
+"set__object_stream",
+"CallArg(\"set__object_stream\", value)"
+],
+[
+297,
+"get__objects_by_cell",
+"return Call(\"get__objects_by_cell\")"
+],
+[
+299,
+"set__objects_by_cell",
+"CallArg(\"set__objects_by_cell\", value)"
+],
+[
+373,
+"get_map",
+"return Call(\"get_map\")"
+],
+[
+375,
+"set_map",
+"CallArg(\"set_map\", value)"
+],
+[
+437,
+"get_ui_center",
+"return Call(\"get_ui_center\")"
+],
+[
+439,
+"set_ui_center",
+"CallArg(\"set_ui_center\", value)"
+],
+[
+451,
+"fn_add_child",
+"CallArg(\"fn_add_child\", LoadingUI)"
+],
+[
+501,
+"fn_dig_ground",
+"DigButton.pressed.connect(func() -> void: Call(\"fn_dig_ground\"))"
+],
+[
+504,
+"fn_stick_direction",
+"func(direction: Vector2) -> void: CallArg(\"fn_stick_direction\", direction))"
+],
+[
+635,
+"fn_effective_move_mode",
+"if Call(\"fn_effective_move_mode\") == ConstDefine.MOVE_MODE_DIRECT:"
+],
+[
+794,
+"fn_hero_ground",
+"FogLayer.UpdateMinimapAt(WORLD_LOGIC.CellAtFloat(Call(\"fn_hero_ground\"), MapH, TILE))"
+],
+[
+811,
+"fn_cancel_path_job",
+"Call(\"fn_cancel_path_job\")"
+],
+[
+827,
+"fn_free_camera_center",
+"var _centered: bool = bool(CallArg(\"fn_free_camera_center\", cell))"
+],
+[
+829,
+"fn_big_map_path_to",
+"var _started: bool = bool(CallArg(\"fn_big_map_path_to\", cell))"
+],
+[
+830,
+"BIGMAP_PICK cell=(%d,%d) path=%s",
+"print(\"BIGMAP_PICK cell=(%d,%d) path=%s\" % [cell.x, cell.y, str(_started)])"
+],
+[
+852,
+"fn_reveal_all_fog",
+"Call(\"fn_reveal_all_fog\")"
+],
+[
+856,
+"fn_fish_report",
+"PushChat(str(Call(\"fn_fish_report\")))"
+],
+[
+859,
+"fn_toggle_free_camera",
+"var _on: bool = bool(Call(\"fn_toggle_free_camera\"))"
+],
+[
+877,
+"fn_teleport_hero",
+"CallArg(\"fn_teleport_hero\", _cell)"
+]
+],
+"WorldEnvBridge.gd": [
+[
+5,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+8,
+"shadowed_global_identifier",
+"@warning_ignore(\"shadowed_global_identifier\")"
+],
+[
+143,
+"push_event",
+"CallArg(\"push_event\", text)"
+],
+[
+226,
+"hero_ground_point",
+"var _ground: Vector2 = Call(\"hero_ground_point\", Vector2.ZERO)"
+],
+[
+227,
+"hero_facing",
+"var _facing := int(Call(\"hero_facing\", -1))"
+],
+[
+250,
+"cancel_path_job",
+"Call(\"cancel_path_job\")"
+],
+[
+353,
+"push_event",
+"CallArg(\"push_event\", \"测试：一只鸟飞进来了\" if _error.is_empty() else \"测试：\" + _error)"
+],
+[
+389,
+"volume_db",
+"\"volume_db\": _volumeDb,"
+],
+[
+392,
+"unit_size",
+"\"unit_size\": 1.0,               # 中心满音量"
+],
+[
+393,
+"max_distance",
+"\"max_distance\": _radius,         # 走到雨区边缘 → 最轻"
+],
+[
+394,
+"falloff_db",
+"\"falloff_db\": 18.0,"
+],
+[
+414,
+"hero_token",
+"if bool(Call(\"moving\", false)) and Call(\"hero_token\", null) != null:"
+],
+[
+416,
+"hero_ground_point",
+"var _live := WORLD_LOGIC.CellAt(Call(\"hero_ground_point\", Vector2.ZERO),"
+],
+[
+427,
+"objects_by_cell",
+"var _byCell: Dictionary = Call(\"objects_by_cell\", {})"
+],
+[
+442,
+"hero_stun_until",
+"if int(Call(\"hero_stun_until\", 0)) > 0:"
+],
+[
+443,
+"set_hero_stun_until",
+"CallArg(\"set_hero_stun_until\", until)"
+],
+[
+445,
+"set_hero_stun_until",
+"CallArg(\"set_hero_stun_until\", until)"
+],
+[
+449,
+"apply_hero_cell",
+"CallArg(\"apply_hero_cell\", liveCell)"
+],
+[
+450,
+"set_hint",
+"CallArg(\"set_hint\", \"雷击定身 · %d 游戏分钟\" % LIGHTNING_STUN_GAME_MINUTES)"
+],
+[
+451,
+"HERO_STUN until=%d now=%d cell=%s",
+"print(\"HERO_STUN until=%d now=%d cell=%s\" % [until, ClockGameMinute(), str(liveCell)])"
+],
+[
+452,
+"cancel_path_job",
+"Call(\"cancel_path_job\")"
+],
+[
+453,
+"hero_token",
+"var _token = Call(\"hero_token\", null)"
+],
+[
+455,
+"set_hero_stun_tint",
+"CallArg(\"set_hero_stun_tint\", _token.modulate)"
+],
+[
+458,
+"hero_controller",
+"var _controller = Call(\"hero_controller\", null)"
+],
+[
+462,
+"set_direct_walking",
+"CallArg(\"set_direct_walking\", false)"
+],
+[
+463,
+"set_free_blocked",
+"CallArg(\"set_free_blocked\", false)"
+],
+[
+464,
+"cancel_floating_stick",
+"Call(\"cancel_floating_stick\")"
+],
+[
+466,
+"set_moving",
+"CallArg(\"set_moving\", false)"
+],
+[
+473,
+"hero_stun_until",
+"var _until := int(Call(\"hero_stun_until\", 0))"
+],
+[
+489,
+"set_hero_stun_until",
+"CallArg(\"set_hero_stun_until\", 0)"
+],
+[
+490,
+"set_hint",
+"CallArg(\"set_hint\", \"定身结束\")"
+],
+[
+491,
+"hero_token",
+"var _token = Call(\"hero_token\", null)"
+],
+[
+493,
+"hero_stun_tint",
+"_token.modulate = Call(\"hero_stun_tint\", Color.WHITE)"
+],
+[
+494,
+"hero_controller",
+"var _controller = Call(\"hero_controller\", null)"
+],
+[
+501,
+"hero_stun_until",
+"if cell == HeroCell() and int(Call(\"hero_stun_until\", 0)) > 0:"
+],
+[
+521,
+"map_w",
+"return int(Call(\"map_w\", 0))"
+],
+[
+526,
+"map_h",
+"return int(Call(\"map_h\", 0))"
+],
+[
+554,
+"hero_pos",
+"var _heroPos: Vector2 = CallArg(\"hero_pos\", cell, Vector2.ZERO)"
+]
+],
+"WorldEventRuntime.gd": [
+[
+106,
+"pick_weather",
+"_resolved = {\"pick_weather\": ports}"
+],
+[
+108,
+"pick_disaster",
+"_resolved[\"pick_disaster\"] = legacyPickDisaster"
+],
+[
+110,
+"trigger_disaster",
+"_resolved[\"trigger_disaster\"] = legacyTrigger"
+],
+[
+111,
+"pick_weather",
+"pickWeather = _resolved.get(\"pick_weather\", Callable())"
+],
+[
+112,
+"pick_disaster",
+"pickDisaster = _resolved.get(\"pick_disaster\", Callable())"
+],
+[
+113,
+"trigger_disaster",
+"triggerDisaster = _resolved.get(\"trigger_disaster\", Callable())"
+],
+[
+114,
+"hour_seconds",
+"hourSecondsCall = _resolved.get(\"hour_seconds\", Callable())"
+],
+[
+120,
+"default_seed",
+"rng.seed = int(self.config.get(\"seed\", int(_resolved.get(\"default_seed\", 12345))))"
+],
+[
+123,
+"skip_build",
+"if not bool(_resolved.get(\"skip_build\", false)):"
+],
+[
+161,
+"random_params",
+"var _params: Dictionary = config.get(\"random_params\", {})"
+],
+[
+162,
+"disaster_pool",
+"var _pool: Array = _params.get(\"disaster_pool\", [])"
+],
+[
+173,
+"interval_hours",
+"var _intervalHours := float(_entry.get(\"interval_hours\", 0.0))"
+],
+[
+174,
+"interval_minutes",
+"var _minutes := int(_entry.get(\"interval_minutes\", 0))"
+],
+[
+178,
+"interval_days",
+"_intervalHours = float(_entry.get(\"interval_days\", 0)) * 24.0"
+],
+[
+189,
+"interval_hours",
+"\"interval_hours\": _intervalHours,"
+],
+[
+191,
+"next_hour",
+"\"next_hour\": baseHour + _first,"
+],
+[
+199,
+"random_params",
+"var _params: Dictionary = config.get(\"random_params\", {})"
+],
+[
+200,
+"weather_pool",
+"var _pool: Array = _params.get(\"weather_pool\", [])"
+],
+[
+209,
+"interval_minutes",
+"var _minutes := int(_entry.get(\"interval_minutes\", 0))"
+],
+[
+215,
+"duration_hours",
+"var _duration := float(_entry.get(\"duration_hours\", 0))"
+],
+[
+225,
+"interval_hours",
+"\"interval_hours\": _intervalHours,"
+],
+[
+226,
+"duration_hours",
+"\"duration_hours\": _duration,"
+],
+[
+228,
+"next_hour",
+"\"next_hour\": baseHour + _first,"
+],
+[
+236,
+"weather_sets",
+"for _raw in config.get(\"weather_sets\", []):"
+],
+[
+256,
+"repeat_days",
+"\"repeat_days\": maxi(1, int(_cfg.get(\"repeat_days\", 7))),"
+],
+[
+256,
+"repeat_days",
+"\"repeat_days\": maxi(1, int(_cfg.get(\"repeat_days\", 7))),"
+],
+[
+257,
+"duration_hours",
+"\"duration_hours\": float(_cfg.get(\"duration_hours\", 6)),"
+],
+[
+257,
+"duration_hours",
+"\"duration_hours\": float(_cfg.get(\"duration_hours\", 6)),"
+],
+[
+260,
+"base_day",
+"\"base_day\": 0,"
+],
+[
+261,
+"next_hour",
+"\"next_hour\": 0.0,"
+],
+[
+264,
+"next_hour",
+"_entry[\"next_hour\"] = float(int(_days[0])) * 24.0"
+],
+[
+268,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"repeat_days\"]) * 24.0"
+],
+[
+268,
+"repeat_days",
+"_entry[\"next_hour\"] = float(_entry[\"repeat_days\"]) * 24.0"
+],
+[
+291,
+"next_hour",
+"if hour < float(_entry[\"next_hour\"]):"
+],
+[
+300,
+"base_day",
+"_entry[\"base_day\"] = int(_days[_days.size() - 1])"
+],
+[
+301,
+"next_hour",
+"_entry[\"next_hour\"] = float(int(_entry[\"base_day\"])"
+],
+[
+301,
+"base_day",
+"_entry[\"next_hour\"] = float(int(_entry[\"base_day\"])"
+],
+[
+304,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) \\"
+],
+[
+304,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) \\"
+],
+[
+305,
+"repeat_days",
+"+ float(_entry[\"repeat_days\"]) * 24.0"
+],
+[
+317,
+"duration_hours",
+"float(entry[\"duration_hours\"]), hour)"
+],
+[
+331,
+"next_hour",
+"if hour < float(_entry[\"next_hour\"]):"
+],
+[
+335,
+"duration_hours",
+"var _duration := float(_entry[\"duration_hours\"])"
+],
+[
+338,
+"interval_hours",
+"_duration = minf(_duration, float(_entry[\"interval_hours\"]) * 0.5)"
+],
+[
+341,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+341,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+341,
+"interval_hours",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+429,
+"random_params",
+"var _params: Dictionary = config.get(\"random_params\", {})"
+],
+[
+453,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + hour"
+],
+[
+453,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + hour"
+],
+[
+456,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + hour"
+],
+[
+456,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + hour"
+],
+[
+462,
+"next_hour",
+"_earliest = minf(_earliest, float((_raw as Dictionary)[\"next_hour\"]))"
+],
+[
+464,
+"next_hour",
+"_earliest = minf(_earliest, float((_raw as Dictionary)[\"next_hour\"]))"
+],
+[
+470,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) - _pull"
+],
+[
+470,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) - _pull"
+],
+[
+473,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) - _pull"
+],
+[
+473,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) - _pull"
+],
+[
+509,
+"next_hour",
+"if hour >= float(_entry[\"next_hour\"]):"
+],
+[
+511,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+511,
+"next_hour",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+511,
+"interval_hours",
+"_entry[\"next_hour\"] = float(_entry[\"next_hour\"]) + float(_entry[\"interval_hours\"])"
+],
+[
+515,
+"full_random",
+"if mode == \"full_random\" and hour >= roundEnd:"
+],
+[
+559,
+"random_params",
+"var _params: Dictionary = config.get(\"random_params\", {})"
+],
+[
+562,
+"duration_hours",
+"var _hours := float(_entry.get(\"duration_hours\", 0.0))"
+],
+[
+571,
+"now_hour",
+"\"now_hour\": NowHour,"
+],
+[
+572,
+"timeline_index",
+"\"timeline_index\": timelineIndex,"
+],
+[
+573,
+"cycle_base",
+"\"cycle_base\": cycleBase,"
+],
+[
+575,
+"weather_periods",
+"\"weather_periods\": weatherPeriods.duplicate(true),"
+],
+[
+576,
+"weather_sets",
+"\"weather_sets\": weatherSets.duplicate(true),"
+],
+[
+579,
+"round_end",
+"\"round_end\": roundEnd,"
+],
+[
+580,
+"rebase_hour",
+"\"rebase_hour\": rebaseHour,"
+],
+[
+588,
+"now_hour",
+"if doc.has(\"now_hour\"):"
+],
+[
+589,
+"now_hour",
+"NowHour = float(doc.get(\"now_hour\", 0.0))"
+],
+[
+590,
+"timeline_index",
+"if doc.has(\"timeline_index\"):"
+],
+[
+591,
+"timeline_index",
+"timelineIndex = int(doc.get(\"timeline_index\", 0))"
+],
+[
+592,
+"cycle_base",
+"if doc.has(\"cycle_base\"):"
+],
+[
+593,
+"cycle_base",
+"cycleBase = int(doc.get(\"cycle_base\", 0))"
+],
+[
+596,
+"weather_periods",
+"if doc.has(\"weather_periods\"):"
+],
+[
+597,
+"weather_periods",
+"weatherPeriods = DocArray(doc.get(\"weather_periods\", []))"
+],
+[
+598,
+"weather_sets",
+"if doc.has(\"weather_sets\"):"
+],
+[
+599,
+"weather_sets",
+"weatherSets = DocArray(doc.get(\"weather_sets\", []))"
+],
+[
+604,
+"round_end",
+"if doc.has(\"round_end\"):"
+],
+[
+605,
+"round_end",
+"roundEnd = float(doc.get(\"round_end\", 0.0))"
+],
+[
+606,
+"rebase_hour",
+"if doc.has(\"rebase_hour\"):"
+],
+[
+607,
+"rebase_hour",
+"rebaseHour = float(doc.get(\"rebase_hour\", -1.0))"
+]
+]
+}

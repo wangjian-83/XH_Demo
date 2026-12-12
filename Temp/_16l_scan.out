@@ -1,0 +1,1488 @@
+
+### Addons/AiGraph/ai_graph_panel.gd  (1485)
+     37 [member_underscore         ] _graph                       | var _graph: GraphEdit = null
+     39 [member_underscore         ] _tree_picker                 | var _tree_picker: OptionButton = null
+     40 [member_underscore         ] _tree_label                  | var _tree_label: Label = null
+     42 [member_underscore         ] _picker_kind                 | var _picker_kind := ""
+     43 [member_underscore         ] _add_type_picker             | var _add_type_picker: OptionButton = null
+     44 [member_underscore         ] _node_type_picker            | var _node_type_picker: OptionButton = null
+     46 [member_underscore         ] _type_desc_label             | var _type_desc_label: Label = null
+     48 [member_underscore         ] _node_picker                 | var _node_picker: Button = null
+     49 [member_underscore         ] _node_panel                  | var _node_panel: PopupPanel = null
+     50 [member_underscore         ] _node_filter                 | var _node_filter: LineEdit = null
+     51 [member_underscore         ] _node_list                   | var _node_list: ItemList = null
+     53 [member_underscore         ] _structure_box               | var _structure_box: VBoxContainer = null
+     54 [member_underscore         ] _display_name_edit           | var _display_name_edit: LineEdit = null
+     55 [member_underscore         ] _status                      | var _status: Label = null
+     56 [member_underscore         ] _message                     | var _message: AcceptDialog = null
+     58 [member_underscore         ] _kind                        | var _kind := ""
+     60 [member_underscore         ] _unit                        | var _unit := ""
+     62 [member_underscore         ] _dirty                       | var _dirty := false
+     63 [member_underscore         ] _tree_id                     | var _tree_id := ""
+     65 [member_underscore         ] _tree_id_auto                | var _tree_id_auto := false
+     66 [member_underscore         ] _display_name                | var _display_name := ""
+     67 [member_underscore         ] _file_path                   | var _file_path := ""
+     68 [member_underscore         ] _nodes                       | var _nodes: Dictionary = {}
+     69 [member_underscore         ] _edges                       | var _edges: Array = []
+     70 [member_underscore         ] _selected_id                 | var _selected_id := ""
+     72 [member_underscore         ] _selected_ref                | var _selected_ref := ""
+     74 [member_underscore         ] _path_window                 | var _path_window: Window = null
+     76 [member_underscore         ] _path_window_node_id         | var _path_window_node_id := ""
+     78 [member_underscore         ] _path_button                 | var _path_button: Button = null
+     79 [member_underscore         ] _tidy_button                 | var _tidy_button: Button = null
+     81 [member_underscore         ] _bt_manual_layout            | var _bt_manual_layout := false
+     82 [member_underscore         ] _applying_bt_layout          | var _applying_bt_layout := false
+     85 [member_underscore         ] _bt_card_sizes               | var _bt_card_sizes: Dictionary = {}
+     86 [member_underscore         ] _measure_seq                 | var _measure_seq := 0
+     89 [member_underscore         ] _drag_active                 | var _drag_active := false
+     90 [member_underscore         ] _drag_syncing                | var _drag_syncing := false
+     91 [member_underscore         ] _last_offsets                | var _last_offsets: Dictionary = {}
+     93 [member_underscore         ] _drag_multi                  | var _drag_multi: Dictionary = {}
+     95 [member_underscore         ] _schema                      | var _schema: Dictionary = {}
+     96 [member_underscore         ] _check_entries               | var _check_entries: Array = []
+     98 [member_underscore         ] _business_entries            | var _business_entries: Array = []
+     99 [member_underscore         ] _business_ids                | var _business_ids: Dictionary = {}
+    100 [member_underscore         ] _check_ids                   | var _check_ids: Array = []
+    101 [member_underscore         ] _check_labels                | var _check_labels: Dictionary = {}
+    102 [member_underscore         ] _action_entries              | var _action_entries: Array = []
+    103 [member_underscore         ] _action_ids                  | var _action_ids: Array = []
+    104 [member_underscore         ] _kind_labels                 | var _kind_labels: Dictionary = {}
+    105 [member_underscore         ] _node_type_entries           | var _node_type_entries: Dictionary = {}
+    106 [member_underscore         ] _type_labels                 | var _type_labels: Dictionary = {}
+    107 [member_underscore         ] _node_fields                 | var _node_fields: Dictionary = {}
+    108 [member_underscore         ] _emotion_events              | var _emotion_events: Dictionary = {}
+    109 [member_underscore         ] _emotion_names               | var _emotion_names: Dictionary = {}
+    111 [member_underscore         ] _skill_tag_labels            | var _skill_tag_labels: Dictionary = {}
+    112 [member_underscore         ] _bb_value_sources            | var _bb_value_sources: Dictionary = {}
+    113 [member_underscore         ] _bb_types                    | var _bb_types: Array = []
+    114 [member_underscore         ] _system_keys                 | var _system_keys: Array = []
+    115 [member_underscore         ] _known_key_names             | var _known_key_names: Dictionary = {}
+    117 [member_underscore         ] _data_cache                  | var _data_cache: Dictionary = {}
+    119 [member_underscore         ] _tree_meta                   | var _tree_meta: Dictionary = {}
+    120 [member_underscore         ] _tree_meta_dir               | var _tree_meta_dir := ""
+    122 [member_underscore         ] _blackboard                  | var _blackboard: Array = []
+    124 [member_underscore         ] _params_box                  | var _params_box: VBoxContainer = null
+    126 [member_underscore         ] _bt_action_picker            | var _bt_action_picker: OptionButton = null
+    127 [member_underscore         ] _when_picker                 | var _when_picker: OptionButton = null
+    128 [member_underscore         ] _graph_picker                | var _graph_picker: OptionButton = null
+    130 [member_underscore         ] _structured_syncing          | var _structured_syncing := false
+    132 [member_underscore         ] _new_button                  | var _new_button: Button = null
+    133 [member_underscore         ] _confirm_open_graph          | var _confirm_open_graph: ConfirmationDialog = null
+    134 [member_underscore         ] _name_to_id                  | var _name_to_id: Dictionary = {}
+    135 [member_underscore         ] _id_to_name                  | var _id_to_name: Dictionary = {}
+    136 [member_underscore         ] _type_values                 | var _type_values: Array = []
+    137 [member_underscore         ] _add_type_values             | var _add_type_values: Array = []
+    138 [member_underscore         ] _import_issues               | var _import_issues: Array = []
+    139 [member_underscore         ] _layout_row                  | var _layout_row := 0
+    140 [member_underscore         ] _suppress_picker             | var _suppress_picker := false
+    141 [member_snake              ] ai_dir                       | var ai_dir := AI_DIR
+    142 [member_underscore         ] _split                       | var _split: HSplitContainer = null
+    143 [member_underscore         ] _split_ratio                 | var _split_ratio := 0.66
+    145 [member_underscore         ] _unit_picker                 | var _unit_picker: OptionButton = null
+    146 [member_underscore         ] _usage_label                 | var _usage_label: Label = null
+    147 [member_underscore         ] _unit_types                  | var _unit_types: Array = []
+    148 [member_underscore         ] _unit_labels                 | var _unit_labels: Dictionary = {}
+    150 [member_underscore         ] _common_action_fields        | var _common_action_fields: Dictionary = {}
+    152 [member_underscore         ] _form_action_ids             | var _form_action_ids: Array = []
+    153 [member_underscore         ] _form_check_ids              | var _form_check_ids: Array = []
+    158 [member_underscore         ] _cond_active                 | var _cond_active := false
+    159 [member_underscore         ] _cond_owner                  | var _cond_owner := ""
+    160 [member_underscore         ] _cond_node_type              | var _cond_node_type := ""
+    161 [member_underscore         ] _cond_root                   | var _cond_root: Dictionary = {}
+    162 [member_underscore         ] _cond_path                   | var _cond_path: Array = []
+    163 [member_underscore         ] _cond_writer                 | var _cond_writer: Callable = Callable()
+    164 [member_underscore         ] _cond_entry_index            | var _cond_entry_index := -1
+    166 [member_underscore         ] _tabs                        | var _tabs: TabContainer = null
+    168 [member_underscore         ] _graph_page                  | var _graph_page: VBoxContainer = null
+    170 [member_underscore         ] _bb_page                     | var _bb_page: VBoxContainer = null
+    171 [member_underscore         ] _bb_list                     | var _bb_list: VBoxContainer = null
+    173 [member_underscore         ] _bb_dialog                   | var _bb_dialog: ConfirmationDialog = null
+    175 [member_underscore         ] _bb_pending_key              | var _bb_pending_key := ""
+    176 [member_underscore         ] _bb_name_edit                | var _bb_name_edit: LineEdit = null
+    177 [member_underscore         ] _bb_type_picker              | var _bb_type_picker: OptionButton = null
+    178 [member_underscore         ] _bb_default_box              | var _bb_default_box: HBoxContainer = null
+    179 [member_underscore         ] _bb_edit_index               | var _bb_edit_index := -1
+    181 [member_underscore         ] _emotion_panel               | var _emotion_panel: Control = null
+    183 [member_underscore         ] _settings_panel              | var _settings_panel: Control = null
+    199 [local_snake_noprefix      ] key_event                    | var key_event: InputEventKey = event
+    213 [method                    ] _ensure_schema               | func _ensure_schema() -> void:
+    219 [local_noprefix            ] parser                       | var parser := JSON.new()
+    236 [for_noprefix              ] entry                        | for entry in _unit_types:
+    239 [for_noprefix              ] entry                        | for entry in _check_entries:
+    242 [local_noprefix            ] check                        | var check: Dictionary = entry
+    243 [local_noprefix            ] id                           | var id := str(check.get("", ""))
+    248 [for_noprefix              ] entry                        | for entry in _action_entries:
+    251 [local_noprefix            ] action                       | var action: Dictionary = entry
+    252 [local_noprefix            ] id                           | var id := str(action.get("", ""))
+    258 [local_snake_noprefix      ] cast_entry                   | var cast_entry := _schema_action("")
+    259 [for_noprefix              ] field                        | for field in _as_array(cast_entry.get("", [])):
+    261 [for_noprefix              ] option                       | for option in _as_array((field as Dictionary).get("", [])):
+    264 [for_snake_noprefix        ] type_key                     | for type_key in _node_type_entries.keys():
+    265 [local_noprefix            ] entries                      | var entries: Array = _as_array(_node_type_entries[type_key])
+    266 [for_noprefix              ] entry                        | for entry in entries:
+    268 [local_snake_noprefix      ] type_id                      | var type_id := str(entry.get("", ""))
+    275 [method                    ] _load_business_conditions    | func _load_business_conditions() -> void:
+    280 [local_noprefix            ] parser                       | var parser := JSON.new()
+    284 [for_noprefix              ] entry                        | for entry in _as_array((parser.data as Dictionary).get("", [])):
+    287 [local_noprefix            ] node                         | var node: Dictionary = entry
+    288 [local_noprefix            ] id                           | var id := str(node.get("", ""))
+    296 [local_snake_noprefix      ] type_entries                 | var type_entries: Array = _node_type_entries.get("", [])
+    307 [method                    ] _schema_check                | func _schema_check(check_id: String) -> Dictionary:
+    307 [param_snake               ] check_id                     | func _schema_check(check_id: String) -> Dictionary:
+    308 [for_noprefix              ] entry                        | for entry in _check_entries:
+    312 [for_noprefix              ] entry                        | for entry in _business_entries:
+    318 [method                    ] _schema_action               | func _schema_action(action_id: String) -> Dictionary:
+    318 [param_snake               ] action_id                    | func _schema_action(action_id: String) -> Dictionary:
+    319 [for_noprefix              ] entry                        | for entry in _action_entries:
+    325 [method                    ] _schema_types                | func _schema_types(kind: String) -> Array:
+    329 [method                    ] _type_label                  | func _type_label(type_name: String) -> String:
+    329 [param_snake               ] type_name                    | func _type_label(type_name: String) -> String:
+    334 [method                    ] _type_desc                   | func _type_desc(type_name: String) -> String:
+    334 [param_snake               ] type_name                    | func _type_desc(type_name: String) -> String:
+    335 [for_noprefix              ] entry                        | for entry in _schema_types(_kind):
+    341 [method                    ] _kind_label                  | func _kind_label(kind: String) -> String:
+    345 [method                    ] _check_label                 | func _check_label(check: String) -> String:
+    349 [method                    ] _unit_label                  | func _unit_label(unit_id: String) -> String:
+    349 [param_snake               ] unit_id                      | func _unit_label(unit_id: String) -> String:
+    354 [method                    ] _entry_supports              | func _entry_supports(entry: Dictionary, unit_id: String) -> bool:
+    354 [param_snake               ] unit_id                      | func _entry_supports(entry: Dictionary, unit_id: String) -> bool:
+    355 [local_noprefix            ] units                        | var units := _as_array(entry.get("", []))
+    359 [method                    ] _unit_check_entries          | func _unit_check_entries() -> Array:
+    360 [local_noprefix            ] out                          | var out: Array = []
+    361 [for_noprefix              ] entry                        | for entry in _check_entries:
+    365 [for_noprefix              ] entry                        | for entry in _business_entries:
+    371 [method                    ] _unit_check_ids              | func _unit_check_ids() -> Array:
+    372 [local_noprefix            ] out                          | var out: Array = []
+    373 [for_noprefix              ] entry                        | for entry in _unit_check_entries():
+    378 [method                    ] _unit_action_entries         | func _unit_action_entries() -> Array:
+    379 [local_noprefix            ] out                          | var out: Array = []
+    380 [for_noprefix              ] entry                        | for entry in _action_entries:
+    389 [method                    ] _unit_action_ids             | func _unit_action_ids() -> Array:
+    390 [local_noprefix            ] out                          | var out: Array = []
+    391 [for_noprefix              ] entry                        | for entry in _unit_action_entries():
+    397 [method                    ] _default_action_kind         | func _default_action_kind() -> String:
+    398 [local_noprefix            ] ids                          | var ids := _unit_action_ids()
+    405 [method                    ] _ids_with_current            | func _ids_with_current(ids: Array, current: String) -> Array:
+    406 [local_noprefix            ] out                          | var out := ids.duplicate()
+    413 [method                    ] _value_field_of              | func _value_field_of(check: Dictionary) -> Dictionary:
+    414 [for_noprefix              ] field                        | for field in _as_array(check.get("", [])):
+    420 [method                    ] _field_default               | func _field_default(field: Dictionary) -> Variant:
+    421 [local_noprefix            ] value                        | var value: Variant = field.get("", null)
+    428 [method                    ] _data_rows                   | func _data_rows(file_name: String) -> Array:
+    428 [param_snake               ] file_name                    | func _data_rows(file_name: String) -> Array:
+    431 [local_noprefix            ] path                         | var path := DATA_DIR + "" + file_name
+    432 [local_noprefix            ] rows                         | var rows: Array = []
+    434 [local_noprefix            ] parser                       | var parser := JSON.new()
+    441 [method                    ] _npc_options                 | func _npc_options() -> Array:
+    442 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    443 [for_noprefix              ] row                          | for row in _data_rows(""):
+    449 [method                    ] _skill_options               | func _skill_options() -> Array:
+    450 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    451 [for_noprefix              ] row                          | for row in _data_rows(""):
+    457 [method                    ] _status_options              | func _status_options() -> Array:
+    458 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    459 [for_noprefix              ] row                          | for row in _data_rows(""):
+    461 [local_noprefix            ] key                          | var key := str(row.get("", "")).strip_edges()
+    470 [method                    ] _item_options                | func _item_options() -> Array:
+    471 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    472 [for_noprefix              ] row                          | for row in _data_rows(""):
+    478 [method                    ] _quest_options               | func _quest_options() -> Array:
+    479 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    480 [for_noprefix              ] row                          | for row in _data_rows(""):
+    488 [method                    ] _event_options               | func _event_options() -> Array:
+    489 [local_noprefix            ] out                          | var out: Array = []
+    490 [local_noprefix            ] events                       | var events := _as_dict(_data_dict("").get("", {}))
+    491 [local_noprefix            ] unnamed                      | var unnamed := 0
+    492 [for_snake_noprefix        ] event_id                     | for event_id in events.keys():
+    493 [local_noprefix            ] id                           | var id := str(event_id)
+    494 [local_noprefix            ] label                        | var label := str(_emotion_events.get(id, "")).strip_edges()
+    501 [for_noprefix              ] key                          | for key in _emotion_events.keys():
+    507 [method                    ] _data_dict                   | func _data_dict(file_name: String) -> Dictionary:
+    507 [param_snake               ] file_name                    | func _data_dict(file_name: String) -> Dictionary:
+    508 [local_snake_noprefix      ] cache_key                    | var cache_key := "" + file_name
+    511 [local_noprefix            ] path                         | var path := DATA_DIR + "" + file_name
+    512 [local_noprefix            ] out                          | var out: Dictionary = {}
+    514 [local_noprefix            ] parser                       | var parser := JSON.new()
+    522 [method                    ] _speech_line_options         | func _speech_line_options() -> Array:
+    523 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    524 [local_noprefix            ] lines                        | var lines := _as_dict(_data_dict("").get("", {}))
+    525 [for_snake_noprefix        ] raw_id                       | for raw_id in lines.keys():
+    526 [local_snake_noprefix      ] line_id                      | var line_id := str(raw_id)
+    527 [local_noprefix            ] row                          | var row: Dictionary = _as_dict(lines[raw_id])
+    528 [local_noprefix            ] preview                      | var preview := _speech_line_preview(row)
+    533 [method                    ] _speech_line_preview         | func _speech_line_preview(row: Dictionary) -> String:
+    534 [local_snake_noprefix      ] raw_text                     | var raw_text: Variant = row.get("", "")
+    535 [local_noprefix            ] first                        | var first := ""
+    546 [method                    ] _bb_options                  | func _bb_options() -> Array:
+    547 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    548 [for_snake_noprefix        ] var_data                     | for var_data in _blackboard:
+    550 [local_noprefix            ] key                          | var key := str(var_data.get("", ""))
+    557 [method                    ] _bb_display                  | func _bb_display(var_data: Dictionary) -> String:
+    557 [param_snake               ] var_data                     | func _bb_display(var_data: Dictionary) -> String:
+    558 [local_noprefix            ] name                         | var name := str(var_data.get("", "")).strip_edges()
+    563 [method                    ] _system_key_label            | func _system_key_label(key: String) -> String:
+    565 [local_noprefix            ] emotion                      | var emotion := key.trim_prefix("")
+    575 [method                    ] _bb_key_display              | func _bb_key_display(key: String) -> String:
+    576 [local_snake_noprefix      ] var_data                     | var var_data := _bb_var_of(key)
+    579 [local_snake_noprefix      ] sys_label                    | var sys_label := _system_key_label(key)
+    583 [method                    ] _system_key_options          | func _system_key_options() -> Array:
+    584 [local_noprefix            ] out                          | var out: Array = []
+    585 [local_noprefix            ] unnamed                      | var unnamed := 0
+    586 [for_noprefix              ] emotion                      | for emotion in _emotion_list():
+    587 [local_noprefix            ] name                         | var name := str(emotion)
+    588 [local_noprefix            ] label                        | var label := str(_emotion_names.get(name, "")).strip_edges()
+    598 [method                    ] _emotion_list                | func _emotion_list() -> Array:
+    599 [local_noprefix            ] names                        | var names := _as_array(_data_dict("").get("", []))
+    606 [method                    ] _skill_tag_options           | func _skill_tag_options() -> Array:
+    607 [local_noprefix            ] out                          | var out: Array = [{"": "", "": ""}]
+    608 [local_noprefix            ] seen                         | var seen := {"": true}
+    609 [local_noprefix            ] unnamed                      | var unnamed := 0
+    610 [for_noprefix              ] row                          | for row in _data_rows(""):
+    613 [for_snake_noprefix        ] raw_tag                      | for raw_tag in _as_array((row as Dictionary).get("", [])):
+    614 [local_noprefix            ] tag                          | var tag := str(raw_tag).strip_edges()
+    618 [local_noprefix            ] label                        | var label := str(_skill_tag_labels.get(tag, "")).strip_edges()
+    625 [for_noprefix              ] tag                          | for tag in _skill_tag_labels.keys():
+    632 [method                    ] _skill_tag_label             | func _skill_tag_label(tag: String) -> String:
+    633 [for_noprefix              ] option                       | for option in _skill_tag_options():
+    640 [method                    ] _writable_system_key_options | func _writable_system_key_options() -> Array:
+    644 [method                    ] _bb_var_of                   | func _bb_var_of(key: String) -> Dictionary:
+    645 [for_snake_noprefix        ] var_data                     | for var_data in _blackboard:
+    651 [method                    ] _bb_type_label               | func _bb_type_label(type_id: String) -> String:
+    651 [param_snake               ] type_id                      | func _bb_type_label(type_id: String) -> String:
+    652 [for_noprefix              ] entry                        | for entry in _bb_types:
+    660 [method                    ] _tree_options                | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    660 [param_snake               ] include_meta                 | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    660 [param_snake               ] filter_unit                  | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    660 [param_snake               ] filter_type                  | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    660 [param_snake               ] show_type                    | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    660 [param_snake               ] include_sub                  | func _tree_options(include_meta := false, filter_unit := "", filter_type := "",
+    663 [local_noprefix            ] out                          | var out: Array = []
+    664 [local_noprefix            ] counts                       | var counts: Dictionary = {}
+    665 [for_snake_noprefix        ] tree_id                      | for tree_id in _scan_trees():
+    666 [local_noprefix            ] id                           | var id := str(tree_id)
+    667 [local_noprefix            ] meta                         | var meta := _as_dict(_tree_meta.get(id, {}))
+    668 [local_snake_noprefix      ] tree_unit                    | var tree_unit := str(meta.get("", ""))
+    675 [local_noprefix            ] name                         | var name := str(meta.get("", "")).strip_edges()
+    678 [local_snake_noprefix      ] is_sub                       | var is_sub := bool(meta.get("", false))
+    683 [local_snake_noprefix      ] unit_text                    | var unit_text := _unit_label(tree_unit) if not tree_unit.is_empty() else ""
+    698 [method                    ] _tree_display                | func _tree_display(tree_id: String) -> String:
+    698 [param_snake               ] tree_id                      | func _tree_display(tree_id: String) -> String:
+    700 [local_noprefix            ] meta                         | var meta := _as_dict(_tree_meta.get(tree_id, {}))
+    701 [local_noprefix            ] name                         | var name := str(meta.get("", "")).strip_edges()
+    705 [method                    ] _ensure_tree_meta            | func _ensure_tree_meta(force: bool) -> void:
+    712 [for_snake_noprefix        ] tree_id                      | for tree_id in _scan_trees():
+    713 [local_noprefix            ] id                           | var id := str(tree_id)
+    714 [local_noprefix            ] path                         | var path := ai_dir + "" + id + ""
+    717 [local_noprefix            ] parser                       | var parser := JSON.new()
+    719 [local_noprefix            ] raw                          | var raw: Dictionary = parser.data
+    732 [method                    ] _build_ui                    | func _build_ui() -> void:
+    757 [local_noprefix            ] head                         | var head := Label.new()
+    764 [local_noprefix            ] toolbar                      | var toolbar := HFlowContainer.new()
+    782 [local_snake_noprefix      ] node_bar                     | var node_bar := HFlowContainer.new()
+    794 [local_snake_noprefix      ] fit_button                   | var fit_button := _add_button(node_bar, "", _on_fit_view)
+    800 [local_noprefix            ] split                        | var split := HSplitContainer.new()
+    834 [local_snake_noprefix      ] side_scroll                  | var side_scroll := ScrollContainer.new()
+    839 [local_noprefix            ] side                         | var side := VBoxContainer.new()
+    852 [for_noprefix              ] entry                        | for entry in _unit_types:
+    863 [local_noprefix            ] divider                      | var divider := HSeparator.new()
+    865 [local_snake_noprefix      ] node_title                   | var node_title := Label.new()
+    890 [local_snake_noprefix      ] pop_style                    | var pop_style := StyleBoxFlat.new()
+    898 [local_snake_noprefix      ] node_box                     | var node_box := VBoxContainer.new()
+    942 [local_noprefix            ] tail                         | var tail := Control.new()
+    948 [method                    ] _add_button                  | func _add_button(parent: Node, text: String, callback: Callable) -> Button:
+    949 [local_noprefix            ] button                       | var button := Button.new()
+    956 [method                    ] _make_label                  | func _make_label(text: String) -> Label:
+    957 [local_noprefix            ] label                        | var label := Label.new()
+    965 [method                    ] _make_graph_picker           | func _make_graph_picker(placeholder: String) -> OptionButton:
+    966 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+    976 [method                    ] _on_tab_changed              | func _on_tab_changed(tab: int) -> void:
+    983 [method                    ] _build_blackboard_page       | func _build_blackboard_page() -> void:
+    990 [local_noprefix            ] head                         | var head := Label.new()
+    994 [local_noprefix            ] desc                         | var desc := Label.new()
+   1001 [local_noprefix            ] buttons                      | var buttons := HFlowContainer.new()
+   1008 [local_noprefix            ] scroll                       | var scroll := ScrollContainer.new()
+   1022 [method                    ] _build_bb_dialog             | func _build_bb_dialog() -> void:
+   1031 [local_noprefix            ] box                          | var box := VBoxContainer.new()
+   1039 [for_noprefix              ] entry                        | for entry in _bb_types:
+   1050 [method                    ] _bb_type_id                  | func _bb_type_id() -> String:
+   1056 [method                    ] _open_bb_dialog              | func _open_bb_dialog(index: int, prefill_key: String) -> void:
+   1056 [param_snake               ] prefill_key                  | func _open_bb_dialog(index: int, prefill_key: String) -> void:
+   1060 [local_snake_noprefix      ] var_data                     | var var_data: Dictionary = {}
+   1069 [local_snake_noprefix      ] prefill_name                 | var prefill_name := str(var_data.get("", "")).strip_edges()
+   1075 [local_snake_noprefix      ] type_id                      | var type_id := str(var_data.get("", ""))
+   1076 [local_snake_noprefix      ] type_index                   | var type_index := 0
+   1077 [for_noprefix              ] i                            | for i in range(_bb_type_picker.item_count):
+   1086 [method                    ] _new_bb_key                  | func _new_bb_key() -> String:
+   1087 [local_noprefix            ] counter                      | var counter := 1
+   1089 [local_noprefix            ] candidate                    | var candidate := "" % counter
+   1090 [local_noprefix            ] used                         | var used := false
+   1091 [for_snake_noprefix        ] var_data                     | for var_data in _blackboard:
+   1101 [method                    ] _unique_bb_name              | func _unique_bb_name(base: String) -> String:
+   1102 [local_noprefix            ] name                         | var name := base
+   1103 [local_noprefix            ] counter                      | var counter := 2
+   1105 [local_noprefix            ] used                         | var used := false
+   1106 [for_snake_noprefix        ] var_data                     | for var_data in _blackboard:
+   1117 [method                    ] _bb_type_default             | func _bb_type_default(type_id: String) -> Variant:
+   1117 [param_snake               ] type_id                      | func _bb_type_default(type_id: String) -> Variant:
+   1127 [method                    ] _on_bb_type_changed          | func _on_bb_type_changed(_index: int) -> void:
+   1132 [method                    ] _rebuild_bb_default          | func _rebuild_bb_default(value: Variant) -> void:
+   1133 [for_noprefix              ] child                        | for child in _bb_default_box.get_children():
+   1138 [local_noprefix            ] edit                         | var edit := LineEdit.new()
+   1142 [local_noprefix            ] check                        | var check := CheckButton.new()
+   1146 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   1154 [method                    ] _bb_default_value            | func _bb_default_value() -> Variant:
+   1157 [local_noprefix            ] control                      | var control := _bb_default_box.get_child(0)
+   1167 [method                    ] _on_bb_dialog_confirmed      | func _on_bb_dialog_confirmed() -> void:
+   1168 [local_noprefix            ] key                          | var key := _bb_pending_key.strip_edges()
+   1174 [local_noprefix            ] name                         | var name := _bb_name_edit.text.strip_edges()
+   1177 [for_noprefix              ] i                            | for i in range(_blackboard.size()):
+   1183 [local_snake_noprefix      ] var_data                     | var var_data := {
+   1200 [method                    ] _refresh_blackboard_page     | func _refresh_blackboard_page() -> void:
+   1203 [for_noprefix              ] child                        | for child in _bb_list.get_children():
+   1206 [local_noprefix            ] used                         | var used := _used_bb_keys()
+   1208 [local_noprefix            ] empty                        | var empty := Label.new()
+   1212 [local_noprefix            ] header                       | var header := HBoxContainer.new()
+   1218 [for_noprefix              ] i                            | for i in range(_blackboard.size()):
+   1219 [local_snake_noprefix      ] var_data                     | var var_data: Dictionary = _blackboard[i]
+   1220 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   1222 [local_noprefix            ] key                          | var key := str(var_data.get("", ""))
+   1227 [local_snake_noprefix      ] edit_button                  | var edit_button := Button.new()
+   1229 [local_noprefix            ] index                        | var index := i
+   1232 [local_snake_noprefix      ] del_button                   | var del_button := Button.new()
+   1234 [local_snake_noprefix      ] del_key                      | var del_key := key
+   1238 [local_snake_noprefix      ] undeclared_index             | var undeclared_index := 0
+   1239 [for_noprefix              ] key                          | for key in used.keys():
+   1242 [local_snake_noprefix      ] key_text                     | var key_text := str(key)
+   1243 [local_snake_noprefix      ] sys_label                    | var sys_label := _system_key_label(key_text)
+   1244 [local_snake_noprefix      ] display_name                 | var display_name := sys_label
+   1248 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   1250 [local_snake_noprefix      ] name_cell                    | var name_cell := _bb_cell(display_name, 160)
+   1257 [local_snake_noprefix      ] add_button                   | var add_button := Button.new()
+   1261 [local_noprefix            ] sep                          | var sep := HSeparator.new()
+   1263 [local_snake_noprefix      ] sys_title                    | var sys_title := Label.new()
+   1266 [for_noprefix              ] entry                        | for entry in _system_keys:
+   1268 [local_noprefix            ] line                         | var line := Label.new()
+   1273 [local_snake_noprefix      ] emotion_hint                 | var emotion_hint := Label.new()
+   1275 [local_snake_noprefix      ] emotion_parts                | var emotion_parts: Array = []
+   1276 [for_noprefix              ] emotion                      | for emotion in _emotion_names.keys():
+   1283 [method                    ] _bb_cell                     | func _bb_cell(text: String, min_width: int) -> Label:
+   1283 [param_snake               ] min_width                    | func _bb_cell(text: String, min_width: int) -> Label:
+   1284 [local_noprefix            ] label                        | var label := Label.new()
+   1295 [method                    ] _format_bb_default           | func _format_bb_default(value: Variant) -> String:
+   1301 [method                    ] _usage_text                  | func _usage_text(node_ids: Variant) -> String:
+   1301 [param_snake               ] node_ids                     | func _usage_text(node_ids: Variant) -> String:
+   1304 [local_noprefix            ] ids                          | var ids: Array = node_ids
+   1305 [local_noprefix            ] labels                       | var labels := _node_labels()
+   1306 [local_noprefix            ] names                        | var names: Array = []
+   1307 [for_snake_noprefix        ] node_id                      | for node_id in ids:
+   1315 [method                    ] _used_bb_keys                | func _used_bb_keys() -> Dictionary:
+   1316 [local_noprefix            ] used                         | var used: Dictionary = {}
+   1317 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   1318 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   1319 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   1320 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   1321 [local_noprefix            ] key                          | var key := ""
+   1334 [method                    ] _collect_bb_cond_keys        | func _collect_bb_cond_keys(cond: Variant, used: Dictionary, node_id: String) -> void:
+   1334 [param_snake               ] node_id                      | func _collect_bb_cond_keys(cond: Variant, used: Dictionary, node_id: String) -> void:
+   1336 [for_noprefix              ] entry                        | for entry in cond:
+   1341 [local_noprefix            ] d                            | var d: Dictionary = cond
+   1342 [for_noprefix              ] wrapper                      | for wrapper in ["", ""]:
+   1344 [for_noprefix              ] entry                        | for entry in d[wrapper]:
+   1352 [method                    ] _track_bb_use                | func _track_bb_use(used: Dictionary, key: String, node_id: String) -> void:
+   1352 [param_snake               ] node_id                      | func _track_bb_use(used: Dictionary, key: String, node_id: String) -> void:
+   1361 [method                    ] _is_blackboard_write         | func _is_blackboard_write(props: Dictionary) -> bool:
+   1362 [local_noprefix            ] kind                         | var kind := str(props.get("", ""))
+   1366 [method                    ] _is_social_action            | func _is_social_action(props: Dictionary) -> bool:
+   1367 [local_noprefix            ] kind                         | var kind := str(props.get("", ""))
+   1372 [method                    ] _collect_bb_keys             | func _collect_bb_keys() -> void:
+   1373 [local_noprefix            ] used                         | var used := _used_bb_keys()
+   1374 [local_noprefix            ] added                        | var added := 0
+   1375 [for_noprefix              ] key                          | for key in used.keys():
+   1376 [local_snake_noprefix      ] key_text                     | var key_text := str(key)
+   1382 [local_snake_noprefix      ] type_id                      | var type_id := _infer_bb_type(key_text)
+   1383 [local_snake_noprefix      ] display_name                 | var display_name := str(_known_key_names.get(key_text, "")).strip_edges()
+   1401 [method                    ] _infer_bb_type               | func _infer_bb_type(key: String) -> String:
+   1402 [local_snake_noprefix      ] is_text                      | var is_text := key == ""
+   1403 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   1404 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   1405 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   1406 [local_noprefix            ] entries                      | var entries: Array = [props]
+   1407 [for_noprefix              ] entry                        | for entry in entries:
+   1411 [local_noprefix            ] value                        | var value: Variant = (entry as Dictionary).get("", 0)
+   1419 [method                    ] _delete_bb_var               | func _delete_bb_var(key: String) -> void:
+   1420 [local_snake_noprefix      ] var_data                     | var var_data := _bb_var_of(key)
+   1421 [local_noprefix            ] label                        | var label := _bb_display(var_data) if not var_data.is_empty() else ""
+   1422 [for_noprefix              ] i                            | for i in range(_blackboard.size() - 1, -1, -1):
+   1434 [method                    ] _on_split_dragged            | func _on_split_dragged(offset: int) -> void:
+   1440 [method                    ] _apply_split_ratio           | func _apply_split_ratio() -> void:
+   1443 [local_noprefix            ] total                        | var total := _split.size.x
+   1449 [method                    ] _refresh_visibility          | func _refresh_visibility() -> void:
+   1454 [method                    ] _refresh_type_options        | func _refresh_type_options() -> void:
+   1457 [for_noprefix              ] entry                        | for entry in _schema_types(_kind):
+   1460 [local_snake_noprefix      ] type_id                      | var type_id := str(entry.get("", ""))
+   1466 [method                    ] _refresh_add_types           | func _refresh_add_types() -> void:
+   1469 [local_noprefix            ] entries                      | var entries := _schema_types(_kind)
+   1472 [local_noprefix            ] groups                       | var groups: Array = []
+   1473 [for_snake_noprefix        ] group_value                  | for group_value in _as_array(_schema.get("", [])):
+   1474 [local_noprefix            ] wanted                       | var wanted := str(group_value)
+   1477 [for_noprefix              ] entry                        | for entry in entries:
+   1481 [for_noprefix              ] entry                        | for entry in entries:
+   1484 [local_noprefix            ] group                        | var group := str((entry as Dictionary).get("", ""))
+   1487 [local_noprefix            ] added                        | var added: Dictionary = {}
+   1488 [for_noprefix              ] group                        | for group in groups:
+   1492 [for_noprefix              ] entry                        | for entry in entries:
+   1497 [local_snake_noprefix      ] type_id                      | var type_id := str((entry as Dictionary).get("", ""))
+   1510 [for_noprefix              ] entry                        | for entry in entries:
+   1513 [local_snake_noprefix      ] type_id                      | var type_id := str((entry as Dictionary).get("", ""))
+   1524 [for_snake_noprefix        ] check_entry                  | for check_entry in _as_array(_schema.get("", [])):
+   1527 [local_snake_noprefix      ] check_id                     | var check_id := str((check_entry as Dictionary).get("", ""))
+   1534 [for_noprefix              ] i                            | for i in range(_add_type_values.size()):
+   1541 [method                    ] _mark_dirty                  | func _mark_dirty() -> void:
+   1545 [method                    ] _on_new_bt                   | func _on_new_bt() -> void:
+   1566 [method                    ] _reset_model                 | func _reset_model() -> void:
+   1594 [method                    ] _sync_editors                | func _sync_editors() -> void:
+   1598 [for_noprefix              ] i                            | for i in range(_unit_picker.item_count):
+   1611 [method                    ] _refresh_usage_label         | func _refresh_usage_label() -> void:
+   1616 [local_snake_noprefix      ] enemy_names                  | var enemy_names: Array = []
+   1617 [for_noprefix              ] row                          | for row in _data_rows(""):
+   1620 [local_snake_noprefix      ] hero_names                   | var hero_names: Array = []
+   1621 [for_noprefix              ] row                          | for row in _data_rows(""):
+   1624 [local_noprefix            ] role                         | var role := str((row as Dictionary).get("", "")).strip_edges()
+   1627 [local_noprefix            ] parts                        | var parts: Array = []
+   1636 [local_noprefix            ] npcs                         | var npcs := _data_rows("")
+   1637 [local_noprefix            ] names                        | var names: Array = []
+   1638 [local_noprefix            ] speakers                     | var speakers: Array = []
+   1639 [local_noprefix            ] speech                       | var speech := _data_dict("")
+   1640 [local_snake_noprefix      ] state_ids                    | var state_ids: Array = []
+   1642 [for_noprefix              ] row                          | for row in npcs:
+   1647 [local_snake_noprefix      ] npc_name                     | var npc_name := str((row as Dictionary).get("", (row as Dictionary).get("", "")))
+   1649 [local_snake_noprefix      ] npc_id                       | var npc_id := str((row as Dictionary).get("", ""))
+   1650 [local_snake_noprefix      ] speech_row                   | var speech_row := _as_dict(speech.get(npc_id, {}))
+   1654 [local_snake_noprefix      ] state_keys                   | var state_keys := _as_dict(speech_row.get("", {}))
+   1655 [local_noprefix            ] covered                      | var covered := 0
+   1656 [for_snake_noprefix        ] state_id                     | for state_id in state_ids:
+   1663 [local_noprefix            ] text                         | var text := "" + ("".join(names) if not names.is_empty()
+   1672 [method                    ] _sync_tree_picker            | func _sync_tree_picker() -> void:
+   1680 [local_noprefix            ] found                        | var found := 0
+   1681 [for_noprefix              ] i                            | for i in range(_tree_picker.item_count):
+   1689 [method                    ] _open_path                   | func _open_path(file_path: String) -> void:
+   1689 [param_snake               ] file_path                    | func _open_path(file_path: String) -> void:
+   1690 [local_noprefix            ] normalized                   | var normalized := file_path.replace("", "")
+   1697 [local_noprefix            ] text                         | var text := FileAccess.get_file_as_string(normalized)
+   1698 [local_noprefix            ] parser                       | var parser := JSON.new()
+   1710 [method                    ] _infer_unit                  | func _infer_unit(raw: Dictionary) -> String:
+   1711 [local_noprefix            ] actions                      | var actions := {}
+   1712 [local_noprefix            ] checks                       | var checks := {}
+   1714 [for_noprefix              ] kind                         | for kind in ["", "", "", ""]:
+   1717 [for_noprefix              ] check                        | for check in ["", "", "", "", "", "",
+   1725 [method                    ] _collect_vocab               | func _collect_vocab(value: Variant, actions: Dictionary, checks: Dictionary) -> void:
+   1727 [for_noprefix              ] key                          | for key in (value as Dictionary).keys():
+   1728 [local_snake_noprefix      ] key_text                     | var key_text := str(key)
+   1735 [for_noprefix              ] entry                        | for entry in value:
+   1739 [method                    ] _load_from_data              | func _load_from_data(raw: Dictionary, file_path: String) -> void:
+   1739 [param_snake               ] file_path                    | func _load_from_data(raw: Dictionary, file_path: String) -> void:
+   1743 [local_snake_noprefix      ] raw_unit                     | var raw_unit := str(raw.get("", "")).to_lower().strip_edges()
+   1745 [local_snake_noprefix      ] raw_name                     | var raw_name := str(raw.get("", "")).strip_edges()
+   1754 [for_noprefix              ] entry                        | for entry in _as_array(_as_dict(raw.get("", {})).get("", [])):
+   1762 [local_snake_noprefix      ] editor_meta                  | var editor_meta := {}
+   1778 [method                    ] _import_bt                   | func _import_bt(raw: Dictionary) -> void:
+   1779 [local_noprefix            ] tree                         | var tree: Variant = raw.get("", null)
+   1780 [local_noprefix            ] root                         | var root: Variant = null
+   1782 [local_snake_noprefix      ] tree_dict                    | var tree_dict: Dictionary = tree
+   1794 [method                    ] _import_bt_node              | func _import_bt_node(node: Dictionary, parent_id: String, depth: int) -> void:
+   1794 [param_snake               ] parent_id                    | func _import_bt_node(node: Dictionary, parent_id: String, depth: int) -> void:
+   1798 [local_snake_noprefix      ] node_id                      | var node_id := str(node.get("", "")).strip_edges()
+   1804 [local_snake_noprefix      ] node_type                    | var node_type := str(node.get("", "")).to_lower().strip_edges()
+   1805 [local_noprefix            ] props                        | var props: Dictionary = {}
+   1809 [for_noprefix              ] key                          | for key in node.keys():
+   1810 [local_snake_noprefix      ] key_text                     | var key_text := str(key)
+   1813 [local_noprefix            ] pos                          | var pos := Vector2(80 + depth * 240, 80 + _layout_row * 130)
+   1818 [local_noprefix            ] children                     | var children: Variant = node.get("", [])
+   1820 [for_noprefix              ] child                        | for child in children:
+   1826 [method                    ] _apply_positions             | func _apply_positions(editor_meta: Variant) -> void:
+   1826 [param_snake               ] editor_meta                  | func _apply_positions(editor_meta: Variant) -> void:
+   1829 [local_snake_noprefix      ] meta_dict                    | var meta_dict: Dictionary = editor_meta
+   1834 [local_noprefix            ] positions                    | var positions: Variant = meta_dict.get("", null)
+   1837 [local_snake_noprefix      ] position_map                 | var position_map: Dictionary = positions
+   1838 [for_snake_noprefix        ] node_id                      | for node_id in position_map.keys():
+   1839 [local_noprefix            ] key                          | var key := str(node_id)
+   1842 [local_noprefix            ] value                        | var value: Variant = position_map[node_id]
+   1844 [local_noprefix            ] pair                         | var pair: Array = value
+   1848 [local_snake_noprefix      ] pair_dict                    | var pair_dict: Dictionary = value
+   1853 [method                    ] _apply_collapsed_meta        | func _apply_collapsed_meta(raw: Variant) -> void:
+   1856 [for_noprefix              ] entry                        | for entry in raw:
+   1857 [local_noprefix            ] key                          | var key := str(entry)
+   1863 [method                    ] _apply_note_fold_meta        | func _apply_note_fold_meta(raw: Variant) -> void:
+   1866 [for_noprefix              ] entry                        | for entry in raw:
+   1867 [local_noprefix            ] key                          | var key := str(entry)
+   1873 [method                    ] _apply_card_collapsed_meta   | func _apply_card_collapsed_meta(raw: Variant) -> void:
+   1876 [for_noprefix              ] entry                        | for entry in raw:
+   1877 [local_noprefix            ] key                          | var key := str(entry)
+   1884 [method                    ] _on_display_name_changed     | func _on_display_name_changed(text: String) -> void:
+   1892 [method                    ] _on_unit_changed             | func _on_unit_changed(index: int) -> void:
+   1895 [local_noprefix            ] unit                         | var unit := str(_unit_picker.get_item_metadata(index))
+   1906 [method                    ] _on_save                     | func _on_save() -> void:
+   1910 [local_snake_noprefix      ] default_path                 | var default_path := ai_dir + "" + _safe_file_id(_tree_id) + ""
+   1918 [method                    ] _on_save_as                  | func _on_save_as() -> void:
+   1932 [method                    ] _new_auto_tree_id            | func _new_auto_tree_id() -> String:
+   1933 [local_noprefix            ] base                         | var base := "" % int(Time.get_unix_time_from_system())
+   1934 [local_noprefix            ] candidate                    | var candidate := base
+   1935 [local_noprefix            ] counter                      | var counter := 2
+   1942 [method                    ] _write_file                  | func _write_file(file_path: String) -> void:
+   1942 [param_snake               ] file_path                    | func _write_file(file_path: String) -> void:
+   1943 [local_noprefix            ] normalized                   | var normalized := file_path.replace("", "")
+   1950 [local_noprefix            ] errors                       | var errors := _validate_model()
+   1954 [local_snake_noprefix      ] base_name                    | var base_name := normalized.get_file().get_basename()
+   1961 [local_snake_noprefix      ] dir_path                     | var dir_path := normalized.get_base_dir()
+   1963 [local_noprefix            ] file                         | var file := FileAccess.open(normalized, FileAccess.WRITE)
+   1967 [local_noprefix            ] data                         | var data := _export_data()
+   1983 [method                    ] _export_data                 | func _export_data() -> Dictionary:
+   1987 [method                    ] _export_bt                   | func _export_bt() -> Dictionary:
+   1988 [local_noprefix            ] data                         | var data := {
+   1996 [local_snake_noprefix      ] root_id                      | var root_id := _find_bt_root()
+   2001 [local_noprefix            ] collapsed                    | var collapsed := _collapsed_ids()
+   2005 [local_snake_noprefix      ] folded_notes                 | var folded_notes := _note_folded_ids()
+   2009 [local_snake_noprefix      ] card_collapsed               | var card_collapsed := _card_collapsed_ids()
+   2016 [method                    ] _export_bt_node              | func _export_bt_node(node_id: String, visiting: Dictionary, depth: int) -> Dictionary:
+   2016 [param_snake               ] node_id                      | func _export_bt_node(node_id: String, visiting: Dictionary, depth: int) -> Dictionary:
+   2020 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2021 [local_noprefix            ] result                       | var result := {
+   2026 [local_noprefix            ] children                     | var children: Array = []
+   2027 [for_noprefix              ] edge                         | for edge in _edges:
+   2029 [local_snake_noprefix      ] child_id                     | var child_id := str(edge.get("", ""))
+   2031 [local_snake_noprefix      ] child_data                   | var child_data := _export_bt_node(child_id, visiting, depth + 1)
+   2040 [method                    ] _attach_blackboard           | func _attach_blackboard(data: Dictionary) -> void:
+   2043 [local_noprefix            ] vars                         | var vars: Array = []
+   2044 [for_snake_noprefix        ] var_data                     | for var_data in _blackboard:
+   2047 [local_noprefix            ] key                          | var key := str((var_data as Dictionary).get("", "")).strip_edges()
+   2060 [method                    ] _export_positions            | func _export_positions() -> Dictionary:
+   2061 [local_noprefix            ] positions                    | var positions := {}
+   2062 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2063 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2064 [local_snake_noprefix      ] pos_value                    | var pos_value: Variant = node_data.get("", Vector2(80, 80))
+   2065 [local_noprefix            ] pos                          | var pos := pos_value if pos_value is Vector2 else Vector2(80, 80)
+   2072 [method                    ] _node_display                | func _node_display(node_id: String) -> String:
+   2072 [param_snake               ] node_id                      | func _node_display(node_id: String) -> String:
+   2075 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2076 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   2077 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   2086 [local_noprefix            ] ref                          | var ref := str(props.get("", "")).strip_edges()
+   2094 [method                    ] _node_picker_display         | func _node_picker_display(node_id: String) -> String:
+   2094 [param_snake               ] node_id                      | func _node_picker_display(node_id: String) -> String:
+   2095 [local_noprefix            ] base                         | var base := _node_display(node_id)
+   2096 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes.get(node_id, {})
+   2097 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   2105 [local_noprefix            ] note                         | var note := _node_note_of(node_data).replace("", "").strip_edges()
+   2114 [method                    ] _node_labels                 | func _node_labels() -> Dictionary:
+   2115 [local_noprefix            ] labels                       | var labels := {}
+   2116 [local_noprefix            ] counts                       | var counts := {}
+   2117 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2118 [local_noprefix            ] base                         | var base := _node_picker_display(str(node_id))
+   2128 [method                    ] _parent_of                   | func _parent_of(node_id: String) -> String:
+   2128 [param_snake               ] node_id                      | func _parent_of(node_id: String) -> String:
+   2129 [for_noprefix              ] edge                         | for edge in _edges:
+   2136 [method                    ] _refresh_node_picker         | func _refresh_node_picker() -> void:
+   2143 [method                    ] _fill_node_picker_list       | func _fill_node_picker_list() -> void:
+   2147 [local_noprefix            ] labels                       | var labels := _node_labels()
+   2148 [local_noprefix            ] query                        | var query := ""
+   2151 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2152 [local_noprefix            ] id                           | var id := str(node_id)
+   2153 [local_noprefix            ] text                         | var text := str(labels.get(id, _node_display(id)))
+   2163 [method                    ] _open_node_picker            | func _open_node_picker() -> void:
+   2171 [local_noprefix            ] anchor                       | var anchor := _node_picker.get_screen_position()
+   2176 [method                    ] _on_node_list_activated      | func _on_node_list_activated(index: int) -> void:
+   2179 [local_snake_noprefix      ] node_id                      | var node_id := str(_node_list.get_item_metadata(index))
+   2193 [method                    ] _on_graph_end_move           | func _on_graph_end_move() -> void:
+   2204 [method                    ] _on_graph_begin_move         | func _on_graph_begin_move() -> void:
+   2211 [for_snake_noprefix        ] node_id                      | for node_id in _id_to_name.keys():
+   2212 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(str(_id_to_name[node_id])))
+   2217 [method                    ] _snapshot_offsets            | func _snapshot_offsets() -> void:
+   2221 [for_snake_noprefix        ] node_id                      | for node_id in _id_to_name.keys():
+   2222 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(str(_id_to_name[node_id])))
+   2229 [method                    ] _on_graph_node_moved         | func _on_graph_node_moved(node_id: String) -> void:
+   2229 [param_snake               ] node_id                      | func _on_graph_node_moved(node_id: String) -> void:
+   2232 [local_snake_noprefix      ] node_name                    | var node_name := str(_id_to_name.get(node_id, ""))
+   2235 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(node_name))
+   2238 [local_noprefix            ] now                          | var now: Vector2 = (graph_node as GraphNode).position_offset
+   2239 [local_noprefix            ] last                         | var last: Variant = _last_offsets.get(node_id, now)
+   2243 [local_noprefix            ] delta                        | var delta: Vector2 = now - (last as Vector2)
+   2248 [local_noprefix            ] moved                        | var moved := _descendants_of(node_id)
+   2250 [local_noprefix            ] blocked                      | var blocked := {}
+   2252 [local_snake_noprefix      ] moved_set                    | var moved_set := {}
+   2253 [for_snake_noprefix        ] child_id                     | for child_id in moved:
+   2255 [for_snake_noprefix        ] sel_id                       | for sel_id in _drag_multi.keys():
+   2256 [local_noprefix            ] sid                          | var sid := str(sel_id)
+   2260 [for_snake_noprefix        ] child_id                     | for child_id in _descendants_of(sid):
+   2262 [for_snake_noprefix        ] child_id                     | for child_id in moved:
+   2265 [local_snake_noprefix      ] child_name                   | var child_name := str(_id_to_name.get(child_id, ""))
+   2268 [local_snake_noprefix      ] child_node                   | var child_node := _graph.get_node_or_null(NodePath(child_name))
+   2270 [local_noprefix            ] target                       | var target := child_node as GraphNode
+   2279 [method                    ] _on_tidy_layout              | func _on_tidy_layout() -> void:
+   2292 [method                    ] _apply_bt_layout             | func _apply_bt_layout() -> void:
+   2296 [local_noprefix            ] children                     | var children: Dictionary = {}
+   2297 [local_snake_noprefix      ] has_parent                   | var has_parent: Dictionary = {}
+   2298 [local_noprefix            ] order                        | var order: Array = []
+   2299 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2300 [local_noprefix            ] id                           | var id := str(node_id)
+   2304 [for_noprefix              ] edge                         | for edge in _edges:
+   2307 [local_snake_noprefix      ] from_id                      | var from_id := str((edge as Dictionary).get("", ""))
+   2308 [local_snake_noprefix      ] to_id                        | var to_id := str((edge as Dictionary).get("", ""))
+   2312 [local_noprefix            ] roots                        | var roots: Array = []
+   2313 [for_noprefix              ] id                           | for id in order:
+   2318 [local_noprefix            ] memo                         | var memo := {}
+   2319 [local_noprefix            ] placed                       | var placed := {}
+   2320 [local_snake_noprefix      ] cursor_x                     | var cursor_x := 80.0
+   2321 [local_snake_noprefix      ] max_y                        | var max_y := 80.0
+   2322 [for_noprefix              ] root                         | for root in roots:
+   2323 [local_snake_noprefix      ] root_id                      | var root_id := str(root)
+   2326 [local_noprefix            ] size                         | var size := _bt_measure(root_id, children, memo, {})
+   2331 [local_snake_noprefix      ] fallback_y                   | var fallback_y := max_y + BT_V_STEP
+   2332 [for_noprefix              ] id                           | for id in order:
+   2341 [method                    ] _bt_card_size                | func _bt_card_size(node_id: String) -> Vector2:
+   2341 [param_snake               ] node_id                      | func _bt_card_size(node_id: String) -> Vector2:
+   2342 [local_noprefix            ] measured                     | var measured: Variant = _bt_card_sizes.get(node_id, null)
+   2350 [method                    ] _bt_measure                  | func _bt_measure(node_id: String, children: Dictionary, memo: Dictionary, visiting: Dictionary) -> Vector2:
+   2350 [param_snake               ] node_id                      | func _bt_measure(node_id: String, children: Dictionary, memo: Dictionary, visiting: Dictionary) -> Vector2:
+   2356 [local_noprefix            ] kids                         | var kids := _as_array(children.get(node_id, []))
+   2357 [local_noprefix            ] own                          | var own := _bt_card_size(node_id)
+   2358 [local_noprefix            ] size                         | var size: Vector2
+   2363 [local_noprefix            ] width                        | var width := 0.0
+   2364 [local_noprefix            ] height                       | var height := 0.0
+   2365 [for_noprefix              ] kid                          | for kid in kids:
+   2366 [local_snake_noprefix      ] child_size                   | var child_size := _bt_measure(str(kid), children, memo, visiting)
+   2377 [method                    ] _bt_place                    | func _bt_place(node_id: String, origin: Vector2, children: Dictionary,
+   2377 [param_snake               ] node_id                      | func _bt_place(node_id: String, origin: Vector2, children: Dictionary,
+   2382 [local_noprefix            ] own                          | var own := _bt_card_size(node_id)
+   2383 [local_noprefix            ] size                         | var size: Vector2 = memo.get(node_id, own)
+   2384 [local_noprefix            ] kids                         | var kids := _as_array(children.get(node_id, []))
+   2385 [local_snake_noprefix      ] pos_x                        | var pos_x := origin.x + (size.x - own.x) * 0.5
+   2388 [local_snake_noprefix      ] first_w                      | var first_w: float = (memo.get(str(kids[0]), _bt_card_size(str(kids[0]))) as Vector2).x
+   2389 [local_snake_noprefix      ] last_w                       | var last_w: float = (memo.get(str(kids[kids.size() - 1]),
+   2391 [local_snake_noprefix      ] total_w                      | var total_w := 0.0
+   2392 [for_noprefix              ] kid                          | for kid in kids:
+   2395 [local_snake_noprefix      ] first_center                 | var first_center := origin.x + first_w * 0.5
+   2396 [local_snake_noprefix      ] last_center                  | var last_center := origin.x + total_w - last_w * 0.5
+   2402 [local_snake_noprefix      ] row_y                        | var row_y := origin.y + own.y + BT_V_GAP
+   2403 [local_snake_noprefix      ] col_x                        | var col_x := origin.x
+   2404 [for_noprefix              ] kid                          | for kid in kids:
+   2405 [local_snake_noprefix      ] kid_id                       | var kid_id := str(kid)
+   2406 [local_snake_noprefix      ] child_size                   | var child_size: Vector2 = memo.get(kid_id, _bt_card_size(kid_id))
+   2413 [method                    ] _schedule_measured_layout    | func _schedule_measured_layout() -> void:
+   2420 [method                    ] _relayout_with_measured_cards | func _relayout_with_measured_cards(seq: int) -> void:
+   2426 [local_noprefix            ] sizes                        | var sizes := {}
+   2427 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2428 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(
+   2432 [local_noprefix            ] card                         | var card := graph_node.get_combined_minimum_size()
+   2441 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2442 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(
+   2444 [local_snake_noprefix      ] pos_value                    | var pos_value: Variant = (_nodes[node_id] as Dictionary).get("", Vector2.ZERO)
+   2454 [method                    ] _on_fit_view                 | func _on_fit_view() -> void:
+   2458 [method                    ] _fit_graph_view              | func _fit_graph_view() -> void:
+   2461 [local_snake_noprefix      ] min_pos                      | var min_pos := Vector2(INF, INF)
+   2462 [local_snake_noprefix      ] max_pos                      | var max_pos := Vector2(-INF, -INF)
+   2463 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2464 [local_noprefix            ] p                            | var p: Variant = (_nodes[node_id] as Dictionary).get("", Vector2.ZERO)
+   2467 [local_noprefix            ] pos                          | var pos: Vector2 = p
+   2468 [local_noprefix            ] card                         | var card := _bt_card_size(str(node_id))
+   2474 [local_noprefix            ] margin                       | var margin := 40.0
+   2475 [local_noprefix            ] span                         | var span := max_pos - min_pos
+   2476 [local_snake_noprefix      ] zoom_x                       | var zoom_x := (_graph.size.x - margin * 2.0) / maxf(span.x, 1.0)
+   2477 [local_snake_noprefix      ] zoom_y                       | var zoom_y := (_graph.size.y - margin * 2.0) / maxf(span.y, 1.0)
+   2478 [local_noprefix            ] target                       | var target := clampf(minf(zoom_x, zoom_y), _graph.zoom_min, 1.0)
+   2481 [local_noprefix            ] view                         | var view := _graph.size / target
+   2489 [method                    ] _center_graph_view           | func _center_graph_view() -> void:
+   2492 [local_snake_noprefix      ] root_id                      | var root_id := _find_bt_root()
+   2495 [local_noprefix            ] p                            | var p: Vector2 = (_nodes[root_id] as Dictionary).get("", Vector2.ZERO)
+   2496 [local_noprefix            ] zoom                         | var zoom := maxf(_graph.zoom, 0.01)
+   2497 [local_snake_noprefix      ] view_w                       | var view_w := _graph.size.x / zoom
+   2498 [local_snake_noprefix      ] root_w                       | var root_w := _bt_card_size(root_id).x
+   2499 [local_snake_noprefix      ] target_x                     | var target_x := maxf(0.0, p.x + root_w * 0.5 - view_w * 0.5)
+   2500 [local_snake_noprefix      ] target_y                     | var target_y := maxf(0.0, p.y - 40.0 / zoom)
+   2504 [method                    ] _rebuild_graph               | func _rebuild_graph() -> void:
+   2512 [for_noprefix              ] child                        | for child in _graph.get_children():
+   2518 [local_noprefix            ] index                        | var index := 0
+   2519 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2520 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2521 [local_snake_noprefix      ] graph_node                   | var graph_node := GraphNode.new()
+   2524 [local_noprefix            ] title                        | var title := _type_label(str(node_data.get("", "")))
+   2530 [local_noprefix            ] titlebar                     | var titlebar := graph_node.get_titlebar_hbox()
+   2535 [local_snake_noprefix      ] pos_value                    | var pos_value: Variant = node_data.get("", Vector2(80, 80))
+   2538 [local_noprefix            ] label                        | var label := Label.new()
+   2544 [local_snake_noprefix      ] note_text                    | var note_text := _node_note_of(node_data)
+   2547 [local_snake_noprefix      ] note_folded                  | var note_folded := bool(node_data.get("", false))
+   2548 [local_snake_noprefix      ] note_bar                     | var note_bar := HBoxContainer.new()
+   2550 [local_snake_noprefix      ] note_title                   | var note_title := Label.new()
+   2555 [local_snake_noprefix      ] note_spacer                  | var note_spacer := Control.new()
+   2558 [local_snake_noprefix      ] note_toggle                  | var note_toggle := Button.new()
+   2572 [local_snake_noprefix      ] note_label                   | var note_label := Label.new()
+   2583 [local_snake_noprefix      ] titlebar_ref                 | var titlebar_ref := graph_node.get_titlebar_hbox()
+   2584 [for_noprefix              ] sub                          | for sub in graph_node.get_children():
+   2596 [for_noprefix              ] edge                         | for edge in _edges:
+   2597 [local_snake_noprefix      ] from_name                    | var from_name := str(_id_to_name.get(str(edge.get("", "")), ""))
+   2598 [local_snake_noprefix      ] to_name                      | var to_name := str(_id_to_name.get(str(edge.get("", "")), ""))
+   2615 [method                    ] _children_ids                | func _children_ids(node_id: String) -> Array:
+   2615 [param_snake               ] node_id                      | func _children_ids(node_id: String) -> Array:
+   2616 [local_noprefix            ] out                          | var out: Array = []
+   2617 [for_noprefix              ] edge                         | for edge in _edges:
+   2619 [local_snake_noprefix      ] to_id                        | var to_id := str(edge.get("", ""))
+   2625 [method                    ] _has_children                | func _has_children(node_id: String) -> bool:
+   2625 [param_snake               ] node_id                      | func _has_children(node_id: String) -> bool:
+   2630 [method                    ] _descendants_of              | func _descendants_of(node_id: String) -> Array:
+   2630 [param_snake               ] node_id                      | func _descendants_of(node_id: String) -> Array:
+   2631 [local_noprefix            ] out                          | var out: Array = []
+   2632 [local_noprefix            ] seen                         | var seen := {node_id: true}
+   2633 [local_noprefix            ] stack                        | var stack: Array = _children_ids(node_id)
+   2635 [local_noprefix            ] cur                          | var cur := str(stack.pop_back())
+   2644 [method                    ] _is_collapsed                | func _is_collapsed(node_id: String) -> bool:
+   2644 [param_snake               ] node_id                      | func _is_collapsed(node_id: String) -> bool:
+   2645 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes.get(node_id, {}) as Dictionary
+   2650 [method                    ] _is_card_collapsed           | func _is_card_collapsed(node_id: String) -> bool:
+   2650 [param_snake               ] node_id                      | func _is_card_collapsed(node_id: String) -> bool:
+   2651 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes.get(node_id, {}) as Dictionary
+   2655 [method                    ] _collapsed_ids               | func _collapsed_ids() -> Array:
+   2656 [local_noprefix            ] ids                          | var ids: Array = []
+   2657 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2664 [method                    ] _note_folded_ids             | func _note_folded_ids() -> Array:
+   2665 [local_noprefix            ] ids                          | var ids: Array = []
+   2666 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2674 [method                    ] _card_collapsed_ids          | func _card_collapsed_ids() -> Array:
+   2675 [local_noprefix            ] ids                          | var ids: Array = []
+   2676 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2684 [method                    ] _hidden_by_collapse          | func _hidden_by_collapse() -> Dictionary:
+   2685 [local_noprefix            ] hidden                       | var hidden := {}
+   2686 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   2687 [local_noprefix            ] id                           | var id := str(node_id)
+   2690 [for_snake_noprefix        ] child_id                     | for child_id in _descendants_of(id):
+   2695 [method                    ] _apply_collapse_visibility   | func _apply_collapse_visibility() -> void:
+   2698 [local_noprefix            ] hidden                       | var hidden := _hidden_by_collapse()
+   2699 [for_snake_noprefix        ] node_id                      | for node_id in _id_to_name.keys():
+   2700 [local_noprefix            ] id                           | var id := str(node_id)
+   2701 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(str(_id_to_name[id])))
+   2708 [method                    ] _on_toggle_note_fold         | func _on_toggle_note_fold(node_id: String) -> void:
+   2708 [param_snake               ] node_id                      | func _on_toggle_note_fold(node_id: String) -> void:
+   2711 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2720 [method                    ] _on_toggle_collapse          | func _on_toggle_collapse(node_id: String) -> void:
+   2720 [param_snake               ] node_id                      | func _on_toggle_collapse(node_id: String) -> void:
+   2723 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2724 [local_noprefix            ] fold                         | var fold := not bool(node_data.get("", false))
+   2740 [method                    ] _on_toggle_card_collapse     | func _on_toggle_card_collapse(node_id: String) -> void:
+   2740 [param_snake               ] node_id                      | func _on_toggle_card_collapse(node_id: String) -> void:
+   2743 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   2756 [method                    ] _make_fold_button            | func _make_fold_button(node_id: String) -> Button:
+   2756 [param_snake               ] node_id                      | func _make_fold_button(node_id: String) -> Button:
+   2757 [local_noprefix            ] fold                         | var fold := Button.new()
+   2773 [method                    ] _make_card_fold_button       | func _make_card_fold_button(node_id: String) -> Button:
+   2773 [param_snake               ] node_id                      | func _make_card_fold_button(node_id: String) -> Button:
+   2774 [local_noprefix            ] fold                         | var fold := Button.new()
+   2789 [method                    ] _refresh_fold_button         | func _refresh_fold_button(node_id: String) -> void:
+   2789 [param_snake               ] node_id                      | func _refresh_fold_button(node_id: String) -> void:
+   2792 [local_snake_noprefix      ] node_name                    | var node_name := str(_id_to_name.get(node_id, ""))
+   2795 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(node_name)) as GraphNode
+   2798 [local_noprefix            ] titlebar                     | var titlebar := graph_node.get_titlebar_hbox()
+   2801 [local_noprefix            ] fold                         | var fold := titlebar.get_node_or_null("") as Button
+   2802 [local_snake_noprefix      ] has_children                 | var has_children := _has_children(node_id)
+   2805 [local_snake_noprefix      ] card_fold                    | var card_fold := titlebar.get_node_or_null("") as Button
+   2806 [local_noprefix            ] button                       | var button := _make_fold_button(node_id)
+   2814 [local_noprefix            ] folded                       | var folded := _is_collapsed(node_id)
+   2821 [method                    ] _node_note_of                | func _node_note_of(node_data: Dictionary) -> String:
+   2821 [param_snake               ] node_data                    | func _node_note_of(node_data: Dictionary) -> String:
+   2822 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   2823 [local_noprefix            ] note                         | var note := str(props.get("", "")).strip_edges()
+   2830 [method                    ] _set_node_note               | func _set_node_note(owner_id: String, text: String) -> void:
+   2830 [param_snake               ] owner_id                     | func _set_node_note(owner_id: String, text: String) -> void:
+   2833 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   2834 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   2835 [local_noprefix            ] trimmed                      | var trimmed := text.strip_edges()
+   2846 [method                    ] _node_summary                | func _node_summary(node_id: String, node_data: Dictionary) -> String:
+   2846 [param_snake               ] node_id                      | func _node_summary(node_id: String, node_data: Dictionary) -> String:
+   2846 [param_snake               ] node_data                    | func _node_summary(node_id: String, node_data: Dictionary) -> String:
+   2847 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   2848 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   2849 [local_snake_noprefix      ] child_count                  | var child_count := 0
+   2850 [for_noprefix              ] edge                         | for edge in _edges:
+   2866 [local_noprefix            ] ref                          | var ref := str(props.get("", "")).strip_edges()
+   2897 [method                    ] _business_summary            | func _business_summary(node_type: String, props: Dictionary) -> String:
+   2897 [param_snake               ] node_type                    | func _business_summary(node_type: String, props: Dictionary) -> String:
+   2898 [local_noprefix            ] text                         | var text := "" + _type_label(node_type)
+   2899 [for_noprefix              ] field                        | for field in _as_array(_node_fields.get(node_type, [])):
+   2902 [local_noprefix            ] key                          | var key := str((field as Dictionary).get("", ""))
+   2912 [method                    ] _check_summary               | func _check_summary(cond: Dictionary) -> String:
+   2913 [local_noprefix            ] check                        | var check := str(cond.get("", ""))
+   2914 [local_noprefix            ] text                         | var text := "" + _check_label(check)
+   2915 [local_noprefix            ] entry                        | var entry := _schema_check(check)
+   2917 [local_snake_noprefix      ] left_id                      | var left_id := str(cond.get("", ""))
+   2918 [local_snake_noprefix      ] left_label                   | var left_label := left_id
+   2919 [for_noprefix              ] item                         | for item in _as_array(_schema.get("", [])):
+   2925 [member_snake              ] the_key                      | var the_key := str(cond.get("", "")).strip_edges()
+   2933 [for_noprefix              ] field                        | for field in fields:
+   2948 [method                    ] _action_summary              | func _action_summary(props: Dictionary) -> String:
+   2949 [local_noprefix            ] kind                         | var kind := str(props.get("", ""))
+   2950 [local_noprefix            ] text                         | var text := "" + _kind_label(kind)
+   2952 [local_noprefix            ] skill                        | var skill := str(props.get("", ""))
+   2960 [local_noprefix            ] item                         | var item := str(props.get("", ""))
+   2965 [method                    ] _bb_write_summary            | func _bb_write_summary(props: Dictionary) -> String:
+   2966 [local_noprefix            ] key                          | var key := str(props.get("", ""))
+   2967 [local_snake_noprefix      ] value_text                   | var value_text := _value_text(props.get("", ""))
+   2973 [method                    ] _npc_display                 | func _npc_display(npc_id: String) -> String:
+   2973 [param_snake               ] npc_id                       | func _npc_display(npc_id: String) -> String:
+   2974 [for_noprefix              ] option                       | for option in _npc_options():
+   2980 [method                    ] _skill_display               | func _skill_display(skillId: String) -> String:
+   2981 [for_noprefix              ] option                       | for option in _skill_options():
+   2987 [method                    ] _item_display                | func _item_display(item_id: String) -> String:
+   2987 [param_snake               ] item_id                      | func _item_display(item_id: String) -> String:
+   2988 [for_noprefix              ] option                       | for option in _item_options():
+   2995 [method                    ] _value_display               | func _value_display(field: Dictionary, value: Variant) -> String:
+   2996 [local_snake_noprefix      ] field_type                   | var field_type := str(field.get("", ""))
+   2999 [for_noprefix              ] option                       | for option in _npc_options():
+   3004 [for_noprefix              ] option                       | for option in _status_options():
+   3013 [for_noprefix              ] option                       | for option in _quest_options():
+   3024 [for_noprefix              ] option                       | for option in _speech_line_options():
+   3031 [for_noprefix              ] option                       | for option in _as_array(field.get("", [])):
+   3035 [local_noprefix            ] suffix                       | var suffix := str(field.get("", ""))
+   3044 [method                    ] _value_text                  | func _value_text(value: Variant) -> String:
+   3056 [method                    ] _sync_positions              | func _sync_positions() -> void:
+   3059 [for_snake_noprefix        ] node_id                      | for node_id in _id_to_name.keys():
+   3060 [local_snake_noprefix      ] node_name                    | var node_name := str(_id_to_name[node_id])
+   3061 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(node_name))
+   3064 [local_snake_noprefix      ] new_pos                      | var new_pos: Vector2 = (graph_node as GraphNode).position_offset
+   3065 [local_snake_noprefix      ] old_pos                      | var old_pos: Variant = (_nodes[node_id] as Dictionary).get("", Vector2(80, 80))
+   3071 [method                    ] _on_node_selected            | func _on_node_selected(node: Node) -> void:
+   3074 [local_snake_noprefix      ] node_id                      | var node_id := str(node.get_meta("", ""))
+   3084 [method                    ] _on_node_deselected          | func _on_node_deselected(node: Node) -> void:
+   3089 [method                    ] _on_delete_selected          | func _on_delete_selected() -> void:
+   3096 [method                    ] _delete_ids                  | func _delete_ids(ids: Array) -> void:
+   3100 [for_snake_noprefix        ] node_id                      | for node_id in ids:
+   3116 [method                    ] _on_connection_request       | func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+   3116 [param_snake               ] from_node                    | func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+   3116 [param_snake               ] from_port                    | func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+   3116 [param_snake               ] to_node                      | func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+   3116 [param_snake               ] to_port                      | func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+   3117 [local_snake_noprefix      ] from_id                      | var from_id := str(_name_to_id.get(str(from_node), ""))
+   3118 [local_snake_noprefix      ] to_id                        | var to_id := str(_name_to_id.get(str(to_node), ""))
+   3135 [method                    ] _on_disconnection_request    | func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> vo
+   3135 [param_snake               ] from_node                    | func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> vo
+   3135 [param_snake               ] from_port                    | func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> vo
+   3135 [param_snake               ] to_node                      | func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> vo
+   3135 [param_snake               ] to_port                      | func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> vo
+   3136 [local_snake_noprefix      ] from_id                      | var from_id := str(_name_to_id.get(str(from_node), ""))
+   3137 [local_snake_noprefix      ] to_id                        | var to_id := str(_name_to_id.get(str(to_node), ""))
+   3139 [for_noprefix              ] i                            | for i in range(_edges.size() - 1, -1, -1):
+   3140 [local_noprefix            ] edge                         | var edge: Dictionary = _edges[i]
+   3151 [method                    ] _on_delete_nodes_request     | func _on_delete_nodes_request(nodes: Array) -> void:
+   3152 [local_noprefix            ] ids                          | var ids: Array = []
+   3153 [for_snake_noprefix        ] node_name                    | for node_name in nodes:
+   3154 [local_snake_noprefix      ] node_id                      | var node_id := str(_name_to_id.get(str(node_name), ""))
+   3162 [method                    ] _load_node_into_sidebar      | func _load_node_into_sidebar(node_id: String) -> void:
+   3162 [param_snake               ] node_id                      | func _load_node_into_sidebar(node_id: String) -> void:
+   3166 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   3168 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   3169 [local_snake_noprefix      ] type_index                   | var type_index := _type_values.find(node_type)
+   3178 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   3192 [method                    ] _clear_params                | func _clear_params() -> void:
+   3197 [for_noprefix              ] child                        | for child in _params_box.get_children():
+   3209 [method                    ] _on_add_node                 | func _on_add_node() -> void:
+   3211 [local_noprefix            ] index                        | var index := _add_type_picker.selected
+   3214 [local_snake_noprefix      ] raw_type                     | var raw_type := str(_add_type_values[index])
+   3217 [local_snake_noprefix      ] node_type                    | var node_type := raw_type
+   3218 [local_snake_noprefix      ] preset_check                 | var preset_check := ""
+   3226 [method                    ] _create_node                 | func _create_node(node_type: String, preset_check: String = "") -> String:
+   3226 [param_snake               ] node_type                    | func _create_node(node_type: String, preset_check: String = "") -> String:
+   3226 [param_snake               ] preset_check                 | func _create_node(node_type: String, preset_check: String = "") -> String:
+   3227 [local_snake_noprefix      ] node_id                      | var node_id := _unique_id(node_type + "")
+   3228 [local_noprefix            ] props                        | var props := _new_node_props(node_type)
+   3236 [local_snake_noprefix      ] auto_note                    | var auto_note := _schema_desc_of(node_type, props)
+   3239 [local_noprefix            ] pos                          | var pos := Vector2(80 + (_nodes.size() % 4) * 240, 80 + int(_nodes.size() / 4) * 140)
+   3251 [method                    ] _default_left_id             | func _default_left_id() -> String:
+   3252 [for_noprefix              ] entry                        | for entry in _left_value_entries():
+   3253 [local_noprefix            ] item                         | var item: Dictionary = entry
+   3256 [local_noprefix            ] lefts                        | var lefts := _left_value_entries()
+   3261 [method                    ] _fill_condition_defaults     | func _fill_condition_defaults(props: Dictionary, check: String) -> void:
+   3262 [local_noprefix            ] entry                        | var entry := _schema_check(check)
+   3268 [for_noprefix              ] field                        | for field in _as_array(entry.get("", [])):
+   3277 [method                    ] _new_node_props              | func _new_node_props(node_type: String) -> Dictionary:
+   3277 [param_snake               ] node_type                    | func _new_node_props(node_type: String) -> Dictionary:
+   3295 [method                    ] _fields_defaults             | func _fields_defaults(fields: Array) -> Dictionary:
+   3296 [local_noprefix            ] out                          | var out: Dictionary = {}
+   3297 [for_noprefix              ] field                        | for field in fields:
+   3300 [local_noprefix            ] key                          | var key := str((field as Dictionary).get("", ""))
+   3311 [method                    ] _on_node_type_changed        | func _on_node_type_changed(index: int) -> void:
+   3318 [local_snake_noprefix      ] new_type                     | var new_type := str(_type_values[index])
+   3319 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[_selected_id]
+   3320 [local_snake_noprefix      ] old_type                     | var old_type := str(node_data.get("", ""))
+   3336 [method                    ] _converted_props             | func _converted_props(old_type: String, new_type: String, props: Dictionary) -> Dictionary:
+   3336 [param_snake               ] old_type                     | func _converted_props(old_type: String, new_type: String, props: Dictionary) -> Dictionary:
+   3336 [param_snake               ] new_type                     | func _converted_props(old_type: String, new_type: String, props: Dictionary) -> Dictionary:
+   3337 [local_noprefix            ] keep                         | var keep := {}
+   3338 [for_noprefix              ] key                          | for key in ["", ""]:
+   3345 [local_noprefix            ] action                       | var action := _canonical_action(_default_action_kind(), {})
+   3346 [for_noprefix              ] key                          | for key in keep.keys():
+   3364 [method                    ] _canonical_action            | func _canonical_action(kind: String, old_action: Dictionary) -> Dictionary:
+   3364 [param_snake               ] old_action                   | func _canonical_action(kind: String, old_action: Dictionary) -> Dictionary:
+   3367 [local_noprefix            ] out                          | var out := {"": kind}
+   3368 [local_noprefix            ] entry                        | var entry := _schema_action(kind)
+   3369 [for_noprefix              ] field                        | for field in _as_array(entry.get("", [])):
+   3374 [local_snake_noprefix      ] field_type                   | var field_type := str((field as Dictionary).get("", ""))
+   3387 [method                    ] _when_of                     | func _when_of(props: Dictionary) -> Dictionary:
+   3388 [local_noprefix            ] when                         | var when: Variant = props.get("", {})
+   3395 [method                    ] _add_priority_field          | func _add_priority_field(owner_id: String, props: Dictionary, node_type: String) -> void:
+   3395 [param_snake               ] owner_id                     | func _add_priority_field(owner_id: String, props: Dictionary, node_type: String) -> void:
+   3395 [param_snake               ] node_type                    | func _add_priority_field(owner_id: String, props: Dictionary, node_type: String) -> void:
+   3398 [local_snake_noprefix      ] parent_id                    | var parent_id := _parent_of(owner_id)
+   3403 [local_noprefix            ] field                        | var field := _as_dict(_schema.get("", {}))
+   3410 [method                    ] _rebuild_params              | func _rebuild_params(node_type: String, props: Dictionary) -> void:
+   3410 [param_snake               ] node_type                    | func _rebuild_params(node_type: String, props: Dictionary) -> void:
+   3414 [local_snake_noprefix      ] owner_id                     | var owner_id := _selected_id
+   3425 [local_noprefix            ] kind                         | var kind := str(props.get("", ""))
+   3438 [method                    ] _render_node_note            | func _render_node_note(owner_id: String) -> void:
+   3438 [param_snake               ] owner_id                     | func _render_node_note(owner_id: String) -> void:
+   3441 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes.get(owner_id, {})
+   3442 [local_noprefix            ] edit                         | var edit := TextEdit.new()
+   3455 [method                    ] _add_notice                  | func _add_notice(text: String) -> void:
+   3456 [local_noprefix            ] note                         | var note := Label.new()
+   3464 [method                    ] _condition_is_complex        | func _condition_is_complex(cond: Dictionary) -> bool:
+   3468 [method                    ] _condition_shape             | func _condition_shape(cond: Variant) -> String:
+   3481 [method                    ] _condition_children          | func _condition_children(cond: Variant) -> Array:
+   3494 [method                    ] _cond_at                     | func _cond_at(root: Variant, path: Array) -> Variant:
+   3495 [local_noprefix            ] current                      | var current: Variant = root
+   3496 [for_noprefix              ] step                         | for step in path:
+   3508 [method                    ] _cond_set_at                 | func _cond_set_at(root: Variant, path: Array, value: Variant) -> void:
+   3511 [local_noprefix            ] parent                       | var parent := _cond_at(root, path.slice(0, path.size() - 1))
+   3514 [local_noprefix            ] last                         | var last: Variant = path[path.size() - 1]
+   3516 [local_noprefix            ] arr                          | var arr: Array = parent
+   3517 [local_noprefix            ] index                        | var index := int(last)
+   3524 [method                    ] _cond_remove_at              | func _cond_remove_at(root: Variant, path: Array) -> void:
+   3527 [local_noprefix            ] parent                       | var parent := _cond_at(root, path.slice(0, path.size() - 1))
+   3530 [local_noprefix            ] last                         | var last: Variant = path[path.size() - 1]
+   3532 [local_noprefix            ] index                        | var index := int(last)
+   3539 [method                    ] _cond_first_leaf             | func _cond_first_leaf(cond: Variant) -> Dictionary:
+   3541 [local_noprefix            ] shape                        | var shape := _condition_shape(cond)
+   3544 [for_noprefix              ] child                        | for child in _condition_children(cond):
+   3545 [local_noprefix            ] leaf                         | var leaf := _cond_first_leaf(child)
+   3551 [method                    ] _cond_leaf_paths             | func _cond_leaf_paths(cond: Variant, path: Array) -> Array:
+   3552 [local_noprefix            ] shape                        | var shape := _condition_shape(cond)
+   3555 [local_noprefix            ] out                          | var out: Array = []
+   3557 [for_noprefix              ] i                            | for i in range((cond as Array).size()):
+   3560 [local_noprefix            ] d                            | var d: Dictionary = cond
+   3562 [for_noprefix              ] i                            | for i in range((d[""] as Array).size()):
+   3565 [for_noprefix              ] i                            | for i in range((d[""] as Array).size()):
+   3572 [method                    ] _condition_writer            | func _condition_writer(owner_id: String, node_type: String, entry_index: int) -> Callable:
+   3572 [param_snake               ] owner_id                     | func _condition_writer(owner_id: String, node_type: String, entry_index: int) -> Callable:
+   3572 [param_snake               ] node_type                    | func _condition_writer(owner_id: String, node_type: String, entry_index: int) -> Callable:
+   3572 [param_snake               ] entry_index                  | func _condition_writer(owner_id: String, node_type: String, entry_index: int) -> Callable:
+   3573 [lambda_param_snake        ] new_cond                     | return func(new_cond: Dictionary) -> void:
+   3576 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   3577 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   3589 [method                    ] _commit_condition            | func _commit_condition(new_root: Dictionary, rebuild_sidebar: bool) -> void:
+   3589 [param_snake               ] new_root                     | func _commit_condition(new_root: Dictionary, rebuild_sidebar: bool) -> void:
+   3589 [param_snake               ] rebuild_sidebar              | func _commit_condition(new_root: Dictionary, rebuild_sidebar: bool) -> void:
+   3597 [method                    ] _write_cond_leaf             | func _write_cond_leaf(key: String, value: Variant) -> void:
+   3600 [local_noprefix            ] root                         | var root := _cond_root.duplicate(true)
+   3601 [local_snake_noprefix      ] leaf_v                       | var leaf_v: Variant = _cond_at(root, _cond_path)
+   3604 [local_noprefix            ] leaf                         | var leaf: Dictionary = leaf_v
+   3610 [method                    ] _render_condition_editor     | func _render_condition_editor(owner_id: String, node_type: String, root: Dictionary, entry_index := -1) -> voi
+   3610 [param_snake               ] owner_id                     | func _render_condition_editor(owner_id: String, node_type: String, root: Dictionary, entry_index := -1) -> voi
+   3610 [param_snake               ] node_type                    | func _render_condition_editor(owner_id: String, node_type: String, root: Dictionary, entry_index := -1) -> voi
+   3610 [param_snake               ] entry_index                  | func _render_condition_editor(owner_id: String, node_type: String, root: Dictionary, entry_index := -1) -> voi
+   3622 [local_noprefix            ] leaves                       | var leaves := _cond_leaf_paths(_cond_root, [])
+   3623 [local_snake_noprefix      ] selected_ok                  | var selected_ok := false
+   3624 [for_snake_noprefix        ] leaf_path                    | for leaf_path in leaves:
+   3635 [method                    ] _add_cond_mode_row           | func _add_cond_mode_row(owner_id: String, node_type: String, path: Array, current: String) -> OptionButton:
+   3635 [param_snake               ] owner_id                     | func _add_cond_mode_row(owner_id: String, node_type: String, path: Array, current: String) -> OptionButton:
+   3635 [param_snake               ] node_type                    | func _add_cond_mode_row(owner_id: String, node_type: String, path: Array, current: String) -> OptionButton:
+   3637 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   3639 [local_noprefix            ] modes                        | var modes := [["", ""], ["", ""], ["", ""], ["", ""]]
+   3640 [local_noprefix            ] selected                     | var selected := 0
+   3641 [for_noprefix              ] i                            | for i in range(modes.size()):
+   3653 [method                    ] _render_condition_simple     | func _render_condition_simple(owner_id: String, node_type: String, cond: Dictionary, entry_index: int) -> void
+   3653 [param_snake               ] owner_id                     | func _render_condition_simple(owner_id: String, node_type: String, cond: Dictionary, entry_index: int) -> void
+   3653 [param_snake               ] node_type                    | func _render_condition_simple(owner_id: String, node_type: String, cond: Dictionary, entry_index: int) -> void
+   3653 [param_snake               ] entry_index                  | func _render_condition_simple(owner_id: String, node_type: String, cond: Dictionary, entry_index: int) -> void
+   3654 [local_noprefix            ] check                        | var check := str(cond.get("", ""))
+   3663 [method                    ] _add_emotion_threshold_hint  | func _add_emotion_threshold_hint(check: String, cond: Dictionary) -> void:
+   3666 [local_noprefix            ] key                          | var key := str(cond.get("", "")).strip_edges()
+   3669 [local_noprefix            ] emotion                      | var emotion := key.trim_prefix("")
+   3670 [local_noprefix            ] thresholds                   | var thresholds := _as_dict(_data_dict("").get("", {}))
+   3673 [local_noprefix            ] threshold                    | var threshold := float(thresholds[emotion])
+   3674 [local_noprefix            ] value                        | var value := float(cond.get("", 0))
+   3675 [local_noprefix            ] label                        | var label := str(_emotion_names.get(emotion, emotion))
+   3682 [method                    ] _render_condition_tree       | func _render_condition_tree(owner_id: String, node_type: String, cond: Variant, path: Array, depth: int) -> vo
+   3682 [param_snake               ] owner_id                     | func _render_condition_tree(owner_id: String, node_type: String, cond: Variant, path: Array, depth: int) -> vo
+   3682 [param_snake               ] node_type                    | func _render_condition_tree(owner_id: String, node_type: String, cond: Variant, path: Array, depth: int) -> vo
+   3683 [local_noprefix            ] shape                        | var shape := _condition_shape(cond)
+   3684 [local_noprefix            ] prefix                       | var prefix := "".repeat(depth)
+   3685 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   3688 [local_noprefix            ] marker                       | var marker := "" if path == _cond_path else prefix
+   3689 [local_noprefix            ] title                        | var title := ""
+   3699 [local_noprefix            ] label                        | var label := Label.new()
+   3704 [local_snake_noprefix      ] mode_picker                  | var mode_picker := OptionButton.new()
+   3706 [local_noprefix            ] modes                        | var modes := [["", ""], ["", ""], ["", ""], ["", ""]]
+   3707 [local_noprefix            ] selected                     | var selected := 0
+   3708 [for_noprefix              ] i                            | for i in range(modes.size()):
+   3718 [local_noprefix            ] edit                         | var edit := Button.new()
+   3720 [local_snake_noprefix      ] select_path                  | var select_path := path.duplicate()
+   3727 [local_snake_noprefix      ] add_leaf                     | var add_leaf := Button.new()
+   3729 [local_snake_noprefix      ] add_path                     | var add_path := path.duplicate()
+   3732 [local_snake_noprefix      ] add_group                    | var add_group := Button.new()
+   3734 [local_snake_noprefix      ] group_path                   | var group_path := path.duplicate()
+   3738 [local_noprefix            ] del                          | var del := Button.new()
+   3740 [local_snake_noprefix      ] del_path                     | var del_path := path.duplicate()
+   3746 [for_noprefix              ] i                            | for i in range((cond as Array).size()):
+   3749 [local_noprefix            ] d                            | var d: Dictionary = cond
+   3751 [for_noprefix              ] i                            | for i in range((d[""] as Array).size()):
+   3754 [for_noprefix              ] i                            | for i in range((d[""] as Array).size()):
+   3760 [method                    ] _render_condition_leaf_editor | func _render_condition_leaf_editor(owner_id: String, node_type: String) -> void:
+   3760 [param_snake               ] owner_id                     | func _render_condition_leaf_editor(owner_id: String, node_type: String) -> void:
+   3760 [param_snake               ] node_type                    | func _render_condition_leaf_editor(owner_id: String, node_type: String) -> void:
+   3761 [local_snake_noprefix      ] leaf_v                       | var leaf_v: Variant = _cond_at(_cond_root, _cond_path)
+   3765 [local_noprefix            ] leaf                         | var leaf: Dictionary = leaf_v
+   3766 [local_noprefix            ] check                        | var check := str(leaf.get("", ""))
+   3774 [method                    ] _change_cond_mode            | func _change_cond_mode(owner_id: String, node_type: String, path: Array, mode: String) -> void:
+   3774 [param_snake               ] owner_id                     | func _change_cond_mode(owner_id: String, node_type: String, path: Array, mode: String) -> void:
+   3774 [param_snake               ] node_type                    | func _change_cond_mode(owner_id: String, node_type: String, path: Array, mode: String) -> void:
+   3775 [local_noprefix            ] root                         | var root := _cond_root.duplicate(true)
+   3776 [local_noprefix            ] current                      | var current: Variant = _cond_at(root, path)
+   3779 [local_noprefix            ] replacement                  | var replacement: Variant = current
+   3780 [local_noprefix            ] shape                        | var shape := _condition_shape(current)
+   3787 [local_noprefix            ] children                     | var children := _condition_children(current)
+   3802 [method                    ] _add_cond_child              | func _add_cond_child(owner_id: String, node_type: String, path: Array, is_group: bool) -> void:
+   3802 [param_snake               ] owner_id                     | func _add_cond_child(owner_id: String, node_type: String, path: Array, is_group: bool) -> void:
+   3802 [param_snake               ] node_type                    | func _add_cond_child(owner_id: String, node_type: String, path: Array, is_group: bool) -> void:
+   3802 [param_snake               ] is_group                     | func _add_cond_child(owner_id: String, node_type: String, path: Array, is_group: bool) -> void:
+   3803 [local_noprefix            ] root                         | var root := _cond_root.duplicate(true)
+   3804 [local_noprefix            ] current                      | var current: Variant = _cond_at(root, path)
+   3807 [local_noprefix            ] shape                        | var shape := _condition_shape(current)
+   3809 [local_noprefix            ] wrapped                      | var wrapped := {"": [current]}
+   3818 [local_snake_noprefix      ] new_child                    | var new_child: Variant = {"": ""} if not is_group else {"": [{"": ""}]}
+   3819 [local_snake_noprefix      ] child_path                   | var child_path: Array = []
+   3824 [local_noprefix            ] key                          | var key := "" if (current as Dictionary).get("") is Array else ""
+   3825 [local_noprefix            ] arr                          | var arr: Array = current[key]
+   3833 [method                    ] _delete_cond_node            | func _delete_cond_node(owner_id: String, node_type: String, path: Array) -> void:
+   3833 [param_snake               ] owner_id                     | func _delete_cond_node(owner_id: String, node_type: String, path: Array) -> void:
+   3833 [param_snake               ] node_type                    | func _delete_cond_node(owner_id: String, node_type: String, path: Array) -> void:
+   3836 [local_noprefix            ] root                         | var root := _cond_root.duplicate(true)
+   3842 [method                    ] _change_cond_leaf_check      | func _change_cond_leaf_check(owner_id: String, node_type: String, path: Array, index: int) -> void:
+   3842 [param_snake               ] owner_id                     | func _change_cond_leaf_check(owner_id: String, node_type: String, path: Array, index: int) -> void:
+   3842 [param_snake               ] node_type                    | func _change_cond_leaf_check(owner_id: String, node_type: String, path: Array, index: int) -> void:
+   3843 [local_noprefix            ] ids                          | var ids := _form_check_ids if not _form_check_ids.is_empty() else _check_ids
+   3846 [local_noprefix            ] check                        | var check := str(ids[index])
+   3847 [local_noprefix            ] leaf                         | var leaf := {"": check}
+   3848 [local_noprefix            ] schema                       | var schema := _schema_check(check)
+   3849 [for_noprefix              ] field                        | for field in _as_array(schema.get("", [])):
+   3859 [local_noprefix            ] root                         | var root := _cond_root.duplicate(true)
+   3864 [method                    ] _add_choice_picker           | func _add_choice_picker(title: String, ids: Array, labeler: Callable, current: String, callback: Callable) -> 
+   3866 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   3871 [local_noprefix            ] selected                     | var selected := 0
+   3872 [for_noprefix              ] i                            | for i in range(ids.size()):
+   3873 [local_noprefix            ] id                           | var id := str(ids[i])
+   3885 [method                    ] _render_check_fields         | func _render_check_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3885 [param_snake               ] owner_id                     | func _render_check_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3885 [param_snake               ] node_type                    | func _render_check_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3886 [local_noprefix            ] entry                        | var entry := _schema_check(check)
+   3892 [local_noprefix            ] fields                       | var fields := _as_array(entry.get("", []))
+   3894 [local_noprefix            ] hint                         | var hint := Label.new()
+   3904 [method                    ] _render_operator_fields      | func _render_operator_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3904 [param_snake               ] owner_id                     | func _render_operator_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3904 [param_snake               ] node_type                    | func _render_operator_fields(owner_id: String, node_type: String, check: String, cond: Dictionary) -> void:
+   3905 [local_noprefix            ] lefts                        | var lefts := _left_value_entries()
+   3909 [local_snake_noprefix      ] current_left                 | var current_left := str(cond.get("", "")).strip_edges()
+   3912 [local_snake_noprefix      ] left_entry                   | var left_entry := {}
+   3913 [for_noprefix              ] entry                        | for entry in lefts:
+   3918 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   3923 [for_noprefix              ] i                            | for i in range(lefts.size()):
+   3924 [local_noprefix            ] item                         | var item: Dictionary = lefts[i]
+   3932 [local_noprefix            ] needs                        | var needs := str(left_entry.get("", ""))
+   3937 [local_snake_noprefix      ] value_type                   | var value_type := "" if (check == "" or check == "") else ""
+   3938 [local_snake_noprefix      ] default_value                | var default_value: Variant = "" if value_type == "" else 0
+   3946 [method                    ] _on_left_value_changed       | func _on_left_value_changed(owner_id: String, node_type: String, left_id: String) -> void:
+   3946 [param_snake               ] owner_id                     | func _on_left_value_changed(owner_id: String, node_type: String, left_id: String) -> void:
+   3946 [param_snake               ] node_type                    | func _on_left_value_changed(owner_id: String, node_type: String, left_id: String) -> void:
+   3946 [param_snake               ] left_id                      | func _on_left_value_changed(owner_id: String, node_type: String, left_id: String) -> void:
+   3947 [local_noprefix            ] needs                        | var needs := ""
+   3948 [for_noprefix              ] entry                        | for entry in _left_value_entries():
+   3955 [local_noprefix            ] props                        | var props := _as_dict((_nodes.get(owner_id, {}) as Dictionary).get("", {}))
+   3960 [method                    ] _left_value_entries          | func _left_value_entries() -> Array:
+   3961 [local_noprefix            ] out                          | var out: Array = []
+   3962 [for_noprefix              ] entry                        | for entry in _as_array(_schema.get("", [])):
+   3968 [method                    ] _render_action_fields        | func _render_action_fields(owner_id: String, node_type: String, kind: String, action: Dictionary) -> void:
+   3968 [param_snake               ] owner_id                     | func _render_action_fields(owner_id: String, node_type: String, kind: String, action: Dictionary) -> void:
+   3968 [param_snake               ] node_type                    | func _render_action_fields(owner_id: String, node_type: String, kind: String, action: Dictionary) -> void:
+   3969 [local_noprefix            ] entry                        | var entry := _schema_action(kind)
+   3972 [local_noprefix            ] fields                       | var fields := _as_array(entry.get("", []))
+   3974 [local_noprefix            ] hint                         | var hint := Label.new()
+   3979 [local_snake_noprefix      ] used_keys                    | var used_keys := {}
+   3980 [for_noprefix              ] field                        | for field in fields:
+   3983 [local_snake_noprefix      ] field_type                   | var field_type := str((field as Dictionary).get("", ""))
+   3993 [for_noprefix              ] field                        | for field in _as_array(_common_action_fields.get(_unit, [])):
+   3998 [method                    ] _render_fields               | func _render_fields(fields: Array, values: Dictionary, owner_id: String, node_type: String) -> void:
+   3998 [param_snake               ] owner_id                     | func _render_fields(fields: Array, values: Dictionary, owner_id: String, node_type: String) -> void:
+   3998 [param_snake               ] node_type                    | func _render_fields(fields: Array, values: Dictionary, owner_id: String, node_type: String) -> void:
+   3999 [for_noprefix              ] field                        | for field in fields:
+   4002 [local_noprefix            ] key                          | var key := str((field as Dictionary).get("", ""))
+   4003 [local_noprefix            ] current                      | var current: Variant = values.get(key, _field_default(field))
+   4008 [method                    ] _add_field                   | func _add_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String,
+   4008 [param_snake               ] owner_id                     | func _add_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String,
+   4008 [param_snake               ] node_type                    | func _add_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String,
+   4008 [param_snake               ] current_override             | func _add_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String,
+   4010 [local_noprefix            ] key                          | var key := str(field.get("", ""))
+   4011 [local_noprefix            ] label                        | var label := str(field.get("", key))
+   4012 [local_snake_noprefix      ] field_type                   | var field_type := str(field.get("", ""))
+   4013 [local_noprefix            ] current                      | var current: Variant = current_override
+   4017 [local_noprefix            ] refresh                      | var refresh := _summary_refreshes(field_type, key)
+   4020 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   4028 [lambda_param_snake        ] value_now                    | spin.value_changed.connect(func(value_now: float) -> void:
+   4032 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   4040 [lambda_param_snake        ] value_now                    | spin.value_changed.connect(func(value_now: float) -> void:
+   4044 [local_noprefix            ] pair                         | var pair := _as_array(current)
+   4045 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   4048 [local_noprefix            ] low                          | var low := _make_range_spin(field, "" + key + "", 0, row)
+   4049 [local_noprefix            ] high                         | var high := _make_range_spin(field, "" + key + "", 1, row)
+   4053 [lambda_param_snake        ] value_now                    | low.value_changed.connect(func(value_now: float) -> void:
+   4055 [lambda_param_snake        ] value_now                    | high.value_changed.connect(func(value_now: float) -> void:
+   4058 [local_noprefix            ] check                        | var check := CheckButton.new()
+   4067 [local_noprefix            ] edit                         | var edit := TextEdit.new()
+   4076 [local_noprefix            ] edit                         | var edit := LineEdit.new()
+   4079 [lambda_param_snake        ] text_now                     | edit.text_changed.connect(func(text_now: String) -> void:
+   4083 [local_noprefix            ] picker                       | var picker := _add_option_control(key, _as_array(field.get("", [])), current)
+   4085 [local_noprefix            ] raw                          | var raw: Variant = picker.get_item_metadata(index)
+   4114 [local_noprefix            ] edit                         | var edit := LineEdit.new()
+   4117 [lambda_param_snake        ] text_now                     | edit.text_changed.connect(func(text_now: String) -> void:
+   4122 [method                    ] _make_range_spin             | func _make_range_spin(field: Dictionary, control_name: String, _index: int, parent: Node) -> SpinBox:
+   4122 [param_snake               ] control_name                 | func _make_range_spin(field: Dictionary, control_name: String, _index: int, parent: Node) -> SpinBox:
+   4123 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   4134 [method                    ] _add_option_control          | func _add_option_control(key: String, options: Array, current: Variant) -> OptionButton:
+   4135 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   4141 [local_noprefix            ] selected                     | var selected := -1
+   4142 [for_noprefix              ] i                            | for i in range(options.size()):
+   4145 [local_noprefix            ] option                       | var option: Dictionary = options[i]
+   4146 [local_noprefix            ] text                         | var text := str(option.get("", option.get("", "")))
+   4160 [method                    ] _add_data_picker             | func _add_data_picker(key: String, options: Array, current: Variant, owner_id: String,
+   4160 [param_snake               ] owner_id                     | func _add_data_picker(key: String, options: Array, current: Variant, owner_id: String,
+   4160 [param_snake               ] node_type                    | func _add_data_picker(key: String, options: Array, current: Variant, owner_id: String,
+   4162 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   4167 [local_noprefix            ] selected                     | var selected := 0
+   4168 [for_noprefix              ] i                            | for i in range(options.size()):
+   4171 [local_noprefix            ] option                       | var option: Dictionary = options[i]
+   4172 [local_noprefix            ] label                        | var label := str(option.get("", option.get("", "")))
+   4180 [local_noprefix            ] found                        | var found := false
+   4181 [for_noprefix              ] i                            | for i in range(picker.item_count):
+   4196 [method                    ] _add_tree_picker             | func _add_tree_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4196 [param_snake               ] owner_id                     | func _add_tree_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4196 [param_snake               ] node_type                    | func _add_tree_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4197 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   4204 [local_noprefix            ] selected                     | var selected := 0
+   4206 [local_noprefix            ] options                      | var options := _tree_options(false, _unit, "", true, true)
+   4207 [for_noprefix              ] i                            | for i in range(options.size()):
+   4208 [local_noprefix            ] option                       | var option: Dictionary = options[i]
+   4215 [local_snake_noprefix      ] tree_id                      | var tree_id := str(picker.get_item_metadata(index))
+   4217 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   4221 [local_snake_noprefix      ] open_button                  | var open_button := Button.new()
+   4231 [method                    ] _open_referenced_tree        | func _open_referenced_tree(tree_id: String) -> void:
+   4231 [param_snake               ] tree_id                      | func _open_referenced_tree(tree_id: String) -> void:
+   4237 [method                    ] _add_bb_key_picker           | func _add_bb_key_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4237 [param_snake               ] owner_id                     | func _add_bb_key_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4237 [param_snake               ] node_type                    | func _add_bb_key_picker(key: String, current: Variant, owner_id: String, node_type: String) -> void:
+   4238 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   4241 [local_noprefix            ] picker                       | var picker := OptionButton.new()
+   4246 [local_noprefix            ] options                      | var options := _bb_options()
+   4247 [local_noprefix            ] selected                     | var selected := 0
+   4248 [local_snake_noprefix      ] current_text                 | var current_text := str(current)
+   4249 [for_noprefix              ] i                            | for i in range(options.size()):
+   4250 [local_noprefix            ] option                       | var option: Dictionary = options[i]
+   4256 [local_snake_noprefix      ] sys_options                  | var sys_options: Array = []
+   4262 [local_noprefix            ] added                        | var added := false
+   4263 [for_noprefix              ] option                       | for option in sys_options:
+   4266 [local_snake_noprefix      ] sys_key                      | var sys_key := str((option as Dictionary).get("", ""))
+   4267 [local_noprefix            ] dup                          | var dup := false
+   4268 [for_noprefix              ] i                            | for i in range(picker.item_count):
+   4282 [local_snake_noprefix      ] dup_current                  | var dup_current := false
+   4283 [for_noprefix              ] i                            | for i in range(picker.item_count):
+   4288 [local_snake_noprefix      ] current_label                | var current_label := _system_key_label(current_text)
+   4299 [local_snake_noprefix      ] add_button                   | var add_button := Button.new()
+   4307 [method                    ] _add_bb_value_field          | func _add_bb_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4307 [param_snake               ] owner_id                     | func _add_bb_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4307 [param_snake               ] node_type                    | func _add_bb_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4308 [local_noprefix            ] key                          | var key := str(field.get("", ""))
+   4309 [local_noprefix            ] label                        | var label := str(field.get("", ""))
+   4310 [local_snake_noprefix      ] var_key                      | var var_key := str(action.get("", ""))
+   4311 [local_snake_noprefix      ] var_data                     | var var_data := _bb_var_of(var_key)
+   4312 [local_snake_noprefix      ] type_id                      | var type_id := str(var_data.get("", ""))
+   4319 [local_noprefix            ] current                      | var current: Variant = action.get(key, _field_default(field))
+   4328 [local_snake_noprefix      ] register_button              | var register_button := Button.new()
+   4330 [local_snake_noprefix      ] register_key                 | var register_key := var_key
+   4338 [local_noprefix            ] edit                         | var edit := LineEdit.new()
+   4341 [lambda_param_snake        ] text_now                     | edit.text_changed.connect(func(text_now: String) -> void:
+   4345 [local_noprefix            ] check                        | var check := CheckButton.new()
+   4354 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   4360 [lambda_param_snake        ] value_now                    | spin.value_changed.connect(func(value_now: float) -> void:
+   4364 [local_noprefix            ] edit                         | var edit := LineEdit.new()
+   4367 [lambda_param_snake        ] text_now                     | edit.text_changed.connect(func(text_now: String) -> void:
+   4373 [method                    ] _add_add_value_field         | func _add_add_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4373 [param_snake               ] owner_id                     | func _add_add_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4373 [param_snake               ] node_type                    | func _add_add_value_field(field: Dictionary, action: Dictionary, owner_id: String, node_type: String) -> void:
+   4374 [local_snake_noprefix      ] var_key                      | var var_key := str(action.get("", ""))
+   4384 [local_snake_noprefix      ] var_data                     | var var_data := _bb_var_of(var_key)
+   4387 [local_snake_noprefix      ] register_button              | var register_button := Button.new()
+   4389 [local_snake_noprefix      ] register_key                 | var register_key := var_key
+   4397 [local_noprefix            ] spin                         | var spin := SpinBox.new()
+   4404 [lambda_param_snake        ] value_now                    | spin.value_changed.connect(func(value_now: float) -> void:
+   4409 [method                    ] _coerce_number               | func _coerce_number(text: String) -> Variant:
+   4410 [local_noprefix            ] trimmed                      | var trimmed := text.strip_edges()
+   4418 [method                    ] _add_point_field             | func _add_point_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4418 [param_snake               ] owner_id                     | func _add_point_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4418 [param_snake               ] node_type                    | func _add_point_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4419 [local_noprefix            ] key                          | var key := str(field.get("", ""))
+   4420 [local_noprefix            ] xKey                         | var xKey := str(field.get("", ""))
+   4421 [local_noprefix            ] yKey                         | var yKey := str(field.get("", ""))
+   4422 [local_noprefix            ] optional                     | var optional := bool(field.get("", false))
+   4423 [local_snake_noprefix      ] has_point                    | var has_point := values.has(xKey) and values.has(yKey)
+   4424 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   4427 [local_noprefix            ] enabled                      | var enabled := not optional or has_point
+   4429 [local_noprefix            ] toggle                       | var toggle := CheckButton.new()
+   4441 [local_snake_noprefix      ] x_spin                       | var x_spin := SpinBox.new()
+   4452 [local_snake_noprefix      ] y_spin                       | var y_spin := SpinBox.new()
+   4463 [lambda_param_snake        ] value_now                    | x_spin.value_changed.connect(func(value_now: float) -> void:
+   4465 [lambda_param_snake        ] value_now                    | y_spin.value_changed.connect(func(value_now: float) -> void:
+   4469 [method                    ] _add_points_field            | func _add_points_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4469 [param_snake               ] owner_id                     | func _add_points_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4469 [param_snake               ] node_type                    | func _add_points_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void:
+   4470 [local_noprefix            ] key                          | var key := str(field.get("", ""))
+   4471 [local_noprefix            ] points                       | var points := _as_array(values.get(key, []))
+   4472 [for_noprefix              ] index                        | for index in range(points.size()):
+   4475 [local_noprefix            ] pair                         | var pair: Array = points[index]
+   4476 [local_noprefix            ] row                          | var row := HBoxContainer.new()
+   4479 [local_snake_noprefix      ] x_spin                       | var x_spin := SpinBox.new()
+   4488 [local_snake_noprefix      ] y_spin                       | var y_spin := SpinBox.new()
+   4497 [local_snake_noprefix      ] point_index                  | var point_index := index
+   4498 [lambda_param_snake        ] value_now                    | x_spin.value_changed.connect(func(value_now: float) -> void:
+   4500 [lambda_param_snake        ] value_now                    | y_spin.value_changed.connect(func(value_now: float) -> void:
+   4502 [local_noprefix            ] del                          | var del := Button.new()
+   4507 [local_noprefix            ] add                          | var add := Button.new()
+   4513 [local_noprefix            ] hint                         | var hint := Label.new()
+   4519 [method                    ] _add_land_kinds_field        | func _add_land_kinds_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void
+   4519 [param_snake               ] owner_id                     | func _add_land_kinds_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void
+   4519 [param_snake               ] node_type                    | func _add_land_kinds_field(field: Dictionary, values: Dictionary, owner_id: String, node_type: String) -> void
+   4520 [local_noprefix            ] key                          | var key := str(field.get("", ""))
+   4521 [local_noprefix            ] options                      | var options := _as_array(field.get("", []))
+   4522 [local_noprefix            ] current                      | var current := _as_array(values.get(key, []))
+   4523 [local_noprefix            ] flow                         | var flow := HFlowContainer.new()
+   4526 [for_noprefix              ] option                       | for option in options:
+   4529 [local_noprefix            ] kind                         | var kind := str((option as Dictionary).get("", ""))
+   4530 [local_noprefix            ] check                        | var check := CheckButton.new()
+   4534 [local_snake_noprefix      ] field_key                    | var field_key := key
+   4536 [local_noprefix            ] picked                       | var picked: Array = []
+   4537 [for_noprefix              ] child                        | for child in flow.get_children():
+   4544 [method                    ] _summary_refreshes           | func _summary_refreshes(field_type: String, key: String) -> bool:
+   4544 [param_snake               ] field_type                   | func _summary_refreshes(field_type: String, key: String) -> bool:
+   4555 [method                    ] _write_field                 | func _write_field(owner_id: String, node_type: String, key: String, value: Variant, refresh: bool) -> void:
+   4555 [param_snake               ] owner_id                     | func _write_field(owner_id: String, node_type: String, key: String, value: Variant, refresh: bool) -> void:
+   4555 [param_snake               ] node_type                    | func _write_field(owner_id: String, node_type: String, key: String, value: Variant, refresh: bool) -> void:
+   4563 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4564 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4574 [method                    ] _erase_fields                | func _erase_fields(owner_id: String, node_type: String, keys: Array) -> void:
+   4574 [param_snake               ] owner_id                     | func _erase_fields(owner_id: String, node_type: String, keys: Array) -> void:
+   4574 [param_snake               ] node_type                    | func _erase_fields(owner_id: String, node_type: String, keys: Array) -> void:
+   4577 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4578 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4579 [for_noprefix              ] key                          | for key in keys:
+   4586 [method                    ] _refresh_node_title          | func _refresh_node_title(owner_id: String) -> void:
+   4586 [param_snake               ] owner_id                     | func _refresh_node_title(owner_id: String) -> void:
+   4589 [local_snake_noprefix      ] node_name                    | var node_name := str(_id_to_name.get(owner_id, ""))
+   4592 [local_snake_noprefix      ] graph_node                   | var graph_node := _graph.get_node_or_null(NodePath(node_name))
+   4595 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4596 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   4597 [local_noprefix            ] title                        | var title := "" % [_type_label(str(node_data.get("", ""))), owner_id]
+   4598 [local_noprefix            ] display                      | var display := str(props.get("", "")).strip_edges()
+   4604 [method                    ] _write_point                 | func _write_point(key: String, index: int, axis: int, value: int, owner_id: String, node_type: String) -> void
+   4604 [param_snake               ] owner_id                     | func _write_point(key: String, index: int, axis: int, value: int, owner_id: String, node_type: String) -> void
+   4604 [param_snake               ] node_type                    | func _write_point(key: String, index: int, axis: int, value: int, owner_id: String, node_type: String) -> void
+   4607 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4608 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4609 [local_noprefix            ] points                       | var points := _as_array(props.get(key, []))
+   4612 [local_noprefix            ] pair                         | var pair: Array = points[index] if points[index] is Array else [0, 0]
+   4620 [method                    ] _add_point                   | func _add_point(key: String, owner_id: String, node_type: String) -> void:
+   4620 [param_snake               ] owner_id                     | func _add_point(key: String, owner_id: String, node_type: String) -> void:
+   4620 [param_snake               ] node_type                    | func _add_point(key: String, owner_id: String, node_type: String) -> void:
+   4623 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4624 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   4625 [local_noprefix            ] points                       | var points := _as_array(props.get(key, [])).duplicate(true)
+   4631 [method                    ] _remove_point                | func _remove_point(key: String, index: int, owner_id: String, node_type: String) -> void:
+   4631 [param_snake               ] owner_id                     | func _remove_point(key: String, index: int, owner_id: String, node_type: String) -> void:
+   4631 [param_snake               ] node_type                    | func _remove_point(key: String, index: int, owner_id: String, node_type: String) -> void:
+   4634 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[owner_id]
+   4635 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {}))
+   4636 [local_noprefix            ] points                       | var points := _as_array(props.get(key, [])).duplicate(true)
+   4646 [method                    ] _on_bt_action_changed        | func _on_bt_action_changed(index: int) -> void:
+   4649 [local_noprefix            ] ids                          | var ids := _form_action_ids if not _form_action_ids.is_empty() else _action_ids
+   4654 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[_selected_id]
+   4657 [local_noprefix            ] kind                         | var kind := str(ids[index])
+   4658 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4659 [local_snake_noprefix      ] old_action                   | var old_action := props
+   4674 [method                    ] _on_when_changed             | func _on_when_changed(index: int) -> void:
+   4677 [local_noprefix            ] ids                          | var ids := _form_check_ids if not _form_check_ids.is_empty() else _check_ids
+   4682 [local_noprefix            ] check                        | var check := str(ids[index])
+   4683 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[_selected_id]
+   4684 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   4685 [local_noprefix            ] cond                         | var cond := {"": check}
+   4686 [local_noprefix            ] entry                        | var entry := _schema_check(check)
+   4687 [for_noprefix              ] field                        | for field in _as_array(entry.get("", [])):
+   4692 [local_snake_noprefix      ] field_type                   | var field_type := str((field as Dictionary).get("", ""))
+   4700 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4717 [method                    ] _on_open_path_preset         | func _on_open_path_preset() -> void:
+   4733 [method                    ] _schema_desc_of              | func _schema_desc_of(node_type: String, props: Dictionary) -> String:
+   4733 [param_snake               ] node_type                    | func _schema_desc_of(node_type: String, props: Dictionary) -> String:
+   4738 [for_noprefix              ] entry                        | for entry in _schema_types(""):
+   4745 [method                    ] _is_path_action_node         | func _is_path_action_node(node_id: String) -> bool:
+   4745 [param_snake               ] node_id                      | func _is_path_action_node(node_id: String) -> bool:
+   4748 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   4757 [method                    ] _open_path_editor_for        | func _open_path_editor_for(node_id: String) -> void:
+   4757 [param_snake               ] node_id                      | func _open_path_editor_for(node_id: String) -> void:
+   4760 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   4775 [method                    ] _sync_path_editor_target     | func _sync_path_editor_target() -> void:
+   4786 [method                    ] _on_path_preset_applied      | func _on_path_preset_applied(data: Dictionary) -> void:
+   4792 [local_noprefix            ] records                      | var records: Array = []
+   4798 [local_noprefix            ] active                       | var active := clampi(int(data.get("", 0)), 0, records.size() - 1)
+   4799 [local_noprefix            ] current                      | var current: Dictionary = records[active]
+   4800 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[_selected_id]
+   4801 [local_noprefix            ] props                        | var props := _as_dict(node_data.get("", {})).duplicate(true)
+   4804 [local_snake_noprefix      ] view_val                     | var view_val: Variant = current.get("", [1920.0, 1080.0])
+   4823 [method                    ] _on_validate                 | func _on_validate() -> void:
+   4825 [local_noprefix            ] errors                       | var errors := _validate_model()
+   4834 [method                    ] _validate_model              | func _validate_model() -> Array:
+   4835 [local_noprefix            ] errors                       | var errors: Array = []
+   4836 [for_noprefix              ] issue                        | for issue in _import_issues:
+   4843 [local_snake_noprefix      ] seen_ids                     | var seen_ids: Dictionary = {}
+   4844 [local_snake_noprefix      ] allowed_types                | var allowed_types: Array = _type_values if not _type_values.is_empty() \
+   4846 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   4847 [local_snake_noprefix      ] id_text                      | var id_text := str(node_id)
+   4853 [local_snake_noprefix      ] node_data                    | var node_data: Dictionary = _nodes[node_id]
+   4854 [local_snake_noprefix      ] node_type                    | var node_type := str(node_data.get("", ""))
+   4857 [local_noprefix            ] props                        | var props: Variant = node_data.get("", {})
+   4861 [local_snake_noprefix      ] props_dict                   | var props_dict: Dictionary = props
+   4863 [local_snake_noprefix      ] biz_entry                    | var biz_entry := _schema_check(node_type)
+   4873 [for_noprefix              ] edge                         | for edge in _edges:
+   4874 [local_snake_noprefix      ] from_id                      | var from_id := str(edge.get("", ""))
+   4875 [local_snake_noprefix      ] to_id                        | var to_id := str(edge.get("", ""))
+   4887 [method                    ] _validate_condition_vocab    | func _validate_condition_vocab(cond: Variant, errors: Array, node_id: String) -> void:
+   4887 [param_snake               ] node_id                      | func _validate_condition_vocab(cond: Variant, errors: Array, node_id: String) -> void:
+   4889 [for_noprefix              ] entry                        | for entry in cond:
+   4894 [local_noprefix            ] d                            | var d: Dictionary = cond
+   4895 [for_noprefix              ] wrapper                      | for wrapper in ["", ""]:
+   4897 [for_noprefix              ] entry                        | for entry in d.get(wrapper):
+   4901 [local_noprefix            ] check                        | var check := str(d.get("", "")).strip_edges()
+   4904 [local_noprefix            ] entry                        | var entry := _schema_check(check)
+   4909 [local_snake_noprefix      ] left_id                      | var left_id := str(d.get("", "")).strip_edges()
+   4913 [local_noprefix            ] needs                        | var needs := ""
+   4914 [local_noprefix            ] known                        | var known := false
+   4915 [for_noprefix              ] item                         | for item in _as_array(_schema.get("", [])):
+   4927 [method                    ] _validate_action_vocab       | func _validate_action_vocab(action: Dictionary, errors: Array, node_id: String) -> void:
+   4927 [param_snake               ] node_id                      | func _validate_action_vocab(action: Dictionary, errors: Array, node_id: String) -> void:
+   4928 [local_noprefix            ] kind                         | var kind := str(action.get("", "")).strip_edges()
+   4929 [local_noprefix            ] entry                        | var entry := _schema_action(kind)
+   4937 [method                    ] _validate_tree_ref           | func _validate_tree_ref(ref: String, node_id: String, errors: Array) -> void:
+   4937 [param_snake               ] node_id                      | func _validate_tree_ref(ref: String, node_id: String, errors: Array) -> void:
+   4948 [local_noprefix            ] meta                         | var meta := _as_dict(_tree_meta.get(ref, {}))
+   4952 [local_snake_noprefix      ] ref_unit                     | var ref_unit := str(meta.get("", "")).strip_edges()
+   4958 [method                    ] _validate_bt                 | func _validate_bt(errors: Array) -> void:
+   4959 [local_noprefix            ] roots                        | var roots: Array = []
+   4960 [local_noprefix            ] incoming                     | var incoming: Dictionary = {}
+   4961 [for_noprefix              ] edge                         | for edge in _edges:
+   4962 [local_snake_noprefix      ] to_id                        | var to_id := str(edge.get("", ""))
+   4966 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   4973 [local_snake_noprefix      ] root_names                   | var root_names: Array = []
+   4974 [for_snake_noprefix        ] root_id                      | for root_id in roots:
+   4978 [local_snake_noprefix      ] root_id                      | var root_id := str(roots[0])
+   4980 [local_noprefix            ] reachable                    | var reachable: Dictionary = {}
+   4982 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   4987 [method                    ] _detect_cycle                | func _detect_cycle(node_id: String, visiting: Dictionary, errors: Array) -> void:
+   4987 [param_snake               ] node_id                      | func _detect_cycle(node_id: String, visiting: Dictionary, errors: Array) -> void:
+   4992 [for_noprefix              ] edge                         | for edge in _edges:
+   4994 [local_snake_noprefix      ] child_id                     | var child_id := str(edge.get("", ""))
+   5000 [method                    ] _collect_reachable           | func _collect_reachable(node_id: String, reachable: Dictionary) -> void:
+   5000 [param_snake               ] node_id                      | func _collect_reachable(node_id: String, reachable: Dictionary) -> void:
+   5004 [for_noprefix              ] edge                         | for edge in _edges:
+   5011 [method                    ] _refresh_tree_picker         | func _refresh_tree_picker() -> void:
+   5019 [local_noprefix            ] count                        | var count := _fill_graph_picker(_tree_picker, "", "", _tree_id)
+   5026 [method                    ] _fill_graph_picker           | func _fill_graph_picker(picker: OptionButton, placeholder: String, filter_type: String,
+   5026 [param_snake               ] filter_type                  | func _fill_graph_picker(picker: OptionButton, placeholder: String, filter_type: String,
+   5026 [param_snake               ] selected_id                  | func _fill_graph_picker(picker: OptionButton, placeholder: String, filter_type: String,
+   5031 [local_noprefix            ] selected                     | var selected := 0
+   5032 [local_noprefix            ] count                        | var count := 0
+   5033 [local_noprefix            ] options                      | var options := _tree_options(true, "", filter_type, false)
+   5034 [local_snake_noprefix      ] has_selected                 | var has_selected := false
+   5035 [for_noprefix              ] option                       | for option in options:
+   5038 [local_noprefix            ] value                        | var value := str((option as Dictionary).get("", ""))
+   5045 [for_noprefix              ] option                       | for option in options:
+   5048 [local_noprefix            ] value                        | var value := str((option as Dictionary).get("", ""))
+   5050 [local_noprefix            ] index                        | var index := picker.item_count - 1
+   5059 [method                    ] _scan_trees                  | func _scan_trees() -> Array:
+   5060 [local_noprefix            ] result                       | var result: Array = []
+   5061 [local_noprefix            ] dir                          | var dir := DirAccess.open(ai_dir)
+   5065 [local_snake_noprefix      ] file_name                    | var file_name := dir.get_next()
+   5076 [method                    ] _on_graph_picker_selected    | func _on_graph_picker_selected(picker: OptionButton, index: int) -> void:
+   5081 [local_snake_noprefix      ] tree_id                      | var tree_id := str(picker.get_item_metadata(index))
+   5097 [method                    ] _on_open_graph_confirmed     | func _on_open_graph_confirmed() -> void:
+   5098 [local_snake_noprefix      ] tree_id                      | var tree_id := str(_confirm_open_graph.get_meta("", ""))
+   5104 [method                    ] _show_message                | func _show_message(text: String) -> void:
+   5111 [method                    ] _set_status                  | func _set_status(text: String) -> void:
+   5118 [method                    ] _add_edge                    | func _add_edge(from_id: String, to_id: String) -> void:
+   5118 [param_snake               ] from_id                      | func _add_edge(from_id: String, to_id: String) -> void:
+   5118 [param_snake               ] to_id                        | func _add_edge(from_id: String, to_id: String) -> void:
+   5126 [method                    ] _has_edge                    | func _has_edge(from_id: String, to_id: String) -> bool:
+   5126 [param_snake               ] from_id                      | func _has_edge(from_id: String, to_id: String) -> bool:
+   5126 [param_snake               ] to_id                        | func _has_edge(from_id: String, to_id: String) -> bool:
+   5127 [for_noprefix              ] edge                         | for edge in _edges:
+   5133 [method                    ] _find_bt_root                | func _find_bt_root() -> String:
+   5134 [local_noprefix            ] incoming                     | var incoming: Dictionary = {}
+   5135 [for_noprefix              ] edge                         | for edge in _edges:
+   5137 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   5143 [method                    ] _first_node_id               | func _first_node_id() -> String:
+   5144 [for_snake_noprefix        ] node_id                      | for node_id in _nodes.keys():
+   5150 [method                    ] _unique_id                   | func _unique_id(base: String) -> String:
+   5151 [local_noprefix            ] candidate                    | var candidate := base
+   5152 [local_noprefix            ] counter                      | var counter := 2
+   5159 [method                    ] _safe_file_id                | func _safe_file_id(text: String) -> String:
+   5160 [local_noprefix            ] safe                         | var safe := text.strip_edges()
+   5163 [for_noprefix              ] bad                          | for bad in ["", "", "", "", "", "", "", "", "", ""]:
+   5168 [method                    ] _as_dict                     | func _as_dict(value: Variant) -> Dictionary:
+   5172 [method                    ] _as_array                    | func _as_array(value: Variant) -> Array:
+   5178 [method                    ] _id_text                     | func _id_text(value: Variant) -> String:
+   5183 [local_noprefix            ] text                         | var text := str(value).strip_edges()
+   5187 [local_noprefix            ] number                       | var number := float(text)
+   5193 [method                    ] _same_value                  | func _same_value(a: Variant, b: Variant) -> bool:
+   5203 [method                    ] debug_state                  | func debug_state() -> Dictionary:
+   5217 [method                    ] debug_node_ids               | func debug_node_ids() -> Array:
+   5218 [local_noprefix            ] ids                          | var ids: Array = _nodes.keys()
+   5223 [method                    ] debug_edges                  | func debug_edges() -> Array:
+   5227 [method                    ] debug_issues                 | func debug_issues() -> Array:
+   5231 [method                    ] debug_validate               | func debug_validate() -> Array:
+   5236 [method                    ] debug_export                 | func debug_export() -> Dictionary:
+   5240 [method                    ] debug_add_node               | func debug_add_node(type_name: String) -> String:
+   5240 [param_snake               ] type_name                    | func debug_add_node(type_name: String) -> String:
+   5241 [local_noprefix            ] index                        | var index := _add_type_values.find(type_name)
+   5247 [for_noprefix              ] entry                        | for entry in _schema_types(_kind):
+   5253 [method                    ] debug_connect                | func debug_connect(from_id: String, to_id: String) -> bool:
+   5253 [param_snake               ] from_id                      | func debug_connect(from_id: String, to_id: String) -> bool:
+   5253 [param_snake               ] to_id                        | func debug_connect(from_id: String, to_id: String) -> bool:
+   5266 [method                    ] debug_checks                 | func debug_checks() -> Array:
+   5270 [method                    ] debug_all_checks             | func debug_all_checks() -> Array:
+   5274 [method                    ] debug_actions                | func debug_actions() -> Array:
+   5278 [method                    ] debug_all_actions            | func debug_all_actions() -> Array:
+   5282 [method                    ] debug_all_state_actions      | func debug_all_state_actions() -> Array:
+   5287 [method                    ] debug_set_unit               | func debug_set_unit(unit_id: String) -> void:
+   5287 [param_snake               ] unit_id                      | func debug_set_unit(unit_id: String) -> void:
+   5297 [method                    ] debug_types                  | func debug_types(kind: String) -> Array:
+   5298 [local_noprefix            ] out                          | var out: Array = []
+   5299 [for_noprefix              ] entry                        | for entry in _schema_types(kind):
+   5305 [method                    ] debug_kind_label             | func debug_kind_label(kind: String) -> String:
+   5309 [method                    ] debug_check_label            | func debug_check_label(check: String) -> String:
+   5313 [method                    ] debug_blackboard             | func debug_blackboard() -> Array:
+   5317 [method                    ] debug_blackboard_vars        | func debug_blackboard_vars() -> Array:
+   5321 [method                    ] debug_blackboard_set         | func debug_blackboard_set(index: int, var_data: Dictionary) -> void:
+   5321 [param_snake               ] var_data                     | func debug_blackboard_set(index: int, var_data: Dictionary) -> void:
+   5327 [method                    ] debug_blackboard_add         | func debug_blackboard_add(var_data: Dictionary) -> void:
+   5327 [param_snake               ] var_data                     | func debug_blackboard_add(var_data: Dictionary) -> void:
+   5333 [method                    ] debug_field                  | func debug_field(control_name: String) -> Control:
+   5333 [param_snake               ] control_name                 | func debug_field(control_name: String) -> Control:
+   5340 [method                    ] debug_write_field            | func debug_write_field(key: String, value: Variant) -> void:
+   5343 [local_snake_noprefix      ] node_type                    | var node_type := str((_nodes[_selected_id] as Dictionary).get("", ""))
+{"total": 1485, "files": 1, "kinds": {"member_underscore": 103, "member_snake": 2, "local_snake_noprefix": 256, "method": 282, "local_noprefix": 468, "for_noprefix": 148, "for_snake_noprefix": 48, "param_snake": 163, "lambda_param_snake": 15}}

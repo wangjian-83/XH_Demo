@@ -1,0 +1,148 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Adventure/BigMapMarkers.gd" id="1_markers"]
+[ext_resource type="Script" path="res://Assets/Scripts/Adventure/BigMapPan.gd" id="2_pan"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marker"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.08, 0.1, 0.13, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BigMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 0
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.05, 0.74)
+mouse_filter = 0
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1240, 700)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Frame"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="Box" type="VBoxContainer" parent="Center/Frame/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Center/Frame/Margin/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BigMapTitle" type="Label" parent="Center/Frame/Margin/Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+text = "世界地图"
+
+[node name="BigMapClose" type="Button" parent="Center/Frame/Margin/Box/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "关闭"
+
+[node name="MapArea" type="Control" parent="Center/Frame/Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+clip_contents = true
+mouse_filter = 2
+
+[node name="Aspect" type="AspectRatioContainer" parent="Center/Frame/Margin/Box/MapArea"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.0
+stretch_mode = 2
+mouse_filter = 2
+
+[node name="Pan" type="Control" parent="Center/Frame/Margin/Box/MapArea/Aspect"]
+layout_mode = 2
+mouse_filter = 0
+script = ExtResource("2_pan")
+
+[node name="Stage" type="Control" parent="Center/Frame/Margin/Box/MapArea/Aspect/Pan"]
+layout_mode = 0
+offset_right = 1204.0
+offset_bottom = 602.0
+mouse_filter = 2
+
+[node name="BigMapImage" type="TextureRect" parent="Center/Frame/Margin/Box/MapArea/Aspect/Pan/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BigMapMarkers" type="Control" parent="Center/Frame/Margin/Box/MapArea/Aspect/Pan/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_markers")
+
+[node name="BigMapHero" type="Panel" parent="Center/Frame/Margin/Box/MapArea/Aspect/Pan/Stage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_marker")

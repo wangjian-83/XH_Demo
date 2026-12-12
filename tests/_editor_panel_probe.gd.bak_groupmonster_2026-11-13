@@ -1,0 +1,360 @@
+extends Node
+
+## 编辑器面板自测：脚本与 tscn 能解析、三档与清单节点在、清单能逐条添加并按等级区间写回。
+## 不启动 Godot 编辑器；只做资源加载与节点检查。
+## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/_editor_panel_probe.tscn
+
+var _pass := 0
+var _fail := 0
+
+
+func _ready() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var script: Script = load("res://Addons/RandomMapEditor/map_editor_panel.gd")
+	_check(script != null, "面板脚本可解析")
+	var packed := load("res://Addons/RandomMapEditor/map_editor_panel.tscn") as PackedScene
+	_check(packed != null, "面板场景可解析")
+	if packed == null:
+		_finish()
+		return
+	var panel: Node = packed.instantiate()
+	add_child(panel)
+	await get_tree().process_frame
+	var mode := panel.get_node_or_null("%MonsterModeOption") as OptionButton
+	var block := panel.get_node_or_null("%FixedMonsterBlock") as VBoxContainer
+	var list := panel.get_node_or_null("%FixedMonsterList") as VBoxContainer
+	var add_button := panel.get_node_or_null("%AddFixedMonsterButton") as Button
+	var roster_list := panel.get_node_or_null("%MonsterRosterList") as VBoxContainer
+	var add_roster := panel.get_node_or_null("%AddMonsterRosterButton") as Button
+	var roster_block := panel.get_node_or_null("%MonsterRosterBlock") as VBoxContainer
+	_check(mode != null, "三档下拉存在")
+	_check(block != null, "必刷怪区块存在")
+	_check(list != null, "必刷怪清单容器存在")
+	_check(add_button != null, "必刷怪添加按钮存在")
+	_check(roster_list != null, "允许怪清单容器存在")
+	_check(add_roster != null, "允许怪添加按钮存在")
+	_check(roster_block != null, "允许怪区块存在")
+	# 随机档只按公式摇，两份清单都不该露出来（用户口径：允许怪的添加只在部分随机/固定档显示）。
+	if mode != null and roster_block != null and block != null:
+		_check(str(mode.get_item_metadata(mode.selected)) == "random", "默认档位是随机")
+		_check(not roster_block.visible, "随机档隐藏允许怪清单")
+		_check(not block.visible, "随机档隐藏必刷怪清单")
+		if roster_block != null:
+			panel.call("_apply_content_mode", "partial")
+			_check(roster_block.visible, "部分随机档显示允许怪清单")
+			_check(block.visible, "部分随机档显示必刷怪清单")
+			panel.call("_apply_content_mode", "fixed")
+			_check(roster_block.visible, "固定档显示允许怪清单")
+			panel.call("_apply_content_mode", "random")
+			_check(not roster_block.visible, "切回随机档又收起允许怪清单")
+		# 真实下拉路径（用户口径：选"清单必出"的档，下面才出现清单）。
+		mode.select(1)
+		mode.item_selected.emit(1)
+		await get_tree().process_frame
+		_check(roster_block.visible and block.visible, "下拉选部分随机 → 两份清单出现")
+		mode.select(2)
+		mode.item_selected.emit(2)
+		await get_tree().process_frame
+		_check(roster_block.visible and block.visible, "下拉选固定 → 两份清单仍在")
+		mode.select(0)
+		mode.item_selected.emit(0)
+		await get_tree().process_frame
+		_check(not roster_block.visible and not block.visible, "下拉选随机 → 清单收起")
+
+	# 用户要求「怪物生成放到编辑器最下面」：标题必须排在飞鸟区块之后。
+	# 标题各自包在 Header 里：比 Header 在 Box 里的顺序，不比父内序号。
+	var monster_header := panel.get_node_or_null("Scroll/Box/MonsterHeader") as Node
+	var bird_header := panel.get_node_or_null("Scroll/Box/BirdHeader") as Node
+	_check(monster_header != null and bird_header != null
+		and monster_header.get_index() > bird_header.get_index(),
+		"怪物生成排在面板最下面（飞鸟之后）")
+
+	# 尺寸设置：大地图按钮已撤（和 X/Y 下拉重复，还把 Params 网格顶偏一位）；
+	# 1024 直接进 X/Y 档位，网格前两格回到「标签 + 控件」。
+	_check(panel.get_node_or_null("%BigSizeButton") == null, "大地图按钮已撤")
+	var size_x := panel.get_node_or_null("%SizeXOption") as OptionButton
+	var size_y := panel.get_node_or_null("%SizeYOption") as OptionButton
+	var has_1024 := false
+	if size_x != null:
+		for i in range(size_x.item_count):
+			if size_x.get_item_id(i) == 1024:
+				has_1024 = true
+	_check(size_x != null and size_y != null and has_1024, "X/Y 尺寸下拉含 1024 档")
+	var params := panel.get_node_or_null("Scroll/Box/Params")
+	if params != null and params.get_child_count() >= 2:
+		_check((params.get_child(0) as Node).name == "SizeLabel"
+			and (params.get_child(1) as Node).name == "SizeRow",
+			"Params 首格回到「尺寸」标签 + X/Y 控件（网格不再错位）")
+
+	if mode == null or block == null or list == null or roster_list == null:
+		_finish()
+		return
+	_check(mode.item_count == 3, "三档共 3 项")
+	if mode.item_count == 3:
+		_check(str(mode.get_item_metadata(0)) == "random", "第一档 random")
+		_check(str(mode.get_item_metadata(1)) == "partial", "第二档 partial")
+		_check(str(mode.get_item_metadata(2)) == "fixed", "第三档 fixed")
+
+	# 必刷怪：逐条添加，等级和数量都按 min~max 区间写回。
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	# 真实「+ 必刷怪」按钮：加一行，行内下拉从怪物数据表拉数据、可加多条。
+	add_button.pressed.emit()
+	await get_tree().process_frame
+	_check(list.get_child_count() == 1, "必刷怪按钮加一行")
+	if list.get_child_count() == 1:
+		var enemy_opt := _find_option_button(list.get_child(0))
+		var enemies_parsed: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://Assets/Config/data/enemies.json"))
+		var enemies_count := (enemies_parsed as Array).size() if enemies_parsed is Array else 0
+		_check(enemy_opt != null and enemies_count > 0 and enemy_opt.item_count >= enemies_count,
+			"必刷怪下拉从怪物数据表拿数据（%d 项 / 表 %d 行）" % [
+				enemy_opt.item_count if enemy_opt != null else 0, enemies_count])
+		add_button.pressed.emit()
+		await get_tree().process_frame
+		_check(list.get_child_count() == 2, "必刷怪可加多条")
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	panel.call("_add_fixed_monster_row",
+		{"enemy_id": "enemy_wolf", "level_min": 2, "level_max": 4,
+			"count_min": 2, "count_max": 3})
+	_check(list.get_child_count() == 1, "必刷清单加一行")
+	var out: Array = panel.call("_collect_fixed_monsters")
+	_check(out.size() == 1, "必刷清单收集一行")
+	if out.size() == 1:
+		var row: Dictionary = out[0]
+		_check(str(row.get("enemy_id", "")) == "enemy_wolf", "必刷敌人 id 写回")
+		_check(int(row.get("level_min", 0)) == 2, "必刷等级下限写回")
+		_check(int(row.get("level_max", 0)) == 4, "必刷等级上限写回")
+		_check(int(row.get("count_min", 0)) == 2, "必刷数量下限写回")
+		_check(int(row.get("count_max", 0)) == 3, "必刷数量上限写回")
+
+	# 旧存档只有 level/count：按 min=max 兼容。
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	panel.call("_add_fixed_monster_row", {"enemy_id": "enemy_wolf", "level": 3, "count": 2})
+	var legacy: Array = panel.call("_collect_fixed_monsters")
+	_check(legacy.size() == 1
+		and int((legacy[0] as Dictionary).get("level_min", 0)) == 3
+		and int((legacy[0] as Dictionary).get("level_max", 0)) == 3
+		and int((legacy[0] as Dictionary).get("count_min", 0)) == 2
+		and int((legacy[0] as Dictionary).get("count_max", 0)) == 2,
+		"旧 level/count 字段按 min=max 读回")
+
+	mode.select(2)
+	panel.call("_apply_content_mode", "fixed")
+	_check(block.visible, "固定档显示必刷清单")
+	panel.call("_apply_params_to_map")
+	var saved_map: Dictionary = panel.get("_map")
+	_check(str(saved_map.get("content_mode", "")) == "fixed", "写盘字段 content_mode")
+	var saved_fixed: Array = saved_map.get("fixed_monsters", [])
+	_check(saved_fixed.size() == 1, "写盘字段 fixed_monsters")
+	if saved_fixed.size() == 1:
+		_check(int((saved_fixed[0] as Dictionary).get("level_max", 0)) == 3,
+			"写盘字段 fixed_monsters 带等级区间")
+		_check(int((saved_fixed[0] as Dictionary).get("count_max", 0)) == 2,
+			"写盘字段 fixed_monsters 带数量区间")
+	panel.call("_apply_content_mode", "random")
+	_check(not block.visible, "随机档隐藏必刷清单")
+
+	# 允许怪清单：逐条添加，不再铺全怪勾选；空清单 = 不限。
+	for child in roster_list.get_children():
+		roster_list.remove_child(child)
+		child.queue_free()
+	_check((panel.call("_collect_monster_roster") as Array).is_empty(), "空清单 = 不限")
+	panel.call("_add_roster_row",
+		{"enemy_id": "enemy_archer", "level_min": 3, "level_max": 6,
+			"count_min": 2, "count_max": 4})
+	panel.call("_add_roster_row",
+		{"enemy_id": "boss_stone", "level_min": 7, "level_max": 7,
+			"count_min": 1, "count_max": 1})
+	_check(roster_list.get_child_count() == 2, "允许怪清单加两行")
+	var roster: Array = panel.call("_collect_monster_roster")
+	_check(roster.size() == 2, "允许怪清单收集两行")
+	if roster.size() == 2:
+		var first: Dictionary = roster[0]
+		_check(str(first.get("enemy_id", "")) == "enemy_archer", "允许怪 id 写回")
+		_check(int(first.get("level_min", 0)) == 3, "允许怪等级下限写回")
+		_check(int(first.get("level_max", 0)) == 6, "允许怪等级上限写回")
+		_check(int(first.get("count_min", 0)) == 2, "允许怪数量下限写回")
+		_check(int(first.get("count_max", 0)) == 4, "允许怪数量上限写回")
+	panel.call("_apply_params_to_map")
+	var roster_map: Dictionary = panel.get("_map")
+	var saved_roster: Array = roster_map.get("monster_roster", [])
+	_check(saved_roster.size() == 2, "写盘字段 monster_roster")
+	if saved_roster.size() == 2:
+		_check(int((saved_roster[0] as Dictionary).get("level_max", 0)) == 6,
+			"写盘字段 monster_roster 带等级区间")
+		_check(int((saved_roster[0] as Dictionary).get("count_max", 0)) == 4,
+			"写盘字段 monster_roster 带数量区间")
+
+	# 密度：随机档也要能改，写盘要落到 monster_density。
+	var slider := panel.get_node_or_null("%MonsterDensitySlider") as HSlider
+	var density_value := panel.get_node_or_null("%MonsterDensityValue") as Label
+	_check(slider != null, "密度滑条存在")
+	if slider != null:
+		_check(slider.visible, "随机档仍能看到密度滑条")
+		slider.value = 150.0
+		panel.call("_update_density_label")
+		if density_value != null:
+			_check(density_value.text == "150%", "密度标签跟随滑条")
+		panel.call("_apply_params_to_map")
+		var density_map: Dictionary = panel.get("_map")
+		_check(is_equal_approx(float(density_map.get("monster_density", -1.0)), 1.5),
+			"写盘字段 monster_density")
+
+	# 建筑交互：进入场景可多条（模式+场景下拉+锁），落盘 scenes 数组并保留首条旧字段。
+	var building_list := panel.get_node_or_null("%BuildingList") as VBoxContainer
+	var add_building := panel.get_node_or_null("%AddBuildingButton") as Button
+	if building_list != null and add_building != null:
+		for child in building_list.get_children():
+			building_list.remove_child(child)
+			child.queue_free()
+		add_building.pressed.emit()
+		await get_tree().process_frame
+		var bpanel := building_list.get_child(0) as PanelContainer
+		var scenes_box: Variant = bpanel.get_meta("scenes_box", null)
+		_check(scenes_box is VBoxContainer and (scenes_box as VBoxContainer).get_child_count() == 1,
+			"建筑自带一条进入场景")
+		var scene_line := (bpanel.get_meta("box") as VBoxContainer).get_child(1) as HBoxContainer
+		var add_scene := scene_line.get_child(scene_line.get_child_count() - 1) as Button
+		add_scene.pressed.emit()
+		await get_tree().process_frame
+		var sbox := scenes_box as VBoxContainer
+		_check(sbox != null and sbox.get_child_count() == 2, "进入场景可加多条（实测 %d）"
+			% (sbox.get_child_count() if sbox != null else 0))
+		if sbox != null and sbox.get_child_count() == 2:
+			var first_row := sbox.get_child(0) as HBoxContainer
+			_check(first_row.has_meta("mode") and first_row.has_meta("scene") and first_row.has_meta("lock"),
+				"每条场景带模式/场景/锁")
+			var second_row := sbox.get_child(1) as HBoxContainer
+			var second_mode := second_row.get_meta("mode") as OptionButton
+			second_mode.select(1)
+			second_mode.item_selected.emit(1)
+			await get_tree().process_frame
+			_check((second_row.get_meta("scene") as OptionButton).item_count >= 1,
+				"随机场景档的场景下拉有地图可选")
+			(second_row.get_meta("lock") as CheckBox).button_pressed = true
+		var rows_out: Array = panel.call("_collect_building_rows")
+		_check(rows_out.size() == 1 and ((rows_out[0] as Dictionary).get("scenes", []) as Array).size() == 2,
+			"收集 scenes 数组（两条）")
+		if rows_out.size() == 1:
+			var entries: Array = (rows_out[0] as Dictionary).get("scenes", [])
+			if entries.size() == 2:
+				_check(str((entries[1] as Dictionary).get("mode", "")) == "random"
+					and bool((entries[1] as Dictionary).get("locked", false)),
+					"第二条写了 mode=random 且 locked=true")
+				_check(str((rows_out[0] as Dictionary).get("scene_mode", ""))
+					== str((entries[0] as Dictionary).get("mode", "")),
+					"兼容旧字段 scene_mode 取第一条")
+
+	# 宝箱交互：奖励清单空 = 读宝箱表的奖励规则；加了条目 = 覆盖（采集写 rewards，运行时先取它）。
+	var chest_list := panel.get_node_or_null("%ChestList") as VBoxContainer
+	var add_chest := panel.get_node_or_null("%AddChestButton") as Button
+	if chest_list != null and add_chest != null:
+		for child in chest_list.get_children():
+			chest_list.remove_child(child)
+			child.queue_free()
+		add_chest.pressed.emit()
+		await get_tree().process_frame
+		_check(chest_list.get_child_count() == 1, "宝箱按钮加一行")
+		var cpanel := chest_list.get_child(0) as PanelContainer
+		var rewards_box := cpanel.get_meta("rewards_box", null) as VBoxContainer
+		_check(rewards_box != null and rewards_box.get_child_count() == 0,
+			"宝箱默认不带奖励（读宝箱表）")
+		var chests_parsed: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://Assets/Config/data/chests.json"))
+		var chests_count := (chests_parsed as Array).size() if chests_parsed is Array else 0
+		var chest_opt := cpanel.get_meta("chest", null) as OptionButton
+		_check(chest_opt != null and chests_count > 0 and chest_opt.item_count >= chests_count,
+			"宝箱下拉从宝箱数据表拿数据（%d 项 / 表 %d 行）" % [
+				chest_opt.item_count if chest_opt != null else 0, chests_count])
+		var plain_rows: Array = panel.call("_collect_chest_rows")
+		_check(plain_rows.size() == 1 and not (plain_rows[0] as Dictionary).has("rewards"),
+			"奖励空着 → 采集不写 rewards（不覆盖宝箱表）")
+		var chest_box := cpanel.get_meta("box") as VBoxContainer
+		var reward_line := chest_box.get_child(2) as HBoxContainer
+		var add_reward := reward_line.get_child(reward_line.get_child_count() - 1) as Button
+		_check(add_reward != null and add_reward.text == "+ 奖励", "奖励区带「+ 奖励」按钮")
+		if add_reward != null and rewards_box != null:
+			add_reward.pressed.emit()
+			await get_tree().process_frame
+			_check(rewards_box.get_child_count() == 1, "点「+ 奖励」加一条")
+			var reward_row := rewards_box.get_child(0) as HBoxContainer
+			var item_opt := reward_row.get_meta("item", null) as OptionButton
+			var items_parsed: Variant = JSON.parse_string(
+				FileAccess.get_file_as_string("res://Assets/Config/data/items.json"))
+			var items_count := (items_parsed as Array).size() if items_parsed is Array else 0
+			_check(item_opt != null and items_count > 0 and item_opt.item_count >= items_count,
+				"奖励物品下拉从物品表拿数据（%d 项 / 表 %d 行）" % [
+					item_opt.item_count if item_opt != null else 0, items_count])
+			(reward_row.get_meta("num") as SpinBox).value = 3.0
+			var over_rows: Array = panel.call("_collect_chest_rows")
+			var over: Array = (over_rows[0] as Dictionary).get("rewards", [])
+			_check(over_rows.size() == 1 and over.size() == 1
+				and str((over[0] as Dictionary).get("Type", "")) == "item"
+				and not str((over[0] as Dictionary).get("Id", "")).is_empty()
+				and int((over[0] as Dictionary).get("Value", 0)) == 3,
+				"奖励按 Type/Id/Value 采集（数量 3）")
+			var remove_reward := reward_row.get_child(reward_row.get_child_count() - 1) as Button
+			remove_reward.pressed.emit()
+			await get_tree().process_frame
+			var back_rows: Array = panel.call("_collect_chest_rows")
+			_check(rewards_box.get_child_count() == 0
+				and back_rows.size() == 1 and not (back_rows[0] as Dictionary).has("rewards"),
+				"删光奖励 → 采集又回到不写 rewards")
+		# 带奖励的行能回填（打开旧图时奖励清单恢复）。
+		panel.call("_add_chest_row", {"chest_id": "random_chest", "count": 2,
+			"rewards": [{"Type": "item", "Id": "mat_wood", "Value": 5}]})
+		await get_tree().process_frame
+		var filled_rows: Array = panel.call("_collect_chest_rows")
+		var filled: Array = (filled_rows[1] as Dictionary).get("rewards", []) if filled_rows.size() > 1 else []
+		_check(filled_rows.size() == 2 and filled.size() == 1
+			and str((filled[0] as Dictionary).get("Id", "")) == "mat_wood"
+			and int((filled[0] as Dictionary).get("Value", 0)) == 5,
+			"带奖励的宝箱行可回填（mat_wood ×5）")
+	# 组怪物：值下拉从敌人表拉，敌人 tag 可选。
+	var monster_opt := OptionButton.new()
+	panel.call("_fill_group_value_option", monster_opt, "monster")
+	var enemy_rows: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string("res://Assets/Config/data/enemies.json"))
+	var enemy_count := (enemy_rows as Array).size() if enemy_rows is Array else 0
+	_check(enemy_count > 0 and monster_opt.item_count >= enemy_count,
+		"组怪物下拉从敌人表拿数据（%d 项 / 表 %d 行）" % [monster_opt.item_count, enemy_count])
+	var has_wolf := false
+	for i in range(monster_opt.item_count):
+		if str(monster_opt.get_item_metadata(i)) == "enemy_wolf":
+			has_wolf = true
+	_check(has_wolf, "敌人 tag 出现在组怪物下拉")
+	monster_opt.free()
+	_finish()
+
+
+func _find_option_button(node: Node) -> OptionButton:
+	if node is OptionButton:
+		return node
+	for child in node.get_children():
+		var found := _find_option_button(child)
+		if found != null:
+			return found
+	return null
+
+
+func _check(ok: bool, label: String) -> void:
+	if ok:
+		_pass += 1
+		print("  PASS " + label)
+	else:
+		_fail += 1
+		print("  FAIL " + label)
+
+
+func _finish() -> void:
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	get_tree().quit(0 if _fail == 0 else 1)

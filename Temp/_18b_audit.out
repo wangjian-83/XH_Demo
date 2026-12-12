@@ -1,0 +1,265 @@
+TOTAL 259
+  dot            59
+  dup-func       2
+  func           5
+  string         150
+  token          43
+AudioAbsentProbe.gd:8 [string] AUDIO_ABSENT | [AUDIO_ABSENT] FAIL boot
+AudioAbsentProbe.gd:26 [string] AUDIO_ABSENT | [AUDIO_ABSENT] modules=%s
+AudioAbsentProbe.gd:27 [string] AUDIO_ABSENT | [AUDIO_ABSENT] audio_off=%s mgr_live=%s sfx=%d sfx3d=%d music=%s video=%s vol_ok=%s others=%s
+AudioAbsentProbe.gd:27 [string] audio_off | [AUDIO_ABSENT] audio_off=%s mgr_live=%s sfx=%d sfx3d=%d music=%s video=%s vol_ok=%s others=%s
+AudioAbsentProbe.gd:27 [string] mgr_live | [AUDIO_ABSENT] audio_off=%s mgr_live=%s sfx=%d sfx3d=%d music=%s video=%s vol_ok=%s others=%s
+AudioAbsentProbe.gd:27 [string] vol_ok | [AUDIO_ABSENT] audio_off=%s mgr_live=%s sfx=%d sfx3d=%d music=%s video=%s vol_ok=%s others=%s
+AudioAbsentProbe.gd:30 [string] AUDIO_ABSENT | [AUDIO_ABSENT] %s
+AudioBootProbe.gd:14 [dot] SERVICE_AUDIO | 	var _service: Variant = Kernel.GetService(ConstDefine.SERVICE_AUDIO)
+AudioBootProbe.gd:8 [string] AUDIO_BOOT | [AUDIO_BOOT] FAIL boot
+AudioBootProbe.gd:18 [string] AUDIO_BOOT | [AUDIO_BOOT] modules=%s
+AudioBootProbe.gd:19 [string] AUDIO_BOOT | [AUDIO_BOOT] loaded=%s node=%s service=%s mgr_live=%s missing_ok=%s
+AudioBootProbe.gd:19 [string] mgr_live | [AUDIO_BOOT] loaded=%s node=%s service=%s mgr_live=%s missing_ok=%s
+AudioBootProbe.gd:19 [string] missing_ok | [AUDIO_BOOT] loaded=%s node=%s service=%s mgr_live=%s missing_ok=%s
+AudioBootProbe.gd:22 [string] AUDIO_BOOT | [AUDIO_BOOT] %s
+AudioProbe.gd:94 [token] distance_to | 		var _farDist: float = _farPlayer.global_position.distance_to(AudioMgr.ListenerPosition())
+AudioProbe.gd:95 [token] distance_to | 		var _nearDist: float = _nearPlayer.global_position.distance_to(AudioMgr.ListenerPosition())
+AudioProbe.gd:172 [token] Play_sfx_3d | 	Expect(_nullSvc.Play_sfx_3d("x", Vector2.ZERO) == -1, "空执行块 3D = -1")
+AudioProbe.gd:187 [token] Encode_s16 | 		_bytes.Encode_s16(_i * 2, _value)
+AudioProbe.gd:94 [dot] distance_to | 		var _farDist: float = _farPlayer.global_position.distance_to(AudioMgr.ListenerPosition())
+AudioProbe.gd:95 [dot] distance_to | 		var _nearDist: float = _nearPlayer.global_position.distance_to(AudioMgr.ListenerPosition())
+AudioProbe.gd:99 [dot] DEFAULT_PAN | 		Expect(is_equal_approx(_farPlayer.panning_strength, AUDIO_SERVICE_SCRIPT.DEFAULT_PAN), "声像强度默认值生效")
+AudioProbe.gd:172 [dot] Play_sfx_3d | 	Expect(_nullSvc.Play_sfx_3d("x", Vector2.ZERO) == -1, "空执行块 3D = -1")
+AudioProbe.gd:187 [dot] Encode_s16 | 		_bytes.Encode_s16(_i * 2, _value)
+AudioProbe.gd:42 [string] play_sfx | play_sfx 返回有效句柄
+AudioProbe.gd:62 [string] stop_all_sfx | stop_all_sfx 清空
+AudioProbe.gd:85 [string] set_listener | set_listener 建好听者
+AudioProbe.gd:109 [string] follow_listener | follow_listener 按 Callable 更新
+AudioProbe.gd:118 [string] music_id | music_id 正确
+AudioProbe.gd:126 [string] music_id | music_id 切到新曲
+AudioProbe.gd:130 [string] music_id | 停止后 music_id 清空
+AudioProbe.gd:157 [string] pause_all | pause_all 连音效一起暂停
+AudioProbe.gd:159 [string] resume_all | resume_all 全部恢复
+AudioProbe.gd:171 [string] play_sfx | 空执行块 play_sfx = -1
+AudioZoneProbe.gd:24 [dot] AUDIO_ZONE_WORLD | 	AudioMgr.EnterZone(ConstDefine.AUDIO_ZONE_WORLD)
+AudioZoneProbe.gd:25 [dot] AUDIO_ZONE_WORLD | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "前台域 = world")
+AudioZoneProbe.gd:34 [dot] AUDIO_ZONE_BATTLE | 	AudioMgr.EnterZone(ConstDefine.AUDIO_ZONE_BATTLE)
+AudioZoneProbe.gd:35 [dot] AUDIO_ZONE_BATTLE | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_BATTLE, "前台域 = battle")
+AudioZoneProbe.gd:45 [dot] AUDIO_ZONE_BATTLE | 	AudioMgr.DisposeZone(ConstDefine.AUDIO_ZONE_BATTLE)
+AudioZoneProbe.gd:46 [dot] AUDIO_ZONE_WORLD | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "销毁战斗域 → 前台回到 world")
+AudioZoneProbe.gd:54 [dot] AUDIO_ZONE_BATTLE | 	AudioMgr.EnterZone(ConstDefine.AUDIO_ZONE_BATTLE)
+AudioZoneProbe.gd:56 [dot] AUDIO_ZONE_BATTLE | 	AudioMgr.DisposeZone(ConstDefine.AUDIO_ZONE_BATTLE)
+AudioZoneProbe.gd:62 [string] reset_zones | reset_zones → 音乐清空
+AudioZoneProbe.gd:64 [string] reset_zones | reset_zones → 世界循环音效清空
+AudioZoneProbe.gd:65 [string] reset_zones | reset_zones → 全局音效保留
+AudioZoneProbe.gd:80 [string] AUDIO_ZONE_PROBE | AUDIO_ZONE_PROBE done pass=%d fail=%d
+ClockProbe.gd:39 [string] day_min | PROBE day_min=%.1f night_min=%.1f hour_seconds=%.2f night_hour=%.2f
+ClockProbe.gd:39 [string] night_min | PROBE day_min=%.1f night_min=%.1f hour_seconds=%.2f night_hour=%.2f
+ClockProbe.gd:39 [string] hour_seconds | PROBE day_min=%.1f night_min=%.1f hour_seconds=%.2f night_hour=%.2f
+ClockProbe.gd:39 [string] night_hour | PROBE day_min=%.1f night_min=%.1f hour_seconds=%.2f night_hour=%.2f
+ClockProbe.gd:42 [string] runtime_hour | PROBE runtime_hour=%.2f five_minutes=%.3f game_hours
+ClockProbe.gd:42 [string] five_minutes | PROBE runtime_hour=%.2f five_minutes=%.3f game_hours
+ClockProbe.gd:42 [string] game_hours | PROBE runtime_hour=%.2f five_minutes=%.3f game_hours
+ClockProbe.gd:48 [string] clock_delta | PROBE clock_delta=%.3f game_hours in 3s (expect ~0.200)
+ClockProbe.gd:48 [string] game_hours | PROBE clock_delta=%.3f game_hours in 3s (expect ~0.200)
+ClockProbe.gd:74 [string] typhoon_hours | PROBE typhoon_hours=%.2f real_seconds=%.1f
+ClockProbe.gd:74 [string] real_seconds | PROBE typhoon_hours=%.2f real_seconds=%.1f
+ClockProbe.gd:84 [string] weather_hours | PROBE weather_hours=%.2f real_seconds=%.1f
+ClockProbe.gd:84 [string] real_seconds | PROBE weather_hours=%.2f real_seconds=%.1f
+EventlogProbe.gd:52 [dot] MAX_VALUE | 		_scroll.scroll_vertical, int(_scroll.get_v_scroll_bar().MAX_VALUE)])
+EventlogProbe.gd:68 [dot] MAX_VALUE | 		int(_scroll.get_v_scroll_bar().MAX_VALUE),
+EventlogProbe.gd:50 [string] scroll_visible | PROBE scroll_visible=%s size=%s scroll=%d max=%d
+EventlogProbe.gd:55 [string] label_size | PROBE label_size=%s
+EventlogProbe.gd:57 [string] hud_layer | PROBE hud_layer=%d
+EventlogProbe.gd:59 [string] box_visible | PROBE box_visible=%s size=%s
+EventlogProbe.gd:72 [string] last_top | PROBE last_top=%.1f scroll_h=%.1f last_text=%s
+EventlogProbe.gd:72 [string] scroll_h | PROBE last_top=%.1f scroll_h=%.1f last_text=%s
+EventlogProbe.gd:72 [string] last_text | PROBE last_top=%.1f scroll_h=%.1f last_text=%s
+EventlogProbe.gd:78 [string] eventlog_shot | res://tests/_eventlog_shot.png
+EventlogProbe.gd:79 [string] eventlog_shot | PROBE saved res://tests/_eventlog_shot.png
+FrameJobsProbe.gd:25 [string] boot_failed | JOBPROBE boot_failed
+HitchWatchProbe.gd:24 [string] boot_failed | HITCHPROBE boot_failed
+HotupdateProbe.gd:127 [token] path_join | 	DirAccess.make_dir_recursive_absolute(SRC.path_join("data"))
+HotupdateProbe.gd:129 [token] path_join | 		var _out := FileAccess.open(SRC.path_join("data/%s.json" % _name), FileAccess.WRITE)
+HotupdateProbe.gd:140 [token] path_join | 		var _buf := FileAccess.get_file_as_bytes(SRC.path_join(_rel))
+HotupdateProbe.gd:146 [token] hex_encode | 			_sha = _ctx.finish().hex_encode()
+HotupdateProbe.gd:150 [token] path_join | 	var _out := FileAccess.open(SRC.path_join("manifest.json"), FileAccess.WRITE)
+HotupdateProbe.gd:174 [token] get_base_dir | 	DirAccess.make_dir_recursive_absolute(target.get_base_dir())
+HotupdateProbe.gd:190 [token] path_join | 		if DirAccess.rename_absolute("user://content".path_join(_folder), BAK.path_join(_folder)) == OK:
+HotupdateProbe.gd:190 [token] path_join | 		if DirAccess.rename_absolute("user://content".path_join(_folder), BAK.path_join(_folder)) == OK:
+HotupdateProbe.gd:196 [token] path_join | 		DirAccess.rename_absolute(BAK.path_join(str(_folder)), "user://content".path_join(str(_folder)))
+HotupdateProbe.gd:196 [token] path_join | 		DirAccess.rename_absolute(BAK.path_join(str(_folder)), "user://content".path_join(str(_folder)))
+HotupdateProbe.gd:232 [token] path_join | 			var _child := dirPath.path_join(_name)
+HotupdateProbe.gd:127 [dot] path_join | 	DirAccess.make_dir_recursive_absolute(SRC.path_join("data"))
+HotupdateProbe.gd:129 [dot] path_join | 		var _out := FileAccess.open(SRC.path_join("data/%s.json" % _name), FileAccess.WRITE)
+HotupdateProbe.gd:140 [dot] path_join | 		var _buf := FileAccess.get_file_as_bytes(SRC.path_join(_rel))
+HotupdateProbe.gd:146 [dot] hex_encode | 			_sha = _ctx.finish().hex_encode()
+HotupdateProbe.gd:150 [dot] path_join | 	var _out := FileAccess.open(SRC.path_join("manifest.json"), FileAccess.WRITE)
+HotupdateProbe.gd:174 [dot] get_base_dir | 	DirAccess.make_dir_recursive_absolute(target.get_base_dir())
+HotupdateProbe.gd:190 [dot] path_join | 		if DirAccess.rename_absolute("user://content".path_join(_folder), BAK.path_join(_folder)) == OK:
+HotupdateProbe.gd:190 [dot] path_join | 		if DirAccess.rename_absolute("user://content".path_join(_folder), BAK.path_join(_folder)) == OK:
+HotupdateProbe.gd:196 [dot] path_join | 		DirAccess.rename_absolute(BAK.path_join(str(_folder)), "user://content".path_join(str(_folder)))
+HotupdateProbe.gd:196 [dot] path_join | 		DirAccess.rename_absolute(BAK.path_join(str(_folder)), "user://content".path_join(str(_folder)))
+HotupdateProbe.gd:232 [dot] path_join | 			var _child := dirPath.path_join(_name)
+HotupdateProbe.gd:11 [string] hotupdate_probe_src | user://hotupdate_probe_src
+HotupdateProbe.gd:12 [string] hotupdate_probe_bak | user://hotupdate_probe_bak
+HotupdateProbe.gd:13 [string] hotupdate_src | res://Temp/hotupdate_src/serve.mjs
+HotupdateProbe.gd:49 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:52 [string] probe_a | http://127.0.0.1:%d/data/probe_a.json
+HotupdateProbe.gd:69 [string] probe_a | user://content/%s/data/probe_a.json
+HotupdateProbe.gd:76 [string] probe_a | user://content/%s/data/probe_a.json
+HotupdateProbe.gd:76 [string] probe_a | user://content/%s/data/probe_a.json
+HotupdateProbe.gd:77 [string] probe_a | user://content/%s/data/probe_a.json
+HotupdateProbe.gd:81 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:81 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:82 [string] probe_b | data/probe_b.json
+HotupdateProbe.gd:83 [string] probe_c | data/probe_c.json
+HotupdateProbe.gd:88 [string] probe_b | user://content/%s/data/probe_b.json
+HotupdateProbe.gd:89 [string] probe_c | user://content/%s/data/probe_c.json
+HotupdateProbe.gd:96 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:96 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:97 [string] probe_b | data/probe_b.json
+HotupdateProbe.gd:97 [string] probe_b | data/probe_b.json
+HotupdateProbe.gd:98 [string] probe_d | data/probe_d.json
+HotupdateProbe.gd:102 [string] probe_d | user://content/%s/data/probe_d.json
+HotupdateProbe.gd:103 [string] probe_a | user://content/%s/data/probe_a.json
+HotupdateProbe.gd:110 [string] probe_a | data/probe_a.json
+HotupdateProbe.gd:113 [string] probe_a | user://content/%s/data/probe_a.json
+JobStepBudgetProbe.gd:57 [token] sort_custom | 		_top.sort_custom(func(a, b) -> bool: return int(a["us"]) > int(b["us"]))
+JobStepBudgetProbe.gd:57 [dot] sort_custom | 		_top.sort_custom(func(a, b) -> bool: return int(a["us"]) > int(b["us"]))
+MapMemParts.gd:69 [string] tex_vram | PARTS %d tiles=%.2fMB image=%.2fMB tex_vram=%.2fMB grid=%.2fMB sum=%.2fMB (tiles %.0fms grid %.0fms)
+MapMemParts.gd:81 [string] map_mem_parts | res://tests/_map_mem_parts.json
+MapMemProbe.gd:31 [token] begins_with | 		if _text.begins_with("--size="):
+MapMemProbe.gd:32 [token] trim_prefix | 			size = maxi(16, int(_text.trim_prefix("--size=")))
+MapMemProbe.gd:33 [token] begins_with | 		elif _text.begins_with("--seed="):
+MapMemProbe.gd:34 [token] trim_prefix | 			seed = int(_text.trim_prefix("--seed="))
+MapMemProbe.gd:210 [token] strip_edges | 	return float(str(_out[0]).strip_edges()) / MON
+MapMemProbe.gd:31 [dot] begins_with | 		if _text.begins_with("--size="):
+MapMemProbe.gd:32 [dot] trim_prefix | 			size = maxi(16, int(_text.trim_prefix("--size=")))
+MapMemProbe.gd:33 [dot] begins_with | 		elif _text.begins_with("--seed="):
+MapMemProbe.gd:34 [dot] trim_prefix | 			seed = int(_text.trim_prefix("--seed="))
+MapMemProbe.gd:210 [dot] strip_edges | 	return float(str(_out[0]).strip_edges()) / MON
+MapMemProbe.gd:15 [string] map_mem | res://tests/_map_mem_%d_%d.json
+MapMemProbe.gd:16 [string] tmp_mem | res://tests/_tmp_mem_%d_%d.json
+MemoryProbe.gd:69 [func] _initialize | func _initialize() -> void:
+MemoryProbe.gd:35 [token] get_basename | 		var _id := path.get_file().get_basename()
+MemoryProbe.gd:35 [dot] get_basename | 		var _id := path.get_file().get_basename()
+MemoryProbe.gd:92 [string] is_live | 初始未装：is_live false
+MemoryProbe.gd:114 [string] is_live | ② bind 后 is_live true
+MemoryProbe.gd:126 [string] is_live | ③ unbind 后 is_live false
+MemoryProbe.gd:157 [string] actor_key | 空 actor_key 的 remember 被忽略
+MemoryProbe.gd:189 [string] first_fail | first_fail:
+NullServicesCompileProbe.gd:4 [func] _initialize | func _initialize() -> void:
+NullServicesCompileProbe.gd:18 [string] NULL_SERVICES | [NULL_SERVICES] %s
+ProbeReadonly.gd:8 [func] _initialize | func _initialize() -> void:
+ProbeReadonly.gd:5 [string] event_editor | res://Addons/EventEditor/EventEditorPanel.gd
+RestoreVisibilityProbe.gd:78 [string] refresh_visibility | 物件件提供 refresh_visibility
+SceneSelectMemoryProbe.gd:75 [dot] FIELD_SELECT_PAGE | 	_router.NextPayload = {ConstDefine.FIELD_SELECT_PAGE: ConstDefine.SELECT_PAGE_SCENE}
+SceneSelectMemoryProbe.gd:75 [dot] SELECT_PAGE_SCENE | 	_router.NextPayload = {ConstDefine.FIELD_SELECT_PAGE: ConstDefine.SELECT_PAGE_SCENE}
+SceneSelectMemoryProbe.gd:54 [string] scene_size | 改选已落存档 settings/scene_size=256
+ScheduleProbe.gd:43 [string] round_end | PROBE mode=%s now=%.2f round_end=%.2f
+ScheduleProbe.gd:58 [string] log_before | PROBE log_before=%d
+StopSettleProbe.gd:75 [token] distance_to | 		_tokenSteps.append(_nowToken.distance_to(_prevToken))
+StopSettleProbe.gd:76 [token] distance_to | 		_camSteps.append(_nowCam.distance_to(_prevCam))
+StopSettleProbe.gd:75 [dot] distance_to | 		_tokenSteps.append(_nowToken.distance_to(_prevToken))
+StopSettleProbe.gd:76 [dot] distance_to | 		_camSteps.append(_nowCam.distance_to(_prevCam))
+StopSettleProbe.gd:87 [string] token_tail | STOP frames=%d token_tail=%s cam_tail=%s screen_tail=%s max_screen=%.2f
+StopSettleProbe.gd:87 [string] cam_tail | STOP frames=%d token_tail=%s cam_tail=%s screen_tail=%s max_screen=%.2f
+StopSettleProbe.gd:87 [string] screen_tail | STOP frames=%d token_tail=%s cam_tail=%s screen_tail=%s max_screen=%.2f
+StopSettleProbe.gd:87 [string] max_screen | STOP frames=%d token_tail=%s cam_tail=%s screen_tail=%s max_screen=%.2f
+TimeprocProbe.gd:34 [string] floor_ref | PROBE floor_ref max_fps=%d
+TimeprocProbe.gd:61 [string] spin_us | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] wall_avg | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] wall_max | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] proc_avg | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] proc_max | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] phys_avg | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TimeprocProbe.gd:61 [string] fps_mon | PROBE spin_us=%d wall_avg=%.0f wall_max=%d proc_avg=%.0f proc_max=%.0f phys_avg=%.0f fps_mon=%.1f
+TmpRosterProbe.gd:8 [string] tmp_roster_runner | res://tests/_tmp_roster_runner.gd
+TmpRosterRunner.gd:31 [dot] SCENE_CHARACTER_SELECT | 	await Kernel.Scene.ChangeScene(ConstDefine.SCENE_CHARACTER_SELECT)
+TmpRosterRunner.gd:60 [dot] SCENE_CHARACTER_SELECT | 		if str(Kernel.Scene.CurrentPath) == ConstDefine.SCENE_CHARACTER_SELECT:
+TmpRosterRunner.gd:63 [string] expect_select |  expect_select=
+TmpRosterRunner.gd:69 [string] scene_page | BACK scene_page=
+TmpRosterRunner.gd:69 [string] save_cells |  save_cells=
+TmpRosterRunner.gd:70 [string] RESULT_DONE | RESULT_DONE
+VisibleProbe.gd:108 [token] sort_custom | 	_keys.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+VisibleProbe.gd:108 [dot] sort_custom | 	_keys.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+VisibleProbe.gd:60 [string] alpha_ok | PROBE spot%d %s total=%d mountain=%d visible=%d alpha_ok=%d in_screen=%d
+VisibleProbe.gd:60 [string] in_screen | PROBE spot%d %s total=%d mountain=%d visible=%d alpha_ok=%d in_screen=%d
+WarmupProbe.gd:62 [string] warmup_shot | res://tests/_warmup_shot.png
+WarmupProbe.gd:63 [string] warmup_shot | PROBE saved res://tests/_warmup_shot.png
+ClockAlone.gd:33 [dot] SERVICE_CLOCK | 	var _clock = Kernel.GetService(ConstDefine.SERVICE_CLOCK)
+FramePaceProbe.gd:37 [string] wall_avg_us | PACE %s wall_avg_us=%.1f proc_avg_us=%.1f wall_max_us=%d proc_max_us=%.1f
+FramePaceProbe.gd:37 [string] proc_avg_us | PACE %s wall_avg_us=%.1f proc_avg_us=%.1f wall_max_us=%d proc_max_us=%.1f
+FramePaceProbe.gd:37 [string] wall_max_us | PACE %s wall_avg_us=%.1f proc_avg_us=%.1f wall_max_us=%d proc_max_us=%.1f
+FramePaceProbe.gd:37 [string] proc_max_us | PACE %s wall_avg_us=%.1f proc_avg_us=%.1f wall_max_us=%d proc_max_us=%.1f
+ModuleShutdownProbe.gd:12 [token] begins_with | 		if _text.begins_with("--disable-modules="):
+ModuleShutdownProbe.gd:13 [token] trim_prefix | 			_disableArg = _text.trim_prefix("--disable-modules=").strip_edges()
+ModuleShutdownProbe.gd:13 [token] strip_edges | 			_disableArg = _text.trim_prefix("--disable-modules=").strip_edges()
+ModuleShutdownProbe.gd:17 [token] strip_edges | 			_disabledIds.append(_id.strip_edges())
+ModuleShutdownProbe.gd:12 [dot] begins_with | 		if _text.begins_with("--disable-modules="):
+ModuleShutdownProbe.gd:13 [dot] trim_prefix | 			_disableArg = _text.trim_prefix("--disable-modules=").strip_edges()
+ModuleShutdownProbe.gd:13 [dot] strip_edges | 			_disableArg = _text.trim_prefix("--disable-modules=").strip_edges()
+ModuleShutdownProbe.gd:17 [dot] strip_edges | 			_disabledIds.append(_id.strip_edges())
+ModuleShutdownProbe.gd:44 [string] skipped_chain | PROBE disable=%s skipped_chain=%s active=%d/9
+NodeDetachProbe.gd:22 [token] begins_with | 		if _text.begins_with("--detach="):
+NodeDetachProbe.gd:23 [token] trim_prefix | 			_detach = _text.trim_prefix("--detach=").strip_edges()
+NodeDetachProbe.gd:23 [token] strip_edges | 			_detach = _text.trim_prefix("--detach=").strip_edges()
+NodeDetachProbe.gd:22 [dot] begins_with | 		if _text.begins_with("--detach="):
+NodeDetachProbe.gd:23 [dot] trim_prefix | 			_detach = _text.trim_prefix("--detach=").strip_edges()
+NodeDetachProbe.gd:23 [dot] strip_edges | 			_detach = _text.trim_prefix("--detach=").strip_edges()
+NodeDetachProbe.gd:25 [string] fog_minimap | PROBE usage: --detach=<key>；可用: weather fog_minimap object_stream bird fish disaster world_events clock_veil clock_dial
+NodeDetachProbe.gd:25 [string] object_stream | PROBE usage: --detach=<key>；可用: weather fog_minimap object_stream bird fish disaster world_events clock_veil clock_dial
+NodeDetachProbe.gd:25 [string] world_events | PROBE usage: --detach=<key>；可用: weather fog_minimap object_stream bird fish disaster world_events clock_veil clock_dial
+NodeDetachProbe.gd:25 [string] clock_veil | PROBE usage: --detach=<key>；可用: weather fog_minimap object_stream bird fish disaster world_events clock_veil clock_dial
+NodeDetachProbe.gd:25 [string] clock_dial | PROBE usage: --detach=<key>；可用: weather fog_minimap object_stream bird fish disaster world_events clock_veil clock_dial
+NodeDetachProbe.gd:62 [string] Mod_clock | Kernel/Mod_clock/VeilLayer
+NodeDetachProbe.gd:66 [string] Mod_clock | Kernel/Mod_clock/ClockLayer
+NullBlockProbe.gd:33 [token] Open_world | 	AdventureMgr.Instance.Open_world()
+NullBlockProbe.gd:33 [dot] Open_world | 	AdventureMgr.Instance.Open_world()
+NullBlockProbe.gd:14 [string] NULL_BOOT | NULL_BOOT=
+NullBlockProbe.gd:15 [string] NULL_MODULES | NULL_MODULES=
+NullBlockProbe.gd:32 [string] NULL_POOL_NODE | NULL_POOL_NODE=
+NullBlockProbe.gd:34 [string] null_probe | user://saves/null_probe.json
+NullBlockProbe.gd:37 [string] NULL_FAILED | NULL_FAILED=
+ProbeVariety.gd:11 [func] _initialize | func _initialize() -> void:
+ProbeVariety.gd:6 [token] warning_ignore | @warning_ignore("shadowedGlobalIdentifier")
+RuntimeBenchProbe.gd:64 [token] begins_with | 		if _text.begins_with("--mode="):
+RuntimeBenchProbe.gd:65 [token] trim_prefix | 			_mode = _text.trim_prefix("--mode=").strip_edges()
+RuntimeBenchProbe.gd:65 [token] strip_edges | 			_mode = _text.trim_prefix("--mode=").strip_edges()
+RuntimeBenchProbe.gd:66 [token] begins_with | 		elif _text.begins_with("--seconds="):
+RuntimeBenchProbe.gd:67 [token] trim_prefix | 			runSeconds = maxf(5.0, float(_text.trim_prefix("--seconds=")))
+RuntimeBenchProbe.gd:68 [token] begins_with | 		elif _text.begins_with("--warmup="):
+RuntimeBenchProbe.gd:69 [token] trim_prefix | 			warmupSeconds = maxf(0.0, float(_text.trim_prefix("--warmup=")))
+RuntimeBenchProbe.gd:64 [dot] begins_with | 		if _text.begins_with("--mode="):
+RuntimeBenchProbe.gd:65 [dot] trim_prefix | 			_mode = _text.trim_prefix("--mode=").strip_edges()
+RuntimeBenchProbe.gd:65 [dot] strip_edges | 			_mode = _text.trim_prefix("--mode=").strip_edges()
+RuntimeBenchProbe.gd:66 [dot] begins_with | 		elif _text.begins_with("--seconds="):
+RuntimeBenchProbe.gd:67 [dot] trim_prefix | 			runSeconds = maxf(5.0, float(_text.trim_prefix("--seconds=")))
+RuntimeBenchProbe.gd:68 [dot] begins_with | 		elif _text.begins_with("--warmup="):
+RuntimeBenchProbe.gd:69 [dot] trim_prefix | 			warmupSeconds = maxf(0.0, float(_text.trim_prefix("--warmup=")))
+RuntimeBenchProbe.gd:149 [string] delta_us | BENCH disaster delta_us=%.1f idle_us=%.1f typhoon_us=%.1f（活跃轮含被卷物件 token 更新）
+RuntimeBenchProbe.gd:149 [string] idle_us | BENCH disaster delta_us=%.1f idle_us=%.1f typhoon_us=%.1f（活跃轮含被卷物件 token 更新）
+RuntimeBenchProbe.gd:149 [string] typhoon_us | BENCH disaster delta_us=%.1f idle_us=%.1f typhoon_us=%.1f（活跃轮含被卷物件 token 更新）
+RuntimeBenchProbe.gd:192 [string] wall_avg_us | BENCH floor frames=%d wall_avg_us=%.1f wall_max_us=%d proc_avg_us=%.1f proc_max_us=%.1f
+RuntimeBenchProbe.gd:192 [string] wall_max_us | BENCH floor frames=%d wall_avg_us=%.1f wall_max_us=%d proc_avg_us=%.1f proc_max_us=%.1f
+RuntimeBenchProbe.gd:192 [string] proc_avg_us | BENCH floor frames=%d wall_avg_us=%.1f wall_max_us=%d proc_avg_us=%.1f proc_max_us=%.1f
+RuntimeBenchProbe.gd:192 [string] proc_max_us | BENCH floor frames=%d wall_avg_us=%.1f wall_max_us=%d proc_avg_us=%.1f proc_max_us=%.1f
+RuntimeBenchProbe.gd:259 [string] duration_h | BENCH disaster trigger kind=typhoon cell=%s radius=3 items=%d duration_h=%.0f
+RuntimeBenchProbe.gd:315 [string] proc_us | BENCH b key=%s i=%d proc_us=%.1f
+RuntimeBenchProbe.gd:329 [string] wall_s | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] proc_us | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] proc_max_us | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] wall_us | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] wall_max_us | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] p50_bucket | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] p95_bucket | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] worst_bucket | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+RuntimeBenchProbe.gd:329 [string] best_bucket | BENCH round key=%s frames=%d spikes=%d wall_s=%.2f fps=%.0f proc_us=%.1f proc_max_us=%.1f wall_us=%.1f wall_max_us=%d p50_bucket=%.1f p95_bucket=%.1f worst_buck
+Smoke.gd:39 [string] smoke_slot | user://saves/smoke_slot.json
+TestPerfWatchOwner.gd:12 [func] _initialize | func _initialize() -> void:
+TestPerfWatchOwner.gd:22 [token] ends_with | 	Check(_refText.ends_with(".on_event") and _refText.length() > len(".on_event"),
+TestPerfWatchOwner.gd:29 [token] begins_with | 	Check(_fileText.begins_with("battle_service."),
+TestPerfWatchOwner.gd:22 [dot] ends_with | 	Check(_refText.ends_with(".on_event") and _refText.length() > len(".on_event"),
+TestPerfWatchOwner.gd:29 [dot] begins_with | 	Check(_fileText.begins_with("battle_service."),
+TestPerfWatchOwner.gd:22 [string] on_event | .on_event
+TestPerfWatchOwner.gd:22 [string] on_event | .on_event
+TestPerfWatchOwner.gd:29 [string] battle_service | battle_service.
+MemoryProbe.gd:27 [dup-func] LoadJson | [27, 32, 169]
+MemoryProbe.gd:44 [dup-func] Assets | [44, 49]

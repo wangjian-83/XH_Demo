@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "daily",
+  "sub": true,
+  "id": "贤妻平静_bt",
+  "name": "贤妻·平静",
+  "desc": "平静时守着自家屋门：对话中站住；夜里回家；白天在门口小范围走动。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "talk_branch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "cond_dialogue",
+              "type": "dialogue_active",
+              "props": {}
+            },
+            {
+              "id": "leaf_wait_talk",
+              "type": "action",
+              "props": {
+                "action": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "id": "night_branch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "cond_night",
+              "type": "is_night",
+              "props": {}
+            },
+            {
+              "id": "leaf_home",
+              "type": "action",
+              "props": {
+                "action": "home",
+                "speed": 95
+              }
+            }
+          ]
+        },
+        {
+          "id": "leaf_wander",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 2,
+            "pause": [
+              1.5,
+              3.5
+            ],
+            "speed": 85
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "talk_branch": [
+        340,
+        80
+      ],
+      "cond_dialogue": [
+        620,
+        80
+      ],
+      "leaf_wait_talk": [
+        900,
+        80
+      ],
+      "night_branch": [
+        340,
+        240
+      ],
+      "cond_night": [
+        620,
+        240
+      ],
+      "leaf_home": [
+        900,
+        240
+      ],
+      "leaf_wander": [
+        340,
+        420
+      ]
+    }
+  }
+}

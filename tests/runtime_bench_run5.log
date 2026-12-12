@@ -1,0 +1,331 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+BENCH begin mode=cascade godot=4.5.2-stable (official)
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nx" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1047)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ny" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1048)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nindex" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1051)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nx" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1047)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "ny" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1048)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nindex" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/map_generator.gd:1051)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/world_event_runtime.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/world_view.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+ERROR: Failed to load script "res://Assets/Scripts/Adventure/world_view.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/runtime_bench_probe.gd:63)
+       [1] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Invalid call. Nonexistent function 'load_map' in base 'GDScript'.
+   at: _map_options (res://Assets/Scripts/Adventure/world_view.gd:288)
+   GDScript backtrace (most recent call first):
+       [0] _map_options (res://Assets/Scripts/Adventure/world_view.gd:288)
+       [1] _load_world (res://Assets/Scripts/Adventure/world_view.gd:211)
+       [2] _ready (res://Assets/Scripts/Adventure/world_view.gd:186)
+       [3] _run (res://tests/runtime_bench_probe.gd:72)
+       [4] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Invalid call. Nonexistent function 'create_job' in base 'GDScript'.
+   at: _load_world (res://Assets/Scripts/Adventure/world_view.gd:211)
+   GDScript backtrace (most recent call first):
+       [0] _load_world (res://Assets/Scripts/Adventure/world_view.gd:211)
+       [1] _ready (res://Assets/Scripts/Adventure/world_view.gd:186)
+       [2] _run (res://tests/runtime_bench_probe.gd:72)
+       [3] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+SCRIPT ERROR: Invalid call. Nonexistent function 'start_run' in base 'Nil'.
+   at: _ready (res://Assets/Scripts/Adventure/world_view.gd:190)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://Assets/Scripts/Adventure/world_view.gd:190)
+       [1] _run (res://tests/runtime_bench_probe.gd:72)
+       [2] boot (res://Assets/Scripts/Autoload/kernel.gd:180)
+BENCH map seed=-1 objects=0 tiles=0x0
+BENCH floor frames=300 avg_us=8181.5 max_us=304671
+BENCH b key=full i=0 avg_us=7938.9 max_us=16542
+BENCH b key=full i=1 avg_us=7915.7 max_us=16235
+BENCH b key=full i=2 avg_us=7893.7 max_us=16277
+BENCH b key=full i=3 avg_us=7895.7 max_us=16202
+BENCH b key=full i=4 avg_us=7889.2 max_us=16094
+BENCH b key=full i=5 avg_us=7917.3 max_us=16411
+BENCH b key=full i=6 avg_us=7939.4 max_us=16430
+BENCH b key=full i=7 avg_us=7952.1 max_us=16272
+BENCH b key=full i=8 avg_us=7941.7 max_us=16312
+BENCH b key=full i=9 avg_us=7911.3 max_us=16376
+BENCH b key=full i=10 avg_us=7888.6 max_us=16332
+BENCH b key=full i=11 avg_us=7915.9 max_us=16366
+BENCH b key=full i=12 avg_us=7925.3 max_us=16298
+BENCH b key=full i=13 avg_us=7901.4 max_us=16337
+BENCH b key=full i=14 avg_us=7887.7 max_us=16149
+BENCH b key=full i=15 avg_us=7942.8 max_us=16315
+BENCH b key=full i=16 avg_us=7904.2 max_us=16434
+BENCH b key=full i=17 avg_us=7897.6 max_us=16264
+BENCH b key=full i=18 avg_us=7935.6 max_us=16428
+BENCH b key=full i=19 avg_us=7945.0 max_us=16410
+BENCH b key=full i=20 avg_us=7930.6 max_us=16330
+BENCH b key=full i=21 avg_us=7910.0 max_us=16372
+BENCH b key=full i=22 avg_us=7894.4 max_us=16359
+BENCH b key=full i=23 avg_us=7917.4 max_us=16248
+BENCH b key=full i=24 avg_us=7959.4 max_us=16239
+BENCH b key=full i=25 avg_us=7928.3 max_us=16300
+BENCH b key=full i=26 avg_us=7909.5 max_us=16217
+BENCH b key=full i=27 avg_us=7916.8 max_us=16318
+BENCH b key=full i=28 avg_us=7888.8 max_us=16589
+BENCH b key=full i=29 avg_us=7910.3 max_us=16302
+BENCH b key=full i=30 avg_us=7876.4 max_us=16351
+BENCH b key=full i=31 avg_us=7905.3 max_us=16809
+BENCH b key=full i=32 avg_us=7961.0 max_us=16346
+BENCH b key=full i=33 avg_us=7957.7 max_us=16298
+BENCH b key=full i=34 avg_us=7912.9 max_us=16367
+BENCH b key=full i=35 avg_us=7911.7 max_us=16409
+BENCH b key=full i=36 avg_us=7946.4 max_us=16401
+BENCH b key=full i=37 avg_us=7955.6 max_us=16254
+BENCH b key=full i=38 avg_us=7890.8 max_us=16265
+BENCH b key=full i=39 avg_us=7938.2 max_us=16290
+BENCH b key=full i=40 avg_us=7908.1 max_us=16519
+BENCH b key=full i=41 avg_us=7932.7 max_us=16589
+BENCH b key=full i=42 avg_us=7956.8 max_us=16260
+BENCH b key=full i=43 avg_us=7949.9 max_us=16278
+BENCH b key=full i=44 avg_us=7902.5 max_us=16282
+BENCH b key=full i=45 avg_us=7906.6 max_us=16297
+BENCH b key=full i=46 avg_us=7931.9 max_us=16923
+BENCH b key=full i=47 avg_us=7861.6 max_us=16505
+BENCH b key=full i=48 avg_us=7901.3 max_us=16409
+BENCH b key=full i=49 avg_us=7929.7 max_us=16248
+BENCH b key=full i=50 avg_us=7923.6 max_us=16510
+BENCH b key=full i=51 avg_us=7897.1 max_us=16523
+BENCH b key=full i=52 avg_us=7910.5 max_us=16379
+BENCH b key=full i=53 avg_us=7916.2 max_us=16679
+BENCH b key=full i=54 avg_us=7907.7 max_us=16341
+BENCH b key=full i=55 avg_us=7880.9 max_us=16260
+BENCH b key=full i=56 avg_us=7935.1 max_us=16361
+BENCH b key=full i=57 avg_us=7962.0 max_us=16343
+BENCH b key=full i=58 avg_us=7871.3 max_us=16305
+BENCH b key=full i=59 avg_us=7858.0 max_us=16239
+BENCH b key=full i=60 avg_us=7914.7 max_us=16283
+BENCH b key=full i=61 avg_us=7908.5 max_us=16495
+BENCH b key=full i=62 avg_us=7897.7 max_us=16175
+BENCH b key=full i=63 avg_us=7944.4 max_us=16330
+BENCH b key=full i=64 avg_us=7913.3 max_us=16235
+BENCH b key=full i=65 avg_us=7925.7 max_us=16397
+BENCH b key=full i=66 avg_us=7962.8 max_us=16382
+BENCH b key=full i=67 avg_us=7997.4 max_us=16281
+BENCH b key=full i=68 avg_us=7906.5 max_us=16315
+BENCH b key=full i=69 avg_us=7933.3 max_us=16218
+BENCH b key=full i=70 avg_us=7894.9 max_us=16331
+BENCH b key=full i=71 avg_us=7868.1 max_us=16175
+BENCH b key=full i=72 avg_us=7852.9 max_us=16319
+BENCH b key=full i=73 avg_us=7908.1 max_us=16361
+BENCH b key=full i=74 avg_us=7933.9 max_us=16218
+BENCH b key=full i=75 avg_us=7922.4 max_us=16225
+BENCH b key=full i=76 avg_us=7923.5 max_us=16207
+BENCH b key=full i=77 avg_us=7945.4 max_us=16260
+BENCH b key=full i=78 avg_us=7892.1 max_us=16554
+BENCH b key=full i=79 avg_us=7931.6 max_us=16263
+BENCH b key=full i=80 avg_us=7888.0 max_us=16224
+BENCH b key=full i=81 avg_us=7864.6 max_us=16240
+BENCH b key=full i=82 avg_us=7948.4 max_us=16463
+BENCH b key=full i=83 avg_us=7921.4 max_us=16559
+BENCH b key=full i=84 avg_us=7899.9 max_us=16321
+BENCH b key=full i=85 avg_us=7984.1 max_us=16438
+BENCH b key=full i=86 avg_us=7927.4 max_us=16273
+BENCH b key=full i=87 avg_us=7991.0 max_us=16291
+BENCH b key=full i=88 avg_us=7922.1 max_us=16222
+BENCH b key=full i=89 avg_us=7921.3 max_us=16665
+BENCH b key=full i=90 avg_us=7931.1 max_us=16327
+BENCH b key=full i=91 avg_us=7907.4 max_us=16257
+BENCH b key=full i=92 avg_us=7891.4 max_us=16133
+BENCH b key=full i=93 avg_us=7911.9 max_us=16154
+BENCH b key=full i=94 avg_us=7957.4 max_us=16419
+BENCH b key=full i=95 avg_us=7917.4 max_us=16394
+BENCH b key=full i=96 avg_us=7911.7 max_us=16241
+BENCH b key=full i=97 avg_us=7917.0 max_us=16186
+BENCH b key=full i=98 avg_us=7931.5 max_us=16274
+BENCH b key=full i=99 avg_us=7938.4 max_us=16213
+BENCH b key=full i=100 avg_us=7912.4 max_us=16347
+BENCH b key=full i=101 avg_us=7921.6 max_us=16310
+BENCH b key=full i=102 avg_us=7900.9 max_us=16309
+BENCH b key=full i=103 avg_us=7910.9 max_us=16241
+BENCH b key=full i=104 avg_us=7972.9 max_us=16422
+BENCH b key=full i=105 avg_us=7887.6 max_us=16409
+BENCH b key=full i=106 avg_us=7924.6 max_us=16383
+BENCH b key=full i=107 avg_us=7888.5 max_us=16119
+BENCH b key=full i=108 avg_us=7884.1 max_us=16338
+BENCH b key=full i=109 avg_us=7922.6 max_us=16131
+BENCH b key=full i=110 avg_us=7909.9 max_us=16295
+BENCH b key=full i=111 avg_us=7900.0 max_us=16290
+BENCH b key=full i=112 avg_us=7896.9 max_us=16259
+BENCH b key=full i=113 avg_us=7916.9 max_us=16269
+BENCH b key=full i=114 avg_us=7928.4 max_us=16277
+BENCH b key=full i=115 avg_us=7910.0 max_us=16292
+BENCH b key=full i=116 avg_us=7960.3 max_us=16293
+BENCH b key=full i=117 avg_us=7885.7 max_us=16268
+BENCH b key=full i=118 avg_us=7927.1 max_us=16392
+BENCH b key=full i=119 avg_us=7934.8 max_us=16488
+BENCH b key=full i=120 avg_us=7891.7 max_us=16462
+BENCH b key=full i=121 avg_us=7893.8 max_us=16209
+BENCH b key=full i=122 avg_us=7928.3 max_us=16142
+BENCH b key=full i=123 avg_us=7920.6 max_us=16728
+BENCH b key=full i=124 avg_us=7847.5 max_us=16060
+BENCH b key=full i=125 avg_us=7917.6 max_us=16162
+BENCH b key=full i=126 avg_us=7938.1 max_us=16379
+BENCH round key=full frames=7578 wall_s=60.01 fps=126 avg_us=7917.2 max_us=16923 median_bucket_avg_us=7916.2 p95_bucket_avg_us=7961.0 worst_bucket_avg_us=7997.4 best_bucket_avg_us=7847.5
+BENCH detach key=bird MISS field=_bird_layer
+BENCH b key=bird i=0 avg_us=7970.4 max_us=16406
+BENCH b key=bird i=1 avg_us=7927.0 max_us=16159
+BENCH b key=bird i=2 avg_us=7947.1 max_us=16308
+BENCH b key=bird i=3 avg_us=7878.9 max_us=16149
+BENCH b key=bird i=4 avg_us=7941.7 max_us=16523
+BENCH b key=bird i=5 avg_us=7931.5 max_us=16880
+BENCH b key=bird i=6 avg_us=7893.5 max_us=16350
+BENCH b key=bird i=7 avg_us=7922.4 max_us=16215
+BENCH b key=bird i=8 avg_us=7948.5 max_us=16297
+BENCH b key=bird i=9 avg_us=7889.7 max_us=16378
+BENCH b key=bird i=10 avg_us=7891.1 max_us=16247
+BENCH b key=bird i=11 avg_us=7889.4 max_us=16353
+BENCH b key=bird i=12 avg_us=7924.9 max_us=16376
+BENCH b key=bird i=13 avg_us=7913.2 max_us=16214
+BENCH b key=bird i=14 avg_us=7902.4 max_us=16406
+BENCH b key=bird i=15 avg_us=7909.3 max_us=16194
+BENCH b key=bird i=16 avg_us=7922.8 max_us=16271
+BENCH b key=bird i=17 avg_us=7922.8 max_us=16234
+BENCH b key=bird i=18 avg_us=7874.4 max_us=16239
+BENCH b key=bird i=19 avg_us=7959.5 max_us=16550
+BENCH b key=bird i=20 avg_us=7898.7 max_us=16325
+BENCH b key=bird i=21 avg_us=7932.9 max_us=16806
+BENCH b key=bird i=22 avg_us=7957.5 max_us=16465
+BENCH b key=bird i=23 avg_us=7914.7 max_us=16590
+BENCH b key=bird i=24 avg_us=7836.2 max_us=16198
+BENCH b key=bird i=25 avg_us=7933.0 max_us=16693
+BENCH b key=bird i=26 avg_us=7920.4 max_us=16430
+BENCH b key=bird i=27 avg_us=7872.8 max_us=16201
+BENCH b key=bird i=28 avg_us=7925.1 max_us=16247
+BENCH b key=bird i=29 avg_us=7906.6 max_us=16282
+BENCH b key=bird i=30 avg_us=7902.8 max_us=16353
+BENCH b key=bird i=31 avg_us=7885.8 max_us=16388
+BENCH b key=bird i=32 avg_us=7892.9 max_us=16429
+BENCH b key=bird i=33 avg_us=7915.8 max_us=16527
+BENCH b key=bird i=34 avg_us=7876.8 max_us=16415
+BENCH b key=bird i=35 avg_us=7912.4 max_us=16380
+BENCH b key=bird i=36 avg_us=7912.3 max_us=16325
+BENCH b key=bird i=37 avg_us=7914.7 max_us=16284
+BENCH b key=bird i=38 avg_us=7888.1 max_us=16448
+BENCH b key=bird i=39 avg_us=7918.6 max_us=16232
+BENCH b key=bird i=40 avg_us=7889.6 max_us=16559
+BENCH b key=bird i=41 avg_us=7954.3 max_us=16502
+BENCH b key=bird i=42 avg_us=7887.8 max_us=16337
+BENCH b key=bird i=43 avg_us=7864.7 max_us=16267
+BENCH b key=bird i=44 avg_us=7922.1 max_us=16209
+BENCH b key=bird i=45 avg_us=7885.0 max_us=16498
+BENCH b key=bird i=46 avg_us=7885.4 max_us=16213
+BENCH b key=bird i=47 avg_us=7892.9 max_us=16495
+BENCH b key=bird i=48 avg_us=7896.7 max_us=16570
+BENCH b key=bird i=49 avg_us=7956.6 max_us=16496
+BENCH b key=bird i=50 avg_us=7880.2 max_us=16255
+BENCH b key=bird i=51 avg_us=7921.6 max_us=16325
+BENCH b key=bird i=52 avg_us=7932.1 max_us=16376
+BENCH b key=bird i=53 avg_us=7909.4 max_us=16164
+BENCH b key=bird i=54 avg_us=7923.1 max_us=16595
+BENCH b key=bird i=55 avg_us=7919.0 max_us=16388
+BENCH b key=bird i=56 avg_us=7895.4 max_us=16468
+BENCH b key=bird i=57 avg_us=7913.9 max_us=16190
+BENCH b key=bird i=58 avg_us=7860.9 max_us=16550
+BENCH b key=bird i=59 avg_us=7976.6 max_us=16260
+BENCH b key=bird i=60 avg_us=7913.0 max_us=16194
+BENCH b key=bird i=61 avg_us=7895.6 max_us=16391
+BENCH b key=bird i=62 avg_us=7949.5 max_us=16262
+BENCH b key=bird i=63 avg_us=7922.9 max_us=16567
+BENCH b key=bird i=64 avg_us=7918.7 max_us=16239
+BENCH b key=bird i=65 avg_us=7911.6 max_us=16111
+BENCH b key=bird i=66 avg_us=7926.4 max_us=16369
+BENCH b key=bird i=67 avg_us=7888.3 max_us=16368
+BENCH b key=bird i=68 avg_us=7916.6 max_us=16294
+BENCH b key=bird i=69 avg_us=7889.4 max_us=16483
+BENCH b key=bird i=70 avg_us=7928.7 max_us=16217
+BENCH b key=bird i=71 avg_us=7904.9 max_us=16347
+BENCH b key=bird i=72 avg_us=7938.0 max_us=16291
+BENCH b key=bird i=73 avg_us=7833.9 max_us=16582
+BENCH b key=bird i=74 avg_us=7938.8 max_us=16395
+BENCH b key=bird i=75 avg_us=7946.3 max_us=16368
+BENCH b key=bird i=76 avg_us=7891.8 max_us=16521
+BENCH b key=bird i=77 avg_us=7901.2 max_us=16155
+BENCH b key=bird i=78 avg_us=7976.1 max_us=16269
+BENCH b key=bird i=79 avg_us=7873.8 max_us=16340
+BENCH b key=bird i=80 avg_us=7922.3 max_us=16569
+BENCH b key=bird i=81 avg_us=7917.1 max_us=16316
+BENCH b key=bird i=82 avg_us=7921.2 max_us=16298
+BENCH b key=bird i=83 avg_us=7921.3 max_us=16139
+BENCH b key=bird i=84 avg_us=7880.8 max_us=16269
+BENCH b key=bird i=85 avg_us=7981.7 max_us=16375
+BENCH b key=bird i=86 avg_us=7931.3 max_us=16279
+BENCH b key=bird i=87 avg_us=7900.6 max_us=16500
+BENCH b key=bird i=88 avg_us=7947.6 max_us=16330
+BENCH b key=bird i=89 avg_us=7913.6 max_us=16367
+BENCH b key=bird i=90 avg_us=7853.1 max_us=16123
+BENCH b key=bird i=91 avg_us=7944.8 max_us=16250
+BENCH b key=bird i=92 avg_us=7930.7 max_us=16286
+BENCH b key=bird i=93 avg_us=7901.3 max_us=16417
+BENCH b key=bird i=94 avg_us=7903.6 max_us=16236
+BENCH b key=bird i=95 avg_us=7918.0 max_us=16514
+BENCH b key=bird i=96 avg_us=7901.2 max_us=16399
+BENCH b key=bird i=97 avg_us=7832.4 max_us=16268
+BENCH b key=bird i=98 avg_us=7946.9 max_us=16292
+BENCH b key=bird i=99 avg_us=7900.2 max_us=16158
+BENCH b key=bird i=100 avg_us=7859.1 max_us=16323
+BENCH b key=bird i=101 avg_us=7909.5 max_us=16233
+BENCH b key=bird i=102 avg_us=7927.0 max_us=16251
+BENCH b key=bird i=103 avg_us=7924.0 max_us=16395
+BENCH b key=bird i=104 avg_us=7908.6 max_us=16198
+BENCH b key=bird i=105 avg_us=7944.0 max_us=16213
+BENCH b key=bird i=106 avg_us=7933.6 max_us=16257
+BENCH b key=bird i=107 avg_us=7908.4 max_us=16358
+BENCH b key=bird i=108 avg_us=7929.3 max_us=16368
+BENCH b key=bird i=109 avg_us=7894.7 max_us=16318
+BENCH b key=bird i=110 avg_us=7905.5 max_us=16600
+BENCH b key=bird i=111 avg_us=7920.9 max_us=16416
+BENCH b key=bird i=112 avg_us=7934.5 max_us=16761
+BENCH b key=bird i=113 avg_us=7842.9 max_us=16258
+BENCH b key=bird i=114 avg_us=7919.0 max_us=16108
+BENCH b key=bird i=115 avg_us=7908.3 max_us=16216
+BENCH b key=bird i=116 avg_us=7864.6 max_us=16431
+BENCH b key=bird i=117 avg_us=7950.8 max_us=16826
+BENCH b key=bird i=118 avg_us=7875.8 max_us=16412
+BENCH b key=bird i=119 avg_us=7926.2 max_us=16174
+BENCH b key=bird i=120 avg_us=7899.8 max_us=16224
+BENCH b key=bird i=121 avg_us=7931.6 max_us=16678
+BENCH b key=bird i=122 avg_us=7862.2 max_us=16331
+BENCH b key=bird i=123 avg_us=7878.8 max_us=16311
+BENCH b key=bird i=124 avg_us=7896.6 max_us=16270
+BENCH b key=bird i=125 avg_us=7924.0 max_us=16662
+BENCH b key=bird i=126 avg_us=7903.0 max_us=16160
+BENCH round key=bird frames=7584 wall_s=60.01 fps=126 avg_us=7910.8 max_us=16880 median_bucket_avg_us=7913.2 p95_bucket_avg_us=7956.6 worst_bucket_avg_us=7981.7 best_bucket_avg_us=7832.4
+BENCH detach key=fish MISS field=_fish_layer

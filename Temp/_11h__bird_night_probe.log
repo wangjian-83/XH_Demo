@@ -1,0 +1,47 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE pure_night PASS
+PROBE pure_day PASS
+PROBE pure_clock_off PASS
+PROBE pure_truth_table PASS
+PROBE prep_view_rect PASS
+PROBE line_inside_view PASS
+PROBE line_not_yet PASS
+PROBE line_on_edge_counts PASS
+PROBE line_past_edge PASS
+PROBE line_on_edge_top PASS
+PROBE night_flag_on PASS
+PROBE night_no_spawn PASS
+SCRIPT ERROR: Invalid call. Nonexistent 'float' constructor.
+   at: _check_night_suppression (res://tests/_bird_night_probe.gd:218)
+   GDScript backtrace (most recent call first):
+       [0] _check_night_suppression (res://tests/_bird_night_probe.gd:218)
+       [1] _run (res://tests/_bird_night_probe.gd:164)
+PROBE night_relaunch_entry FAIL: 入夜后执行器状态 cruise（画面里的鸟应换成新航线从 entry 起飞）
+PROBE night_perched_takeoff PASS
+PROBE night_takeoff_once PASS
+PROBE night_keep_fly_z PASS
+PROBE night_no_teleport PASS
+PROBE night_not_free_in_view PASS
+PROBE night_still_in_view PASS
+PROBE night_released_eventually FAIL: 1500 帧内没飞到回收线（脚点 (7707.037, 1565.954)）
+PROBE night_release_on_line FAIL: 回收那一帧脚点 (0.0, 0.0) 还在回收线以内
+PROBE night_release_direction FAIL: 贴左边、画面里的鸟应横穿画面后从右侧出屏，回收点 (0.0, 0.0)
+PROBE night_release_not_hidden PASS
+SCRIPT ERROR: Invalid call. Nonexistent 'int' constructor.
+   at: _check_existing_bird (res://tests/_bird_night_probe.gd:281)
+   GDScript backtrace (most recent call first):
+       [0] _check_existing_bird (res://tests/_bird_night_probe.gd:281)
+       [1] _run (res://tests/_bird_night_probe.gd:165)
+PROBE test_spawn_at_night PASS
+PROBE test_spawn_added FAIL: 夜里测试刷鸟后场上有 2 只
+PROBE day_is_night_off PASS
+SCRIPT ERROR: Invalid call. Nonexistent 'float' constructor.
+   at: _check_day_restore (res://tests/_bird_night_probe.gd:330)
+   GDScript backtrace (most recent call first):
+       [0] _check_day_restore (res://tests/_bird_night_probe.gd:330)
+       [1] _run (res://tests/_bird_night_probe.gd:167)
+PROBE first_fail: night_relaunch_entry: 入夜后执行器状态 cruise（画面里的鸟应换成新航线从 entry 起飞）
+RESULT: 21 passed, 5 failed

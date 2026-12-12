@@ -1,0 +1,23 @@
+paths 3
+P res://Assets/Resources/UI/World/gather_loading.tscn
+P res://Assets/Resources/UI/World/world_loading.tscn
+P res://Assets/Scripts/Locomotion/click_control.gd
+keys 18
+S 'INTERACTION_MISSING object_id=%s cell=%s' 1
+S 'INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s' 1
+S 'block_only' 1
+S 'explored_map' 1
+S 'font_color' 2
+S 'font_outline_color' 2
+S 'font_size' 2
+S 'half_h' 2
+S 'half_w' 2
+S 'line_width' 2
+S 'map_size' 2
+S 'origin_offset' 2
+S 'range_map' 2
+S 'rect_size' 2
+S 'region_seed' 1
+S 'shadowed_global_identifier' 2
+S 'step_uv' 1
+S 'type_map' 1

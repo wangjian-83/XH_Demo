@@ -1,0 +1,47 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 1081757447
+CE head map=256x512 map_size=(67584.0, 33792.0) clip=(1280.0, 720.0) zoom=0.50
+CE site_x0_mid target=(0, 256) cell=(9, 256) offset=(9, 0) x=follow y=follow target=(-11020.0, -5492.0)
+CE idle_x0_mid PASS frames=436 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_x0_mid PASS frames=435 moving=152 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=2.07 max_dy=2.07 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_x0_mid arrived=true start=(14, 256) hero=(9, 256) oob_click_delta=(0, 0)
+CE along_x0_mid PASS frames=435 moving=155 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=2.07 max_dy=2.07 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_x0_mid cells=7 end=(9, 250)
+CE site_xmax_mid target=(255, 256) cell=(251, 256) offset=(-4, 0) x=follow y=follow target=(-21668.0, -10816.0)
+CE idle_xmax_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_xmax_mid PASS frames=435 moving=119 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.85 max_dy=0.92 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_xmax_mid arrived=true start=(246, 256) hero=(251, 256) oob_click_delta=(0, 0)
+CE along_xmax_mid PASS frames=435 moving=180 flips_x=1 flips_y=0 max_flip_200ms=1 max_dx=2.07 max_dy=0.92 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_xmax_mid cells=8 end=(251, 250)
+CE site_y0_mid target=(128, 0) cell=(128, 0) offset=(0, 0) x=follow y=follow target=(-27520.0, -2478.0)
+CE idle_y0_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_y0_mid PASS frames=435 moving=136 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=2.07 max_dy=2.07 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_y0_mid arrived=true start=(128, 5) hero=(128, 0) oob_click_delta=(0, 0)
+CE along_y0_mid PASS frames=435 moving=138 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.85 max_dy=0.93 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_y0_mid cells=7 end=(122, 0)
+CE site_ymax_mid target=(128, 511) cell=(128, 511) offset=(0, 0) x=follow y=follow target=(-5036.0, -13720.0)
+CE idle_ymax_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_ymax_mid PASS frames=435 moving=119 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.85 max_dy=0.93 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_ymax_mid arrived=true start=(128, 506) hero=(128, 511) oob_click_delta=(0, 0)
+CE along_ymax_mid PASS frames=435 moving=138 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.85 max_dy=0.93 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_ymax_mid cells=7 end=(122, 511)
+CE site_corner_n target=(0, 0) cell=(8, 0) offset=(8, 0) x=follow y=clamp target=(-22240.0, 162.0)
+CE idle_corner_n PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_n PASS frames=435 moving=106 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=2.08 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_n arrived=true start=(13, 5) hero=(8, 0) oob_click_delta=(0, 0)
+CE along_corner_n PASS frames=435 moving=138 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.85 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_corner_n cells=7 end=(14, 0)
+CE site_corner_e target=(255, 0) cell=(246, 18) offset=(-9, 18) x=follow y=follow target=(-31920.0, -5470.0)
+CE idle_corner_e PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+ERROR: 19 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 10 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 41 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

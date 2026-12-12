@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "泼皮Bt",
+  "name": "泼皮",
+  "desc": "四条状态线（闲逛 / 挑衅 / 破坏 / 夜里回家）：每条线 = 当前是不是我 + 要不要转走 + 不转就做自己的事。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "泼皮总控：先按 ID 回应，再按当前状态走四条状态线之一；兜底按闲逛处理。"
+      },
+      "children": [
+        {
+          "id": "evRetortEnd",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件支线（2026-11-16）：商贩回怼了，泼皮回一句收场（这句不期待回应，链路到此结束，不循环）。"
+          },
+          "children": [
+            {
+              "id": "evRetortGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "vendor.retort",
+                "note": "收到回怼 ID。"
+              }
+            },
+            {
+              "id": "evRetortSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "vendor.ignore",
+                "stateName": "reply",
+                "note": "按 ID 说一句收场；这句不期待回应，对话结束。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evGreet",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件支线：被招呼就回一句招呼（不期待回应）。"
+          },
+          "children": [
+            {
+              "id": "evGreetGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "greet",
+                "note": "收到招呼 ID。"
+              }
+            },
+            {
+              "id": "evGreetSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.greet",
+                "stateName": "reply",
+                "note": "按 ID 说招呼，不期待回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evDefault",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件兜底：有事件但不认识这个 ID，说一句默认反应，不刷屏。"
+          },
+          "children": [
+            {
+              "id": "evDefaultGuard",
+              "type": "condition",
+              "props": {
+                "check": "exists",
+                "left": "bb",
+                "key": "event.id",
+                "note": "只要还有没处理的事件就成立（前面支线都没命中时才到这）。"
+              }
+            },
+            {
+              "id": "evDefaultSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.default",
+                "stateName": "reply",
+                "note": "未知事件 ID 的默认回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lineIdle",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：闲逛 —— 夜里回家 / 见人就挑事 / 见物就破坏"
+          },
+          "children": [
+            {
+              "id": "lineIdleFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "idle"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  }
+                ],
+                "note": "当前状态 = 闲逛（空 = 刚进图）"
+              }
+            },
+            {
+              "id": "lineIdleBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trIdleNight",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：闲逛中天黑 → 回家。"
+                  },
+                  "children": [
+                    {
+                      "id": "trInNight",
+                      "type": "isNight",
+                      "props": {
+                        "note": "天黑了"
+                      }
+                    },
+                    {
+                      "id": "trInAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 105,
+                        "stateName": "night",
+                        "note": "切到回家"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trIdleProvoke",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：闲逛中 7 格内有 NPC → 挑衅。"
+                  },
+                  "children": [
+                    {
+                      "id": "trIpNear",
+                      "type": "npcNear",
+                      "props": {
+                        "value": 7,
+                        "note": "7 格内有 NPC"
+                      }
+                    },
+                    {
+                      "id": "trIpAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "泼皮选目标Bt",
+                        "stateName": "provoke",
+                        "note": "切到挑衅"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trIdleVandalize",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：闲逛中 4 格内有可破坏物 → 搞破坏。"
+                  },
+                  "children": [
+                    {
+                      "id": "trIvProp",
+                      "type": "propNear",
+                      "props": {
+                        "value": 4,
+                        "note": "4 格内有可破坏物"
+                      }
+                    },
+                    {
+                      "id": "trIvAct",
+                      "type": "action",
+                      "props": {
+                        "action": "vandalize",
+                        "dist": 4,
+                        "hold": 3,
+                        "stateName": "vandalize",
+                        "note": "切到搞破坏"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyIdle",
+                  "type": "action",
+                  "props": {
+                    "action": "wander",
+                    "radius": 2,
+                    "pause": [
+                      1,
+                      2.5
+                    ],
+                    "speed": 95,
+                    "stateName": "idle",
+                    "note": "阶段体：闲逛（兜底，含刚进图还没跑过）——在出生格附近 2 格内闲逛。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineProvoke",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：挑衅 —— 夜里回家 / 挑满 8 秒收手"
+          },
+          "children": [
+            {
+              "id": "lineProvokeFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "provoke",
+                "note": "当前状态 = 挑衅"
+              }
+            },
+            {
+              "id": "lineProvokeBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trProvokeNight",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：挑衅中天黑 → 回家。"
+                  },
+                  "children": [
+                    {
+                      "id": "trPnNight",
+                      "type": "isNight",
+                      "props": {
+                        "note": "天黑了"
+                      }
+                    },
+                    {
+                      "id": "trPnAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 105,
+                        "stateName": "night",
+                        "note": "切到回家"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trProvokeIdle",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：挑衅已满 8 秒 → 回闲逛。"
+                  },
+                  "children": [
+                    {
+                      "id": "trPiTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 8,
+                        "note": "挑衅已满 8 秒"
+                      }
+                    },
+                    {
+                      "id": "trPiAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 2,
+                        "pause": [
+                          1,
+                          2.5
+                        ],
+                        "speed": 95,
+                        "stateName": "idle",
+                        "note": "切到闲逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyProvoke",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：挑衅中（无过渡命中）继续挑。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyProvokeAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "泼皮选目标Bt",
+                        "stateName": "provoke",
+                        "note": "跑「泼皮选目标Bt」—— 挑目标：先找贤妻、再找商贩、最后找最近的人"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineVandalize",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：破坏 —— 夜里回家 / 拆满 6 秒收手"
+          },
+          "children": [
+            {
+              "id": "lineVandalizeFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "vandalize",
+                "note": "当前状态 = 破坏"
+              }
+            },
+            {
+              "id": "lineVandalizeBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trVandalizeNight",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：搞破坏中天黑 → 回家。"
+                  },
+                  "children": [
+                    {
+                      "id": "trVnNight",
+                      "type": "isNight",
+                      "props": {
+                        "note": "天黑了"
+                      }
+                    },
+                    {
+                      "id": "trVnAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 105,
+                        "stateName": "night",
+                        "note": "切到回家"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trVandalizeIdle",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：搞破坏已满 6 秒 → 回闲逛。"
+                  },
+                  "children": [
+                    {
+                      "id": "trViTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 6,
+                        "note": "搞破坏已满 6 秒"
+                      }
+                    },
+                    {
+                      "id": "trViAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 2,
+                        "pause": [
+                          1,
+                          2.5
+                        ],
+                        "speed": 95,
+                        "stateName": "idle",
+                        "note": "切到闲逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyVandalize",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：搞破坏中（无过渡命中）继续砸。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyVandalizeAct",
+                      "type": "action",
+                      "props": {
+                        "action": "vandalize",
+                        "dist": 4,
+                        "hold": 3,
+                        "stateName": "vandalize",
+                        "note": "走到最近的可破坏物旁砸它"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineNight",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：夜里回家 —— 天亮回闲逛"
+          },
+          "children": [
+            {
+              "id": "lineNightFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "night",
+                "note": "当前状态 = 夜里回家"
+              }
+            },
+            {
+              "id": "lineNightBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trNightIdle",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：回家中天亮 → 回闲逛。"
+                  },
+                  "children": [
+                    {
+                      "id": "trNiDay",
+                      "type": "isDay",
+                      "props": {
+                        "note": "天亮了"
+                      }
+                    },
+                    {
+                      "id": "trNiAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 2,
+                        "pause": [
+                          1,
+                          2.5
+                        ],
+                        "speed": 95,
+                        "stateName": "idle",
+                        "note": "切到闲逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyNight",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：回家中（无过渡命中）继续走。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyNightAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 105,
+                        "stateName": "night",
+                        "note": "走回出生格"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallbackIdle",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 2,
+            "pause": [
+              1,
+              2.5
+            ],
+            "speed": 95,
+            "stateName": "idle",
+            "note": "兜底：状态名不认识（如刚说完话的 reply）→ 按闲逛处理"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}

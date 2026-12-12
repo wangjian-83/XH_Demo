@@ -1,0 +1,66 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-11 16-10-33.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] InstallUIScenes (res://Assets/Scripts/Adventure/WorldHudBridge.gd:449)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] Run (res://Temp/ClickProbe.gd:70)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 679515074
+INTERACT_DATA buildings=2026-12-08T06:10:17 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+HITCH[明显] f=116 用时=197.0ms(平时16.7) 调度=0.1 物理=0.0 脚本=196.0 绘制=0.9 | 视图外其余=182.76;镜头与流式=6.70;流式收挂=6.02;走路=0.40 | 节点+388/-342 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@207;TextureRect@MapRoot/Objects/@Control@207;Control@SceneCenter/MapClip/MapRoot;TextureRect@MapClip/MapRoot/NpcXray;Control@MapClip/MapRoot/Objects
+HITCH 前后几帧(第116帧附近) f113=16.64[平:调0.07/物0.01/脚14.64/绘1.91] f114=16.71[平:调0.06/物0.01/脚14.61/绘2.03] f115=16.77[平:调0.07/物0.01/脚14.43/绘2.27] f116=196.99[明显:调0.06/物0.01/脚196.01/绘0.92]
+HITCH[尖峰] f=117 用时=65.4ms(平时16.7) 调度=7.1 物理=0.0 脚本=55.6 绘制=2.7 | 视图外其余=38.95;流式收挂=8.58;镜头与流式=3.56;物件重排=1.43 | 节点+385/-111 Control@root/Kernel;TextureRect@root/Kernel/@Control@121;TextureRect@root/Kernel/@Control@121;Control@root/Kernel;TextureRect@root/Kernel/@Control@84;TextureRect@root/Kernel/@Control@84
+HITCH[抖动] f=167 用时=32.8ms(平时16.7) 调度=0.1 物理=0.0 脚本=31.7 绘制=1.1 | 走路=31.04;台风画面=0.42;天气闸=0.05;世界逻辑拍=0.04 | 节点+1/-0 Label@MapRoot/Objects/@Control@226
+M7 teamBtn=TeamToggle panelVisible=false
+M7 after team click panelVisible=true
+M7 typhoonBtn rect=[P: (92.0, 338.0), S: (80.0, 34.0)] disabled=false hover=Button(@Button@63) text=飓风
+M7 typhoon real-click before=0 after=1 items=0
+M7 thunderBtn hover=Button(@Button@57) text=雷击
+HERO_STUN until=1016 now=1011 cell=(728, 0)
+M7 thunder flash=true
+M7 done
+PERF 统计 帧=317 平时=16.67ms 窗口最差=196.99ms 尖峰=2 抖动=1 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-11 16-10-33.csv
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 48: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 49: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 50: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 51: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 52: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 53: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 54: leaked 699050 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 55: leaked 174762 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 56: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 57: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 121: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 122: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

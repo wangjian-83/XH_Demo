@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 1321361966
+STOP frames=86 token_tail=[3.45029211044312, 3.45012831687927, 3.45034670829773, 2.773357629776] cam_tail=[1.72509145736694, 1.72509145736694, 1.72510516643524, 1.3866378068924] screen_tail=[0.0001220703125, 0.00006103515625, 0.00015258789063, 0.00009155273438] max_screen=0.00
+STOP amt=0.945 phase=3.05 leg=0.0088

@@ -1,0 +1,2433 @@
+@tool
+extends VBoxContainer
+
+## AI 行为图编辑器面板：脚本内构建 UI，不依赖 tscn。
+## 支持新建/打开/保存/另存/校验行为树与状态机，导出到 res://Assets/Config/ai/。
+## 插件只在编辑器内工作，游戏运行时不会加载这里。
+
+const AI_DIR := "res://Assets/Config/ai"
+## 轨迹预设窗口：FSM 的轨迹预设（Path）节点专属。打开一张以视野为参照的画布，产出的路线写回节点。
+const PATH_WINDOW := preload("res://Addons/AiGraph/path_preset_window.gd")
+## 页签二/三的子面板脚本（用户定案 2026-11-15：两面板并入本面板页签，不再注册独立 dock）。
+## 子面板保持独立脚本文件，可被单独 new 供探针测试；嵌入只加容器层，不改其对外接口。
+const EMOTION_PANEL_SCRIPT := preload("res://Addons/AiGraph/emotion_tuning_panel.gd")
+const SETTINGS_PANEL_SCRIPT := preload("res://Addons/AiGraph/ai_settings_panel.gd")
+## subtree 是子树节点：引用另一张行为树，共用同一份 ctx / 黑板。
+const BT_TYPES := ["sequence", "selector", "condition", "action", "inverter", "repeat", "subtree",
+	"parallel", "random_selector", "cooldown", "force_success", "force_fail"]
+## Path 是轨迹预设节点：本质上是一个只跑 path 动作的状态，过渡照常往它身上接。
+const FSM_TYPES := ["state", "transition", "path"]
+const CONDITION_CHECKS := [
+	"always", "hp_below", "hp_above", "enemy_count_gt",
+	"ally_hp_below", "round_gt", "enemy_count_lt",
+	# 飞行条件（只读世界侧 ctx）
+	"actor_near", "actor_far", "enemy_near", "in_rain", "rain_far",
+	"perch_near", "perched", "airborne", "state_time_gt",
+	# 地面怪条件（只读世界侧 ctx）
+	"home_near",
+	# 生活条件（第一批）：点位/时钟，只读世界侧 ctx
+	"point_near", "is_day", "is_night", "hour_gt", "hour_lt",
+	# 黑板条件（读单位共享参数；key 由侧栏「变量名」填）
+	"bb_gt", "bb_lt", "bb_eq", "bb_has",
+	# 第二批条件（面板先行）：对话中/蓝量/状态数/敌方首领，
+	# 运行时消费端（NPC 执行器 / 棋战 ctx）后续接入，接好前是死条件
+	"dialogue_active", "mp_below", "status_count_gt", "enemy_type_boss",
+	# 随机/状态/技能/敌型/金币
+	"random_chance", "has_status", "target_has_status", "skill_ready",
+	"enemy_type_ranged", "enemy_type_healer", "gold_gt",
+	"has_item", "quest_state",
+]
+const ACTION_KINDS := ["cast", "wait", "skip", "pass", "none",
+	# 飞行动作：范围参数原样保留，由世界侧执行器抽值
+	"cruise", "circle", "land", "perch", "takeoff", "flee",
+	# 地面怪/日常动作：和 FSM 的状态动作共用同一套执行器
+	"wander", "chase", "engage", "home",
+	# 生活动作（第一批）：走到指定点/跟随，由地面执行器消费
+	"goto", "follow",
+	# 黑板写入：不 halt，序列里后续节点同一拍继续
+	"set", "add",
+	# 生活/棋战剩余动作
+	"patrol_route", "guard_point", "face", "sit", "sleep", "work", "eat", "use_object", "talk",
+	"defend", "retreat", "use_item"]
+## FSM 状态/轨迹预设节点的「状态动作」下拉项：飞行/地面怪动作 + 跑图 + path。
+## 主动作选成 path 时节点自动变成轨迹预设节点，不用手写 JSON 对接。
+const STATE_ACTION_KINDS := ["cast", "wait", "skip", "pass", "none",
+	"cruise", "circle", "land", "perch", "takeoff", "flee",
+	# 地面怪动作：巡/追/打/回家，由世界侧 monster_brain 执行
+	"wander", "chase", "engage", "home",
+	# 生活动作（第一批）：走到指定点/跟随
+	"goto", "follow",
+	# 黑板写入
+	"set", "add",
+	# 生活/棋战剩余动作
+	"patrol_route", "guard_point", "face", "sit", "sleep", "work", "eat", "use_object", "talk",
+	"defend", "retreat", "use_item",
+	# 跑某张行为树（情绪机的每个状态就挂这个）
+	"bt", "path"]
+## 带数值的条件 → 换条件时预填的默认值：拿 0 去比距离/血量永远触发不了。
+const WHEN_VALUE_DEFAULTS := {
+	"enemy_near": 14, "actor_near": 12, "perch_near": 12, "state_time_gt": 6,
+	"hp_below": 30, "hp_above": 70, "enemy_count_gt": 0, "enemy_count_lt": 1,
+	"ally_hp_below": 50, "round_gt": 1,
+	"actor_far": 8, "home_near": 1,
+	"point_near": 1, "hour_gt": 12, "hour_lt": 18,
+	"bb_gt": 0, "bb_lt": 0, "bb_eq": 0,
+	"mp_below": 30, "status_count_gt": 0,
+	"random_chance": 50, "gold_gt": 100, "has_item": 1, "quest_state": 0,
+}
+const TYPE_LABELS := {
+	"sequence": "Sequence（顺序）",
+	"selector": "Selector（选择）",
+	"condition": "Condition（条件）",
+	"action": "Action（动作）",
+	"inverter": "Inverter（取反）",
+	"repeat": "Repeat（重复）",
+	"subtree": "Subtree（子树）",
+	"parallel": "Parallel（并行）",
+	"random_selector": "Random Selector（随机选择）",
+	"cooldown": "Cooldown（冷却）",
+	"force_success": "Force Success（强制成功）",
+	"force_fail": "Force Fail（强制失败）",
+	"state": "State（状态）",
+	"transition": "Transition（过渡）",
+	"path": "Path（轨迹预设）",
+}
+## 「状态动作」下拉的中文标签：只管显示，存进 JSON 的仍是英文值（运行时口径）。
+## 状态提示里会带括号标注英文值，方便对照属性 JSON。
+const KIND_LABELS := {
+	"cast": "施法",
+	"wait": "等待",
+	"skip": "跳过",
+	"pass": "通过",
+	"none": "无动作",
+	"cruise": "巡航",
+	"circle": "盘旋",
+	"land": "降落",
+	"perch": "栖息",
+	"takeoff": "起飞",
+	"flee": "逃跑",
+	"wander": "闲逛",
+	"chase": "追踪",
+	"engage": "顶上去开战",
+	"home": "回家",
+	"goto": "走到指定点",
+	"follow": "跟随",
+	"patrol_route": "多点巡逻",
+	"guard_point": "驻点",
+	"face": "转向",
+	"sit": "坐下",
+	"sleep": "睡觉",
+	"work": "工作",
+	"eat": "吃饭",
+	"use_object": "使用物件",
+	"talk": "交谈",
+	"defend": "防御",
+	"retreat": "撤退",
+	"use_item": "使用道具",
+	"set": "写变量",
+	"add": "累加变量",
+	"bt": "跑某张图",
+	"path": "轨迹（画路线）",
+}
+## 「过渡条件」下拉的中文标签：同上，存盘仍是英文值。
+const CHECK_LABELS := {
+	"always": "总是",
+	"hp_below": "血量低于",
+	"hp_above": "血量高于",
+	"enemy_count_gt": "敌人数多于",
+	"enemy_count_lt": "敌人数少于",
+	"ally_hp_below": "队友血量低于",
+	"round_gt": "回合数大于",
+	"actor_near": "靠近主角",
+	"actor_far": "远离主角",
+	"enemy_near": "靠近敌人",
+	"in_rain": "在雨中",
+	"rain_far": "远离雨区",
+	"perch_near": "靠近落点",
+	"perched": "已栖息",
+	"airborne": "在空中",
+	"state_time_gt": "状态时间超过",
+	"home_near": "靠近家",
+	"point_near": "靠近点位",
+	"is_day": "白天",
+	"is_night": "夜晚",
+	"hour_gt": "小时大于",
+	"hour_lt": "小时小于",
+	"bb_gt": "黑板大于",
+	"bb_lt": "黑板小于",
+	"bb_eq": "黑板等于",
+	"bb_has": "黑板有键",
+	"dialogue_active": "对话中",
+	"mp_below": "蓝量低于",
+	"status_count_gt": "状态数大于",
+	"enemy_type_boss": "敌方有首领",
+	"random_chance": "随机概率",
+	"has_status": "自身有状态",
+	"target_has_status": "目标有状态",
+	"skill_ready": "技能可用",
+	"enemy_type_ranged": "敌方有远程",
+	"enemy_type_healer": "敌方有治疗",
+	"gold_gt": "金币大于",
+	"has_item": "持有物品",
+	"quest_state": "任务状态",
+}
+
+var _graph: GraphEdit = null
+var _tree_picker: OptionButton = null
+var _add_type_picker: OptionButton = null
+var _node_type_picker: OptionButton = null
+var _node_id_edit: LineEdit = null
+var _node_props_edit: TextEdit = null
+var _tree_id_edit: LineEdit = null
+var _initial_edit: LineEdit = null
+var _initial_label: Label = null
+var _mode_label: Label = null
+var _status: Label = null
+var _edit_error: Label = null
+var _open_dialog: EditorFileDialog = null
+var _save_dialog: EditorFileDialog = null
+var _message: AcceptDialog = null
+
+var _kind := "behavior_tree"
+var _tree_id := "new_behavior_tree"
+var _display_name := ""
+var _initial := ""
+var _file_path := ""
+var _nodes: Dictionary = {}
+var _edges: Array = []
+var _selected_id := ""
+## 轨迹预设窗口（懒创建，关掉不销毁，下次打开沿用）。
+var _path_window: Window = null
+## 轨迹编辑窗口当前在编辑哪个节点：选中切走就收起窗口，避免"保存到节点"写错人。
+var _path_window_node_id := ""
+## 侧栏的“轨迹预设…”按钮：只属于 Path（轨迹预设）节点，选中其他节点时隐藏。
+var _path_button: Button = null
+## 侧栏结构化控件：FSM 的关键对接用下拉直选，不手写 JSON。
+## 「状态动作」给 State/Path 节点换主动作；「过渡条件」+「条件数值」给 Transition 用。
+var _state_action_label: Label = null
+var _state_action_picker: OptionButton = null
+var _when_label: Label = null
+var _when_picker: OptionButton = null
+var _when_value_label: Label = null
+var _when_value_edit: SpinBox = null
+## BT 动作节点的结构化下拉（条件节点复用上面的「检查条件」+「条件数值」）。
+var _bt_action_label: Label = null
+var _bt_action_picker: OptionButton = null
+## 黑板字段：set/add 动作与 bb_* 条件共用；写进哪一层由节点类型决定。
+var _bb_key_label: Label = null
+var _bb_key_edit: LineEdit = null
+var _bb_value_label: Label = null
+var _bb_value_edit: SpinBox = null
+## 引用图下拉：FSM 状态动作「跑某张图」与 BT 子树节点共用。
+var _graph_label: Label = null
+var _graph_picker: OptionButton = null
+## 通用「参数名」：has_status / target_has_status / skill_ready 的 key，use_item 的 item。
+var _id_label: Label = null
+var _id_edit: LineEdit = null
+## 程序化回填下拉/数值框时置真，避免信号处理把自己刚写入的值又写一遍。
+var _structured_syncing := false
+## 顶栏的"切换为 FSM / 切换为 BT"按钮，和它对应的确认框。
+var _mode_toggle: Button = null
+var _confirm_mode_switch: ConfirmationDialog = null
+var _name_to_id: Dictionary = {}
+var _id_to_name: Dictionary = {}
+var _type_values: Array = []
+var _add_type_values: Array = []
+var _import_issues: Array = []
+var _layout_row := 0
+var _suppress_picker := false
+var ai_dir := AI_DIR
+var _split: HSplitContainer = null
+var _split_ratio := 0.66
+## 页签容器：行为图 / 情绪调参 / AI 运行参数 三页合一（TabContainer，页签标题取子节点名）。
+var _tabs: TabContainer = null
+## 页签一「行为图」的内容容器：本面板原有全部 UI 都装在这里（head/工具栏/画布/侧栏/状态栏）。
+var _graph_page: VBoxContainer = null
+## 嵌入的情绪调参页实例（emotion_tuning_panel）。
+var _emotion_panel: Control = null
+## 嵌入的 AI 运行参数页实例（ai_settings_panel）。
+var _settings_panel: Control = null
+
+
+func _ready() -> void:
+	custom_minimum_size = Vector2(420, 360)
+	_build_ui()
+	_refresh_tree_picker()
+	_on_new_bt()
+
+
+# ------------------------------------------------------------------ UI
+
+func _build_ui() -> void:
+	# 三页签结构：页签一「行为图」= 本脚本原有 UI（往下全部装进 _graph_page）；
+	# 页签二/三嵌入两个子面板实例（各自 _ready 自动加载自己的 JSON，互不干扰）。
+	_tabs = TabContainer.new()
+	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(_tabs)
+	_graph_page = VBoxContainer.new()
+	# 页签标题 = 子节点名；非当前页签的内容隐藏但子面板照常存活。
+	_graph_page.name = "行为图"
+	_graph_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_graph_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_tabs.add_child(_graph_page)
+	_emotion_panel = EMOTION_PANEL_SCRIPT.new() as Control
+	_emotion_panel.name = "情绪调参"
+	_emotion_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_emotion_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_tabs.add_child(_emotion_panel)
+	_settings_panel = SETTINGS_PANEL_SCRIPT.new() as Control
+	_settings_panel.name = "AI 运行参数"
+	_settings_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_settings_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_tabs.add_child(_settings_panel)
+
+	var head := Label.new()
+	# 标题带版本标记：还显示旧标题就说明停靠面板还在跑旧脚本，需要重载一次。
+	head.text = "AI 行为图编辑器（行为图 · 情绪调参 · AI 运行参数 三页签）"
+	head.add_theme_font_size_override("font_size", 18)
+	_graph_page.add_child(head)
+
+	var toolbar := HFlowContainer.new()
+	toolbar.add_theme_constant_override("h_separation", 6)
+	toolbar.add_theme_constant_override("v_separation", 4)
+	_graph_page.add_child(toolbar)
+	_add_button(toolbar, "新建 BT", _on_new_bt)
+	_add_button(toolbar, "新建 FSM", _on_new_fsm)
+	# 一键在两种图之间切换：按钮文字永远是"切过去的那一边"。
+	_mode_toggle = _add_button(toolbar, "切换为 FSM", _on_toggle_mode)
+	_add_button(toolbar, "打开", _on_open_pressed)
+	_add_button(toolbar, "保存", _on_save)
+	_add_button(toolbar, "另存", _on_save_as)
+	_add_button(toolbar, "校验", _on_validate)
+	var tree_label := Label.new()
+	tree_label.text = "  AI 树："
+	toolbar.add_child(tree_label)
+	_tree_picker = OptionButton.new()
+	_tree_picker.custom_minimum_size = Vector2(150, 0)
+	_tree_picker.item_selected.connect(_on_tree_picker_selected)
+	toolbar.add_child(_tree_picker)
+	_add_button(toolbar, "刷新 AI 树", _refresh_tree_picker)
+
+	var node_bar := HFlowContainer.new()
+	node_bar.add_theme_constant_override("h_separation", 6)
+	node_bar.add_theme_constant_override("v_separation", 4)
+	_graph_page.add_child(node_bar)
+	_mode_label = Label.new()
+	_mode_label.text = "行为树"
+	node_bar.add_child(_mode_label)
+	_add_type_picker = OptionButton.new()
+	_add_type_picker.custom_minimum_size = Vector2(170, 0)
+	node_bar.add_child(_add_type_picker)
+	_add_button(node_bar, "添加节点", _on_add_node)
+	_add_button(node_bar, "删除选中", _on_delete_selected)
+
+	var split := HSplitContainer.new()
+	split.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.dragged.connect(_on_split_dragged)
+	split.resized.connect(_apply_split_ratio)
+	_split = split
+	_graph_page.add_child(split)
+
+	_graph = GraphEdit.new()
+	_graph.custom_minimum_size = Vector2(160, 200)
+	_graph.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_graph.show_grid = true
+	_graph.snapping_enabled = true
+	_graph.snapping_distance = 20
+	_graph.minimap_enabled = false
+	_graph.add_valid_connection_type(0, 0)
+	_graph.connection_request.connect(_on_connection_request)
+	_graph.disconnection_request.connect(_on_disconnection_request)
+	_graph.delete_nodes_request.connect(_on_delete_nodes_request)
+	_graph.node_selected.connect(_on_node_selected)
+	_graph.node_deselected.connect(_on_node_deselected)
+	split.add_child(_graph)
+
+	var side := VBoxContainer.new()
+	side.custom_minimum_size = Vector2(180, 0)
+	side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_child(side)
+
+	side.add_child(_make_label("图 ID"))
+	_tree_id_edit = LineEdit.new()
+	_tree_id_edit.text = _tree_id
+	side.add_child(_tree_id_edit)
+
+	_initial_label = _make_label("初始状态 ID")
+	side.add_child(_initial_label)
+	_initial_edit = LineEdit.new()
+	side.add_child(_initial_edit)
+	_add_button(side, "设为初始状态", _on_set_initial)
+
+	var divider := HSeparator.new()
+	side.add_child(divider)
+	var node_title := Label.new()
+	node_title.text = "节点属性"
+	side.add_child(node_title)
+	side.add_child(_make_label("节点 ID"))
+	_node_id_edit = LineEdit.new()
+	side.add_child(_node_id_edit)
+	side.add_child(_make_label("节点类型"))
+	_node_type_picker = OptionButton.new()
+	_node_type_picker.fit_to_longest_item = false
+	_node_type_picker.custom_minimum_size = Vector2(160, 0)
+	# 类型下拉即时生效：选中即转换节点，属性按新类型重置，画布/按钮一起跟上。
+	_node_type_picker.item_selected.connect(_on_node_type_changed)
+	side.add_child(_node_type_picker)
+	_state_action_label = _make_label("状态动作")
+	side.add_child(_state_action_label)
+	_state_action_picker = OptionButton.new()
+	_state_action_picker.fit_to_longest_item = false
+	_state_action_picker.custom_minimum_size = Vector2(160, 0)
+	for kind in STATE_ACTION_KINDS:
+		_state_action_picker.add_item(_kind_label(str(kind)))
+	_state_action_picker.item_selected.connect(_on_state_action_changed)
+	side.add_child(_state_action_picker)
+	_when_label = _make_label("过渡条件")
+	side.add_child(_when_label)
+	_when_picker = OptionButton.new()
+	_when_picker.fit_to_longest_item = false
+	_when_picker.custom_minimum_size = Vector2(160, 0)
+	for check in CONDITION_CHECKS:
+		_when_picker.add_item(_check_label(str(check)))
+	_when_picker.item_selected.connect(_on_when_changed)
+	side.add_child(_when_picker)
+	_when_value_label = _make_label("条件数值")
+	side.add_child(_when_value_label)
+	_when_value_edit = SpinBox.new()
+	_when_value_edit.min_value = 0.0
+	_when_value_edit.max_value = 100000.0
+	_when_value_edit.step = 1.0
+	_when_value_edit.value_changed.connect(_on_when_value_changed)
+	side.add_child(_when_value_edit)
+	_bt_action_label = _make_label("动作")
+	side.add_child(_bt_action_label)
+	_bt_action_picker = OptionButton.new()
+	_bt_action_picker.fit_to_longest_item = false
+	_bt_action_picker.custom_minimum_size = Vector2(160, 0)
+	for kind in ACTION_KINDS:
+		_bt_action_picker.add_item(_kind_label(str(kind)))
+	_bt_action_picker.item_selected.connect(_on_bt_action_changed)
+	side.add_child(_bt_action_picker)
+	_bb_key_label = _make_label("变量名")
+	side.add_child(_bb_key_label)
+	_bb_key_edit = LineEdit.new()
+	_bb_key_edit.text_changed.connect(_on_bb_key_changed)
+	side.add_child(_bb_key_edit)
+	_bb_value_label = _make_label("变量值")
+	side.add_child(_bb_value_label)
+	_bb_value_edit = SpinBox.new()
+	_bb_value_edit.min_value = -1000000.0
+	_bb_value_edit.max_value = 1000000.0
+	_bb_value_edit.step = 1.0
+	_bb_value_edit.value_changed.connect(_on_bb_value_changed)
+	side.add_child(_bb_value_edit)
+	_graph_label = _make_label("引用图")
+	side.add_child(_graph_label)
+	_graph_picker = OptionButton.new()
+	_graph_picker.fit_to_longest_item = false
+	_graph_picker.custom_minimum_size = Vector2(160, 0)
+	_graph_picker.item_selected.connect(_on_graph_changed)
+	side.add_child(_graph_picker)
+	_id_label = _make_label("参数名（ID）")
+	side.add_child(_id_label)
+	_id_edit = LineEdit.new()
+	_id_edit.text_changed.connect(_on_id_changed)
+	side.add_child(_id_edit)
+	_bb_key_label.visible = false
+	_bb_key_edit.visible = false
+	_bb_value_label.visible = false
+	_bb_value_edit.visible = false
+	_graph_label.visible = false
+	_graph_picker.visible = false
+	_id_label.visible = false
+	_id_edit.visible = false
+	side.add_child(_make_label("属性 JSON（动作参数，进阶）"))
+	_node_props_edit = TextEdit.new()
+	_node_props_edit.custom_minimum_size = Vector2(0, 170)
+	_node_props_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_node_props_edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	side.add_child(_node_props_edit)
+	_add_button(side, "应用修改", _on_apply_node)
+	# 轨迹编辑面板是 Path（轨迹预设）节点的专属功能：默认隐藏，选中 Path 节点才出现。
+	_path_button = _add_button(side, "轨迹编辑面板…", _on_open_path_preset)
+	_path_button.visible = false
+	_edit_error = Label.new()
+	_edit_error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_edit_error.modulate = Color(1.0, 0.55, 0.45)
+	side.add_child(_edit_error)
+
+	_status = Label.new()
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.modulate = Color(0.75, 0.85, 0.95)
+	_graph_page.add_child(_status)
+
+	_message = AcceptDialog.new()
+	_message.title = "AI 行为图"
+	_graph_page.add_child(_message)
+
+	_confirm_mode_switch = ConfirmationDialog.new()
+	_confirm_mode_switch.title = "切换图类型"
+	_confirm_mode_switch.ok_button_text = "清空并切换"
+	_confirm_mode_switch.cancel_button_text = "取消"
+	_confirm_mode_switch.confirmed.connect(_on_mode_switch_confirmed)
+	_graph_page.add_child(_confirm_mode_switch)
+
+	if Engine.is_editor_hint():
+		_open_dialog = EditorFileDialog.new()
+		_open_dialog.title = "打开 AI 图"
+		_open_dialog.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
+		_open_dialog.access = EditorFileDialog.ACCESS_RESOURCES
+		_open_dialog.filters = PackedStringArray(["*.json ; AI 图 JSON"])
+		_open_dialog.current_dir = ai_dir
+		_open_dialog.file_selected.connect(_on_open_file_selected)
+		_graph_page.add_child(_open_dialog)
+
+		_save_dialog = EditorFileDialog.new()
+		_save_dialog.title = "另存 AI 图"
+		_save_dialog.file_mode = EditorFileDialog.FILE_MODE_SAVE_FILE
+		_save_dialog.access = EditorFileDialog.ACCESS_RESOURCES
+		_save_dialog.filters = PackedStringArray(["*.json ; AI 图 JSON"])
+		_save_dialog.current_dir = ai_dir
+		_save_dialog.file_selected.connect(_on_save_file_selected)
+		_graph_page.add_child(_save_dialog)
+
+	_refresh_visibility()
+	_refresh_type_options()
+	_refresh_add_types()
+	var tail := Control.new()
+	tail.custom_minimum_size = Vector2(0, 14)
+	tail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_graph_page.add_child(tail)
+
+
+func _add_button(parent: Node, text: String, callback: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+
+func _make_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	return label
+
+
+func _on_split_dragged(offset: int) -> void:
+	if _split == null or _split.size.x <= 1.0:
+		return
+	_split_ratio = clampf(float(offset) / _split.size.x, 0.15, 0.85)
+
+
+func _apply_split_ratio() -> void:
+	if _split == null:
+		return
+	var total := _split.size.x
+	if total <= 1.0:
+		return
+	_split.split_offset = int(round(total * _split_ratio))
+
+
+func _refresh_visibility() -> void:
+	var is_fsm := _kind == "fsm"
+	_mode_label.text = "状态机" if is_fsm else "行为树"
+	_initial_label.visible = is_fsm
+	_initial_edit.visible = is_fsm
+
+
+func _refresh_type_options() -> void:
+	_type_values = (FSM_TYPES if _kind == "fsm" else BT_TYPES).duplicate()
+	_node_type_picker.clear()
+	for value in _type_values:
+		_node_type_picker.add_item(_type_label(str(value)))
+
+
+func _refresh_add_types() -> void:
+	_add_type_values = (FSM_TYPES if _kind == "fsm" else BT_TYPES).duplicate()
+	_add_type_picker.clear()
+	for value in _add_type_values:
+		_add_type_picker.add_item(_type_label(str(value)))
+
+
+func _type_label(type_name: String) -> String:
+	return str(TYPE_LABELS.get(type_name, type_name))
+
+
+## 下拉里的英文值 → 中文显示；没登记的原样返回（别把未知值藏起来）。
+func _kind_label(kind: String) -> String:
+	return str(KIND_LABELS.get(kind, kind))
+
+
+func _check_label(check: String) -> String:
+	return str(CHECK_LABELS.get(check, check))
+
+
+# ------------------------------------------------------------------ 新建 / 打开
+
+## 一键切换 FSM / BT。
+## 两种图的结构不一样，不能自动互转（转过去运行时会跑不出原来的行为），
+## 所以：空图直接切；有内容时弹确认，确认后清空重建。要保留就先保存。
+func _on_toggle_mode() -> void:
+	var target := "fsm" if _kind != "fsm" else "behavior_tree"
+	if _is_model_trivial():
+		_switch_mode(target)
+		return
+	_confirm_mode_switch.set_meta("target", target)
+	_confirm_mode_switch.dialog_text = "当前图里有 %d 个节点。\n\n状态机和行为树的结构不同，不能自动互转——切换会清空当前图，没保存的改动会丢。\n\n要保留就点取消，先用顶栏“保存 / 另存”。" % _nodes.size()
+	_confirm_mode_switch.popup_centered(Vector2i(560, 260))
+
+
+func _on_mode_switch_confirmed() -> void:
+	_switch_mode(str(_confirm_mode_switch.get_meta("target", "fsm")))
+
+
+## 图里还没有真正的内容：空模型，或者只有一个默认根 / 默认状态。
+## 这种情况切换不需要确认——确认框只在真的会丢东西时出现。
+func _is_model_trivial() -> bool:
+	if _nodes.is_empty():
+		return true
+	if not _edges.is_empty():
+		return false
+	if _nodes.size() > 1:
+		return false
+	if _kind == "fsm":
+		return _nodes.has("idle")
+	return _nodes.has("root")
+
+
+func _switch_mode(target: String) -> void:
+	if target == "fsm":
+		_on_new_fsm()
+	else:
+		_on_new_bt()
+	_refresh_mode_button()
+
+
+## 按钮文字跟着当前模式走，写的是"点下去会变成什么"。
+func _refresh_mode_button() -> void:
+	if _mode_toggle != null:
+		_mode_toggle.text = "切换为 BT" if _kind == "fsm" else "切换为 FSM"
+
+
+func _on_new_bt() -> void:
+	_reset_model()
+	_kind = "behavior_tree"
+	_tree_id = "new_behavior_tree"
+	_display_name = "新建行为树"
+	_file_path = ""
+	_nodes["root"] = {
+		"type": "sequence",
+		"props": {},
+		"pos": Vector2(80, 80),
+	}
+	_selected_id = "root"
+	_sync_editors()
+	_rebuild_graph()
+	_load_node_into_sidebar("root")
+	_set_status("已新建行为树，添加节点并连线后保存。")
+
+
+func _on_new_fsm() -> void:
+	_reset_model()
+	_kind = "fsm"
+	_tree_id = "new_state_machine"
+	_display_name = "新建状态机"
+	_file_path = ""
+	_initial = "idle"
+	_nodes["idle"] = {
+		"type": "state",
+		"props": {"actions": [{"action": "cast", "tag": "attack"}]},
+		"pos": Vector2(100, 120),
+	}
+	_selected_id = "idle"
+	_sync_editors()
+	_rebuild_graph()
+	_load_node_into_sidebar("idle")
+	_set_status("已新建状态机：State 之间通过 Transition 节点连线。")
+
+
+func _reset_model() -> void:
+	_nodes.clear()
+	_edges.clear()
+	_name_to_id.clear()
+	_id_to_name.clear()
+	_selected_id = ""
+	_import_issues.clear()
+	_initial = ""
+	_tree_id = ""
+	_display_name = ""
+	_file_path = ""
+	_layout_row = 0
+	if _node_id_edit != null:
+		_node_id_edit.text = ""
+	if _path_button != null:
+		_path_button.visible = false
+	_hide_structured_controls()
+	if _node_props_edit != null:
+		_node_props_edit.text = ""
+	if _edit_error != null:
+		_edit_error.text = ""
+
+
+func _sync_editors() -> void:
+	_tree_id_edit.text = _tree_id
+	_initial_edit.text = _initial
+	_sync_tree_picker()
+	_refresh_mode_button()
+	_refresh_visibility()
+	_refresh_type_options()
+	_refresh_add_types()
+
+
+## 顶栏的"AI 树"下拉必须跟着当前模型走：
+## 新建了空图之后还显示上一棵树的名字，会让人以为打开的就是那棵树（实际编辑的是空图）。
+func _sync_tree_picker() -> void:
+	if _tree_picker == null:
+		return
+	_suppress_picker = true
+	var found := -1
+	for i in range(_tree_picker.item_count):
+		if _tree_picker.get_item_text(i) == _tree_id:
+			found = i
+			break
+	_tree_picker.select(found)
+	_suppress_picker = false
+
+
+func _on_open_pressed() -> void:
+	_refresh_tree_picker()
+	if _open_dialog != null:
+		_open_dialog.popup_centered_ratio(0.7)
+
+
+func _on_open_file_selected(file_path: String) -> void:
+	_open_path(file_path)
+
+
+func _open_path(file_path: String) -> void:
+	var normalized := file_path.replace("\\", "/")
+	if not normalized.begins_with(ai_dir + "/"):
+		_show_message("只能打开 " + ai_dir + " 下的 JSON。")
+		return
+	if not FileAccess.file_exists(normalized):
+		_show_message("文件不存在：" + normalized)
+		return
+	var text := FileAccess.get_file_as_string(normalized)
+	var parser := JSON.new()
+	if parser.parse(text) != OK:
+		_show_message("JSON 解析失败：第 %d 行 %s" % [parser.get_error_line(), parser.get_error_message()])
+		return
+	if not (parser.data is Dictionary):
+		_show_message("AI 图根节点必须是 JSON 对象。")
+		return
+	_load_from_data(parser.data, normalized)
+	_set_status("已打开 " + normalized)
+
+
+func _load_from_data(raw: Dictionary, file_path: String) -> void:
+	_reset_model()
+	_file_path = file_path
+	_kind = "fsm" if str(raw.get("type", "")).to_lower() in ["fsm", "state_machine"] else "behavior_tree"
+	var raw_name := str(raw.get("id", "")).strip_edges()
+	if raw_name.is_empty():
+		raw_name = file_path.get_file().get_basename()
+	_tree_id = raw_name
+	_display_name = str(raw.get("name", raw_name))
+	var editor_meta := {}
+	if raw.get("editor") is Dictionary:
+		editor_meta = raw.get("editor")
+	if _kind == "fsm":
+		_import_fsm(raw)
+	else:
+		_import_bt(raw)
+	_apply_positions(editor_meta)
+	_selected_id = _first_node_id()
+	_sync_editors()
+	_rebuild_graph()
+	if not _selected_id.is_empty():
+		_load_node_into_sidebar(_selected_id)
+
+
+func _import_bt(raw: Dictionary) -> void:
+	var tree: Variant = raw.get("tree", null)
+	var root: Variant = null
+	if tree is Dictionary:
+		var tree_dict: Dictionary = tree
+		root = tree_dict.get("root", null)
+		if root == null and tree_dict.has("type"):
+			root = tree_dict
+	elif raw.get("root") is Dictionary:
+		root = raw.get("root")
+	if not (root is Dictionary):
+		_import_issues.append("行为树缺少 tree.root")
+		return
+	_import_bt_node(root, "", 0)
+
+
+func _import_bt_node(node: Dictionary, parent_id: String, depth: int) -> void:
+	if depth > 64:
+		_import_issues.append("行为树层级过深，已截断")
+		return
+	var node_id := str(node.get("id", "")).strip_edges()
+	if node_id.is_empty():
+		node_id = "node_%d" % (_nodes.size() + 1)
+	while _nodes.has(node_id):
+		_import_issues.append("节点 ID 重复：%s，已自动改名" % node_id)
+		node_id = node_id + "_dup"
+	var node_type := str(node.get("type", "action")).to_lower().strip_edges()
+	var props: Dictionary = {}
+	if node.get("props") is Dictionary:
+		props = (node.get("props") as Dictionary).duplicate(true)
+	else:
+		for key in node.keys():
+			var key_text := str(key)
+			if key_text != "id" and key_text != "type" and key_text != "children":
+				props[key_text] = node[key]
+	var pos := Vector2(80 + depth * 240, 80 + _layout_row * 130)
+	_layout_row += 1
+	_nodes[node_id] = {"type": node_type, "props": props, "pos": pos}
+	if not parent_id.is_empty():
+		_add_edge(parent_id, node_id)
+	var children: Variant = node.get("children", [])
+	if children is Array:
+		for child in children:
+			if child is Dictionary:
+				_import_bt_node(child, node_id, depth + 1)
+
+
+## 状态条目导入成哪种图节点：
+##   · 导出时带 node:path 标记的，或者恰好只有一条 path 动作的老数据，都按 Path（轨迹预设）节点导入；
+##   · 其余照旧是普通 State（多动作、混合动作的状态不会被误认成轨迹预设）。
+func _fsm_state_node_type(state: Dictionary) -> String:
+	if str(state.get("node", "")) == "path":
+		return "path"
+	var actions: Variant = state.get("actions", [])
+	if actions is Array and (actions as Array).size() == 1:
+		var only: Variant = (actions as Array)[0]
+		if only is Dictionary and str((only as Dictionary).get("action", "")).to_lower() == "path":
+			return "path"
+	return "state"
+
+
+func _import_fsm(raw: Dictionary) -> void:
+	var fsm: Variant = raw.get("fsm", null)
+	if not (fsm is Dictionary):
+		_import_issues.append("状态机缺少 fsm 数据")
+		return
+	var fsm_dict: Dictionary = fsm
+	_initial = str(fsm_dict.get("initial", "")).strip_edges()
+	var states: Variant = fsm_dict.get("states", [])
+	var state_index := 0
+	if states is Array:
+		for entry in states:
+			if not (entry is Dictionary):
+				continue
+			var state: Dictionary = entry
+			var state_id := str(state.get("id", "")).strip_edges()
+			if state_id.is_empty():
+				state_id = "state_%d" % (state_index + 1)
+			while _nodes.has(state_id):
+				_import_issues.append("状态 ID 重复：%s，已自动改名" % state_id)
+				state_id = state_id + "_dup"
+			var props: Dictionary = state.duplicate(true)
+			props.erase("id")
+			_nodes[state_id] = {
+				"type": _fsm_state_node_type(state),
+				"props": props,
+				"pos": Vector2(100, 100 + state_index * 150),
+			}
+			if _initial.is_empty():
+				_initial = state_id
+			state_index += 1
+	elif states is Dictionary:
+		var states_dict: Dictionary = states
+		for key in states_dict.keys():
+			var state_id := str(key).strip_edges()
+			while _nodes.has(state_id):
+				_import_issues.append("状态 ID 重复：%s，已自动改名" % state_id)
+				state_id = state_id + "_dup"
+			var props := _as_dict(states_dict[key]).duplicate(true)
+			props.erase("id")
+			_nodes[state_id] = {
+				"type": _fsm_state_node_type(props),
+				"props": props,
+				"pos": Vector2(100, 100 + state_index * 150),
+			}
+			if _initial.is_empty():
+				_initial = state_id
+			state_index += 1
+	var transitions: Variant = fsm_dict.get("transitions", [])
+	var transition_index := 0
+	if transitions is Array:
+		for entry in transitions:
+			if not (entry is Dictionary):
+				continue
+			var transition: Dictionary = entry
+			var transition_id := str(transition.get("id", "")).strip_edges()
+			if transition_id.is_empty():
+				transition_id = "transition_%d" % (transition_index + 1)
+			while _nodes.has(transition_id):
+				transition_id = transition_id + "_dup"
+			var props: Dictionary = transition.duplicate(true)
+			props.erase("id")
+			props.erase("from")
+			props.erase("to")
+			if not props.has("when"):
+				props["when"] = {"check": "always"}
+			_nodes[transition_id] = {
+				"type": "transition",
+				"props": props,
+				"pos": Vector2(390, 100 + transition_index * 120),
+			}
+			var from_state := str(transition.get("from", "")).strip_edges()
+			var to_state := str(transition.get("to", "")).strip_edges()
+			if _nodes.has(from_state):
+				_add_edge(from_state, transition_id)
+			else:
+				_import_issues.append("过渡 %s 的来源状态不存在：%s" % [transition_id, from_state])
+			if _nodes.has(to_state):
+				_add_edge(transition_id, to_state)
+			else:
+				_import_issues.append("过渡 %s 的目标状态不存在：%s" % [transition_id, to_state])
+			transition_index += 1
+	if _initial.is_empty() or not _nodes.has(_initial):
+		_import_issues.append("状态机初始状态无效")
+
+
+func _apply_positions(editor_meta: Variant) -> void:
+	if not (editor_meta is Dictionary):
+		return
+	var meta_dict: Dictionary = editor_meta
+	var positions: Variant = meta_dict.get("positions", null)
+	if not (positions is Dictionary):
+		return
+	var position_map: Dictionary = positions
+	for node_id in position_map.keys():
+		var key := str(node_id)
+		if not _nodes.has(key):
+			continue
+		var value: Variant = position_map[node_id]
+		if value is Array:
+			var pair: Array = value
+			if pair.size() >= 2:
+				_nodes[key]["pos"] = Vector2(float(pair[0]), float(pair[1]))
+		elif value is Dictionary:
+			var pair_dict: Dictionary = value
+			_nodes[key]["pos"] = Vector2(float(pair_dict.get("x", 80)), float(pair_dict.get("y", 80)))
+
+
+# ------------------------------------------------------------------ 保存
+
+func _on_save() -> void:
+	_tree_id = _tree_id_edit.text.strip_edges()
+	if _tree_id.is_empty():
+		_tree_id = "ai_tree"
+		_tree_id_edit.text = _tree_id
+	if _file_path.is_empty():
+		var default_path := ai_dir + "/" + _safe_file_id(_tree_id) + ".json"
+		_write_file(default_path)
+	else:
+		_write_file(_file_path)
+
+
+func _on_save_as() -> void:
+	_tree_id = _tree_id_edit.text.strip_edges()
+	if _tree_id.is_empty():
+		_tree_id = "ai_tree"
+	if _save_dialog == null:
+		return
+	_save_dialog.current_dir = ai_dir
+	_save_dialog.current_file = _safe_file_id(_tree_id) + ".json"
+	_save_dialog.popup_centered_ratio(0.7)
+
+
+func _on_save_file_selected(file_path: String) -> void:
+	_write_file(file_path)
+
+
+func _write_file(file_path: String) -> void:
+	var normalized := file_path.replace("\\", "/")
+	if not normalized.begins_with(ai_dir + "/"):
+		_show_message("只能保存到 " + ai_dir + " 目录。")
+		return
+	if not normalized.to_lower().ends_with(".json"):
+		normalized = normalized + ".json"
+	_sync_positions()
+	var errors := _validate_model()
+	if not errors.is_empty():
+		_show_message("校验未通过，已取消保存：\n" + "\n".join(errors))
+		return
+	var base_name := normalized.get_file().get_basename()
+	if _tree_id.is_empty() or _tree_id.begins_with("new_"):
+		_tree_id = base_name
+		_tree_id_edit.text = _tree_id
+	if _display_name.is_empty():
+		_display_name = _tree_id
+	var dir_path := normalized.get_base_dir()
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir_path))
+	var file := FileAccess.open(normalized, FileAccess.WRITE)
+	if file == null:
+		_show_message("无法写入文件：%s（错误码 %d）" % [normalized, FileAccess.get_open_error()])
+		return
+	var data := _export_data()
+	file.store_string(JSON.stringify(data, "  ", false) + "\n")
+	file.close()
+	_file_path = normalized
+	_display_name = str(data.get("name", _tree_id))
+	_refresh_tree_picker()
+	_set_status("已保存 " + normalized)
+	_show_message("保存成功：\n" + normalized)
+
+
+func _export_data() -> Dictionary:
+	if _kind == "fsm":
+		return _export_fsm()
+	return _export_bt()
+
+
+func _export_bt() -> Dictionary:
+	var data := {
+		"version": 1,
+		"type": "behavior_tree",
+		"id": _tree_id,
+		"name": _display_name if not _display_name.is_empty() else _tree_id,
+		"tree": {},
+	}
+	var root_id := _find_bt_root()
+	if not root_id.is_empty():
+		data["tree"] = {"root": _export_bt_node(root_id, {}, 0)}
+	data["editor"] = {"positions": _export_positions()}
+	return data
+
+
+func _export_bt_node(node_id: String, visiting: Dictionary, depth: int) -> Dictionary:
+	if depth > 64 or visiting.has(node_id) or not _nodes.has(node_id):
+		return {}
+	visiting[node_id] = true
+	var node_data: Dictionary = _nodes[node_id]
+	var result := {
+		"id": node_id,
+		"type": str(node_data.get("type", "action")),
+		"props": _as_dict(node_data.get("props", {})).duplicate(true),
+	}
+	var children: Array = []
+	for edge in _edges:
+		if str(edge.get("from", "")) == node_id:
+			var child_id := str(edge.get("to", ""))
+			if _nodes.has(child_id) and not visiting.has(child_id):
+				var child_data := _export_bt_node(child_id, visiting, depth + 1)
+				if not child_data.is_empty():
+					children.append(child_data)
+	if not children.is_empty():
+		result["children"] = children
+	visiting.erase(node_id)
+	return result
+
+
+func _export_fsm() -> Dictionary:
+	var fsm := {
+		"initial": _initial_edit.text.strip_edges(),
+		"states": [],
+		"transitions": [],
+	}
+	var first_state := ""
+	for node_id in _nodes.keys():
+		var node_data: Dictionary = _nodes[node_id]
+		var node_type := str(node_data.get("type", ""))
+		if node_type != "state" and node_type != "path":
+			continue
+		if first_state.is_empty():
+			first_state = str(node_id)
+		var state_props := _as_dict(node_data.get("props", {})).duplicate(true)
+		state_props["id"] = str(node_id)
+		if not (state_props.get("actions") is Array):
+			state_props["actions"] = []
+		if node_type == "path":
+			# Path（轨迹预设）节点导出后就是一个带 path 动作的状态，运行时无差别；
+			# node:path 标记只给编辑器下次导入认类型用，运行时会忽略。
+			state_props["node"] = "path"
+		(fsm["states"] as Array).append(state_props)
+	var initial := str(fsm.get("initial", ""))
+	if initial.is_empty() or not _is_state(initial):
+		initial = first_state
+	fsm["initial"] = initial
+	for node_id in _nodes.keys():
+		var node_data: Dictionary = _nodes[node_id]
+		if str(node_data.get("type", "")) != "transition":
+			continue
+		var from_state := ""
+		var to_state := ""
+		for edge in _edges:
+			if str(edge.get("to", "")) == str(node_id) and _is_state(str(edge.get("from", ""))):
+				from_state = str(edge.get("from", ""))
+			elif str(edge.get("from", "")) == str(node_id) and _is_state(str(edge.get("to", ""))):
+				to_state = str(edge.get("to", ""))
+		if from_state.is_empty() or to_state.is_empty():
+			continue
+		var transition_props := _as_dict(node_data.get("props", {})).duplicate(true)
+		transition_props["id"] = str(node_id)
+		transition_props["from"] = from_state
+		transition_props["to"] = to_state
+		if not transition_props.has("when"):
+			transition_props["when"] = {"check": "always"}
+		(fsm["transitions"] as Array).append(transition_props)
+	var data := {
+		"version": 1,
+		"type": "fsm",
+		"id": _tree_id,
+		"name": _display_name if not _display_name.is_empty() else _tree_id,
+		"fsm": fsm,
+		"editor": {"positions": _export_positions()},
+	}
+	return data
+
+
+func _export_positions() -> Dictionary:
+	var positions := {}
+	for node_id in _nodes.keys():
+		var node_data: Dictionary = _nodes[node_id]
+		var pos_value: Variant = node_data.get("pos", Vector2(80, 80))
+		var pos := pos_value if pos_value is Vector2 else Vector2(80, 80)
+		positions[str(node_id)] = [pos.x, pos.y]
+	return positions
+
+
+# ------------------------------------------------------------------ 图显示
+
+func _rebuild_graph() -> void:
+	if _graph == null:
+		return
+	_sync_positions()
+	_graph.clear_connections()
+	for child in _graph.get_children():
+		if child is GraphNode:
+			_graph.remove_child(child)
+			child.queue_free()
+	_name_to_id.clear()
+	_id_to_name.clear()
+	var index := 0
+	for node_id in _nodes.keys():
+		var node_data: Dictionary = _nodes[node_id]
+		var graph_node := GraphNode.new()
+		graph_node.name = StringName("ai_node_%d" % index)
+		index += 1
+		graph_node.title = "%s / %s" % [_type_label(str(node_data.get("type", ""))), str(node_id)]
+		graph_node.custom_minimum_size = Vector2(190, 0)
+		var pos_value: Variant = node_data.get("pos", Vector2(80, 80))
+		graph_node.position_offset = pos_value if pos_value is Vector2 else Vector2(80, 80)
+		graph_node.set_meta("ai_id", str(node_id))
+		var label := Label.new()
+		label.text = _node_summary(str(node_id), node_data)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size = Vector2(170, 0)
+		graph_node.add_child(label)
+		graph_node.set_slot(0, true, 0, Color(0.55, 0.8, 1.0), true, 0, Color(1.0, 0.75, 0.4))
+		_graph.add_child(graph_node)
+		_name_to_id[str(graph_node.name)] = str(node_id)
+		_id_to_name[str(node_id)] = str(graph_node.name)
+		if str(node_id) == _selected_id:
+			graph_node.selected = true
+	for edge in _edges:
+		var from_name := str(_id_to_name.get(str(edge.get("from", "")), ""))
+		var to_name := str(_id_to_name.get(str(edge.get("to", "")), ""))
+		if from_name.is_empty() or to_name.is_empty():
+			continue
+		_graph.connect_node(StringName(from_name), 0, StringName(to_name), 0)
+	if _graph.get_child_count() > 0:
+		_set_status("节点 %d 个，连线 %d 条。" % [_nodes.size(), _edges.size()])
+
+
+## 这个节点上配了几条手画路线（0 = 没配）。
+## path 动作里的路径总数：有记录库就算所有记录的总和，没有就按顶层 routes（老数据）。
+func _route_count(props: Dictionary) -> int:
+	var actions: Variant = props.get("actions", [])
+	if not (actions is Array):
+		return 0
+	for entry in actions:
+		if entry is Dictionary:
+			var action: Dictionary = entry
+			if str(action.get("action", "")).to_lower() == "path":
+				var records: Variant = action.get("records", [])
+				if records is Array and not (records as Array).is_empty():
+					var total := 0
+					for rec in records:
+						if rec is Dictionary and (rec as Dictionary).get("routes") is Array:
+							total += ((rec as Dictionary).get("routes") as Array).size()
+					return total
+				if action.get("routes") is Array:
+					return (action.get("routes") as Array).size()
+				return 0
+	return 0
+
+
+## 记录库条数；老数据没有 records 数组，按一条算。
+func _record_count(props: Dictionary) -> int:
+	var actions: Variant = props.get("actions", [])
+	if not (actions is Array):
+		return 1
+	for entry in actions:
+		if entry is Dictionary:
+			var action: Dictionary = entry
+			if str(action.get("action", "")).to_lower() == "path":
+				var records: Variant = action.get("records", [])
+				if records is Array and not (records as Array).is_empty():
+					return (records as Array).size()
+				return 1
+	return 1
+
+
+func _node_summary(node_id: String, node_data: Dictionary) -> String:
+	var node_type := str(node_data.get("type", ""))
+	var props := _as_dict(node_data.get("props", {}))
+	var child_count := 0
+	for edge in _edges:
+		if str(edge.get("from", "")) == node_id:
+			child_count += 1
+	match node_type:
+		"condition":
+			return "检查：%s\n值：%s" % [_check_label(str(props.get("check", "?"))), str(props.get("value", ""))]
+		"action":
+			var action_kind := str(props.get("action", "cast"))
+			if action_kind == "cast":
+				var selector_text := str(props.get("skill_id", ""))
+				if selector_text.is_empty():
+					selector_text = "tag=" + str(props.get("tag", "attack"))
+				return "动作：施法\n%s" % selector_text
+			return "动作：" + _kind_label(action_kind)
+		"state", "path":
+			var actions: Variant = props.get("actions", [])
+			var action_count := 0 if not (actions is Array) else (actions as Array).size()
+			var text := "状态动作：%d 条" % action_count
+			# 主动作直接在图上标中文：地面怪/鸟一眼看得出这个状态是追还是巡。
+			if actions is Array and not (actions as Array).is_empty() \
+					and (actions as Array)[0] is Dictionary:
+				var first_action: Dictionary = (actions as Array)[0]
+				var first_kind := str(first_action.get("action", ""))
+				if not first_kind.is_empty():
+					text = "状态动作：" + _kind_label(first_kind)
+				if first_kind == "bt":
+					var ref := str(first_action.get("tree", "")).strip_edges()
+					text += "\n引用图：" + (ref if not ref.is_empty() else "（未选）")
+			# 配了手画路线的节点在图上直接标出来，不用点开属性也知道。
+			var routes := _route_count(props)
+			if routes > 0:
+				var rec_count := _record_count(props)
+				if rec_count > 1:
+					text += "\n轨迹预设：%d 条记录 / 共 %d 条路径" % [rec_count, routes]
+				else:
+					text += "\n轨迹预设：%d 条" % routes
+			return text
+		"subtree":
+			var ref := str(props.get("tree", "")).strip_edges()
+			return "引用图：" + (ref if not ref.is_empty() else "（未选）")
+		"transition":
+			var when: Variant = props.get("when", {})
+			var check := "always"
+			if when is Dictionary:
+				check = str((when as Dictionary).get("check", "always"))
+			return "过渡条件：" + _check_label(check)
+		"repeat":
+			return "重复 %s 次" % str(props.get("times", 1))
+		_:
+			return "子节点：%d" % child_count
+
+
+func _sync_positions() -> void:
+	if _graph == null:
+		return
+	for node_id in _id_to_name.keys():
+		var node_name := str(_id_to_name[node_id])
+		var graph_node := _graph.get_node_or_null(NodePath(node_name))
+		if graph_node is GraphNode:
+			if _nodes.has(node_id):
+				_nodes[node_id]["pos"] = (graph_node as GraphNode).position_offset
+
+
+func _on_node_selected(node: Node) -> void:
+	if not (node is GraphNode):
+		return
+	var node_id := str(node.get_meta("ai_id", ""))
+	if node_id.is_empty():
+		return
+	_selected_id = node_id
+	_load_node_into_sidebar(node_id)
+
+
+func _on_node_deselected(node: Node) -> void:
+	if node is GraphNode:
+		pass
+
+
+func _load_node_into_sidebar(node_id: String) -> void:
+	if not _nodes.has(node_id):
+		return
+	var node_data: Dictionary = _nodes[node_id]
+	_node_id_edit.text = node_id
+	_refresh_type_options()
+	var node_type := str(node_data.get("type", ""))
+	var type_index := _type_values.find(node_type)
+	if type_index < 0:
+		_type_values.append(node_type)
+		_node_type_picker.add_item(_type_label(node_type))
+		type_index = _type_values.size() - 1
+	_node_type_picker.select(type_index)
+	var props := _as_dict(node_data.get("props", {}))
+	_node_props_edit.text = JSON.stringify(props, "  ", false)
+	_edit_error.text = ""
+	# 轨迹预设按钮只跟着 Path（轨迹预设）节点走，其他节点上没有这个功能。
+	if _path_button != null:
+		_path_button.visible = _kind == "fsm" and node_type == "path"
+	_sync_structured_controls(node_type, props)
+	# 选中/类型变化后，轨迹编辑窗口还开着但目标已经不是它编辑的节点就收起来。
+	_sync_path_editor_target()
+
+
+func _on_add_node() -> void:
+	_import_issues.clear()
+	var index := _add_type_picker.selected
+	if index < 0 or index >= _add_type_values.size():
+		return
+	var node_type := str(_add_type_values[index])
+	var node_id := _unique_id(node_type + "_1")
+	var props := {}
+	match node_type:
+		"condition":
+			props = {"check": "always", "value": 0}
+		"action":
+			props = {"action": "cast", "tag": "attack"}
+		"state":
+			props = {"actions": [{"action": "cast", "tag": "attack"}]}
+		"path":
+			# 轨迹预设节点：一个只跑 path 动作的状态，路线在轨迹预设窗口里画。
+			props = {"actions": [{"action": "path", "pick": "random"}]}
+		"transition":
+			props = {"when": {"check": "always"}}
+		"subtree":
+			props = {"tree": ""}
+		"parallel", "random_selector", "force_success", "force_fail":
+			props = {}
+		"cooldown":
+			props = {"key": "", "seconds": 5}
+	var pos := Vector2(80 + (_nodes.size() % 4) * 240, 80 + int(_nodes.size() / 4) * 140)
+	_nodes[node_id] = {"type": node_type, "props": props, "pos": pos}
+	_selected_id = node_id
+	if _kind == "fsm" and node_type == "state" and _initial.is_empty():
+		_initial = node_id
+		_initial_edit.text = node_id
+	_rebuild_graph()
+	_load_node_into_sidebar(node_id)
+	_set_status("已添加节点 " + node_id)
+	# 新放一个轨迹预设节点：面板自动打开，马上就能画路线。
+	if node_type == "path":
+		_open_path_editor_for(node_id)
+
+
+func _on_delete_selected() -> void:
+	if _selected_id.is_empty():
+		_set_status("没有选中的节点。")
+		return
+	_delete_ids([_selected_id])
+
+
+func _delete_ids(ids: Array) -> void:
+	if ids.is_empty():
+		return
+	_import_issues.clear()
+	for node_id in ids:
+		_nodes.erase(str(node_id))
+	_edges = _edges.filter(func(edge: Dictionary) -> bool:
+		return not ids.has(str(edge.get("from", ""))) and not ids.has(str(edge.get("to", "")))
+	)
+	if ids.has(_selected_id):
+		_selected_id = ""
+		_node_id_edit.text = ""
+		_node_props_edit.text = ""
+		_edit_error.text = ""
+		if _path_button != null:
+			_path_button.visible = false
+		_hide_structured_controls()
+		_sync_path_editor_target()
+	_rebuild_graph()
+	_set_status("已删除 %d 个节点。" % ids.size())
+
+
+func _on_connection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+	var from_id := str(_name_to_id.get(str(from_node), ""))
+	var to_id := str(_name_to_id.get(str(to_node), ""))
+	if from_id.is_empty() or to_id.is_empty():
+		return
+	if from_id == to_id:
+		_set_status("节点不能连接自身。")
+		return
+	if _has_edge(from_id, to_id):
+		return
+	_import_issues.clear()
+	_edges.append({"from": from_id, "to": to_id})
+	_graph.connect_node(from_node, from_port, to_node, to_port)
+	_set_status("已添加连线：%s  =>  %s" % [from_id, to_id])
+
+
+func _on_disconnection_request(from_node: StringName, from_port: int, to_node: StringName, to_port: int) -> void:
+	var from_id := str(_name_to_id.get(str(from_node), ""))
+	var to_id := str(_name_to_id.get(str(to_node), ""))
+	_import_issues.clear()
+	for i in range(_edges.size() - 1, -1, -1):
+		var edge: Dictionary = _edges[i]
+		if str(edge.get("from", "")) == from_id and str(edge.get("to", "")) == to_id:
+			_edges.remove_at(i)
+			break
+	_graph.disconnect_node(from_node, from_port, to_node, to_port)
+	_set_status("已删除连线：%s  =>  %s" % [from_id, to_id])
+
+
+func _on_delete_nodes_request(nodes: Array) -> void:
+	var ids: Array = []
+	for node_name in nodes:
+		var node_id := str(_name_to_id.get(str(node_name), ""))
+		if not node_id.is_empty():
+			ids.append(node_id)
+	_delete_ids(ids)
+
+
+# ------------------------------------------------------------------ 属性编辑
+
+func _on_apply_node() -> void:
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		_edit_error.text = "请先在图中选中一个节点。"
+		return
+	var new_id := _node_id_edit.text.strip_edges()
+	if new_id.is_empty():
+		_edit_error.text = "节点 ID 不能为空。"
+		return
+	if new_id != _selected_id and _nodes.has(new_id):
+		_edit_error.text = "节点 ID 已存在：" + new_id
+		return
+	var type_index := _node_type_picker.selected
+	if type_index < 0 or type_index >= _type_values.size():
+		_edit_error.text = "请选择节点类型。"
+		return
+	var new_type := str(_type_values[type_index])
+	var props_text := _node_props_edit.text.strip_edges()
+	var props: Variant = {}
+	if not props_text.is_empty():
+		var parser := JSON.new()
+		if parser.parse(props_text) != OK:
+			_edit_error.text = "属性 JSON 解析失败：第 %d 行 %s" % [parser.get_error_line(), parser.get_error_message()]
+			return
+		props = parser.data
+	if not (props is Dictionary):
+		_edit_error.text = "属性必须是 JSON 对象。"
+		return
+	_import_issues.clear()
+	_sync_positions()
+	var node_data: Dictionary = _nodes[_selected_id]
+	if new_id != _selected_id:
+		_nodes.erase(_selected_id)
+		for edge in _edges:
+			if str(edge.get("from", "")) == _selected_id:
+				edge["from"] = new_id
+			if str(edge.get("to", "")) == _selected_id:
+				edge["to"] = new_id
+		if _initial == _selected_id:
+			_initial = new_id
+			_initial_edit.text = new_id
+		_selected_id = new_id
+	node_data["type"] = new_type
+	node_data["props"] = (props as Dictionary).duplicate(true)
+	_nodes[_selected_id] = node_data
+	_rebuild_graph()
+	_load_node_into_sidebar(_selected_id)
+	_edit_error.text = ""
+	_set_status("节点已更新：" + _selected_id)
+
+
+# ------------------------------------------------------------------ 类型切换 / 结构化下拉
+
+## 节点类型下拉即时生效：选中即转换，不靠"应用修改"。
+## 属性按新类型重置（画过的路线会搬过去），画布标题、摘要、轨迹预设按钮一起跟上。
+func _on_node_type_changed(index: int) -> void:
+	if index < 0 or index >= _type_values.size():
+		return
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var new_type := str(_type_values[index])
+	var node_data: Dictionary = _nodes[_selected_id]
+	var old_type := str(node_data.get("type", ""))
+	if new_type == old_type:
+		return
+	_import_issues.clear()
+	node_data["type"] = new_type
+	node_data["props"] = _converted_props(old_type, new_type, _as_dict(node_data.get("props", {})))
+	_nodes[_selected_id] = node_data
+	_rebuild_graph()
+	_load_node_into_sidebar(_selected_id)
+	_set_status("节点类型已切换：%s → %s，属性已按新类型重置。" % [_type_label(old_type), _type_label(new_type)])
+	# 切成轨迹预设节点：路线是这个节点唯一要配的东西，直接把编辑面板带出来。
+	if new_type == "path":
+		_open_path_editor_for(_selected_id)
+
+
+## 类型转换规则：
+##   · 展示字段（name/desc）尽量保留；
+##   · State→Path：旧属性里已有 path 动作就整条搬过去（已画的路线不能丢）；
+##   · Path→State：actions 原样保留，别把画好的路线毁了。
+func _converted_props(old_type: String, new_type: String, props: Dictionary) -> Dictionary:
+	if old_type == "path" and new_type == "state":
+		return props.duplicate(true)
+	var keep := {}
+	for key in ["name", "desc"]:
+		if props.has(key):
+			keep[key] = props[key]
+	match new_type:
+		"path":
+			var actions: Variant = props.get("actions", [])
+			if actions is Array:
+				for entry in actions:
+					if entry is Dictionary and str((entry as Dictionary).get("action", "")).to_lower() == "path":
+						keep["actions"] = [(entry as Dictionary).duplicate(true)]
+						return keep
+			keep["actions"] = [{"action": "path", "pick": "random"}]
+			return keep
+		"state":
+			keep["actions"] = [{"action": "cast", "tag": "attack"}]
+			return keep
+		"transition":
+			keep["when"] = {"check": "always"}
+			return keep
+		"condition":
+			keep["check"] = "always"
+			keep["value"] = 0
+			return keep
+		"action":
+			keep["action"] = "cast"
+			keep["tag"] = "attack"
+			return keep
+		"repeat":
+			keep["times"] = int(props.get("times", 1))
+			return keep
+		"subtree":
+			keep["tree"] = str(props.get("tree", ""))
+			return keep
+		"cooldown":
+			keep["key"] = str(props.get("key", ""))
+			keep["seconds"] = float(props.get("seconds", 5))
+			return keep
+		"parallel", "random_selector", "force_success", "force_fail":
+			return keep
+		_:
+			return keep
+
+
+## 侧栏结构化控件的显隐与回填：
+##   · FSM：State/Path →「状态动作」；Transition →「过渡条件」+「条件数值」；
+##   · BT：Condition →「检查条件」+「条件数值」；Action →「动作」下拉；
+##   · 黑板：bb_* 条件 / set/add 动作 →「变量名」+「变量值」；
+##   · 跑图：状态动作为 bt、或子树节点 →「引用图」下拉。
+func _sync_structured_controls(node_type: String, props: Dictionary) -> void:
+	if _state_action_picker == null or _when_picker == null or _when_value_edit == null \
+			or _bt_action_picker == null or _bb_key_edit == null or _graph_picker == null \
+			or _id_edit == null:
+		return
+	var is_fsm := _kind == "fsm"
+	var is_bt := _kind == "behavior_tree"
+	var show_state_action := is_fsm and (node_type == "state" or node_type == "path")
+	var show_transition := is_fsm and node_type == "transition"
+	var show_condition := is_bt and node_type == "condition"
+	var show_when := show_transition or show_condition
+	var show_bt_action := is_bt and node_type == "action"
+	var show_subtree := is_bt and node_type == "subtree"
+
+	var first_action: Dictionary = {}
+	if show_state_action:
+		first_action = _first_action_of(props)
+	elif show_bt_action:
+		first_action = props
+	var first_kind := ""
+	if not first_action.is_empty():
+		first_kind = str(first_action.get("action", ""))
+	var check := "always"
+	var check_value := 0.0
+	if show_condition:
+		check = str(props.get("check", "always"))
+		check_value = float(props.get("value", 0))
+	elif show_transition:
+		var when := _when_of(props)
+		check = str(when.get("check", "always"))
+		check_value = float(when.get("value", 0))
+	var show_bb_key := ((show_condition or show_transition) and check.begins_with("bb_")) \
+		or ((show_state_action or show_bt_action) and (first_kind == "set" or first_kind == "add"))
+	var show_bb_value := (show_state_action or show_bt_action) \
+		and (first_kind == "set" or first_kind == "add")
+	var show_graph := (show_state_action and first_kind == "bt") or show_subtree
+	var show_id := ((show_condition or show_transition) \
+			and (check == "has_status" or check == "target_has_status" or check == "skill_ready"
+				or check == "has_item" or check == "quest_state")) \
+		or ((show_state_action or show_bt_action) and first_kind == "use_item")
+
+	_state_action_label.visible = show_state_action
+	_state_action_picker.visible = show_state_action
+	_when_label.visible = show_when
+	_when_picker.visible = show_when
+	_when_value_label.visible = show_when
+	_when_value_edit.visible = show_when
+	_bt_action_label.visible = show_bt_action
+	_bt_action_picker.visible = show_bt_action
+	_bb_key_label.visible = show_bb_key
+	_bb_key_edit.visible = show_bb_key
+	_bb_value_label.visible = show_bb_value
+	_bb_value_edit.visible = show_bb_value
+	_graph_label.visible = show_graph
+	_graph_picker.visible = show_graph
+	_id_label.visible = show_id
+	_id_edit.visible = show_id
+
+	_structured_syncing = true
+	if show_state_action:
+		_state_action_picker.select(maxi(STATE_ACTION_KINDS.find(first_kind), 0))
+	if show_when:
+		_when_label.text = "过渡条件" if show_transition else "检查条件"
+		_when_picker.select(maxi(CONDITION_CHECKS.find(check), 0))
+		_when_value_edit.value = check_value
+		# 不带数值的条件（always/in_rain/perched/bb_has…）数值框置灰。
+		_when_value_edit.editable = WHEN_VALUE_DEFAULTS.has(check)
+	if show_bt_action:
+		_bt_action_picker.select(maxi(ACTION_KINDS.find(first_kind), 0))
+	if show_bb_key:
+		var key := ""
+		if show_condition or show_transition:
+			key = str(_when_of(props).get("key", "")) if show_transition \
+				else str(props.get("key", ""))
+		else:
+			key = str(first_action.get("key", ""))
+		_bb_key_edit.text = key
+	if show_bb_value:
+		_bb_value_edit.value = float(first_action.get("value", 0))
+	if show_graph:
+		var tree_id := ""
+		if not first_action.is_empty():
+			tree_id = str(first_action.get("tree", ""))
+		_fill_graph_picker(tree_id.strip_edges())
+	if show_id:
+		var id_text := ""
+		if show_condition:
+			id_text = str(props.get("key", ""))
+		elif show_transition:
+			id_text = str(_when_of(props).get("key", ""))
+		elif show_state_action:
+			id_text = str(first_action.get("item", first_action.get("key", "")))
+		elif show_bt_action:
+			id_text = str(props.get("item", props.get("key", "")))
+		_id_edit.text = id_text
+	_structured_syncing = false
+
+
+## 从状态/子树节点的属性里取主动作（actions[0]）；没有给空字典。
+func _first_action_of(props: Dictionary) -> Dictionary:
+	var actions: Variant = props.get("actions", [])
+	if actions is Array and not (actions as Array).is_empty():
+		var first: Variant = (actions as Array)[0]
+		if first is Dictionary:
+			return first
+	return {}
+
+
+## 取过渡条件字典（缺失给空字典）。
+func _when_of(props: Dictionary) -> Dictionary:
+	var when: Variant = props.get("when", {})
+	return when if when is Dictionary else {}
+
+
+## 引用图下拉：从 ai_dir 扫图列表，当前引用选中；空 =（未选）。
+func _fill_graph_picker(current_id: String) -> void:
+	_graph_picker.clear()
+	_graph_picker.add_item("（未选）")
+	_graph_picker.set_item_metadata(0, "")
+	var selected := 0
+	var ids := _scan_trees()
+	for i in range(ids.size()):
+		var id := str(ids[i])
+		_graph_picker.add_item(id)
+		_graph_picker.set_item_metadata(i + 1, id)
+		if id == current_id:
+			selected = i + 1
+	_graph_picker.select(selected)
+
+
+## 没有选中节点（清空模型 / 删掉选中）时收起结构化控件，别留上一节点的旧值。
+func _hide_structured_controls() -> void:
+	if _state_action_picker == null or _when_picker == null or _when_value_edit == null:
+		return
+	_state_action_label.visible = false
+	_state_action_picker.visible = false
+	_when_label.visible = false
+	_when_picker.visible = false
+	_when_value_label.visible = false
+	_when_value_edit.visible = false
+	if _bt_action_label != null:
+		_bt_action_label.visible = false
+	if _bt_action_picker != null:
+		_bt_action_picker.visible = false
+	if _bb_key_label != null:
+		_bb_key_label.visible = false
+	if _bb_key_edit != null:
+		_bb_key_edit.visible = false
+	if _bb_value_label != null:
+		_bb_value_label.visible = false
+	if _bb_value_edit != null:
+		_bb_value_edit.visible = false
+	if _graph_label != null:
+		_graph_label.visible = false
+	if _graph_picker != null:
+		_graph_picker.visible = false
+	if _id_label != null:
+		_id_label.visible = false
+	if _id_edit != null:
+		_id_edit.visible = false
+
+
+## 「状态动作」下拉：直接换 FSM 节点的主动作，不再手写 JSON 对接。
+## 主动作换成 path（或从 path 换回普通动作）时，节点类型跟着走——
+## 轨迹预设节点本质上就是主动作为 path 的状态。
+func _on_state_action_changed(index: int) -> void:
+	if _structured_syncing:
+		return
+	if index < 0 or index >= STATE_ACTION_KINDS.size():
+		return
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var kind := str(STATE_ACTION_KINDS[index])
+	var node_data: Dictionary = _nodes[_selected_id]
+	var old_type := str(node_data.get("type", ""))
+	var props := _sidebar_props_base()
+	var actions: Array = []
+	if props.get("actions") is Array:
+		actions = (props.get("actions") as Array).duplicate(true)
+	if actions.is_empty():
+		actions.append({})
+	var old_action := {}
+	if actions[0] is Dictionary:
+		old_action = actions[0]
+	actions[0] = _canonical_action(kind, old_action)
+	props["actions"] = actions
+	var type_follows := (old_type == "state" or old_type == "path")
+	if type_follows:
+		node_data["type"] = "path" if kind == "path" else "state"
+	_write_structured_props(props)
+	if type_follows and str(node_data.get("type", "")) != old_type:
+		_set_status("状态动作已改为 %s（%s），节点已切换为 %s。" % [
+			_kind_label(kind), kind, _type_label(str(node_data.get("type", "")))])
+	else:
+		_set_status("状态动作已改为 %s（%s）。" % [_kind_label(kind), kind])
+	# 主动作选成轨迹（画路线）：轨迹编辑面板跟着弹出来，和类型切换同款衔接。
+	if kind == "path":
+		_open_path_editor_for(_selected_id)
+
+
+## 下拉选动作后生成的规范动作：同一动作整份保留（别抹掉调好的参数），
+## cast/flee 沿用旧 tag/from，land 给默认落点种类，path 给默认 pick，
+## goto/follow 给默认点位与跟随参数。
+func _canonical_action(kind: String, old_action: Dictionary) -> Dictionary:
+	if str(old_action.get("action", "")) == kind:
+		return old_action.duplicate(true)
+	match kind:
+		"cast":
+			return {"action": "cast", "tag": str(old_action.get("tag", "attack"))}
+		"path":
+			return {"action": "path", "pick": "random"}
+		"land":
+			return {"action": "land", "kinds": ["tree", "rock", "mountain", "ground"]}
+		"flee":
+			return {"action": "flee", "from": str(old_action.get("from", "threat"))}
+		"wander":
+			return {"action": "wander", "radius": 3, "pause": [1.2, 3.2], "speed": 90}
+		"chase":
+			return {"action": "chase", "speed": 130, "repath": 0.5, "stop": 1.6, "leash": 14}
+		"engage":
+			return {"action": "engage", "speed": 130}
+		"home":
+			return {"action": "home", "speed": 110}
+		"goto":
+			return {"action": "goto", "x": 0, "y": 0, "arrive": 1, "speed": 110}
+		"follow":
+			return {"action": "follow", "target": "actor", "stop": 2.0, "repath": 0.5, "speed": 130}
+		"patrol_route":
+			return {"action": "patrol_route", "points": [], "wait": [1, 3], "speed": 90}
+		"guard_point":
+			return {"action": "guard_point", "x": 0, "y": 0, "alert": 6, "speed": 90}
+		"face":
+			return {"action": "face", "target": "actor"}
+		"sit":
+			return {"action": "sit", "duration": [3, 8]}
+		"sleep":
+			return {"action": "sleep", "duration": [30, 60]}
+		"work":
+			return {"action": "work", "duration": [4, 10]}
+		"eat":
+			return {"action": "eat", "duration": [3, 6]}
+		"use_object":
+			return {"action": "use_object", "duration": [3, 6]}
+		"talk":
+			return {"action": "talk", "dist": 2}
+		"defend":
+			return {"action": "defend"}
+		"retreat":
+			return {"action": "retreat", "dist": 3}
+		"use_item":
+			return {"action": "use_item", "item": ""}
+		"set":
+			return {"action": "set", "key": str(old_action.get("key", "")), "value": 0}
+		"add":
+			return {"action": "add", "key": str(old_action.get("key", "")), "value": 1}
+		"bt":
+			return {"action": "bt", "tree": str(old_action.get("tree", ""))}
+		_:
+			return {"action": kind}
+
+
+## BT 动作下拉：直接换动作节点的主动作；参数按动作类型重置（和 FSM 同一套规范动作）。
+func _on_bt_action_changed(index: int) -> void:
+	if _structured_syncing:
+		return
+	if index < 0 or index >= ACTION_KINDS.size():
+		return
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	if str(node_data.get("type", "")) != "action":
+		return
+	var kind := str(ACTION_KINDS[index])
+	var props := _sidebar_props_base()
+	_write_structured_props(_canonical_action(kind, props))
+	_set_status("动作已改为 %s（%s）。" % [_kind_label(kind), kind])
+
+
+## 黑板「变量名」：写进当前节点那层（条件/过渡/动作/状态动作），不重排画布。
+func _on_bb_key_changed(text: String) -> void:
+	if _structured_syncing:
+		return
+	_write_structured_field("key", text.strip_edges(), false)
+
+
+## 通用「参数名」：状态/技能条件写 key，use_item 动作写 item。
+func _on_id_changed(text: String) -> void:
+	if _structured_syncing or _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	var node_type := str(node_data.get("type", ""))
+	var field := "key"
+	if node_type == "action":
+		var props: Dictionary = _as_dict(node_data.get("props", {}))
+		if str(props.get("action", "")) == "use_item":
+			field = "item"
+	elif node_type == "state" or node_type == "path":
+		var first := _first_action_of(_as_dict(node_data.get("props", {})))
+		if str(first.get("action", "")) == "use_item":
+			field = "item"
+	_write_structured_field(field, text.strip_edges(), false)
+
+
+## 黑板「变量值」（set/add 动作）：数值写入。
+func _on_bb_value_changed(value: float) -> void:
+	if _structured_syncing:
+		return
+	_write_structured_field("value", int(round(value)), false)
+
+
+## 引用图下拉：FSM 状态「跑图」与 BT 子树共用；写入后摘要要刷，refresh=true。
+func _on_graph_changed(index: int) -> void:
+	if _structured_syncing or _graph_picker == null or index < 0:
+		return
+	var tree_id := str(_graph_picker.get_item_metadata(index)).strip_edges()
+	_write_structured_field("tree", tree_id, true)
+	_set_status("引用图已改为 %s。" % (tree_id if not tree_id.is_empty() else "（未选）"))
+
+
+## 往"当前节点正确的层"写一个字段：transition → when；state/path → actions[0]；其余顶层 props。
+## refresh=false 时只同步属性 JSON（画布摘要不显示的字段用，别每敲一个字重排整张图）。
+func _write_structured_field(field: String, value: Variant, refresh: bool) -> void:
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	var node_type := str(node_data.get("type", ""))
+	var props := _sidebar_props_base()
+	match node_type:
+		"transition":
+			var when := _when_of(props)
+			when[field] = value
+			props["when"] = when
+		"state", "path":
+			var actions: Array = []
+			if props.get("actions") is Array:
+				actions = (props.get("actions") as Array).duplicate(true)
+			if actions.is_empty():
+				actions.append({})
+			var first: Dictionary = {}
+			if actions[0] is Dictionary:
+				first = actions[0]
+			first[field] = value
+			actions[0] = first
+			props["actions"] = actions
+		_:
+			props[field] = value
+	node_data["props"] = props
+	_nodes[_selected_id] = node_data
+	_node_props_edit.text = JSON.stringify(props, "  ", false)
+	_edit_error.text = ""
+	if refresh:
+		_rebuild_graph()
+
+
+## 「过渡条件 / 检查条件」下拉：Transition 改 when.check，BT 条件节点改 props.check；
+## 带数值的条件自动预填默认值。
+func _on_when_changed(index: int) -> void:
+	if _structured_syncing:
+		return
+	if index < 0 or index >= CONDITION_CHECKS.size():
+		return
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	var check := str(CONDITION_CHECKS[index])
+	var props := _sidebar_props_base()
+	if str(node_data.get("type", "")) == "condition":
+		props["check"] = check
+		if WHEN_VALUE_DEFAULTS.has(check):
+			props["value"] = WHEN_VALUE_DEFAULTS[check]
+		_write_structured_props(props)
+		_set_status("检查条件已改为 %s（%s）。" % [_check_label(check), check])
+		return
+	var when := {"check": check}
+	if WHEN_VALUE_DEFAULTS.has(check):
+		when["value"] = WHEN_VALUE_DEFAULTS[check]
+	props["when"] = when
+	_write_structured_props(props)
+	_set_status("过渡条件已改为 %s（%s）。" % [_check_label(check), check])
+
+
+## 「条件数值」：过渡写 when.value，BT 条件节点写 props.value；
+## 微调时只刷属性框和画布，不重载侧栏（不打断输入焦点）。
+func _on_when_value_changed(value: float) -> void:
+	if _structured_syncing:
+		return
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	var node_type := str(node_data.get("type", ""))
+	if node_type == "condition":
+		var cond_props := _sidebar_props_base()
+		cond_props["value"] = int(round(value))
+		node_data["props"] = cond_props
+		_node_props_edit.text = JSON.stringify(cond_props, "  ", false)
+		_rebuild_graph()
+		return
+	if node_type != "transition":
+		return
+	var props := _sidebar_props_base()
+	var when := {}
+	if props.get("when") is Dictionary:
+		when = props.get("when")
+	if when.is_empty():
+		when = {"check": "always"}
+	when["value"] = int(round(value))
+	props["when"] = when
+	node_data["props"] = props
+	_node_props_edit.text = JSON.stringify(props, "  ", false)
+	_rebuild_graph()
+
+
+## 结构化控件写回：节点 props + 属性 JSON 框 + 画布 + 侧栏一起刷新，
+## 保证图上标题/摘要、下拉选中项、轨迹预设按钮全部一致。
+func _write_structured_props(props: Dictionary) -> void:
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	node_data["props"] = props
+	_nodes[_selected_id] = node_data
+	_node_props_edit.text = JSON.stringify(props, "  ", false)
+	_edit_error.text = ""
+	_rebuild_graph()
+	_load_node_into_sidebar(_selected_id)
+
+
+## 结构化控件改属性时的基准：优先用属性框里还没"应用修改"的 JSON，
+## 解析失败就退回节点上已应用的 props，不让用户的未应用改动被悄悄丢掉。
+func _sidebar_props_base() -> Dictionary:
+	var text := _node_props_edit.text.strip_edges()
+	if not text.is_empty():
+		var parser := JSON.new()
+		if parser.parse(text) == OK and parser.data is Dictionary:
+			return (parser.data as Dictionary).duplicate(true)
+	if not _selected_id.is_empty() and _nodes.has(_selected_id):
+		return _as_dict((_nodes[_selected_id] as Dictionary).get("props", {})).duplicate(true)
+	return {}
+
+
+# ------------------------------------------------------------------ 轨迹预设
+
+## 侧栏按钮入口：选中 Path（轨迹预设）节点后直接打开轨迹编辑面板。
+## 就算不点这个按钮，把节点变成 Path（添加 / 类型切换 / 状态动作选"轨迹"）时也会自动弹出。
+func _on_open_path_preset() -> void:
+	if _selected_id.is_empty() or not _nodes.has(_selected_id):
+		_show_message("先在图上选中一个 Path（轨迹预设）节点。")
+		return
+	var node_data: Dictionary = _nodes[_selected_id]
+	if str(node_data.get("type", "")) != "path":
+		_show_message("轨迹编辑面板只属于 Path（轨迹预设）节点。\n\n当前选中的是 %s（%s），它没有这个功能。\n\n要用轨迹编辑面板：\n1. 在“添加节点”左边的类型下拉里选 Path（轨迹预设）放一个节点；\n2. 或者把普通 State 的节点类型改成 Path（轨迹预设）。\n\n变成 Path 节点时面板会自动弹出来。" % [
+			_selected_id, _type_label(str(node_data.get("type", "")))])
+		return
+	_open_path_editor_for(_selected_id)
+
+
+## 真正把轨迹编辑窗口带出来（只对 Path 节点生效）。
+## 窗口实例跨开关复用；脚本热重载后旧实例可能没有 open_for（表现为点了按钮没反应），
+## 这时重建一个，别让旧实例卡死入口。
+func _open_path_editor_for(node_id: String) -> void:
+	if node_id.is_empty() or not _nodes.has(node_id):
+		return
+	var node_data: Dictionary = _nodes[node_id]
+	if str(node_data.get("type", "")) != "path":
+		return
+	if _path_window == null or not is_instance_valid(_path_window) \
+			or not _path_window.has_method("open_for"):
+		if _path_window != null and is_instance_valid(_path_window):
+			_path_window.queue_free()
+		_path_window = PATH_WINDOW.new()
+		add_child(_path_window)
+		_path_window.applied.connect(_on_path_preset_applied)
+	_path_window_node_id = node_id
+	_path_window.call("open_for", _as_dict(node_data.get("props", {})))
+	_set_status("轨迹编辑面板已打开（编辑 %s）。" % node_id)
+
+
+## 选中的节点不再是窗口正在编辑的那个 Path 节点时，收起窗口：
+## 窗口的"保存到节点"写回的是当前选中节点，不收起就会把路线写进别的节点。
+func _sync_path_editor_target() -> void:
+	if _path_window == null or not is_instance_valid(_path_window) or not _path_window.visible:
+		return
+	var target_gone := not _nodes.has(_path_window_node_id)
+	var target_type := ""
+	if not target_gone:
+		target_type = str((_nodes[_path_window_node_id] as Dictionary).get("type", ""))
+	if target_gone or target_type != "path" or _selected_id != _path_window_node_id:
+		_path_window.hide()
+		_path_window_node_id = ""
+
+
+## 窗口产出：记录库写进 Path 节点 actions 里的 path 动作。
+## 顶层 pick/view/zoom/routes 始终等于当前生效记录——运行时只读顶层，不用改；
+## records/record 是编辑器的记录库（新建 N 条 + 浏览以往记录），运行时按 key 取值，多出的键不影响。
+## 已经有 path 动作就更新它；没有就在最前面插一条，其他动作原样保留。
+func _on_path_preset_applied(data: Dictionary) -> void:
+	# 双保险：窗口正在编辑的节点已经不是当前选中（切走/删掉）就不写，防止路线进错节点。
+	if _path_window_node_id.is_empty() or _selected_id != _path_window_node_id:
+		return
+	if not _nodes.has(_selected_id):
+		return
+	var records: Array = []
+	if data.get("records") is Array:
+		records = (data["records"] as Array).duplicate(true)
+	if records.is_empty():
+		_set_status("轨迹数据为空，没有写回。")
+		return
+	var active := clampi(int(data.get("active", 0)), 0, records.size() - 1)
+	var current: Dictionary = records[active]
+	var node_data: Dictionary = _nodes[_selected_id]
+	var props := _as_dict(node_data.get("props", {})).duplicate(true)
+	var actions: Array = []
+	if props.get("actions") is Array:
+		actions = (props.get("actions") as Array).duplicate(true)
+	var target := -1
+	for i in range(actions.size()):
+		if actions[i] is Dictionary \
+				and str((actions[i] as Dictionary).get("action", "")).to_lower() == "path":
+			target = i
+			break
+	if target < 0:
+		target = 0
+		actions.insert(0, {"action": "path"})
+	var action: Dictionary = actions[target] if actions[target] is Dictionary else {}
+	action["action"] = "path"
+	action["pick"] = str(current.get("pick", "random"))
+	var view_val: Variant = current.get("view", [1920.0, 1080.0])
+	if view_val is Vector2:
+		view_val = [(view_val as Vector2).x, (view_val as Vector2).y]
+	action["view"] = view_val
+	action["zoom"] = float(current.get("zoom", 0.5))
+	action["routes"] = (current.get("routes", []) as Array).duplicate(true)
+	action["records"] = records
+	action["record"] = active
+	actions[target] = action
+	props["actions"] = actions
+	node_data["props"] = props
+	_nodes[_selected_id] = node_data
+	# 侧栏里的属性框同步刷新，避免用户再点一次"应用修改"时把旧内容写回去。
+	_node_props_edit.text = JSON.stringify(props, "  ", false)
+	_edit_error.text = ""
+	_rebuild_graph()
+	_set_status("轨迹已写入 %s（共 %d 条记录，当前生效第 %d 条 / %d 条路径）。" % [
+		_selected_id, records.size(), active + 1,
+		(current.get("routes", []) as Array).size()])
+
+
+func _on_set_initial() -> void:
+	if _selected_id.is_empty() or not _is_state(_selected_id):
+		_set_status("请先选中一个 State 节点。")
+		return
+	_import_issues.clear()
+	_initial = _selected_id
+	_initial_edit.text = _initial
+	_set_status("初始状态已设为 " + _selected_id)
+
+
+# ------------------------------------------------------------------ 校验
+
+func _on_validate() -> void:
+	_sync_positions()
+	var errors := _validate_model()
+	if errors.is_empty():
+		_set_status("校验通过：节点 %d 个，连线 %d 条。" % [_nodes.size(), _edges.size()])
+		_show_message("校验通过。\n节点 %d 个，连线 %d 条。" % [_nodes.size(), _edges.size()])
+	else:
+		_set_status("校验失败：共 %d 个问题。" % errors.size())
+		_show_message("校验失败：\n" + "\n".join(errors))
+
+
+func _validate_model() -> Array:
+	var errors: Array = []
+	for issue in _import_issues:
+		errors.append(str(issue))
+	if _nodes.is_empty():
+		errors.append("图中没有任何节点")
+		return errors
+	var seen_ids: Dictionary = {}
+	var allowed_types: Array = FSM_TYPES if _kind == "fsm" else BT_TYPES
+	for node_id in _nodes.keys():
+		var id_text := str(node_id)
+		if id_text.strip_edges().is_empty():
+			errors.append("存在空的节点 ID")
+		if seen_ids.has(id_text):
+			errors.append("节点 ID 重复：" + id_text)
+		seen_ids[id_text] = true
+		var node_data: Dictionary = _nodes[node_id]
+		var node_type := str(node_data.get("type", ""))
+		if not allowed_types.has(node_type):
+			errors.append("节点 %s 的类型不受支持：%s" % [id_text, node_type])
+		var props: Variant = node_data.get("props", {})
+		if not (props is Dictionary):
+			errors.append("节点 %s 的 props 必须是 JSON 对象" % id_text)
+			continue
+		var props_dict: Dictionary = props
+		if node_type == "condition":
+			var check := str(props_dict.get("check", ""))
+			if not CONDITION_CHECKS.has(check):
+				errors.append("条件节点 %s 的 check 不受支持：%s" % [id_text, check])
+			if check.begins_with("bb_") \
+					and str(props_dict.get("key", "")).strip_edges().is_empty():
+				errors.append("条件节点 %s 缺少黑板变量名" % id_text)
+			if check in ["has_status", "target_has_status", "skill_ready", "has_item", "quest_state"] \
+					and str(props_dict.get("key", "")).strip_edges().is_empty():
+				errors.append("条件节点 %s 缺少状态/技能/物品/任务 ID" % id_text)
+		elif node_type == "action":
+			var action_kind := str(props_dict.get("action", "cast"))
+			if not ACTION_KINDS.has(action_kind):
+				errors.append("动作节点 %s 的 action 不受支持：%s" % [id_text, action_kind])
+			if (action_kind == "set" or action_kind == "add") \
+					and str(props_dict.get("key", "")).strip_edges().is_empty():
+				errors.append("动作节点 %s 缺少黑板变量名" % id_text)
+		elif node_type == "subtree":
+			var ref := str(props_dict.get("tree", "")).strip_edges()
+			if ref.is_empty():
+				errors.append("子树节点 %s 没有选择引用图" % id_text)
+			elif ref == _tree_id:
+				errors.append("子树节点 %s 不能引用当前图自己" % id_text)
+			elif not FileAccess.file_exists(ai_dir + "/" + ref + ".json"):
+				errors.append("子树节点 %s 引用的图不存在：%s" % [id_text, ref])
+		elif node_type == "state" or node_type == "path":
+			var first := _first_action_of(props_dict)
+			var first_kind := str(first.get("action", ""))
+			if first_kind == "bt":
+				var ref := str(first.get("tree", "")).strip_edges()
+				if ref.is_empty():
+					errors.append("状态 %s 的「跑某张图」没有选择引用图" % id_text)
+				elif ref == _tree_id:
+					errors.append("状态 %s 的「跑某张图」不能引用当前图自己" % id_text)
+				elif not FileAccess.file_exists(ai_dir + "/" + ref + ".json"):
+					errors.append("状态 %s 引用的图不存在：%s" % [id_text, ref])
+			elif (first_kind == "set" or first_kind == "add") \
+					and str(first.get("key", "")).strip_edges().is_empty():
+				errors.append("状态 %s 的动作缺少黑板变量名" % id_text)
+	for edge in _edges:
+		var from_id := str(edge.get("from", ""))
+		var to_id := str(edge.get("to", ""))
+		if not _nodes.has(from_id):
+			errors.append("连线起点不存在：" + from_id)
+		if not _nodes.has(to_id):
+			errors.append("连线终点不存在：" + to_id)
+		if not from_id.is_empty() and from_id == to_id:
+			errors.append("节点不能连接自身：" + from_id)
+	if _kind == "behavior_tree":
+		_validate_bt(errors)
+	else:
+		_validate_fsm(errors)
+	return errors
+
+
+func _validate_bt(errors: Array) -> void:
+	var roots: Array = []
+	var incoming: Dictionary = {}
+	for edge in _edges:
+		var to_id := str(edge.get("to", ""))
+		incoming[to_id] = int(incoming.get(to_id, 0)) + 1
+		if int(incoming[to_id]) > 1:
+			errors.append("节点 %s 有多个父节点" % to_id)
+	for node_id in _nodes.keys():
+		if not incoming.has(str(node_id)):
+			roots.append(str(node_id))
+	if roots.is_empty():
+		errors.append("行为树缺少根节点（所有节点都有父节点）")
+		return
+	if roots.size() > 1:
+		errors.append("行为树存在多个根节点：" + ", ".join(roots))
+		return
+	var root_id := str(roots[0])
+	_detect_cycle(root_id, {}, errors)
+	var reachable: Dictionary = {}
+	_collect_reachable(root_id, reachable)
+	for node_id in _nodes.keys():
+		if not reachable.has(str(node_id)):
+			errors.append("节点 %s 从根节点不可达" % str(node_id))
+
+
+func _validate_fsm(errors: Array) -> void:
+	var state_count := 0
+	var first_state := ""
+	for node_id in _nodes.keys():
+		if _is_state(str(node_id)):
+			state_count += 1
+			if first_state.is_empty():
+				first_state = str(node_id)
+	if state_count == 0:
+		errors.append("状态机至少需要一个 State 节点")
+	var initial := _initial_edit.text.strip_edges()
+	if initial.is_empty():
+		errors.append("状态机缺少初始状态")
+	elif not _is_state(initial):
+		errors.append("初始状态不存在或不是 State：" + initial)
+	for node_id in _nodes.keys():
+		if str(_nodes[node_id].get("type", "")) != "transition":
+			continue
+		var from_state := ""
+		var to_state := ""
+		for edge in _edges:
+			if str(edge.get("to", "")) == str(node_id) and _is_state(str(edge.get("from", ""))):
+				from_state = str(edge.get("from", ""))
+			elif str(edge.get("from", "")) == str(node_id) and _is_state(str(edge.get("to", ""))):
+				to_state = str(edge.get("to", ""))
+		if from_state.is_empty():
+			errors.append("Transition %s 缺少来源 State 连线" % str(node_id))
+		if to_state.is_empty():
+			errors.append("Transition %s 缺少目标 State 连线" % str(node_id))
+
+
+func _detect_cycle(node_id: String, visiting: Dictionary, errors: Array) -> void:
+	if visiting.has(node_id):
+		errors.append("行为树存在环：" + node_id)
+		return
+	visiting[node_id] = true
+	for edge in _edges:
+		if str(edge.get("from", "")) == node_id:
+			var child_id := str(edge.get("to", ""))
+			if _nodes.has(child_id):
+				_detect_cycle(child_id, visiting, errors)
+	visiting.erase(node_id)
+
+
+func _collect_reachable(node_id: String, reachable: Dictionary) -> void:
+	if reachable.has(node_id):
+		return
+	reachable[node_id] = true
+	for edge in _edges:
+		if str(edge.get("from", "")) == node_id:
+			_collect_reachable(str(edge.get("to", "")), reachable)
+
+
+# ------------------------------------------------------------------ 下拉框 / 工具
+
+func _refresh_tree_picker() -> void:
+	if _tree_picker == null:
+		return
+	var selected := ""
+	if _tree_picker.selected >= 0:
+		selected = _tree_picker.get_item_text(_tree_picker.selected)
+	_suppress_picker = true
+	_tree_picker.clear()
+	for tree_id in _scan_trees():
+		_tree_picker.add_item(str(tree_id))
+	if not selected.is_empty():
+		for i in range(_tree_picker.item_count):
+			if _tree_picker.get_item_text(i) == selected:
+				_tree_picker.select(i)
+				break
+	_suppress_picker = false
+	_set_status("AI 树列表已刷新：%d 个。" % _tree_picker.item_count)
+
+
+func _scan_trees() -> Array:
+	var result: Array = []
+	var dir := DirAccess.open(ai_dir)
+	if dir == null:
+		return result
+	dir.list_dir_begin()
+	var file_name := dir.get_next()
+	while not file_name.is_empty():
+		if not dir.current_is_dir() and file_name.get_extension().to_lower() == "json":
+			result.append(file_name.get_basename())
+		file_name = dir.get_next()
+	dir.list_dir_end()
+	result.sort()
+	return result
+
+
+func _on_tree_picker_selected(index: int) -> void:
+	if _suppress_picker:
+		return
+	if index < 0 or index >= _tree_picker.item_count:
+		return
+	var tree_id := _tree_picker.get_item_text(index)
+	_open_path(ai_dir + "/" + tree_id + ".json")
+
+
+func _show_message(text: String) -> void:
+	if _message == null:
+		return
+	_message.dialog_text = text
+	_message.popup_centered(Vector2i(520, 260))
+
+
+func _set_status(text: String) -> void:
+	if _status != null:
+		_status.text = text
+
+
+# ------------------------------------------------------------------ 小工具
+
+func _add_edge(from_id: String, to_id: String) -> void:
+	if from_id.is_empty() or to_id.is_empty():
+		return
+	if _has_edge(from_id, to_id):
+		return
+	_edges.append({"from": from_id, "to": to_id})
+
+
+func _has_edge(from_id: String, to_id: String) -> bool:
+	for edge in _edges:
+		if str(edge.get("from", "")) == from_id and str(edge.get("to", "")) == to_id:
+			return true
+	return false
+
+
+func _find_bt_root() -> String:
+	var incoming: Dictionary = {}
+	for edge in _edges:
+		incoming[str(edge.get("to", ""))] = true
+	for node_id in _nodes.keys():
+		if not incoming.has(str(node_id)):
+			return str(node_id)
+	return ""
+
+
+func _first_node_id() -> String:
+	for node_id in _nodes.keys():
+		return str(node_id)
+	return ""
+
+
+## Path（轨迹预设）节点在运行时就是一个状态：过渡照常往它身上接，也能当初始状态。
+func _is_state(node_id: String) -> bool:
+	if not _nodes.has(node_id):
+		return false
+	var node_data: Dictionary = _nodes[node_id]
+	var node_type := str(node_data.get("type", ""))
+	return node_type == "state" or node_type == "path"
+
+
+func _unique_id(base: String) -> String:
+	var candidate := base
+	var counter := 2
+	while _nodes.has(candidate):
+		candidate = "%s_%d" % [base, counter]
+		counter += 1
+	return candidate
+
+
+func _safe_file_id(text: String) -> String:
+	var safe := text.strip_edges()
+	if safe.is_empty():
+		safe = "ai_tree"
+	for bad in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|", " "]:
+		safe = safe.replace(str(bad), "_")
+	return safe
+
+
+func _as_dict(value: Variant) -> Dictionary:
+	return value if value is Dictionary else {}
+
+
+# ------------------------------------------------------------------ 调试接口（测试用）
+
+func debug_state() -> Dictionary:
+	return {
+		"kind": _kind,
+		"tree_id": _tree_id,
+		"nodes": _nodes.size(),
+		"edges": _edges.size(),
+		"selected": _selected_id,
+		"initial": _initial,
+		"file_path": _file_path,
+	}
+
+
+func debug_node_ids() -> Array:
+	var ids: Array = _nodes.keys()
+	ids.sort()
+	return ids
+
+
+func debug_edges() -> Array:
+	return _edges.duplicate(true)
+
+
+func debug_issues() -> Array:
+	return _import_issues.duplicate()
+
+
+func debug_validate() -> Array:
+	_sync_positions()
+	return _validate_model()
+
+
+func debug_export() -> Dictionary:
+	return _export_data()
+
+
+func debug_add_node(type_name: String) -> String:
+	var index := _add_type_values.find(type_name)
+	if index < 0:
+		return ""
+	_add_type_picker.select(index)
+	_on_add_node()
+	return _selected_id
+
+
+func debug_connect(from_id: String, to_id: String) -> bool:
+	if not _nodes.has(from_id) or not _nodes.has(to_id):
+		return false
+	if from_id == to_id or _has_edge(from_id, to_id):
+		return false
+	_import_issues.clear()
+	_edges.append({"from": from_id, "to": to_id})
+	return true

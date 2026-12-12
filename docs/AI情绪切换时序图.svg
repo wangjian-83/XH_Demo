@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+  <defs>
+    <marker id="mDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="mBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="mPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="mGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1080" fill="#F8FAFC"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+    <!-- 标题 -->
+    <text x="60" y="58" font-size="28" font-weight="700" fill="#0F172A">关键时刻：A 正在摔东西，多年好友 B 突然出现</text>
+    <text x="60" y="90" font-size="15" fill="#475569">情绪立即重算 → 当前动作走完 → 下一拍换图；没有任何节点在「摔东西」里跳出去</text>
+
+    <!-- 泳道头 -->
+    <rect x="70" y="130" width="210" height="56" rx="10" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="175" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#1E3A8A">世界 / 事件源</text>
+
+    <rect x="415" y="130" width="210" height="56" rx="10" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="520" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#92400E">情绪计算层（常驻）</text>
+
+    <rect x="755" y="130" width="210" height="56" rx="10" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="860" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#5B21B6">调度器（情绪 FSM）</text>
+
+    <rect x="1095" y="130" width="210" height="56" rx="10" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="1200" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#065F46">当前行为图（BT）</text>
+
+    <rect x="1375" y="130" width="210" height="56" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="1480" y="164" font-size="15" font-weight="700" text-anchor="middle" fill="#334155">执行器</text>
+
+    <!-- 生命线 -->
+    <line x1="175" y1="186" x2="175" y2="770" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <line x1="520" y1="186" x2="520" y2="770" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <line x1="860" y1="186" x2="860" y2="770" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <line x1="1200" y1="186" x2="1200" y2="770" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <line x1="1480" y1="186" x2="1480" y2="770" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+    <!-- 1. 摔东西进行中 -->
+    <line x1="1200" y1="225" x2="1372" y2="225" stroke="#475569" stroke-width="2" marker-end="url(#mDark)"/>
+    <text x="1287" y="215" font-size="12" text-anchor="middle" fill="#334155">本拍动作：摔东西（进行中）</text>
+    <text x="1208" y="252" font-size="11" fill="#64748B">当前：npc_angry（它不知道 B 来了）</text>
+
+    <!-- 2. 事件 -->
+    <line x1="175" y1="290" x2="512" y2="290" stroke="#2563EB" stroke-width="2" marker-end="url(#mBlue)"/>
+    <text x="347" y="280" font-size="12" text-anchor="middle" fill="#1D4ED8">事件「久别重逢」</text>
+
+    <!-- 3. 情绪重算（图外即时） -->
+    <rect x="440" y="316" width="400" height="62" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="456" y="340" font-size="12" fill="#92400E">情绪层立即重算（图外常驻，不等任何动作）</text>
+    <text x="456" y="362" font-size="12" fill="#92400E">愤怒 72→54 · 感动 12→58 → 当前情绪 = 感动</text>
+
+    <!-- 4. 调度器读情绪 -->
+    <line x1="860" y1="412" x2="528" y2="412" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mGray)"/>
+    <text x="694" y="402" font-size="12" text-anchor="middle" fill="#64748B">每拍读情绪</text>
+
+    <!-- 5. 调度器标记换图，不打断 -->
+    <rect x="430" y="436" width="420" height="54" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="446" y="460" font-size="12" fill="#5B21B6">发现情绪变了 → 标记换图</text>
+    <text x="446" y="480" font-size="12" fill="#5B21B6">但不打断：等当前这个动作走完</text>
+    <line x1="850" y1="463" x2="858" y2="463" stroke="#C4B5FD" stroke-width="1.5"/>
+
+    <!-- 6. 动作完成回执 -->
+    <line x1="1375" y1="536" x2="1208" y2="536" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mGray)"/>
+    <text x="1287" y="526" font-size="12" text-anchor="middle" fill="#64748B">完成回执：这一下摔完了</text>
+
+    <!-- 7. 换图 -->
+    <line x1="860" y1="588" x2="1087" y2="588" stroke="#7C3AED" stroke-width="2" marker-end="url(#mPurple)"/>
+    <text x="973" y="578" font-size="12" text-anchor="middle" fill="#6D28D9">换图（下一拍生效）</text>
+    <text x="1208" y="612" font-size="11" fill="#64748B">当前：npc_moved（跑向 B）</text>
+
+    <!-- 8. 新动作 -->
+    <line x1="1200" y1="660" x2="1372" y2="660" stroke="#475569" stroke-width="2" marker-end="url(#mDark)"/>
+    <text x="1287" y="650" font-size="12" text-anchor="middle" fill="#334155">新动作：走向 B / 说话</text>
+
+    <!-- 切换粒度说明 -->
+    <text x="1100" y="700" font-size="11" fill="#64748B">切换点 = 当前这一步 / 这一段动作，不是整条愤怒链</text>
+    <text x="1100" y="722" font-size="11" fill="#64748B">要立刻停：把该动作标成「可打断」</text>
+
+    <!-- 底部结论 -->
+    <rect x="60" y="800" width="1480" height="240" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="838" font-size="18" font-weight="700" fill="#0F172A">结论（对应你问的两种做法）</text>
+    <text x="84" y="876" font-size="13" fill="#B91C1C">✕ 在「摔东西」分支末尾放一个情绪分析节点再决定跳 —— 动作中途来的事件会漏；而且每条分支都得放一个。</text>
+    <text x="84" y="908" font-size="13" fill="#B91C1C">✕ 从行为分支里直接跳进 FSM / 另一张图 —— 隐式套娃，到底谁在跑说不清，也谈不上只改一条支流。</text>
+    <text x="84" y="940" font-size="13" fill="#047857">✓ 情绪层图外常驻（事件即时进、每拍衰减）→ 调度器每拍读 → 动作边界换图。</text>
+    <text x="84" y="972" font-size="13" fill="#047857">✓ 调度器本身就是那张情绪 FSM：读当前状态 + 情绪值 → 选下一个状态 → 绑图；只有这一层中转，不再套娃。</text>
+    <text x="84" y="1006" font-size="12" fill="#64748B">BT 不需要「脱离」，它只是下一拍不再被调用；换图后的第一拍从新图的根重新开始。</text>
+  </g>
+</svg>

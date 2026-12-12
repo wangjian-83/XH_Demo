@@ -1,0 +1,208 @@
+=== _enchant_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  数据：烈焰属性附魔带 atk 4 词条
+  PASS  数据：烈焰配方要图纸
+  PASS  数据：附魔图纸物品存在
+  PASS  数据：配方门类为附魔
+  PASS  穿戴：武器已穿上
+  PASS  附魔：属性附魔写入成功
+  PASS  属性：附魔 atk 词条叠加到英雄（30.0 → 34.0）
+  PASS  附魔位：装备记录属性附魔
+  PASS  重附：效果附魔覆盖成功
+  PASS  重附：旧属性附魔被覆盖
+  PASS  重附：只保留一个效果附魔位
+  PASS  战斗单位：附魔触发已带入
+  PASS  重附：属性附魔覆盖效果附魔
+  PASS  重附：只保留一个附魔位
+  PASS  重附：旧触发效果被覆盖
+  PASS  图纸：未学会时拦下附魔
+  PASS  图纸：学会后可附魔
+  PASS  消耗：附魔尘扣 3
+  PASS  落点：附魔写到装备实例
+  PASS  面板：制作面板打开
+  PASS  面板：附魔页显示目标选择
+  PASS  面板：可制作状态
+  PASS  面板：附魔时带出角色面板
+  PASS  面板：读条后附魔写入装备
+  PASS  触发：真伤 12+25+技能 5 扣血（158）
+  PASS  触发：概率状态已附加
+  PASS  触发：吸血回复 10（60）
+RESULT: 28 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _enchant_reenchant_confirm_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 测试装备已穿上
+  PASS 装备已有旧附魔
+  PASS 打开制作面板附魔页
+  PASS 带出角色面板
+  PASS 点已有附魔的装备先弹确认框
+  PASS 确认前不开始读条
+  PASS 确认前旧附魔仍在
+  PASS 确认后开始读条
+  PASS 读条后新附魔覆盖（实测 enchant_test_agility）
+RESULT: 10 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _enchant_user_flow_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+[CRAFT_TEST] 已发放制作测试物资
+[CRAFT_TEST] 已发放测试图纸 5 张
+[CRAFT_TEST] 已发放测试金币 500
+[CRAFT_TEST] 已发放附魔图纸 4 张 + 附魔尘 30
+[CRAFT_TEST] 已发放后四张附魔图纸 4 张
+[CRAFT_TEST] 已发放合成测试内容 6 项
+[CRAFT_TEST] 已发放符箓测试内容 5 项
+[DIG_TEST] 已发放透视符 5 张
+[DIG_TEST] 追加发放透视符 99 张
+  PASS 测试种子背包有图纸：bp_enchant_test_agility
+  PASS 测试种子背包有图纸：bp_enchant_test_lifesteal
+  PASS 测试种子背包有图纸：bp_enchant_test_frost
+  PASS 测试种子背包有图纸：bp_enchant_test_thunder
+  PASS 测试装备已穿上
+  PASS NPC 商店有图纸：bp_enchant_test_agility
+  PASS NPC 商店有图纸：bp_enchant_test_lifesteal
+  PASS NPC 商店有图纸：bp_enchant_test_frost
+  PASS NPC 商店有图纸：bp_enchant_test_thunder
+  PASS 购买后背包多一张：bp_enchant_test_agility
+  PASS 购买后背包多一张：bp_enchant_test_lifesteal
+  PASS 购买后背包多一张：bp_enchant_test_frost
+  PASS 购买后背包多一张：bp_enchant_test_thunder
+  PASS 角色背包能打开
+  PASS 背包能看到图纸：bp_enchant_test_agility
+  PASS 双击学会：bp_enchant_test_agility
+  PASS 学习消耗一张：bp_enchant_test_agility
+  PASS 背包能看到图纸：bp_enchant_test_lifesteal
+  PASS 双击学会：bp_enchant_test_lifesteal
+  PASS 学习消耗一张：bp_enchant_test_lifesteal
+  PASS 背包能看到图纸：bp_enchant_test_frost
+  PASS 双击学会：bp_enchant_test_frost
+  PASS 学习消耗一张：bp_enchant_test_frost
+  PASS 背包能看到图纸：bp_enchant_test_thunder
+  PASS 双击学会：bp_enchant_test_thunder
+  PASS 学习消耗一张：bp_enchant_test_thunder
+  PASS 制作面板附魔页能打开
+  PASS 测试附魔零材料：recipe_test_agility
+  PASS 测试附魔零材料：recipe_test_lifesteal
+  PASS 测试附魔零材料：recipe_test_frost
+  PASS 测试附魔零材料：recipe_test_thunder
+  PASS 附魔页按钮文案正确
+  PASS 零材料时附魔按钮可用
+  PASS 附魔前无附魔
+  PASS 附魔时带出角色面板
+  PASS 选装备读条后写入（实测 enchant_test_agility）
+  PASS 零材料附魔不扣金币
+RESULT: 38 passed, 0 failed
+=== _enchant_learn_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 百草堂传授表存在
+  PASS 传授列表包含：recipe_test_agility
+  PASS 图纸物品存在：bp_enchant_test_agility
+  PASS 配方引用图纸：recipe_test_agility
+  PASS 传授列表包含：recipe_test_lifesteal
+  PASS 图纸物品存在：bp_enchant_test_lifesteal
+  PASS 配方引用图纸：recipe_test_lifesteal
+  PASS 传授列表包含：recipe_test_frost
+  PASS 图纸物品存在：bp_enchant_test_frost
+  PASS 配方引用图纸：recipe_test_frost
+  PASS 传授列表包含：recipe_test_thunder
+  PASS 图纸物品存在：bp_enchant_test_thunder
+  PASS 配方引用图纸：recipe_test_thunder
+  PASS 学习列表场景可加载
+  PASS NPC 学习写入已学会：bp_enchant_test_agility
+  PASS NPC 学习扣金币：bp_enchant_test_agility
+  PASS 学会后制作校验通过：recipe_test_agility
+  PASS NPC 学习写入已学会：bp_enchant_test_lifesteal
+  PASS NPC 学习扣金币：bp_enchant_test_lifesteal
+  PASS 学会后制作校验通过：recipe_test_lifesteal
+  PASS NPC 学习写入已学会：bp_enchant_test_frost
+  PASS NPC 学习扣金币：bp_enchant_test_frost
+  PASS 学会后制作校验通过：recipe_test_frost
+  PASS NPC 学习写入已学会：bp_enchant_test_thunder
+  PASS NPC 学习扣金币：bp_enchant_test_thunder
+  PASS 学会后制作校验通过：recipe_test_thunder
+RESULT: 27 passed, 0 failed
+=== _enchant_page_action_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 测试装备已穿上
+  PASS 打开制作面板附魔页
+  PASS 按钮文案是附魔
+  PASS 附魔按钮可用
+  PASS 附魔前装备无附魔
+  PASS 点附魔进入选装备状态
+  PASS 选装备时光标变手形
+  PASS 未选装备前不写入
+  PASS 制作面板已带出角色面板
+  PASS 点装备后开始读条
+  PASS 附魔读条可见
+  PASS 附魔读条高度足够（实测 22.0）
+  PASS 读条开始后光标恢复
+  PASS 读条结束写入装备（实测 enchant_test_agility）
+  PASS 写入后退出选装备状态
+RESULT: 16 passed, 0 failed
+=== _enchant_slot_type_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 附魔编辑器使用单一装备部位字段
+  PASS 主手武器 同时有属性与触发效果附魔
+  PASS 副手武器 同时有属性与触发效果附魔
+  PASS 头盔 同时有属性与触发效果附魔
+  PASS 左肩甲 同时有属性与触发效果附魔
+  PASS 右肩甲 同时有属性与触发效果附魔
+  PASS 胸甲 同时有属性与触发效果附魔
+  PASS 左手套 同时有属性与触发效果附魔
+  PASS 右手套 同时有属性与触发效果附魔
+  PASS 腰带 同时有属性与触发效果附魔
+  PASS 裤子 同时有属性与触发效果附魔
+  PASS 靴子 同时有属性与触发效果附魔
+  PASS 旧的多部位数组已迁移为单部位
+  PASS NPC 四个测试附魔覆盖四个不同部位（实际 4）
+  PASS NPC 测试附魔不再全是武器
+  PASS 敏捷测试附魔绑定左手套属性
+  PASS 左手套可以附敏捷属性
+  PASS 左手套附魔不能附到胸甲
+  PASS 吸血测试附魔绑定胸甲触发效果
+  PASS 胸甲可以附吸血效果
+RESULT: 20 passed, 0 failed
+=== _enchant_slot_ui_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 列表显示左手套属性附魔
+  PASS 列表显示胸甲触发效果
+  PASS 列表显示腰带属性附魔
+  PASS 列表显示靴子触发效果
+  PASS 列表不再显示旧怪物技能名
+  PASS 详情显示部位与类型
+  PASS 目标提示明确左手套
+RESULT: 7 passed, 0 failed

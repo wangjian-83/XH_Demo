@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "near_decision_interval": 0.0,
+  "far_decision_interval": 1.0,
+  "view_hysteresis_cells": 2,
+  "perceive_radius_cells": 8,
+  "modulation": {
+    "anger_speed_bonus": 0.5,
+    "fear_speed_bonus": -0.2,
+    "anger_wander_radius_bonus": 1.0
+  }
+}

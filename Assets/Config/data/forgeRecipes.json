@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "学徒宽斧",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "学徒宽斧": 1
+    },
+    "materials": {
+      "通用零件": 3,
+      "铁矿石": 2
+    },
+    "blueprint": "学徒宽斧·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "name": "学徒战靴",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "学徒战靴": 1
+    },
+    "materials": {
+      "通用零件": 2,
+      "皮革": 2
+    },
+    "blueprint": "学徒战靴·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "name": "学徒皮甲",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "学徒皮甲": 1
+    },
+    "materials": {
+      "通用零件": 3,
+      "皮革": 3
+    },
+    "blueprint": "学徒皮甲·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "name": "熟练工板甲胸",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "熟练工板甲胸": 1
+    },
+    "materials": {
+      "通用零件": 10,
+      "奥术之尘": 10,
+      "隐秘水晶": 5
+    },
+    "blueprint": "熟练工板甲胸·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "name": "学徒圣盾",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "学徒圣盾": 1
+    },
+    "materials": {
+      "通用零件": 4,
+      "铁矿石": 3
+    },
+    "blueprint": "学徒圣盾·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  }
+]

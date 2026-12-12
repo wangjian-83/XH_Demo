@@ -1,0 +1,74 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 任务目标不再使用 JSON 文本框
+  PASS 接取条件不再使用 JSON 文本框
+  PASS 任务奖励不再使用 JSON 文本框
+  PASS 任务目标读取现有两条
+  PASS 旧击杀目标原值保留
+  PASS 旧收集目标原值保留
+  PASS 目标行是可搜索下拉
+  PASS 第二个目标也是可搜索下拉
+  PASS 下拉显示当前物品名称和 id
+  PASS 下拉提示实际存储的 tag
+  PASS 按 id 搜索能定位
+  PASS 按 id 选中后按 tag 保存
+  PASS 按 tag 搜索能定位
+  PASS 按 tag 选中写回
+  PASS 按名称搜索能定位
+  PASS 按名称选中写回
+  PASS 搜不到时不改当前选择
+  PASS 搜不到后仍保留原选择
+  PASS 下拉弹窗有搜索框和完整列表
+  PASS 跳转模式下列表仍然显示全部候选
+  PASS 打开列表时定位到当前物品
+  PASS 输入 81 跳到木材这一行
+  PASS 输入索引后列表没有被筛选
+  PASS ↓ 键在完整列表里调到下一行
+  PASS 回车确认后按 tag 保存
+  PASS id 不存在时跳到最近的 83
+  PASS 状态栏提示已跳到最近行
+  PASS 切换收集类型后目标落到物品表第一项
+  PASS 切换类型不丢数量
+  PASS 可以添加任务目标
+  PASS 数量可以修改
+  PASS 可以删除任务目标
+  PASS 任务目标没有 JSON 文本区
+  PASS 接取条件读取现有行
+  PASS 等级条件不保留目标字段
+  PASS 等级条件自动带数值
+  PASS 声望条件保留可填目标
+  PASS 可以添加接取条件
+  PASS 接取条件没有 JSON 文本区
+  PASS 任务奖励读取现有两条
+  PASS 物品奖励沿用 id 字段
+  PASS 奖励行有爆率参数，缺省 100%
+  PASS 爆率写回为 0.5
+  PASS 奖励切到物品后带物品 id
+  PASS 奖励切类型不丢数量
+  PASS 奖励切类型不丢爆率
+  PASS 可以添加任务奖励
+  PASS 新奖励默认 100% 爆率
+  PASS 奖励行不再做单条折叠
+  PASS 任务奖励没有 JSON 文本区
+  PASS 数据编辑器有任务结构化字段构建器
+  PASS 任务表可选中第一条
+  PASS 面板目标区直接显示两条目标
+  PASS 面板条件区直接显示一条条件
+  PASS 面板奖励区直接显示六条奖励
+  PASS 面板目标行是可搜索下拉
+  PASS 面板下拉显示敌人名称和 id
+  PASS 面板下拉提示存储值
+  PASS 面板奖励行显示 100% 爆率
+  PASS 任务奖励整块有折叠开关
+  PASS 奖励块默认展开并显示条数
+  PASS 点 − 收起整个奖励块
+  PASS 收起后标题显示已折叠条数
+  PASS 折叠不改任务数据
+  PASS 再点 + 摊开整个奖励块
+  PASS 添加奖励后标题条数同步
+  PASS 删除奖励后标题条数同步
+  PASS 奖励行没有单条折叠
+  PASS 面板目标区没有 JSON 文本区
+RESULT: 69 passed, 0 failed

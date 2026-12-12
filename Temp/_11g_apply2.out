@@ -1,0 +1,7 @@
+=== OWN (all keys) ===
+=== EXTRA GD (scoped) ===
+=== DATA (npc ids) ===
+=== PROBES (forced sync, scoped) ===
+   2 tests/_npc_group_probe.gd {'npc_huxiaocui': 2}
+   1 tests/_npc_request_probe.gd {'npc_test_triggers': 1}
+TOTAL replacements: 3 APPLIED

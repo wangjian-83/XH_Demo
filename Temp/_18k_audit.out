@@ -1,0 +1,392 @@
+TOTAL 387
+  dot            61
+  func           1
+  string         303
+  token          22
+AftermathProbe.gd:43 [string] runtime_fire | PROBE runtime_fire no disaster
+AftermathProbe.gd:53 [string] debris_cells | PROBE ended disasters=%d debris_cells=%d
+AftermathProbe.gd:66 [string] after_teleport | PROBE after_teleport explored_debris=%d/%d tokens=%d
+AftermathProbe.gd:66 [string] explored_debris | PROBE after_teleport explored_debris=%d/%d tokens=%d
+AftermathProbe.gd:74 [string] typhoon_aftermath | PROBE saved res://tests/_typhoon_aftermath.png
+AiWorldWindowProbe.gd:102 [string] avg_brain | PROBE WINDOW monsters=%d avg_brain=%.1fus max_brain=%dus (60 ticks)
+AiWorldWindowProbe.gd:102 [string] max_brain | PROBE WINDOW monsters=%d avg_brain=%.1fus max_brain=%dus (60 ticks)
+AiWorldWindowProbe.gd:114 [string] tick_monster_ai | PROBE WINDOW _tick_monster_ai=%dus (弹窗守卫早退，数字无口径)
+AiWorldWindowProbe.gd:116 [string] tick_monster_ai | PROBE WINDOW _tick_monster_ai=%dus (真推一帧)
+AiWorldWindowProbe.gd:134 [string] first_fail | PROBE first_fail:
+AudioRainProbe.gd:118 [string] sfx_count | [RAIN] 雨停 渐隐=%s 已停=%s 退树 sfx_count=%d
+BlockWindowStreamProbe.gd:44 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+ClickWindowPathProbe.gd:242 [token] distance_to | 	return _cellPx.distance_to(_clickPx) < _fromPx.distance_to(_clickPx)
+ClickWindowPathProbe.gd:242 [token] distance_to | 	return _cellPx.distance_to(_clickPx) < _fromPx.distance_to(_clickPx)
+ClickWindowPathProbe.gd:242 [dot] distance_to | 	return _cellPx.distance_to(_clickPx) < _fromPx.distance_to(_clickPx)
+ClickWindowPathProbe.gd:242 [dot] distance_to | 	return _cellPx.distance_to(_clickPx) < _fromPx.distance_to(_clickPx)
+ClickWindowPathProbe.gd:26 [string] click_window | PROBE click_window boot
+ClickWindowPathProbe.gd:90 [string] frame_max |   INFO A frame_max=%.2fms
+ClickWindowPathProbe.gd:109 [string] frame_max |   INFO B frame_max=%.2fms
+ClickWindowPathProbe.gd:129 [string] frame_max |   INFO C frame_max=%.2fms
+ClickWindowPathProbe.gd:148 [string] frame_max |   INFO D frame_max=%.2fms
+CloudAtlasProbe.gd:33 [string] cloud_tex | cloud_tex%d
+CloudAtlasProbe.gd:41 [string] d_variant | cloud%d_variant
+CloudAtlasProbe.gd:52 [string] CLOUDPROBE_DONE | CLOUDPROBE_DONE
+CloudIngameProbe.gd:60 [string] map_root | CLOUDGAME visible=%s size=%s slots=%d events=%s effects=%s targets=%s area=%s map_root=%s
+CloudIngameProbe.gd:67 [string] cloud_atlas | cloud_atlas
+CloudIngameProbe.gd:88 [string] CLOUDGAME_DONE | CLOUDGAME_DONE
+DisasterProbe.gd:73 [string] specs_before | PROBE target=%s hero=%s specs_before=%d
+DisasterProbe.gd:126 [string] debris_cells | PROBE end disasters=%d debris_cells=%d solid=%d
+DisasterProbe.gd:143 [string] debris_tokens | PROBE back debris_tokens=%d
+DisasterProbe.gd:153 [string] remaining_hours | PROBE scheduled=%d remaining_hours=%.2f
+FogClickReproProbe.gd:22 [string] fog_click_repro | PROBE fog_click_repro boot
+FogClickReproProbe.gd:60 [string] HERO_SIZE | HERO_SIZE
+FogClickReproProbe.gd:100 [string] SPAM_LOSES_FOG | SPAM_LOSES_FOG
+FogClickReproProbe.gd:101 [string] NO_DIFF | NO_DIFF
+FogClickReproProbe.gd:106 [string] fog_frames | CASE %s steps=%d bursts=%s fog_frames=%d/%d visited=%d unexplored=%d end=%s
+FogDensityProbe.gd:125 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.3,
+FogDensityProbe.gd:126 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.9,
+FogDensityProbe.gd:131 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.3,
+FogDensityProbe.gd:132 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.9,
+FogDensityProbe.gd:139 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.3,
+FogDensityProbe.gd:140 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.9,
+FogDensityProbe.gd:152 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.9,
+FogDensityProbe.gd:153 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.3,
+FogDensityProbe.gd:167 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.4,
+FogDensityProbe.gd:168 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.6,
+FogDensityProbe.gd:183 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.25,
+FogDensityProbe.gd:184 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.95,
+FogDensityProbe.gd:225 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.7,
+FogDensityProbe.gd:226 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.7,
+FogDensityProbe.gd:277 [dot] FIELD_FOG_DENSITY_MIN | 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.8,
+FogDensityProbe.gd:278 [dot] FIELD_FOG_DENSITY_MAX | 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.8,
+FogDensityProbe.gd:389 [dot] FIELD_FOG | 		_config[ConstDefine.FIELD_FOG] = fogSection
+FogDensityProbe.gd:10 [string] random_map_editor | res://Addons/RandomMapEditor/MapEditorPanel.tscn
+FogDensityProbe.gd:21 [string] WAIT_GATHER | WAIT_GATHER
+FogDensityProbe.gd:21 [string] WAIT_BLOW | WAIT_BLOW
+FogDensityProbe.gd:87 [string] world_events | world_events 里没有 fog 这一段
+FogDensityProbe.gd:242 [string] world_center | world_center
+FogDensityProbe.gd:243 [string] world_radius | world_radius
+FogDensityProbe.gd:244 [string] world_soft | world_soft
+FogDensityProbe.gd:245 [string] origin_screen | origin_screen
+FogDensityProbe.gd:246 [string] world_zoom | world_zoom
+FogDensityProbe.gd:261 [string] origin_screen | origin_screen
+FogDensityProbe.gd:333 [string] clear_runs | PROBE cycle clear_runs=%s gather_runs=%s clear_worst=%.3f gathered_worst=%.3f
+FogDensityProbe.gd:333 [string] gather_runs | PROBE cycle clear_runs=%s gather_runs=%s clear_worst=%.3f gathered_worst=%.3f
+FogDensityProbe.gd:333 [string] clear_worst | PROBE cycle clear_runs=%s gather_runs=%s clear_worst=%.3f gathered_worst=%.3f
+FogDensityProbe.gd:333 [string] gathered_worst | PROBE cycle clear_runs=%s gather_runs=%s clear_worst=%.3f gathered_worst=%.3f
+FogDensityProbe.gd:335 [string] WAIT_GATHER | WAIT_GATHER
+FogDensityProbe.gd:335 [string] WAIT_BLOW | WAIT_BLOW
+FogDensityProbe.gd:351 [string] hour_seconds | PROBE clock hour_seconds=%.2f → 等重聚第一段 %.1f 游戏分 / 等再吹散第一段 %.1f 游戏分
+FogDensityProbe.gd:468 [string] first_fail | PROBE first_fail:
+FogFixProbe.gd:30 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FogFixProbe.gd:32 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FogFixProbe.gd:250 [token] distance_to | 		var _atAnchor := _token.position.distance_to(_expected) <= 0.5
+FogFixProbe.gd:292 [token] begins_with | 		if not str(_token.get_meta("poolKey", "")).begins_with("mountain:"):
+FogFixProbe.gd:294 [token] distance_to | 		if radiusPx < 0.0 or _token.position.distance_to(near) <= radiusPx:
+FogFixProbe.gd:250 [dot] distance_to | 		var _atAnchor := _token.position.distance_to(_expected) <= 0.5
+FogFixProbe.gd:292 [dot] begins_with | 		if not str(_token.get_meta("poolKey", "")).begins_with("mountain:"):
+FogFixProbe.gd:294 [dot] distance_to | 		if radiusPx < 0.0 or _token.position.distance_to(near) <= radiusPx:
+FogFixProbe.gd:30 [string] shadowed_global_identifier | shadowed_global_identifier
+FogFixProbe.gd:32 [string] shadowed_global_identifier | shadowed_global_identifier
+FogFixProbe.gd:62 [string] fog_fix | PROBE fog_fix boot
+FogFixProbe.gd:119 [string] objects_layer | PROBE missing product node (stream/fog/disaster/objects_layer)
+FogFixProbe.gd:132 [string] cover_cells | PROBE REGISTRY objects=%d footprints=%d cover_cells=%d
+FogFixProbe.gd:204 [string] cheb_hero_anchor | PROBE CASE anchor=%s hero=%s cover=%s cheb_hero_anchor=%d reveal_radius=%d
+FogFixProbe.gd:204 [string] reveal_radius | PROBE CASE anchor=%s hero=%s cover=%s cheb_hero_anchor=%d reveal_radius=%d
+FogFixProbe.gd:219 [string] tokens_at_anchor | PROBE BEFORE anchor_explored=%s tokens_at_anchor=%d
+FogFixProbe.gd:251 [string] at_anchor | PROBE TOKEN key=%s visible=%s at_anchor=%s pos=%s
+FogFixProbe.gd:256 [string] cover_explored | PROBE AFTER anchor_explored=%s cover_explored=%s tokens_at_anchor=%d visible=%d streamed_cover=%s
+FogFixProbe.gd:256 [string] tokens_at_anchor | PROBE AFTER anchor_explored=%s cover_explored=%s tokens_at_anchor=%d visible=%d streamed_cover=%s
+FogFixProbe.gd:256 [string] streamed_cover | PROBE AFTER anchor_explored=%s cover_explored=%s tokens_at_anchor=%d visible=%d streamed_cover=%s
+FogFixProbe.gd:258 [string] visible_mountains_at_anchor | PROBE LAYER visible_mountains_at_anchor=%d visible_mountains_total=%d
+FogFixProbe.gd:258 [string] visible_mountains_total | PROBE LAYER visible_mountains_at_anchor=%d visible_mountains_total=%d
+FogFixProbe.gd:269 [string] tokens_at_anchor | PROBE RESTREAM tokens_at_anchor=%d
+FogLifeProbe.gd:9 [dot] MAP_INDEX_PATH | const MAP_INDEX := ConstDefine.MAP_INDEX_PATH
+FogLifeProbe.gd:59 [dot] FIELD_HERO_SPEED | 			_heroSpeed = float(_doc.Tuning().get(ConstDefine.FIELD_HERO_SPEED, 600.0))
+FogLifeProbe.gd:75 [dot] FIELD_FOG | 		ConstDefine.FIELD_FOG: {
+FogLifeProbe.gd:76 [dot] FIELD_FOG_DENSITY_MIN | 			ConstDefine.FIELD_FOG_DENSITY_MIN: 0.8,
+FogLifeProbe.gd:77 [dot] FIELD_FOG_DENSITY_MAX | 			ConstDefine.FIELD_FOG_DENSITY_MAX: 0.8,
+FogLifeProbe.gd:46 [string] hour_seconds | MEASURE mode=%s seed=%s hour_seconds=%.2f
+FogLifeProbe.gd:177 [string] MEASURE_DONE | MEASURE_DONE
+FogMountainProbe.gd:28 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FogMountainProbe.gd:30 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FogMountainProbe.gd:396 [token] begins_with | 		if not str(_token.get_meta("poolKey", "")).begins_with("mountain:"):
+FogMountainProbe.gd:398 [token] distance_to | 		if radiusPx < 0.0 or _token.position.distance_to(near) <= radiusPx:
+FogMountainProbe.gd:396 [dot] begins_with | 		if not str(_token.get_meta("poolKey", "")).begins_with("mountain:"):
+FogMountainProbe.gd:398 [dot] distance_to | 		if radiusPx < 0.0 or _token.position.distance_to(near) <= radiusPx:
+FogMountainProbe.gd:28 [string] shadowed_global_identifier | shadowed_global_identifier
+FogMountainProbe.gd:30 [string] shadowed_global_identifier | shadowed_global_identifier
+FogMountainProbe.gd:64 [string] fog_mountain | PROBE fog_mountain boot
+FogMountainProbe.gd:122 [string] objects_layer | PROBE missing product node (stream/fog/disaster/objects_layer)
+FogMountainProbe.gd:163 [string] multi_footprint_eligible | PROBE scan mountains=%d multi_footprint_eligible=%d
+FogMountainProbe.gd:165 [string] real_map | PROBE mode=real_map
+FogMountainProbe.gd:208 [string] footprint_offsets | PROBE injected anchor=%s variant=big footprint_offsets=%s
+FogMountainProbe.gd:295 [string] cheb_hero_anchor | PROBE CASE anchor=%s hero=%s cover=%s cheb_hero_anchor=%d reveal_radius=%d
+FogMountainProbe.gd:295 [string] reveal_radius | PROBE CASE anchor=%s hero=%s cover=%s cheb_hero_anchor=%d reveal_radius=%d
+FogMountainProbe.gd:299 [string] solid_before_reveal | PROBE GRID footprint=%s cells=%d solid=%d/%d solid_before_reveal=%s
+FogMountainProbe.gd:301 [string] hero_explored | PROBE FOG anchor_explored=%s(before=%s) hero_explored=%s explored_footprint=%d/%d %s
+FogMountainProbe.gd:301 [string] explored_footprint | PROBE FOG anchor_explored=%s(before=%s) hero_explored=%s explored_footprint=%d/%d %s
+FogMountainProbe.gd:304 [string] cover_in_rect | PROBE STREAM anchor_in_rect=%s cover_in_rect=%s spec_at_anchor=%s spec_at_cover=%s
+FogMountainProbe.gd:304 [string] spec_at_anchor | PROBE STREAM anchor_in_rect=%s cover_in_rect=%s spec_at_anchor=%s spec_at_cover=%s
+FogMountainProbe.gd:304 [string] spec_at_cover | PROBE STREAM anchor_in_rect=%s cover_in_rect=%s spec_at_anchor=%s spec_at_cover=%s
+FogMountainProbe.gd:306 [string] cell_tokens_at_anchor | PROBE TOKEN cell_tokens_at_anchor=%d visible=%s visible_layer_mountain_at_anchor=%d visible_layer_total=%d
+FogMountainProbe.gd:306 [string] visible_layer_mountain_at_anchor | PROBE TOKEN cell_tokens_at_anchor=%d visible=%s visible_layer_mountain_at_anchor=%d visible_layer_total=%d
+FogMountainProbe.gd:306 [string] visible_layer_total | PROBE TOKEN cell_tokens_at_anchor=%d visible=%s visible_layer_mountain_at_anchor=%d visible_layer_total=%d
+FogMountainProbe.gd:308 [string] after_stream_cell_tokens | PROBE RESTREAM after_stream_cell_tokens=%d after_stream_visible=%s after_stream_layer=%d
+FogMountainProbe.gd:308 [string] after_stream_visible | PROBE RESTREAM after_stream_cell_tokens=%d after_stream_visible=%s after_stream_layer=%d
+FogMountainProbe.gd:308 [string] after_stream_layer | PROBE RESTREAM after_stream_cell_tokens=%d after_stream_visible=%s after_stream_layer=%d
+FogMountainProbe.gd:310 [string] move_range_cells | PROBE RANGE move_range_cells=%d red_edge_cells=%d red_edge_footprint=%d
+FogMountainProbe.gd:310 [string] red_edge_cells | PROBE RANGE move_range_cells=%d red_edge_cells=%d red_edge_footprint=%d
+FogMountainProbe.gd:310 [string] red_edge_footprint | PROBE RANGE move_range_cells=%d red_edge_cells=%d red_edge_footprint=%d
+FogMountainProbe.gd:317 [string] cell_tokens | PROBE FAIL anchor=%s cell_tokens=%d visible_layer_mountain_at_anchor=%d
+FogMountainProbe.gd:317 [string] visible_layer_mountain_at_anchor | PROBE FAIL anchor=%s cell_tokens=%d visible_layer_mountain_at_anchor=%d
+FogMountainProbe.gd:319 [string] MINIMAL_REPRO | PROBE MINIMAL_REPRO map=%s anchor=%s hero=%s cover=%s footprint=%s explored=%s
+FogMountainProbe.gd:321 [string] MINIMAL_REPRO | PROBE MINIMAL_REPRO replay: fog.clear; _center_on(%s); _on_hero_step(%s)
+FogMountainProbe.gd:321 [string] center_on | PROBE MINIMAL_REPRO replay: fog.clear; _center_on(%s); _on_hero_step(%s)
+FogMountainProbe.gd:321 [string] on_hero_step | PROBE MINIMAL_REPRO replay: fog.clear; _center_on(%s); _on_hero_step(%s)
+FogMountainProbe.gd:323 [string] MINIMAL_REPRO | PROBE MINIMAL_REPRO expect token at anchor=%s (spec lives at anchor only), got none
+FogMovePathProbe.gd:22 [string] fog_move_path | PROBE fog_move_path boot
+FogMovePathProbe.gd:65 [string] move_range | PROBE map=%dx%d seed=%d radius=%d move_range=%d
+FogMovePathProbe.gd:81 [string] path_steps | PROBE start=%s target=%s path_steps=%d
+FogMovePathProbe.gd:92 [string] range_lattice_cells | CASE range_lattice_cells=%d (画在迷雾上方，不吃已探索裁剪)
+FogMovePathProbe.gd:129 [string] range_cells | PROBE pressA 开范围时 range_cells=%d（发起点击前应已收起）
+FogWindProbe.gd:102 [token] strip_edges | 	print("PROBE reveal_shape limit=%.1fpx cells=%d extents %s" % [_limit, _cells.size(), _text.strip_edges()])
+FogWindProbe.gd:371 [token] strip_edges | 	print("PROBE fog_profile 脚下起（格:alpha） %s" % _text.strip_edges())
+FogWindProbe.gd:102 [dot] strip_edges | 	print("PROBE reveal_shape limit=%.1fpx cells=%d extents %s" % [_limit, _cells.size(), _text.strip_edges()])
+FogWindProbe.gd:371 [dot] strip_edges | 	print("PROBE fog_profile 脚下起（格:alpha） %s" % _text.strip_edges())
+FogWindProbe.gd:102 [string] reveal_shape | PROBE reveal_shape limit=%.1fpx cells=%d extents %s
+FogWindProbe.gd:137 [string] wind_tiers | PROBE wind_tiers light=%s moderate=%s
+FogWindProbe.gd:192 [string] after_snow_then_wind | PROBE after_snow_then_wind kinds=%s
+FogWindProbe.gd:202 [string] wind_tier_switch | PROBE wind_tier_switch kinds=%s
+FogWindProbe.gd:212 [string] runtime_snow_plus_wind | PROBE runtime_snow_plus_wind kinds=%s
+FogWindProbe.gd:288 [string] frames_in_fog | PROBE fog frames=%d elapsed=%.2fs frames_in_fog=%d max_reveal_lag=%d frames min_front=%.0fpx
+FogWindProbe.gd:288 [string] max_reveal_lag | PROBE fog frames=%d elapsed=%.2fs frames_in_fog=%d max_reveal_lag=%d frames min_front=%.0fpx
+FogWindProbe.gd:288 [string] min_front | PROBE fog frames=%d elapsed=%.2fs frames_in_fog=%d max_reveal_lag=%d frames min_front=%.0fpx
+FogWindProbe.gd:371 [string] fog_profile | PROBE fog_profile 脚下起（格:alpha） %s
+FogWindProbe.gd:424 [string] HERO_SIZE | HERO_SIZE
+FogWindProbe.gd:452 [string] body_fog | PROBE body_fog frames=%d head=%.2f feet=%.2f sides=%.2f
+FogWindProbe.gd:473 [string] HERO_SIZE | HERO_SIZE
+FogWindProbe.gd:536 [string] first_fail | PROBE first_fail:
+HoverFogProbe.gd:16 [string] HOVER_PROBE | HOVER_PROBE boot fail
+HoverFogProbe.gd:29 [string] HOVER_PROBE | HOVER_PROBE load timeout
+HoverFogProbe.gd:42 [string] HOVER_PROBE | HOVER_PROBE no inn
+HoverFogProbe.gd:52 [string] HOVER_PROBE | HOVER_PROBE hover=%s
+HoverFogProbe.gd:53 [string] hover_on | res://tests/_hover_on.png
+HoverFogProbe.gd:56 [string] hover_off | res://tests/_hover_off.png
+HoverFogProbe.gd:67 [string] HOVER_PROBE | HOVER_PROBE stick press=%s tiny=%s drag=%s
+HoverFogProbe.gd:73 [string] weather_fog | res://tests/_weather_fog.png
+HoverFogProbe.gd:74 [string] HOVER_PROBE | HOVER_PROBE done
+MonsterBlockWindowProbe.gd:28 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MusicRegionProbe.gd:34 [dot] AUDIO_ZONE_WORLD | 	AudioMgr.EnterZone(ConstDefine.AUDIO_ZONE_WORLD)
+MusicRegionProbe.gd:37 [dot] MUSIC_WORLD_DEFAULT | 	_layer.Setup(ConstDefine.MUSIC_WORLD_DEFAULT)
+MusicRegionProbe.gd:44 [dot] MUSIC_WORLD_DEFAULT | 	Check(_layer.CurrentTrack() == ConstDefine.MUSIC_WORLD_DEFAULT,
+MusicRegionProbe.gd:46 [dot] MUSIC_WORLD_DEFAULT | 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_WORLD_DEFAULT, "默认曲已实际开播")
+MusicRegionProbe.gd:57 [dot] MUSIC_WORLD_DEFAULT | 	Check(_layer.CurrentTrack() == ConstDefine.MUSIC_WORLD_DEFAULT, "出界 3 格（超迟滞）回默认曲")
+MusicRegionProbe.gd:72 [dot] MUSIC_WORLD_DEFAULT | 	Check(_layer.CurrentTrack() == ConstDefine.MUSIC_WORLD_DEFAULT, "走出外圈 → 回默认曲")
+MusicRegionProbe.gd:11 [string] probe_region_a | probe_region_a.mp3
+MusicRegionProbe.gd:12 [string] probe_region_b | probe_region_b.mp3
+MusicRegionProbe.gd:30 [string] bgm_daoshu | res://Assets/Resources/Audio/bgm_daoshu.mp3
+MusicRegionProbe.gd:91 [string] MUSIC_REGION_PROBE | MUSIC_REGION_PROBE done pass=%d fail=%d
+QuakeBisectProbe.gd:23 [string] boot_failed | BISECT boot_failed
+QuakeBisectProbe.gd:36 [string] load_failed | BISECT load_failed
+QuakeBisectProbe.gd:71 [string] cost_ms | BISECT r=%d 形状 cells=%d cost_ms=%.2f
+QuakeBisectProbe.gd:74 [string] cost_ms | BISECT r=%d 通道 cells=%d cost_ms=%.2f
+QuakeBisectProbe.gd:81 [string] cost_ms | BISECT r=%d 网格封格 x%d cost_ms=%.2f
+QuakeBisectProbe.gd:84 [string] cost_ms | BISECT r=%d 换地表 cost_ms=%.2f
+QuakeBisectProbe.gd:87 [string] cost_ms | BISECT r=%d 清障 cost_ms=%.2f
+QuakeBisectProbe.gd:90 [string] cost_ms | BISECT r=%d 塌楼 cost_ms=%.2f
+QuakeBisectProbe.gd:93 [string] cost_ms | BISECT r=%d 撒碎石 cost_ms=%.2f
+QuakeBisectProbe.gd:96 [string] cost_ms | BISECT r=%d 兜底出口(全图BFS) cost_ms=%.2f
+QuakeBisectProbe.gd:99 [string] cost_ms | BISECT r=%d 重建小地图底图 cost_ms=%.2f
+QuakeBisectProbe.gd:102 [string] cost_ms | BISECT r=%d 刷新小地图 cost_ms=%.2f
+QuakeBisectProbe.gd:105 [string] cost_ms | BISECT r=%d 格信息 cost_ms=%.2f
+QuakeCostProbe.gd:24 [string] boot_failed | QUAKE boot_failed
+QuakeCostProbe.gd:37 [string] load_failed | QUAKE load_failed
+QuakeCostProbe.gd:58 [string] cost_ms | QUAKE kind=%s center=%s cost_ms=%.2f
+QuakeFrameProbe.gd:26 [string] boot_failed | QFRAME boot_failed
+QuakeFrameProbe.gd:40 [string] load_failed | QFRAME load_failed
+QuakeFrameProbe.gd:60 [string] quake_in_process | QFRAME quake_in_process cost_ms=%.2f
+QuakeFrameProbe.gd:60 [string] cost_ms | QFRAME quake_in_process cost_ms=%.2f
+RainWindProbe.gd:26 [string] rain_wind_0 | user://rain_wind_0.png
+RainWindProbe.gd:31 [string] rain_wind_1 | user://rain_wind_1.png
+RainWindProbe.gd:37 [string] RAINPROBE_DONE | RAINPROBE_DONE
+RainWindProbe.gd:61 [string] fall_speed | fall_speed
+RainWindProbe.gd:64 [string] wind_dir | wind_dir
+RainWindProbe.gd:65 [string] rect_px | rect_px
+RainWindProbe.gd:66 [string] area_on | area_on
+RainWindProbe.gd:67 [string] area_radius | area_radius
+RainWindProbe.gd:68 [string] map_screen_origin | map_screen_origin
+RainWindProbe.gd:69 [string] explored_map | explored_map
+RainWindProbe.gd:70 [string] prop_mask | prop_mask
+SnowIngameProbe.gd:25 [string] snow_ingame_slot | user://saves/snow_ingame_slot.json
+SnowIngameProbe.gd:69 [string] wind_time | SNOWP ramp d(wind_time)/dt=%.2f/s（应≈当前 wind）
+SnowIngameProbe.gd:74 [string] wind_time | SNOWP steady d(wind_time)/dt=%.2f/s（wind=1.5 时应≈1.5，风程不再借 TIME 放大）
+SnowIngameProbe.gd:75 [string] map_root | SNOWP snow origin=%s map_root=%s
+SnowIngameProbe.gd:76 [string] map_screen_origin | map_screen_origin
+SnowIngameProbe.gd:81 [string] snow_ingame_steady | user://snow_ingame_steady.png
+SnowIngameProbe.gd:82 [string] SNOWP_DONE | SNOWP_DONE
+SnowIngameProbe.gd:146 [string] wind_time | wind_time
+SnowIngameProbe.gd:149 [string] wind_time | wind_time
+SnowIngameProbe.gd:152 [string] wind_time | SNOWP WARN wind_time 回退了：%.3f -> %.3f
+SnowIngameProbe.gd:157 [string] snow_vis | SNOWP %s snow_vis=%s area=%s wind=%.3f wind_time=%.3f
+SnowIngameProbe.gd:157 [string] wind_time | SNOWP %s snow_vis=%s area=%s wind=%.3f wind_time=%.3f
+SnowIngameProbe.gd:158 [string] area_on | area_on
+SnowIngameProbe.gd:160 [string] wind_time | wind_time
+SnowWindProbe.gd:50 [string] drift_x | PROBE %s drift_x  %.0f -> %.0f px/s (须大于0、且仍慢于下坠)
+SnowWindProbe.gd:53 [string] fall_y | PROBE %s fall_y   %.0f -> %.0f px/s (须不变)
+SnowWindProbe.gd:66 [string] wind_time | wind_time
+SnowWindProbe.gd:67 [string] map_screen_origin | map_screen_origin
+SnowWindProbe.gd:70 [string] map_screen_origin | map_screen_origin
+SnowWindProbe.gd:85 [string] snow_wind | user://snow_wind_%d.png
+SnowWindProbe.gd:92 [string] wind_time | wind_time
+SnowWindProbe.gd:103 [string] wind_time | wind_time
+SnowWindProbe.gd:145 [string] area_on | area_on
+SnowWindProbe.gd:146 [string] area_radius | area_radius
+SnowWindProbe.gd:147 [string] rect_px | rect_px
+SnowWindProbe.gd:148 [string] wind_dir | wind_dir
+SnowWindRampProbe.gd:44 [string] RAMP_DONE | RAMP_DONE
+SnowWindRampProbe.gd:50 [string] wind_time | wind_time
+SnowWindRampProbe.gd:67 [string] wind_time | wind_time
+SnowWindRampProbe.gd:81 [string] wind_time | wind_time
+SnowWindRampProbe.gd:92 [string] wind_time | wind_time
+SnowWindRampProbe.gd:119 [string] area_on | area_on
+SnowWindRampProbe.gd:120 [string] area_radius | area_radius
+SnowWindRampProbe.gd:121 [string] rect_px | rect_px
+SnowWindRampProbe.gd:122 [string] wind_dir | wind_dir
+ThunderProbe.gd:510 [token] distance_to | 	var _centerOk := _flashCenter is Vector2 and (_flashCenter as Vector2).distance_to(_wantCenter) < 0.5
+ThunderProbe.gd:575 [token] distance_to | 			str(_hitCenter.distance_to(_circleCenter) <= _circleRadius),
+ThunderProbe.gd:577 [token] distance_to | 		Check(_hitCenter.distance_to(_circleCenter) <= _circleRadius,
+ThunderProbe.gd:749 [token] distance_to | 		if WORLD_LOGIC.CellCenter(_rawCell, _h, _tile).distance_to(_wetCenter) \
+ThunderProbe.gd:790 [token] distance_to | 			if _px.distance_to(_nearCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:792 [token] distance_to | 			elif _px.distance_to(_farCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:811 [token] distance_to | 			and (_maskCenter as Vector2).distance_to(_wantMaskCenter) < 0.5
+ThunderProbe.gd:376 [dot] SCORCHED_TINT | 		if absf(_mod.r - DISASTER_LAYER.SCORCHED_TINT.r) > 0.01 \
+ThunderProbe.gd:377 [dot] SCORCHED_TINT | 				or absf(_mod.g - DISASTER_LAYER.SCORCHED_TINT.g) > 0.01 \
+ThunderProbe.gd:378 [dot] SCORCHED_TINT | 				or absf(_mod.b - DISASTER_LAYER.SCORCHED_TINT.b) > 0.01:
+ThunderProbe.gd:396 [dot] SCORCHED_TINT | 			if absf(_mod.r - DISASTER_LAYER.SCORCHED_TINT.r) > 0.01 \
+ThunderProbe.gd:397 [dot] SCORCHED_TINT | 					or absf(_mod.g - DISASTER_LAYER.SCORCHED_TINT.g) > 0.01 \
+ThunderProbe.gd:398 [dot] SCORCHED_TINT | 					or absf(_mod.b - DISASTER_LAYER.SCORCHED_TINT.b) > 0.01:
+ThunderProbe.gd:416 [dot] CELL_DIAGONAL | 	var _circleRadius := 60.0 * WEATHER_LAYER.CELL_DIAGONAL
+ThunderProbe.gd:506 [dot] CELL_DIAGONAL | 	var _wantRadius := 60.0 * WEATHER_LAYER.CELL_DIAGONAL * _zoom
+ThunderProbe.gd:510 [dot] distance_to | 	var _centerOk := _flashCenter is Vector2 and (_flashCenter as Vector2).distance_to(_wantCenter) < 0.5
+ThunderProbe.gd:575 [dot] distance_to | 			str(_hitCenter.distance_to(_circleCenter) <= _circleRadius),
+ThunderProbe.gd:577 [dot] distance_to | 		Check(_hitCenter.distance_to(_circleCenter) <= _circleRadius,
+ThunderProbe.gd:749 [dot] distance_to | 		if WORLD_LOGIC.CellCenter(_rawCell, _h, _tile).distance_to(_wetCenter) \
+ThunderProbe.gd:750 [dot] CELL_DIAGONAL | 				> 60.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:790 [dot] distance_to | 			if _px.distance_to(_nearCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:790 [dot] CELL_DIAGONAL | 			if _px.distance_to(_nearCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:792 [dot] distance_to | 			elif _px.distance_to(_farCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:792 [dot] CELL_DIAGONAL | 			elif _px.distance_to(_farCenter) <= 40.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
+ThunderProbe.gd:809 [dot] CELL_DIAGONAL | 	var _wantMaskRadius := 40.0 * WEATHER_LAYER.CELL_DIAGONAL * _zoom
+ThunderProbe.gd:811 [dot] distance_to | 			and (_maskCenter as Vector2).distance_to(_wantMaskCenter) < 0.5
+ThunderProbe.gd:176 [string] map_empty | FAIL map_empty
+ThunderProbe.gd:182 [string] DISASTER_LAYER | DISASTER_LAYER
+ThunderProbe.gd:183 [string] WEATHER_LAYER | WEATHER_LAYER
+ThunderProbe.gd:226 [string] no_land_cell | FAIL no_land_cell visible=%s
+ThunderProbe.gd:235 [string] type_image_null | FAIL type_image_null
+ThunderProbe.gd:243 [string] terrain_before | PROBE target=%s terrain_before=%d pixel_before=%s tokens=%d visible=%s
+ThunderProbe.gd:243 [string] pixel_before | PROBE target=%s terrain_before=%d pixel_before=%s tokens=%d visible=%s
+ThunderProbe.gd:266 [string] scorched_cells | PROBE after terrain=%d pixel=%s scorched_cells=%d has_target=%s newly_solid=%d
+ThunderProbe.gd:266 [string] has_target | PROBE after terrain=%d pixel=%s scorched_cells=%d has_target=%s newly_solid=%d
+ThunderProbe.gd:266 [string] newly_solid | PROBE after terrain=%d pixel=%s scorched_cells=%d has_target=%s newly_solid=%d
+ThunderProbe.gd:272 [string] scorched_cells | scorched_cells=%d
+ThunderProbe.gd:275 [string] expected_r | after=%s expected_r=%.4f
+ThunderProbe.gd:285 [string] type_texture_pixel | INFO type_texture_pixel=%s
+ThunderProbe.gd:287 [string] type_texture_pixel | SKIP type_texture_pixel: 贴图回读为空（headless）
+ThunderProbe.gd:289 [string] type_texture | type_texture is null
+ThunderProbe.gd:301 [string] base_map | base_map
+ThunderProbe.gd:310 [string] minimap_pixel | minimap_pixel=%s expected=%s
+ThunderProbe.gd:312 [string] minimap_ruin_color | SKIP minimap_ruin_color: 贴图回读为空（headless）
+ThunderProbe.gd:314 [string] mini_texture | mini_texture.material/base_map is null
+ThunderProbe.gd:314 [string] base_map | mini_texture.material/base_map is null
+ThunderProbe.gd:322 [string] tex_ruin | tex_ruin
+ThunderProbe.gd:323 [string] tex_ruin | tex_ruin=%s
+ThunderProbe.gd:327 [string] tex_ruin | tex_ruin
+ThunderProbe.gd:328 [string] tex_ruin | t==10/tex_ruin missing
+ThunderProbe.gd:363 [string] volcano_lava_solid | SKIP volcano_lava_solid: 视野里找不到离英雄 7 格外的陆地格
+ThunderProbe.gd:384 [string] still_has_tokens | still_has_tokens=%s
+ThunderProbe.gd:402 [string] darken_live | SKIP darken_live/darken_reentry: target has no token (idle cell)
+ThunderProbe.gd:402 [string] darken_reentry | SKIP darken_live/darken_reentry: target has no token (idle cell)
+ThunderProbe.gd:442 [string] area_on | area_on
+ThunderProbe.gd:451 [string] rain_kind | rain_kind=%s
+ThunderProbe.gd:455 [string] area_on | area_on=%.3f expected 0
+ThunderProbe.gd:457 [string] bolt_timer | bolt_timer=%.2f expected=0
+ThunderProbe.gd:462 [string] world_event | world_event=%s expected empty
+ThunderProbe.gd:483 [string] area_on | area_on
+ThunderProbe.gd:496 [string] flash_only | PROBE flash_only visible=%s area=%.3f kind=%s strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s scorched=%d->%d
+ThunderProbe.gd:496 [string] strike_time | PROBE flash_only visible=%s area=%.3f kind=%s strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s scorched=%d->%d
+ThunderProbe.gd:496 [string] bolt_x | PROBE flash_only visible=%s area=%.3f kind=%s strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s scorched=%d->%d
+ThunderProbe.gd:501 [string] rain_kind | rain_kind=%s expected=%s
+ThunderProbe.gd:503 [string] area_on | area_on=%.3f expected 1
+ThunderProbe.gd:509 [string] area_center | area_center
+ThunderProbe.gd:511 [string] area_radius | area_radius
+ThunderProbe.gd:514 [string] area_radius | area_radius
+ThunderProbe.gd:523 [string] world_event | world_event=%s expected empty
+ThunderProbe.gd:526 [string] strike_time | strike_time=%.3f expected >=0（闪电是屏幕闪烁，不依赖雷）
+ThunderProbe.gd:528 [string] bolt_cell | bolt_cell=%s 应为空（只闪不劈不选落点）
+ThunderProbe.gd:530 [string] bolt_x | bolt_x=%.3f 应为 -1（闪电不许画白光，白光是落雷）
+ThunderProbe.gd:532 [string] bolt_x | 镜头移动后 bolt_x=%.3f 仍应为 -1
+ThunderProbe.gd:554 [string] rain_strike | PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strike_time=%.3f bolt_x=%.4f
+ThunderProbe.gd:554 [string] bolt_cell | PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strike_time=%.3f bolt_x=%.4f
+ThunderProbe.gd:554 [string] strike_time | PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strike_time=%.3f bolt_x=%.4f
+ThunderProbe.gd:554 [string] bolt_x | PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strike_time=%.3f bolt_x=%.4f
+ThunderProbe.gd:561 [string] strike_time | strike_time=%.3f expected>=0 (闪与劈必须同一次事件)
+ThunderProbe.gd:563 [string] bolt_cell | strike=%s bolt_cell=%s (白光必须画在落灾那一格)
+ThunderProbe.gd:567 [string] world_event | world_event=%s expected [thunder]
+ThunderProbe.gd:573 [string] in_view | PROBE hit=%s in_view=%s in_circle=%s terrain=%d scorched=%s
+ThunderProbe.gd:573 [string] in_circle | PROBE hit=%s in_view=%s in_circle=%s terrain=%d scorched=%s
+ThunderProbe.gd:588 [string] off_view | PROBE pool off_view=%d/40 patches=%d visible=%s
+ThunderProbe.gd:591 [string] off_view | patches=%d off_view=%d（名单应只有一片，且连抽要出屏外的格）
+ThunderProbe.gd:607 [string] bolt_x | bolt_x=%.5f expected=%.5f
+ThunderProbe.gd:616 [string] bolt_x | 镜头平移后 bolt_x=%.5f，应随落点平移 %.5f
+ThunderProbe.gd:618 [string] strike_bolt_x | SKIP strike_bolt_x: rect width=0
+ThunderProbe.gd:620 [string] strike_in_circle | SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_bolt_x: 没等到落雷
+ThunderProbe.gd:620 [string] strike_pool_not_view_bound | SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_bolt_x: 没等到落雷
+ThunderProbe.gd:620 [string] strike_lands_disaster | SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_bolt_x: 没等到落雷
+ThunderProbe.gd:620 [string] strike_bolt_x | SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_bolt_x: 没等到落雷
+ThunderProbe.gd:635 [string] chance_zero | PROBE chance_zero strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s reported=%s
+ThunderProbe.gd:635 [string] strike_time | PROBE chance_zero strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s reported=%s
+ThunderProbe.gd:635 [string] bolt_x | PROBE chance_zero strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s reported=%s
+ThunderProbe.gd:640 [string] strike_time | strike_time=%.3f expected>=0 (闪不依赖雷)
+ThunderProbe.gd:642 [string] bolt_x | bolt_x=%.3f cell=%s 应为空（没摇中就不许画白光）
+ThunderProbe.gd:644 [string] world_event | world_event=%s expected empty
+ThunderProbe.gd:655 [string] chance_rate | PROBE chance_rate events=%d strikes=%d rate=%.3f expected=[%.2f,%.2f]
+ThunderProbe.gd:688 [string] area_on | area_on
+ThunderProbe.gd:695 [string] rain_off | PROBE rain_off visible=%s area=%.3f timer=%.2f strikes+=%d scorched=%d->%d
+ThunderProbe.gd:701 [string] area_on | area_on=%.3f expected 0
+ThunderProbe.gd:702 [string] bolt_timer | bolt_timer=%.2f expected=0
+ThunderProbe.gd:726 [string] area_on | area_on
+ThunderProbe.gd:735 [string] bolt_timer | bolt_timer=%.2f expected=0
+ThunderProbe.gd:737 [string] world_event | world_event=%s expected empty
+ThunderProbe.gd:753 [string] area_on | area_on
+ThunderProbe.gd:796 [string] two_patches | PROBE two_patches events=%d near=%d far=%d stray=%d multi=%d reported=%d
+ThunderProbe.gd:805 [string] world_event | world_event=%d expected %d（一次闪电只报一条）
+ThunderProbe.gd:807 [string] area_center | area_center
+ThunderProbe.gd:812 [string] area_radius | area_radius
+ThunderProbe.gd:816 [string] area_radius | area_radius
+ThunderProbe.gd:825 [string] area_on | area_on
+ThunderProbe.gd:827 [string] thunder_without_lightning | PROBE thunder_without_lightning strikes=%d area=%.3f timer=%.2f
+ThunderProbe.gd:866 [string] light_rain | PROBE periods=%d thunder=%d light_rain=%d
+ThunderProbe.gd:871 [string] light_rain | light_rain periods=%d
+ThunderProbe.gd:893 [string] active_weather | thunder still in active_weather
+ThunderStunProbe.gd:13 [dot] SCORCHED_TINT | const STUN_TINT := DISASTER_LAYER.SCORCHED_TINT
+ThunderStunProbe.gd:56 [string] clock_not_live | FAIL clock_not_live
+ThunderStunProbe.gd:62 [string] hero_missing | FAIL hero_missing
+ThunderStunProbe.gd:102 [string] monster_stunned | SKIP monster_stunned: 地图没有怪
+ThunderStunProbe.gd:114 [string] clock_wait | PROBE clock_wait until=%d now=%d elapsed_ms=%d stun=%s tint=%s
+ThunderStunProbe.gd:114 [string] elapsed_ms | PROBE clock_wait until=%d now=%d elapsed_ms=%d stun=%s tint=%s
+TrackWindowProbe.gd:7 [func] _initialize | func _initialize() -> void:
+TrackWindowProbe.gd:11 [string] random_map_editor | res://Addons/RandomMapEditor/BirdTrackWindow.gd
+WindowSearchProbe.gd:276 [token] distance_to | 	return _cellPx.distance_to(_clickPx) < _heroPx.distance_to(_clickPx)
+WindowSearchProbe.gd:276 [token] distance_to | 	return _cellPx.distance_to(_clickPx) < _heroPx.distance_to(_clickPx)
+WindowSearchProbe.gd:276 [dot] distance_to | 	return _cellPx.distance_to(_clickPx) < _heroPx.distance_to(_clickPx)
+WindowSearchProbe.gd:276 [dot] distance_to | 	return _cellPx.distance_to(_clickPx) < _heroPx.distance_to(_clickPx)
+WindowSearchProbe.gd:202 [string] max_slice |   PERF 41x41 total=%.1fms slices=%d max_slice=%.2fms expanded=%d visited=%d
+WindFogProbe.gd:12 [string] wind_fog_probe_slot | user://saves/wind_fog_probe_slot.json
+WindFogProbe.gd:47 [string] wind_on | WFP wind_on  density = %.3f
+WindFogProbe.gd:52 [string] wind_off | WFP wind_off density = %.3f
+WindFogProbe.gd:63 [string] WFP_DONE | WFP_DONE
+WindProbe.gd:21 [string] wind_time | wind_time
+WindProbe.gd:47 [string] wind_rain_a | res://tests/_wind_rain_a.png
+WindProbe.gd:49 [string] wind_rain_b | res://tests/_wind_rain_b.png
+WindProbe.gd:55 [string] wind_snow_a | res://tests/_wind_snow_a.png
+WindProbe.gd:58 [string] wind_snow_b | res://tests/_wind_snow_b.png
+WindProbe.gd:61 [string] wind_snow_c | res://tests/_wind_snow_c.png
+WindProbe.gd:63 [string] WINDPROBE_DONE | WINDPROBE_DONE
+WindProbe.gd:79 [string] WINDPROBE_SAVE | WINDPROBE_SAVE

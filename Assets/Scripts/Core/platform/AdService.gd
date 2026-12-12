@@ -1,0 +1,331 @@
+# 广告服务 , 负责发奖闸门、重试、超时与存档刷新 .
+extends Node
+
+# 发奖成功通知 .
+signal RewardGranted(requestId: String)
+# 广告失败通知 .
+signal AdFailed(kind: String, error: String)
+
+# 缺省最多尝试次数 .
+const DEFAULT_MAX_ATTEMPTS := 3
+# 广告超时秒数 .
+const AD_TIMEOUT_SECONDS := 60.0
+# 发奖去重表上限 .
+const MAX_GRANTED := 256
+
+# 广告后端注册表 .
+const REGISTRY := preload("res://Assets/Scripts/Core/platform/AdBackendRegistry.gd")
+# 底座引用 .
+var kernel: Node = null
+# 平台段配置 .
+var platformConfig: Dictionary = {}
+# 当前广告后端 .
+var backend: Variant = null
+# 当前后端名 .
+var backendKind := "mock"
+# 发奖回调 .
+var rewardHandler: Callable
+# 已发奖请求表 .
+var granted: Dictionary = {}
+# 是否暂停接广告 .
+var paused := false
+# 是否正在展示 .
+var busy := false
+
+
+# 装配广告后端 .
+func Setup(kernelRef: Node, gameConfig: Dictionary) -> void:
+	kernel = kernelRef
+	var _platformValue: Variant = gameConfig.get("platform", {})
+	platformConfig = _platformValue if _platformValue is Dictionary else {}
+	var _backendName := str(platformConfig.get("backend", "")).strip_edges()
+	if _backendName.is_empty():
+		_backendName = "mock"
+	if ReadBool(platformConfig, ["adForceMock"]):
+		_backendName = "mock"
+	backend = REGISTRY.Create(_backendName)
+	if backend != null:
+		backend.Setup(platformConfig)
+		backendKind = _backendName
+
+
+# 按请求 id 发一次奖 , 重复请求不重发 .
+func GrantReward(requestId: String) -> Dictionary:
+	if requestId.is_empty():
+		return {"ok": false, "error": "missingRequestId"}
+	if granted.has(requestId):
+		return {"ok": true, "granted": false, "duplicate": true, "requestId": requestId}
+	if granted.size() >= MAX_GRANTED:
+		granted.erase(granted.keys()[0])
+	granted[requestId] = true
+	if rewardHandler.is_valid():
+		rewardHandler.call(requestId)
+	RewardGranted.emit(requestId)
+	return {"ok": true, "granted": true, "duplicate": false, "requestId": requestId}
+
+
+# 设置发奖回调 .
+func SetRewardHandler(handler: Callable) -> void:
+	rewardHandler = handler
+
+
+# 预加载激励视频 .
+func PreloadRewarded() -> Dictionary:
+	return await Preload("rewarded")
+
+
+# 预加载插屏 .
+func PreloadInterstitial() -> Dictionary:
+	return await Preload("interstitial")
+
+
+# 展示激励视频 .
+func ShowRewarded(requestId: String = "") -> Dictionary:
+	return await ShowAd("rewarded", requestId)
+
+
+# 展示插屏 .
+func ShowInterstitial(requestId: String = "") -> Dictionary:
+	return await ShowAd("interstitial", requestId)
+
+
+# 展示横幅 .
+func ShowBanner() -> Dictionary:
+	var _unit := UnitFor("banner")
+	if _unit.is_empty():
+		return {"ok": false, "kind": "banner", "error": "missingAdUnit"}
+	if paused:
+		return {"ok": false, "kind": "banner", "error": "adPaused"}
+	if backend == null:
+		return {"ok": false, "kind": "banner", "error": "adBackendUnavailable"}
+	FlushSave()
+	var _result: Dictionary = backend.ShowBanner(_unit)
+	FlushSave()
+	_result["kind"] = "banner"
+	_result["mode"] = "native" if IsNative() else "mock"
+	return _result
+
+
+# 隐藏横幅 .
+func HideBanner() -> void:
+	if backend != null:
+		backend.HideBanner()
+
+
+# 暂停接广告 .
+func Pause() -> void:
+	paused = true
+
+
+# 恢复接广告 .
+func Resume() -> void:
+	paused = false
+
+
+# 当前是否暂停 .
+func IsPaused() -> bool:
+	return paused
+
+
+# 当前是否正在展示 .
+func IsBusy() -> bool:
+	return busy
+
+
+# 测试口：只对模拟后端生效 .
+func SetMockResponses(entries: Array) -> void:
+	if backendKind == "mock" and backend != null:
+		backend.set("Responses", entries.duplicate())
+
+
+# 展示广告主流程：重试、超时、发奖 .
+func ShowAd(kind: String, requestId: String) -> Dictionary:
+	var _unit := UnitFor(kind)
+	if _unit.is_empty():
+		return {"ok": false, "kind": kind, "error": "missingAdUnit", "requestId": requestId}
+	if paused:
+		return {"ok": false, "kind": kind, "error": "adPaused", "requestId": requestId}
+	if busy:
+		return {"ok": false, "kind": kind, "error": "adBusy", "requestId": requestId}
+	if backend == null:
+		return {"ok": false, "kind": kind, "error": "adBackendUnavailable", "requestId": requestId}
+	# 后端在本机不可用时直接报错 , 不让调用方空等 .
+	if backend.has_method("IsAvailable") and not bool(backend.call("IsAvailable")):
+		return {"ok": false, "kind": kind, "error": "adBackendUnavailable", "requestId": requestId}
+	var _rid := requestId if not requestId.is_empty() else MakeRequestId(kind)
+	busy = true
+	FlushSave()
+	var _attempts := 0
+	var _outcome: Dictionary = {"ok": false, "error": "notStarted"}
+	while _attempts < DEFAULT_MAX_ATTEMPTS:
+		_attempts += 1
+		_outcome = await ShowOnce(kind, _unit)
+		if bool(_outcome.get("ok", false)):
+			break
+		# 环境与配置类错误重试也不会变好 .
+		if IsTerminalError(str(_outcome.get("error", ""))):
+			break
+	busy = false
+	var _result := {
+		"ok": bool(_outcome.get("ok", false)),
+		"kind": kind,
+		"requestId": _rid,
+		"attempts": _attempts,
+		"mode": "native" if IsNative() else "mock",
+		"backend": backendKind,
+	}
+	if not bool(_result.get("ok", false)):
+		_result["error"] = str(_outcome.get("error", "adFailed"))
+		AdFailed.emit(kind, str(_result["error"]))
+		FlushSave()
+		return _result
+	if kind == "rewarded":
+		var _rewarded := bool(_outcome.get("rewarded", false))
+		_result["rewarded"] = _rewarded
+		_result["granted"] = false
+		if _rewarded:
+			var _grant := GrantReward(_rid)
+			_result["granted"] = bool(_grant.get("granted", false))
+			_result["duplicate"] = bool(_grant.get("duplicate", false))
+	else:
+		_result["closed"] = true
+	FlushSave()
+	return _result
+
+
+# 判断错误是否不值得重试 .
+func IsTerminalError(error: String) -> bool:
+	if error.begins_with("missingAdUnit"):
+		return true
+	if error.begins_with("adBackendUnavailable"):
+		return true
+	if error.begins_with("pluginMissing"):
+		return true
+	if error.begins_with("sdkInitFailed"):
+		return true
+	if error.begins_with("appIdEmpty"):
+		return true
+	if error.begins_with("notRewarded"):
+		return true
+	return false
+
+
+# 展示一次并等后端回执 .
+func ShowOnce(kind: String, unit: String) -> Dictionary:
+	var _done := [false]
+	var _box := [{}]
+	var _onShown := func(value: Dictionary) -> void:
+		if _done[0]:
+			return
+		_done[0] = true
+		_box[0] = value.duplicate(true)
+	backend.Shown.connect(_onShown, CONNECT_ONE_SHOT)
+	if kind == "rewarded":
+		backend.ShowRewarded(unit)
+	else:
+		backend.ShowInterstitial(unit)
+	var _waited := 0.0
+	while not _done[0]:
+		await get_tree().process_frame
+		# 引擎挂起恢复时的超大 delta 不能一次打满超时 .
+		_waited += minf(float(get_process_delta_time()), 0.1)
+		if _waited >= AD_TIMEOUT_SECONDS:
+			_done[0] = true
+			_box[0] = {"ok": false, "error": "adTimeout"}
+	if backend.Shown.is_connected(_onShown):
+		backend.Shown.disconnect(_onShown)
+	return _box[0]
+
+
+# 预加载一次并等后端回执 .
+func Preload(kind: String) -> Dictionary:
+	var _unit := UnitFor(kind)
+	if _unit.is_empty():
+		return {"ok": false, "kind": kind, "error": "missingAdUnit"}
+	if paused:
+		return {"ok": false, "kind": kind, "error": "adPaused"}
+	if backend == null:
+		return {"ok": false, "kind": kind, "error": "adBackendUnavailable"}
+	var _done := [false]
+	var _box := [{"ok": true, "loaded": true}]
+	var _onState := func(value: Dictionary) -> void:
+		if _done[0]:
+			return
+		_done[0] = true
+		_box[0] = value.duplicate(true)
+	var _onTimeout := func() -> void:
+		if _done[0]:
+			return
+		_done[0] = true
+		_box[0] = {"ok": false, "error": "adLoadTimeout"}
+	backend.LoadState.connect(_onState, CONNECT_ONE_SHOT)
+	var _timer := get_tree().create_timer(AD_TIMEOUT_SECONDS)
+	_timer.timeout.connect(_onTimeout, CONNECT_ONE_SHOT)
+	if kind == "rewarded":
+		backend.PreloadRewarded(_unit)
+	else:
+		backend.PreloadInterstitial(_unit)
+	while not _done[0]:
+		await get_tree().process_frame
+	if backend.LoadState.is_connected(_onState):
+		backend.LoadState.disconnect(_onState)
+	if _timer.timeout.is_connected(_onTimeout):
+		_timer.timeout.disconnect(_onTimeout)
+	var _state: Dictionary = _box[0]
+	_state["kind"] = kind
+	return _state
+
+
+# 当前后端是否原生 .
+func IsNative() -> bool:
+	return backend != null and bool(backend.call("IsNative"))
+
+
+# 取某类广告的广告位 id .
+func UnitFor(kind: String) -> String:
+	var _unit := ""
+	match kind:
+		"rewarded":
+			_unit = str(platformConfig.get("rewardAdUnitId", ""))
+		"interstitial":
+			_unit = str(platformConfig.get("interstitialAdUnitId", ""))
+		"banner":
+			_unit = str(platformConfig.get("bannerAdUnitId", ""))
+	if _unit.is_empty() and not IsNative() and ReadBool(platformConfig, ["adMockFallback"]):
+		return "mockUnit"
+	return _unit
+
+
+# 展示前后各刷一次存档 .
+func FlushSave() -> void:
+	if kernel == null:
+		return
+	var _saves: Variant = kernel.get("Saves")
+	if _saves is Object and is_instance_valid(_saves) and (_saves as Object).has_method("Flush"):
+		(_saves as Object).call("Flush")
+
+
+# 生成一个请求 id .
+func MakeRequestId(kind: String) -> String:
+	return "%s_%d_%d" % [kind, Time.get_ticks_msec(), randi() % 100000]
+
+
+# 从字典或对象里读布尔 .
+func ReadBool(source: Variant, keys: Array) -> bool:
+	var _value: Variant = ReadValue(source, keys)
+	return false if _value == null else bool(_value)
+
+
+# 从字典或对象里按候选键取值 .
+func ReadValue(source: Variant, keys: Array) -> Variant:
+	if source is Dictionary:
+		for _key in keys:
+			if (source as Dictionary).has(_key):
+				return (source as Dictionary)[_key]
+		return null
+	if source is Object:
+		for _key in keys:
+			var _value: Variant = (source as Object).get(_key)
+			if _value != null:
+				return _value
+	return null

@@ -1,0 +1,432 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/bg/main.webp" id="2_bg"]
+[ext_resource type="Script" path="res://Assets/Scripts/Boot/Login.gd" id="3_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="EditStyle"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13, 0.16, 0.23, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.06, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("3_script")
+
+[node name="BgTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Board" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Center/Board"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 36
+
+[node name="Layout" type="VBoxContainer" parent="Center/Board/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Tabs" type="HBoxContainer" parent="Center/Board/Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TabPassword" type="Button" parent="Center/Board/Margin/Layout/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+toggle_mode = true
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "账号密码"
+
+[node name="TabPhone" type="Button" parent="Center/Board/Margin/Layout/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+toggle_mode = true
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "手机验证码"
+
+[node name="TabDouyin" type="Button" parent="Center/Board/Margin/Layout/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+toggle_mode = true
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "抖音一键"
+
+[node name="PagePassword" type="VBoxContainer" parent="Center/Board/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Fields" type="HBoxContainer" parent="Center/Board/Margin/Layout/PagePassword"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="AccountEdit" type="LineEdit" parent="Center/Board/Margin/Layout/PagePassword/Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "账号"
+alignment = 1
+
+[node name="PasswordEdit" type="LineEdit" parent="Center/Board/Margin/Layout/PagePassword/Fields"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "密码（至少 6 位）"
+secret = true
+alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="Center/Board/Margin/Layout/PagePassword"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LoginBtn" type="Button" parent="Center/Board/Margin/Layout/PagePassword/BtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "登录"
+
+[node name="RegisterBtn" type="Button" parent="Center/Board/Margin/Layout/PagePassword/BtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "注册"
+
+[node name="PagePhone" type="VBoxContainer" parent="Center/Board/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+visible = false
+
+[node name="PhoneRow" type="HBoxContainer" parent="Center/Board/Margin/Layout/PagePhone"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PhoneEdit" type="LineEdit" parent="Center/Board/Margin/Layout/PagePhone/PhoneRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "手机号"
+alignment = 1
+
+[node name="CodeEdit" type="LineEdit" parent="Center/Board/Margin/Layout/PagePhone/PhoneRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "验证码"
+alignment = 1
+
+[node name="PhoneBtnRow" type="HBoxContainer" parent="Center/Board/Margin/Layout/PagePhone"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="SendCodeBtn" type="Button" parent="Center/Board/Margin/Layout/PagePhone/PhoneBtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "获取验证码"
+
+[node name="PhoneLoginBtn" type="Button" parent="Center/Board/Margin/Layout/PagePhone/PhoneBtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "登录"
+
+[node name="PhoneHint" type="Label" parent="Center/Board/Margin/Layout/PagePhone"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "开发环境验证码会直接显示在提示里；首次登录自动创建账号"
+horizontal_alignment = 1
+
+[node name="PageDouyin" type="VBoxContainer" parent="Center/Board/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+visible = false
+
+[node name="DouyinBtn" type="Button" parent="Center/Board/Margin/Layout/PageDouyin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "抖音一键登录"
+
+[node name="DouyinHint" type="Label" parent="Center/Board/Margin/Layout/PageDouyin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "使用抖音账号授权，首次进入自动创建游戏账号"
+horizontal_alignment = 1
+
+[node name="LoginStatus" type="Label" parent="Center/Board/Margin/Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.5, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="RealnameOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="RealnameOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="RealCenter" type="CenterContainer" parent="RealnameOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RealPanel" type="PanelContainer" parent="RealnameOverlay/RealCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="RealMargin" type="MarginContainer" parent="RealnameOverlay/RealCenter/RealPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="RealLayout" type="VBoxContainer" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="RealTitle" type="Label" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "实名认证"
+horizontal_alignment = 1
+
+[node name="RealHint" type="Label" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "根据规定，进入游戏前需完成实名认证。
+信息仅用于实名核验，服务器只保存加密摘要，不保存明文。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="RealNameEdit" type="LineEdit" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "真实姓名"
+alignment = 1
+
+[node name="RealIdEdit" type="LineEdit" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_colors/font_placeholder_color = Color(0.65, 0.62, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("EditStyle")
+placeholder_text = "身份证号（18 位）"
+secret = true
+alignment = 1
+
+[node name="RealSubmit" type="Button" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+text = "提交实名"
+
+[node name="RealStatus" type="Label" parent="RealnameOverlay/RealCenter/RealPanel/RealMargin/RealLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.5, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1

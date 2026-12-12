@@ -1,0 +1,250 @@
+class_name BattleService
+extends RefCounted
+
+## 战斗插座：把队伍/敌人交给 GridBattle，界面逐步驱动行动。
+## 技能表 Assets/Config/data/skills.json，数值规则 Assets/Config/data/combat_rules.json。
+
+signal battle_finished(result: Dictionary)
+
+var _module: Node
+var _data = null
+var _meta = null
+var _ui = null
+var _skills = null
+var runtime: Variant = null
+var _request: Dictionary = {}
+var _active := false
+var _prepared := false
+var _completed := false
+var _result: Dictionary = {}
+
+const RUNTIME_PATH := "res://Assets/Scripts/Battle/core/grid_battle.gd"
+
+
+func setup(module: Node) -> bool:
+	_module = module
+	_data = DataMgr.Instance
+	_meta = MetaMgr.Instance
+	_ui = UIMgr.Instance
+	_skills = module.call("svc", &"skills")
+	return _data != null and _meta != null and _ui != null
+
+
+func is_active() -> bool:
+	return _active
+
+
+func get_runtime() -> Variant:
+	return runtime
+
+
+func get_request() -> Dictionary:
+	return _request
+
+
+func get_title() -> String:
+	return str(_request.get("title", "战斗"))
+
+
+func start_battle(request: Dictionary) -> Dictionary:
+	if _active:
+		return {"ok": false, "error": "battle_busy", "message": "另一场战斗尚未结束"}
+	var runtime_script := load(RUNTIME_PATH)
+	if runtime_script == null:
+		return {"ok": false, "error": "runtime_missing", "message": "战斗链核心未装载"}
+	var enemy_ids: Array = request.get("enemies", [])
+	if enemy_ids.is_empty():
+		return {"ok": false, "error": "no_enemies", "message": "没有敌人"}
+	# 探索 run 队伍优先：request.party 非空时带当前 HP 上场；否则世界上这批人（队长+分离队员）一起上
+	var party: Array = resolve_request_party(request)
+	if party.is_empty():
+		party = _meta.build_world_party()
+	var enemies: Array = []
+	var level := int(request.get("level", 0))
+	for enemy_id in enemy_ids:
+		var unit: Dictionary = _meta.build_enemy(str(enemy_id), level)
+		if not unit.is_empty():
+			enemies.append(unit)
+	if enemies.is_empty():
+		return {"ok": false, "error": "no_enemies", "message": "敌人数据缺失"}
+	var content := {
+		"skills": _skills.all() if _skills != null else _index_table("skills"),
+		"statuses": _index_table("statuses"),
+		"combat_rules": _module.assets().load_json("data/combat_rules.json", {}),
+	}
+	runtime = runtime_script.new()
+	runtime.setup(party, enemies, content, int(request.get("seed", Time.get_ticks_usec())))
+	# 每场可配回合上限（"必须打满 N 回合"的任务战斗）：0/缺省 = 战斗核心默认值。
+	if int(request.get("max_rounds", 0)) > 0:
+		runtime.set_max_rounds(int(request.get("max_rounds", 0)))
+	runtime.set_ai_service(AIMgr.Instance)
+	_request = request.duplicate(true)
+	_active = true
+	_prepared = false
+	_completed = false
+	_result = {}
+	var battle_view = _ui.open_screen(&"battle", {"service": self})
+	if battle_view == null or not is_instance_valid(battle_view) or battle_view.is_queued_for_deletion():
+		_active = false
+		runtime = null
+		_request = {}
+		_prepared = false
+		_completed = false
+		_result = {}
+		push_error("战斗界面打开失败，已取消本次战斗")
+		return {"ok": false, "error": "battle_view_failed", "message": "战斗界面未能打开，请重试"}
+	_module.events().dispatch(Topics.BATTLE_STARTED, _request)
+	var result: Dictionary = await battle_finished
+	return result
+
+
+func prepare_result() -> Dictionary:
+	if _prepared:
+		return _result
+	_prepared = true
+	var core_result: Dictionary = runtime.get_result() if runtime != null else {}
+	var winner := str(core_result.get("winner", "none"))
+	var reason := str(core_result.get("reason", ""))
+	# 统一结局（2026-11-14 定案）：胜利 / 失败 / 超时 三值，超时不算胜利——
+	# 打满回合（reason=timeout）或平局都归"超时"；奖励、世界怪死亡只挂"胜利"。
+	# 触发方（任务/事件）自己声明需要哪种结果，再拿 outcome 去匹配。
+	var outcome := "timeout"
+	if reason != "timeout" and winner == "blue":
+		outcome = "victory"
+	elif reason != "timeout" and winner == "red":
+		outcome = "defeat"
+	var victory := outcome == "victory"
+	var rewards: Array = []
+	var currency_rewards := {}
+	if victory:
+		var loot_key := str(_request.get("loot", "battle_common"))
+		rewards = _data.grant_loot(loot_key, int(_request.get("loot_count", 1)))
+		var gold := 18 + int(_request.get("level", 1)) * 5
+		var dust := 2 if bool(_request.get("is_boss", false)) else 1
+		_data.add_currency("gold", gold)
+		_data.add_currency("enchant_dust", dust)
+		currency_rewards = {"gold": gold, "enchant_dust": dust}
+		_data.add_stat("wins", 1)
+		# 世界遭遇闭环（刷怪定案第 9 步）：带 world_monster_id 的战斗获胜 →
+		# 判世界里那只怪死亡（账本记死+拆件回池，日切补刷到期再回出生格）。
+		_settle_world_monster()
+	_data.add_stat("battles", 1)
+	# 战后蓝方状态快照：只回传数据，战后回血 / 倒地处理由探索服务负责
+	var party_after: Array = build_party_after(runtime.get_state() if runtime != null else {})
+	_result = {
+		"ok": true,
+		"outcome": outcome,
+		"reason": reason,
+		"victory": victory,
+		"winner": winner,
+		"rounds": int(core_result.get("rounds", 0)),
+		"rewards": rewards,
+		"currency_rewards": currency_rewards,
+		"log": core_result.get("log", []),
+		"source": str(_request.get("source", "")),
+		"context": _request.get("context", {}),
+		"title": get_title(),
+		"party_after": party_after,
+		"party_wiped": is_party_wiped(party_after),
+	}
+	_module.events().dispatch(Topics.BATTLE_FINISHED, _result)
+	return _result
+
+
+func complete_battle() -> void:
+	if _completed:
+		return
+	if not _prepared:
+		prepare_result()
+	_completed = true
+	_active = false
+	battle_finished.emit(_result)
+
+
+## 世界怪死亡结算：只在"世界遭遇发起的战斗"里生效（请求带 world_monster_id），
+## 且只在蓝方获胜时由 prepare_result 的胜利分支调用——败退/逃跑怪留在原地。
+## 发 MONSTER_DIED 后由世界账本接手：记死亡天、按 despawn_object 口径拆件回池。
+func _settle_world_monster() -> void:
+	var world_id := str(_request.get("world_monster_id", ""))
+	if world_id.is_empty():
+		return
+	_module.events().dispatch(Topics.MONSTER_DIED, {"id": world_id, "source": "world_battle"})
+
+
+func get_state() -> Dictionary:
+	if runtime == null:
+		return {}
+	return runtime.get_state()
+
+
+## 解析 request.party 作为蓝方队伍：存在且非空时深拷贝，并统一标记 side 为 blue。
+## 返回空数组表示请求未携带有效队伍，调用方应回退 MetaService.build_party()。
+static func resolve_request_party(request: Dictionary) -> Array:
+	var raw: Variant = request.get("party", [])
+	if not (raw is Array):
+		return []
+	var party: Array = []
+	for raw_unit in (raw as Array):
+		if not (raw_unit is Dictionary):
+			continue
+		var unit: Dictionary = (raw_unit as Dictionary).duplicate(true)
+		unit["side"] = "blue"
+		party.append(unit)
+	return party
+
+
+## 从 runtime.get_state() 生成 party_after：过滤蓝方，逐项回传战斗后的血量与成长数据。
+## hp / max_hp 统一为 float；skills / statuses 保留快照里的原始字典（深拷贝，供升级 / 复活使用）。
+static func build_party_after(state: Dictionary) -> Array:
+	var result: Array = []
+	var raw_units: Variant = state.get("units", [])
+	if not (raw_units is Array):
+		return result
+	for raw_unit in (raw_units as Array):
+		if not (raw_unit is Dictionary):
+			continue
+		var unit: Dictionary = raw_unit
+		if str(unit.get("side", "")) != "blue":
+			continue
+		var hp := float(unit.get("hp", 0.0))
+		var max_hp := float(unit.get("max_hp", 0.0))
+		var raw_skills: Variant = unit.get("skills", [])
+		var raw_statuses: Variant = unit.get("statuses", {})
+		var size: Vector2i = unit.get("size", Vector2i(1, 1))
+		result.append({
+			"uid": str(unit.get("uid", "")),
+			"hero_id": str(unit.get("hero_id", "")),
+			"name": str(unit.get("name", "")),
+			"size_w": maxi(1, size.x),
+			"size_h": maxi(1, size.y),
+			"hp": hp,
+			"max_hp": max_hp,
+			"mp": float(unit.get("mp", 0.0)),
+			"max_mp": float(unit.get("max_mp", 0.0)),
+			"rp": float(unit.get("rp", 0.0)),
+			"max_rp": float(unit.get("max_rp", 0.0)),
+			"alive": hp > 0.0,
+			"skills": (raw_skills as Array).duplicate(true) if raw_skills is Array else [],
+			"statuses": (raw_statuses as Dictionary).duplicate(true) if raw_statuses is Dictionary else {},
+		})
+	return result
+
+
+## 所有蓝方单位 hp <= 0 即视为队伍全灭；空数组按全灭处理。
+static func is_party_wiped(party_after: Array) -> bool:
+	for raw_unit in party_after:
+		if raw_unit is Dictionary and float((raw_unit as Dictionary).get("hp", 0.0)) > 0.0:
+			return false
+	return true
+
+
+func _index_table(table_name: String) -> Dictionary:
+	var rows: Array = _data.table(table_name)
+	var index: Dictionary = {}
+	for row in rows:
+		if row is Dictionary:
+			var key := str(row.get("tag", "")).strip_edges()
+			if key.is_empty():
+				key = str(row.get("id", ""))
+			index[key] = row
+	return index

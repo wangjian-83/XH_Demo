@@ -1,0 +1,11 @@
+{
+  "chatEnabled": false,
+  "rankEnabled": false,
+  "mailEnabled": false,
+  "achievementOnline": false,
+  "worldAuthority": "local",
+  "battleAuthority": "local",
+  "economyAuthority": "local",
+  "adRewardCurrency": "feather",
+  "adRewardAmount": 1
+}

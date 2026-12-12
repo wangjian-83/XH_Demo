@@ -1,0 +1,143 @@
+{
+  "Tag": "npcBranchTest",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "村长",
+      "Text": "欢迎来到循环村。想做点什么？",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "1 再聊聊",
+          "NextNodeId": "n2",
+          "TriggerEventId": null
+        },
+        {
+          "Text": "2 领取物资",
+          "NextNodeId": null,
+          "TriggerEventId": "t1"
+        },
+        {
+          "Text": "3 去广场",
+          "NextNodeId": null,
+          "TriggerEventId": "t2"
+        },
+        {
+          "Text": "4 教训白泽",
+          "NextNodeId": null,
+          "TriggerEventId": "t3"
+        },
+        {
+          "Text": "5 接取任务",
+          "NextNodeId": null,
+          "TriggerEventId": "t4"
+        }
+      ],
+      "EditorPos": [
+        120,
+        240
+      ]
+    },
+    "n2": {
+      "Id": "n2",
+      "SpeakerName": "村长",
+      "Text": "村子最近不太平。保重，旅行者。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "告辞",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        120,
+        560
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "Constraints": [],
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "t1": {
+      "Id": "t1",
+      "Type": "reward",
+      "Name": "物资奖励",
+      "Rewards": [
+        {
+          "Type": "gold",
+          "Value": 100
+        },
+        {
+          "Type": "spirit",
+          "Value": 10
+        }
+      ],
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        480,
+        80
+      ]
+    },
+    "t2": {
+      "Id": "t2",
+      "Type": "teleport",
+      "Name": "去广场",
+      "X": 10,
+      "Y": 12,
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        480,
+        240
+      ]
+    },
+    "t3": {
+      "Id": "t3",
+      "Type": "battle",
+      "Name": "教训白泽",
+      "Gold": 0,
+      "Items": [],
+      "Enemies": [
+        "1"
+      ],
+      "Level": 2,
+      "Require": "",
+      "MaxRounds": 0,
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        480,
+        400
+      ]
+    },
+    "t4": {
+      "Id": "t4",
+      "Type": "quest",
+      "Name": "村长的任务",
+      "QuestId": "1",
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        480,
+        560
+      ]
+    }
+  }
+}

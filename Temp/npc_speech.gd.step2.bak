@@ -1,0 +1,333 @@
+extends RefCounted
+
+## NPC 对白层（2026-11-15 定案：行为是行为，对白是对白）。
+##
+## 行为图只决定 ai_state / ai_kind / 情绪值；这个件只读这些“状态”，
+## 从 data/npc_speech.json 里挑符合该 NPC 性格的台词，交给世界头顶气泡显示。
+## 执行器/行为节点一句台词都不写，换台词只改数据，不动 AI 图。
+##
+## 触发口径（全部是状态，不是动作文案）：
+##   1) ai_state（或 ai_kind）变化，且数据 states 里有这个状态 → 说一句；
+##   2) 当前情绪名变化，且数据 emotions 里有这个情绪 → 说一句；
+##   3) 某情绪值比上一拍上涨 ≥ EMOTION_RISE → 说一句（被连续挑逗时每次都有反应）。
+## 每只 NPC 有独立冷却；玩家正在和它对话（ai_paused）时不自动说话，免得盖住对话 UI。
+
+## 同一只 NPC 两次自动对白的最小间隔（秒）。
+const COOLDOWN_SECONDS := 4.2
+## 气泡显示时长（秒）；冷却比它长，气泡不会连着重叠。
+const BUBBLE_SECONDS := 3.2
+## 情绪值上涨超过这个量才算“有反应”（事件冲量通常是 15~30）。
+const EMOTION_RISE := 8.0
+## 对话双方的最大距离（格）：说话方/被搭话方要站在一起、面对面，才算一段交流。
+const CONVERSATION_RANGE := 4.5
+## 这两个状态必须等 `social_partner` 挂上（真正走到对方身边并触发动作）才开口，
+## 避免人还在路上就先喊一句、看着像各说各的。
+const SOCIAL_STATES := ["provoke", "soothe"]
+
+## 状态动作/情绪 → 泡泡边框色调（只影响显示，不影响数据）。
+const STATE_TONES := {
+	"provoke": "angry",
+	"vandalize": "angry",
+	"angry": "angry",
+	"soothe": "calm",
+	"calm": "calm",
+	"night": "calm",
+	"hiding": "fear",
+	"peek": "fear",
+	"fear": "fear",
+}
+
+var _units: Dictionary = {}
+var _data: Dictionary = {}
+var _actor_of: Callable = Callable()
+var _emotion_of: Callable = Callable()
+var _values_of: Callable = Callable()
+var _say: Callable = Callable()
+var _rng := RandomNumberGenerator.new()
+## npc id -> {state, emotion, values, cooldown}
+var _memo: Dictionary = {}
+
+
+func setup(units: Dictionary, data: Dictionary, actor_of: Callable,
+		emotion_of: Callable, values_of: Callable, say: Callable) -> void:
+	_units = units
+	_data = data if data is Dictionary else {}
+	_actor_of = actor_of
+	_emotion_of = emotion_of
+	_values_of = values_of
+	_say = say
+	_rng.randomize()
+	_memo.clear()
+
+
+func clear() -> void:
+	_memo.clear()
+	_units = {}
+	_data = {}
+
+
+func tick(delta: float) -> void:
+	if _data.is_empty() or _units.is_empty():
+		return
+	# 先让“正在挑衅/安抚”的主动说话方处理，再处理对方的反应：
+	# 同一拍进聊天框时，问题句排在回应句前面。
+	for raw_key in _ordered_unit_keys():
+		var id := str(raw_key)
+		var unit: Dictionary = _units[raw_key]
+		# 已经进屋隐藏：不再自动说话（进门时最后那句由气泡层在隐藏瞬间收掉）。
+		if bool(unit.get("hidden", false)):
+			continue
+		# 台词表按 NPC 表 id（obj.variant，如 npc_ai_rogue）查；物件实例 id 只用于泡泡挂点。
+		var obj: Dictionary = unit.get("obj", {})
+		var data_key := str(obj.get("variant", "")).strip_edges()
+		if data_key.is_empty():
+			data_key = id
+		var row: Variant = _data.get(data_key, null)
+		if not (row is Dictionary):
+			# 允许一条 "*" 兜底台词表（不是某个人专用）。
+			row = _data.get("*", null)
+		if not (row is Dictionary):
+			continue
+		var memo: Dictionary = _memo.get(id, {
+			"state": "", "emotion": "", "values": {}, "cooldown": 0.0,
+			"partner": "",
+		})
+		memo["cooldown"] = maxf(float(memo.get("cooldown", 0.0)) - delta, 0.0)
+		var partner_id := str(unit.get("social_partner", ""))
+		var previous_partner := str(memo.get("partner", ""))
+		var partner_changed := partner_id != previous_partner
+		var partner_close := _partner_close(unit, partner_id)
+		var partner_variant := _partner_variant(partner_id)
+		var social_role := str(unit.get("social_role", ""))
+		var listener := social_role == "listener"
+		var speaker_name := str(obj.get("name", id))
+		var target_name := _partner_name(partner_id) if partner_close else ""
+
+		var actor: Dictionary = {}
+		if _actor_of.is_valid():
+			var raw_actor: Variant = _actor_of.call(unit)
+			if raw_actor is Dictionary:
+				actor = raw_actor
+		var emotion := ""
+		if _emotion_of.is_valid() and not actor.is_empty():
+			emotion = str(_emotion_of.call(actor))
+		var previous_emotion := str(memo.get("emotion", ""))
+		# 第一拍不把“初始 calm”当成情绪变化来说；先看行为状态，情绪要有上一拍才对比。
+		var had_emotion := not previous_emotion.is_empty()
+		var values: Dictionary = {}
+		if _values_of.is_valid() and not actor.is_empty():
+			var raw_values: Variant = _values_of.call(actor)
+			if raw_values is Dictionary:
+				values = raw_values
+
+		var state := str(unit.get("ai_state", "")).strip_edges()
+		var kind := str(unit.get("ai_kind", "")).strip_edges()
+		var paused := bool(unit.get("ai_paused", false))
+		# 被搭话方的反应是新的社交线索：即使自己刚说完还在冷却，也要让这次回应出来；
+		# 主动说话方仍受冷却约束，防止刷屏。
+		var listener_cue := listener and partner_changed \
+			and not partner_id.is_empty() and partner_close
+		var can_speak := not paused \
+			and (float(memo["cooldown"]) <= 0.0 or listener_cue)
+		var social_state := SOCIAL_STATES.has(state) or SOCIAL_STATES.has(kind)
+		var spoken := false
+		var state_text := ""
+		if can_speak:
+			# 1) 行为状态变化：states 先认 ai_state，再认 ai_kind。
+			var state_changed := state != str(memo.get("state", "")) \
+				or kind != str(memo.get("kind", ""))
+			if state_changed:
+				state_text = _line_for_target(row, "states", state, partner_variant)
+				if state_text.is_empty():
+					state_text = _line_for_target(row, "states", kind, partner_variant)
+				if state_text.is_empty():
+					state_text = _line_for(row, "states", state)
+				if state_text.is_empty():
+					state_text = _line_for(row, "states", kind)
+				# 挑衅/安抚必须先挂上 social_partner（人已到位），否则先不开口。
+				var can_state_line := not state_text.is_empty() \
+					and (not social_state or (not partner_id.is_empty() and partner_close)) \
+					and not (listener and social_state)
+				if can_state_line:
+					_speak(id, state_text, _tone_of_state(state, kind), speaker_name, target_name)
+					spoken = true
+			# 2) 真正搭上话（social_partner 从无到有）：重算当前状态句（状态可能在搭上话
+			#    之前就已经进入，不能拿旧的空 state_text）；没有状态句再取“对这个人的”情绪句。
+			if not spoken and partner_changed and not partner_id.is_empty() and partner_close:
+				# 被搭话方不拿“主动行为状态”的台词（泼皮被商贩安抚时，不能再说挑衅台词）。
+				var text := ""
+				if not listener or not social_state:
+					text = _line_for_target(row, "states", state, partner_variant)
+					if text.is_empty():
+						text = _line_for_target(row, "states", kind, partner_variant)
+				var tone := _tone_of_state(state, kind)
+				if text.is_empty() and not emotion.is_empty() and emotion != "calm":
+					text = _line_for_target(row, "emotions", emotion, partner_variant)
+					tone = emotion
+				if not text.is_empty():
+					_speak(id, text, tone, speaker_name, target_name)
+					spoken = true
+			# 3) 情绪名变化：例如被安抚后从 angry 回到 calm（第一拍初始 calm 不算变化）。
+			# 社交动作状态（挑衅/安抚）只在“和对方搭上话”时出情绪句：
+			# 环境里涨起来的 fear/angry（怪物、开战感知）不能插进两个人的对话。
+			var emotion_allowed := not social_state \
+				or (not partner_id.is_empty() and partner_close)
+			if not spoken and emotion_allowed and had_emotion \
+					and not emotion.is_empty() and emotion != previous_emotion:
+				var text := _emotion_line(row, emotion, partner_variant, partner_id, partner_close)
+				if not text.is_empty():
+					_speak(id, text, emotion, speaker_name, target_name)
+					spoken = true
+			# 4) 情绪值明显上涨：例如连续被挑逗时，每次 anger +20 都有一句反应。
+			if not spoken and emotion_allowed:
+				var rise_key := _strongest_rise(row, values, memo.get("values", {}))
+				if not rise_key.is_empty():
+					var text := _emotion_line(row, rise_key, partner_variant, partner_id, partner_close)
+					if not text.is_empty():
+						_speak(id, text, rise_key, speaker_name, target_name)
+						spoken = true
+		if spoken:
+			memo["cooldown"] = COOLDOWN_SECONDS
+		memo["state"] = state
+		memo["kind"] = kind
+		memo["emotion"] = emotion
+		memo["values"] = values.duplicate()
+		memo["partner"] = partner_id
+		_memo[id] = memo
+
+
+## 单位处理顺序：主动说话方（social_role=speaker）先，被搭话方其次，其它后。
+## 这样同拍进聊天框时，问题句一定排在回应句前（不能只看 ai_state，被安抚的人可能
+## 还停在 provoke 状态）。
+func _ordered_unit_keys() -> Array:
+	var keys: Array = _units.keys()
+	keys.sort_custom(func(a: Variant, b: Variant) -> bool:
+		return _unit_rank(_units.get(a, {})) < _unit_rank(_units.get(b, {})))
+	return keys
+
+
+func _unit_rank(unit: Dictionary) -> int:
+	var role := str(unit.get("social_role", ""))
+	if role == "speaker":
+		return 0
+	if role == "listener":
+		return 1
+	var social := SOCIAL_STATES.has(str(unit.get("ai_state", ""))) \
+		or SOCIAL_STATES.has(str(unit.get("ai_kind", "")))
+	return 0 if social else 2
+
+
+## 对话对象的 NPC 表 id（obj.variant）；找不到返回空。
+func _partner_variant(partner_id: String) -> String:
+	if partner_id.is_empty():
+		return ""
+	var raw: Variant = _units.get(partner_id, null)
+	if not (raw is Dictionary):
+		return ""
+	var obj: Dictionary = (raw as Dictionary).get("obj", {})
+	return str(obj.get("variant", "")).strip_edges()
+
+
+## 目标专属台词：targets.<对方 npc id>.states/emotions。<key>；没配返回空回退通用表。
+func _line_for_target(row: Dictionary, section: String, key: String, partner_variant: String) -> String:
+	if partner_variant.is_empty() or key.is_empty():
+		return ""
+	var targets: Variant = row.get("targets", null)
+	if not (targets is Dictionary):
+		return ""
+	var target_row: Variant = (targets as Dictionary).get(partner_variant, null)
+	if not (target_row is Dictionary):
+		return ""
+	return _line_for(target_row as Dictionary, section, key)
+
+
+## 情绪句：对话中只允许“对这个对象写过”的情绪反应；没有就沉默，
+## 不拿环境里涨起来的 fear/angry（怪物、开战感知等）插进两个人的对话。
+func _emotion_line(row: Dictionary, emotion: String, partner_variant: String,
+		partner_id: String, partner_close: bool) -> String:
+	if not partner_id.is_empty() and partner_close:
+		return _line_for_target(row, "emotions", emotion, partner_variant)
+	var text := _line_for_target(row, "emotions", emotion, partner_variant)
+	if text.is_empty():
+		text = _line_for(row, "emotions", emotion)
+	return text
+
+
+## 对话对象是否就在身边（同一个 id 的 NPC 单位；隐藏/找不到/距离超限算不在）。
+func _partner_close(unit: Dictionary, partner_id: String) -> bool:
+	if partner_id.is_empty():
+		return false
+	var raw: Variant = _units.get(partner_id, null)
+	if not (raw is Dictionary):
+		return false
+	var partner: Dictionary = raw
+	if bool(partner.get("hidden", false)):
+		return false
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	var partner_cell: Vector2i = partner.get("cell", Vector2i(-1, -1))
+	if cell.x < 0 or partner_cell.x < 0:
+		return false
+	return Vector2(cell - partner_cell).length() <= CONVERSATION_RANGE
+
+
+## 取某段台词：数据支持字符串或字符串数组；数组随机挑，尽量不连续同一句。
+func _line_for(row: Dictionary, section: String, key: String) -> String:
+	if key.is_empty():
+		return ""
+	var table: Variant = row.get(section, null)
+	if not (table is Dictionary):
+		return ""
+	var raw: Variant = (table as Dictionary).get(key, null)
+	if raw is String:
+		return str(raw).strip_edges()
+	if raw is Array:
+		var lines: Array = []
+		for entry in raw:
+			var line := str(entry).strip_edges()
+			if not line.is_empty():
+				lines.append(line)
+		if not lines.is_empty():
+			return str(lines[_rng.randi_range(0, lines.size() - 1)])
+	return ""
+
+
+## 情绪上涨最强的一项；只有数据里确实有这条情绪台词时才返回。
+func _strongest_rise(row: Dictionary, values: Dictionary, previous: Dictionary) -> String:
+	var table: Variant = row.get("emotions", null)
+	if not (table is Dictionary):
+		return ""
+	var best := ""
+	var best_rise := EMOTION_RISE
+	for raw_key in (table as Dictionary).keys():
+		var key := str(raw_key)
+		var now := float(values.get(key, 0.0))
+		var before := float(previous.get(key, 0.0))
+		var rise := now - before
+		if rise >= best_rise:
+			best_rise = rise
+			best = key
+	return best
+
+
+func _tone_of_state(state: String, kind: String) -> String:
+	if STATE_TONES.has(state):
+		return str(STATE_TONES[state])
+	if STATE_TONES.has(kind):
+		return str(STATE_TONES[kind])
+	return ""
+
+
+func _speak(id: String, text: String, tone: String,
+		speaker_name: String, target_name: String) -> void:
+	if _say.is_valid() and not text.is_empty():
+		_say.call(id, text, BUBBLE_SECONDS, tone, speaker_name, target_name)
+
+
+func _partner_name(partner_id: String) -> String:
+	if partner_id.is_empty():
+		return ""
+	var raw: Variant = _units.get(partner_id, null)
+	if not (raw is Dictionary):
+		return ""
+	var obj: Dictionary = (raw as Dictionary).get("obj", {})
+	return str(obj.get("name", ""))

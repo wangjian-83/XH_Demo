@@ -1,0 +1,133 @@
+[gd_scene load_steps=3 format=3 uid="uid://doyesuoed6wmr"]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://wx48dmfatbsf" path="res://Assets/Scripts/Boot/Boot.gd" id="2_script"]
+
+[node name="Boot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.051, 0.078, 1)
+
+[node name="GlowTop" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 3.0
+color = Color(0.909, 0.78, 0.478, 0.65)
+
+[node name="GlowBottom" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.909, 0.78, 0.478, 0.25)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mark" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 112
+text = "循"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 46
+text = "循环"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 21
+text = "在迷雾与群山之间行军"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+
+[node name="Line" type="ColorRect" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.35)
+
+[node name="Spacer2" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+
+[node name="Progress" type="ProgressBar" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 12)
+layout_mode = 2
+size_flags_horizontal = 4
+show_percentage = false
+
+[node name="StatusGap" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Status" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 21
+text = "唤醒底座"
+horizontal_alignment = 1
+
+[node name="Retry" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "重试"
+
+[node name="Version" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -52.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.42, 0.4, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "v0.1.0"
+horizontal_alignment = 2

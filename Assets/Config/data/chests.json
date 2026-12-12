@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "name": "黄金宝箱",
+    "icon": "coins",
+    "desc": "打开后直接给金币。",
+    "mode": "fixed",
+    "outputs": [
+      {
+        "item": "gold",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 100.0,
+        "max": 100.0
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "随机宝箱",
+    "icon": "treasure-map",
+    "desc": "打开后按产出列表逐条几率产出。",
+    "mode": "random",
+    "outputs": []
+  }
+]

@@ -1,0 +1,20 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 真实物品表可按名称读取无 tag 药品：小血瓶
+  PASS 药品进入真实背包：小血瓶
+  PASS 真实背包统计药品数量：小血瓶
+  PASS 真实物品表可按名称读取无 tag 药品：四君子汤
+  PASS 药品进入真实背包：四君子汤
+  PASS 真实背包统计药品数量：四君子汤
+  PASS 真实物品表可按名称读取无 tag 药品：治疗药水
+  PASS 药品进入真实背包：治疗药水
+  PASS 真实背包统计药品数量：治疗药水
+SCRIPT ERROR: Invalid call. Nonexistent function '_create_battle_runtime (via call)' in base 'RefCounted (BattleService)'.
+   at: _run (res://tests/_battle_item_panel_integration_probe.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_battle_item_panel_integration_probe.gd:31)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)

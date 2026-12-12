@@ -1,0 +1,35 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 1372869624
+PROBE map=256x512 hero=(219, 494) clip=(1280.0, 720.0) visible=[P: (203, 478), S: (33, 33)]
+PROBE target=(220, 494) terrain_before=0 pixel_before=(0.0, 0.0, 0.0, 1.0) tokens=1 visible=[P: (203, 478), S: (33, 33)]
+PROBE after terrain=10 pixel=(0.0392, 0.0, 0.0, 1.0) scorched_cells=11 has_target=true
+PASS tiles_ruin
+PASS scorched_record
+PASS type_image_pixel
+PASS type_image_changed
+INFO type_texture_pixel=(0.0, 0.0, 0.0, 1.0)
+PASS minimap_color_table
+INFO minimap_pixel=(0.4706, 0.4392, 0.4078, 1.0) expected=(0.4706, 0.4392, 0.4078, 1.0)
+PASS ground_tex_ruin
+PASS shader_ruin_branch
+PASS darken_live
+PASS darken_release
+PASS darken_reentry
+PROBE clear can_strike=true timer=0.00 strikes=0
+PASS clear_config_allows_strike
+PASS clear_no_timer
+PASS clear_no_strike
+PROBE candidates=1089 bad=0
+PASS candidates_nonempty
+PASS candidates_in_view_and_circle
+PROBE rain strikes=1 cells=[(227, 504)]
+PASS rain_strike_emits
+PASS strike_in_view
+PROBE hit=(227, 504) terrain=10 scorched=true
+PASS strike_lands_disaster
+PROBE RESULT PASS
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

@@ -1,0 +1,155 @@
+{
+  "starter": [
+    "hero_sword_1",
+    "hero_sword_1",
+    "hero_sword_1",
+    "hero_sword_1",
+    "hero_sword_3",
+    "hero_sword_3",
+    "equip_sword_1",
+    "equip_sword_1",
+    "equip_sword_1",
+    "equip_sword_1",
+    "skill_flame_1",
+    "skill_flame_1",
+    "artifact_orb_1",
+    "artifact_orb_1",
+    "equip_sword_4",
+    "equip_armor_4",
+    "equip_boots_4",
+    "equip_helmet_1",
+    "equip_shoulder_l_1",
+    "equip_shoulder_r_1",
+    "equip_glove_l_1",
+    "equip_glove_r_1",
+    "equip_belt_1",
+    "equip_legs_1",
+    "equip_weapon_off_1",
+    "mat_wood",
+    "mat_stone",
+    "mat_meat",
+    "mat_cloth",
+    "con_potion",
+    "con_torch"
+  ],
+  "battle_common": [
+    {
+      "id": "hero_sword_1",
+      "weight": 28
+    },
+    {
+      "id": "hero_archer_1",
+      "weight": 22
+    },
+    {
+      "id": "equip_sword_1",
+      "weight": 20
+    },
+    {
+      "id": "equip_armor_1",
+      "weight": 18
+    },
+    {
+      "id": "equip_boots_1",
+      "weight": 18
+    },
+    {
+      "id": "skill_flame_1",
+      "weight": 14
+    },
+    {
+      "id": "skill_ice_1",
+      "weight": 12
+    },
+    {
+      "id": "talent_power_1",
+      "weight": 10
+    },
+    {
+      "id": "mat_meat",
+      "weight": 30
+    }
+  ],
+  "battle_elite": [
+    {
+      "id": "hero_sword_2",
+      "weight": 20
+    },
+    {
+      "id": "hero_archer_2",
+      "weight": 16
+    },
+    {
+      "id": "equip_sword_2",
+      "weight": 18
+    },
+    {
+      "id": "equip_armor_2",
+      "weight": 16
+    },
+    {
+      "id": "skill_flame_2",
+      "weight": 14
+    },
+    {
+      "id": "heart_flame_1",
+      "weight": 10
+    },
+    {
+      "id": "heart_iron_1",
+      "weight": 10
+    }
+  ],
+  "boss": [
+    {
+      "id": "hero_sword_3",
+      "weight": 16
+    },
+    {
+      "id": "hero_archer_3",
+      "weight": 14
+    },
+    {
+      "id": "hero_mage_2",
+      "weight": 10
+    },
+    {
+      "id": "equip_sword_3",
+      "weight": 15
+    },
+    {
+      "id": "equip_armor_3",
+      "weight": 15
+    },
+    {
+      "id": "skill_flame_3",
+      "weight": 12
+    },
+    {
+      "id": "artifact_orb_2",
+      "weight": 10
+    },
+    {
+      "id": "heart_flame_2",
+      "weight": 8
+    },
+    {
+      "id": "talent_power_2",
+      "weight": 8
+    }
+  ],
+  "rest": [
+    {
+      "id": "hero_sword_1",
+      "weight": 30
+    },
+    {
+      "id": "equip_armor_1",
+      "weight": 30
+    },
+    {
+      "id": "skill_heal_1",
+      "weight": 20
+    }
+  ]
+}

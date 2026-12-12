@@ -1,0 +1,41 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+SCRIPT ERROR: Invalid call. Nonexistent function '_apply_damage (via call)' in base 'RefCounted (GridBattle)'.
+   at: _probe_core_damage (res://tests/_hero_exp_probe.gd:104)
+   GDScript backtrace (most recent call first):
+       [0] _probe_core_damage (res://tests/_hero_exp_probe.gd:104)
+       [1] _run (res://tests/_hero_exp_probe.gd:90)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  PASS  胜利：outcome = victory
+  PASS  胜利：参战三人都有经验（3）
+  PASS  胜利：人人至少 1 点
+  PASS  战功：伤害最高者经验最多
+  PASS  战功：伤害+治疗者高于零战功者
+  PASS  阵亡且零战功：只拿基础，不升级
+  PASS  经验写入存档
+  PASS  非参战英雄不变
+  PASS  party_after 回传三人
+  PASS  非全灭：阵亡成员战后回到 1% 生命
+  PASS  阵亡成员只补到 1% 生命（0.80）
+  PASS  party_after 带 level/exp
+  PASS  发经验后存档标脏
+  PASS  同一场结算重复调用不重复发经验
+  PASS  失败：不发经验
+  PASS  失败：存档经验为零
+  PASS  全队死亡：战后不恢复
+  PASS  全队死亡：判失败
+  PASS  超时：不发经验
+  PASS  超时：存档经验为零
+  PASS  等级差：低等级敌人也给经验（7）
+  PASS  等级差：高级敌人经验更多（55 > 7）
+  PASS  升级：经验跨阈值触发升级
+  PASS  升级：等级到 2
+  PASS  升级：写入存档
+  PASS  升级：party_after 回传新等级
+RESULT: 27 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

@@ -1,0 +1,86 @@
+paths: 22
+  P res://Assets/Resources/Shaders/hero_outline.gdshader
+  P res://Assets/Scripts/Adventure/adventure_model_define.gd
+  P res://Assets/Scripts/Adventure/bird_layer.gd
+  P res://Assets/Scripts/Adventure/disaster_layer.gd
+  P res://Assets/Scripts/Adventure/fish_layer.gd
+  P res://Assets/Scripts/Adventure/fog_minimap_layer.gd
+  P res://Assets/Scripts/Adventure/interact_shapes.gd
+  P res://Assets/Scripts/Adventure/interaction_service.gd
+  P res://Assets/Scripts/Adventure/map_document.gd
+  P res://Assets/Scripts/Adventure/map_generator.gd
+  P res://Assets/Scripts/Adventure/object_stream_layer.gd
+  P res://Assets/Scripts/Adventure/weather_layer.gd
+  P res://Assets/Scripts/Adventure/world_input.gd
+  P res://Assets/Scripts/Adventure/world_logic.gd
+  P res://Assets/Scripts/Adventure/world_object_store.gd
+  P res://Assets/Scripts/Adventure/world_spawner.gd
+  P res://Assets/Scripts/Locomotion/hero_controller.gd
+  P res://Assets/Scripts/Locomotion/locomotion_model.gd
+  P res://Assets/Scripts/Locomotion/medium_ground.gd
+  P res://Assets/Scripts/UI/hero_portrait.gd
+  P user://saves/_world_team_probe.json
+  P user://world_team_follow.png
+non-path snake strings: 60
+  S 'INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s' 1
+  S '_controlled_id' 2
+  S '_follower_tokens' 2
+  S '_hero_token' 1
+  S '_leader_id' 1
+  S '_leg_l.webp' 1
+  S '_leg_r.webp' 1
+  S '_world_roster' 1
+  S '_world_team_probe' 1
+  S 'begin_at' 1
+  S 'block_only' 1
+  S 'body_bob' 1
+  S 'by_mode' 1
+  S 'chat_submitted' 1
+  S 'content_mode' 1
+  S 'direction_changed' 2
+  S 'drawn_rect' 1
+  S 'end_drag' 1
+  S 'explored_map' 1
+  S 'fade_alpha' 2
+  S 'fish_fx' 1
+  S 'fixed_monsters' 1
+  S 'font_color' 2
+  S 'font_outline_color' 2
+  S 'font_size' 2
+  S 'half_h' 2
+  S 'half_w' 2
+  S 'heavy_rain' 2
+  S 'hero_archer' 7
+  S 'hero_mage' 4
+  S 'hero_sword' 4
+  S 'is_chat_open' 1
+  S 'leg_l' 2
+  S 'leg_l_y' 1
+  S 'leg_r' 2
+  S 'leg_r_y' 1
+  S 'light_rain' 1
+  S 'line_width' 2
+  S 'map_size' 2
+  S 'moderate_rain' 1
+  S 'monster_density' 1
+  S 'monster_roster' 1
+  S 'occ_alpha' 2
+  S 'origin_offset' 2
+  S 'outline_size' 2
+  S 'pool_key' 1
+  S 'range_map' 2
+  S 'rebuild_order' 1
+  S 'rect_size' 2
+  S 'region_seed' 1
+  S 'reset_stick' 1
+  S 'set_reveal_radius' 1
+  S 'set_wind_scales' 1
+  S 'shadowed_global_identifier' 2
+  S 'show_weather_debug' 1
+  S 'step_uv' 1
+  S 'team_slot_bar' 2
+  S 'type_map' 1
+  S 'update_pointer' 1
+  S 'walk_to' 1
+shader uniforms: 119
+['area_center', 'area_on', 'area_radius', 'area_seed', 'area_soft', 'aura_scale', 'base_map', 'base_radius', 'blend_radius', 'block_color', 'block_only', 'body_mode', 'bolt_bottom', 'bolt_seed', 'bolt_width', 'bolt_x', 'brightness', 'center', 'circular', 'cloud0', 'cloud0_variant', 'cloud1', 'cloud1_variant', 'cloud2', 'cloud2_variant', 'cloud3', 'cloud3_variant', 'cloud4', 'cloud4_variant', 'cloud5', 'cloud5_variant', 'cloud6', 'cloud6_variant', 'cloud7', 'cloud7_variant', 'cloud_tex0', 'cloud_tex1', 'cloud_tex2', 'cloud_tex3', 'cloud_tex4', 'cloud_tex5', 'cloud_tex6', 'cloud_tex7', 'debug_hits', 'density', 'drop_speed', 'edge_softness', 'explored_map', 'fall_speed', 'flash_color', 'fog_color', 'fog_speed', 'fx_mask', 'glow_color', 'half_h', 'half_w', 'height_px', 'intensity', 'iso_squash', 'line_color', 'line_width', 'map_screen_origin', 'map_size', 'map_zoom', 'morph_rate', 'morph_strength', 'origin_offset', 'origin_screen', 'outside_alpha', 'phase', 'prop_mask', 'range_map', 'rect_px', 'rect_size', 'region_seed', 'ring_gap', 'ring_max', 'ring_span', 'rise', 'slant', 'softness', 'spread', 'stair_boundary', 'stair_lane', 'stair_on', 'step_uv', 'strength', 'strike_time', 'sway_time', 'tex_cells', 'tex_dirt', 'tex_forest', 'tex_grass_flowers', 'tex_grass_plain', 'tex_grass_tufts', 'tex_lava', 'tex_path_cobble', 'tex_path_dirt', 'tex_rock', 'tex_ruin', 'tex_stair', 'tex_wall', 'tex_water', 'tint', 'trail_life', 'type_map', 'view_center', 'view_span', 'walk_color', 'wall_tile_px', 'warp_amount', 'wind', 'wind_dir', 'wind_fast', 'wind_time', 'world_center', 'world_radius', 'world_soft', 'world_zoom']

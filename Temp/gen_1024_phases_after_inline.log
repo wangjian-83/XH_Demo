@@ -1,0 +1,36 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+CPUS=32
+RUN 1024 seed=11 water=0.270  WALL=10744 ms  steps=6511
+   monsters         1922 ms   17.9%  steps=1     max=1921.6
+   mountains        1547 ms   14.4%  steps=425   max=127.2
+   lakes            1546 ms   14.4%  steps=2650  max=38.2
+   connect          1209 ms   11.3%  steps=335   max=45.0
+   pockets          1184 ms   11.0%  steps=495   max=8.0
+   seeds            1025 ms    9.5%  steps=101   max=47.0
+   sink              938 ms    8.7%  steps=520   max=8.6
+   zone_map          712 ms    6.6%  steps=176   max=199.4
+   sea_rows          661 ms    6.1%  steps=1     max=660.5
+   component         568 ms    5.3%  steps=213   max=7.1
+   mines             490 ms    4.6%  steps=63    max=39.6
+   terrain           255 ms    2.4%  steps=1114  max=0.9
+   roads             229 ms    2.1%  steps=102   max=23.1
+   land_set           99 ms    0.9%  steps=42    max=10.1
+   kinds              91 ms    0.8%  steps=125   max=2.3
+   counts             91 ms    0.8%  steps=1     max=90.8
+   corridors          60 ms    0.6%  steps=71    max=5.2
+   town_paths         47 ms    0.4%  steps=1     max=47.1
+   sea_sort           45 ms    0.4%  steps=1     max=45.1
+   sea_apply          23 ms    0.2%  steps=1     max=22.8
+   props              16 ms    0.1%  steps=1     max=16.1
+   player_towns       11 ms    0.1%  steps=2     max=11.4
+   sea_setup           6 ms    0.1%  steps=1     max=5.9
+   neutral_town        2 ms    0.0%  steps=1     max=2.4
+   player_zone         1 ms    0.0%  steps=64    max=0.3
+   groups              1 ms    0.0%  steps=1     max=0.8
+   fallback_towns      0 ms    0.0%  steps=1     max=0.0
+   finish              0 ms    0.0%  steps=1     max=0.0
+   dig                 0 ms    0.0%  steps=1     max=0.0
+PROBE DONE

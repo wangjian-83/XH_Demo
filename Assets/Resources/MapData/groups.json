@@ -1,0 +1,136 @@
+[
+  {
+    "elements": [],
+    "id": "grp_63636",
+    "name": "新组"
+  },
+  {
+    "elements": [
+      {
+        "kind": "building",
+        "npc": "npcDaoren",
+        "sceneId": "res://Assets/Resources/Scene/Room/RoomDefault.tscn",
+        "variant": "watchtower"
+      },
+      {
+        "kind": "building",
+        "npc": "npcXingjiao",
+        "variant": "inn"
+      },
+      {
+        "kind": "building",
+        "npc": "npcHuxiaocui",
+        "variant": "cottage"
+      },
+      {
+        "kind": "building",
+        "variant": "paifang"
+      }
+    ],
+    "fixed": true,
+    "id": "grp_test_npc",
+    "name": "测试：AI与事件",
+    "x": 115.0,
+    "y": 295.0
+  },
+  {
+    "battleCountMax": 4,
+    "battleCountMin": 2,
+    "elements": [
+      {
+        "enemy": "妖姬",
+        "engageMode": "passive",
+        "kind": "monster",
+        "level": 6,
+        "teamId": "敌方英雄测试队",
+        "teamKind": "elite",
+        "teamLeader": true,
+        "worldAi": "enemyHeroBt"
+      },
+      {
+        "enemy": "妖蛮",
+        "engageMode": "passive",
+        "kind": "monster",
+        "level": 5,
+        "teamId": "敌方英雄测试队",
+        "teamKind": "elite",
+        "worldAi": "enemyHeroBt"
+      },
+      {
+        "enemy": "无面剑主",
+        "engageMode": "passive",
+        "kind": "monster",
+        "level": 7,
+        "teamId": "敌方英雄测试队",
+        "teamKind": "elite",
+        "worldAi": "enemyHeroBt"
+      },
+      {
+        "enemy": "麒麟",
+        "engageMode": "passive",
+        "kind": "monster",
+        "level": 3,
+        "teamId": "敌方英雄测试队",
+        "teamKind": "elite",
+        "worldAi": "enemyHeroBt"
+      }
+    ],
+    "eliteId": "敌方英雄测试队",
+    "fixed": true,
+    "id": "grp_enemy_hero_01",
+    "name": "敌方英雄测试队",
+    "x": 454.0,
+    "y": 503.0
+  },
+  {
+    "elements": [
+      {
+        "kind": "building",
+        "variant": "cottage",
+        "x": 3.0,
+        "y": 3.0
+      },
+      {
+        "kind": "npc",
+        "npc": "npcAiWife",
+        "x": 5.0,
+        "y": 2.0
+      },
+      {
+        "kind": "npc",
+        "npc": "npcAiRogue",
+        "x": 7.0,
+        "y": 4.0
+      },
+      {
+        "kind": "building",
+        "variant": "lantern",
+        "x": 9.0,
+        "y": 5.0
+      },
+      {
+        "kind": "npc",
+        "npc": "npcAiVendor",
+        "x": 13.0,
+        "y": 9.0
+      },
+      {
+        "kind": "npc",
+        "npc": "npcMedicineMerchant"
+      },
+      {
+        "kind": "npc",
+        "npc": "npcHerbMaster"
+      },
+      {
+        "kind": "npc",
+        "npc": "npcScholar"
+      }
+    ],
+    "fixed": true,
+    "id": "grp_ai_test3",
+    "name": "AI社交测试：泼皮/贤妻/商贩",
+    "x": 132.0,
+    "y": 295.0
+  }
+]

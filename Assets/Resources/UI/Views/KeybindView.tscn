@@ -1,0 +1,445 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/views/KeybindView.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="KeyNormal"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.105882, 0.133333, 0.188235, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.25098, 0.333333, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="KeyHover"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14902, 0.196078, 0.27451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.909804, 0.780392, 0.478431, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="KeyPressed"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.058824, 0.078431, 0.113725, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.909804, 0.780392, 0.478431, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="KeyTheme"]
+Button/colors/font_color = Color(0.929412, 0.901961, 0.839216, 1)
+Button/colors/font_hover_color = Color(0.909804, 0.780392, 0.478431, 1)
+Button/colors/font_pressed_color = Color(0.909804, 0.780392, 0.478431, 1)
+Button/font_sizes/font_size = 20
+Button/styles/normal = SubResource("KeyNormal")
+Button/styles/hover = SubResource("KeyHover")
+Button/styles/pressed = SubResource("KeyPressed")
+Button/styles/focus = SubResource("KeyHover")
+Button/styles/disabled = SubResource("KeyNormal")
+Label/colors/font_color = Color(0.929412, 0.901961, 0.839216, 1)
+Label/font_sizes/font_size = 24
+
+[node name="KeybindView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 690)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 32
+text = "按键设置"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+text = "点一个键位后按下新按键；Esc 取消。移动键有两槽：主键和方向键副键。"
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+theme = SubResource("KeyTheme")
+
+[node name="RowCancel" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowCancel"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "取消 / 返回"
+vertical_alignment = 1
+
+[node name="CancelKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowCancel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Esc"
+
+[node name="RowMap" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowMap"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "大地图"
+vertical_alignment = 1
+
+[node name="MapKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowMap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "M"
+
+[node name="RowCharacter" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowCharacter"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "角色"
+vertical_alignment = 1
+
+[node name="CharacterKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowCharacter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "B"
+
+[node name="RowTeam" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowTeam"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "队伍编辑"
+vertical_alignment = 1
+
+[node name="TeamKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowTeam"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "T"
+
+[node name="RowInteract" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowInteract"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "交互"
+vertical_alignment = 1
+
+[node name="InteractKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowInteract"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "E"
+
+[node name="RowMoveRange" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowMoveRange"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "移动范围"
+vertical_alignment = 1
+
+[node name="MoveRangeKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowMoveRange"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="RowConfirm" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowConfirm"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "攻击确认"
+vertical_alignment = 1
+
+[node name="ConfirmKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowConfirm"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "空格"
+
+[node name="RowQuest" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowQuest"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "任务详情"
+vertical_alignment = 1
+
+[node name="QuestKey" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowQuest"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "L"
+
+[node name="RowLeft" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowLeft"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "向左"
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content/RowLeft"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MoveLeftKey0" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowLeft/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "A"
+
+[node name="MoveLeftKey1" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowLeft/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "←"
+
+[node name="RowRight" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowRight"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "向右"
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content/RowRight"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MoveRightKey0" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowRight/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "D"
+
+[node name="MoveRightKey1" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowRight/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "→"
+
+[node name="RowUp" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowUp"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "向上"
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content/RowUp"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MoveUpKey0" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowUp/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "W"
+
+[node name="MoveUpKey1" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowUp/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "↑"
+
+[node name="RowDown" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/RowDown"]
+custom_minimum_size = Vector2(170, 36)
+layout_mode = 2
+text = "向下"
+vertical_alignment = 1
+
+[node name="Slots" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content/RowDown"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MoveDownKey0" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowDown/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "S"
+
+[node name="MoveDownKey1" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/RowDown/Slots"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "↓"
+
+[node name="Status" type="Label" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResetButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "恢复默认"
+
+[node name="CloseButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "关闭"
+
+[node name="DragLayer" type="Control" parent="Center/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DragTop" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+
+[node name="DragBottom" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+
+[node name="DragLeft" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 12.0
+grow_vertical = 2
+
+[node name="DragRight" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+grow_vertical = 2

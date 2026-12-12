@@ -1,0 +1,11 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 独立战斗物品面板场景存在
+  PASS 面板提供分类切换
+  PASS 默认只显示药品
+  PASS 战斗道具分类只显示战斗物品
+  PASS 战斗道具分类显示物品按钮
+  PASS 选择战斗道具触发回调
+RESULT: 6 passed, 0 failed

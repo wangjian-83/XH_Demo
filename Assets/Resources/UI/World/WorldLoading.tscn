@@ -1,0 +1,78 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/WorldLoading.gd" id="1_loading"]
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="2_theme"]
+
+[node name="WorldLoading" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_loading")
+
+[node name="LoadingRoot" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Backdrop" type="ColorRect" parent="LoadingRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.043, 0.051, 0.078, 1)
+
+[node name="Center" type="CenterContainer" parent="LoadingRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="LoadingRoot/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Mark" type="Label" parent="LoadingRoot/Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 64
+text = "循"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="LoadingRoot/Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 30
+text = "正在进入世界"
+horizontal_alignment = 1
+
+[node name="LoadingStatus" type="Label" parent="LoadingRoot/Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 19
+text = "准备地图数据"
+horizontal_alignment = 1
+
+[node name="LoadingProgress" type="ProgressBar" parent="LoadingRoot/Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 12)
+layout_mode = 2
+size_flags_horizontal = 4
+show_percentage = false
+
+[node name="LoadingPercent" type="Label" parent="LoadingRoot/Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.55, 0.47, 1)
+theme_override_font_sizes/font_size = 16
+text = "0%"
+horizontal_alignment = 1

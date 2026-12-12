@@ -1,0 +1,16 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+WARNING: AudioService: 找不到音频 res://不存在的音效.ogg
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] GetStream (res://Assets/Scripts/Audio/AudioService.gd:959)
+       [1] PlaySfx (res://Assets/Scripts/Audio/AudioService.gd:238)
+       [2] PlaySfx (res://Assets/Scripts/Audio/AudioMgr.gd:52)
+       [3] _ready (res://tests/AudioBootProbe.gd:16)
+       [4] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+[AUDIO_BOOT] modules=["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+[AUDIO_BOOT] loaded=true node=true service=true mgr_live=true missing_ok=true
+[AUDIO_BOOT] PASS

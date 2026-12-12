@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 装备页从第一页开始显示（第 1 页）
+  PASS 装备页显示已穿戴装备
+  PASS 已穿戴装备点击显示装备详情（实测 青锋剑（已穿戴）
+品质：白色
+类型：装备 · 主手武器
+属性：攻击 +8
+暴击 +3%
+技能「寒冰箭」
+描述：青锋剑的完整形态，可在详情中启用。
+已选中 青锋剑，拖到背包可卸下）
+  PASS 装备分类页的格子也能接收卸下
+  PASS 拖到分类页后已卸下
+RESULT: 6 passed, 0 failed

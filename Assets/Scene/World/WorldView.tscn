@@ -1,0 +1,342 @@
+[gd_scene load_steps=33 format=3 uid="uid://c2okquxgmvjan"]
+
+[ext_resource type="Script" uid="uid://de661v7aiwa8v" path="res://Assets/Scripts/Adventure/WorldView.gd" id="1_script"]
+[ext_resource type="Script" path="res://Assets/Scripts/Adventure/DigGlowLayer.gd" id="1_digglow"]
+[ext_resource type="Shader" uid="uid://dcj5abhvswb65" path="res://Assets/Resources/Shaders/IsoGround.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" uid="uid://h8ia1y2krdqf" path="res://Assets/Resources/Texture/tiles/grassPlain.webp" id="3_gp"]
+[ext_resource type="Texture2D" uid="uid://ca6xhhwb52bfl" path="res://Assets/Resources/Texture/tiles/grassTufts.webp" id="4_gt"]
+[ext_resource type="Texture2D" uid="uid://1f0hjrw0cd5" path="res://Assets/Resources/Texture/tiles/grassFlowers.webp" id="5_gf"]
+[ext_resource type="Texture2D" uid="uid://b0e07uex07xr1" path="res://Assets/Resources/Texture/world/terrain/dirt.webp" id="6_dirt"]
+[ext_resource type="Texture2D" uid="uid://1jvt7bj6671l" path="res://Assets/Resources/Texture/world/terrain/forest.webp" id="7_forest"]
+[ext_resource type="Texture2D" uid="uid://cjq5k21ehmhlq" path="res://Assets/Resources/Texture/world/terrain/rock.webp" id="8_rock"]
+[ext_resource type="Texture2D" uid="uid://sxllg0h34hp1" path="res://Assets/Resources/Texture/world/terrain/water.webp" id="9_water"]
+[ext_resource type="Texture2D" uid="uid://cejryjvs836vp" path="res://Assets/Resources/Texture/world/terrain/dirtPath.webp" id="10_path"]
+[ext_resource type="Texture2D" uid="uid://cxr2d456e4wiv" path="res://Assets/Resources/Texture/world/terrain/cobble.webp" id="11_cobble"]
+[ext_resource type="Shader" uid="uid://cban08yj5p6d5" path="res://Assets/Resources/Shaders/FogOfWar.gdshader" id="14_fog"]
+[ext_resource type="Shader" uid="uid://brh1p8au3gjns" path="res://Assets/Resources/Shaders/MoveRange.gdshader" id="15_range"]
+[ext_resource type="Shader" uid="uid://dgh0furaqeknd" path="res://Assets/Resources/Shaders/WeatherRain.gdshader" id="18_rain"]
+[ext_resource type="Shader" uid="uid://dqisw0nnrga00" path="res://Assets/Resources/Shaders/WeatherSnow.gdshader" id="19_snow"]
+[ext_resource type="Shader" uid="uid://dedk3ekyc5e63" path="res://Assets/Resources/Shaders/WeatherFog.gdshader" id="20_wfog"]
+[ext_resource type="Shader" uid="uid://buytgtljx47t3" path="res://Assets/Resources/Shaders/WeatherCloud.gdshader" id="21_cloud"]
+[ext_resource type="Shader" uid="uid://di7t0lhi8iih" path="res://Assets/Resources/Shaders/WeatherFlash.gdshader" id="22_flash"]
+[ext_resource type="Texture2D" uid="uid://bxttrrviwce2x" path="res://Assets/Resources/Texture/world/terrain/ruin.webp" id="23_ruin"]
+[ext_resource type="Texture2D" uid="uid://cro3ihve3eyyp" path="res://Assets/Resources/Texture/world/terrain/lava.webp" id="24_lava"]
+[ext_resource type="Shader" uid="uid://hqd8ayccnmgq" path="res://Assets/Resources/Shaders/WeatherTyphoon.gdshader" id="25_typhoon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+shader = ExtResource("2_shader")
+shader_parameter/map_size = Vector2(64, 64)
+shader_parameter/rect_size = Vector2(11264, 5632)
+shader_parameter/origin_offset = Vector2(5632, 44)
+shader_parameter/half_w = 88.0
+shader_parameter/half_h = 44.0
+shader_parameter/tex_grass_plain = ExtResource("3_gp")
+shader_parameter/tex_grass_tufts = ExtResource("4_gt")
+shader_parameter/tex_grass_flowers = ExtResource("5_gf")
+shader_parameter/tex_dirt = ExtResource("6_dirt")
+shader_parameter/tex_forest = ExtResource("7_forest")
+shader_parameter/tex_rock = ExtResource("8_rock")
+shader_parameter/tex_water = ExtResource("9_water")
+shader_parameter/tex_path_dirt = ExtResource("10_path")
+shader_parameter/tex_path_cobble = ExtResource("11_cobble")
+shader_parameter/tex_ruin = ExtResource("23_ruin")
+shader_parameter/tex_lava = ExtResource("24_lava")
+shader_parameter/tex_cells = 4.0
+shader_parameter/blend_radius = 1.45
+shader_parameter/warp_amount = 0.75
+shader_parameter/brightness = 1.0
+shader_parameter/region_seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("14_fog")
+shader_parameter/map_size = Vector2(64, 64)
+shader_parameter/rect_size = Vector2(11264, 5632)
+shader_parameter/origin_offset = Vector2(5632, 44)
+shader_parameter/half_w = 88.0
+shader_parameter/half_h = 44.0
+shader_parameter/fog_color = Color(0.012, 0.018, 0.028, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_range"]
+shader = ExtResource("15_range")
+shader_parameter/map_size = Vector2(64, 64)
+shader_parameter/rect_size = Vector2(11264, 5632)
+shader_parameter/origin_offset = Vector2(5632, 44)
+shader_parameter/half_w = 88.0
+shader_parameter/half_h = 44.0
+shader_parameter/line_width = 5.0
+shader_parameter/block_only = false
+shader_parameter/walk_color = Color(0.42, 0.95, 0.55, 0.95)
+shader_parameter/block_color = Color(0.96, 0.36, 0.32, 0.95)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_range_edge"]
+shader = ExtResource("15_range")
+shader_parameter/map_size = Vector2(64, 64)
+shader_parameter/rect_size = Vector2(11264, 5632)
+shader_parameter/origin_offset = Vector2(5632, 44)
+shader_parameter/half_w = 88.0
+shader_parameter/half_h = 44.0
+shader_parameter/line_width = 5.0
+shader_parameter/block_only = true
+shader_parameter/walk_color = Color(0.42, 0.95, 0.55, 0.95)
+shader_parameter/block_color = Color(0.96, 0.36, 0.32, 0.95)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_cloud"]
+shader = ExtResource("21_cloud")
+shader_parameter/map_size = Vector2(1, 1)
+shader_parameter/cloud0 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud1 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud2 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud3 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud4 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud5 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud6 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud7 = Vector4(0, 0, 0, 0)
+shader_parameter/cloud0_variant = 0.0
+shader_parameter/cloud1_variant = 0.0
+shader_parameter/cloud2_variant = 0.0
+shader_parameter/cloud3_variant = 0.0
+shader_parameter/cloud4_variant = 0.0
+shader_parameter/cloud5_variant = 0.0
+shader_parameter/cloud6_variant = 0.0
+shader_parameter/cloud7_variant = 0.0
+shader_parameter/morph_strength = 0.2
+shader_parameter/morph_rate = 0.09
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_rain"]
+shader = ExtResource("18_rain")
+shader_parameter/intensity = 0.65
+shader_parameter/density = 120.0
+shader_parameter/fall_speed = 2.2
+shader_parameter/slant = 0.14
+shader_parameter/wind = 0.0
+shader_parameter/wind_dir = -1.0
+shader_parameter/tint = Color(0.8, 0.88, 1, 1)
+shader_parameter/rect_px = Vector2(1280, 720)
+shader_parameter/area_center = Vector2(0, 0)
+shader_parameter/area_radius = 99999.0
+shader_parameter/area_soft = 60.0
+shader_parameter/area_on = 1.0
+shader_parameter/area_seed = 0.0
+shader_parameter/map_size = Vector2(64, 64)
+shader_parameter/origin_offset = Vector2(5632, 44)
+shader_parameter/half_w = 88.0
+shader_parameter/half_h = 44.0
+shader_parameter/map_screen_origin = Vector2(0, 0)
+shader_parameter/map_zoom = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_snow"]
+shader = ExtResource("19_snow")
+shader_parameter/intensity = 0.85
+shader_parameter/wind = 0.0
+shader_parameter/wind_dir = -1.0
+shader_parameter/wind_time = 0.0
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/rect_px = Vector2(1280, 720)
+shader_parameter/map_screen_origin = Vector2(0, 0)
+shader_parameter/area_center = Vector2(0, 0)
+shader_parameter/area_radius = 99999.0
+shader_parameter/area_soft = 60.0
+shader_parameter/area_on = 1.0
+shader_parameter/area_seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_fog"]
+shader = ExtResource("20_wfog")
+shader_parameter/fog_color = Color(0.82, 0.91, 0.94, 1)
+shader_parameter/density = 0.62
+shader_parameter/fog_speed = 0.014
+shader_parameter/wind = 0.0
+shader_parameter/wind_dir = -1.0
+shader_parameter/rect_px = Vector2(1280, 720)
+shader_parameter/origin_screen = Vector2(0, 0)
+shader_parameter/world_zoom = 0.5
+shader_parameter/world_center = Vector2(0, 0)
+shader_parameter/world_radius = 99999.0
+shader_parameter/world_soft = 200.0
+shader_parameter/area_on = 1.0
+shader_parameter/area_seed = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_flash"]
+shader = ExtResource("22_flash")
+shader_parameter/flash_color = Color(0.86, 0.92, 1, 1)
+shader_parameter/strength = 0.75
+shader_parameter/bolt_width = 0.0022
+shader_parameter/rect_px = Vector2(1280, 720)
+shader_parameter/area_center = Vector2(0, 0)
+shader_parameter/area_radius = 99999.0
+shader_parameter/area_soft = 60.0
+shader_parameter/area_on = 1.0
+shader_parameter/area_seed = 0.0
+shader_parameter/strike_time = -1.0
+shader_parameter/bolt_x = -1.0
+shader_parameter/bolt_seed = 0.0
+shader_parameter/bolt_bottom = 0.82
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_weather_typhoon"]
+shader = ExtResource("25_typhoon")
+shader_parameter/rect_px = Vector2(1280, 720)
+shader_parameter/center = Vector2(640, 560)
+shader_parameter/base_radius = 74.0
+shader_parameter/height_px = 450.0
+shader_parameter/strength = 0.0
+shader_parameter/tint = Color(0.78, 0.93, 1, 1)
+
+[node name="MainScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="SceneCenter" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="SceneCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.1, 0.14, 1)
+
+[node name="MapClip" type="Control" parent="SceneCenter"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapRoot" type="Node2D" parent="SceneCenter/MapClip"]
+unique_name_in_owner = true
+
+[node name="Ground" type="ColorRect" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_ground")
+mouse_filter = 2
+
+[node name="Fog" type="ColorRect" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+z_index = 4096
+material = SubResource("ShaderMaterial_fog")
+mouse_filter = 2
+
+[node name="RangeOverlay" type="ColorRect" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+z_index = 1
+material = SubResource("ShaderMaterial_range")
+mouse_filter = 2
+
+[node name="Objects" type="Node2D" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+
+[node name="DigGlow" type="Node2D" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+script = ExtResource("1_digglow")
+
+[node name="RangeEdge" type="ColorRect" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+z_index = 4095
+material = SubResource("ShaderMaterial_range_edge")
+mouse_filter = 2
+
+[node name="CloudShadow" type="ColorRect" parent="SceneCenter/MapClip/MapRoot"]
+unique_name_in_owner = true
+visible = false
+z_index = 4090
+material = SubResource("ShaderMaterial_weather_cloud")
+mouse_filter = 2
+
+[node name="BattleCenter" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 6
+
+[node name="OtherCenter" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 3
+
+[node name="WeatherRoot" type="Control" parent="OtherCenter"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Rain" type="ColorRect" parent="OtherCenter/WeatherRoot"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_weather_rain")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Snow" type="ColorRect" parent="OtherCenter/WeatherRoot"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_weather_snow")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WeatherFog" type="ColorRect" parent="OtherCenter/WeatherRoot"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_weather_fog")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WeatherFlash" type="ColorRect" parent="OtherCenter/WeatherRoot"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_weather_flash")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Typhoon" type="ColorRect" parent="OtherCenter/WeatherRoot"]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_weather_typhoon")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UIViewCenter" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 5

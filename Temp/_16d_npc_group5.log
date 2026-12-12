@@ -1,0 +1,18 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 面板 tscn 可加载 PASS
+PROBE GroupToggle 节点存在 PASS
+PROBE 组块默认收起（遮挡） PASS
+PROBE 本图引用 UI 已撤（组库即生成配置） PASS
+PROBE 固定位置开关与 X/Y 输入框都在 PASS
+PROBE X/Y 可见性跟随所选组的固定开关（fixed=true） PASS
+PROBE 成员列表在 PASS
+PROBE 占地一行字由代码接进面板、插在成员列表上方 PASS
+PROBE 宽高输入框已撤（尺寸自动算） PASS
+PROBE 组下拉有 4 项 PASS
+SCRIPT ERROR: Invalid call. Nonexistent function '_selected_group_id' in base 'MarginContainer (MapEditorPanel.gd)'.
+   at: _run (res://tests/_npc_group_panel_probe.gd:70)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_npc_group_panel_probe.gd:70)

@@ -1,0 +1,41 @@
+leftovers: 187
+Temp/RuntimeProbe11g.gd:26 [dot] MODE_QUEUED | _gateway.mode = GATEWAY.MODE_QUEUED
+Temp/RuntimeProbe11g.gd:30 [dot] MODE_QUEUED | _gateway2.mode = GATEWAY.MODE_QUEUED
+Temp/RuntimeProbe11h.gd:31 [dot] KIND_STRAIGHT | var _conf: Dictionary = PATH.Conf(PATH.KIND_STRAIGHT, 400.0, 0.0)
+Temp/RuntimeProbe11h.gd:38 [dot] SHAPE_IDS | Ok(PATH.SHAPE_IDS.has("hop"), "shape ids intact")
+Temp/RuntimeProbe11i.gd:19 [dot] CLOUD_TEXTURES | var _textures: Array = WEATHER.CLOUD_TEXTURES
+Temp/RuntimeProbe11j.gd:20 [dot] ERR_BAD_COMMAND | Ok(MODEL.CodeOf(MODEL.ERR_BAD_COMMAND) == 1, "badCommand code")
+Temp/RuntimeProbe11j.gd:21 [dot] ERR_OUT_OF_RANGE | Ok(MODEL.CodeOf(MODEL.ERR_OUT_OF_RANGE) == 3, "outOfRange code")
+Temp/RuntimeProbe11j.gd:22 [dot] ERR_BATTLE_BUSY | Ok(MODEL.CodeOf(MODEL.ERR_BATTLE_BUSY) == 8, "battleBusy code")
+Temp/RuntimeProbe11j.gd:23 [dot] ERR_NOT_IMPLEMENTED | Ok(MODEL.CodeOf(MODEL.ERR_NOT_IMPLEMENTED) == 11, "notImplemented code")
+Temp/RuntimeProbe11j.gd:25 [dot] WCMD_HERO_STEP | Ok(MODEL.WCMD_HERO_STEP == "heroStep", "heroStep cmd")
+Temp/RuntimeProbe11j.gd:26 [dot] WCMD_QUERY_PATH | Ok(MODEL.WCMD_QUERY_PATH == "queryPath", "queryPath cmd")
+Temp/RuntimeProbe11j.gd:27 [dot] WEVT_HERO_MOVED | Ok(MODEL.WEVT_HERO_MOVED == "heroMoved", "heroMoved event")
+Temp/RuntimeProbe11j.gd:28 [dot] ERR_OUT_OF_RANGE | Ok(MODEL.ERR_OUT_OF_RANGE == "outOfRange", "outOfRange err")
+Temp/RuntimeProbe11j.gd:30 [dot] WCMD_HERO_STEP | Ok(MODEL.IsKnownCmd(MODEL.WCMD_HERO_STEP), "heroStep known")
+Temp/RuntimeProbe11j.gd:31 [dot] WCMD_CRAFT_CAPABILITY | Ok(MODEL.IsKnownCmd(MODEL.WCMD_CRAFT_CAPABILITY), "craftCapability known")
+Temp/B11CrashshotProbe.gd:55 [string] world_frozen | PROBE world_frozen=
+Temp/B11CrashshotProbe.gd:58 [string] stream_rect | PROBE stream_rect=
+Temp/B11CrashshotProbe.gd:59 [string] stream_cells |  stream_cells=
+Temp/B11CrashshotProbe.gd:60 [string] cell_tokens |  cell_tokens=
+Temp/B11CrashshotProbe.gd:80 [string] sprite_vis | %s vis=%s sprite_vis=%s tex=%s
+Temp/B11CrashshotProbe.gd:105 [string] inst_sprites | PROBE inst_sprites wind=
+Temp/B11RestoreProbe.gd:94 [string] map_size |  map_size=
+Temp/B11RestoreProbe.gd:148 [string] invisible_solid | PROBE invisible_solid around hero solid=%d uncovered=%d %s
+Temp/B11RestoreProbe.gd:169 [string] grp_test_npc | grp_test_npc
+Temp/B11RestoreProbe.gd:169 [string] grp_ai_test3 | grp_ai_test3
+Temp/B11RestoreProbe.gd:194 [string] battle_active | PROBE battle_active=
+Temp/B11RestoreProbe.gd:195 [string] world_frozen |  world_frozen=
+Temp/B11RestoreProbe.gd:196 [string] grid_ready | PROBE grid_ready=
+Temp/B11RestoreProbe.gd:197 [string] settlement_cells |  settlement_cells=
+Temp/B11RestoreProbe.gd:198 [string] map_groups |  map_groups=
+Temp/B11RestoreProbe.gd:208 [string] town_rects | PROBE town_rects=
+Temp/B11RestoreProbe.gd:225 [string] monsters_inside_town | PROBE monsters_inside_town real_parse=%d engine_parse=%d
+Temp/B11RestoreProbe.gd:225 [string] real_parse | PROBE monsters_inside_town real_parse=%d engine_parse=%d
+Temp/B11RestoreProbe.gd:225 [string] engine_parse | PROBE monsters_inside_town real_parse=%d engine_parse=%d
+Temp/B11RestoreProbe.gd:236 [dot] CITY_BUILDINGS | if not MODEL_DEFINE.CITY_BUILDINGS.has(_variant):
+Temp/B11RestoreProbe.gd:266 [string] gate_walkable | PROBE castle blocked=%d solid=%d tokens=%s gate_walkable=%s
+Temp/B11RestoreProbe.gd:311 [string] battle_active | PROBE motion brains=%d moved=%d still=%d battle_active=%s frozen=%s
+Temp/DumpMap.gd:61 [dot] _keys | var _keys := _counts._keys()
+Temp/EngineNames.gd:30 [string] ENGINE_NAMES | ENGINE_NAMES 
+Temp/MapgenDiag.gd:24 [string] by_type |  by_type=

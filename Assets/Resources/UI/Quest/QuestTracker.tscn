@@ -1,0 +1,85 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/QuestTracker.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="HeaderBg"]
+bg_color = Color(0.05, 0.06, 0.09, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.22, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BodyBg"]
+bg_color = Color(0.04, 0.05, 0.08, 0.78)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.22, 0.5)
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="QuestTracker" type="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -234.0
+offset_top = 157.0
+offset_right = -14.0
+offset_bottom = 187.0
+grow_horizontal = 0
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Header" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HeaderBg")
+
+[node name="QuestTitle" type="Label" parent="Header"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_right = -30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.93, 0.82, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "任务追踪"
+vertical_alignment = 1
+
+[node name="CollapseButton" type="Button" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.0
+offset_top = 5.0
+offset_right = -4.0
+offset_bottom = 25.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "−"
+
+[node name="Body" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BodyBg")

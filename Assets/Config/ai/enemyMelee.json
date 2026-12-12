@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "battle",
+  "id": "enemyMelee",
+  "name": "近战压迫",
+  "desc": "贴身敌人：确认还有敌人后使用攻击技能，没有目标则等待。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "press",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "hasEnemy",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "enemyCount",
+                "value": 0
+              }
+            },
+            {
+              "id": "strike",
+              "type": "action",
+              "props": {
+                "action": "cast",
+                "tag": "attack"
+              }
+            }
+          ]
+        },
+        {
+          "id": "hold",
+          "type": "action",
+          "props": {
+            "action": "wait"
+          }
+        }
+      ]
+    }
+  }
+}

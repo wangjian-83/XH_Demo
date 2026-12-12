@@ -1,0 +1,13 @@
+{
+  "ShopGoods1": {"item": "equip_armor_1", "qty": 1, "price": 3},
+  "ShopGoods2": {"item": "equip_boots_1", "qty": 1, "price": 4},
+  "ShopGoods3": {"item": "equip_belt_1", "qty": 1, "price": 5},
+  "ShopGoods4": {"item": "artifact_orb_1", "qty": 1, "price": 6},
+  "ShopGoods5": {"item": "hero_mage_1", "qty": 1, "price": 8},
+  "ShopGoods6": {"item": "conPotion", "qty": 1, "price": 10},
+  "ShopGoods7": {"item": "matWood", "qty": 1, "price": 12},
+  "ShopGoods8": {"item": "artifact_bell_1", "qty": 1, "price": 15},
+  "ShopGoods9": {"item": "", "qty": 1, "price": 18},
+  "ShopGoods10": {"item": "heart_flame_1", "qty": 1, "price": 22},
+  "ShopGoods11": {"item": "artifact_compass_1", "qty": 1, "price": 30}
+}

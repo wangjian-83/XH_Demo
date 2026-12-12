@@ -1,0 +1,107 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="循环"
+config/description="横版战旗"
+run/main_scene="res://Assets/Scene/Boot/boot.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+run/flush_stdout_on_print=true
+boot_splash/bg_color=Color(0.043, 0.055, 0.082, 1)
+boot_splash/show_image=false
+config/icon="res://Assets/Resources/Texture/icons/icon.svg"
+
+[autoload]
+
+Kernel="*res://Assets/Scripts/Autoload/kernel.gd"
+tt="*res://Addons/ttsdk/api/tt.gd"
+
+[debug]
+
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/inference_on_variant=1
+gdscript/warnings/native_method_override=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://Addons/AiGraph/plugin.cfg", "res://Addons/data_editor/plugin.cfg", "res://Addons/EventEditor/plugin.cfg", "res://Addons/GitUpload/plugin.cfg", "res://Addons/RandomMapEditor/plugin.cfg", "res://Addons/ReloadProject/plugin.cfg", "res://Addons/ttsdk/plugin.cfg", "res://Addons/ttsdk.editor/plugin.cfg")
+
+[gui]
+
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
+theme/default_font_size=26
+
+[input]
+
+game_cancel={
+"deadzone": 0.2,
+"events": []
+}
+game_map={
+"deadzone": 0.2,
+"events": []
+}
+game_character={
+"deadzone": 0.2,
+"events": []
+}
+game_team_edit={
+"deadzone": 0.2,
+"events": []
+}
+game_interact={
+"deadzone": 0.2,
+"events": []
+}
+game_move_range={
+"deadzone": 0.2,
+"events": []
+}
+game_confirm={
+"deadzone": 0.2,
+"events": []
+}
+game_move_left={
+"deadzone": 0.2,
+"events": []
+}
+game_move_right={
+"deadzone": 0.2,
+"events": []
+}
+game_move_up={
+"deadzone": 0.2,
+"events": []
+}
+game_move_down={
+"deadzone": 0.2,
+"events": []
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.055, 0.082, 1)

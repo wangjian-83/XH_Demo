@@ -1,0 +1,58 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+  PASS Kernel.boot
+  PASS 世界场景可加载
+WORLD SEED 288020366
+  PASS 世界加载完成
+  PASS 地图 256×512
+  PASS 地面节点存在
+  PASS 地面着色器已挂上
+  PASS 着色器地图尺寸一致
+  PASS UI 独立 CanvasLayer（layer=5）
+  PASS 小地图挂 HUD 层
+  PASS 小地图面板鼠标穿透
+  PASS 返回按钮仍可点击
+  PASS 小地图迷雾材质已挂上
+  PASS 物件标记齐全（1514）
+  PASS 建筑/矿/资源/宝箱都不贴水（0）
+  PASS 矿洞格不可走（0）
+  PASS 视野内物件按需生成（30 / 全图 1530 格）
+  PASS 英雄棋子已生成
+  PASS 寻路网格已建立
+  PASS 牌坊中央通道可走 (40, 17)
+  PASS 瞭望塔两侧塔基不可走
+  PASS 找到门缝两端都能站的瞭望塔
+  PASS 门缝一步穿过（1 步）
+  PASS 门缝在移动范围里 (36, 20)
+  PASS 岩地地表可走，山石由物件挡（(58, 5)）
+  PASS 小水洼能走、成片水域挡路（浅120/深7312，错0）
+  PASS 己方城镇视野已揭开（171 格）
+  PASS 找到己方城镇
+  PASS 己方城镇视野超出角色 3 格视野
+  PASS 中立城镇不提供视野
+  PASS 迷雾层已挂上
+  PASS 范围层就位且默认隐藏
+  PASS 按 A 进入移动状态
+  PASS 范围格数 288（10 格内）
+  PASS 10 格外的格子不显示
+  PASS 范围最大 10 格（半径 10 内，未超标）
+  PASS 边界不可走格全部红边（49/49）
+  PASS 红边只落在 10 格内的不可走格（错 0）
+  PASS 石头轮廓进入显示遮罩（189）
+  PASS 绿格只画可达且不在石头轮廓内的格（288/288）
+  PASS 石头轮廓不产生隐形墙（0）
+  PASS 范围层已显示
+  PASS 范围外点击不走
+  PASS 按 A 后点绿格走到 (37, 17)
+  PASS 走一次后范围收起
+  PASS 收手后点范围外不走
+  PASS 找到可走目标 (43, 21)
+  PASS 走位结束
+  PASS 英雄到达目标 (43, 21)（astar=7 mine=7 end=(43, 21)）
+  PASS 走过之后迷雾扩大（171 → 200）
+  PASS 视野移出后回收格子 (42, 18)
+  PASS 视野移回后取回（30 个）
+
+RESULT: 51 passed, 0 failed

@@ -1,0 +1,83 @@
+{
+  "Tag": "npc_1",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "",
+      "Text": "你好，旅行者！我这货担正缺些山货：兽肉×3、木材×4。凑齐了交给我，我按行价付你 60 金币，再搭两瓶小血瓶。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        { "Text": "给你，清点好。", "NextNodeId": "n_thanks", "TriggerEventId": "t_request" },
+        { "Text": "不给了，告辞。", "NextNodeId": "n_bye", "TriggerEventId": null }
+      ],
+      "EditorPos": [120, 120]
+    },
+    "n_thanks": {
+      "Id": "n_thanks",
+      "SpeakerName": "",
+      "Text": "爽快！这些货够我赶到下一座镇子了。这是说好的答谢，收好。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        { "Text": "再见。", "NextNodeId": null, "TriggerEventId": null }
+      ],
+      "EditorPos": [420, 120]
+    },
+    "n_bye": {
+      "Id": "n_bye",
+      "SpeakerName": "",
+      "Text": "唉，行吧。货凑齐了随时来找我，我就在这条路上。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        { "Text": "再见。", "NextNodeId": null, "TriggerEventId": null }
+      ],
+      "EditorPos": [420, 320]
+    },
+    "n_poor": {
+      "Id": "n_poor",
+      "SpeakerName": "",
+      "Text": "这……还不够数呀。差多少你心里有数，凑齐了再谈这单生意。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        { "Text": "知道了。", "NextNodeId": null, "TriggerEventId": null }
+      ],
+      "EditorPos": [420, 520]
+    },
+    "n_done": {
+      "Id": "n_done",
+      "SpeakerName": "",
+      "Text": "货我已经收够啦，再收也用不上了。多谢老兄成全，后会有期。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        { "Text": "告辞。", "NextNodeId": null, "TriggerEventId": null }
+      ],
+      "EditorPos": [420, 720]
+    }
+  },
+  "EditorTriggers": {
+    "t_request": {
+      "Id": "t_request",
+      "Type": "request",
+      "Name": "交付山货",
+      "QuestId": "4",
+      "ReqItems": [
+        { "Id": "mat_meat", "Value": 3 },
+        { "Id": "mat_wood", "Value": 4 }
+      ],
+      "PoorNodeId": "n_poor",
+      "DoneNodeId": "n_done",
+      "NextNodeId": "n_thanks",
+      "EditorPos": [720, 120]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+	"id": "default",
+	"name": "标准战斗流程",
+	"max_rounds": 30,
+	"max_steps": 4000,
+	"entry": "init",
+	"context": {
+		"timeout": false,
+		"mutual_dead": false,
+		"winner": ""
+	},
+	"nodes": [
+		{
+			"id": "init",
+			"type": "init",
+			"next": "round_start"
+		},
+		{
+			"id": "round_start",
+			"type": "round_start",
+			"yield": true,
+			"next": "build_order"
+		},
+		{
+			"id": "build_order",
+			"type": "build_order",
+			"next": "actor_turn"
+		},
+		{
+			"id": "actor_turn",
+			"type": "actor_turn",
+			"yield": true,
+			"next": "check_end"
+		},
+		{
+			"id": "check_end",
+			"type": "check_end",
+			"branches": [
+				{
+					"if": "mutual_dead",
+					"next": "draw_end"
+				},
+				{
+					"if": "blue_alive <= 0",
+					"next": "defeat"
+				},
+				{
+					"if": "red_alive <= 0",
+					"next": "victory"
+				},
+				{
+					"if": "timeout",
+					"next": "timeout_end"
+				},
+				{
+					"if": "order_index >= order_size",
+					"next": "round_start"
+				},
+				{
+					"else": true,
+					"next": "actor_turn"
+				}
+			]
+		},
+		{
+			"id": "victory",
+			"type": "victory",
+			"set": {
+				"winner": "blue",
+				"ended": true
+			},
+			"next": "end"
+		},
+		{
+			"id": "defeat",
+			"type": "defeat",
+			"set": {
+				"winner": "red",
+				"ended": true
+			},
+			"next": "end"
+		},
+		{
+			"id": "draw_end",
+			"type": "end",
+			"reason": "mutual_dead",
+			"next": ""
+		},
+		{
+			"id": "timeout_end",
+			"type": "end",
+			"reason": "timeout",
+			"next": ""
+		},
+		{
+			"id": "end",
+			"type": "end",
+			"reason": "battle_end",
+			"next": ""
+		}
+	]
+}

@@ -1,0 +1,137 @@
+#### tests/BirdPathFollowProbe.tscn
+  tests/BirdPathFollowProbe.gd:314 || SCRIPT ERROR: Invalid call. Nonexistent 'float' constructor.
+#### tests/ChatProbe.tscn
+  tests/ChatProbe.gd:21 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/ChatProbe.gd:21 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+#### tests/DefeatUiLockProbe.tscn
+  Assets/Scripts/Battle/BattleService.Gd:1 || SCRIPT ERROR: Parse Error: Class "BattleService" hides a global script class.
+  tests/DefeatUiLockProbe.gd:0 || SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+#### tests/FastEquivProbe.tscn
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+  tests/FastEquivProbe.gd:68 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+#### tests/FishReelProbe.tscn
+  tests/FishReelProbe.gd:153 || SCRIPT ERROR: Invalid call. Nonexistent function 'Process (via call)' in base 'Control (FishingPanel.gd)'.
+  tests/FishReelProbe.gd:153 || SCRIPT ERROR: Invalid call. Nonexistent function 'Process (via call)' in base 'Control (FishingPanel.gd)'.
+  tests/FishReelProbe.gd:112 || SCRIPT ERROR: Invalid call. Nonexistent function 'Process (via call)' in base 'Control (FishingPanel.gd)'.
+#### tests/Gen1024LowwaterProbe.tscn
+  tests/Gen1024LowwaterProbe.gd:45 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/Gen1024PhasesProbe.tscn
+  tests/Gen1024PhasesProbe.gd:32 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/Gen1024Probe.tscn
+  tests/Gen1024Probe.gd:44 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+  tests/Gen1024Probe.gd:44 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/Gen1024WaterAbProbe.tscn
+  tests/Gen1024WaterAbProbe.gd:45 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+  tests/Gen1024WaterAbProbe.gd:45 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/Gen512Probe.tscn
+  tests/Gen512Probe.gd:31 || SCRIPT ERROR: Invalid access to property or key '_phase' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/InputRouter.tscn
+  tests/InputRouter.gd:49 || SCRIPT ERROR: Invalid assignment of property or key '_echo' with value of type 'bool' on a base object of type 'InputEventKey'.
+#### tests/InteractFootprintProbe.tscn
+  Assets/Scripts/Adventure/ObjectStreamLayer.gd:1334 || SCRIPT ERROR: Attempt to call function 'null::null (Callable)' on a null instance.
+#### tests/InteractPointProbe.tscn
+  tests/InteractPointProbe.gd:33 || SCRIPT ERROR: Invalid call. Nonexistent function 'interact' in base 'RefCounted (InteractionService.gd)'.
+#### tests/InteractionProviderProbe.tscn
+  Assets/Scripts/Adventure/interactions/DigProvider.gd:39 || SCRIPT ERROR: Invalid call. Nonexistent function 'DigLedger' in base 'RefCounted (FakeService)'.
+  Assets/Scripts/Adventure/interactions/DigProvider.gd:39 || SCRIPT ERROR: Invalid call. Nonexistent function 'DigLedger' in base 'RefCounted (FakeService)'.
+#### tests/JobStepBudgetProbe.tscn
+  tests/JobStepBudgetProbe.gd:49 || SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor.
+#### tests/MapGenTimingProbe.tscn
+  tests/MapGenTimingProbe.gd:109 || SCRIPT ERROR: Invalid call. Nonexistent 'int' constructor.
+  tests/MapGenTimingProbe.gd:109 || SCRIPT ERROR: Invalid call. Nonexistent 'int' constructor.
+  tests/MapGenTimingProbe.gd:81 || SCRIPT ERROR: Invalid access to property or key 'map' on a base object of type 'Dictionary'.
+#### tests/MinimapPaletteProbe.tscn
+  tests/MinimapPaletteProbe.gd:29 || SCRIPT ERROR: Invalid call. Nonexistent function 'setup' in base 'Node2D (FogMinimapLayer.gd)'.
+#### tests/MonsterBlockWindowProbe.tscn
+  tests/MonsterBlockWindowProbe.gd:143 || SCRIPT ERROR: Invalid call. Nonexistent function 'clear' in base 'RefCounted (WorldMonsterLedger.gd)'.
+#### tests/MonsterPartySizeProbe.tscn
+  tests/MonsterPartySizeProbe.gd:33 || SCRIPT ERROR: Invalid assignment of property or key '_seed' with value of type 'int' on a base object of type 'RandomNumberGenerator'.
+#### tests/NetANotifierProbe.tscn
+  tests/NetANotifierProbe.gd:94 || SCRIPT ERROR: Invalid access to property or key 'onToast' on a base object of type 'RefCounted (ToastSink)'.
+  tests/NetANotifierProbe.gd:37 || SCRIPT ERROR: Invalid access to property or key 'Events' on a base object of type 'Dictionary'.
+  tests/NetANotifierProbe.gd:94 || SCRIPT ERROR: Invalid access to property or key 'onToast' on a base object of type 'RefCounted (ToastSink)'.
+  tests/NetANotifierProbe.gd:64 || SCRIPT ERROR: Invalid access to property or key 'Events' on a base object of type 'Dictionary'.
+#### tests/NetEBattleAuthorityProbe.tscn
+  tests/NetEBattleAuthorityProbe.gd:29 || SCRIPT ERROR: Invalid call. Nonexistent function 'start' in base 'RefCounted (BattleAuthority)'.
+#### tests/NetEWorldCacheMeasure.tscn
+  tests/NetEWorldCacheMeasure.gd:103 || SCRIPT ERROR: Invalid call. Nonexistent function 'delete' in base 'RefCounted (WorldCache.gd)'.
+#### tests/NetEWorldCacheProbe.tscn
+  tests/NetEWorldCacheProbe.gd:29 || SCRIPT ERROR: Invalid call. Nonexistent function 'delete' in base 'RefCounted (WorldCache.gd)'.
+#### tests/NetZFullChainProbe.tscn
+  tests/NetZFullChainProbe.gd:44 || SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'RefCounted (ServiceRegistry)'.
+#### tests/OccludeAlphaProbe.tscn
+  tests/OccludeAlphaProbe.gd:32 || SCRIPT ERROR: Invalid call. Nonexistent function 'TokenOccludeAlpha' in base 'Control (WorldView.gd)'.
+#### tests/PassageGenProbe.tscn
+  tests/PassageGenProbe.gd:40 || SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Array'.
+#### tests/PathEditorProbe.tscn
+  tests/PathEditorProbe.gd:378 || SCRIPT ERROR: Invalid access to property or key '_title' on a base object of type 'GraphNode'.
+#### tests/PathTaskProbe.tscn
+  tests/PathTaskProbe.gd:36 || SCRIPT ERROR: Invalid access to property or key 'points' on a base object of type 'RefCounted (PathTask.gd)'.
+  tests/PathTaskProbe.gd:59 || SCRIPT ERROR: Invalid access to property or key 'points' on a base object of type 'RefCounted (PathTask.gd)'.
+  tests/PathTaskProbe.gd:105 || SCRIPT ERROR: Invalid access to property or key 'source' on a base object of type 'RefCounted (PathTask.gd)'.
+#### tests/ProbeNpcArtfaceFacing.tscn
+  Temp/ProbeNpcArtfaceFacing.gd:19 || SCRIPT ERROR: Invalid call. Nonexistent function 'defaultData' in base 'Node (SaveStore)'.
+#### tests/ProbeNpcDialoguePause.tscn
+  Temp/ProbeNpcDialoguePause.gd:32 || SCRIPT ERROR: Invalid call. Nonexistent function 'defaultData' in base 'Node (SaveStore)'.
+#### tests/ProbeWorldSceneEntry.tscn
+  Temp/ProbeWorldSceneEntry.gd:30 || SCRIPT ERROR: Invalid call. Nonexistent function 'defaultData' in base 'Node (SaveStore)'.
+#### tests/ReproTownLoss.tscn
+  tests/ReproTownLoss.gd:42 || SCRIPT ERROR: Invalid access to property or key '_objects' on a base object of type 'RefCounted (AdventureMapJob)'.
+#### tests/RidgeGapProbe.tscn
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+  tests/RidgeGapProbe.gd:72 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+#### tests/StoneBlendProbe.tscn
+  tests/StoneBlendProbe.gd:44 || SCRIPT ERROR: Invalid assignment of property or key '_material' with value of type 'ShaderMaterial' on a base object of type 'ColorRect'.
+#### tests/TestInteractionUi.tscn
+  tests/TestInteractionUi.gd:67 || SCRIPT ERROR: Invalid call. Nonexistent function 'activate' in base 'Node (Module.gd)'.
+#### tests/TestQuestPanel.tscn
+  tests/TestQuestPanel.gd:64 || SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'RefCounted (ServiceRegistry)'.
+#### tests/TmpRosterProbe.tscn
+  tests/TmpRosterRunner.gd:15 || SCRIPT ERROR: Invalid assignment of property or key 'backend' with value of type 'Nil' on a base object of type 'Node (SaveStore)'.
+#### tests/TmpRosterRunner.tscn
+  tests/TmpRosterRunner.gd:15 || SCRIPT ERROR: Invalid assignment of property or key 'backend' with value of type 'Nil' on a base object of type 'Node (SaveStore)'.
+#### tests/TuningProbe.tscn
+  tests/TuningProbe.gd:48 || SCRIPT ERROR: Invalid call. Nonexistent function 'ApplyTuning (via call)' in base 'Nil'.
+#### tests/WorldDigModuleProbe.tscn
+  tests/WorldDigModuleProbe.gd:105 || SCRIPT ERROR: Invalid assignment of property or key '_ledger' with value of type 'RefCounted (LedgerSpy)' on a base object of type 'RefCounted (SimSpy
+#### tests/WorldHudModuleProbe.tscn
+  tests/WorldHudModuleProbe.gd:66 || SCRIPT ERROR: Invalid assignment of property or key '_hud' with value of type 'RefCounted (HudSpy)' on a base object of type 'Node (WorldHudBridge.gd)
+  tests/WorldHudModuleProbe.gd:84 || SCRIPT ERROR: Invalid assignment of property or key '_hud' with value of type 'RefCounted (HudSpy)' on a base object of type 'Node (WorldHudBridge.gd)
+#### tests/WorldLoaderModuleProbe.tscn
+  tests/WorldLoaderModuleProbe.gd:82 || SCRIPT ERROR: Invalid access to property or key '_torn' on a base object of type 'RefCounted (LayerSpy)'.
+  tests/WorldLoaderModuleProbe.gd:150 || SCRIPT ERROR: Invalid access to property or key '_weather' on a base object of type 'RefCounted (EnvSpy)'.
+  tests/WorldLoaderModuleProbe.gd:95 || SCRIPT ERROR: Invalid assignment of property or key '_grid' with value of type 'AStarGrid2D' on a base object of type 'Node (WorldLoader.gd)'.
+#### tests/WorldNpcModuleProbe.tscn
+  tests/WorldNpcModuleProbe.gd:60 || SCRIPT ERROR: Invalid assignment of property or key 'NpcBrain' with value of type 'RefCounted' on a base object of type 'Node (WorldNpcView.gd)'.
+#### tests/WorldbuildEquivProbe.tscn
+  tests/WorldbuildEquivProbe.gd:57 || SCRIPT ERROR: Invalid call. Nonexistent function 'GetData' in base 'Image'.
+  tests/WorldbuildEquivProbe.gd:57 || SCRIPT ERROR: Invalid call. Nonexistent function 'GetData' in base 'Image'.
+#### tests/sim/NetEWorldAiProbe.tscn
+  tests/sim/NetEWorldAiProbe.gd:125 || SCRIPT ERROR: Invalid call. Nonexistent function 'AiReady' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:157 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:157 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:147 || SCRIPT ERROR: Invalid access to property or key 'count' on a base object of type 'Dictionary'.
+  tests/sim/NetEWorldAiProbe.gd:213 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:272 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:272 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:261 || SCRIPT ERROR: Invalid access to property or key 'count' on a base object of type 'Dictionary'.
+  tests/sim/NetEWorldAiProbe.gd:310 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+  tests/sim/NetEWorldAiProbe.gd:345 || SCRIPT ERROR: Invalid call. Nonexistent function 'AttachAi' in base 'RefCounted (WorldSim)'.
+#### tests/sim/NetEWorldFogclockProbe.tscn
+  tests/sim/NetEWorldFogclockProbe.gd:285 || SCRIPT ERROR: Invalid call. Nonexistent function 'PickWeatherCell (via call)' in base 'Nil'.
+#### tests/sim/NetEWorldHeroProbe.tscn
+  tests/sim/NetEWorldHeroProbe.gd:368 || SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+#### tests/sim/NetEWorldOwnershipProbe.tscn
+  tests/sim/NetEWorldOwnershipProbe.gd:114 || SCRIPT ERROR: Invalid call. Nonexistent function 'count' in base 'RefCounted (WorldObjectStore.gd)'.
+  tests/sim/NetEWorldOwnershipProbe.gd:181 || SCRIPT ERROR: Invalid call. Nonexistent function 'count' in base 'RefCounted (WorldObjectStore.gd)'.
+  tests/sim/NetEWorldOwnershipProbe.gd:294 || SCRIPT ERROR: Invalid call. Nonexistent function '_slot' in base 'RefCounted (WorldMonsterLedger.gd)'.

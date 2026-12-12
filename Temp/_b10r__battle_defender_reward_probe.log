@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 防守方胜利
+  PASS 标记为玩家胜利
+  PASS 防守胜利也发战利品
+  PASS 防守胜利也发金币
+  PASS 结算显示木材数量（木材 ×3  /  兽肉 ×2  /  金币 ×23  /  附魔尘 ×1）
+  PASS 结算显示兽肉数量（木材 ×3  /  兽肉 ×2  /  金币 ×23  /  附魔尘 ×1）
+  PASS 有战利品时不走空提示
+  PASS 同类战利品合并数量（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+  PASS 其他战利品保留（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+  PASS 金币仍显示（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+RESULT: 11 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

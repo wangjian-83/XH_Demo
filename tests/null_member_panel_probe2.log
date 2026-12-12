@@ -1,0 +1,29 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 面板 tscn 可加载 PASS
+PROBE GroupToggle 节点存在 PASS
+PROBE 组块默认收起（遮挡） PASS
+PROBE 引用列表与成员列表都在 PASS
+PROBE 占地一行字由代码接进面板、插在成员列表上方 PASS
+PROBE 宽高输入框已撤（尺寸自动算） PASS
+PROBE 组下拉有 1 项 PASS
+PROBE 首个组已选中并装载（grp_sample_watch） PASS
+PROBE 成员行 2 条 = elements 2 PASS
+PROBE 装载归一化：旧 dx/dy/fixed/width/height 已剥掉 PASS
+PROBE 占地一行字正确（成员 2 · 占地 7×7（随成员自动，生成时盒内随机落位）） PASS
+PROBE 引用行回填并收集（1 行） PASS
+PROBE 加成员 → elements +1（实测 3） PASS
+PROBE 加成员 → 行跟着长（实测 3） PASS
+PROBE 对象下拉首项是「任意」（空元数据） PASS
+PROBE 新成员默认选「任意」 PASS
+PROBE 占地一行字随成员更新（成员 3 · 占地 7×7（随成员自动，生成时盒内随机落位）） PASS
+PROBE 删成员 → elements 回落、占地缩回（成员 2 · 占地 7×7（随成员自动，生成时盒内随机落位）） PASS
+PROBE 新建组生效（grp_529） PASS
+PROBE 新建组成员清空 PASS
+PROBE 删除组生效 PASS
+PROBE 原组未受波及 PASS
+PROBE 折叠开关可展开 PASS
+PROBE 折叠开关可收起 PASS
+PROBE npc_group_panel done pass=24 fail=0

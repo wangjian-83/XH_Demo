@@ -1,0 +1,32 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 组库读出 2 组 PASS
+PROBE 样例组 grp_sample_camp 存在 PASS
+PROBE NPC 表读出 3 行 PASS
+PROBE NPC 行带对话 id PASS
+PROBE 组引用归一化：剔空 id、count 封顶（3 行） PASS
+PASSAGE 整块占地清掉 3 件物件
+PROBE 含组地图可生成 PASS
+PROBE NPC 物件 3 个（实测 3） PASS
+PROBE 组物件 8 件（实测 8） PASS
+PROBE NPC 物件都能回 NPC 表（立绘/对话齐全） PASS
+PROBE 营地固定元素偏移吻合（每实例 2 座建筑） PASS
+PROBE 哨岗固定元素偏移吻合（塔 + NPC） PASS
+PROBE 组元素都落在合法地格（0 个坏格） PASS
+PROBE 老图不带组引用时归一化为空 PASS
+PROBE 交互服务认得 npc 类型 PASS
+PROBE NPC 所在格可点击命中 PASS
+PROBE 相邻一格可触发 NPC 交互 PASS
+PROBE NPC 交互只抛一次事件 PASS
+PROBE 事件名是 npc.talk_requested PASS
+PROBE payload 带对话 id npc_1 PASS
+PROBE payload 带 npc_id PASS
+PROBE 表里没有的 NPC 只发提示不崩 PASS
+PROBE npc_1 首节点可读 PASS
+PROBE 首节点说话人 = 测试NPC PASS
+PROBE 首节点 2 个选项 PASS
+PROBE art/ 相对键映射成 res://（res://Assets/Resources/Texture/units/00050.webp） PASS
+PROBE 缺 id / 缺文件都返回空节点 PASS
+PROBE npc_group done pass=26 fail=0

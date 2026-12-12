@@ -1,0 +1,3800 @@
+[
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "set_buff_provider",
+  "hits": [
+   "tests/_buff_bar_probe.gd:43: _bar.call(\"set_buff_provider\", Callable(self, \"_fake_buffs\"))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "_buffs",
+  "hits": [
+   "Assets/Scripts/Meta/MetaService.gd:482: var _buffs: Dictionary = Meta().get(\"buffs\", {})",
+   "tests/_buff_bar_probe.gd:8: var _buffs: Array = []"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "_show_detail",
+  "hits": [
+   "tests/_buff_bar_probe.gd:99: _bar.call(\"_show_detail\", \"reveal\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "_hide_detail",
+  "hits": [
+   "tests/_buff_bar_probe.gd:118: _bar.call(\"_hide_detail\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "func",
+  "name": "format_remain",
+  "hits": [
+   "tests/_buff_bar_probe.gd:91: _check(_bar.call(\"format_remain\", 60.0) == \"1:00\", \"格式 60s → 1:00\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "var",
+  "name": "_slots",
+  "hits": [
+   "Assets/Scripts/Adventure/world_monster_ledger.gd:19: var _slots: Dictionary = {}",
+   "Assets/Scripts/Craft/CraftRules.gd:239: var _slots := ComponentEntries(recipe)",
+   "Assets/Scripts/Data/DataLogic.gd:77: var _slots: Array = []",
+   "Assets/Scripts/Input/InputBindings.gd:137: var _slots := INPUT_MODEL.DefaultSlotCount(_action)",
+   "Assets/Scripts/Meta/MetaService.gd:699: var _slots := HeartSlots(hero_id)",
+   "tests/_buff_bar_probe.gd:85: _check(str(_bar.get(\"_slots\").keys()) == \"[\\\"swift\\\"]\", \"到期后只剩 swift（实际 %s）\" % str(_bar.get(\"_slots\").keys()))"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "var",
+  "name": "_detail",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:180: var _detail: Dictionary = _value",
+   "Assets/Scripts/Quest/quest_service.gd:17: var _detail: Control = null",
+   "tests/_buff_bar_probe.gd:100: var detail := _bar.get(\"_detail\") as PanelContainer"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/buff_bar.gd",
+  "kind": "var",
+  "name": "_detail_name",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:275: var name_label: Label = craft.get(\"_detail_name\")",
+   "tests/_enchant_slot_ui_probe.gd:46: _check(str(view.get(\"_detail_name\").text).contains(\"左手套\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/CharacterSelect/portrait_cell.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_target_picker.gd:23: func setup(candidates: Array, current: String) -> void:"
+  ],
+  "count_files": 183
+ },
+ {
+  "file": "Assets/Scripts/UI/CharacterSelect_view.gd",
+  "kind": "func",
+  "name": "_on_save_pressed",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:285: _save_button.pressed.connect(_on_save_pressed)",
+   "tests/test_data_editor_ui.gd:427: page.call(\"_on_save_pressed\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/CharacterSelect_view.gd",
+  "kind": "func",
+  "name": "_on_scene_pressed",
+  "hits": [
+   "tests/_scene_select_memory_probe.gd:44: second.call(\"_on_scene_pressed\", _cell_of(second, 256))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/CharacterSelect_view.gd",
+  "kind": "var",
+  "name": "_scene_by_cell",
+  "hits": [
+   "tests/_scene_select_memory_probe.gd:84: for cell in (view.get(\"_scene_by_cell\") as Dictionary).keys():"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/CharacterSelect_view.gd",
+  "kind": "var",
+  "name": "_selected_scene_size",
+  "hits": [
+   "tests/_scene_select_memory_probe.gd:32: var size1 := int(first.get(\"_selected_scene_size\"))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/clock_dial.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/clock_dial.gd",
+  "kind": "var",
+  "name": "_clock",
+  "hits": [
+   "Assets/Scripts/Adventure/disaster_layer.gd:194: ## （_aftermath/_clock/_liftables/_disaster 探针与 _typhoon_shot 都按 _view 层取过这份清单）。",
+   "Assets/Scripts/Adventure/world_hosts.gd:18: \"clock\": func(): return view._loader._clock,",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:746: var _clock:",
+   "Assets/Scripts/Adventure/world_loader.gd:241: var _clock: Variant = null",
+   "Assets/Scripts/Adventure/world_monster_bridge.gd:151: var _clock:",
+   "Assets/Scripts/Adventure/world_npc_view.gd:155: var _clock:"
+  ],
+  "count_files": 13
+ },
+ {
+  "file": "Assets/Scripts/UI/clock_dial.gd",
+  "kind": "var",
+  "name": "_hours",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:444: func on_clock_minute_changed(_hours: float) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:629: func _on_clock_minute_changed(_hours: float) -> void:",
+   "tests/_thunder_probe.gd:96: func trigger(kind: StringName, _cell: Vector2i, _radius: int, _hours: float) -> void:"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/clock_dial.gd",
+  "kind": "var",
+  "name": "_day",
+  "hits": [
+   "Assets/Scripts/Adventure/world_dig_ledger.gd:9: var _day: Callable",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:760: func _on_clock_day_changed(_day: int) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:706: func _on_clock_day_changed(_day: int)-> void:",
+   "Assets/Scripts/Clock/ClockService.gd:134: var _day := DaysElapsed()",
+   "tests/test_dig_ledger.gd:10: var _day := 10"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/day_veil.gd",
+  "kind": "var",
+  "name": "_clock",
+  "hits": [
+   "Assets/Scripts/Adventure/disaster_layer.gd:194: ## （_aftermath/_clock/_liftables/_disaster 探针与 _typhoon_shot 都按 _view 层取过这份清单）。",
+   "Assets/Scripts/Adventure/world_hosts.gd:18: \"clock\": func(): return view._loader._clock,",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:746: var _clock:",
+   "Assets/Scripts/Adventure/world_loader.gd:241: var _clock: Variant = null",
+   "Assets/Scripts/Adventure/world_monster_bridge.gd:151: var _clock:",
+   "Assets/Scripts/Adventure/world_npc_view.gd:155: var _clock:"
+  ],
+  "count_files": 13
+ },
+ {
+  "file": "Assets/Scripts/UI/debug_weather_panel.gd",
+  "kind": "func",
+  "name": "_make_button",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:74: toolbar.add_child(_make_button(\"加载\", _on_reload))",
+   "Addons/AiGraph/emotion_tuning_panel.gd:111: toolbar.add_child(_make_button(\"加载\", _on_reload))"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/debug_weather_panel.gd",
+  "kind": "signal",
+  "name": "weather_requested",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:77: if panel.has_signal(\"weather_requested\"):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/debug_weather_panel.gd",
+  "kind": "signal",
+  "name": "bird_requested",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:79: if panel.has_signal(\"bird_requested\"):",
+   "tests/_bird_button_probe.gd:3: ## 实景里的\"飞鸟\"按钮探针：走产品同一条路（debug_panel.bird_requested → world_view._on_debug_bird）。"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/debug_weather_panel.gd",
+  "kind": "const",
+  "name": "ITEMS",
+  "hits": [
+   "tests/_battle_item_ui_probe.gd:9: const ITEMS := {",
+   "tests/_battle_throw_rune_probe.gd:16: const ITEMS := {",
+   "tests/_seed_enchant_content.gd:50: print(\"ITEMS \", items_saved)",
+   "tests/_seed_talisman_buff.gd:32: print(\"ITEMS \", saved)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_fly_fish.gd",
+  "kind": "func",
+  "name": "fly",
+  "hits": [
+   "Addons/data_editor/data_schema.gd:190: \"options\": [[\"walk\", \"走\"], [\"run\", \"跑\"], [\"sneak\", \"潜行\"], [\"swim\", \"游\"], [\"fly\", \"飞\"], [\"burrow\", \"钻地\"]]},",
+   "Assets/Scripts/Locomotion/locomotion_model.gd:11: ##   \"air\": {\"default\": \"fly\", \"tiers\": {\"fly\": {\"speed\": 420}}}",
+   "Assets/Scripts/Locomotion/locomotion_model_define.gd:24: const TIER_FLY := \"fly\"",
+   "tests/locomotion_unit.gd:60: \"air\": {\"default\": \"fly\", \"tiers\": {\"fly\": {\"speed\": 520}}},"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_fly_fish.gd",
+  "kind": "var",
+  "name": "_from",
+  "hits": [
+   "Assets/Scripts/Battle/core/grid_battle.gd:1746: func(_from: Vector2i, _to: Vector2i) -> float: return 1.0)",
+   "Assets/Scripts/Locomotion/locomotion_medium.gd:21: func step_cost(_from: Vector2i, _to: Vector2i) -> float:",
+   "tests/locomotion_unit.gd:133: func(_from: Vector2i, _to: Vector2i) -> float: return 2.0)",
+   "tests/_monster_scheduler_probe.gd:157: world.step_pixels = func(_from: Vector2i, _to: Vector2i) -> float: return 1.0"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_fly_fish.gd",
+  "kind": "var",
+  "name": "_to",
+  "hits": [
+   "Assets/Scripts/Battle/core/grid_battle.gd:1746: func(_from: Vector2i, _to: Vector2i) -> float: return 1.0)",
+   "Assets/Scripts/Locomotion/locomotion_medium.gd:21: func step_cost(_from: Vector2i, _to: Vector2i) -> float:",
+   "tests/locomotion_unit.gd:133: func(_from: Vector2i, _to: Vector2i) -> float: return 2.0)",
+   "tests/_monster_scheduler_probe.gd:157: world.step_pixels = func(_from: Vector2i, _to: Vector2i) -> float: return 1.0"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_fly_fish.gd",
+  "kind": "var",
+  "name": "_t",
+  "hits": [
+   "Assets/Scripts/Adventure/fish_jump_fx.gd:57: var _t := -1.0",
+   "Assets/Scripts/Meta/MetaService.gd:787: var _t := Team()",
+   "tests/_gather_keep_unit.gd:17: func begin_timed(_d: float, _t: String, action: Callable, cancel_action: Callable) -> bool:"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_fly_fish.gd",
+  "kind": "signal",
+  "name": "arrived",
+  "hits": [
+   "tests/_camera_edges_probe.gd:198: var arrived := hero == edge_cell",
+   "tests/_minimap_live_probe.gd:75: var arrived := mini_hero.position",
+   "tests/_monster_ai_probe.gd:189: var arrived := _bt_intent_with(point_tree, {\"point_dist\": 0.5})",
+   "tests/_stream_order_probe.gd:118: var arrived := await _wait_arrival(view, target)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "func",
+  "name": "_on_rod_pressed",
+  "hits": [
+   "tests/_fish_reel_probe.gd:64: panel.call(\"_on_rod_pressed\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "func",
+  "name": "_on_reel_pressed",
+  "hits": [
+   "tests/_fish_reel_probe.gd:74: panel.call(\"_on_reel_pressed\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "func",
+  "name": "_set_status",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1167: _set_status(\"情绪值由情绪层写、冷却标记由冷却节点写，不能登记成用户变量。\")",
+   "Addons/AiGraph/ai_settings_panel.gd:112: _set_status(\"找不到数据文件：\" + path)",
+   "Addons/AiGraph/emotion_tuning_panel.gd:180: _set_status(\"模拟已重置（规则改动保留）\")",
+   "Addons/AiGraph/path_preset_window.gd:410: _set_status(\"已切到 %s。\" % _record_name(_record))",
+   "Addons/data_editor/data_editor_page.gd:320: _set_status(\"加载完成，但有 %d 张表读取失败：%s\" % [error_count, \" / \".join(_store.load_errors.keys())], true)",
+   "Addons/data_editor/quest_target_picker.gd:163: _set_status(\"这张表现在没有可选数据\", true)"
+  ],
+  "count_files": 8
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "func",
+  "name": "_refresh_basket",
+  "hits": [
+   "tests/_fish_reel_probe.gd:128: panel.call(\"_refresh_basket\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "var",
+  "name": "_phase",
+  "hits": [
+   "Assets/Scripts/Adventure/fish_spot_marker.gd:29: var _phase := 0.0",
+   "Assets/Scripts/Adventure/map_gen_job.gd:198: var _phase := P_TERRAIN",
+   "Assets/Scripts/Battle/tactics_view.gd:52: var _phase := \"idle\"",
+   "tests/map_gen_timing_probe.gd:5: ##    用 job._phase（只读）标注该步属于哪个阶段，按阶段聚合 总耗时/步数/最大单步。",
+   "tests/_battle_item_ui_probe.gd:44: _check(str(view.get(\"_phase\")) == \"item_target\", \"点击投掷进入物品选目标\")",
+   "tests/_fish_reel_probe.gd:66: _check(int(panel.get(\"_phase\")) == 1, \"b_waiting\")"
+  ],
+  "count_files": 13
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "var",
+  "name": "_countdown",
+  "hits": [
+   "tests/_fish_reel_probe.gd:67: var wait: float = panel.get(\"_countdown\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/fishing_panel.gd",
+  "kind": "var",
+  "name": "_basket",
+  "hits": [
+   "tests/_fish_reel_probe.gd:127: panel.set(\"_basket\", full)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "func",
+  "name": "begin",
+  "hits": [
+   "Addons/ttsdk.editor/export_templates.gd:126: print(\"begin download: %s\" % [url])",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:413: _gather_loading.call(\"begin\", duration, title)",
+   "Assets/Scripts/Adventure/sim/world_sim.gd:950: ## 网格分帧建图：begin 收下当前地图（换图探针也走这条）并起状态机；step 按时间预算推进。",
+   "Assets/Scripts/Locomotion/click_control.gd:46: if not _mover.begin(points, walk_speed):",
+   "Assets/Scripts/Locomotion/locomotion_mover.gd:17: ## 当前这一段的起点（第一段就是 begin 传进来的真实像素位置）。",
+   "tests/frame_pace_probe.gd:16: print(\"PACE begin godot=%s\" % Engine.get_version_info().get(\"string\", \"?\"))"
+  ],
+  "count_files": 9
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "func",
+  "name": "cancel",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:3189: var cancel := Button.new()",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:426: var cancel: Callable = _gather_cancel",
+   "Assets/Scripts/Input/InputModel.gd:5: const ACTION_CANCEL := &\"cancel\"",
+   "tests/input_router.gd:45: _check(InputModel.ActionOf(_key(KEY_ESCAPE)) == InputModel.ACTION_CANCEL, \"Esc 翻译成 cancel\")",
+   "tests/test_interaction_ui.gd:157: bar.cancel()"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "func",
+  "name": "show_result",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:444: _gather_loading.call(\"show_result\", success, text)",
+   "tests/test_interaction_ui.gd:144: bar.show_result(true, \"获得 木材×2\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "func",
+  "name": "hide_result",
+  "hits": [
+   "tests/test_interaction_ui.gd:149: bar.hide_result()"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "func",
+  "name": "is_running",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:452: if bool(_gather_loading.call(\"is_running\")):",
+   "tests/test_interaction_ui.gd:132: _check(bar.visible and bar.is_running(), \"begin 后显示且在读条\")",
+   "tests/_gather_cancel_probe.gd:54: return bar != null and bool(bar.call(\"is_running\"))",
+   "tests/_gather_world_probe.gd:85: and loading.call(\"is_running\") == true, \"采集读条正在跑\")",
+   "tests/_world_interaction_probe.gd:155: _check(loading != null and loading.call(\"is_running\") == true, \"挖掘按钮点出读条\")",
+   "tests/sim/_netE_world_fogclock_probe.gd:236: _check(clock.IsRunning() == sim_b.clock_running(), \"显示壳 is_running 读 sim\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "var",
+  "name": "_duration",
+  "hits": [
+   "Assets/Scripts/Adventure/monster_brain.gd:518: _idle = _duration(\"wait\", PATROL_WAIT_DEFAULT)",
+   "Assets/Scripts/Meta/MetaService.gd:267: var _duration := float(_grant.get(\"duration_seconds\", 60.0))",
+   "tests/_gather_provider_config_probe.gd:22: func begin_timed(_duration: float, _title: String, action: Callable, _cancel: Callable) -> bool:",
+   "tests/_interaction_provider_probe.gd:57: func begin_timed(_duration: float, _title: String, action: Callable,",
+   "tests/_walk_logic_probe.gd:57: # 怪物旧实现 _duration(\"pause\")：数字原样、数组 randf_range、缺省 randf_range"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "var",
+  "name": "_elapsed",
+  "hits": [
+   "Assets/Scripts/Boot/Boot.gd:75: var _elapsed := Time.get_ticks_msec() - _started",
+   "Assets/Scripts/Core/save/SaveStore.gd:408: var _elapsed := Time.get_ticks_msec() - lastPutMsec",
+   "Assets/Scripts/Util/PerfWatch.gd:408: var _elapsed := float(Time.get_ticks_usec() - started) / 1000.0"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "var",
+  "name": "_running",
+  "hits": [
+   "Addons/GitUpload/git_upload_dialog.gd:18: var _running := false",
+   "tests/_npc_social_world_probe.gd:195: clock.set(\"_running\", true)",
+   "tests/_npc_speech_live_probe.gd:198: clock.set(\"_running\", true)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "signal",
+  "name": "completed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:398: _gather_loading.connect(&\"completed\", Callable(self, \"_on_gather_loading_completed\"))",
+   "Assets/Scripts/Core/events/Topics.gd:36: # 事件话题：merge.completed。",
+   "tests/test_interaction_ui.gd:128: bar.completed.connect(_on_completed)",
+   "tests/_gather_cancel_probe.gd:5: ## ③ 不移动 → 正常读完发 completed；④ 移动后角色确实按新指令走（强制移动允许）。"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/gather_loading.gd",
+  "kind": "signal",
+  "name": "cancelled",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:399: _gather_loading.connect(&\"cancelled\", Callable(self, \"_on_gather_loading_cancelled\"))",
+   "tests/test_interaction_ui.gd:129: bar.cancelled.connect(_on_cancelled)",
+   "tests/_gather_cancel_probe.gd:85: print(\"GC click_move: running_before=%s running_after=%s cancelled=%d done=%d moved=%s\" % ["
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/hero_portrait.gd",
+  "kind": "func",
+  "name": "texture",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:2674: var texture := _load_preview_texture(type, value)",
+   "Addons/data_editor/interact_shape_canvas.gd:99: func set_entry(entry: Dictionary, texture: Texture2D) -> void:",
+   "Addons/ttsdk/video/tt_video_stream_player.gd:93: var texture: Texture2D = playback.get_texture()",
+   "Assets/PlateauLab/plateau_lab.gd:236: var texture := ImageTexture.create_from_image(image)",
+   "Assets/Resources/UI/CharacterSelect/portrait_cell.tscn:66: vec4 tex = texture(TEXTURE, UV);",
+   "Assets/Resources/UI/Shop/shop_ad_card.tscn:26: texture = ExtResource(\"2_feather\")"
+  ],
+  "count_files": 56
+ },
+ {
+  "file": "Assets/Scripts/UI/hero_portrait.gd",
+  "kind": "var",
+  "name": "_cache",
+  "hits": [
+   "Assets/Scripts/Adventure/run_snapshot.gd:17: var _cache = WorldCache.new()"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "push_event",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:129: _call_arg(\"push_event\", text)",
+   "Assets/Scripts/Adventure/world_hosts.gd:57: \"push_event\": Callable(view, \"_env_push_event\"),",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:385: func push_event(text: String) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:537: _hud_view.push_event(text)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "push_chat",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:600: _hud.push_chat(text)",
+   "tests/_world_hud_module_probe.gd:17: func push_chat(text: String, channel: String = \"\", subchannel: String = \"\") -> void:"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "set_hero_label",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:631: _hud.set_hero_label(text)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "set_cell_info",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:626: _hud.set_cell_info(text)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "set_hint",
+  "hits": [
+   "Assets/Scripts/Adventure/disaster_layer.gd:124: ##   resort/patch_minimap/update_minimap/show_cell_info/set_hint/close_move_range = 视图同名原件",
+   "Assets/Scripts/Adventure/world_env_bridge.gd:422: _call_arg(\"set_hint\", \"雷击定身 · %d 游戏分钟\" % LIGHTNING_STUN_GAME_MINUTES)",
+   "Assets/Scripts/Adventure/world_hosts.gd:46: \"set_hint\": func(text: String) -> void: view._hud_view._set_hint(text),",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:616: _hud.set_hint(text)",
+   "Assets/Scripts/Adventure/world_team_view.gd:313: _call_arg(\"set_hint\", text)",
+   "tests/_world_hud_module_probe.gd:20: func set_hint(text: String) -> void:"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "append_hint",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:621: _hud.append_hint(text)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "_on_chat_input_gui_input",
+  "hits": [
+   "tests/_chat_probe.gd:74: hud.call(\"_on_chat_input_gui_input\", ev)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "_send_chat",
+  "hits": [
+   "tests/_chat_probe.gd:65: hud.call(\"_send_chat\")",
+   "tests/_teleport_probe.gd:38: # 聊天入口 9.4 搬进 UI 件 hud_bar：输入框从 _hud 取，发送走 hud 的 _send_chat。"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "_toggle_chat_panel",
+  "hits": [
+   "tests/input_world_probe.gd:90: hud.call(\"_toggle_chat_panel\")",
+   "tests/_chat_probe.gd:55: hud.call(\"_toggle_chat_panel\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "is_chat_open",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1187: if _hud != null and _hud.has_method(\"is_chat_open\") and bool(_hud.is_chat_open()):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "func",
+  "name": "input_close_chat",
+  "hits": [
+   "tests/_chat_enter_probe.gd:62: hud.call(\"input_close_chat\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "var",
+  "name": "_chat_history",
+  "hits": [
+   "tests/_npc_say_line_probe.gd:83: var history: Variant = hud.get(\"_chat_history\")",
+   "tests/_npc_speech_live_probe.gd:118: var history: Variant = hud.get(\"_chat_history\")",
+   "tests/_npc_state_timeline_probe.gd:50: var history: Variant = hud.get(\"_chat_history\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "signal",
+  "name": "chat_submitted",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:367: if _hud != null and _hud.has_signal(\"chat_submitted\"):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_bar.gd",
+  "kind": "const",
+  "name": "HudInput",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:32: # 聊天输入框开着：世界快捷键整组停用，按键交给输入框打字；Esc 仍由 HudInput 收。",
+   "tests/input_world_probe.gd:101: _check(chat_popup != null and not chat_popup.visible, \"Esc 关闭聊天（无焦点走 HudInput）\")",
+   "tests/_chat_enter_probe.gd:3: ## 回车快速聊天探针：加载真实世界，直接给 HudInput 一个 Enter，确认聊天弹窗打开并抓焦点。"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_input.gd",
+  "kind": "func",
+  "name": "InputPriority",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:25: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputBase.gd:17: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputService.gd:40: if _rank < 0 and unit.has_method(\"InputPriority\"):",
+   "tests/_input_fake_unit.gd:17: func InputPriority() -> int:"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_input.gd",
+  "kind": "func",
+  "name": "HandleInput",
+  "hits": [
+   "Assets/Scripts/Input/InputBase.gd:32: func HandleInput(event: InputEvent) -> bool:",
+   "Assets/Scripts/Input/InputService.gd:34: if not unit.has_method(\"HandleInput\"):",
+   "tests/_chat_enter_probe.gd:49: var ok = unit.call(\"HandleInput\", ev)",
+   "tests/_npc_interact_world_probe.gd:114: var handled = input_unit.call(\"HandleInput\", ev)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_input.gd",
+  "kind": "func",
+  "name": "OnCancel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:70: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/Battle/battle_input.gd:35: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/Input/InputBase.gd:43: return OnCancel(event)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_input.gd",
+  "kind": "var",
+  "name": "_hud",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hosts.gd:241: \"get__hud\": func() -> Variant: return view._hud_view._hud,",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:141: var _hud: Variant = null",
+   "Assets/Scripts/Adventure/world_input_view.gd:229: var _hud:",
+   "tests/input_world_probe.gd:87: var hud = _view.get(\"_hud_view\").get(\"_hud\")",
+   "tests/_chat_enter_probe.gd:34: var hud: Node = _view.get(\"_hud_view\").get(\"_hud\")",
+   "tests/_chat_probe.gd:32: # 聊天/底栏这套 9.4 搬进 UI 件 hud_bar：输入框、日志、弹窗都从 _hud 取，不读视图里的旧字段。"
+  ],
+  "count_files": 15
+ },
+ {
+  "file": "Assets/Scripts/UI/hud_input.gd",
+  "kind": "const",
+  "name": "InputMgrScript",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "Assets/Scripts/Battle/battle_input.gd:6: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_router.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_world_probe.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/item_grade.gd",
+  "kind": "func",
+  "name": "desc_text",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:818: var desc_text := str(skill.get(\"desc\", \"\"))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/item_grade.gd",
+  "kind": "const",
+  "name": "GradeDefine",
+  "hits": [
+   "Assets/Scripts/Core/define/GradeDefine.gd:2: class_name GradeDefine",
+   "Assets/Scripts/Quest/quest_service.gd:230: var tier_name := GradeDefine.NameOf(int(view.get(\"tier\", 0)))"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/item_grade.gd",
+  "kind": "const",
+  "name": "STATES",
+  "hits": [
+   "Assets/Scripts/Net/net_model_define.gd:14: const STATES := [STATE_OFFLINE, STATE_ONLINE, STATE_AUTHED]"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "func",
+  "name": "InputStage",
+  "hits": [
+   "Assets/Scripts/Battle/battle_input.gd:23: func InputStage() -> int:",
+   "Assets/Scripts/Input/InputBase.gd:12: func InputStage() -> int:",
+   "Assets/Scripts/Input/InputService.gd:127: if _unit.has_method(\"InputStage\") and int(_unit.call(\"InputStage\")) != stage:",
+   "tests/_input_fake_unit.gd:13: func InputStage() -> int:"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "func",
+  "name": "InputPriority",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:25: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputBase.gd:17: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputService.gd:40: if _rank < 0 and unit.has_method(\"InputPriority\"):",
+   "tests/_input_fake_unit.gd:17: func InputPriority() -> int:"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "func",
+  "name": "InputActive",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:29: func InputActive() -> bool:",
+   "Assets/Scripts/Battle/battle_input.gd:27: func InputActive() -> bool:",
+   "Assets/Scripts/Input/InputBase.gd:22: func InputActive() -> bool:",
+   "Assets/Scripts/Input/InputService.gd:129: if _unit.has_method(\"InputActive\") and not bool(_unit.call(\"InputActive\")):",
+   "tests/_input_fake_unit.gd:21: func InputActive() -> bool:",
+   "tests/_npc_interact_world_probe.gd:109: _check(input_unit.call(\"InputActive\") == true, \"世界输入单元处于激活状态\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "func",
+  "name": "HandleInput",
+  "hits": [
+   "Assets/Scripts/Input/InputBase.gd:32: func HandleInput(event: InputEvent) -> bool:",
+   "Assets/Scripts/Input/InputService.gd:34: if not unit.has_method(\"HandleInput\"):",
+   "tests/_chat_enter_probe.gd:49: var ok = unit.call(\"HandleInput\", ev)",
+   "tests/_npc_interact_world_probe.gd:114: var handled = input_unit.call(\"HandleInput\", ev)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "var",
+  "name": "_view",
+  "hits": [
+   "Assets/Scripts/Adventure/disaster_layer.gd:61: ## _game_hours  = 视图 _game_hours（时钟归视图；探针仍按 _view.call(\"_game_hours\") 调）",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:50: view.connect(&\"Closed\", func(_view, _result: Dictionary) -> void:",
+   "Assets/Scripts/Adventure/world_input.gd:9: var _view: Node = null",
+   "Assets/Scripts/Battle/battle_input.gd:8: var _view: Node = null",
+   "tests/input_keybind_probe.gd:11: var _view: Control = null",
+   "tests/input_world_probe.gd:11: var _view: Control = null"
+  ],
+  "count_files": 95
+ },
+ {
+  "file": "Assets/Scripts/UI/keybind_input.gd",
+  "kind": "const",
+  "name": "InputMgrScript",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "Assets/Scripts/Battle/battle_input.gd:6: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_router.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_world_probe.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/module.gd",
+  "kind": "func",
+  "name": "Setup",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:8: func Setup() -> bool:",
+   "Assets/Scripts/AI/AIService.gd:65: func Setup(module: Variant) -> bool:",
+   "Assets/Scripts/AI/EmotionModel.gd:20: func Setup(rules: Dictionary) -> void:",
+   "Assets/Scripts/AI/MemoryService.gd:14: func Setup(module: Variant) -> bool:",
+   "Assets/Scripts/AI/Module.gd:21: func Setup() -> bool:",
+   "Assets/Scripts/Audio/module.gd:14: func Setup() -> bool:"
+  ],
+  "count_files": 49
+ },
+ {
+  "file": "Assets/Scripts/UI/module.gd",
+  "kind": "func",
+  "name": "Activate",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:15: func Activate() -> bool:",
+   "Assets/Scripts/Autoload/Kernel.gd:256: if _node.has_method(\"Activate\"):",
+   "Assets/Scripts/Battle/module.gd:25: func Activate() -> bool:",
+   "Assets/Scripts/Clock/Module.gd:49: func Activate() -> bool:",
+   "Assets/Scripts/Core/module/GameModule.gd:28: func Activate() -> bool:",
+   "Assets/Scripts/Data/Module.gd:33: func Activate() -> bool:"
+  ],
+  "count_files": 12
+ },
+ {
+  "file": "Assets/Scripts/UI/module.gd",
+  "kind": "func",
+  "name": "Teardown",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:25: func Teardown() -> void:",
+   "Assets/Scripts/AI/Module.gd:39: func Teardown() -> void:",
+   "Assets/Scripts/Audio/module.gd:37: func Teardown() -> void:",
+   "Assets/Scripts/Autoload/Kernel.gd:260: if _node.has_method(\"Teardown\"):",
+   "Assets/Scripts/Battle/module.gd:56: func Teardown() -> void:",
+   "Assets/Scripts/Clock/Module.gd:81: func Teardown() -> void:"
+  ],
+  "count_files": 15
+ },
+ {
+  "file": "Assets/Scripts/UI/module.gd",
+  "kind": "var",
+  "name": "ui",
+  "hits": [
+   "Assets/Resources/UI/Theme/game_theme.tres:3: [ext_resource type=\"FontFile\" path=\"res://Assets/Fonts/ui.ttf\" id=\"1_font\"]",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:309: var ui: Control = null",
+   "Assets/Scripts/Battle/module.gd:26: var ui = UIMgr.Instance",
+   "Assets/Scripts/Core/define/ConstDefine.gd:33: # 模块 id：ui。",
+   "Assets/Scripts/Core/events/Topics.gd:27: # 事件话题：ui.view_opened。",
+   "Assets/Scripts/Core/module/ModuleCatalog.gd:28: \"ui\": {"
+  ],
+  "count_files": 28
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "register_view",
+  "hits": [
+   "Assets/Scripts/Battle/module.gd:28: ui.register_view(&\"battle\", \"res://Assets/Resources/UI/Battle/tactics_view.tscn\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "has_view",
+  "hits": [
+   "tests/test_interaction_ui.gd:69: _check(ui.has_view(&\"dialogue\"), \"UI 模块注册了 dialogue 视图\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "register_screen_host",
+  "hits": [
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:189: UIMgr.Instance.register_screen_host(VIEW_BATTLE, battle_center)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "unregister_screen_host",
+  "hits": [
+   "Assets/Scripts/Adventure/world_view.gd:385: UIMgr.Instance.unregister_screen_host(VIEW_BATTLE)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "open_screen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_service.gd:197: var battle_view = _ui.open_screen(&\"battle\", {\"service\": self})",
+   "tests/_battle_items_visual_probe.gd:48: var view = UIMgr.Instance.open_screen(&\"battle\", {\"service\": battle})"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "open_popup",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:42: var view = UIMgr.Instance.open_popup(&\"dialogue\", _dialogue_args(node, speaker, portrait))",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:518: UIMgr.Instance.open_popup(&\"shop\", {}, true)",
+   "Assets/Scripts/Adventure/world_input_view.gd:674: view = UIMgr.Instance.open_popup(&\"fishing\", {\"spot\": [cell.x, cell.y],",
+   "Assets/Scripts/Battle/tactics_view.gd:291: UIMgr.Instance.open_popup(&\"battle_items\", {",
+   "tests/input_keybind_probe.gd:96: UIMgr.Instance.open_popup(&\"settings\")",
+   "tests/test_interaction_ui.gd:4: ##  1) 对话视图：真实 UI 模块注册 + open_popup 打开 + 说话人/正文/选项渲染 + 选项/继续信号 + 立绘左右 + 关闭；"
+  ],
+  "count_files": 28
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "notify_view_closing",
+  "hits": [
+   "Assets/Scripts/Core/ui/UIView.gd:34: Ui.notify_view_closing(self, result)",
+   "tests/_craft_workbench_ui_probe.gd:47: func notify_view_closing(_view, _result: Dictionary = {}) -> void:"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "close_top",
+  "hits": [
+   "tests/_item_ui_probe.gd:149: UIMgr.Instance.close_top()"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "close_all",
+  "hits": [
+   "Assets/Scripts/Battle/battle_service.gd:196: _ui.close_all()",
+   "tests/input_keybind_probe.gd:107: UIMgr.Instance.close_all()",
+   "tests/_bag_tools_shot.gd:91: UIMgr.Instance.close_all()",
+   "tests/_item_ui_probe.gd:202: UIMgr.Instance.close_all()",
+   "tests/_team_bar_shot.gd:183: UIMgr.Instance.close_all()",
+   "tests/_ui_pause_probe.gd:167: UIMgr.Instance.close_all()"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "is_modal_open",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1220: if UIMgr.is_live() and UIMgr.Instance.is_modal_open():",
+   "tests/ui_flow.gd:38: _check(ui != null and ui.is_modal_open(), \"战旗界面已压栈\")",
+   "tests/_character_probe.gd:250: _check(not UIMgr.Instance.is_modal_open(), \"关闭后弹窗栈已空\")",
+   "tests/_headless_battle_probe.gd:56: _check(not UIMgr.Instance.is_modal_open(), \"不打开战斗界面\")",
+   "tests/_hero_target_probe.gd:87: _check(not UIMgr.Instance.is_modal_open(), \"精英交战不打开战斗界面\")"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "is_modal_blocking",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1185: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "Assets/Scripts/Adventure/world_loader.gd:1397: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "Assets/Scripts/Adventure/world_team_view.gd:353: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "tests/_ai_world_window_probe.gd:107: var modal_blocking: bool = bool(UIMgr.Instance.is_modal_blocking()) if UIMgr.is_live() else false",
+   "tests/_dig_glow_refresh_probe.gd:111: str(UIMgr.is_live() and UIMgr.Instance.is_modal_blocking())])",
+   "tests/_npc_interact_world_probe.gd:103: print(\"PROBE diag modal=%s paused=%s\" % [str(UIMgr.Instance.is_modal_blocking()), str(get_tree().paused)])"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "is_view_open",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:530: if UIMgr.Instance.is_view_open(&\"craft\"):",
+   "Assets/Scripts/Adventure/world_input_view.gd:642: if UIMgr.is_live() and UIMgr.Instance.is_view_open(&\"fishing\"):",
+   "Assets/Scripts/Battle/tactics_view.gd:286: if UIMgr.Instance.is_view_open(&\"battle_items\"):",
+   "tests/input_keybind_probe.gd:106: _check(UIMgr.Instance.is_view_open(&\"keybind\"), \"入口打开按键设置\")",
+   "tests/input_world_probe.gd:51: _check(UIMgr.is_live() and UIMgr.Instance.is_view_open(&\"character\"), \"B 打开角色面板\")",
+   "tests/test_interaction_ui.gd:82: _check(ui.is_view_open(&\"dialogue\"), \"对话视图压栈可见\")"
+  ],
+  "count_files": 16
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "close_view",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:531: UIMgr.Instance.close_view(&\"craft\")",
+   "Assets/Scripts/Battle/tactics_view.gd:287: UIMgr.Instance.close_view(&\"battle_items\")",
+   "tests/test_interaction_ui.gd:109: _check(ui.close_view(&\"dialogue\"), \"close_view 关闭对话\")",
+   "tests/_battle_item_panel_integration_probe.gd:73: UIMgr.Instance.close_view(&\"battle_items\")",
+   "tests/_character_probe.gd:28: _check(not UIMgr.Instance.close_view(&\"character\"), \"没开着时关不掉\")",
+   "tests/_craft_quality_affix_probe.gd:387: ui.close_view(&\"craft\")"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "toast",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:26: UIMgr.Instance.toast(\"这个 NPC 还没有配置对话或功能\")",
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:416: UIMgr.Instance.toast(\"当前队伍没有人能参战（0 血），请用药或切换队伍。\")",
+   "Assets/Scripts/Adventure/world_loader.gd:1545: UIMgr.Instance.toast(\"广告未能完成，请稍后再试。\")",
+   "Assets/Scripts/Battle/tactics_view.gd:378: Ui.toast(\"无法使用该物品\")",
+   "Assets/Scripts/Core/events/Topics.gd:31: # 事件话题：ui.toast。",
+   "Assets/Scripts/Quest/quest_mgr.gd:56: ## 任务名（toast / 日志用）。"
+  ],
+  "count_files": 9
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "confirm",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1576: ## 建筑交互触发方式：auto = 门直接触发；confirm = 确定触发（E / 点击）。缺省 confirm，旧档手感不变。",
+   "Assets/Scripts/Adventure/world_loader.gd:1465: UIMgr.Instance.confirm(",
+   "Assets/Scripts/Battle/tactics_view.gd:466: Ui.confirm(\"确定攻击点\", body, _on_cast_confirmed, _on_cast_cancelled, \"确定\", \"取消\", \"right\", 0.35)",
+   "Assets/Scripts/Core/define/ConstDefine.gd:140: # 建筑交互触发方式：auto = 门直接触发（走到门格就开）；confirm = 确定触发（走到门格后",
+   "Assets/Scripts/Core/events/Topics.gd:84: # 建筑交互触发方式切了：payload 是 ConstDefine.DOOR_TRIGGER_*（auto/confirm）。",
+   "Assets/Scripts/Input/InputModel.gd:19: const ACTION_CONFIRM := &\"confirm\""
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "show_loading",
+  "hits": [
+   "Addons/ttsdk/api/tt.gd:258: func show_loading(...args: Array[Variant]) -> TTAsyncShowLoading:"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/null_ui_service.gd",
+  "kind": "func",
+  "name": "hide_loading",
+  "hits": [
+   "Addons/ttsdk/api/tt.gd:253: func hide_loading() -> TTAsyncHideLoading:"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_target_picker.gd:23: func setup(candidates: Array, current: String) -> void:"
+  ],
+  "count_files": 183
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "var",
+  "name": "_target",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_brain.gd:100: var _target := Vector2.ZERO",
+   "Assets/Scripts/Adventure/fishing_rig.gd:28: var _target := Vector2.ZERO",
+   "Assets/Scripts/AI/NullAIService.gd:52: _target: Variant = null, _expects_response: bool = true,",
+   "Assets/Scripts/Core/frame/FrameJobs.gd:105: var _target: Variant = run.get_object()",
+   "Assets/Scripts/Core/hotupdate/HotUpdateService.gd:100: var _target := _install_root.path_join(_rel)",
+   "Assets/Scripts/Core/save/SaveStore.gd:556: var _target: Dictionary = _by_def[_def_id]"
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "var",
+  "name": "_rect",
+  "hits": [
+   "tests/_rain_wind_probe.gd:10: var _rect: ColorRect",
+   "tests/_snow_wind_probe.gd:26: var _rect: ColorRect",
+   "tests/_snow_wind_ramp_probe.gd:17: var _rect: ColorRect"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "var",
+  "name": "_dragging",
+  "hits": [
+   "Assets/PlateauLab/plateau_lab.gd:38: var _dragging := false",
+   "Assets/Scripts/Adventure/big_map_pan.gd:17: var _dragging := false"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "var",
+  "name": "dragged",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:798: split.dragged.connect(_on_split_dragged)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/panel_drag.gd",
+  "kind": "var",
+  "name": "_restored",
+  "hits": [
+   "Assets/Scripts/Adventure/world_snapshot.gd:14: var _restored := false",
+   "Assets/Scripts/Craft/CraftService.gd:154: var _restored := 0"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "ui_drag",
+  "hits": [
+   "tests/test_quest_panel.gd:123: var tracker_drag: Variant = tracker.call(\"ui_drag\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "open",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1958: var file := FileAccess.open(normalized, FileAccess.WRITE)",
+   "Addons/AiGraph/ai_settings_panel.gd:144: var backup := FileAccess.open(backup_path, FileAccess.WRITE)",
+   "Addons/AiGraph/emotion_tuning_panel.gd:241: var backup := FileAccess.open(backup_path, FileAccess.WRITE)",
+   "Addons/data_editor/data_editor_page.gd:1466: var dir := DirAccess.open(\"res://Assets/Config/ai\")",
+   "Addons/data_editor/data_store.gd:50: var file := FileAccess.open(path, FileAccess.READ)",
+   "Addons/data_editor/field_type_store.gd:154: var bak := FileAccess.open(path + \".bak\", FileAccess.WRITE)"
+  ],
+  "count_files": 72
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "close",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1964: file.close()",
+   "Addons/AiGraph/ai_settings_panel.gd:149: backup.close()",
+   "Addons/AiGraph/emotion_tuning_panel.gd:246: backup.close()",
+   "Addons/data_editor/data_store.gd:54: file.close()",
+   "Addons/data_editor/field_type_store.gd:160: bak.close()",
+   "Addons/EventEditor/event_graph_store.gd:193: file.close()"
+  ],
+  "count_files": 44
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "is_open",
+  "hits": [
+   "Assets/Scripts/Net/ws_transport.gd:22: func is_open() -> bool:",
+   "Assets/Scripts/Quest/quest_service.gd:73: if _detail.is_open():",
+   "tests/_netA_ws_socket_probe.gd:42: _check(sock.is_open() == false, \"基类 is_open=false\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "_refresh_info_scroll",
+  "hits": [
+   "tests/test_quest_panel.gd:337: detail.call(\"_refresh_info_scroll\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "func",
+  "name": "_place",
+  "hits": [
+   "Assets/Scripts/Adventure/world_markers.gd:351: _place(node, anchor, kind, float(marker.get(\"phase\", 0.0)))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "var",
+  "name": "_quest_id",
+  "hits": [
+   "Assets/Scripts/Quest/null_quest_service.gd:34: func quest_available(_quest_id: String) -> bool:"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "var",
+  "name": "_item_count",
+  "hits": [
+   "tests/_dig_world_probe.gd:94: var items_before := _item_count()",
+   "tests/_enemy_gather_probe.gd:57: var items_before := _item_count(data)",
+   "tests/_headless_battle_probe.gd:31: var items_before := _item_count(data)",
+   "tests/_visible_probe.gd:81: var before: int = _item_count()"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "var",
+  "name": "_item_rows",
+  "hits": [
+   "Addons/RandomMapEditor/map_editor_panel.gd:1997: _fill_option(item, _item_rows(), str(data.get(\"Id\", data.get(\"item\", \"\"))))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "var",
+  "name": "_info_max",
+  "hits": [
+   "tests/test_quest_panel.gd:338: _check(detail.get(\"_info_max\") > 0.0, \"长描述产生可滚范围（max=%.1f）\" % detail.get(\"_info_max\"))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "signal",
+  "name": "closed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:833: if team_edit_panel != null and not team_edit_panel.is_connected(\"closed\", _on_team_edit_closed):",
+   "Assets/Scripts/Core/events/Topics.gd:62: const BATTLE_CLOSED := &\"battle.closed\"",
+   "Assets/Scripts/Core/platform/AdService.gd:191: _result[\"closed\"] = true",
+   "Assets/Scripts/Core/platform/DouyinAdBackend.gd:135: Finish({\"ok\": true, \"rewarded\": ReadBool(input, [\"is_ended\", \"isEnded\"]), \"closed\": true})",
+   "Assets/Scripts/Core/platform/MockAdBackend.gd:30: Shown.emit({\"ok\": true, \"closed\": true})",
+   "Assets/Scripts/Core/platform/WechatAdBackend.gd:67: Shown.emit({\"ok\": true, \"rewarded\": _ended, \"closed\": true, \"unit\": unit})"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "const",
+  "name": "PAD",
+  "hits": [
+   "Addons/data_editor/interact_shape_canvas.gd:19: const PAD := 22.0"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_detail.gd",
+  "kind": "const",
+  "name": "CELL",
+  "hits": [
+   "Addons/AiGraph/path_preset_window.gd:725: var a := Vector2(PATH_ROUTE.CELL.x, PATH_ROUTE.CELL.y)",
+   "Addons/AiGraph/path_route.gd:22: const CELL := PATH_TASK.CELL",
+   "Assets/Scripts/Adventure/path_task.gd:32: const CELL := Vector2(88.0, 44.0)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_reward_cell.gd",
+  "kind": "var",
+  "name": "description",
+  "hits": [
+   "Addons/AiGraph/plugin.cfg:4: description=\"可视化编辑行为树与状态机，校验后导出到 res://Assets/Config/ai/，供运行时 AIService 只读加载。\"",
+   "Addons/data_editor/data_schema.gd:474: {\"key\": \"description\", \"label\": \"描述\", \"type\": \"text\"},",
+   "Addons/data_editor/plugin.cfg:4: description=\"在 Editor 右侧停靠面板编辑 Assets/Config/data 的数据表，带引用校验、跳转、备份保存。\"",
+   "Addons/EventEditor/plugin.cfg:4: description=\"可视化编辑角色对话/战斗/奖励/传送/禁锢/任务事件图，保存到事件数据目录，运行时按对话数据格式读取。\"",
+   "Addons/GitUpload/plugin.cfg:4: description=\"编辑器顶部按钮：填写变更说明后一键 add / commit / push 到 Gitee。\"",
+   "Addons/RandomMapEditor/plugin.cfg:4: description=\"右侧停靠面板：按种子随机生成冒险地图，预览并保存到 Assets/Resources/MapData。\""
+  ],
+  "count_files": 13
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_reward_plane.gd",
+  "kind": "var",
+  "name": "pitch",
+  "hits": [
+   "Assets/Scripts/Audio/audio_mgr.gd:9: ##   AudioMgr.play_sfx(\"hit\", {\"volume_db\": -3.0, \"pitch\": 1.1})       # 带参数",
+   "Assets/Scripts/Audio/audio_service.gd:248: player.pitch_scale = maxf(0.01, float(options.get(\"pitch\", 1.0)))",
+   "tests/_audio_probe.gd:52: var b := AudioMgr.play_sfx(\"probe_beep\", {\"pitch\": 1.5})"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_reward_plane.gd",
+  "kind": "var",
+  "name": "_dragged",
+  "hits": [
+   "Addons/RandomMapEditor/bird_track_window.gd:31: var _dragged := false"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_row.gd",
+  "kind": "var",
+  "name": "quest_id",
+  "hits": [
+   "Addons/EventEditor/event_editor_panel.gd:565: var quest_id := str(trigger.get(\"QuestId\", \"\")).strip_edges()",
+   "Assets/Scripts/Adventure/monster_world.gd:43: ## () -> Dictionary 任务状态（quest_id -> 0/1/2），quest_state 条件读。",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:99: var quest_id := str(trigger.get(\"QuestId\", \"\")).strip_edges()",
+   "Assets/Scripts/Adventure/npc_world.gd:39: ## () -> Dictionary 世界侧每秒缓存的任务状态（quest_id -> 0/1/2）；没接给空字典。",
+   "Assets/Scripts/Adventure/world_markers.gd:308: var quest_id := str(_quest_of_npc.call(obj))",
+   "Assets/Scripts/Adventure/world_npc_view.gd:955: ## 任务状态快照：quest_id -> 0 未接 / 1 可接 / 2 已完成（QuestMgr 只许视图碰，同上搬回）。"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_row.gd",
+  "kind": "signal",
+  "name": "pressed",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:197: if not (event is InputEventKey) or not (event as InputEventKey).pressed:",
+   "Addons/AiGraph/ai_settings_panel.gd:253: func _on_bool_toggled(pressed: bool, target: Dictionary, key: String) -> void:",
+   "Addons/AiGraph/emotion_tuning_panel.gd:502: button.pressed.connect(handler)",
+   "Addons/AiGraph/path_preset_window.gd:297: button.pressed.connect(callback)",
+   "Addons/data_editor/craft_components_editor.gd:98: add.pressed.connect(add_component)",
+   "Addons/data_editor/data_editor_page.gd:252: _add_button.pressed.connect(_on_add_pressed)"
+  ],
+  "count_files": 84
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "func",
+  "name": "ui_drag",
+  "hits": [
+   "tests/test_quest_panel.gd:123: var tracker_drag: Variant = tracker.call(\"ui_drag\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "func",
+  "name": "set_quests",
+  "hits": [
+   "Assets/Scripts/Quest/quest_service.gd:50: _tracker.set_quests(_store.quests())",
+   "tests/test_quest_panel.gd:106: tracker.set_quests(store.quests())"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "func",
+  "name": "quest_ids",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_world.gd:63: var quest_ids: Callable = Callable()",
+   "Assets/Scripts/Adventure/world_npc_view.gd:435: world.quest_ids = func() -> Array:",
+   "Assets/Scripts/Quest/quest_service.gd:76: var ids: Array = _tracker.quest_ids() if _tracker != null and is_instance_valid(_tracker) else []",
+   "tests/test_quest_panel.gd:120: _check(tracker.quest_ids() == [\"1\", \"2\", \"3\", \"4\"], \"quest_ids 顺序正确\")",
+   "tests/_npc_social_probe.gd:366: world.quest_ids = func() -> Array: return []",
+   "tests/sim/_netE_world_sim_probe.gd:355: \"content\": {\"npcs\": [], \"enemies\": [], \"items\": [], \"quest_ids\": []},"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "func",
+  "name": "set_collapsed",
+  "hits": [
+   "tests/test_quest_panel.gd:117: tracker.set_collapsed(true)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "var",
+  "name": "_rows",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:904: var _rows: Variant = _assets.LoadJson(\"data/skills.json\", [])",
+   "Assets/Scripts/Core/save/CharacterRoster.gd:24: var _rows: Variant = saves.GetValue(KEY, [])",
+   "Assets/Scripts/Craft/CraftRules.gd:32: var _rows: Variant = RowsForTable(data, \"craft_doors\")",
+   "Assets/Scripts/Data/DataLogic.gd:55: var _rows: Array = _raw_rows",
+   "Assets/Scripts/Meta/MetaService.gd:312: var _rows: Variant = Data.Table(\"affixes\")",
+   "tests/_npc_shop_transaction_probe.gd:62: for row in (view.get(\"_rows\") as VBoxContainer).get_children():"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/quest_tracker.gd",
+  "kind": "signal",
+  "name": "quest_clicked",
+  "hits": [
+   "Assets/Scripts/Quest/quest_service.gd:51: _tracker.quest_clicked.connect(_on_quest_row_clicked)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/role_badge.gd",
+  "kind": "func",
+  "name": "_on_profile_changed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hero_view.gd:905: func _on_profile_changed(_payload: Variant) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:247: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)",
+   "tests/_split_pool_probe.gd:68: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/role_badge.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/role_badge.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_ai_panel.gd",
+  "kind": "func",
+  "name": "open_panel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:398: ai_panel.call(\"open_panel\", _world_roster(), names, _member_ai)",
+   "tests/_event_panel_roundtrip_probe.gd:12: var panel := store.new_trigger(\"open_panel\", \"panel\", \"打开面板\", [420, 120])"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/team_ai_panel.gd",
+  "kind": "func",
+  "name": "_on_visibility_changed",
+  "hits": [
+   "Addons/RandomMapEditor/map_editor_panel.gd:308: visibility_changed.connect(_on_visibility_changed)",
+   "Assets/Scripts/Adventure/big_map_pan.gd:26: visibility_changed.connect(_on_visibility_changed)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/team_ai_panel.gd",
+  "kind": "var",
+  "name": "_rows",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:904: var _rows: Variant = _assets.LoadJson(\"data/skills.json\", [])",
+   "Assets/Scripts/Core/save/CharacterRoster.gd:24: var _rows: Variant = saves.GetValue(KEY, [])",
+   "Assets/Scripts/Craft/CraftRules.gd:32: var _rows: Variant = RowsForTable(data, \"craft_doors\")",
+   "Assets/Scripts/Data/DataLogic.gd:55: var _rows: Array = _raw_rows",
+   "Assets/Scripts/Meta/MetaService.gd:312: var _rows: Variant = Data.Table(\"affixes\")",
+   "tests/_npc_shop_transaction_probe.gd:62: for row in (view.get(\"_rows\") as VBoxContainer).get_children():"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/team_ai_panel.gd",
+  "kind": "signal",
+  "name": "behavior_changed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:838: if ai_panel != null and not ai_panel.is_connected(\"behavior_changed\", _on_member_ai_changed):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_ai_panel.gd",
+  "kind": "signal",
+  "name": "closed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:833: if team_edit_panel != null and not team_edit_panel.is_connected(\"closed\", _on_team_edit_closed):",
+   "Assets/Scripts/Core/events/Topics.gd:62: const BATTLE_CLOSED := &\"battle.closed\"",
+   "Assets/Scripts/Core/platform/AdService.gd:191: _result[\"closed\"] = true",
+   "Assets/Scripts/Core/platform/DouyinAdBackend.gd:135: Finish({\"ok\": true, \"rewarded\": ReadBool(input, [\"is_ended\", \"isEnded\"]), \"closed\": true})",
+   "Assets/Scripts/Core/platform/MockAdBackend.gd:30: Shown.emit({\"ok\": true, \"closed\": true})",
+   "Assets/Scripts/Core/platform/WechatAdBackend.gd:67: Shown.emit({\"ok\": true, \"rewarded\": _ended, \"closed\": true, \"unit\": unit})"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_on_visibility_changed",
+  "hits": [
+   "Addons/RandomMapEditor/map_editor_panel.gd:308: visibility_changed.connect(_on_visibility_changed)",
+   "Assets/Scripts/Adventure/big_map_pan.gd:26: visibility_changed.connect(_on_visibility_changed)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_on_profile_changed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hero_view.gd:905: func _on_profile_changed(_payload: Variant) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:247: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)",
+   "tests/_split_pool_probe.gd:68: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_on_category_pressed",
+  "hits": [
+   "tests/_team_panel_probe.gd:73: panel.call(\"_on_category_pressed\", \"CategoryMaterial\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_can_drop_at",
+  "hits": [
+   "tests/_team_panel_probe.gd:117: _check(bool(panel.call(\"_can_drop_at\", Vector2.ZERO, {\"hero_id\": \"h3\"}, \"team\", 1)), \"分队角色可拖进主队\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_drop_at",
+  "hits": [
+   "tests/_team_panel_probe.gd:118: panel.call(\"_drop_at\", Vector2.ZERO, {\"hero_id\": \"h3\"}, \"team\", 1)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_cell_at",
+  "hits": [
+   "Addons/data_editor/interact_shape_canvas.gd:612: func _cell_at(pos: Vector2) -> Vector2i:",
+   "Addons/RandomMapEditor/map_preview.gd:132: func _cell_at(local: Vector2) -> Vector2i:",
+   "Assets/Scripts/Adventure/big_map_pan.gd:85: cell_picked.emit(_cell_at(button.position))",
+   "Assets/Scripts/Adventure/interaction_service.gd:45: var _cell_at: Callable",
+   "Assets/Scripts/Battle/grid_board.gd:378: func _cell_at(local: Vector2) -> Vector2i:",
+   "tests/interact_point_probe.gd:183: Callable(self, \"_cell_at\"), Vector2(176.0, 88.0))"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "func",
+  "name": "_set_item_category",
+  "hits": [
+   "tests/_bag_category_label_probe.gd:45: team_panel.call(\"_set_item_category\", team_cell, def)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:887: var _data: Variant = ctx.get(\"data\", null)"
+  ],
+  "count_files": 30
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_meta",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:363: var _meta := AsDict(definition.get(\"blackboard\", {}))",
+   "Assets/Scripts/Battle/battle_service.gd:11: var _meta = null",
+   "Assets/Scripts/Data/DataService.gd:392: var _meta: Dictionary = Saves.Data.get(\"meta\", {})",
+   "tests/_battle_defender_reward_probe.gd:86: service.set(\"_meta\", null)",
+   "tests/_elite_drop_probe.gd:186: service.set(\"_meta\", meta)",
+   "tests/_enemy_loot_probe.gd:139: service.set(\"_meta\", Kernel.GetService(\"meta\"))"
+  ],
+  "count_files": 12
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_pool_cells",
+  "hits": [
+   "tests/_team_drag_probe.gd:54: var source: Button = (panel.get(\"_pool_cells\") as Array)[2]",
+   "tests/_team_panel_probe.gd:63: var pool_cells: Array = panel.get(\"_pool_cells\")",
+   "tests/_team_world_probe.gd:44: var pool_ok: bool = _filled(panel.get(\"_pool_cells\")) == meta.OwnedHeroIds().size()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_team_a_cells",
+  "hits": [
+   "tests/_team_drag_probe.gd:55: var target: Button = (panel.get(\"_team_a_cells\") as Array)[2]",
+   "tests/_team_panel_probe.gd:64: var team_cells: Array = panel.get(\"_team_a_cells\")",
+   "tests/_team_world_probe.gd:45: var team_ok: bool = _filled(panel.get(\"_team_a_cells\")) == team.size()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_team_b_cells",
+  "hits": [
+   "tests/_team_panel_probe.gd:65: var split_cells: Array = panel.get(\"_team_b_cells\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_item_cells",
+  "hits": [
+   "tests/_team_panel_probe.gd:66: var item_cells: Array = panel.get(\"_item_cells\")",
+   "tests/_team_world_probe.gd:46: var item_ok: bool = _filled(panel.get(\"_item_cells\")) == _stacks_of(data, \"\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_category",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:220: var _category := str(definition.get(\"category\", \"\"))",
+   "Assets/Scripts/Battle/battle_item_panel.gd:9: var _category := \"medicine\"",
+   "Assets/Scripts/Craft/LandingBag.gd:80: var _category := str(recipe.get(\"gen_category\", \"equipment\"))",
+   "Assets/Scripts/Data/NullDataService.gd:111: func ItemsInCategory(_category: String) -> Array:",
+   "Assets/Scripts/Meta/MetaService.gd:289: var _category := str(spec.get(\"category\", \"equipment\")).strip_edges()"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_hero_ids",
+  "hits": [
+   "Assets/Scripts/Meta/NullMetaService.gd:34: func SetTeam(_hero_ids: Array) -> void:",
+   "tests/_team_drag_probe.gd:47: panel.set(\"_hero_ids\", fake.heroes.duplicate())",
+   "tests/_team_panel_probe.gd:114: panel.set(\"_hero_ids\", fake.heroes.duplicate())"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_team_ids",
+  "hits": [
+   "Assets/Scripts/Meta/NullMetaService.gd:39: func SetTeams(_team_ids: Array, _split_ids: Array) -> void:",
+   "tests/_team_drag_probe.gd:48: panel.set(\"_team_ids\", fake.team_ids.duplicate())",
+   "tests/_team_panel_probe.gd:115: panel.set(\"_team_ids\", fake.team_ids.duplicate())"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "var",
+  "name": "_split_ids",
+  "hits": [
+   "Assets/Scripts/Meta/NullMetaService.gd:39: func SetTeams(_team_ids: Array, _split_ids: Array) -> void:",
+   "tests/_team_drag_probe.gd:49: panel.set(\"_split_ids\", fake.split_ids.duplicate())",
+   "tests/_team_panel_probe.gd:116: panel.set(\"_split_ids\", fake.split_ids.duplicate())"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "signal",
+  "name": "closed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:833: if team_edit_panel != null and not team_edit_panel.is_connected(\"closed\", _on_team_edit_closed):",
+   "Assets/Scripts/Core/events/Topics.gd:62: const BATTLE_CLOSED := &\"battle.closed\"",
+   "Assets/Scripts/Core/platform/AdService.gd:191: _result[\"closed\"] = true",
+   "Assets/Scripts/Core/platform/DouyinAdBackend.gd:135: Finish({\"ok\": true, \"rewarded\": ReadBool(input, [\"is_ended\", \"isEnded\"]), \"closed\": true})",
+   "Assets/Scripts/Core/platform/MockAdBackend.gd:30: Shown.emit({\"ok\": true, \"closed\": true})",
+   "Assets/Scripts/Core/platform/WechatAdBackend.gd:67: Shown.emit({\"ok\": true, \"rewarded\": _ended, \"closed\": true, \"unit\": unit})"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/team_edit_panel.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_input.gd",
+  "kind": "func",
+  "name": "InputPriority",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:25: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputBase.gd:17: func InputPriority() -> int:",
+   "Assets/Scripts/Input/InputService.gd:40: if _rank < 0 and unit.has_method(\"InputPriority\"):",
+   "tests/_input_fake_unit.gd:17: func InputPriority() -> int:"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_input.gd",
+  "kind": "func",
+  "name": "OnCancel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:70: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/Battle/battle_input.gd:35: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/Input/InputBase.gd:43: return OnCancel(event)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_input.gd",
+  "kind": "var",
+  "name": "_ui",
+  "hits": [
+   "Assets/Scripts/Battle/battle_service.gd:12: var _ui = null"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_input.gd",
+  "kind": "const",
+  "name": "InputMgrScript",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "Assets/Scripts/Battle/battle_input.gd:6: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_router.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_world_probe.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "func",
+  "name": "bind",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:2563: note_toggle.pressed.connect(_on_toggle_note_fold.bind(str(node_id)))",
+   "Addons/AiGraph/ai_settings_panel.gd:199: check.toggled.connect(_on_bool_toggled.bind(target, key))",
+   "Addons/AiGraph/emotion_tuning_panel.gd:488: spin.value_changed.connect(_on_field_value_changed.bind(target, key, is_int))",
+   "Addons/data_editor/craft_components_editor.gd:158: remove.pressed.connect(remove_component.bind(index))",
+   "Addons/data_editor/data_editor_page.gd:1740: level_spin.value_changed.connect(_on_config_level_changed.bind(map, entry_key))",
+   "Addons/data_editor/gather_outputs_editor.gd:77: remove.pressed.connect(_remove_output.bind(index))"
+  ],
+  "count_files": 37
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "func",
+  "name": "unbind",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:22: static func unbind(service) -> void:",
+   "Assets/Scripts/Adventure/module.gd:26: AdventureMgr.unbind(adventure)",
+   "Assets/Scripts/AI/MemoryMgr.gd:6: # 记忆是 AI 之上的独立分支：拔掉（不装 / unbind）后 bias 恒 1.0、remember 空转、",
+   "Assets/Scripts/Audio/audio_mgr.gd:37: static func unbind(service) -> void:",
+   "Assets/Scripts/Audio/module.gd:38: AudioMgrScript.unbind(audio)",
+   "Assets/Scripts/Battle/battle_mgr.gd:23: static func unbind(service) -> void:"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "func",
+  "name": "is_live",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:28: static func is_live() -> bool:",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:18: if not (payload is Dictionary) or not UIMgr.is_live():",
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:415: if UIMgr.is_live():",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:517: if UIMgr.is_live():",
+   "Assets/Scripts/Adventure/world_input_view.gd:642: if UIMgr.is_live() and UIMgr.Instance.is_view_open(&\"fishing\"):",
+   "Assets/Scripts/Adventure/world_loader.gd:154: if AdventureMgr.is_live():"
+  ],
+  "count_files": 26
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "var",
+  "name": "Instance",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:5: ## 模块没装载时挂的是空执行块：Instance 永不为 null，调用点拿到的永远是同方法集的对象。",
+   "Assets/Scripts/Adventure/adventure_service.gd:4: ## 冒险模块服务：跑局快照与下一张地图的中转收在这里，调用点只认 AdventureMgr.Instance。",
+   "Assets/Scripts/Adventure/bird_brain.gd:479: var service = AIMgr.Instance",
+   "Assets/Scripts/Adventure/bird_layer.gd:87: ## PoolMgr 实例：鸟池注册与取还（原 world_view._pool() -> PoolMgr.Instance）。",
+   "Assets/Scripts/Adventure/disaster_layer.gd:116: ##   pool_manager_node  = PoolMgr.Instance",
+   "Assets/Scripts/Adventure/interaction_service.gd:137: if DataMgr.IsLive() and DataMgr.Instance.has_method(\"TaskLootChance\"):"
+  ],
+  "count_files": 118
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "var",
+  "name": "_live",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:10: static var _live := false",
+   "Assets/Scripts/Audio/audio_mgr.gd:24: static var _live := false",
+   "Assets/Scripts/Battle/battle_mgr.gd:10: static var _live := false",
+   "Assets/Scripts/Quest/quest_mgr.gd:11: static var _live := false"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_mgr.gd",
+  "kind": "const",
+  "name": "NullService",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:7: const NullService := preload(\"res://Assets/Scripts/Adventure/null_adventure_service.gd\")",
+   "Assets/Scripts/Audio/audio_mgr.gd:21: const NullService := preload(\"res://Assets/Scripts/Audio/null_audio_service.gd\")",
+   "Assets/Scripts/Battle/battle_mgr.gd:7: const NullService := preload(\"res://Assets/Scripts/Battle/null_battle_service.gd\")",
+   "Assets/Scripts/Quest/quest_mgr.gd:8: const NullService := preload(\"res://Assets/Scripts/Quest/null_quest_service.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_target_picker.gd:23: func setup(candidates: Array, current: String) -> void:"
+  ],
+  "count_files": 183
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "register_view",
+  "hits": [
+   "Assets/Scripts/Battle/module.gd:28: ui.register_view(&\"battle\", \"res://Assets/Resources/UI/Battle/tactics_view.tscn\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "has_view",
+  "hits": [
+   "tests/test_interaction_ui.gd:69: _check(ui.has_view(&\"dialogue\"), \"UI 模块注册了 dialogue 视图\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "register_screen_host",
+  "hits": [
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:189: UIMgr.Instance.register_screen_host(VIEW_BATTLE, battle_center)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "unregister_screen_host",
+  "hits": [
+   "Assets/Scripts/Adventure/world_view.gd:385: UIMgr.Instance.unregister_screen_host(VIEW_BATTLE)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "open_screen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_service.gd:197: var battle_view = _ui.open_screen(&\"battle\", {\"service\": self})",
+   "tests/_battle_items_visual_probe.gd:48: var view = UIMgr.Instance.open_screen(&\"battle\", {\"service\": battle})"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "open_popup",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:42: var view = UIMgr.Instance.open_popup(&\"dialogue\", _dialogue_args(node, speaker, portrait))",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:518: UIMgr.Instance.open_popup(&\"shop\", {}, true)",
+   "Assets/Scripts/Adventure/world_input_view.gd:674: view = UIMgr.Instance.open_popup(&\"fishing\", {\"spot\": [cell.x, cell.y],",
+   "Assets/Scripts/Battle/tactics_view.gd:291: UIMgr.Instance.open_popup(&\"battle_items\", {",
+   "tests/input_keybind_probe.gd:96: UIMgr.Instance.open_popup(&\"settings\")",
+   "tests/test_interaction_ui.gd:4: ##  1) 对话视图：真实 UI 模块注册 + open_popup 打开 + 说话人/正文/选项渲染 + 选项/继续信号 + 立绘左右 + 关闭；"
+  ],
+  "count_files": 28
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "notify_view_closing",
+  "hits": [
+   "Assets/Scripts/Core/ui/UIView.gd:34: Ui.notify_view_closing(self, result)",
+   "tests/_craft_workbench_ui_probe.gd:47: func notify_view_closing(_view, _result: Dictionary = {}) -> void:"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "close_top",
+  "hits": [
+   "tests/_item_ui_probe.gd:149: UIMgr.Instance.close_top()"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "close_all",
+  "hits": [
+   "Assets/Scripts/Battle/battle_service.gd:196: _ui.close_all()",
+   "tests/input_keybind_probe.gd:107: UIMgr.Instance.close_all()",
+   "tests/_bag_tools_shot.gd:91: UIMgr.Instance.close_all()",
+   "tests/_item_ui_probe.gd:202: UIMgr.Instance.close_all()",
+   "tests/_team_bar_shot.gd:183: UIMgr.Instance.close_all()",
+   "tests/_ui_pause_probe.gd:167: UIMgr.Instance.close_all()"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "is_modal_open",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1220: if UIMgr.is_live() and UIMgr.Instance.is_modal_open():",
+   "tests/ui_flow.gd:38: _check(ui != null and ui.is_modal_open(), \"战旗界面已压栈\")",
+   "tests/_character_probe.gd:250: _check(not UIMgr.Instance.is_modal_open(), \"关闭后弹窗栈已空\")",
+   "tests/_headless_battle_probe.gd:56: _check(not UIMgr.Instance.is_modal_open(), \"不打开战斗界面\")",
+   "tests/_hero_target_probe.gd:87: _check(not UIMgr.Instance.is_modal_open(), \"精英交战不打开战斗界面\")"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "is_modal_blocking",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1185: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "Assets/Scripts/Adventure/world_loader.gd:1397: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "Assets/Scripts/Adventure/world_team_view.gd:353: if UIMgr.is_live() and UIMgr.Instance.is_modal_blocking():",
+   "tests/_ai_world_window_probe.gd:107: var modal_blocking: bool = bool(UIMgr.Instance.is_modal_blocking()) if UIMgr.is_live() else false",
+   "tests/_dig_glow_refresh_probe.gd:111: str(UIMgr.is_live() and UIMgr.Instance.is_modal_blocking())])",
+   "tests/_npc_interact_world_probe.gd:103: print(\"PROBE diag modal=%s paused=%s\" % [str(UIMgr.Instance.is_modal_blocking()), str(get_tree().paused)])"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "is_view_open",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:530: if UIMgr.Instance.is_view_open(&\"craft\"):",
+   "Assets/Scripts/Adventure/world_input_view.gd:642: if UIMgr.is_live() and UIMgr.Instance.is_view_open(&\"fishing\"):",
+   "Assets/Scripts/Battle/tactics_view.gd:286: if UIMgr.Instance.is_view_open(&\"battle_items\"):",
+   "tests/input_keybind_probe.gd:106: _check(UIMgr.Instance.is_view_open(&\"keybind\"), \"入口打开按键设置\")",
+   "tests/input_world_probe.gd:51: _check(UIMgr.is_live() and UIMgr.Instance.is_view_open(&\"character\"), \"B 打开角色面板\")",
+   "tests/test_interaction_ui.gd:82: _check(ui.is_view_open(&\"dialogue\"), \"对话视图压栈可见\")"
+  ],
+  "count_files": 16
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "close_view",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:531: UIMgr.Instance.close_view(&\"craft\")",
+   "Assets/Scripts/Battle/tactics_view.gd:287: UIMgr.Instance.close_view(&\"battle_items\")",
+   "tests/test_interaction_ui.gd:109: _check(ui.close_view(&\"dialogue\"), \"close_view 关闭对话\")",
+   "tests/_battle_item_panel_integration_probe.gd:73: UIMgr.Instance.close_view(&\"battle_items\")",
+   "tests/_character_probe.gd:28: _check(not UIMgr.Instance.close_view(&\"character\"), \"没开着时关不掉\")",
+   "tests/_craft_quality_affix_probe.gd:387: ui.close_view(&\"craft\")"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "toast",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:26: UIMgr.Instance.toast(\"这个 NPC 还没有配置对话或功能\")",
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:416: UIMgr.Instance.toast(\"当前队伍没有人能参战（0 血），请用药或切换队伍。\")",
+   "Assets/Scripts/Adventure/world_loader.gd:1545: UIMgr.Instance.toast(\"广告未能完成，请稍后再试。\")",
+   "Assets/Scripts/Battle/tactics_view.gd:378: Ui.toast(\"无法使用该物品\")",
+   "Assets/Scripts/Core/events/Topics.gd:31: # 事件话题：ui.toast。",
+   "Assets/Scripts/Quest/quest_mgr.gd:56: ## 任务名（toast / 日志用）。"
+  ],
+  "count_files": 9
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "confirm",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1576: ## 建筑交互触发方式：auto = 门直接触发；confirm = 确定触发（E / 点击）。缺省 confirm，旧档手感不变。",
+   "Assets/Scripts/Adventure/world_loader.gd:1465: UIMgr.Instance.confirm(",
+   "Assets/Scripts/Battle/tactics_view.gd:466: Ui.confirm(\"确定攻击点\", body, _on_cast_confirmed, _on_cast_cancelled, \"确定\", \"取消\", \"right\", 0.35)",
+   "Assets/Scripts/Core/define/ConstDefine.gd:140: # 建筑交互触发方式：auto = 门直接触发（走到门格就开）；confirm = 确定触发（走到门格后",
+   "Assets/Scripts/Core/events/Topics.gd:84: # 建筑交互触发方式切了：payload 是 ConstDefine.DOOR_TRIGGER_*（auto/confirm）。",
+   "Assets/Scripts/Input/InputModel.gd:19: const ACTION_CONFIRM := &\"confirm\""
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "show_loading",
+  "hits": [
+   "Addons/ttsdk/api/tt.gd:258: func show_loading(...args: Array[Variant]) -> TTAsyncShowLoading:"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "hide_loading",
+  "hits": [
+   "Addons/ttsdk/api/tt.gd:253: func hide_loading() -> TTAsyncHideLoading:"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "func",
+  "name": "_apply_theme",
+  "hits": [
+   "Addons/data_editor/quest_target_picker.gd:109: _apply_theme()"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_module",
+  "hits": [
+   "Assets/Scripts/Autoload/Kernel.gd:239: var _module: Variant = _module_script.new()",
+   "Assets/Scripts/Battle/battle_service.gd:9: var _module: Node",
+   "Assets/Scripts/Quest/quest_service.gd:18: var _module: Node = null",
+   "tests/_battle_defender_reward_probe.gd:84: service.set(\"_module\", StubModule.new())",
+   "tests/_battle_settlement_probe.gd:119: service.set(\"_module\", StubModule.new())",
+   "tests/_elite_drop_probe.gd:184: service.set(\"_module\", StubModule.new())"
+  ],
+  "count_files": 13
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_assets",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:76: var _assets: Variant = module.Assets()",
+   "Assets/Scripts/AI/MemoryService.gd:18: var _assets: Variant = module.Assets()",
+   "tests/_ai_graphs_probe.gd:13: var _assets = null",
+   "tests/_ai_lod_probe.gd:74: var _assets: FakeAssets",
+   "tests/_bt_independence_probe.gd:32: var _assets = null",
+   "tests/_bt_native_probe.gd:19: var _assets = null"
+  ],
+  "count_files": 8
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_events",
+  "hits": [
+   "Addons/ttsdk/base/node.gd:8: var _events : Array[TTEvent] = []",
+   "Assets/Scripts/Adventure/interaction_service.gd:37: var _events = null",
+   "Assets/Scripts/AI/EmotionModel.gd:34: var _events: Variant = ruleTable.get(\"events\", {})",
+   "Assets/Scripts/AI/MemoryService.gd:40: var _events: Dictionary = _by_source[source]"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_stack",
+  "hits": [
+   "Assets/Scripts/Core/save/SaveStore.gd:531: var _stack := _raw as Dictionary",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:112: var _stack: Dictionary = data.StackByUid(_uid)",
+   "Assets/Scripts/Data/DataLogic.gd:81: for _stack in stacks:",
+   "Assets/Scripts/Data/DataService.gd:481: for _stack in Board():",
+   "Assets/Scripts/Meta/MetaService.gd:169: var _stack: Dictionary = Data.StackByUid(uid)",
+   "tests/_craft_quality_affix_probe.gd:331: for entry in (ui.get(\"_stack\") as Array):"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_screen_hosts",
+  "hits": [
+   "tests/_battle_center_probe.gd:68: var hosts: Dictionary = ui_mgr.get(\"_screen_hosts\") if ui_mgr != null else {}"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "var",
+  "name": "_loading_root",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:164: var _loading_root: Control = null",
+   "tests/_big_map_shot_probe.gd:39: var loading := view.get(\"_hud_view\").get(\"_loading_root\") as Control"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_BG",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:222: const COLOR_BG := Color(\"0b0d14\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_PANEL",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:224: const COLOR_PANEL := Color(\"141a26\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_PANEL_2",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:226: const COLOR_PANEL_2 := Color(\"1b2230\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_BORDER",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:228: const COLOR_BORDER := Color(\"334055\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_GOLD",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:37: style.border_color = Color(ConstDefine.COLOR_GOLD, 0.65)",
+   "Assets/Scripts/Battle/tactics_view.gd:868: name_label.add_theme_color_override(\"font_color\", ConstDefine.COLOR_GOLD)",
+   "Assets/Scripts/Core/define/ConstDefine.gd:218: const COLOR_GOLD := Color(\"e8c77a\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_TEXT",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:154: name_label.add_theme_color_override(\"font_color\", ConstDefine.COLOR_TEXT)",
+   "Assets/Scripts/Core/define/ConstDefine.gd:230: const COLOR_TEXT := Color(\"ede6d6\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_MUTED",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:24: const COLOR_MUTED := Color(0.62, 0.62, 0.62, 1.0)",
+   "Assets/Scripts/Battle/battle_item_panel.gd:171: desc_label.add_theme_color_override(\"font_color\", ConstDefine.COLOR_MUTED)",
+   "Assets/Scripts/Battle/tactics_view.gd:733: empty.add_theme_color_override(\"font_color\", ConstDefine.COLOR_MUTED)",
+   "Assets/Scripts/Core/define/ConstDefine.gd:220: const COLOR_MUTED := Color(\"9c9483\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_RED",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:232: const COLOR_RED := Color(\"d95c52\")",
+   "tests/test_interaction_ui.gd:153: _check((bar.get_node(\"%Result\") as Label).get_theme_color(\"font_color\") == ConstDefine.COLOR_RED, \"失败结果红色\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_GREEN",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:234: const COLOR_GREEN := Color(\"6cc38d\")",
+   "tests/test_interaction_ui.gd:147: _check((bar.get_node(\"%Result\") as Label).get_theme_color(\"font_color\") == ConstDefine.COLOR_GREEN, \"成功结果绿色\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/ui_service.gd",
+  "kind": "const",
+  "name": "COLOR_BLUE",
+  "hits": [
+   "Assets/Scripts/Core/define/ConstDefine.gd:236: const COLOR_BLUE := Color(\"77a9d8\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_doll_slot_pressed",
+  "hits": [
+   "tests/_bag_equipment_ux_probe.gd:68: view.call(\"_on_doll_slot_pressed\", \"weapon\")",
+   "tests/_enchant_page_action_probe.gd:66: char_view.call(\"_on_doll_slot_pressed\", \"glove_l\")",
+   "tests/_enchant_probe.gd:127: char_view.call(\"_on_doll_slot_pressed\", \"weapon\")",
+   "tests/_enchant_reenchant_confirm_probe.gd:57: char_view.call(\"_on_doll_slot_pressed\", \"glove_l\")",
+   "tests/_enchant_user_flow_probe.gd:106: enchant_char_view.call(\"_on_doll_slot_pressed\", \"glove_l\")",
+   "tests/_equipment_slot_drag_probe.gd:35: view.call(\"_on_doll_slot_pressed\", \"weapon\")"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_doll_drag_data",
+  "hits": [
+   "tests/_bag_equipment_ux_probe.gd:76: var drag_data: Variant = view.call(\"_doll_drag_data\", Vector2.ZERO, \"weapon\")",
+   "tests/_equipment_slot_drag_probe.gd:39: var drag_data: Variant = view.call(\"_doll_drag_data\", Vector2.ZERO, \"weapon\")",
+   "tests/_equipment_wear_probe.gd:65: var drag_data: Variant = view.call(\"_doll_drag_data\", Vector2.ZERO, \"weapon\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_select_hero",
+  "hits": [
+   "tests/_equipment_wear_probe.gd:49: view.call(\"_select_hero\", \"剑客\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_select_bag",
+  "hits": [
+   "tests/_bag_all_categories_page_probe.gd:42: view.call(\"_select_bag\", 0)",
+   "tests/_bag_category_page_probe.gd:49: view.call(\"_select_bag\", 0)",
+   "tests/_bag_equipment_ux_probe.gd:48: view.call(\"_select_bag\", 0)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_select_category",
+  "hits": [
+   "tests/_bag_all_categories_page_probe.gd:63: view.call(\"_select_category\", cat)",
+   "tests/_bag_category_page_probe.gd:50: view.call(\"_select_category\", \"blueprint\")",
+   "tests/_bag_equipment_ux_probe.gd:49: view.call(\"_select_category\", \"equipment\")",
+   "tests/_data_editor_category_filter_probe.gd:32: _select_category(page, category_option, \"consumable\")",
+   "tests/_team_ui_round_shot.gd:36: character.call(\"_select_category\", \"character\")"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_refresh_bag",
+  "hits": [
+   "tests/_item_ui_probe.gd:82: _view.call(\"_refresh_bag\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_loose_equipment",
+  "hits": [
+   "tests/_equipment_wear_probe.gd:166: for raw in view.call(\"_loose_equipment\"):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_set_bag_category",
+  "hits": [
+   "tests/_bag_category_label_probe.gd:25: view.call(\"_set_bag_category\", cell, def, 1)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_show_item_detail",
+  "hits": [
+   "tests/_bag_category_label_probe.gd:29: if view.has_method(\"_show_item_detail\"):",
+   "tests/_character_probe.gd:148: view.call(\"_show_item_detail\", {\"name\": \"长描述测试\", \"category\": \"material\", \"desc\": long_desc}, 1)",
+   "tests/_dig_world_probe.gd:195: view.call(\"_show_item_detail\", def, int(stack.get(\"qty\", 1)))",
+   "tests/_item_detail_format_probe.gd:42: view.call(\"_show_item_detail\", priced, 1)"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_show_instance_detail",
+  "hits": [
+   "tests/_item_detail_format_probe.gd:50: view.call(\"_show_instance_detail\", made.get(\"instance\", {}))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_bag_cell_pressed",
+  "hits": [
+   "tests/_craft_new_item_highlight_probe.gd:102: view.call(\"_on_bag_cell_pressed\", newest_index)",
+   "tests/_enchant_user_flow_probe.gd:70: char_view.call(\"_on_bag_cell_pressed\", index)",
+   "tests/_equipment_wear_probe.gd:55: view.call(\"_on_bag_cell_pressed\", cell)",
+   "tests/_item_ui_probe.gd:144: _view.call(\"_on_bag_cell_pressed\", index_after)",
+   "tests/_talisman_dblclick_probe.gd:35: view._on_bag_cell_pressed(index)"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_use_buff_item",
+  "hits": [
+   "tests/_dig_world_probe.gd:196: view.call(\"_use_buff_item\", stack, def)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_split_done",
+  "hits": [
+   "tests/_item_ui_probe.gd:41: \"on_done\": Callable(_view, \"_on_split_done\"),"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_inventory_changed",
+  "hits": [
+   "tests/_npc_shop_transaction_probe.gd:24: Kernel.Events.Subscribe(Topics.INVENTORY_CHANGED, _on_inventory_changed, 0, false, self)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_profile_changed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hero_view.gd:905: func _on_profile_changed(_payload: Variant) -> void:",
+   "Assets/Scripts/Adventure/world_view.gd:247: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)",
+   "tests/_split_pool_probe.gd:68: Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, _on_profile_changed, 0, false, self)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_on_split_hold",
+  "hits": [
+   "tests/_bag_tools_shot.gd:55: view.call(\"_on_split_hold\", split_result)",
+   "tests/_item_ui_probe.gd:159: _view.call(\"_on_split_hold\", res)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_place_held",
+  "hits": [
+   "tests/_bag_tools_shot.gd:65: view.call(\"_place_held\", 8)",
+   "tests/_item_ui_probe.gd:165: _view.call(\"_place_held\", 8)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_bag_drag_preview",
+  "hits": [
+   "tests/_bag_tools_shot.gd:37: var preview: Control = view.call(\"_bag_drag_preview\", cells[from_index])"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_bag_can_drop",
+  "hits": [
+   "tests/_bag_equipment_ux_probe.gd:77: var can_drop := bool(view.call(\"_bag_can_drop\", Vector2.ZERO, drag_data, 44))",
+   "tests/_equipment_slot_drag_probe.gd:42: var can_drop: bool = bool(view.call(\"_bag_can_drop\", Vector2.ZERO, drag_data, 0))"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "func",
+  "name": "_bag_drop",
+  "hits": [
+   "tests/_bag_equipment_ux_probe.gd:79: view.call(\"_bag_drop\", Vector2.ZERO, drag_data, 44)",
+   "tests/_bag_tools_shot.gd:73: view.call(\"_bag_drop\", Vector2.ZERO, {",
+   "tests/_craft_quality_affix_probe.gd:337: char_view.call(\"_bag_drop\", Vector2.ZERO,",
+   "tests/_equipment_slot_drag_probe.gd:44: view.call(\"_bag_drop\", Vector2.ZERO, drag_data, 0)",
+   "tests/_equipment_wear_probe.gd:66: view.call(\"_bag_drop\", Vector2.ZERO, drag_data, 0)",
+   "tests/_item_ui_probe.gd:71: _view.call(\"_bag_drop\", Vector2.ZERO, {"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:887: var _data: Variant = ctx.get(\"data\", null)"
+  ],
+  "count_files": 30
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_meta",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:363: var _meta := AsDict(definition.get(\"blackboard\", {}))",
+   "Assets/Scripts/Battle/battle_service.gd:11: var _meta = null",
+   "Assets/Scripts/Data/DataService.gd:392: var _meta: Dictionary = Saves.Data.get(\"meta\", {})",
+   "tests/_battle_defender_reward_probe.gd:86: service.set(\"_meta\", null)",
+   "tests/_elite_drop_probe.gd:186: service.set(\"_meta\", meta)",
+   "tests/_enemy_loot_probe.gd:139: service.set(\"_meta\", Kernel.GetService(\"meta\"))"
+  ],
+  "count_files": 12
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_hero_id",
+  "hits": [
+   "Assets/Scripts/Core/save/SaveStore.gd:492: for _hero_id in [\"剑客\", \"蚌精\", \"狐灵\"]:",
+   "Assets/Scripts/Data/NullDataService.gd:31: func Hero(_hero_id: String) -> Dictionary:",
+   "Assets/Scripts/Meta/MetaLogic.gd:75: for _hero_id in team:",
+   "Assets/Scripts/Meta/MetaService.gd:223: var _hero_id := str(_grant.get(\"hero_id\", \"\"))",
+   "Assets/Scripts/Meta/NullMetaService.gd:24: func OwnsHero(_hero_id: String) -> bool:",
+   "tests/_team_drag_probe.gd:22: func hero_level(_hero_id: String) -> int:"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag",
+  "hits": [
+   "Assets/Scripts/Core/save/SaveStore.gd:535: var _bag := floori(float(_slot) / 40.0)",
+   "Assets/Scripts/Data/NullDataService.gd:133: func BagSlots(_bag: int) -> Array:",
+   "tests/_bag_all_categories_page_probe.gd:45: _check(int(view.get(\"_bag\")) == 0, \"全部页默认第一页\")",
+   "tests/_bag_category_page_probe.gd:52: var page := int(view.get(\"_bag\"))",
+   "tests/_bag_equipment_ux_probe.gd:51: var page := int(view.get(\"_bag\"))"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_category",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:220: var _category := str(definition.get(\"category\", \"\"))",
+   "Assets/Scripts/Battle/battle_item_panel.gd:9: var _category := \"medicine\"",
+   "Assets/Scripts/Craft/LandingBag.gd:80: var _category := str(recipe.get(\"gen_category\", \"equipment\"))",
+   "Assets/Scripts/Data/NullDataService.gd:111: func ItemsInCategory(_category: String) -> Array:",
+   "Assets/Scripts/Meta/MetaService.gd:289: var _category := str(spec.get(\"category\", \"equipment\")).strip_edges()"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_cells",
+  "hits": [
+   "tests/_bag_panel_bounds_probe.gd:37: var cells: Array = view.get(\"_bag_cells\")",
+   "tests/_bag_tools_shot.gd:36: var cells: Array = view.get(\"_bag_cells\")",
+   "tests/_craft_new_item_highlight_probe.gd:262: var cells: Array = view.get(\"_bag_cells\")",
+   "tests/_item_ui_probe.gd:103: var target_cell := (_view.get(\"_bag_cells\") as Array)[wood_index] as Button"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_view_stacks",
+  "hits": [
+   "tests/_bag_all_categories_page_probe.gd:82: for raw in (view.get(\"_bag_view_stacks\") as Array):",
+   "tests/_bag_category_page_probe.gd:55: for raw in (view.get(\"_bag_view_stacks\") as Array):",
+   "tests/_bag_equipment_ux_probe.gd:53: for raw in (view.get(\"_bag_view_stacks\") as Array):",
+   "tests/_bag_tools_shot.gd:23: var stacks: Array = view.get(\"_bag_view_stacks\")",
+   "tests/_craft_new_item_highlight_probe.gd:238: var stacks: Array = view.get(\"_bag_view_stacks\")",
+   "tests/_enchant_user_flow_probe.gd:127: var stacks: Array = view.get(\"_bag_view_stacks\")"
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_view_instances",
+  "hits": [
+   "tests/_bag_all_categories_page_probe.gd:85: for raw in (view.get(\"_bag_view_instances\") as Array):",
+   "tests/_bag_equipment_ux_probe.gd:58: for raw in (view.get(\"_bag_view_instances\") as Array):",
+   "tests/_craft_new_item_highlight_probe.gd:239: var instances: Array = view.get(\"_bag_view_instances\")",
+   "tests/_equipment_wear_probe.gd:156: var instances: Array = view.get(\"_bag_view_instances\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_selected_slot",
+  "hits": [
+   "tests/_item_ui_probe.gd:102: _check(int(_view.get(\"_bag_selected_slot\")) == wood_slot, \"落点格子成为选中格\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_selected_instance",
+  "hits": [
+   "tests/_equipment_slot_drag_probe.gd:38: _check(str(view.get(\"_bag_selected_instance\")) == weapon_uid, \"点击装备格只选中\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_bag_drag_suppress_until",
+  "hits": [
+   "tests/_item_ui_probe.gd:70: _view.set(\"_bag_drag_suppress_until\", 0)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_held_slot",
+  "hits": [
+   "tests/_item_ui_probe.gd:162: _check(int(_view.get(\"_held_slot\")) == held_slot, \"分离后进入手持模式\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "var",
+  "name": "_held_preview",
+  "hits": [
+   "tests/_bag_tools_shot.gd:57: var held_preview: Control = view.get(\"_held_preview\")",
+   "tests/_item_ui_probe.gd:163: _check(_view.get(\"_held_preview\") != null, \"手持预览生成\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "const",
+  "name": "PANEL_SIZE",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:5: const PANEL_SIZE := Vector2(620, 520)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/character_view.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/choices_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/choices_view.gd",
+  "kind": "func",
+  "name": "_on_option",
+  "hits": [
+   "tests/test_interaction_ui.gd:42: func _on_option(index: int, option: Dictionary) -> void:",
+   "tests/_npc_test_rewards_probe.gd:90: dialogue_view.call(\"_on_option\", 1)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/choices_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/confirm_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/confirm_view.gd",
+  "kind": "func",
+  "name": "_on_ok_pressed",
+  "hits": [
+   "tests/_enchant_reenchant_confirm_probe.gd:68: confirm_view.call(\"_on_ok_pressed\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/confirm_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_service",
+  "hits": [
+   "Assets/Scripts/Adventure/monster_brain.gd:80: var _service = null",
+   "Assets/Scripts/Adventure/interactions/interaction_provider.gd:16: func interact(_service, _obj: Dictionary, _hero_cell: Vector2i) -> bool:",
+   "Assets/Scripts/Battle/tactics_view.gd:49: var _service: BattleService",
+   "Assets/Scripts/Core/save/RemoteBackend.gd:40: var _service: Variant = _registry.Require(ConstDefine.SERVICE_NET)",
+   "tests/input_keybind_probe.gd:10: var _service = null",
+   "tests/input_router.gd:12: var _service = null"
+  ],
+  "count_files": 12
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_build_panel",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:20: _build_panel()",
+   "tests/_npc_shop_transaction_probe.gd:29: view.call(\"_build_panel\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_select_door",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:355: craft.call(\"_select_door\", \"forge\")",
+   "tests/_craft_workbench_ui_probe.gd:84: view.call(\"_select_door\", \"forge\")",
+   "tests/_enchant_probe.gd:112: view.call(\"_select_door\", \"enchant\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_select_recipe",
+  "hits": [
+   "tests/_enchant_page_action_probe.gd:42: craft.call(\"_select_recipe\", recipe)",
+   "tests/_enchant_reenchant_confirm_probe.gd:43: craft.call(\"_select_recipe\", data.EnchantRecipe(TARGET))",
+   "tests/_enchant_user_flow_probe.gd:87: craft.call(\"_select_recipe\", target_recipe)"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_match_synth_recipe",
+  "hits": [
+   "tests/_rune_cube_probe.gd:245: var matched: Variant = craft.call(\"_match_synth_recipe\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_clear_cube_all",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:348: craft.call(\"_clear_cube_all\")",
+   "tests/_rune_cube_probe.gd:214: craft.call(\"_clear_cube_all\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_cube_drop",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:312: craft.call(\"_cube_drop\", Vector2.ZERO, {\"kind\": \"stack\", \"uid\": iron_uid, \"def_id\": \"铁矿石\"})",
+   "tests/_rune_cube_probe.gd:208: craft.call(\"_cube_drop\", Vector2.ZERO,"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_on_cube_cell_pressed",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:326: craft.call(\"_on_cube_cell_pressed\", 0)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_start_craft",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:304: craft.call(\"_start_craft\")",
+   "tests/_craft_workbench_ui_probe.gd:94: view.call(\"_start_craft\")",
+   "tests/_rune_cube_probe.gd:210: craft.call(\"_start_craft\")"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "_on_inventory_changed",
+  "hits": [
+   "tests/_npc_shop_transaction_probe.gd:24: Kernel.Events.Subscribe(Topics.INVENTORY_CHANGED, _on_inventory_changed, 0, false, self)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:887: var _data: Variant = ctx.get(\"data\", null)"
+  ],
+  "count_files": 30
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_door",
+  "hits": [
+   "Addons/data_editor/interact_shape_canvas.gd:57: var _door: Variant = null",
+   "tests/_npc_craft_feature_probe.gd:40: _check(str(view.get(\"_door\")) == \"alchemy\", \"制作面板打开指定门类（实测 %s）\" % str(view.get(\"_door\")))"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_recipe",
+  "hits": [
+   "Assets/Scripts/Craft/CraftService.gd:103: var _recipe := currentRecipe",
+   "Assets/Scripts/Craft/LandingEnchant.gd:22: func Refund(data, _recipe: Dictionary, consumed: Array, ratio: float) -> void:",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:88: func ConsumeSlotPicks(data, _recipe: Dictionary, picks: Array) -> Variant:",
+   "Assets/Scripts/Data/DataLogic.gd:277: var _recipe := \"\"",
+   "Assets/Scripts/Meta/MetaService.gd:767: var _recipe: Dictionary = Data.EnchantRecipe(recipe_id)"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_crafting",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:306: _check(not bool(craft.get(\"_crafting\")), \"合成：条件不满足时点击什么都不发生\")",
+   "tests/_enchant_page_action_probe.gd:68: _check(bool(craft.get(\"_crafting\") if craft.get(\"_crafting\") != null else false), \"点装备后开始读条\")",
+   "tests/_enchant_reenchant_confirm_probe.gd:60: _check(not bool(craft.get(\"_crafting\") if craft.get(\"_crafting\") != null else false), \"确认前不开始读条\")",
+   "tests/_rune_cube_probe.gd:212: _check(not bool(craft.get(\"_crafting\")), \"负例：类型不符点合成无反应\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_picking_target",
+  "hits": [
+   "tests/_enchant_page_action_probe.gd:51: _check(bool(craft.get(\"_picking_target\") if craft.get(\"_picking_target\") != null else false),"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_synth_picks",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:386: _check((craft.get(\"_synth_picks\") as Array).is_empty(), \"合成：失败后盒子清空，可重新放入\")",
+   "tests/_rune_cube_probe.gd:240: var picks: Array = craft.get(\"_synth_picks\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_board",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:148: var _board := BlackboardOf(ctx)",
+   "Assets/Scripts/AI/AIService.gd:181: var _board := Blackboard(target_actor)",
+   "Assets/Scripts/AI/EmotionModel.gd:40: var _board := Values(actor_key)",
+   "Assets/Scripts/AI/nodes/LeftValue.gd:23: var _board := AILogic.BlackboardOf(ctx)",
+   "Assets/Scripts/Battle/battle_item_panel.gd:11: var _board: Panel",
+   "tests/_battle_items_visual_probe.gd:75: print(\"  Board 子节点=\", panel.get(\"_board\").get_child_count())"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_list_scroll",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:273: var list_scroll: Control = craft.get(\"_list_scroll\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_recipe_box",
+  "hits": [
+   "tests/_enchant_slot_ui_probe.gd:28: for child in view.get(\"_recipe_box\").get_children():"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_detail_name",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:275: var name_label: Label = craft.get(\"_detail_name\")",
+   "tests/_enchant_slot_ui_probe.gd:46: _check(str(view.get(\"_detail_name\").text).contains(\"左手套\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_enchant_row",
+  "hits": [
+   "tests/_enchant_probe.gd:114: var row = view.get(\"_enchant_row\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_enchant_target_label",
+  "hits": [
+   "tests/_enchant_slot_ui_probe.gd:48: _check(str(view.get(\"_enchant_target_label\").text).contains(\"左手套\"), \"目标提示明确左手套\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_blueprint_btn",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:279: var bp_btn: Button = craft.get(\"_blueprint_btn\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_cube_grid",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:277: var grid: Node = craft.get(\"_cube_grid\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_blueprint_scroll",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:284: var bp_scroll: ScrollContainer = craft.get(\"_blueprint_scroll\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_blueprint_box",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:286: var bp_box: VBoxContainer = craft.get(\"_blueprint_box\")",
+   "tests/_rune_cube_probe.gd:231: var bp_box: VBoxContainer = craft.get(\"_blueprint_box\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_desc_label",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:291: var bp_desc: Label = craft.get(\"_desc_label\")",
+   "tests/_rune_cube_probe.gd:334: var desc: Label = craft.get(\"_desc_label\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_clear_cube_btn",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:344: var clear_btn: Button = craft.get(\"_clear_cube_btn\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_progress",
+  "hits": [
+   "Assets/Scripts/Quest/quest_store.gd:4: ## 进度暂存内存（_progress），真正的接取 / 推进 / 完成判定留给后续任务管理器；",
+   "tests/_enchant_page_action_probe.gd:69: var progress: ProgressBar = craft.get(\"_progress\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_craft_button",
+  "hits": [
+   "tests/_craft_quality_affix_probe.gd:297: var button: Button = craft.get(\"_craft_button\")",
+   "tests/_craft_workbench_ui_probe.gd:85: var button: Button = view.get(\"_craft_button\")",
+   "tests/_enchant_page_action_probe.gd:44: var button: Button = craft.get(\"_craft_button\")",
+   "tests/_enchant_probe.gd:115: var craft_button = view.get(\"_craft_button\")",
+   "tests/_enchant_reenchant_confirm_probe.gd:45: var button: Button = craft.get(\"_craft_button\")",
+   "tests/_enchant_user_flow_probe.gd:89: var button: Button = craft.get(\"_craft_button\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "var",
+  "name": "_hint",
+  "hits": [
+   "Addons/AiGraph/path_preset_window.gd:44: var _hint: Label = null",
+   "tests/_craft_quality_affix_probe.gd:380: var hint: Label = craft.get(\"_hint\")",
+   "tests/_npc_shop_transaction_probe.gd:106: _check(str(view.get(\"_hint\").text).contains(\"背包\"), \"背包满时给出明确提示\")",
+   "tests/_rune_cube_probe.gd:337: var hint: Label = craft.get(\"_hint\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "const",
+  "name": "CraftRules",
+  "hits": [
+   "Addons/data_editor/data_validator.gd:31: ## 合成盒类型格 match 支持的键（与 CraftRules._item_matches 同口径）。",
+   "Assets/Scripts/Craft/CraftService.gd:5: const CRAFT_RULES := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:6: const CRAFT_RULES := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_capability_probe.gd:5: const Rules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_doors_probe.gd:5: const CraftRules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_failure_refund_probe.gd:9: const Rules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")"
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/views/craft_view.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "func",
+  "name": "render",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:72: view.call(\"render\", next_speaker, str(next_node.get(\"Text\", \"\")),",
+   "tests/test_interaction_ui.gd:97: view.render(\"村长\", \"村子最近不太平。\", [], \"right\", \"\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "func",
+  "name": "_on_option",
+  "hits": [
+   "tests/test_interaction_ui.gd:42: func _on_option(index: int, option: Dictionary) -> void:",
+   "tests/_npc_test_rewards_probe.gd:90: dialogue_view.call(\"_on_option\", 1)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "var",
+  "name": "_options",
+  "hits": [
+   "Assets/Scripts/Adventure/map_gen_job.gd:120: var _options: Dictionary",
+   "Assets/Scripts/Audio/null_audio_service.gd:16: func play_sfx(_key: String, _options: Dictionary = {}) -> int:"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "signal",
+  "name": "option_selected",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:46: view.connect(&\"option_selected\", func(_index: int, option: Dictionary) -> void:",
+   "tests/test_interaction_ui.gd:91: view.option_selected.connect(_on_option)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/dialogue_view.gd",
+  "kind": "signal",
+  "name": "continued",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:48: view.connect(&\"continued\", func() -> void:",
+   "tests/test_interaction_ui.gd:103: view.continued.connect(_on_continued)"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "is_listening",
+  "hits": [
+   "tests/input_keybind_probe.gd:77: _check(bool(_view.call(\"is_listening\")), \"点槽位进入监听\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "_on_slot_pressed",
+  "hits": [
+   "tests/input_keybind_probe.gd:76: _view.call(\"_on_slot_pressed\", InputModel.ACTION_MAP, 0)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "_on_reset_pressed",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:113: toolbar.add_child(_make_button(\"重置模拟\", _on_reset_pressed))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "var",
+  "name": "_slots",
+  "hits": [
+   "Assets/Scripts/Adventure/world_monster_ledger.gd:19: var _slots: Dictionary = {}",
+   "Assets/Scripts/Craft/CraftRules.gd:239: var _slots := ComponentEntries(recipe)",
+   "Assets/Scripts/Data/DataLogic.gd:77: var _slots: Array = []",
+   "Assets/Scripts/Input/InputBindings.gd:137: var _slots := INPUT_MODEL.DefaultSlotCount(_action)",
+   "Assets/Scripts/Meta/MetaService.gd:699: var _slots := HeartSlots(hero_id)",
+   "tests/_buff_bar_probe.gd:85: _check(str(_bar.get(\"_slots\").keys()) == \"[\\\"swift\\\"]\", \"到期后只剩 swift（实际 %s）\" % str(_bar.get(\"_slots\").keys()))"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "const",
+  "name": "InputModel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:9: const InputModel := preload(\"res://Assets/Scripts/Input/InputModel.gd\")",
+   "Assets/Scripts/Input/InputBase.gd:5: const INPUT_MODEL := preload(\"res://Assets/Scripts/Input/InputModel.gd\")",
+   "Assets/Scripts/Input/InputBindings.gd:5: const INPUT_MODEL := preload(\"res://Assets/Scripts/Input/InputModel.gd\")",
+   "Assets/Scripts/Input/InputService.gd:5: const INPUT_MODEL := preload(\"res://Assets/Scripts/Input/InputModel.gd\")",
+   "tests/input_keybind_probe.gd:5: const InputModel := preload(\"res://Assets/Scripts/Input/InputModel.gd\")",
+   "tests/input_router.gd:6: const InputModel := preload(\"res://Assets/Scripts/Input/InputModel.gd\")"
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/views/keybind_view.gd",
+  "kind": "const",
+  "name": "InputMgrScript",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "Assets/Scripts/Battle/battle_input.gd:6: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_router.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_world_probe.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "func",
+  "name": "_build_panel",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:20: _build_panel()",
+   "tests/_npc_shop_transaction_probe.gd:29: view.call(\"_build_panel\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "func",
+  "name": "_learn",
+  "hits": [
+   "tests/_enchant_learn_probe.gd:65: view.call(\"_learn\", entry, recipe)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:887: var _data: Variant = ctx.get(\"data\", null)"
+  ],
+  "count_files": 30
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_board",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:148: var _board := BlackboardOf(ctx)",
+   "Assets/Scripts/AI/AIService.gd:181: var _board := Blackboard(target_actor)",
+   "Assets/Scripts/AI/EmotionModel.gd:40: var _board := Values(actor_key)",
+   "Assets/Scripts/AI/nodes/LeftValue.gd:23: var _board := AILogic.BlackboardOf(ctx)",
+   "Assets/Scripts/Battle/battle_item_panel.gd:11: var _board: Panel",
+   "tests/_battle_items_visual_probe.gd:75: print(\"  Board 子节点=\", panel.get(\"_board\").get_child_count())"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_title",
+  "hits": [
+   "tests/_gather_provider_config_probe.gd:22: func begin_timed(_duration: float, _title: String, action: Callable, _cancel: Callable) -> bool:",
+   "tests/_interaction_provider_probe.gd:57: func begin_timed(_duration: float, _title: String, action: Callable,"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_balance",
+  "hits": [
+   "tests/_npc_shop_transaction_probe.gd:69: var balance_text := str((view.get(\"_balance\") as Label).text)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_rows",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:904: var _rows: Variant = _assets.LoadJson(\"data/skills.json\", [])",
+   "Assets/Scripts/Core/save/CharacterRoster.gd:24: var _rows: Variant = saves.GetValue(KEY, [])",
+   "Assets/Scripts/Craft/CraftRules.gd:32: var _rows: Variant = RowsForTable(data, \"craft_doors\")",
+   "Assets/Scripts/Data/DataLogic.gd:55: var _rows: Array = _raw_rows",
+   "Assets/Scripts/Meta/MetaService.gd:312: var _rows: Variant = Data.Table(\"affixes\")",
+   "tests/_npc_shop_transaction_probe.gd:62: for row in (view.get(\"_rows\") as VBoxContainer).get_children():"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "var",
+  "name": "_hint",
+  "hits": [
+   "Addons/AiGraph/path_preset_window.gd:44: var _hint: Label = null",
+   "tests/_craft_quality_affix_probe.gd:380: var hint: Label = craft.get(\"_hint\")",
+   "tests/_npc_shop_transaction_probe.gd:106: _check(str(view.get(\"_hint\").text).contains(\"背包\"), \"背包满时给出明确提示\")",
+   "tests/_rune_cube_probe.gd:337: var hint: Label = craft.get(\"_hint\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "const",
+  "name": "CraftRules",
+  "hits": [
+   "Addons/data_editor/data_validator.gd:31: ## 合成盒类型格 match 支持的键（与 CraftRules._item_matches 同口径）。",
+   "Assets/Scripts/Craft/CraftService.gd:5: const CRAFT_RULES := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:6: const CRAFT_RULES := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_capability_probe.gd:5: const Rules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_doors_probe.gd:5: const CraftRules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")",
+   "tests/_craft_failure_refund_probe.gd:9: const Rules := preload(\"res://Assets/Scripts/Craft/CraftRules.gd\")"
+  ],
+  "count_files": 10
+ },
+ {
+  "file": "Assets/Scripts/UI/views/learn_list_view.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "func",
+  "name": "_build_panel",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:20: _build_panel()",
+   "tests/_npc_shop_transaction_probe.gd:29: view.call(\"_build_panel\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "func",
+  "name": "_buy",
+  "hits": [
+   "tests/_enchant_user_flow_probe.gd:53: shop_view.call(\"_buy\", entry, data.Item(str(bp)))",
+   "tests/_npc_shop_transaction_probe.gd:35: view._buy({\"item\": \"铁矿石\", \"qty\": 2, \"price\": 10}, data.Item(\"铁矿石\"))"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:887: var _data: Variant = ctx.get(\"data\", null)"
+  ],
+  "count_files": 30
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_shop",
+  "hits": [
+   "tests/_npc_shop_transaction_probe.gd:28: view.set(\"_shop\", {\"goods\": []})"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_board",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:148: var _board := BlackboardOf(ctx)",
+   "Assets/Scripts/AI/AIService.gd:181: var _board := Blackboard(target_actor)",
+   "Assets/Scripts/AI/EmotionModel.gd:40: var _board := Values(actor_key)",
+   "Assets/Scripts/AI/nodes/LeftValue.gd:23: var _board := AILogic.BlackboardOf(ctx)",
+   "Assets/Scripts/Battle/battle_item_panel.gd:11: var _board: Panel",
+   "tests/_battle_items_visual_probe.gd:75: print(\"  Board 子节点=\", panel.get(\"_board\").get_child_count())"
+  ],
+  "count_files": 7
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_title",
+  "hits": [
+   "tests/_gather_provider_config_probe.gd:22: func begin_timed(_duration: float, _title: String, action: Callable, _cancel: Callable) -> bool:",
+   "tests/_interaction_provider_probe.gd:57: func begin_timed(_duration: float, _title: String, action: Callable,"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_balance",
+  "hits": [
+   "tests/_npc_shop_transaction_probe.gd:69: var balance_text := str((view.get(\"_balance\") as Label).text)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_rows",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:904: var _rows: Variant = _assets.LoadJson(\"data/skills.json\", [])",
+   "Assets/Scripts/Core/save/CharacterRoster.gd:24: var _rows: Variant = saves.GetValue(KEY, [])",
+   "Assets/Scripts/Craft/CraftRules.gd:32: var _rows: Variant = RowsForTable(data, \"craft_doors\")",
+   "Assets/Scripts/Data/DataLogic.gd:55: var _rows: Array = _raw_rows",
+   "Assets/Scripts/Meta/MetaService.gd:312: var _rows: Variant = Data.Table(\"affixes\")",
+   "tests/_npc_shop_transaction_probe.gd:62: for row in (view.get(\"_rows\") as VBoxContainer).get_children():"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "var",
+  "name": "_hint",
+  "hits": [
+   "Addons/AiGraph/path_preset_window.gd:44: var _hint: Label = null",
+   "tests/_craft_quality_affix_probe.gd:380: var hint: Label = craft.get(\"_hint\")",
+   "tests/_npc_shop_transaction_probe.gd:106: _check(str(view.get(\"_hint\").text).contains(\"背包\"), \"背包满时给出明确提示\")",
+   "tests/_rune_cube_probe.gd:337: var hint: Label = craft.get(\"_hint\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/npc_shop_view.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/settings_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/settings_view.gd",
+  "kind": "func",
+  "name": "_on_reset_pressed",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:113: toolbar.add_child(_make_button(\"重置模拟\", _on_reset_pressed))"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/settings_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/settings_view.gd",
+  "kind": "const",
+  "name": "InputMgrScript",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "Assets/Scripts/Battle/battle_input.gd:6: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_router.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")",
+   "tests/input_world_probe.gd:7: const InputMgrScript := preload(\"res://Assets/Scripts/Input/InputMgr.gd\")"
+  ],
+  "count_files": 4
+ },
+ {
+  "file": "Assets/Scripts/UI/views/settings_view.gd",
+  "kind": "const",
+  "name": "AudioPrefs",
+  "hits": [
+   "Assets/Scripts/Adventure/world_view.gd:40: const AudioPrefs := preload(\"res://Assets/Scripts/Audio/audio_prefs.gd\")",
+   "Assets/Scripts/Audio/audio_prefs.gd:9: ##   const AudioPrefs := preload(\"res://Assets/Scripts/Audio/audio_prefs.gd\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/shop_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/shop_view.gd",
+  "kind": "func",
+  "name": "_toast",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:82: _toast(\"事件不存在：\" + trigger_id)",
+   "Assets/Scripts/Net/network_notifier.gd:26: _toast(\"网络断开，正在重连\", \"warn\")"
+  ],
+  "count_files": 2
+ },
+ {
+  "file": "Assets/Scripts/UI/views/shop_view.gd",
+  "kind": "var",
+  "name": "_goods",
+  "hits": [
+   "Assets/Scripts/Adventure/dig_glow_layer.gd:20: var _goods: Dictionary = {}"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:16: func OnOpen() -> void:",
+   "Assets/Scripts/Battle/tactics_view.gd:78: func OnOpen() -> void:",
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "func",
+  "name": "_refresh",
+  "hits": [
+   "Assets/Scripts/Battle/battle_item_panel.gd:85: _refresh()",
+   "tests/_bag_all_categories_page_probe.gd:40: view.call(\"_refresh\")",
+   "tests/_buff_bar_probe.gd:44: _bar.call(\"_refresh\")",
+   "tests/_equipment_wear_probe.gd:50: view.call(\"_refresh\")",
+   "tests/_npc_shop_transaction_probe.gd:59: view.call(\"_refresh\")",
+   "tests/_team_drag_probe.gd:50: panel.call(\"_refresh\")"
+  ],
+  "count_files": 6
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "func",
+  "name": "_on_confirm",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:3929: _confirm_dialog.confirmed.connect(_on_confirm)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Battle/tactics_view.gd:1113: func OnBack() -> bool:",
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "tests/_defeat_ui_lock_probe.gd:85: tactics.OnBack()"
+  ],
+  "count_files": 3
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "var",
+  "name": "_uid",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_brain.gd:90: var _uid := \"\"",
+   "Assets/Scripts/Adventure/monster_brain.gd:89: var _uid := \"\"",
+   "Assets/Scripts/AI/AIService.gd:266: var _uid := Uid(actor)",
+   "Assets/Scripts/Core/authority/DataAuthority.gd:25: func RemoveItem(_data: Variant, _uid: String, _qty: int) -> bool:",
+   "Assets/Scripts/Craft/LandingBag.gd:52: for _uid in _added_uids:",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:94: var _uid := str(_pick.get(\"uid\", \"\"))"
+  ],
+  "count_files": 11
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "var",
+  "name": "_bag",
+  "hits": [
+   "Assets/Scripts/Core/save/SaveStore.gd:535: var _bag := floori(float(_slot) / 40.0)",
+   "Assets/Scripts/Data/NullDataService.gd:133: func BagSlots(_bag: int) -> Array:",
+   "tests/_bag_all_categories_page_probe.gd:45: _check(int(view.get(\"_bag\")) == 0, \"全部页默认第一页\")",
+   "tests/_bag_category_page_probe.gd:52: var page := int(view.get(\"_bag\"))",
+   "tests/_bag_equipment_ux_probe.gd:51: var page := int(view.get(\"_bag\"))"
+  ],
+  "count_files": 5
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "var",
+  "name": "_qty",
+  "hits": [
+   "Assets/Scripts/Core/authority/DataAuthority.gd:20: func GrantItem(_data: Variant, _def_id: String, _qty: int, _target_slot: int) -> Dictionary:",
+   "Assets/Scripts/Craft/CraftRules.gd:386: var _qty := int((raw as Dictionary)[_raw_key])",
+   "Assets/Scripts/Craft/LandingBag.gd:45: var _qty := int(_entry.get(\"qty\", 0))",
+   "Assets/Scripts/Craft/LandingEnchant.gd:11: var _qty := int(_cost[_key])",
+   "Assets/Scripts/Craft/LandingMeta.gd:17: var _qty := maxi(1, int(_entry.get(\"qty\", 1)))",
+   "Assets/Scripts/Craft/RecipeExecutor.gd:77: var _qty := int(_entry.get(\"qty\", 0))"
+  ],
+  "count_files": 12
+ },
+ {
+  "file": "Assets/Scripts/UI/views/split_item_view.gd",
+  "kind": "const",
+  "name": "HeroPortrait",
+  "hits": [
+   "Assets/Scripts/Adventure/world_team_view.gd:9: const HeroPortrait := preload(\"res://Assets/Scripts/UI/hero_portrait.gd\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "func",
+  "name": "begin_at",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1488: virtual_joystick.call(\"begin_at\", _stick_press_viewport)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "func",
+  "name": "update_pointer",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1490: virtual_joystick.call(\"update_pointer\", viewport_pos)"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "func",
+  "name": "end_drag",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1506: virtual_joystick.call(\"end_drag\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "func",
+  "name": "reset_stick",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input_view.gd:1478: virtual_joystick.call(\"reset_stick\")"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "var",
+  "name": "_active",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_fly_fx.gd:77: var _active := false",
+   "Assets/Scripts/Adventure/dig_glow_layer.gd:19: var _active := false",
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:316: ## 战斗服务自带 _active 互斥：战斗中重复到达不会开第二场。",
+   "Assets/Scripts/Battle/battle_service.gd:16: var _active := false",
+   "Assets/Scripts/Meta/MetaService.gd:741: var _active: Array = Meta().get(\"active_talents\", [])",
+   "tests/_battle_items_visual_probe.gd:47: battle._active = true"
+  ],
+  "count_files": 8
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "signal",
+  "name": "direction_changed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:377: if virtual_joystick != null and virtual_joystick.has_signal(\"direction_changed\"):"
+  ],
+  "count_files": 1
+ },
+ {
+  "file": "Assets/Scripts/UI/virtual_joystick.gd",
+  "kind": "const",
+  "name": "RADIUS",
+  "hits": [
+   "Assets/Scripts/Prototype/elevated_plateau_demo.gd:8: const RADIUS := Vector2(455.0, 210.0)"
+  ],
+  "count_files": 1
+ }
+]

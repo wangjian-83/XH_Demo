@@ -1,0 +1,84 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 能读取 res://Assets/Scripts/Adventure/sim/WorldSim.gd
+  PASS WorldSim.gd 无禁词（命中：[]）
+  PASS 能读取 res://Assets/Scripts/Adventure/sim/WorldSimModelDefine.gd
+  PASS WorldSimModelDefine.gd 无禁词（命中：[]）
+  PASS 能读取 res://Assets/Scripts/Adventure/sim/WorldSimCodec.gd
+  PASS WorldSimCodec.gd 无禁词（命中：[]）
+  PASS 能读取 res://Assets/Scripts/Adventure/WorldEventRuntime.gd
+  PASS WorldEventRuntime.gd 无禁词（命中：[]）
+  PASS 能读取 WorldView.gd
+  PASS 视图无 _fog_layer._explored 直写
+  PASS 视图无 _fog_layer._explored[ 直写
+  PASS 视图无 _explored[ 直写
+  PASS 视图无 _clock.totalSeconds 直写
+  PASS 视图无 _clock.gameDays 直写
+  PASS 视图无 _clock.clockRunning 直写
+  PASS 视图无 _clock._minute 直写
+  PASS 视图无 _clock._sync_real_time 直写
+  PASS 视图不再自建排班 Node
+  PASS 视图经 sim.Tick( 委托
+  PASS 视图经 sim.TickInteraction( 委托
+  PASS 视图经 sim.DigLedger( 委托
+  PASS 视图经 sim.GameHours( 委托
+  PASS 开局探索表为空
+  PASS 开局 4 格圆 = 61 格（实际 61）
+  PASS 开局圆内格已探索
+  PASS 圆外格未探索
+  PASS reveal_start 发 fog_revealed
+  PASS 重复揭同一圈无新格
+  PASS 无新格不发事件
+  PASS reveal_around 与 WorldLogic 圆口径相等（118 vs 118）
+  PASS reveal 逐格落表
+  PASS 事件携带本批新格
+  PASS set_reveal_radius 落账
+  PASS 半径 2 与 WorldLogic 圆口径相等（0 vs 0）
+  PASS export_explored 非空
+  PASS B4 pack_fog 非空
+  PASS pack/unpack 逐格相等
+  PASS sim import/export 往返相等
+  PASS 状态文档 fog.bits 与 B4 位图同串
+  PASS load_checkpoint 后探索表原样
+  PASS bind_sim + configure_fog 后 sim 表清空
+  PASS 迷雾件 import 写进 sim
+  PASS 迷雾件 export 读 sim
+  PASS 迷雾纹理按 sim 表重画
+  PASS 时钟初值 0 时 0 天
+  PASS 60 秒后 clock.seconds
+  PASS time_hours = 秒/15（4+2 分钟昼夜）
+  PASS 首分钟发 clock_minute_changed
+  PASS game_minute = 240（60 现实秒 = 4 游戏小时）
+  PASS 跨 6 分钟日切 → days = 1
+  PASS 日切后秒数回卷
+  PASS 日切发 clock_day_changed
+  PASS 战斗暂停时时钟不走
+  PASS stop_clock 停表
+  PASS 停表发 clock_running_changed
+  PASS 停表时时钟不走
+  PASS start_clock 开表
+  PASS 开表发 clock_running_changed
+  PASS 首次开表按系统 6 点起表
+  PASS 二次开表不覆盖已初始化时间
+  PASS export totalSeconds
+  PASS export days 与读数一致
+  PASS import 后 time_hours 对齐
+  PASS import 后 days 对齐
+  PASS import 后 start_clock 不覆盖
+  PASS 显示壳 export 读 sim
+  PASS 显示壳保留日历基准
+  PASS 显示壳 time_hours 读 sim
+  PASS 显示壳 is_running 读 sim
+  PASS 换世界实例后时间原样续走（跨场景携带）
+  PASS 同 seed 排班序列相等（128 条）
+  PASS 随机模式 100 小时内有事件
+  PASS 换 seed 排班序列不同
+  PASS 固定模式同 seed 时间轴一致（20 条）
+  PASS 固定模式时间轴有事件
+  PASS 随机天气池排出过雾
+  PASS 天气落点同 seed 相等
+  PASS 灾落点同 seed 相等
+  PASS 灾落点不落在水面
+[NETE_WORLD_FOGCLOCK] RESULT pass=79 fail=0

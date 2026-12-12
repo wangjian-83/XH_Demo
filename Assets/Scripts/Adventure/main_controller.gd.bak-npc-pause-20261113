@@ -1,0 +1,432 @@
+extends Control
+
+## Main：常驻中控。只切 World / Room，不画东西、不带导航。
+## 栈记录从哪来：进房间压一层，退出弹一层；世界/房间节点隐藏不 free，回来还是原状态。
+
+@onready var world_holder: Control = $WorldHolder
+@onready var room: Control = $Room
+@onready var room_content: Control = $Room/Content
+@onready var camp: Control = $Room/Content/Camp
+@onready var exit_hint: Label = $Room/ExitHint
+
+const RoomInput := preload("res://Assets/Scripts/Adventure/room_input.gd")
+
+var _world: Node = null
+var _active_room: Node = null
+var _stack: Array = []
+var _camp_visible := true
+
+
+func _ready() -> void:
+	# 直接运行 MainScene（F6）时底座还没 boot：先把模块补装上，输入/时钟/人物/UI 才和
+	# 正式入口一致；从 Boot 进来的这一句立即返回，不会重复装载。
+	if not await Kernel.boot():
+		push_error("模块装载失败，MainScene 以空块运行")
+	# 营地场景的 _ready 早于这里：空块期间建的表头和队伍要按真实数据重建一次。
+	if camp != null and camp.has_method("refresh"):
+		camp.call("refresh")
+	var input_unit := RoomInput.new()
+	input_unit.name = "RoomInput"
+	add_child(input_unit)
+	_show_camp()
+	Kernel.events.subscribe(Topics.MAP_OPEN_REQUESTED, _on_map_open, 0, false, self)
+	Kernel.events.subscribe(Topics.CAMP_OPEN_REQUESTED, _on_camp_open, 0, false, self)
+	Kernel.events.subscribe(Topics.ROOM_ENTER_REQUESTED, _on_room_enter, 0, false, self)
+	Kernel.events.subscribe(Topics.ROOM_EXIT_REQUESTED, _on_room_exit, 0, false, self)
+	Kernel.events.subscribe(Topics.NPC_TALK_REQUESTED, _on_npc_talk, 0, false, self)
+	# 临时调试：命令行带 --test-world 时跳过营地直接进世界（只影响带这个参数的启动）。
+	if OS.get_cmdline_user_args().has("--test-world"):
+		call_deferred("_start_world")
+
+
+func _show_camp() -> void:
+	_stack.clear()
+	_free_rooms()
+	_free_world()
+	_active_room = null
+	room.visible = true
+	world_holder.visible = false
+	_set_content_visible(camp, true)
+	_camp_visible = true
+	exit_hint.visible = false
+
+
+func _start_world(map_path: String = "") -> void:
+	_stack.clear()
+	_free_rooms()
+	_free_world()
+	_active_room = null
+	_set_content_visible(camp, false)
+	_camp_visible = false
+	if AdventureMgr.Instance != null:
+		AdventureMgr.Instance.set_pending_map_path(map_path)
+	var packed: PackedScene = load(ConstDefine.SCENE_WORLD)
+	if packed == null:
+		push_error("world scene missing: " + ConstDefine.SCENE_WORLD)
+		_show_camp()
+		return
+	_world = packed.instantiate()
+	_world.name = "World"
+	world_holder.add_child(_world)
+	world_holder.visible = true
+	room.visible = false
+	exit_hint.visible = false
+
+
+func _enter_room(scene_path: String, kind: String) -> void:
+	if scene_path.is_empty():
+		return
+	var pushed := false
+	if _active_room != null:
+		_stack.append({"kind": "room", "node": _active_room})
+		_set_content_visible(_active_room, false)
+		pushed = true
+	elif _world != null and world_holder.visible:
+		_stack.append({"kind": "world"})
+		_set_content_visible(_world, false)
+		world_holder.visible = false
+		pushed = true
+	elif _camp_visible:
+		_stack.append({"kind": "camp"})
+		_set_content_visible(camp, false)
+		_camp_visible = false
+		pushed = true
+	room.visible = true
+	var node: Node = null
+	if kind == "world_map":
+		if AdventureMgr.Instance != null:
+			AdventureMgr.Instance.set_pending_map_path(scene_path)
+		var world_packed: PackedScene = load(ConstDefine.SCENE_WORLD)
+		if world_packed != null:
+			node = world_packed.instantiate()
+			node.set("room_mode", true)
+	else:
+		var packed: PackedScene = load(scene_path)
+		if packed != null:
+			node = packed.instantiate()
+	if node == null:
+		push_error("room content missing: " + scene_path)
+		_restore_after_failed_enter(pushed)
+		return
+	node.name = "RoomContent"
+	if node is Control:
+		(node as Control).set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	room_content.add_child(node)
+	_active_room = node
+	_set_content_visible(node, true)
+	exit_hint.visible = true
+
+
+func _exit_room() -> void:
+	if _active_room == null:
+		return
+	var current := _active_room
+	_active_room = null
+	if is_instance_valid(current):
+		current.queue_free()
+	if _stack.is_empty():
+		_show_camp()
+		return
+	var prev: Dictionary = _stack.pop_back()
+	match str(prev.get("kind", "")):
+		"world":
+			room.visible = false
+			world_holder.visible = true
+			if _world != null and is_instance_valid(_world):
+				_set_content_visible(_world, true)
+			exit_hint.visible = false
+		"camp":
+			room.visible = true
+			_set_content_visible(camp, true)
+			_camp_visible = true
+			exit_hint.visible = false
+		"room":
+			room.visible = true
+			var prev_node: Variant = prev.get("node")
+			if prev_node is Node and is_instance_valid(prev_node):
+				_active_room = prev_node
+				_set_content_visible(_active_room, true)
+			exit_hint.visible = _active_room != null
+		_:
+			_show_camp()
+
+
+func _restore_after_failed_enter(pushed: bool) -> void:
+	if not pushed or _stack.is_empty():
+		_show_camp()
+		return
+	var prev: Dictionary = _stack.pop_back()
+	match str(prev.get("kind", "")):
+		"world":
+			room.visible = false
+			world_holder.visible = true
+			if _world != null and is_instance_valid(_world):
+				_set_content_visible(_world, true)
+			exit_hint.visible = false
+		"camp":
+			room.visible = true
+			_set_content_visible(camp, true)
+			_camp_visible = true
+			exit_hint.visible = false
+		"room":
+			room.visible = true
+			var prev_node: Variant = prev.get("node")
+			if prev_node is Node and is_instance_valid(prev_node):
+				_active_room = prev_node
+				_set_content_visible(_active_room, true)
+			exit_hint.visible = _active_room != null
+
+
+func _free_rooms() -> void:
+	for child in room_content.get_children():
+		if child == camp:
+			continue
+		child.queue_free()
+
+
+func _free_world() -> void:
+	if _world != null and is_instance_valid(_world):
+		_world.queue_free()
+	_world = null
+
+
+func _set_content_visible(node: Node, shown: bool) -> void:
+	if node == null or not is_instance_valid(node):
+		return
+	if node is CanvasItem:
+		(node as CanvasItem).visible = shown
+	node.process_mode = Node.PROCESS_MODE_INHERIT if shown else Node.PROCESS_MODE_DISABLED
+
+
+func _on_map_open(payload: Variant) -> void:
+	var map_path := ""
+	if payload is Dictionary:
+		map_path = str((payload as Dictionary).get("map_path", ""))
+	_start_world(map_path)
+
+
+func _on_camp_open(_payload: Variant = null) -> void:
+	_show_camp()
+
+
+func _on_room_enter(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var data: Dictionary = payload
+	_enter_room(str(data.get("scene_path", "")), str(data.get("kind", "scene")))
+
+
+func _on_room_exit(_payload: Variant = null) -> void:
+	_exit_room()
+
+
+## NPC 交谈：弹首节点，并把选项/继续接回逻辑层（下一节点跳转；没有下一节点就关）。
+## TriggerEventId（奖励/战斗/任务）还没有执行器，先不结算。
+func _on_npc_talk(payload: Variant) -> void:
+	if not (payload is Dictionary) or not UIMgr.is_live():
+		return
+	var data: Dictionary = payload
+	var dialogue_id := str(data.get("dialogue", ""))
+	var doc := _dialogue_doc(dialogue_id)
+	var node := _dialogue_node(doc, str(doc.get("StartNodeId", "")))
+	var speaker := str(data.get("name", ""))
+	var portrait := _npc_portrait(data, node)
+	var args := _dialogue_args(node, speaker, portrait, dialogue_id)
+	var view = UIMgr.Instance.open_popup(&"dialogue", args)
+	if view == null:
+		return
+	# 选项和"点击继续"都回到这里：有 NextNodeId 就原地换内容，没有就关。
+	view.connect(&"option_selected", func(_index: int, option: Dictionary) -> void:
+		_dialogue_follow(view, dialogue_id, doc, option, speaker, portrait))
+	view.connect(&"continued", func() -> void:
+		_dialogue_follow(view, dialogue_id, doc, {}, speaker, portrait))
+
+
+func _dialogue_follow(view: UIView, dialogue_id: String, doc: Dictionary,
+		option: Dictionary, speaker: String, portrait: String) -> void:
+	if view == null or not is_instance_valid(view):
+		return
+	var trigger_id := str(option.get("TriggerEventId", ""))
+	if not trigger_id.is_empty():
+		_run_dialogue_trigger(doc, trigger_id, view)
+		return
+	var next_id := str(option.get("NextNodeId", ""))
+	var next_node := _dialogue_node(doc, next_id)
+	if next_node.is_empty():
+		view.close()
+		return
+	view.call("render", str(next_node.get("SpeakerName", speaker)),
+		str(next_node.get("Text", "")),
+		_dialogue_options(next_node),
+		"left", _node_portrait(next_node, portrait))
+
+
+## 对话选项触发：奖励/传送/战斗先接测试链路；禁锢/任务只提示（执行器未接）。
+func _run_dialogue_trigger(doc: Dictionary, trigger_id: String, view: UIView) -> void:
+	var triggers: Variant = doc.get("EditorTriggers", {})
+	if not (triggers is Dictionary):
+		view.close()
+		return
+	var raw: Variant = (triggers as Dictionary).get(trigger_id, {})
+	if not (raw is Dictionary):
+		view.close()
+		return
+	var trigger: Dictionary = raw
+	var type := str(trigger.get("Type", "")).to_lower()
+	view.close()
+	match type:
+		"reward":
+			var parts: Array = []
+			if DataMgr.is_live():
+				for entry in trigger.get("Rewards", []):
+					if not (entry is Dictionary):
+						continue
+					var row: Dictionary = entry
+					var kind := str(row.get("Type", "")).to_lower()
+					var value := int(row.get("Value", 0))
+					if value <= 0:
+						continue
+					match kind:
+						"gold":
+							DataMgr.Instance.add_currency("gold", value)
+							parts.append("金币 %d" % value)
+						"item":
+							var item_id := str(row.get("Id", ""))
+							if not item_id.is_empty():
+								DataMgr.Instance.add_item(item_id, value)
+								parts.append("%s ×%d" % [item_id, value])
+						"talent_point", "manual_point", "spirit":
+							DataMgr.Instance.add_currency(kind, value)
+							parts.append("%s %d" % [kind, value])
+			_toast("奖励：" + ("、".join(parts) if not parts.is_empty() else "空"))
+		"teleport":
+			var cell := Vector2i(int(trigger.get("X", 1)) - 1, int(trigger.get("Y", 1)) - 1)
+			if _world != null and _world.has_method("_teleport_hero"):
+				_world.call("_teleport_hero", cell)
+				_toast("传送到 (%d, %d)" % [cell.x + 1, cell.y + 1])
+		"battle":
+			var enemies: Array = trigger.get("Enemies", [])
+			if enemies.is_empty():
+				_toast("战斗触发：没有敌人")
+				return
+			Kernel.events.dispatch(Topics.BATTLE_REQUESTED, {
+				"title": str(trigger.get("Name", "测试战斗")),
+				"enemies": enemies,
+				"level": maxi(1, int(trigger.get("Level", 1))),
+				"loot": "battle_common",
+				"loot_count": 1,
+				"seed": Time.get_ticks_usec(),
+				"source": "dialogue",
+			})
+		"imprison":
+			_toast("禁锢触发（测试，定身执行器未接）")
+		"quest":
+			_toast("任务触发：%s（测试，接取执行器未接）" % str(trigger.get("QuestId", "")))
+		_:
+			_toast("触发类型未接：%s" % type)
+
+
+func _toast(text: String) -> void:
+	if UIMgr.is_live():
+		UIMgr.Instance.toast(text)
+
+
+func _dialogue_args(node: Dictionary, speaker: String, portrait: String,
+		_dialogue_id: String) -> Dictionary:
+	var args := {
+		"speaker": str(node.get("SpeakerName", speaker)) if not node.is_empty() else speaker,
+		"text": str(node.get("Text", "")) if not node.is_empty() \
+			else "（对话节点缺失）",
+		"options": _dialogue_options(node),
+	}
+	if not portrait.is_empty():
+		args["portrait_path"] = portrait
+	return args
+
+
+func _dialogue_options(node: Dictionary) -> Array:
+	var options: Array = []
+	if node.is_empty():
+		return options
+	var raw_options: Variant = node.get("Options", [])
+	if raw_options is Array:
+		for raw in raw_options:
+			if raw is Dictionary:
+				var option: Dictionary = raw
+				options.append({
+					"text": str(option.get("Text", "")),
+					"NextNodeId": str(option.get("NextNodeId", "")),
+					"TriggerEventId": str(option.get("TriggerEventId", "")),
+				})
+	return options
+
+
+func _node_portrait(node: Dictionary, fallback: String) -> String:
+	var raw: Variant = node.get("PortraitPath", null)
+	var path := str(raw) if raw is String else ""
+	if path.is_empty():
+		path = fallback
+	if path.begins_with("art/"):
+		path = AssetGateway.bundled_path(path)
+	return path if path.begins_with("res://") else ""
+
+
+func _dialogue_doc(dialogue_id: String) -> Dictionary:
+	if dialogue_id.is_empty():
+		return {}
+	var path := "res://Assets/Config/data/dialogues/%s.json" % dialogue_id
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed if parsed is Dictionary else {}
+
+
+func _dialogue_node(doc: Dictionary, node_id: String) -> Dictionary:
+	if doc.is_empty() or node_id.is_empty():
+		return {}
+	var nodes: Variant = doc.get("Nodes", {})
+	if not (nodes is Dictionary):
+		return {}
+	var raw: Variant = (nodes as Dictionary).get(node_id, {})
+	return raw if raw is Dictionary else {}
+
+
+## 立绘取对话节点里的 PortraitPath，没有就回 NPC 表的 portrait；art/ 相对键换成 res:// 再交视图 load。
+func _npc_portrait(data: Dictionary, node: Dictionary) -> String:
+	var path := ""
+	var node_portrait: Variant = node.get("PortraitPath", null)
+	if node_portrait is String and not (node_portrait as String).is_empty():
+		path = node_portrait
+	elif data.get("portrait", "") is String:
+		path = str(data.get("portrait", ""))
+	if path.begins_with("art/"):
+		path = AssetGateway.bundled_path(path)
+	return path if path.begins_with("res://") else ""
+
+
+## 读对话文件的首节点：只查 StartNodeId 那一段；文件/树/节点缺哪层都返回空。
+func _dialogue_start_node(dialogue_id: String) -> Dictionary:
+	if dialogue_id.is_empty():
+		return {}
+	var path := "res://Assets/Config/data/dialogues/%s.json" % dialogue_id
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (parsed is Dictionary):
+		return {}
+	var doc: Dictionary = parsed
+	var nodes: Variant = doc.get("Nodes", {})
+	if not (nodes is Dictionary):
+		return {}
+	var raw: Variant = (nodes as Dictionary).get(str(doc.get("StartNodeId", "")), {})
+	return raw if raw is Dictionary else {}
+
+
+## 统一输入层：房间里 Esc 退出。没有房间/压着弹窗时不收，交给下一顺位。
+func input_exit_room() -> bool:
+	if _active_room == null:
+		return false
+	if UIMgr.is_live() and UIMgr.Instance.is_modal_open():
+		return false
+	_exit_room()
+	return true

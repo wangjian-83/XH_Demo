@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StyleBoxFlat" id="ToggleNormal"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078, 0.102, 0.149, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.45)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="ToggleHover"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.149, 0.196, 0.275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="TogglePressed"]
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.059, 0.078, 0.114, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="ToggleTheme"]
+Button/colors/font_color = Color(0.91, 0.78, 0.48, 1)
+Button/colors/font_hover_color = Color(0.97, 0.86, 0.6, 1)
+Button/colors/font_pressed_color = Color(0.97, 0.86, 0.6, 1)
+Button/font_sizes/font_size = 14
+Button/styles/normal = SubResource("ToggleNormal")
+Button/styles/hover = SubResource("ToggleHover")
+Button/styles/pressed = SubResource("TogglePressed")
+Button/styles/focus = SubResource("ToggleHover")
+
+[node name="TeamToggle" type="Button"]
+custom_minimum_size = Vector2(72, 26)
+layout_mode = 3
+anchors_preset = 0
+focus_mode = 0
+theme = SubResource("ToggleTheme")
+text = "队伍 ▾"

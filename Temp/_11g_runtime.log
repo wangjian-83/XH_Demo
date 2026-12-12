@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 11G runtime probe ===
+PASS gateway local requestId
+FAIL gateway queued accepted
+FAIL gateway duplicate guard
+PASS ledger hitsDone seed
+PASS ledger dig done
+PASS ledger respawn0 removes row
+PASS path spec to randomLeg
+PASS path spec maxBow
+PASS path spec shape turnBack
+FAIL service requestId passthrough
+FAIL service noProvider error code
+RESULT 7 passed 4 failed
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

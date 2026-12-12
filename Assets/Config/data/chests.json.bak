@@ -1,0 +1,20 @@
+[
+  {
+    "id": "gold_chest",
+    "name": "黄金宝箱",
+    "icon": "coins",
+    "desc": "打开后直接给金币。",
+    "reward_mode": "gold",
+    "gold_amount": 100,
+    "loot_table": ""
+  },
+  {
+    "id": "random_chest",
+    "name": "随机宝箱",
+    "icon": "treasure-map",
+    "desc": "打开后从掉落池里随机抽。",
+    "reward_mode": "loot",
+    "gold_amount": 0,
+    "loot_table": "battle_common"
+  }
+]

@@ -1,0 +1,34 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+CHECK boot_ok=true
+[CRAFT_TEST] 已发放制作测试物资
+[CRAFT_TEST] 已发放测试图纸 5 张
+[CRAFT_TEST] 已发放测试金币 500
+[CRAFT_TEST] 已发放附魔图纸 4 张 + 附魔尘 30
+[CRAFT_TEST] 已发放后四张附魔图纸 4 张
+[CRAFT_TEST] 已发放符箓测试内容 5 项
+[CRAFT_TEST] 已发放合成盒整备物资 9 项
+[DIG_TEST] 已发放透视符 5 张
+[DIG_TEST] 追加发放透视符 99 张
+CHECK load_ok=true
+CHECK no_current_before=true
+CHECK no_quests_before=true
+CHECK persist_without_current_false=true
+CHECK select_unknown_false=true
+CHECK still_no_current=true
+CHECK select_sword_ok=true
+CHECK current_sword=true
+CHECK persist_sword_ok=true
+CHECK read_sword=true
+CHECK select_archer_ok=true
+CHECK archer_quests_empty=true
+CHECK persist_archer_ok=true
+CHECK sword_kept=true
+CHECK sword_not_archer=true
+CHECK quests_uploaded_with_meta=true
+CHECK dirty_after_persist=true
+CHECK current_saved=false
+[QUEST_PER_CHAR] RESULT pass=18 fail=1

@@ -1,0 +1,215 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1070)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1070)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1076)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1076)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1087)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1087)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1102)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1102)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1464)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1464)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1547)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1547)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1553)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1553)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1567)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1567)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+ERROR: Failed to load script "res://Assets/Scripts/Battle/core/GridBattle.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:42)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1070)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1070)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1076)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1076)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1087)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1087)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1102)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1102)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1464)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1464)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1547)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1547)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1553)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1553)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Member "Round" is not a function.
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1567)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Parse Error: Name "Round" called as a function but is a "int".
+   at: GDScript::reload (res://Assets/Scripts/Battle/core/GridBattle.gd:1567)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Battle/TacticsView.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+ERROR: Failed to load script "res://Assets/Scripts/Battle/TacticsView.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] WarmBattleAssets (res://Assets/Scripts/Battle/Module.gd:43)
+       [1] Activate (res://Assets/Scripts/Battle/Module.gd:36)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:257)
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]

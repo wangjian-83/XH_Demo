@@ -1,0 +1,20 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE a_spawn_path_ready PASS
+PROBE a_path_starts_at_bird PASS
+SCRIPT ERROR: Invalid call. Nonexistent 'Vector2' constructor.
+   at: _check_follow_and_second_calc (res://tests/_bird_path_follow_probe.gd:207)
+   GDScript backtrace (most recent call first):
+       [0] _check_follow_and_second_calc (res://tests/_bird_path_follow_probe.gd:207)
+       [1] _run (res://tests/_bird_path_follow_probe.gd:155)
+PROBE j1_circle_path_built PASS
+PROBE j2_circle_full_turn PASS
+PROBE j3_circle_length PASS
+SCRIPT ERROR: Invalid call. Nonexistent 'float' constructor.
+   at: _check_speed_vary (res://tests/_bird_path_follow_probe.gd:315)
+   GDScript backtrace (most recent call first):
+       [0] _check_speed_vary (res://tests/_bird_path_follow_probe.gd:315)
+       [1] _run (res://tests/_bird_path_follow_probe.gd:157)
+RESULT: 5 passed, 0 failed

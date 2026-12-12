@@ -1,0 +1,40 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS mock 登录成功
+  PASS uid 透传 1000000000001
+  PASS token 透传
+  PASS save_rev 透传 0
+  PASS has_save=false 透传
+  PASS net.login 只调一次
+  PASS mock code=dev_openid
+  PASS mock anonymous_code 为空
+  PASS client_version 来自 game.json
+  PASS 本地身份已保存
+  PASS invalid_code 重登成功
+  PASS invalid_code 后 net.login 调两次
+  PASS 重新 tt.login 取新 code
+  PASS 重试前 clear_auth 一次
+  PASS 第二轮 save_rev/has_save 生效
+  PASS invalid_token 重登成功
+  PASS invalid_token 后 net.login 调两次
+  PASS invalid_token 重试前 clear_auth 一次
+  PASS platform_unavailable 返回失败
+  PASS 错误码原样返回
+  PASS platform_unavailable 不重试
+  PASS 失败不夹带 uid（不静默放行）
+  PASS 失败后未登录
+  PASS 平台登录失败原样返回
+  PASS 平台失败时不打 /login
+  PASS 空 code 拒绝登录
+  PASS 空 code 时不打 /login
+  PASS net 未注册时返回 offline
+  PASS net 缺失时不再打平台登录
+  PASS clear 清本地身份
+  PASS clear 调 net.clear_auth 一次
+[NETC_ACCOUNT] RESULT pass=31 fail=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

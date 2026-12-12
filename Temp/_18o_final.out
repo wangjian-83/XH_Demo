@@ -1,0 +1,217 @@
+TOTAL 212
+  dot            40
+  func           3
+  string         136
+  token          33
+BigMapMarkersSceneProbe.gd:57 [string] set_markers | set_markers 不报错
+BigMapMarkersSceneProbe.gd:59 [string] clear_markers | clear_markers 不报错
+BigMapMarkersWireProbe.gd:72 [string] view_span | 小地图 view_span %s
+CameraEdgeProbe.gd:24 [string] camera_edge | PROBE camera_edge boot
+CameraEdgeProbe.gd:68 [string] x_bounds | PROBE map=%dx%d clip=%s scaled=%s x_bounds=[%.1f, 0.0] y_bounds=[%.1f, 0.0] corner_span=%d
+CameraEdgeProbe.gd:68 [string] y_bounds | PROBE map=%dx%d clip=%s scaled=%s x_bounds=[%.1f, 0.0] y_bounds=[%.1f, 0.0] corner_span=%d
+CameraEdgeProbe.gd:68 [string] corner_span | PROBE map=%dx%d clip=%s scaled=%s x_bounds=[%.1f, 0.0] y_bounds=[%.1f, 0.0] corner_span=%d
+CameraEdgeProbe.gd:90 [string] max_step | PROBE idle frames=%d max_step=%.2f flips=%d rest=%s
+CameraEdgeProbe.gd:103 [string] max_step | PROBE walk frames=%d max_step=%.2f flips=%d first=%s last=%s
+CameraEdgeProbe.gd:120 [string] max_step | PROBE singles=%d frames=%d max_step=%.2f flips=%d rest=%s
+CameraEdgeProbe.gd:122 [string] idle_max_step | PROBE SUMMARY idle_max_step=%.2f walk_max_step=%.2f single_max_step=%.2f flips=%d
+CameraEdgeProbe.gd:122 [string] walk_max_step | PROBE SUMMARY idle_max_step=%.2f walk_max_step=%.2f single_max_step=%.2f flips=%d
+CameraEdgeProbe.gd:122 [string] single_max_step | PROBE SUMMARY idle_max_step=%.2f walk_max_step=%.2f single_max_step=%.2f flips=%d
+CameraEdgesProbe.gd:18 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+CameraEdgesProbe.gd:18 [string] shadowed_global_identifier | shadowed_global_identifier
+CameraEdgesProbe.gd:113 [string] map_size | CE head map=%dx%d map_size=%s clip=%s zoom=%.2f
+CameraEdgesProbe.gd:124 [string] no_open_cell | CE site_%s SKIP no_open_cell target=%s
+CameraEdgesProbe.gd:138 [string] FAIL_LABELS | CE FAIL_LABELS %s
+CameraEdgesProbe.gd:186 [string] start_not_found | CE outward_%s SKIP start_not_found edge=%s
+CameraEdgesProbe.gd:204 [string] oob_click_delta | CE outward_%s arrived=%s start=%s hero=%s oob_click_delta=%s
+CameraEdgesProbe.gd:214 [string] end_not_found | CE along_%s SKIP end_not_found
+CameraEdgesProbe.gd:302 [string] squeeze_east | CE squeeze_east SKIP
+CameraEdgesProbe.gd:421 [string] flips_x | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] flips_y | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] max_flip_200ms | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] max_dx | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] max_dy | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] over_frames | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] over_max | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:421 [string] size_changes | CE %s %s frames=%d moving=%d flips_x=%d flips_y=%d max_flip_200ms=%d max_dx=%.2f max_dy=%.2f jumps=%d over_frames=%d over_max=%.2f size_changes=%d
+CameraEdgesProbe.gd:444 [string] first_frames | CE %s first_frames: %s
+CameraEdgesProbe.gd:459 [string] flip_context | CE %s flip_context: %s
+EliteRespawnProbe.gd:65 [string] world_ai | 复活后仍是精英 AI（world_ai 保真）
+EliteRespawnProbe.gd:76 [string] world_ai | 普通怪复活不带 world_ai（对照）
+EmptyEnemyPoolProbe.gd:30 [string] enemy_id | 地图不存在无 enemy_id 怪物（实际 %d）
+EmptyEnemyPoolProbe.gd:44 [string] EMPTY_ENEMY_POOL | [EMPTY_ENEMY_POOL] RESULT pass=%d fail=%d
+GroupEnemyTeamProbe.gd:32 [token] strip_edges | 	var _selection := str(_teamRow.get("tag", "")).strip_edges()
+GroupEnemyTeamProbe.gd:34 [token] strip_edges | 		_selection = str(_teamRow.get("name", "")).strip_edges()
+GroupEnemyTeamProbe.gd:32 [dot] strip_edges | 	var _selection := str(_teamRow.get("tag", "")).strip_edges()
+GroupEnemyTeamProbe.gd:34 [dot] strip_edges | 		_selection = str(_teamRow.get("name", "")).strip_edges()
+GroupEnemyTeamProbe.gd:45 [string] grp_team_probe | grp_team_probe
+GroupEnemyTeamProbe.gd:58 [string] team_id | 物件带独立 team_id
+GroupEnemyTeamProbe.gd:64 [string] group_team_probe | world:group_team_probe
+GroupEnemyTeamProbe.gd:71 [string] group_team_probe | world:group_team_probe
+GroupEnemyTeamProbe.gd:89 [string] grp_dynamic_team_probe | grp_dynamic_team_probe
+GroupEnemyTeamProbe.gd:96 [string] grp_dynamic_team_probe | grp_dynamic_team_probe
+GroupEnemyTeamProbe.gd:115 [string] GROUP_ENEMY_TEAM | [GROUP_ENEMY_TEAM] RESULT pass=%d fail=%d
+GroupLocationProbe.gd:18 [token] begins_with | 		if _arg.begins_with("--seed="):
+GroupLocationProbe.gd:18 [dot] begins_with | 		if _arg.begins_with("--seed="):
+GroupLocationProbe.gd:42 [string] town_cell | LOCATION START owner=%s town=%s town_cell=(%d,%d) hero=(%d,%d)
+GroupLocationProbe.gd:51 [string] GROUP_OBJ | LOCATION GROUP_OBJ type=%s variant=%s group=%s cell=(%d,%d)
+MinimapLiveProbe.gd:68 [token] distance_to | 	Check(_during.distance_to(_start) > 0.01 or _duringCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:68 [token] distance_to | 	Check(_during.distance_to(_start) > 0.01 or _duringCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:70 [token] distance_to | 			_during.distance_to(_start), _duringCenter.distance_to(_startCenter)])
+MinimapLiveProbe.gd:70 [token] distance_to | 			_during.distance_to(_start), _duringCenter.distance_to(_startCenter)])
+MinimapLiveProbe.gd:77 [token] distance_to | 	Check(_arrived.distance_to(_start) > 0.01 or _arrivedCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:77 [token] distance_to | 	Check(_arrived.distance_to(_start) > 0.01 or _arrivedCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:79 [token] distance_to | 	Check(_arrivedCenter.distance_to(_duringCenter) > 0.01 or _arrived.distance_to(_during) > 0.01,
+MinimapLiveProbe.gd:79 [token] distance_to | 	Check(_arrivedCenter.distance_to(_duringCenter) > 0.01 or _arrived.distance_to(_during) > 0.01,
+MinimapLiveProbe.gd:68 [dot] distance_to | 	Check(_during.distance_to(_start) > 0.01 or _duringCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:68 [dot] distance_to | 	Check(_during.distance_to(_start) > 0.01 or _duringCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:70 [dot] distance_to | 			_during.distance_to(_start), _duringCenter.distance_to(_startCenter)])
+MinimapLiveProbe.gd:70 [dot] distance_to | 			_during.distance_to(_start), _duringCenter.distance_to(_startCenter)])
+MinimapLiveProbe.gd:77 [dot] distance_to | 	Check(_arrived.distance_to(_start) > 0.01 or _arrivedCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:77 [dot] distance_to | 	Check(_arrived.distance_to(_start) > 0.01 or _arrivedCenter.distance_to(_startCenter) > 0.01,
+MinimapLiveProbe.gd:79 [dot] distance_to | 	Check(_arrivedCenter.distance_to(_duringCenter) > 0.01 or _arrived.distance_to(_during) > 0.01,
+MinimapLiveProbe.gd:79 [dot] distance_to | 	Check(_arrivedCenter.distance_to(_duringCenter) > 0.01 or _arrived.distance_to(_during) > 0.01,
+MinimapPaletteProbe.gd:160 [token] to_html | 	Check(_ok, "%s (%d,%d)=%s 期望 %s" % [label, x, y, _got.to_html(false), hex])
+MinimapPaletteProbe.gd:160 [dot] to_html | 	Check(_ok, "%s (%d,%d)=%s 期望 %s" % [label, x, y, _got.to_html(false), hex])
+MinimapPaletteProbe.gd:39 [string] base_map | base_map
+MinimapPaletteProbe.gd:46 [string] map_size | map_size uniform 8×8
+MinimapPaletteProbe.gd:53 [string] view_span | 小地图 view_span 96×96（正方形局部）
+MinimapPaletteProbe.gd:81 [string] minimap_256x512_ms | INFO minimap_256x512_ms=%.1f
+MinimapPaletteProbe.gd:88 [string] base_map | base_map
+MinimapPaletteProbe.gd:91 [string] base_map | 256×512 底图灌进 base_map
+MinimapPaletteProbe.gd:93 [string] map_size | map_size uniform 256×512
+MinimapPaletteProbe.gd:106 [string] view_span | 大地图 view_span = (W+H, (W+H)/2)
+MinimapPaletteProbe.gd:108 [string] view_center | 大地图 view_center 在整图中心
+MonsterDeathEntryProbe.gd:23 [dot] MONSTER_DIED | 	Check(str(TOPICS.MONSTER_DIED) == "monster.died", "主题常量 MONSTER_DIED = monster.died")
+MonsterDeathEntryProbe.gd:28 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterDeathEntryProbe.gd:23 [string] MONSTER_DIED | 主题常量 MONSTER_DIED = monster.died
+MonsterDeathEntryProbe.gd:71 [string] handle_death | handle_death 接手白泽死亡
+MonsterDeathEntryProbe.gd:75 [string] despawn_object | 拆件按出生格执行（despawn_object 口径）
+MonsterDeathEntryProbe.gd:99 [string] handle_death | handle_death 接手山魈死亡
+MonsterEncounterProbe.gd:11 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+MonsterEncounterProbe.gd:103 [token] sort_custom | 	_monsters.sort_custom(func(a, b) -> bool:
+MonsterEncounterProbe.gd:106 [token] distance_squared_to | 		return _ca.distance_squared_to(_hero) < _cb.distance_squared_to(_hero))
+MonsterEncounterProbe.gd:106 [token] distance_squared_to | 		return _ca.distance_squared_to(_hero) < _cb.distance_squared_to(_hero))
+MonsterEncounterProbe.gd:103 [dot] sort_custom | 	_monsters.sort_custom(func(a, b) -> bool:
+MonsterEncounterProbe.gd:106 [dot] distance_squared_to | 		return _ca.distance_squared_to(_hero) < _cb.distance_squared_to(_hero))
+MonsterEncounterProbe.gd:106 [dot] distance_squared_to | 		return _ca.distance_squared_to(_hero) < _cb.distance_squared_to(_hero))
+MonsterEncounterProbe.gd:111 [dot] BATTLE_REQUESTED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_REQUESTED, CaptureRequest, 0, false, self)
+MonsterEncounterProbe.gd:200 [dot] MONSTER_DIED | 	Kernel.Events.Dispatch(TOPICS.MONSTER_DIED, {"id": str(_target.get("id", ""))})
+MonsterEncounterProbe.gd:11 [string] shadowed_global_identifier | shadowed_global_identifier
+MonsterEncounterProbe.gd:180 [string] world_monster | 载荷 source = world_monster
+MonsterEncounterProbe.gd:182 [string] world_monster_id | 载荷 world_monster_id = 世界怪 id（结算闭环用）
+MonsterLedgerProbe.gd:25 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterLedgerProbe.gd:76 [string] record_death | record_death 记山魈死亡
+MonsterLedgerProbe.gd:82 [string] record_death | record_death 不拆物件（物件还在仓库）
+MonsterNameMigrateProbe.gd:21 [func] _initialize | func _initialize() -> void:
+MonsterNameProbe.gd:19 [func] _initialize | func _initialize() -> void:
+MonsterNameProbe.gd:51 [string] enemy_id | 每只怪的 name 都等于 enemy_id 的真名%s
+MonsterNameProbe.gd:52 [string] enemy_id | 刷出的怪带 enemy_id（种类数 %d）
+MonsterNameProbe.gd:64 [string] object_name | object_name(怪)=%s
+MonsterNameProbe.gd:65 [string] object_name | object_name(山) 仍走类型表
+MonsterNameProbe.gd:66 [string] object_name | object_name(宝箱) 仍走类型表
+MonsterNameProbe.gd:70 [string] enemy_id | 兜底名(空 enemy_id) =
+MonsterNameProbe.gd:71 [string] enemy_id | 空 enemy_id 落到类型统称「怪物」
+MonsterNameProbe.gd:72 [string] enemy_id | 未知 enemy_id 落到类型统称「怪物」
+MonsterNameProbe.gd:73 [string] boss_warlock | boss_warlock -> 妖姬
+MonsterNameProbe.gd:125 [string] enemy_id | %s 缺 enemy_id 或表里没名字
+MonsterPartySizeProbe.gd:21 [string] grp_enemy_hero_01 | grp_enemy_hero_01
+MonsterPartySizeProbe.gd:45 [string] grp_random_party | grp_random_party
+MonsterPoolProbe.gd:189 [token] strip_edges | 			var _id := str(_row.get("tag", _row.get("name", _row.get("id", "")))).strip_edges()
+MonsterPoolProbe.gd:192 [token] strip_edges | 				var _leader := str(_row.get("leader", "")).strip_edges()
+MonsterPoolProbe.gd:196 [token] strip_edges | 					var _member := str(_rawMember).strip_edges()
+MonsterPoolProbe.gd:21 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterPoolProbe.gd:189 [dot] strip_edges | 			var _id := str(_row.get("tag", _row.get("name", _row.get("id", "")))).strip_edges()
+MonsterPoolProbe.gd:192 [dot] strip_edges | 				var _leader := str(_row.get("leader", "")).strip_edges()
+MonsterPoolProbe.gd:196 [dot] strip_edges | 					var _member := str(_rawMember).strip_edges()
+MonsterRespawnDailyProbe.gd:30 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterRespawnPlumbProbe.gd:10 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+MonsterRespawnPlumbProbe.gd:25 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterRespawnPlumbProbe.gd:10 [string] shadowed_global_identifier | shadowed_global_identifier
+MonsterRespawnPlumbProbe.gd:46 [string] respawn_days | 必刷行覆盖 respawn_days=3（白泽两只）
+MonsterRespawnPlumbProbe.gd:49 [string] respawn_days | 固定档每只怪都带 respawn_days 键
+MonsterRespawnPlumbProbe.gd:65 [string] respawn_days | 允许行覆盖 respawn_days=5（麒麟两只）
+MonsterRespawnPlumbProbe.gd:81 [string] enemy_id | 公式怪 enemy_id 来自敌人表
+MonsterRespawnPlumbProbe.gd:111 [string] respawn_days | 旧模板无键 → respawn_days=0（不补）
+MonsterRespawnPlumbProbe.gd:118 [string] grp_respawn_probe | grp_respawn_probe
+MonsterRespawnPlumbProbe.gd:127 [string] respawn_days | 组怪元素覆盖 respawn_days=2（白泽）
+MonsterRespawnPlumbProbe.gd:140 [string] normalize_fixed | normalize_fixed 保留行覆盖、缺省补 0
+MonsterRespawnPlumbProbe.gd:147 [string] normalize_roster | normalize_roster 保留行覆盖
+MonsterRespawnPlumbProbe.gd:151 [string] normalize_respawn_days | normalize_respawn_days：负数/字符串按 0，浮点取整
+MonsterRespawnPlumbProbe.gd:155 [string] normalize_battle_rounds | normalize_battle_rounds：负数/字符串按 0（不限），浮点取整
+MonsterRespawnPlumbProbe.gd:160 [string] normalize_base | normalize_base：负数按 0、非法按 2、浮点取整
+MonsterRespawnPlumbProbe.gd:169 [string] monster_respawn_days | options() 下传 monster_respawn_days
+MonsterRespawnPlumbProbe.gd:170 [string] monster_base | options() 下传 monster_base
+MonsterRespawnPlumbProbe.gd:171 [string] monster_battle_rounds | options() 下传 monster_battle_rounds
+MonsterRespawnProbe.gd:18 [string] random_map_editor | res://Addons/RandomMapEditor/MapEditorPanel.gd
+MonsterRespawnProbe.gd:20 [string] random_map_editor | res://Addons/RandomMapEditor/MapEditorPanel.tscn
+MonsterRespawnProbe.gd:42 [string] monster_respawn_days | monster_respawn_days=7 回读
+MonsterRespawnProbe.gd:63 [string] respawn_days | 必刷行覆盖 respawn_days=3 写回
+MonsterRespawnProbe.gd:83 [string] respawn_days | 允许行覆盖 respawn_days=9 写回
+MonsterRespawnProbe.gd:91 [string] monster_respawn_days | 写盘字段 monster_respawn_days=5
+MonsterRespawnProbe.gd:111 [string] grp_probe | grp_probe
+MonsterRespawnProbe.gd:114 [string] grp_probe | grp_probe
+MonsterRespawnProbe.gd:123 [string] respawn_days | 组怪行 respawn_days=4 回填
+MonsterRespawnProbe.gd:137 [string] monster_base | monster_base=5 回读
+MonsterRespawnProbe.gd:143 [string] monster_base | 写盘字段 monster_base=4
+MonsterRespawnProbe.gd:151 [string] monster_battle_rounds | monster_battle_rounds=5 回读
+MonsterRespawnProbe.gd:157 [string] monster_battle_rounds | 写盘字段 monster_battle_rounds=3
+MonsterVillageProbe.gd:159 [token] strip_edges | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:159 [token] trim_prefix | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:159 [token] trim_suffix | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:162 [token] strip_edges | 			return Vector2i(int(_parts[0].strip_edges()), int(_parts[1].strip_edges()))
+MonsterVillageProbe.gd:162 [token] strip_edges | 			return Vector2i(int(_parts[0].strip_edges()), int(_parts[1].strip_edges()))
+MonsterVillageProbe.gd:159 [dot] strip_edges | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:159 [dot] trim_prefix | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:159 [dot] trim_suffix | 		var _text := str(raw).strip_edges().trim_prefix("(").trim_suffix(")")
+MonsterVillageProbe.gd:162 [dot] strip_edges | 			return Vector2i(int(_parts[0].strip_edges()), int(_parts[1].strip_edges()))
+MonsterVillageProbe.gd:162 [dot] strip_edges | 			return Vector2i(int(_parts[0].strip_edges()), int(_parts[1].strip_edges()))
+MonsterVillageProbe.gd:181 [string] first_fail | PROBE first_fail:
+OccludeAlphaProbe.gd:25 [string] tree_pine | tree:tree_pine
+OccludeAlphaProbe.gd:25 [string] tree_green | prop:tree_green:land
+OcclusionProbe.gd:42 [token] begins_with | 		if _child is Control and str(_child.get_meta("poolKey", "")).begins_with("prop:inn"):
+OcclusionProbe.gd:42 [dot] begins_with | 		if _child is Control and str(_child.get_meta("poolKey", "")).begins_with("prop:inn"):
+OcclusionProbe.gd:56 [string] occ_alpha | OC %s cell=%s covered=%s behind=%s occ_alpha=%.2f faded=%s xray=%s
+StreamOrderProbe.gd:21 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+StreamOrderProbe.gd:253 [token] sort_custom | 	_entries.sort_custom(func(_a: Array, _b: Array) -> bool: return int(_a[0]) < int(_b[0]))
+StreamOrderProbe.gd:253 [dot] sort_custom | 	_entries.sort_custom(func(_a: Array, _b: Array) -> bool: return int(_a[0]) < int(_b[0]))
+StreamOrderProbe.gd:21 [string] shadowed_global_identifier | shadowed_global_identifier
+StreamOrderProbe.gd:220 [string] objects_layer | objects_layer 无效
+StreamOrderProbe.gd:285 [string] object_stream | _object_stream 无效
+StreamOrderProbe.gd:287 [string] fog_layer | _fog_layer 无效
+StreamOrderProbe.gd:289 [string] objects_layer | objects_layer 无效
+StreamOrderProbe.gd:303 [string] stream_cells | stream_cells=%d 与 rect=%s 的格数 %d 不一致，第一处：%s
+StreamOrderProbe.gd:308 [string] stream_cell | 矩形外 stream_cell=%s（rect=%s）
+StreamOrderProbe.gd:336 [string] stream_cells | token 格=%s 不在 stream_cells
+StreamOrderProbe.gd:365 [string] objects_layer | 格=%s token 父层=%s（应为 objects_layer 或其类型组）
+StreamOrderProbe.gd:369 [string] cell_tokens | cell_tokens 条目 %d 个但去重后只有 %d 个节点（重复挂）
+StreamOrderProbe.gd:391 [string] cell_tokens | 孤儿 Control token=%s 不在 _cell_tokens（z=%d）
+StreamOrderProbe.gd:468 [string] first_fail | PROBE first_fail:
+TeamDragProbe.gd:56 [token] get_center | 	var _from := _source.get_global_rect().get_center()
+TeamDragProbe.gd:57 [token] get_center | 	var _to := _target.get_global_rect().get_center()
+TeamDragProbe.gd:56 [dot] get_center | 	var _from := _source.get_global_rect().get_center()
+TeamDragProbe.gd:57 [dot] get_center | 	var _to := _target.get_global_rect().get_center()
+TeamDragProbe.gd:34 [string] DRAG_PROBE | [DRAG_PROBE] SKIP（无头模式不支持真实鼠标拖拽，需在有窗口环境运行）
+TeamDragProbe.gd:58 [string] DRAG_PROBE | [DRAG_PROBE] from=%s to=%s before team=%s split=%s
+TeamDragProbe.gd:75 [string] team_drag_shot | user://team_drag_shot.png
+TeamDragProbe.gd:79 [string] DRAG_PROBE | [DRAG_PROBE] after team=%s split=%s
+TeamDragProbe.gd:81 [string] DRAG_PROBE | [DRAG_PROBE] %s
+TeamLedgerProbe.gd:16 [func] _initialize | func _initialize() -> void:
+TeamLedgerProbe.gd:33 [string] team_id | 单怪：team_id 缺省 = 自己 id
+TeamLedgerProbe.gd:75 [string] team_kind | 显式 team_kind=elite
+TeamLedgerProbe.gd:117 [string] first_fail | first_fail:
+TeamPanelNonmodalProbe.gd:59 [token] distance_to | 			if _token.position.distance_to(_start) > 1.0:
+TeamPanelNonmodalProbe.gd:16 [dot] SCENE_WORLD | 	var _world: Node = (load(ConstDefine.SCENE_WORLD) as PackedScene).instantiate()
+TeamPanelNonmodalProbe.gd:59 [dot] distance_to | 			if _token.position.distance_to(_start) > 1.0:
+TeamPanelNonmodalProbe.gd:90 [string] NONMODAL_PROBE | [NONMODAL_PROBE] checks=%d failed=%d
+TeamPanelProbe.gd:89 [token] ends_with | 	Check(_badgeLevel != null and str(_badgeLevel.text).ends_with("Lv.%d" % int(_meta.HeroLevel(str(_team[0])))),
+TeamPanelProbe.gd:44 [dot] MAX_TEAM | 	print("[TEAM_PROBE] max_team=%d max_split=%d" % [MetaService.MAX_TEAM, MetaService.MAX_SPLIT_TEAM])
+TeamPanelProbe.gd:44 [dot] MAX_SPLIT_TEAM | 	print("[TEAM_PROBE] max_team=%d max_split=%d" % [MetaService.MAX_TEAM, MetaService.MAX_SPLIT_TEAM])
+TeamPanelProbe.gd:89 [dot] ends_with | 	Check(_badgeLevel != null and str(_badgeLevel.text).ends_with("Lv.%d" % int(_meta.HeroLevel(str(_team[0])))),
+TeamPanelProbe.gd:44 [string] TEAM_PROBE | [TEAM_PROBE] max_team=%d max_split=%d
+TeamPanelProbe.gd:44 [string] max_team | [TEAM_PROBE] max_team=%d max_split=%d
+TeamPanelProbe.gd:44 [string] max_split | [TEAM_PROBE] max_team=%d max_split=%d
+TeamPanelProbe.gd:49 [string] clean_teams | clean_teams 主队去重
+TeamPanelProbe.gd:50 [string] clean_teams | clean_teams 分队剔除主队成员
+TeamPanelProbe.gd:55 [string] TEAM_PROBE | [TEAM_PROBE] owned=%d team=%s split=%s stacks=%d
+TeamPanelProbe.gd:107 [string] team_probe_slot | user://saves/_team_probe_slot.json
+TeamPanelProbe.gd:167 [string] TEAM_PROBE | [TEAM_PROBE] checks=%d failed=%d

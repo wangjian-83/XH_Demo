@@ -1,0 +1,94 @@
+[
+  {
+    "id": "npcXingjiao",
+    "name": "行脚商人",
+    "desc": "挑着担子走南闯北的货郎，见多识广。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npc1",
+    "ai": "城镇日常Bt",
+    "personality": "kind",
+    "artFace": "left"
+  },
+  {
+    "id": "npcHuxiaocui",
+    "name": "狐妖·小翠",
+    "desc": "守在山道旁的小狐妖，爱打听过路人的事。",
+    "portrait": "art/units/foxSpirit.webp",
+    "dialogue": "npc2",
+    "ai": "小翠Bt",
+    "personality": "grumpy",
+    "artFace": "left"
+  },
+  {
+    "id": "npcDaoren",
+    "name": "游方道人",
+    "desc": "背着拂尘云游四方的老道，说话总是留半句。",
+    "portrait": "art/units/dizang.webp",
+    "dialogue": "npcTestTriggers",
+    "ai": "城镇日常Bt",
+    "personality": "default",
+    "artFace": "left"
+  },
+  {
+    "id": "npcAiRogue",
+    "name": "泼皮·癞三",
+    "desc": "游手好闲的街面泼皮，最爱挑事看人跳脚。",
+    "portrait": "art/units/battle/jinjiao.webp",
+    "dialogue": "npcAiRogue",
+    "ai": "泼皮Bt",
+    "personality": "rogue",
+    "artFace": "left"
+  },
+  {
+    "id": "npcAiWife",
+    "name": "浣衣娘子·柳氏",
+    "desc": "守着自家屋门的贤妻，最见不得泼皮撒野。",
+    "portrait": "art/units/battle/changE.webp",
+    "dialogue": "npcAiWife",
+    "ai": "贤妻Bt",
+    "personality": "kind",
+    "artFace": "left"
+  },
+  {
+    "id": "npcAiVendor",
+    "name": "货郎·王二",
+    "desc": "见人三分笑的走街货郎，嘴甜手快，谁也不得罪。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npcAiVendor",
+    "ai": "商贩Bt",
+    "personality": "shrewd",
+    "artFace": "left"
+  },
+  {
+    "id": "npcMedicineMerchant",
+    "name": "药商·李掌柜",
+    "desc": "挑着药担的行脚药商，卖各门各派的药方图纸。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npcMedicineMerchant",
+    "directTrigger": "openShop",
+    "ai": "城镇日常Bt",
+    "personality": "kind",
+    "artFace": "left"
+  },
+  {
+    "id": "npcHerbMaster",
+    "name": "百草堂·沈药师",
+    "desc": "坐堂授艺的老药师，收金币传方。",
+    "portrait": "art/units/mengpo.webp",
+    "dialogue": "npcHerbMaster",
+    "directTrigger": "openTeach",
+    "ai": "城镇日常Bt",
+    "personality": "kind",
+    "artFace": "right"
+  },
+  {
+    "id": "npcScholar",
+    "name": "游学书生·顾言",
+    "desc": "爱聊本草方剂的读书人，知道不少门路。",
+    "portrait": "art/units/tangseng.webp",
+    "dialogue": "npcScholar",
+    "ai": "城镇日常Bt",
+    "personality": "kind",
+    "artFace": "left"
+  }
+]

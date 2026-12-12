@@ -1,0 +1,6804 @@
+{
+ "summary": {
+  "members": 784,
+  "with_ext_refs": 94,
+  "multi_decl_names": {
+   "ai_items_cache": 2,
+   "ai_quests_cache": 2,
+   "alpha_at": 2,
+   "arrival_cell": 2,
+   "arrival_msec": 2,
+   "art_rect": 2,
+   "battle_active": 3,
+   "battle_mod": 2,
+   "bird_layer": 2,
+   "camera_zoom": 8,
+   "controlled_id": 3,
+   "dig_ledger": 2,
+   "direct_walking": 2,
+   "disaster_layer": 2,
+   "fish_layer": 2,
+   "fn_cell_in_rain": 2,
+   "fn_fit_texture": 2,
+   "fn_hero_pos": 3,
+   "fn_interact_art_rect": 2,
+   "fn_sync_range_scale": 2,
+   "fog_layer": 9,
+   "free_blocked": 2,
+   "gate_pairs": 4,
+   "gather_nodes": 2,
+   "grid_footprints": 4,
+   "hero_cell": 12,
+   "hero_controller": 5,
+   "hero_def": 2,
+   "hero_facing": 3,
+   "hero_mod": 2,
+   "hero_name": 2,
+   "hero_size": 4,
+   "hero_speed_px": 4,
+   "hero_stun_tint": 2,
+   "hero_stun_until_minute": 3,
+   "hero_token": 5,
+   "hero_view": 2,
+   "hover_cell": 2,
+   "hud_mod": 2,
+   "hud_view": 2,
+   "in_rain": 2,
+   "input_view": 2,
+   "interact_shapes": 4,
+   "interaction_mod": 2,
+   "is_day": 2,
+   "loader_mod": 2,
+   "map_clip": 6,
+   "map_h": 15,
+   "map_root": 7,
+   "map_size": 4,
+   "map_w": 14,
+   "member_cells": 2,
+   "monster_ai_timer": 2,
+   "monster_battle_rounds": 2,
+   "monster_brains": 2,
+   "monster_level_max": 2,
+   "monster_level_min": 2,
+   "monster_scheduler": 2,
+   "next_id": 2,
+   "now_hour": 3,
+   "npc_brain": 2,
+   "npc_mod": 2,
+   "npc_units": 3,
+   "object_store": 4,
+   "object_stream": 6,
+   "objects_by_cell": 6,
+   "objects_layer": 6,
+   "objects_mod": 2,
+   "order_children_cb": 2,
+   "pending_encounter_id": 4,
+   "pool_manager": 3,
+   "prop_heights": 2,
+   "range_active": 3,
+   "range_cells": 2,
+   "range_image": 2,
+   "range_texture": 2,
+   "reveal_radius": 2,
+   "settlement_cells": 2,
+   "sim_mod": 2,
+   "state_time": 2,
+   "team_edit_open": 2,
+   "team_ledger": 2,
+   "team_mod": 2,
+   "texture_loader": 2,
+   "torn_down": 2,
+   "turn_move": 2,
+   "type_image": 2,
+   "type_texture": 2,
+   "view_tier": 2,
+   "walk_last_pos": 2,
+   "weather_debug_allowed": 2,
+   "world_events": 2
+  }
+ },
+ "detail": {
+  "_hero_facing": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "_markers": {
+   "decl_files": [
+    "BigMapPan.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "_pending_encounter_id": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "act_left": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "act_point": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "actor_of_npc": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 4,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 5
+  },
+  "ai_items_cache": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2,
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "ai_lod": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "ai_lod_hysteresis": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "ai_quests_cache": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2,
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "ai_service": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "alpha_at": {
+   "decl_files": [
+    "NpcWorld.gd",
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "alpha_images": {
+   "decl_files": [
+    "WorldObjectView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "alpha_lookup": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "apply_token_alpha": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "around_neighbors": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "arrival_cell": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "arrival_msec": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "art_cache": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "art_offsets": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "art_overrides": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "art_rect": {
+   "decl_files": [
+    "InteractionService.gd",
+    "WorldMarkers.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "art_sizes": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "ask_acc": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "battle_active": {
+   "decl_files": [
+    "MonsterWorld.gd",
+    "WorldBattleBridge.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 4
+  },
+  "battle_auto": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "battle_center": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3
+   },
+   "ext_total": 3
+  },
+  "battle_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "battle_pending": {
+   "decl_files": [
+    "WorldBattleBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_edge_cache": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_green": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_layer": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3
+   },
+   "ext_total": 3
+  },
+  "bird_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_monsters": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_pool_size": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_seq": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_spots": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_spots_ready": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bird_timer": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "birds_active": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "body_mat": {
+   "decl_files": [
+    "FishJumpFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bolt_cell": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bolt_timer": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bottom_pad_cache": {
+   "decl_files": [
+    "InteractShapes.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "bridge_rng": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "budget_usec": {
+   "decl_files": [
+    "MonsterScheduler.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "buff_speed_poll": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "building_footprints": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "by_block": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "by_cell": {
+   "decl_files": [
+    "WorldObjectStore.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "by_member": {
+   "decl_files": [
+    "WorldTeamLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cam_max": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cam_min": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cam_step": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "camera_seg_start": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "camera_zoom": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 8,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 5
+   },
+   "ext_total": 5
+  },
+  "cell_at": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cell_center": {
+   "decl_files": [
+    "WorldMarkers.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cell_center_f": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cell_free": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 10,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 11
+  },
+  "cell_terrain": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cell_tokens": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cell_walkable": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cells_by_id": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "character_table": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "character_table_loaded": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "chase_check": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "chase_origin": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "chest_queue": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "chest_rows": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "chest_rows_loaded": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "click_cover": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "close_move_range": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "close_written": {
+   "decl_files": [
+    "WorldSnapshot.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_area": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_batch_active": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_lingering": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_pending": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_push_empty": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_slots": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_spawn_timer": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_tex_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_tex_idx": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cloud_variants": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "component_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "connect_passes": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "connect_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "consume_resource": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "content_mode": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "controlled_id": {
+   "decl_files": [
+    "NpcDialogueHost.gd",
+    "WorldHeroView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2,
+    "Assets/Scripts/Adventure/WorldBattleBridge.gd": 1,
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 4
+  },
+  "coord_label": {
+   "decl_files": [
+    "BigMapPan.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_active": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_bfs_done": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_cleared": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_group": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_kept": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_key_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_keys": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_obj_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_queue": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_saved_cleared": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_scan_done": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_touches_land": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_visited": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cor_y": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cover_anchors": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cover_reach": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "current_index": {
+   "decl_files": [
+    "MusicRegionLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "current_track": {
+   "decl_files": [
+    "MusicRegionLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_absorbed": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_dist": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_frontier": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_main": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_parent": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cx_tail": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "cycle_base": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "data_buildings": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "day_of": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dbg_heading": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "debug_flash": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "debug_wind_amplitude": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "debug_wind_moderate": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "default_track": {
+   "decl_files": [
+    "MusicRegionLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "deliver_event": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 4,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 5
+  },
+  "dialogue_event_ttl": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 1
+  },
+  "dig_cells": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_config": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_glow": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "dig_glow_ready": {
+   "decl_files": [
+    "WorldDigView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_glow_sig": {
+   "decl_files": [
+    "WorldDigView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_ledger": {
+   "decl_files": [
+    "InteractionService.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_reveal_on": {
+   "decl_files": [
+    "WorldDigView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_types": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dig_types_loaded": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "direct_walking": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3
+   },
+   "ext_total": 3
+  },
+  "dirt_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dirt_total": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "disaster_bridge": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "disaster_layer": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "disaster_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "door_auto": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "draw_rod": {
+   "decl_files": [
+    "FishingRig.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "draws_in_front": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "dynamic_level": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dynamic_level_base": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dynamic_level_spread": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "dynamic_spread": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "emotion_event": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "enemy_growth": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "enemy_pool": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "enemy_pool_loaded": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "engage_fired": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "enter_inside": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "entry_circle": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "entry_dir": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "entry_len": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "event_accum": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "exit_b": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "exp_enabled": {
+   "decl_files": [
+    "WorldEnemyGrowth.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fish_bite": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fish_free": {
+   "decl_files": [
+    "FishLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fish_layer": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3,
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 4
+  },
+  "fish_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fish_rebuild": {
+   "decl_files": [
+    "FishLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fish_spots": {
+   "decl_files": [
+    "FishLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fishing_rig": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fishing_target": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fit_texture": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fixed_monsters": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flap_enabled": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flap_phase": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flaps_left": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_active": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_area_key": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_elapsed": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_host_key": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_idle": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_patch": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flash_seed": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flee_dir": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "flip_cd": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_ai_view_tier": {
+   "decl_files": [
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_apply_room_mode": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_back": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_cell_in_rain": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_clock_day_changed": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_clock_minute": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_clock_minute_changed": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_find_path": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_fit_texture": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_game_hours": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_hero_cell_now": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_hero_ground": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_hero_pos": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_interact_art_rect": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_interact_cell_at": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_interact_cell_center": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_interaction_cell_walkable": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_is_stunned": {
+   "decl_files": [
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_nearest_open_cell": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_range_active_now": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_set_frozen": {
+   "decl_files": [
+    "WorldBattleBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_set_world_frozen": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_sync_range_scale": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_title_text": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_try_player_move": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fn_world_visible": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_a": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_base_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_density_base": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_dirty": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_fade": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_fade_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_image": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_layer": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldNpcView.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 9,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 11
+   },
+   "ext_total": 11
+  },
+  "fog_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_origin_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_phase": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_runtime": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_texture": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_wait": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "fog_zoom_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "follower_ground": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "follower_tokens": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "follower_units": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forced_night": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forest_guard": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forest_painted": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forest_target": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forest_tree_has": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "forest_tree_remove": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "free_blocked": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3
+   },
+   "ext_total": 3
+  },
+  "free_camera": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 1
+  },
+  "free_camera_drag": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "game_hours": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "gap_range": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "gate_pairs": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "gather_cancel": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "gather_done": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "gather_loading": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "gather_nodes": {
+   "decl_files": [
+    "InteractionService.gd",
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "glide_left": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "glow_material": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "glow_on": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "glow_tween": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "goto_target": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_deep": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_done_count": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_footprints": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WorldLoader.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_obj_index": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_objects": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_ready": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_scan": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_stage": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grid_y": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grow_marks": {
+   "decl_files": [
+    "MapGenerator.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "grow_stamp": {
+   "decl_files": [
+    "MapGenerator.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "herb_path": {
+   "decl_files": [
+    "GatherNodeStore.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_art_host": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_art_scale": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_cell": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "InteractionService.gd",
+    "MonsterWorld.gd",
+    "NpcWorld.gd",
+    "WorldHeroView.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 12,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 16,
+    "Assets/Scripts/Adventure/WorldView.gd": 4,
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2
+   },
+   "ext_total": 24
+  },
+  "hero_controller": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldHeroView.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 5,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 9,
+    "Assets/Scripts/Adventure/WorldView.gd": 2
+   },
+   "ext_total": 11
+  },
+  "hero_def": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldInputView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "hero_facing": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "WorldHeroView.gd",
+    "WorldInputView.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 5,
+    "Assets/Scripts/Adventure/WorldLoader.gd": 1
+   },
+   "ext_total": 6
+  },
+  "hero_fish_pose": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_glow_rect": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_ground": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_hand": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_layer_origin": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_leg_l": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_leg_r": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_local_rect": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "hero_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_name": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "hero_points": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "hero_points_base": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_size": {
+   "decl_files": [
+    "NpcWorld.gd",
+    "ObjectStreamLayer.gd",
+    "WorldInputView.gd",
+    "WorldMarkers.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 2
+  },
+  "hero_speed_const": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_speed_px": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldNpcView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 6
+   },
+   "ext_total": 6
+  },
+  "hero_sprite": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_stun_tint": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "hero_stun_until_minute": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 6
+   },
+   "ext_total": 6
+  },
+  "hero_token": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 5,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 10,
+    "Assets/Scripts/Adventure/WorldView.gd": 4
+   },
+   "ext_total": 14
+  },
+  "hero_upper": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hero_view": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 77
+   },
+   "ext_total": 77
+  },
+  "hero_xray": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hour_seconds_call": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hover_cell": {
+   "decl_files": [
+    "FishLayer.gd",
+    "WorldInputView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hover_obj": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hover_obj_id": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hud_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "hud_view": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 56
+   },
+   "ext_total": 56
+  },
+  "icon_loader": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "in_rain": {
+   "decl_files": [
+    "MonsterWorld.gd",
+    "NpcWorld.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 6
+  },
+  "in_range": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "in_tick": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "index_path": {
+   "decl_files": [
+    "MapDocument.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "input_mod": {
+   "decl_files": [
+    "WorldBattleBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "input_view": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 39
+   },
+   "ext_total": 39
+  },
+  "interact_art_offsets": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interact_art_sizes": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interact_buildings": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interact_names": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interact_shapes": {
+   "decl_files": [
+    "MapGenJob.gd",
+    "ObjectStreamLayer.gd",
+    "WorldLoader.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interact_sprites": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "interaction_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "is_day": {
+   "decl_files": [
+    "MonsterWorld.gd",
+    "NpcWorld.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 6
+  },
+  "lab_active": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_cell_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_cells": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_gid": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_group_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_groups": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_label": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_main": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_queue": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_scan": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lab_tail": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lakes_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "land_set": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "land_set_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "last_disaster_center": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "last_disaster_radius": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "last_processed": {
+   "decl_files": [
+    "MonsterScheduler.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "last_touch_msec": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lazy_trees": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "leader_id": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "leg_dir": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "level_hi": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "level_lo": {
+   "decl_files": [
+    "WorldMonsterLedger.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_centers": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_channel_budget": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_filter_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_kept": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_misses": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_painted": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "lk_target": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "loader_mod": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "loading_percent": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "loading_progress": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "loading_root": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "loading_status": {
+   "decl_files": [
+    "WorldHudBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "logic_timer": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "manual_mass_footprints": {
+   "decl_files": [
+    "MapGenerator.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_bird": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_clip": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 6,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 8
+   },
+   "ext_total": 8
+  },
+  "map_clock": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_data": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_dynamic_level": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_enemy_exp_enabled": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_groups": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_growth_enabled": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_h": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DigGlowLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "FogMinimapLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd",
+    "WorldSpawner.gd",
+    "WorldTeamView.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 15,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 15,
+    "Assets/Scripts/Adventure/WorldView.gd": 3
+   },
+   "ext_total": 18
+  },
+  "map_interactables": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_music_regions": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_path": {
+   "decl_files": [
+    "MapDocument.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_root": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldMarkers.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 7,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 10
+   },
+   "ext_total": 10
+  },
+  "map_size": {
+   "decl_files": [
+    "BigMapMarkers.gd",
+    "NpcWorld.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 5
+  },
+  "map_tuning": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "map_w": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "FogMinimapLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd",
+    "WorldSpawner.gd",
+    "WorldTeamView.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 14,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 14
+   },
+   "ext_total": 14
+  },
+  "map_world_events": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mass_footprints": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "max_active": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "max_dist": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "member_ai": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "member_cells": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "mine_base": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_chains": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_mountains": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_per_zone": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_placed": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_setup_done": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_spacing": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_spots": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mine_terrain_ids": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_base_texture": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_bytes": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_classes": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_color_words": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_edge_words": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_image": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_material": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_ready": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_terrain": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_tiles": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_view_center": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_view_span": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mini_words": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "missing_art_warned": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_ai_timer": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_art_blocked": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_base": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_battle_rounds": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "monster_brains": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_density": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_dynamic_level": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_dynamic_spread": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_facade": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_ledger": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_level_max": {
+   "decl_files": [
+    "MapGenJob.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_level_min": {
+   "decl_files": [
+    "MapGenJob.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_mod": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_respawn_days": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_roster": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_scheduler": {
+   "decl_files": [
+    "WorldMonsterBridge.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_settings": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_stun_until": {
+   "decl_files": [
+    "WorldEnvBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_uid_prefix": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "monster_world": {
+   "decl_files": [
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mountain_objects": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "move_mode": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 1
+  },
+  "move_range": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_active": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_cell": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_cleared": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_dist": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_frontier": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_guard": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_kept": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_key_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_main": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_next": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_obj_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_parent": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_pocket": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_pocket_keys": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mp_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_chain_count": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_chain_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_cluster_active": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_cluster_cursor": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_cluster_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_cluster_steps": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_cluster_total": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_ends": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_extent": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_painted": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_result": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_rock_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_rock_total": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_stack": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "mt_walkable": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "next_id": {
+   "decl_files": [
+    "WorldObjectStore.gd",
+    "interactions\\InteractionGateway.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "night_spawn": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "now_hour": {
+   "decl_files": [
+    "MonsterWorld.gd",
+    "NpcWorld.gd",
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 6
+  },
+  "npc_brain": {
+   "decl_files": [
+    "WorldNpcView.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_ground": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_id_of_uid": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "npc_mod": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_occlusion_timer": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_pause_on_dialogue": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_resume_buffer": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_rng": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_scan": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "npc_speech": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "npc_units": {
+   "decl_files": [
+    "WorldHudBridge.gd",
+    "WorldMarkers.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "npc_walk_scale": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "object_children": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "object_events_bound": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "object_specs": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "object_store": {
+   "decl_files": [
+    "WorldHudBridge.gd",
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 8
+   },
+   "ext_total": 8
+  },
+  "object_store_mod": {
+   "decl_files": [
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "object_stream": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WorldHeroView.gd",
+    "WorldHudBridge.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 6,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 11,
+    "Assets/Scripts/Adventure/WorldView.gd": 3
+   },
+   "ext_total": 14
+  },
+  "object_stream_mod": {
+   "decl_files": [
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "objects_by_cell": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WorldBattleBridge.gd",
+    "WorldHudBridge.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 6,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 5
+   },
+   "ext_total": 5
+  },
+  "objects_layer": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "FishLayer.gd",
+    "ObjectStreamLayer.gd",
+    "WeatherLayer.gd",
+    "WorldView.gd"
+   ],
+   "decl_count": 6,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 9
+   },
+   "ext_total": 9
+  },
+  "objects_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "order_children_cb": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "order_keys": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "order_nodes": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "order_ready": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "other_center": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "patch_minimap": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_i": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_idx": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_job": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_margin": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_rev": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "path_step_us": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "patrol_i": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "patrol_points": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_defeat_overlay": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_encounter_id": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldTeamView.gd",
+    "WorldView.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 4,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 6
+   },
+   "ext_total": 6
+  },
+  "pending_events": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_id": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_map_path": {
+   "decl_files": [
+    "AdventureService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_obj": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pending_revive_busy": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "perch_cache": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "perch_cache_t": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "perch_off": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "phase_credit": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pick_disaster": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pick_weather": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "player_owners": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "player_zones": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pockets_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pockets_started": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "poi_scale": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "point_info": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pool_keys": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pool_manager": {
+   "decl_files": [
+    "BirdLayer.gd",
+    "DisasterLayer.gd",
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pool_ttl": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pos_of": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "pose_pairs": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pose_root": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pose_viewport": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "press_moved": {
+   "decl_files": [
+    "BigMapPan.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "press_pos": {
+   "decl_files": [
+    "BigMapPan.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "progress_done": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "progress_total": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "prop_child_count": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "prop_heights": {
+   "decl_files": [
+    "FogMinimapLayer.gd",
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "prop_scan": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "prop_scan_cache": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "prop_scan_dirty": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "prop_used_rects": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_best": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_best_center": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_best_score": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_best_water": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_row": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "pz_use_field": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "quest_available": {
+   "decl_files": [
+    "WorldMarkers.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "quest_ids": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 1
+  },
+  "quest_ids_cache": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "quest_of_npc": {
+   "decl_files": [
+    "WorldMarkers.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_effect": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_kind": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_layer": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_cam": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_image": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_screen": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_texture": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_timer": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_mask_tokens": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_sfx_handle": {
+   "decl_files": [
+    "WorldEnvBridge.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rain_spawn": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "range_active": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 3,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2,
+    "Assets/Scripts/Adventure/WorldView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "range_cells": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "range_cover": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "range_edge": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "range_image": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "range_overlay": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "range_texture": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "rebase_hour": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reef_rings": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reserved_blocked": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reserved_walk": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rest_range": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reveal_all_debug": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reveal_cell_seen": {
+   "decl_files": [
+    "WorldObjectView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reveal_every": {
+   "decl_files": [
+    "WorldObjectView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reveal_radius": {
+   "decl_files": [
+    "FogMinimapLayer.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "reveal_steps": {
+   "decl_files": [
+    "WorldObjectView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_anchors": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_grid": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_linked": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_obj_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_row": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "roads_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_cover": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_footprints": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_guard": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_mask_cells": {
+   "decl_files": [
+    "FogMinimapLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_painted": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "rock_target": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "round_end": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "route_mode": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "route_pending": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "run_ended": {
+   "decl_files": [
+    "WorldSnapshot.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "run_snapshot": {
+   "decl_files": [
+    "AdventureService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "runtime_config": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "say_line": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 4,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 5
+  },
+  "scene_center": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "scorched_tint": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_ca": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_centers": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_heights": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_islands": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_noise": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_ratio": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_row": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_sa": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_spans": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_stretch": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_tab": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_tab_min_x": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_tab_min_y": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_tab_span_y": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_target_cells": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_threshold": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_total": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_x_idx": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_x_u": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_y_idx": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sea_y_v": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seed_land": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seeds_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seg_a": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seg_active": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seg_b": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seg_bow": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "seg_kind": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "set_facing": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 3
+  },
+  "set_hint": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "settlement_cells": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "shadow_texture": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "shape_ids": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "shapes_reserved": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "show_cell_info": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sim_mod": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldMonsterBridge.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_active": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_cell_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_cluster": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_group_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_main": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_queue": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_scan": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_sink_index": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_tail": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_touches": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "sink_visited": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "slot_ids": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "slot_teams": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "snapshot_enabled": {
+   "decl_files": [
+    "WorldSnapshot.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "soft_shadow_texture": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "speed_scale": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "splash_mat": {
+   "decl_files": [
+    "FishJumpFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "spot_banned": {
+   "decl_files": [
+    "FishLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "start_cell": {
+   "decl_files": [
+    "WorldLoader.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "state_roll": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "state_time": {
+   "decl_files": [
+    "BirdBrain.gd",
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "step_dur": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "step_pixels": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "step_t": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "step_to": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_drag_moved": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_pointer": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_press_cell": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_press_viewport": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_shown": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_threshold": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_touch_index": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stick_vec": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "storm_patches": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stream_cells": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stream_job": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stream_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "stream_rect": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "target_cell": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "target_is_player": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "target_team": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "team_bar_visible": {
+   "decl_files": [
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "team_edit_open": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "team_ledger": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "team_mod": {
+   "decl_files": [
+    "WorldBattleBridge.gd",
+    "WorldInputView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "team_rows": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "team_rows_loaded": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "template_chest_configured": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "terrain_row": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "terrain_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "test_bird": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tex_bend": {
+   "decl_files": [
+    "FishJumpFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tex_down": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tex_spread": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tex_straight": {
+   "decl_files": [
+    "FishJumpFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tex_up": {
+   "decl_files": [
+    "BirdFlyFx.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "texture_loader": {
+   "decl_files": [
+    "FogMinimapLayer.gd",
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "texture_paths": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "think_delta": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tile_h": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tile_w": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "timed_active": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "timed_start": {
+   "decl_files": [
+    "InteractionService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "timeline_index": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "token_at": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "torn_down": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "touch_grace": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "tree_done": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "trigger_disaster": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "turn_move": {
+   "decl_files": [
+    "WorldInputView.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "type_dirty": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "type_image": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "type_texture": {
+   "decl_files": [
+    "DisasterLayer.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "typhoon_fade": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "typhoon_rect": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "typhoon_visual_center": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "ui_center": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 4
+   },
+   "ext_total": 4
+  },
+  "uid_counter": {
+   "decl_files": [
+    "WorldEnemyGrowth.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "uid_seq": {
+   "decl_files": [
+    "BirdBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "update_minimap": {
+   "decl_files": [
+    "DisasterLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "view_id": {
+   "decl_files": [
+    "NpcWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/NpcBrain.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 2
+  },
+  "view_margin": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "view_near": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "view_tier": {
+   "decl_files": [
+    "MonsterWorld.gd",
+    "NpcWorld.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1,
+    "Assets/Scripts/Adventure/WorldNpcView.gd": 1
+   },
+   "ext_total": 2
+  },
+  "village_blocked": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "walk_amount": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "walk_last_pos": {
+   "decl_files": [
+    "WorldHeroView.gd",
+    "WorldInputView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "walk_phase": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "water_cells": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wave_gap": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wave_left": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wave_range": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wave_total": {
+   "decl_files": [
+    "BirdLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_cloud": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "weather_debug_allowed": {
+   "decl_files": [
+    "WorldLoader.gd",
+    "WorldTeamView.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "weather_delta": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_effects": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_flash": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "weather_fog": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "weather_frames": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_mod": {
+   "decl_files": [
+    "WorldInputView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_periods": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_rain": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 3
+   },
+   "ext_total": 3
+  },
+  "weather_rev": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_sets": {
+   "decl_files": [
+    "WorldEventRuntime.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_sig": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_snow": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 1
+   },
+   "ext_total": 1
+  },
+  "weather_steady_rev": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_targets": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "weather_typhoon": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/WorldHosts.gd": 2
+   },
+   "ext_total": 2
+  },
+  "wf_dist": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wf_head": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wf_queue": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wf_row": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wf_tail": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_env": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_env_rate": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_env_target": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_fast": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_fast_target": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_material": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_scale_light": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_scale_moderate": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_sub": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_target": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_time": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_time_applied": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_zones": {
+   "decl_files": [
+    "ObjectStreamLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wind_zones_sent": {
+   "decl_files": [
+    "WeatherLayer.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "wood_path": {
+   "decl_files": [
+    "GatherNodeStore.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_base_position": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_base_rotation": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_done": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_mark": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_point": {
+   "decl_files": [
+    "MonsterWorld.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {
+    "Assets/Scripts/Adventure/MonsterBrain.gd": 2,
+    "Assets/Scripts/Adventure/WorldMonsterBridge.gd": 1
+   },
+   "ext_total": 3
+  },
+  "work_sprite": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "work_token": {
+   "decl_files": [
+    "MonsterBrain.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_events": {
+   "decl_files": [
+    "WeatherLayer.gd",
+    "WorldLoader.gd"
+   ],
+   "decl_count": 2,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_frozen": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_logic_elapsed": {
+   "decl_files": [
+    "WorldView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_map": {
+   "decl_files": [
+    "sim\\WorldSim.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_markers": {
+   "decl_files": [
+    "WorldNpcView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "world_sim": {
+   "decl_files": [
+    "AdventureService.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "xray_material": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "xray_on": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "xray_ring": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "xray_tween": {
+   "decl_files": [
+    "WorldHeroView.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_bucket_pos": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_buckets": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_buckets_started": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_cell_pos": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_cells_by_zone": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_cursor": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_ids": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_keys": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_land_cells": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_of": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_seeds": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_stage": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  },
+  "zone_target": {
+   "decl_files": [
+    "MapGenJob.gd"
+   ],
+   "decl_count": 1,
+   "ext_refs": {},
+   "ext_total": 0
+  }
+ }
+}

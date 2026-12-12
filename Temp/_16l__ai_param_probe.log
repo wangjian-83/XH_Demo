@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+  FAIL  动作 [chase] 字段 [leash] 在用途执行器里有读取
+
+first_fail: 动作 [chase] 字段 [leash] 在用途执行器里有读取
+RESULT: FAIL (1 failed / 394 checks)
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

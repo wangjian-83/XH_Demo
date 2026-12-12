@@ -1,0 +1,13 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  FAIL 列表显示左手套属性附魔
+  FAIL 列表显示胸甲触发效果
+  FAIL 列表显示腰带属性附魔
+  FAIL 列表显示靴子触发效果
+  PASS 列表不再显示旧怪物技能名
+  FAIL 详情显示部位与类型
+  FAIL 目标提示明确左手套
+RESULT: 1 passed, 6 failed

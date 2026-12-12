@@ -1,0 +1,7 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS ground 像素逐字节一致（256 格）
+  PASS minimap 像素逐字节一致（256 格）
+  PASS deep_water 分块与整块一致（7324 格，256x512）
+WORLDBUILD EQUIV RESULT: 3 passed, 0 failed

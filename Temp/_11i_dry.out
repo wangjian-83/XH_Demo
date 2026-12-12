@@ -1,0 +1,22 @@
+=== OWN ===
+  23 Assets/Scripts/Adventure/DisasterLayer.gd {'bob_amp': 2, 'bob_freq': 2, 'land_cell': 5, 'land_offset': 3, 'land_scale': 4, 'land_rotation': 3, 'orbit_center': 2, 'until_hour': 2}
+=== PROBES (forced sync) ===
+   1 tests/_aftermath_probe.gd {'until_hour': 1}
+   1 tests/_clock_probe.gd {'until_hour': 1}
+   3 tests/_disaster_probe.gd {'orbit_center': 2, 'until_hour': 1}
+=== CLOUD TEXTURES ===
+RENAME Assets/Resources/Texture/weather/clouds\cloud_0.webp -> Assets/Resources/Texture/weather/clouds\cloud0.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_1.webp -> Assets/Resources/Texture/weather/clouds\cloud1.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_2.webp -> Assets/Resources/Texture/weather/clouds\cloud2.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_3.webp -> Assets/Resources/Texture/weather/clouds\cloud3.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_4.webp -> Assets/Resources/Texture/weather/clouds\cloud4.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_5.webp -> Assets/Resources/Texture/weather/clouds\cloud5.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_6.webp -> Assets/Resources/Texture/weather/clouds\cloud6.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_7.webp -> Assets/Resources/Texture/weather/clouds\cloud7.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_8.webp -> Assets/Resources/Texture/weather/clouds\cloud8.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_9.webp -> Assets/Resources/Texture/weather/clouds\cloud9.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_10.webp -> Assets/Resources/Texture/weather/clouds\cloud10.webp
+RENAME Assets/Resources/Texture/weather/clouds\cloud_11.webp -> Assets/Resources/Texture/weather/clouds\cloud11.webp
+=== CLOUD PATH REFS ===
+  12 Assets/Scripts/Adventure/WeatherLayer.gd cloud path refs
+TOTAL replacements: 52 DRY

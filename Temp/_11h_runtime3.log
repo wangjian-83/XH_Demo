@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 11H runtime probe ===
+DBG missing: res://Assets/Resources/Texture/art/world/props/birdFlapUp.webp
+FAIL bird texture up
+DBG missing: res://Assets/Resources/Texture/art/world/props/birdFlapSpread.webp
+FAIL bird texture spread
+DBG missing: res://Assets/Resources/Texture/art/world/props/birdFlapDown.webp
+FAIL bird texture down
+DBG missing: res://Assets/Resources/Texture/art/world/props/fishLeapBend.webp
+FAIL fish texture bend
+DBG missing: res://Assets/Resources/Texture/art/world/props/fishLeapStraight.webp
+FAIL fish texture straight
+PASS path conf screenLen
+PASS bird state entryCircle value
+PASS shape ids intact
+RESULT 3 passed 5 failed
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

@@ -1,0 +1,92 @@
+TOTAL 85
+  dot            15
+  dup-func       17
+  func           2
+  member         3
+  string         32
+  token          16
+BuffBarProbe.gd:110 [token] begins_with | 		Check(_descLabel != null and _descLabel.text.begins_with("短时间内"), "详情显示描述")
+BuffBarProbe.gd:110 [dot] begins_with | 		Check(_descLabel != null and _descLabel.text.begins_with("短时间内"), "详情显示描述")
+BuffLifecycleProbe.gd:41 [string] clear_buffs | clear_buffs 清空全部
+BuffLifecycleProbe.gd:58 [string] clear_buffs | 收尾出口里调用了 clear_buffs
+EnemyGrowthProbe.gd:10 [func] _initialize | func _initialize() -> void:
+EnemyGrowthProbe.gd:38 [string] world_member_id | 敌方成员按 world_member_id 建档
+EnemyGrowthProbe.gd:63 [string] first_fail | PROBE first_fail:
+EnemyGrowthSwitchProbe.gd:9 [string] random_map_editor | res://Addons/RandomMapEditor/MapEditorPanel.tscn
+EnemyGrowthSwitchProbe.gd:49 [string] growth_enabled | 编辑器：保存后 growth_enabled 不丢
+EnemyGrowthSwitchProbe.gd:50 [string] enemy_exp_enabled | 编辑器：复选框写入 enemy_exp_enabled
+EnemyGrowthSwitchProbe.gd:74 [string] growth_enabled | 地图文档：growth_enabled 读回 false
+EnemyGrowthSwitchProbe.gd:75 [string] enemy_exp_enabled | 地图文档：enemy_exp_enabled 读回 false
+HeroExpProbe.gd:63 [member] state_units | 	var state_units: Array = []
+HeroExpProbe.gd:63 [token] state_units | 	var state_units: Array = []
+HeroExpProbe.gd:69 [token] state_units | 		return {"units": state_units.duplicate(true)}
+HeroExpProbe.gd:110 [string] damage_dealt | 战斗核心：伤害计入 damage_dealt（%d）
+HeroExpProbe.gd:138 [string] party_after | party_after 回传三人
+HeroExpProbe.gd:143 [string] party_after | party_after 带 level/exp
+HeroExpProbe.gd:207 [string] party_after | 升级：party_after 回传新等级
+HeroGrowthProbe.gd:37 [dot] BATTLE_REQUESTED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_REQUESTED, CaptureRequest, 0, false, self)
+HeroGrowthProbe.gd:71 [string] world_member_id | 敌方成员容器按 world_member_id 建立
+HeroGrowthProbe.gd:126 [string] first_fail | PROBE first_fail:
+HeroMoveProbe.gd:106 [token] strip_edges | 	Check(_okB, "B屏幕匀速", _detail.strip_edges())
+HeroMoveProbe.gd:121 [token] distance_to | 		var _travelled := _before.distance_to(_startPx)
+HeroMoveProbe.gd:125 [token] distance_to | 		Check(_after.distance_to(_before) < 30.0, "A打断不瞬移",
+HeroMoveProbe.gd:126 [token] distance_to | 			"travelled=%.1f jump=%.2f" % [_travelled, _after.distance_to(_before)])
+HeroMoveProbe.gd:161 [token] distance_to | 		var _d := token.position.distance_to(startPx)
+HeroMoveProbe.gd:223 [token] distance_to | 			_speeds.append(_now.distance_to(_prev) / _dt)
+HeroMoveProbe.gd:106 [dot] strip_edges | 	Check(_okB, "B屏幕匀速", _detail.strip_edges())
+HeroMoveProbe.gd:121 [dot] distance_to | 		var _travelled := _before.distance_to(_startPx)
+HeroMoveProbe.gd:125 [dot] distance_to | 		Check(_after.distance_to(_before) < 30.0, "A打断不瞬移",
+HeroMoveProbe.gd:126 [dot] distance_to | 			"travelled=%.1f jump=%.2f" % [_travelled, _after.distance_to(_before)])
+HeroMoveProbe.gd:161 [dot] distance_to | 		var _d := token.position.distance_to(startPx)
+HeroMoveProbe.gd:223 [dot] distance_to | 			_speeds.append(_now.distance_to(_prev) / _dt)
+HeroMoveProbe.gd:20 [string] hero_move | PROBE hero_move boot
+HeroMoveProbe.gd:148 [string] hero_cell | hero_cell=%s got=%d expect=%d
+HeroSpawnProbe.gd:79 [string] team_kind | %s team_kind=elite
+HeroSpawnProbe.gd:134 [string] first_fail | PROBE first_fail:
+HeroStatePersistenceProbe.gd:44 [member] state_units | 	var state_units: Array = []
+HeroStatePersistenceProbe.gd:44 [token] state_units | 	var state_units: Array = []
+HeroStatePersistenceProbe.gd:50 [token] state_units | 		return {"units": state_units.duplicate(true)}
+HeroTargetProbe.gd:105 [token] length_squared | 	var _heroNearer := Vector2(_adjacent - _eliteCell).length_squared() \
+HeroTargetProbe.gd:106 [token] length_squared | 		< Vector2(_ledger.LeaderCell(_nearestTeam) - _eliteCell).length_squared()
+HeroTargetProbe.gd:39 [dot] BATTLE_REQUESTED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_REQUESTED, CaptureRequest, 0, false, self)
+HeroTargetProbe.gd:40 [dot] BATTLE_STARTED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_STARTED, OnStarted, 0, false, self)
+HeroTargetProbe.gd:41 [dot] BATTLE_FINISHED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_FINISHED, OnFinished, 0, false, self)
+HeroTargetProbe.gd:105 [dot] length_squared | 	var _heroNearer := Vector2(_adjacent - _eliteCell).length_squared() \
+HeroTargetProbe.gd:106 [dot] length_squared | 		< Vector2(_ledger.LeaderCell(_nearestTeam) - _eliteCell).length_squared()
+HeroTargetProbe.gd:144 [string] first_fail | PROBE first_fail:
+HeroWebpProbe.gd:49 [string] swordsman_male | art/units/rig/swordsman_male%s.webp
+HeroWebpProbe.gd:63 [string] leg_l | rig leg_l node
+HeroWebpProbe.gd:64 [string] leg_r | rig leg_r node
+MoodBtProbe.gd:40 [member] assets_ref | 	var assets_ref = null
+MoodBtProbe.gd:51 [func] _initialize | func _initialize() -> void:
+MoodBtProbe.gd:33 [token] get_basename | 		var _id := path.get_file().get_basename()
+MoodBtProbe.gd:40 [token] assets_ref | 	var assets_ref = null
+MoodBtProbe.gd:48 [token] assets_ref | 		return assets_ref
+MoodBtProbe.gd:33 [dot] get_basename | 		var _id := path.get_file().get_basename()
+MoodBtProbe.gd:167 [string] first_fail | first_fail:
+RandomTeamGenProbe.gd:53 [string] enemy_id | 所有怪都有 enemy_id（无身份怪 %d）
+SplitPoolProbe.gd:80 [dot] PROFILE_CHANGED | 	Kernel.Events.Subscribe(TOPICS.PROFILE_CHANGED, OnProfileChanged, 0, false, self)
+SplitPoolProbe.gd:98 [string] pool_extra | pool_extra_%d
+SplitPoolProbe.gd:130 [string] split_team | 置 1 发生在 split_team 已清空之后
+SplitPoolProbe.gd:159 [string] SPLIT_POOL | [SPLIT_POOL] RESULT pass=%d fail=%d
+WorldHeroModuleProbe.gd:44 [string] get__hero_cell | get__hero_cell
+WorldHeroModuleProbe.gd:45 [string] set__hero_cell | set__hero_cell
+WorldHeroModuleProbe.gd:46 [string] get__moving | get__moving
+WorldHeroModuleProbe.gd:47 [string] set__moving | set__moving
+HeroExpProbe.gd:20 [dup-func] GrantLoot | [20, 32]
+HeroExpProbe.gd:23 [dup-func] AddCurrency | [23, 34]
+HeroExpProbe.gd:26 [dup-func] AddStat | [26, 36]
+HeroExpProbe.gd:29 [dup-func] TakeItem | [29, 38]
+HeroExpProbe.gd:43 [dup-func] Events | [43, 46]
+HeroExpProbe.gd:48 [dup-func] Assets | [48, 51]
+HeroExpProbe.gd:53 [dup-func] Svc | [53, 56]
+HeroStatePersistenceProbe.gd:24 [dup-func] Events | [24, 27]
+HeroStatePersistenceProbe.gd:29 [dup-func] Assets | [29, 32]
+HeroStatePersistenceProbe.gd:34 [dup-func] Svc | [34, 37]
+MoodBtProbe.gd:27 [dup-func] LoadJson | [27, 32]
+MoodBtProbe.gd:42 [dup-func] Assets | [42, 47]
+SplitPoolProbe.gd:13 [dup-func] GrantLoot | [13, 25]
+SplitPoolProbe.gd:16 [dup-func] AddCurrency | [16, 28]
+SplitPoolProbe.gd:19 [dup-func] AddStat | [19, 31]
+SplitPoolProbe.gd:22 [dup-func] TakeItem | [22, 34]
+SplitPoolProbe.gd:39 [dup-func] Events | [39, 42]

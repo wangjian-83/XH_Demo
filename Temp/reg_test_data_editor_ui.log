@@ -1,0 +1,68 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 数据编辑器 页面冒烟 ===
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  FAIL  表清单为 18
+-- 逐表逐行构建表单
+  表 26 张，记录 338 条
+  FAIL  14 张表都能切换
+  PASS  逐行选中覆盖 >= 100 条（实际 338）
+  PASS  所有行表单构建无失败（）
+-- AI 模板下拉
+  PASS  选中剑客
+  PASS  角色有 AI 模板下拉
+  PASS  AI 下拉含默认项与 JSON 模板（20）
+  PASS  第一项是默认 AI
+  PASS  下拉里能选到 content/ai 的模板
+  PASS  选中白泽
+  PASS  敌人有 AI 模板下拉
+  PASS  白泽的 AI 选中 enemy_melee
+-- 新建 / 改名 / 删除
+  PASS  新建后多一条
+  FAIL  新 ID 为 int（新物品）
+  PASS  新建后 items 标脏
+  PASS  新建行表单已构建
+  PASS  int 主键控件只读
+  FAIL  int 主键不可更改
+  FAIL  显示名称控件存在
+  PASS  删除后记录数恢复
+-- 跨表保留未保存修改
+  PASS  切走再切回，items 仍是脏的
+  PASS  切走后新记录还在
+-- 数字字段 / 属性表
+  FAIL  display_name 是文本框
+  PASS  stats 是属性表
+  PASS  属性表有行
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+   at: _test_scalar_and_num_map (res://tests/test_data_editor_ui.gd:183)
+   GDScript backtrace (most recent call first):
+       [0] _test_scalar_and_num_map (res://tests/test_data_editor_ui.gd:183)
+       [1] _initialize (res://tests/test_data_editor_ui.gd:41)
+-- JSON 字段
+  PASS  技能有两个 JSON 字段
+  PASS  JSON 合法时应用
+  PASS  JSON 写入数据
+  PASS  JSON 非法时阻止离开
+  PASS  JSON 改回原值
+-- 掉落池编辑器
+  PASS  掉落池有添加按钮
+  PASS  添加条目后数组 +1
+  PASS  掉落条目有删除按钮
+  PASS  删除条目后数组恢复
+-- 引用多选
+  PASS  技能列表有选择按钮
+  PASS  弹窗里有多选项
+  FAIL  多选结果写回技能列表
+-- 技能/装备配置逐行编辑
+  PASS  技能配置行容器存在
+  PASS  技能配置有添加按钮
+  FAIL  添加后有一行
+-- 页面校验
+  PASS  页面校验真实数据 0 错误
+  校验问题总数（含警告）：2
+-- 页面保存（临时目录）
+  PASS  临时目录读取成功
+  FAIL  显示名称控件存在
+
+RESULT: FAIL (9 failed / 43 checks)

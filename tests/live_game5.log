@@ -1,0 +1,39 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 20-58-59.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 889071863
+HITCH[明显] f=1418 用时=527.6ms(平时16.7) 调度=515.9 物理=0.0 脚本=8.1 绘制=3.7 | 帧间:队列前=514.51;帧间:队列后=1.36;天气运行时=0.02;天气闸=0.00 | 节点+106/-0 Control@root/Main/WorldHolder;ColorRect@Main/WorldHolder/World;Control@Main/WorldHolder/World;Node2D@WorldHolder/World/MapClip;ColorRect@World/MapClip/MapRoot;ColorRect@World/MapClip/MapRoot
+HITCH 事件 map.open_requested<-Main._on_map_open=513.20
+HITCH 前后几帧(第1418帧附近) f1415=16.68[平:调0.74/物0.11/脚0.02/绘15.80] f1416=16.80[平:调0.07/物0.02/脚0.02/绘16.69] f1417=16.61[平:调0.08/物0.01/脚0.02/绘16.49] f1418=527.63[明显:调515.87/物0.01/脚8.09/绘3.65]
+HITCH[抖动] f=1571 用时=33.4ms(平时16.7) 调度=1.9 物理=0.0 脚本=14.2 绘制=17.3 | 视图外其余=14.10;天气画面=0.03;世界逻辑拍=0.02;天气闸=0.00 | 节点+0/-0 
+HITCH[明显] f=1764 用时=233.0ms(平时16.7) 调度=1.8 物理=0.0 脚本=230.6 绘制=0.6 | 视图外其余=230.61;世界逻辑拍=0.02;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第1764帧附近) f1761=16.71[平:调1.87/物0.01/脚8.14/绘6.68] f1762=20.38[平:调1.83/物0.01/脚17.60/绘0.94] f1763=12.99[平:调0.10/物0.01/脚9.91/绘2.97] f1764=233.01[明显:调1.78/物0.01/脚230.63/绘0.59]
+HITCH[尖峰] f=1769 用时=98.5ms(平时16.7) 调度=0.9 物理=0.0 脚本=96.5 绘制=1.1 | 视图外其余=96.46;世界逻辑拍=0.04;天气画面=0.02;天气闸=0.00 | 节点+816/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;Panel@root/Kernel/@Control@46;TextureRect@Kernel/@Control@46/Badge
+HITCH[抖动] f=1800 用时=35.5ms(平时16.7) 调度=0.1 物理=0.0 脚本=32.9 绘制=2.5 | 视图外其余=32.41;镜头与流式=0.43;时钟拍=0.02;鸟=0.01 | 节点+708/-168 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@69;TextureRect@MapRoot/Objects/@Control@69;TextureRect@MapRoot/Objects/@Control@69;Panel@MapRoot/Objects/@Control@69;TextureRect@Objects/@Control@69/Badge
+JOB 慢单元 tag=天灾:quake 用时=11.1ms
+HITCH[明显] f=7290 用时=494.5ms(平时16.7) 调度=0.1 物理=0.0 脚本=493.3 绘制=1.1 | 灾:封路=490.86;任务:天灾:quake=11.13;灾:碎石与塌楼=1.46;镜头与流式=0.83 | 节点+1/-0 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第7290帧附近) f7287=16.65[平:调0.10/物0.01/脚0.11/绘16.42] f7288=16.64[平:调0.10/物0.01/脚0.08/绘16.44] f7289=16.68[平:调0.09/物0.01/脚0.10/绘16.49] f7290=494.50[明显:调0.08/物0.01/脚493.33/绘1.08]
+JOB 慢单元 tag=天灾:typhoon 用时=9.9ms
+HITCH[明显] f=18077 用时=402.1ms(平时16.7) 调度=0.1 物理=0.0 脚本=400.3 绘制=1.6 | 事件排班=399.32;任务:天灾:typhoon=9.93;台风画面=0.77;鸟=0.09 | 节点+1/-1 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第18077帧附近) f18074=16.66[平:调0.07/物0.01/脚0.31/绘16.27] f18075=16.67[平:调0.08/物0.01/脚0.21/绘16.36] f18076=16.76[平:调0.07/物0.01/脚0.15/绘16.53] f18077=402.07[明显:调0.14/物0.01/脚400.33/绘1.60]
+JOB 慢单元 tag=天灾:typhoon 用时=10.0ms
+HITCH[明显] f=50456 用时=689.3ms(平时16.7) 调度=0.1 物理=0.0 脚本=688.4 绘制=0.8 | 事件排班=687.73;任务:天灾:typhoon=10.01;镜头与流式=0.56;天气运行时=0.03 | 节点+1/-1 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第50456帧附近) f50453=16.72[平:调0.08/物0.01/脚0.10/绘16.53] f50454=16.78[平:调0.11/物0.02/脚0.10/绘16.55] f50455=16.52[平:调0.08/物0.01/脚0.13/绘16.29] f50456=689.28[明显:调0.07/物0.01/脚688.41/绘0.79]
+JOB 慢单元 tag=天灾:quake 用时=11.5ms
+HITCH[明显] f=93630 用时=680.1ms(平时16.7) 调度=0.1 物理=0.0 脚本=679.3 绘制=0.7 | 灾:封路=676.11;任务:天灾:quake=11.52;灾:碎石与塌楼=1.24;事件排班=1.12 | 节点+2/-2 Label@EventBox/EventScroll/EventLog;Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第93630帧附近) f93627=16.66[平:调0.07/物0.01/脚0.09/绘16.49] f93628=16.75[平:调0.08/物0.01/脚0.07/绘16.59] f93629=16.64[平:调0.07/物0.01/脚0.09/绘16.47] f93630=680.12[明显:调0.10/物0.01/脚679.27/绘0.75]
+JOB 慢单元 tag=天灾:typhoon 用时=9.8ms
+JOB 慢单元 tag=天灾:typhoon 用时=10.4ms
+HITCH[明显] f=118815 用时=668.2ms(平时16.7) 调度=0.1 物理=0.0 脚本=667.0 绘制=1.2 | 事件排班=666.06;任务:天灾:typhoon=10.39;台风画面=0.73;天气运行时=0.04 | 节点+1/-1 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第118815帧附近) f118812=16.67[平:调0.08/物0.01/脚0.08/绘16.50] f118813=16.71[平:调0.09/物0.01/脚0.10/绘16.51] f118814=16.62[平:调0.09/物0.01/脚0.07/绘16.46] f118815=668.24[明显:调0.08/物0.01/脚666.96/绘1.19]
+JOB 慢单元 tag=天灾:typhoon 用时=9.9ms
+HITCH[明显] f=140464 用时=684.9ms(平时16.7) 调度=0.1 物理=0.0 脚本=683.9 绘制=1.0 | 事件排班=683.27;任务:天灾:typhoon=9.90;镜头与流式=0.49;天气运行时=0.03 | 节点+1/-1 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第140464帧附近) f140461=16.60[平:调0.08/物0.01/脚0.12/绘16.38] f140462=16.63[平:调0.08/物0.01/脚0.24/绘16.30] f140463=16.67[平:调0.09/物0.01/脚0.11/绘16.46] f140464=684.93[明显:调0.08/物0.01/脚683.87/绘0.98]
+JOB 慢单元 tag=天灾:typhoon 用时=9.9ms
+HITCH[明显] f=162049 用时=677.5ms(平时16.7) 调度=0.1 物理=0.0 脚本=676.6 绘制=0.8 | 事件排班=675.95;任务:天灾:typhoon=9.86;台风画面=0.45;鸟=0.07 | 节点+1/-1 Label@EventBox/EventScroll/EventLog
+HITCH 前后几帧(第162049帧附近) f162046=16.66[平:调0.07/物0.01/脚0.12/绘16.46] f162047=16.64[平:调0.07/物0.01/脚0.17/绘16.39] f162048=16.65[平:调0.11/物0.01/脚0.15/绘16.37] f162049=677.49[明显:调0.08/物0.01/脚676.64/绘0.75]
+HITCH[尖峰] f=171849 用时=81.5ms(平时16.7) 调度=79.0 物理=0.0 脚本=1.7 绘制=0.8 | 鱼=1.52;天气画面=0.03;台风画面=0.03;鸟=0.02 | 节点+0/-0 
+PERF 统计 帧=171850 平时=16.66ms 窗口最差=81.49ms 尖峰=11 抖动=2 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 20-58-59.csv

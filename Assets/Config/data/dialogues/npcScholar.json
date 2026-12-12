@@ -1,0 +1,78 @@
+{
+  "Tag": "npcScholar",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "游学书生·顾言",
+      "Text": "四海方书我都读过一些。想买图纸，还是想学手艺？",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "看看图纸",
+          "NextNodeId": null,
+          "TriggerEventId": "openShop"
+        },
+        {
+          "Text": "请教学艺",
+          "NextNodeId": null,
+          "TriggerEventId": "openTeach"
+        },
+        {
+          "Text": "告辞",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "openShop": {
+      "Id": "openShop",
+      "Type": "panel",
+      "Name": "打开图纸商店",
+      "PanelId": "npc_shop",
+      "PanelArgs": {
+        "shop": "行脚商人的货担"
+      },
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        120
+      ]
+    },
+    "openTeach": {
+      "Id": "openTeach",
+      "Type": "panel",
+      "Name": "打开传授列表",
+      "PanelId": "learn_list",
+      "PanelArgs": {
+        "teach": "百草堂 · 传授"
+      },
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        320
+      ]
+    }
+  }
+}

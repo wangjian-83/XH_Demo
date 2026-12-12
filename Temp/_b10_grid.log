@@ -1,0 +1,54 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Static function "id_text()" not found in base "DataService".
+   at: GDScript::reload (res://tests/grid.gd:33)
+SCRIPT ERROR: Parse Error: Static function "apply()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:261)
+SCRIPT ERROR: Parse Error: Static function "blocks_action()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:262)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:263)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:264)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:265)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:266)
+SCRIPT ERROR: Parse Error: Static function "apply()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:269)
+SCRIPT ERROR: Parse Error: Static function "blocks_action()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:270)
+SCRIPT ERROR: Parse Error: Static function "speed_multiplier()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:271)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:272)
+SCRIPT ERROR: Parse Error: Static function "apply()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:274)
+SCRIPT ERROR: Parse Error: Static function "apply()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:275)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:276)
+SCRIPT ERROR: Parse Error: Static function "can_receive_effect()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:277)
+SCRIPT ERROR: Parse Error: Static function "blocks_action()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:278)
+SCRIPT ERROR: Parse Error: Static function "tick_round()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:280)
+SCRIPT ERROR: Parse Error: Static function "apply()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:287)
+SCRIPT ERROR: Parse Error: Static function "blocks_skill()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:288)
+SCRIPT ERROR: Parse Error: Static function "blocks_skill()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:289)
+SCRIPT ERROR: Parse Error: Static function "blocks_skill()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:290)
+SCRIPT ERROR: Parse Error: Static function "speed_multiplier()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:291)
+SCRIPT ERROR: Parse Error: Static function "has_status()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:322)
+SCRIPT ERROR: Parse Error: Static function "has_status()" not found in base "BattleStatusService".
+   at: GDScript::reload (res://tests/grid.gd:324)
+ERROR: Failed to load script "res://tests/grid.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

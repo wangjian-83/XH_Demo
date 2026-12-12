@@ -1,0 +1,207 @@
+[
+  {
+    "id": 1,
+    "name": "白泽",
+    "desc": "",
+    "leader": "白泽",
+    "members": [
+      "白泽",
+      "白泽",
+      "山魈"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 2,
+    "name": "山魈",
+    "desc": "",
+    "leader": "山魈",
+    "members": [
+      "山魈",
+      "白泽",
+      "麒麟"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 3,
+    "name": "麒麟",
+    "desc": "",
+    "leader": "麒麟",
+    "members": [
+      "麒麟",
+      "麒麟",
+      "白泽"
+    ],
+    "memberMode": "fixed",
+    "memberMin": 1,
+    "memberMax": 1,
+    "waves": []
+  },
+  {
+    "id": 4,
+    "name": "妖蛮",
+    "desc": "",
+    "leader": "妖蛮",
+    "members": [
+      "妖蛮",
+      "山魈",
+      "山魈"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 5,
+    "name": "妖姬",
+    "desc": "",
+    "leader": "妖姬",
+    "members": [
+      "妖姬",
+      "麒麟",
+      "麒麟"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 6,
+    "name": "无面剑主",
+    "desc": "",
+    "leader": "无面剑主",
+    "members": [
+      "无面剑主",
+      "妖姬"
+    ],
+    "memberMode": "fixed",
+    "memberMin": 1,
+    "memberMax": 1,
+    "waves": []
+  },
+  {
+    "id": 7,
+    "name": "白泽群",
+    "desc": "",
+    "leader": "白泽",
+    "members": [
+      "白泽",
+      "白泽",
+      "白泽"
+    ],
+    "memberMode": "fixed",
+    "memberMin": 1,
+    "memberMax": 1,
+    "waves": []
+  },
+  {
+    "id": 8,
+    "name": "山魈伙",
+    "desc": "",
+    "leader": "山魈",
+    "members": [
+      "山魈",
+      "山魈",
+      "白泽"
+    ],
+    "memberMode": "random",
+    "memberMin": 2,
+    "memberMax": 3,
+    "waves": []
+  },
+  {
+    "id": 9,
+    "name": "山野混队",
+    "desc": "",
+    "leader": "麒麟",
+    "members": [
+      "山魈",
+      "白泽",
+      "麒麟"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 3,
+    "waves": []
+  },
+  {
+    "id": 10,
+    "name": "废墟双煞",
+    "desc": "",
+    "leader": "妖蛮",
+    "members": [
+      "妖姬",
+      "麒麟"
+    ],
+    "memberMode": "fixed",
+    "memberMin": 1,
+    "memberMax": 1,
+    "waves": []
+  },
+  {
+    "id": 11,
+    "name": "剑主亲卫",
+    "desc": "",
+    "leader": "无面剑主",
+    "members": [
+      "妖蛮",
+      "妖姬"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 12,
+    "name": "妖姬法团",
+    "desc": "",
+    "leader": "妖姬",
+    "members": [
+      "妖姬",
+      "妖蛮"
+    ],
+    "memberMode": "random",
+    "memberMin": 1,
+    "memberMax": 2,
+    "waves": []
+  },
+  {
+    "id": 13,
+    "name": "巡山小队",
+    "desc": "",
+    "leader": "山魈",
+    "members": [
+      "白泽",
+      "麒麟"
+    ],
+    "memberMode": "fixed",
+    "memberMin": 1,
+    "memberMax": 1,
+    "waves": []
+  },
+  {
+    "id": 14,
+    "name": "山大王",
+    "desc": "",
+    "leader": "妖蛮",
+    "members": [
+      "山魈",
+      "山魈",
+      "山魈"
+    ],
+    "memberMode": "random",
+    "memberMin": 2,
+    "memberMax": 3,
+    "waves": []
+  }
+]

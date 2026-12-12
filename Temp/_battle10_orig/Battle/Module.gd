@@ -1,0 +1,66 @@
+extends GameModule
+
+# 战斗模块: 装配技能与战斗服务, 订阅开战请求并预热资源 .
+
+# 技能服务 .
+var Skills: SkillService
+# 战斗服务 .
+var Battles: BattleService
+# 开战预热资产引用, 必须持住防缓存回收 .
+var warmAssets: Array = []
+
+
+# 装配技能与战斗服务 .
+func Setup() -> bool:
+	Skills = SkillService.new()
+	if not Skills.Setup(self):
+		push_error("SkillService 初始化失败")
+		return false
+	RegisterService(ConstDefine.SERVICE_SKILLS, Skills)
+	Battles = BattleService.new()
+	if not Battles.Setup(self):
+		push_error("BattleService 初始化失败")
+		return false
+	RegisterService(ConstDefine.SERVICE_BATTLE, Battles)
+	BattleMgr.Bind(Battles)
+	return true
+
+
+# 登记战斗界面并订阅开战请求 .
+func Activate() -> bool:
+	var _ui = UIMgr.Instance
+	if _ui != null:
+		_ui.RegisterView(&"battle", "res://Assets/Resources/UI/Battle/TacticsView.tscn")
+	# 谁想开打都发 battle.requested, 界面按钮不必认识战斗模块 .
+	Events().Subscribe(Topics.BATTLE_REQUESTED, OnBattleRequested, 0, false, self)
+	WarmBattleAssets()
+	return true
+
+
+# 预热战斗核与界面场景, 避免首战卡顿 .
+func WarmBattleAssets() -> void:
+	warmAssets.append(load(BattleService.RUNTIME_PATH))
+	var _packed := load("res://Assets/Resources/UI/Battle/TacticsView.tscn") as PackedScene
+	if _packed == null:
+		return
+	warmAssets.append(_packed)
+	var _warm: Node = _packed.instantiate()
+	if _warm != null:
+		_warm.free()
+
+
+# 收到开战请求就开战 .
+func OnBattleRequested(payload: Variant) -> void:
+	var _request: Dictionary = payload if payload is Dictionary else {}
+	if _request.is_empty() or Battles == null:
+		return
+	await Battles.StartBattle(_request)
+
+
+# 摘掉战斗与技能服务 .
+func Teardown() -> void:
+	BattleMgr.Unbind(Battles)
+	Battles = null
+	Skills = null
+	warmAssets.clear()
+	super.Teardown()

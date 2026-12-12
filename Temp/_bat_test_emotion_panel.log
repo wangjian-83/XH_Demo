@@ -1,0 +1,73 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 情绪调参面板 探针 ===
+  PASS  真 emotions.json 可解析且非空
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+-- 字段数量（按数据自动生成）
+  PASS  面板 _ready 自动加载真实数据
+  PASS  通道数 = 4（实际 4）
+  PASS  通道名与数据一致（["angry", "moved", "fear", "happy"]）
+  PASS  顶层标量字段 2 个
+  PASS  阈值字段 4 个
+  PASS  事件组 7 个
+  PASS  事件冲量字段 13 个
+  PASS  性格组 5 个
+  PASS  性格系数字段 16 个
+-- 事件回放模拟（gift×3 → happy 60 → 衰减回落）
+  PASS  性格选 default
+  PASS  第 1 次注入 gift
+  PASS  第 2 次注入 gift
+  PASS  第 3 次注入 gift
+  PASS  gift×3 → happy 60（实际 60.0）
+  PASS  current = happy
+  PASS  阈值 happy 调到 70（走 SpinBox）
+  PASS  happy 60 < 70 → 回 calm
+  PASS  阈值调回 50
+  PASS  60 ≥ 50 → 又是 happy
+  PASS  30 分钟衰减 → happy 回落（0.0）
+  PASS  衰减后 current = calm
+  PASS  gift×2 → happy 40
+  PASS  每分钟衰减调到 60（走 SpinBox）
+  PASS  新衰减率下 1 分钟 tick 即清零（0.0）
+  PASS  gift.happy 冲量改 50（走 SpinBox）
+  PASS  新冲量注入一次 → happy 50（实际 50.0）
+  PASS  50 ≥ 阈值 50 → current = happy
+  PASS  冲量调回 20
+  PASS  性格选 grumpy
+  PASS  grumpy 收礼 happy 14（20×0.7）
+  PASS  重置后归零
+-- 保存写回 / 备份（user:// 临时副本）
+  PASS  临时副本加载成功
+  PASS  阈值 happy 改 77（走 SpinBox）
+  PASS  保存写回
+  PASS  写回文件仍是合法 JSON
+  PASS  写回后 thresholds.happy = 77
+  PASS  其它阈值原样保留（angry 60）
+  PASS  decay_per_minute 仍按浮点写盘
+  FAIL  reunion_days 写盘仍是整数 3（无 .0 漂移）
+  FAIL  decay_per_minute 写盘仍是 2.0
+  PASS  thresholds 整数写盘不带 .0（angry 60）
+  PASS  事件冲量原样保留（gift.happy 20）
+  PASS  备份存在：.bakEmotionPanel_2026-11-14
+  PASS  备份内容 = 保存前的原数据
+  PASS  文件内容真的写回了
+  PASS  阈值再改 78
+  PASS  第二次保存
+  PASS  第二次保存不覆盖首份备份
+  PASS  保存测试期间真实 emotions.json 未被改动
+-- 手动塞数据（不经过磁盘）
+  PASS  DebugLoadDict 成功
+  PASS  自定义数据的字段数自动生成（2 阈值 / 1 事件 / 2 性格 / 2 标量）
+  PASS  通道随数据生成（["angry", "happy"]）
+  PASS  性格选 sunny
+  PASS  注入 praise
+  PASS  sunny 系数 2.0 → happy 70（35×2）
+  PASS  70 ≥ 30 → current = happy
+  PASS  未知事件注入被拒
+  PASS  空字典也能装载（不崩）
+  PASS  空数据字段数为 0
+  PASS  全程真实 emotions.json 未被改动
+
+first_fail: reunion_days 写盘仍是整数 3（无 .0 漂移）
+RESULT: FAIL (2 failed / 61 checks)

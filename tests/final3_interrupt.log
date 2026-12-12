@@ -1,0 +1,11 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 412501709
+PROBE max_screen_step=2.07 max_cam_back=0.00 cell=(91, 6) moving=true
+  PASS 角色在屏幕上没有跳帧 | 2.07 px
+  PASS 镜头没有往回弹 | 0.00 px
+
+RESULT: 2 passed, 0 failed

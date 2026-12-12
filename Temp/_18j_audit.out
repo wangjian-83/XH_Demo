@@ -1,0 +1,193 @@
+TOTAL 189
+  dot            53
+  string         108
+  token          28
+BirdBoundaryProbe.gd:47 [string] CAMERA_ZOOM | CAMERA_ZOOM
+BirdBoundaryProbe.gd:108 [string] born_outside | PROBE click=%d spawn=%s born=%s born_outside=%s in_ring=%s rect=%s in_view=%.2fs released_in_view=%d pts=%d alive=%s
+BirdBoundaryProbe.gd:108 [string] in_ring | PROBE click=%d spawn=%s born=%s born_outside=%s in_ring=%s rect=%s in_view=%.2fs released_in_view=%d pts=%d alive=%s
+BirdBoundaryProbe.gd:108 [string] in_view | PROBE click=%d spawn=%s born=%s born_outside=%s in_ring=%s rect=%s in_view=%.2fs released_in_view=%d pts=%d alive=%s
+BirdBoundaryProbe.gd:108 [string] released_in_view | PROBE click=%d spawn=%s born=%s born_outside=%s in_ring=%s rect=%s in_view=%.2fs released_in_view=%d pts=%d alive=%s
+BirdBoundaryProbe.gd:115 [string] in_view |    .. SHORT in_view=%.2f kind=%s seg=%d born=%s
+BirdBoundaryProbe.gd:119 [string] view_rect |    .. born=%s end=%s view_rect=%s
+BirdBoundaryProbe.gd:159 [string] first_fail | PROBE first_fail:
+BirdButtonProbe.gd:71 [string] outside_ok | PROBE clicks errors=%s outside_ok=%d active=%s
+BirdButtonProbe.gd:94 [string] visible_frames | PROBE watch visible_frames=%d drawable=%d (%.2fs in view)
+BirdButtonProbe.gd:128 [string] first_fail | PROBE first_fail:
+BirdCfgProbe.gd:292 [token] distance_to | 		Check((_spot["pos"] as Vector2).distance_to(_expected) < 1.5, "i2SpotFirstPoint",
+BirdCfgProbe.gd:292 [dot] distance_to | 		Check((_spot["pos"] as Vector2).distance_to(_expected) < 1.5, "i2SpotFirstPoint",
+BirdCfgProbe.gd:331 [string] h0_spawn | h0_spawn_
+BirdCfgProbe.gd:348 [string] h_pre_in_view | h_pre_in_view_
+BirdCfgProbe.gd:418 [string] area_on | area_on
+BirdCfgProbe.gd:420 [string] area_center | area_center
+BirdCfgProbe.gd:421 [string] area_radius | area_radius
+BirdCfgProbe.gd:461 [string] first_fail | PROBE first_fail:
+BirdClickProbe.gd:54 [string] CAMERA_ZOOM | CAMERA_ZOOM
+BirdClickProbe.gd:145 [string] first_fail | PROBE first_fail:
+BirdDepthProbe.gd:167 [string] BIRD_FOCUS_X_RATIO | BIRD_FOCUS_X_RATIO
+BirdDepthProbe.gd:168 [string] BIRD_FOCUS_Y_RATIO | BIRD_FOCUS_Y_RATIO
+BirdDepthProbe.gd:294 [string] first_fail | PROBE first_fail:
+BirdFlipProbe.gd:73 [string] bird_fly_fx | bird_fly_fx._ready 没有建出 Wings 精灵
+BirdFlipProbe.gd:175 [string] bird_fly_fx | bird_fly_fx 下有 %d 个 Sprite2D，多一层就可能出现身体和头不同步
+BirdFlipProbe.gd:330 [string] first_fail | PROBE first_fail:
+BirdFrameProbe.gd:64 [token] distance_to | 		_dist += _g.distance_to(_prev)
+BirdFrameProbe.gd:64 [dot] distance_to | 		_dist += _g.distance_to(_prev)
+BirdFrameProbe.gd:44 [string] CAMERA_ZOOM | CAMERA_ZOOM
+BirdFrameProbe.gd:70 [string] ground_screen | PROBE f=%d t=%.3f dt=%.2fms path=%d idx=%d kind=%s entry=%s speed=%.0f ground_screen=%s moved=%.1f
+BirdFrameProbe.gd:77 [string] real_speed | PROBE TOTAL frames=240 elapsed=%.3fs moved=%.1fpx real_speed=%.0fpx/s
+BirdNightProbe.gd:191 [token] get_center | 	var _center := view.get_center()
+BirdNightProbe.gd:229 [token] get_center | 	_bird.ground = Vector2(view.position.x + 10.0, view.get_center().y)
+BirdNightProbe.gd:254 [token] distance_to | 	var _moved := _start.distance_to(_bird.ground)
+BirdNightProbe.gd:191 [dot] get_center | 	var _center := view.get_center()
+BirdNightProbe.gd:229 [dot] get_center | 	_bird.ground = Vector2(view.position.x + 10.0, view.get_center().y)
+BirdNightProbe.gd:254 [dot] distance_to | 	var _moved := _start.distance_to(_bird.ground)
+BirdNightProbe.gd:184 [string] clock_live | 夜间判定必须是 clock_live and not isDay 这一条
+BirdNightProbe.gd:251 [string] take_off | take_off 调了 %d 次（应 1）
+BirdNightProbe.gd:282 [string] birds_active | 回收后 _birds_active=%s（应 0）
+BirdNightProbe.gd:391 [string] first_fail | PROBE first_fail:
+BirdPathFollowProbe.gd:174 [token] distance_to | 	Check(_path.size() > 0 and _path[0].distance_to(_bird.ground) <= 5.0, "aPathStartsAtBird",
+BirdPathFollowProbe.gd:220 [token] distance_to | 				if _after[0].distance_to(_bird.ground) > 5.0:
+BirdPathFollowProbe.gd:225 [token] angle_to | 					var _angle := rad_to_deg(absf(_ref.angle_to(_step.normalized())))
+BirdPathFollowProbe.gd:240 [token] angle_to | 			var _turn := rad_to_deg(absf(_lastFace.angle_to(_face)))
+BirdPathFollowProbe.gd:269 [token] distance_to | 	Check(_bird.ground.distance_to(_startGround) > 300.0, "iReallyFlew",
+BirdPathFollowProbe.gd:270 [token] distance_to | 		"4000 帧只挪了 %.0f 像素" % _bird.ground.distance_to(_startGround))
+BirdPathFollowProbe.gd:174 [dot] distance_to | 	Check(_path.size() > 0 and _path[0].distance_to(_bird.ground) <= 5.0, "aPathStartsAtBird",
+BirdPathFollowProbe.gd:220 [dot] distance_to | 				if _after[0].distance_to(_bird.ground) > 5.0:
+BirdPathFollowProbe.gd:225 [dot] angle_to | 					var _angle := rad_to_deg(absf(_ref.angle_to(_step.normalized())))
+BirdPathFollowProbe.gd:240 [dot] angle_to | 			var _turn := rad_to_deg(absf(_lastFace.angle_to(_face)))
+BirdPathFollowProbe.gd:269 [dot] distance_to | 	Check(_bird.ground.distance_to(_startGround) > 300.0, "iReallyFlew",
+BirdPathFollowProbe.gd:270 [dot] distance_to | 		"4000 帧只挪了 %.0f 像素" % _bird.ground.distance_to(_startGround))
+BirdPathFollowProbe.gd:247 [string] busy_before |   .. big turn frame=%d %.1f° kind=%s state=%s idx=%s pts %d->%d busy_before=%s
+BirdPathFollowProbe.gd:356 [string] first_fail | PROBE first_fail:
+BirdPathProbe.gd:198 [token] distance_to | 	Check(_back.distance_to(_world) < 0.001, "kTransformRoundtrip",
+BirdPathProbe.gd:199 [token] distance_to | 		"世界->屏幕->世界 偏了 %.4f" % _back.distance_to(_world))
+BirdPathProbe.gd:202 [token] distance_to | 	Check(_wDir.distance_to(_dir) < 0.001, "kTransformDir",
+BirdPathProbe.gd:206 [token] distance_to | 	Check(_uStep.distance_to(Vector2(0.5, -0.5)) < 0.001, "kTransformU",
+BirdPathProbe.gd:209 [token] distance_to | 	Check(_vStep.distance_to(Vector2(0.5, 0.5)) < 0.001, "kTransformV",
+BirdPathProbe.gd:60 [dot] CRUISE_KINDS | 	Check(int(BIRD_PATH.CRUISE_KINDS.size()) == 7, "k1SevenCruiseKinds",
+BirdPathProbe.gd:61 [dot] CRUISE_KINDS | 		"滑行段有 %d 种，应为 7（图 1）" % int(BIRD_PATH.CRUISE_KINDS.size()))
+BirdPathProbe.gd:62 [dot] CIRCLE_KINDS | 	Check(int(BIRD_PATH.CIRCLE_KINDS.size()) == 2, "k2TwoCircleKinds",
+BirdPathProbe.gd:63 [dot] CIRCLE_KINDS | 		"盘旋有 %d 种，应为 2（图 2）" % int(BIRD_PATH.CIRCLE_KINDS.size()))
+BirdPathProbe.gd:65 [dot] CRUISE_KINDS | 	for _kind in BIRD_PATH.CRUISE_KINDS:
+BirdPathProbe.gd:68 [dot] CIRCLE_KINDS | 	for _kind in BIRD_PATH.CIRCLE_KINDS:
+BirdPathProbe.gd:77 [dot] CRUISE_KINDS | 	for _kind in BIRD_PATH.CRUISE_KINDS:
+BirdPathProbe.gd:123 [dot] CIRCLE_KINDS | 	for _kind in BIRD_PATH.CIRCLE_KINDS:
+BirdPathProbe.gd:146 [dot] KIND_SPIRAL | 		var _path: Dictionary = BIRD_PATH.build(BIRD_PATH.KIND_SPIRAL,
+BirdPathProbe.gd:172 [dot] KIND_LONG_ARC | 	var _cut: Dictionary = BIRD_PATH.build(BIRD_PATH.KIND_LONG_ARC, _start,
+BirdPathProbe.gd:183 [dot] KIND_LONG_ARC | 	var _open: Dictionary = BIRD_PATH.build(BIRD_PATH.KIND_LONG_ARC, _start,
+BirdPathProbe.gd:188 [dot] KIND_LONG_ARC | 	var _inward: Dictionary = BIRD_PATH.build(BIRD_PATH.KIND_LONG_ARC, _start,
+BirdPathProbe.gd:198 [dot] distance_to | 	Check(_back.distance_to(_world) < 0.001, "kTransformRoundtrip",
+BirdPathProbe.gd:199 [dot] distance_to | 		"世界->屏幕->世界 偏了 %.4f" % _back.distance_to(_world))
+BirdPathProbe.gd:202 [dot] distance_to | 	Check(_wDir.distance_to(_dir) < 0.001, "kTransformDir",
+BirdPathProbe.gd:206 [dot] distance_to | 	Check(_uStep.distance_to(Vector2(0.5, -0.5)) < 0.001, "kTransformU",
+BirdPathProbe.gd:209 [dot] distance_to | 	Check(_vStep.distance_to(Vector2(0.5, 0.5)) < 0.001, "kTransformV",
+BirdPathProbe.gd:275 [dot] KIND_STRAIGHT | 		BIRD_PATH.KIND_STRAIGHT:
+BirdPathProbe.gd:277 [dot] KIND_LONG_ARC | 		BIRD_PATH.KIND_LONG_ARC:
+BirdPathProbe.gd:279 [dot] KIND_SHORT_ARC | 		BIRD_PATH.KIND_SHORT_ARC:
+BirdPathProbe.gd:281 [dot] KIND_S_CURVE | 		BIRD_PATH.KIND_S_CURVE:
+BirdPathProbe.gd:283 [dot] KIND_DOUBLE_BEND | 		BIRD_PATH.KIND_DOUBLE_BEND:
+BirdPathProbe.gd:285 [dot] KIND_SWOOP | 		BIRD_PATH.KIND_SWOOP:
+BirdPathProbe.gd:287 [dot] KIND_HOP | 		BIRD_PATH.KIND_HOP:
+BirdPathProbe.gd:289 [dot] KIND_ORBIT | 		BIRD_PATH.KIND_ORBIT:
+BirdPathProbe.gd:291 [dot] KIND_SPIRAL | 		BIRD_PATH.KIND_SPIRAL:
+BirdPathProbe.gd:102 [string] k_spacing | k_spacing_%s
+BirdPathProbe.gd:104 [string] k_radius | k_radius_%s
+BirdPathProbe.gd:107 [string] k_curvature | k_curvature_%s
+BirdPathProbe.gd:110 [string] k_no_reversal | k_no_reversal_%s
+BirdPathProbe.gd:112 [string] k_total_turn | k_total_turn_%s
+BirdPathProbe.gd:115 [string] k_not_a_loop | k_not_a_loop_%s
+BirdPathProbe.gd:117 [string] k_length | k_length_%s
+BirdPathProbe.gd:134 [string] k_circle_round | k_circle_round_%s
+BirdPathProbe.gd:138 [string] k_circle_long | k_circle_long_%s
+BirdPathProbe.gd:325 [string] first_fail | PROBE first_fail:
+BirdReleaseProbe.gd:213 [dot] MAX_LIFETIME | 	_brain.set("lifetime", BIRD_BRAIN.MAX_LIFETIME)
+BirdReleaseProbe.gd:134 [string] bird_in_view | bird_in_view 被问了 %d 次（新规则应为 0：只在收工那一刻问 out_of_view）
+BirdReleaseProbe.gd:134 [string] out_of_view | bird_in_view 被问了 %d 次（新规则应为 0：只在收工那一刻问 out_of_view）
+BirdReleaseProbe.gd:137 [string] bird_out_of_view | bird_out_of_view %d 次、请求 %d 次
+BirdReleaseProbe.gd:147 [string] bird_in_view | 跟随场景里 bird_in_view 被问了 %d 次
+BirdReleaseProbe.gd:296 [string] in_view | PROBE case frames=%d t=%.1f in_view=%d out_view=%d relaunch=%d released=%s popped=%s state=%s life=%.1f
+BirdReleaseProbe.gd:296 [string] out_view | PROBE case frames=%d t=%.1f in_view=%d out_view=%d relaunch=%d released=%s popped=%s state=%s life=%.1f
+BirdReleaseProbe.gd:319 [string] first_fail | PROBE first_fail:
+BirdSpeedProbe.gd:78 [token] distance_to | 				_speedView += _g.distance_to(_prev) / _dt
+BirdSpeedProbe.gd:78 [dot] distance_to | 				_speedView += _g.distance_to(_prev) / _dt
+BirdSpeedProbe.gd:45 [string] CAMERA_ZOOM | CAMERA_ZOOM
+BirdSpeedProbe.gd:85 [string] in_view | PROBE attempt=%d kind=%s speed=%.0f scale=%.2f path=%d frames=%d in_view=%d avg_speed_in_view=%.0f px/s
+BirdSpeedProbe.gd:85 [string] avg_speed_in_view | PROBE attempt=%d kind=%s speed=%.0f scale=%.2f path=%d frames=%d in_view=%d avg_speed_in_view=%.0f px/s
+BirdVisibleProbe.gd:89 [token] get_center | 	Check(_view.get_center().distance_to(_viewCenter) < 1.0, "prepViewRect",
+BirdVisibleProbe.gd:89 [token] distance_to | 	Check(_view.get_center().distance_to(_viewCenter) < 1.0, "prepViewRect",
+BirdVisibleProbe.gd:90 [token] get_center | 		"世界视野中心 %s 与格心 %s 不一致" % [str(_view.get_center()), str(_viewCenter)])
+BirdVisibleProbe.gd:158 [token] get_center | 	var _center := view.get_center()
+BirdVisibleProbe.gd:89 [dot] get_center | 	Check(_view.get_center().distance_to(_viewCenter) < 1.0, "prepViewRect",
+BirdVisibleProbe.gd:89 [dot] distance_to | 	Check(_view.get_center().distance_to(_viewCenter) < 1.0, "prepViewRect",
+BirdVisibleProbe.gd:90 [dot] get_center | 		"世界视野中心 %s 与格心 %s 不一致" % [str(_view.get_center()), str(_viewCenter)])
+BirdVisibleProbe.gd:158 [dot] get_center | 	var _center := view.get_center()
+BirdVisibleProbe.gd:100 [string] active_counts | PROBE clicks active_counts=%s errors=%s
+BirdVisibleProbe.gd:138 [string] spawn_bad | PROBE spawn samples spawn_bad=%d far_bad=%d side_bad=%d entry_bad=%d min_visible=%.2fs
+BirdVisibleProbe.gd:138 [string] far_bad | PROBE spawn samples spawn_bad=%d far_bad=%d side_bad=%d entry_bad=%d min_visible=%.2fs
+BirdVisibleProbe.gd:138 [string] side_bad | PROBE spawn samples spawn_bad=%d far_bad=%d side_bad=%d entry_bad=%d min_visible=%.2fs
+BirdVisibleProbe.gd:138 [string] entry_bad | PROBE spawn samples spawn_bad=%d far_bad=%d side_bad=%d entry_bad=%d min_visible=%.2fs
+BirdVisibleProbe.gd:138 [string] min_visible | PROBE spawn samples spawn_bad=%d far_bad=%d side_bad=%d entry_bad=%d min_visible=%.2fs
+BirdVisibleProbe.gd:218 [string] first_fail | PROBE first_fail:
+FishHoldProbe.gd:142 [string] first_fail | PROBE first_fail:
+FishInvariantProbe.gd:16 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FishInvariantProbe.gd:18 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FishInvariantProbe.gd:16 [string] shadowed_global_identifier | shadowed_global_identifier
+FishInvariantProbe.gd:18 [string] shadowed_global_identifier | shadowed_global_identifier
+FishInvariantProbe.gd:106 [string] BUILD_REV | BUILD_REV
+FishInvariantProbe.gd:116 [string] fish_spots | 候选 %d 个但 _fish_spots 为空
+FishInvariantProbe.gd:191 [string] fish_layer | fish_layer 在 3 秒内失效
+FishInvariantProbe.gd:296 [string] first_fail | PROBE first_fail:
+FishPoseProbe.gd:11 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+FishPoseProbe.gd:93 [token] distance_to | 		Check(_hand.distance_to(_tipExpect) < 1.0, "bAnchorTip",
+FishPoseProbe.gd:93 [dot] distance_to | 		Check(_hand.distance_to(_tipExpect) < 1.0, "bAnchorTip",
+FishPoseProbe.gd:11 [string] shadowed_global_identifier | shadowed_global_identifier
+FishPoseProbe.gd:68 [string] fish_pose | rig 里没有 HeroFishPose（_fish_pose.webp 没导入或命名不对）
+FishPoseProbe.gd:90 [string] draw_rod | 姿态图模式下 rig 应该只画线（_draw_rod=false）
+FishPoseProbe.gd:97 [string] facing_right | PROBE facing_right=%s hand=%s pose_pos=%s
+FishPoseProbe.gd:97 [string] pose_pos | PROBE facing_right=%s hand=%s pose_pos=%s
+FishPoseProbe.gd:127 [string] first_fail | PROBE first_fail:
+FishReelProbe.gd:172 [string] first_fail | PROBE first_fail:
+TreeInteractProbe.gd:110 [token] begins_with | 			if str(_rawId).begins_with("ftree_"):
+TreeInteractProbe.gd:110 [dot] begins_with | 			if str(_rawId).begins_with("ftree_"):
+TreeInteractProbe.gd:226 [dot] TREE_PROPS | 				and MODEL_DEFINE.TREE_PROPS.has(str(_obj.get("variant", ""))):
+TreeInteractProbe.gd:38 [string] TREE_PROPS | 世界里能找到 prop 树（TREE_PROPS）
+TreeInteractProbe.gd:58 [string] in_range | 树进了交互范围（in_range）
+TreeInteractProbe.gd:61 [string] gather_provider | gather_provider.gd
+TreeInteractProbe.gd:266 [string] tree_interact | PROBE tree_interact done pass=%d fail=%d
+TreeTiltProbe.gd:25 [dot] PROP_HEIGHTS | 	_stream.propHeights = ADVENTURE_MODEL_DEFINE.PROP_HEIGHTS
+TreeVanishProbe.gd:135 [token] begins_with | 		if str(_obj.get("type", "")) != "prop" or not str(_obj.get("variant", "")).begins_with("tree_"):
+TreeVanishProbe.gd:135 [dot] begins_with | 		if str(_obj.get("type", "")) != "prop" or not str(_obj.get("variant", "")).begins_with("tree_"):
+TreeVanishProbe.gd:43 [string] TREE_LAZY | TREE_LAZY %s
+TreeVanishProbe.gd:70 [string] TREE_NO_FOREST | TREE_NO_FOREST
+TreeVanishProbe.gd:73 [string] TREE_START_SAMPLE | TREE_START_SAMPLE %s
+TreeVanishProbe.gd:74 [string] TREE_TARGET | TREE_TARGET %s stand=%s
+TreeVanishProbe.gd:79 [string] TREE_SAMPLE_BEFORE | TREE_SAMPLE_BEFORE %s
+TreeVanishProbe.gd:88 [string] TREE_SAMPLE | TREE_SAMPLE_%d %s
+TreeVanishProbe.gd:89 [string] TREE_VANISH_PROBE_DONE | TREE_VANISH_PROBE_DONE
+TreeWindProbe.gd:126 [token] distance_to | 		var _d := WORLD_LOGIC.CellCenter(_cell, MAP_H, TILE).distance_to(_nearPx)
+TreeWindProbe.gd:61 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+TreeWindProbe.gd:126 [dot] distance_to | 		var _d := WORLD_LOGIC.CellCenter(_cell, MAP_H, TILE).distance_to(_nearPx)
+TreeWindProbe.gd:160 [dot] WEATHER_WIND | 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {
+TreeWindProbe.gd:180 [dot] WEATHER_WIND | 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {
+TreeWindProbe.gd:190 [dot] WEATHER_WIND | 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {"zones": [], "moderate": false, "dir": -1.0})
+TreeWindProbe.gd:57 [string] weather_layer | weather_layer.gd 编译通过
+TreeWindProbe.gd:140 [string] sway_px | sway_px
+TreeWindProbe.gd:141 [string] sway_phase | sway_phase
+TreeWindProbe.gd:142 [string] sway_phase | sway_phase
+TreeWindProbe.gd:153 [string] sway_phase | sway_phase
+TreeWindProbe.gd:154 [string] sway_px | sway_px
+TreeWindProbe.gd:164 [string] sway_strength | sway_strength
+TreeWindProbe.gd:165 [string] sway_strength | sway_strength
+TreeWindProbe.gd:168 [string] wind_dir | wind_dir
+TreeWindProbe.gd:176 [string] wind_fast | wind_fast
+TreeWindProbe.gd:186 [string] wind_fast | wind_fast
+TreeWindProbe.gd:187 [string] sway_strength | sway_strength
+TreeWindProbe.gd:195 [string] sway_strength | sway_strength
+TreeWindProbe.gd:202 [string] sway_phase | sway_phase
+TreeWindProbe.gd:207 [string] MODEL_MATRIX | MODEL_MATRIX[
+TreeWindProbe.gd:207 [string] MODEL_MATRIX | 风摆 shader 不读 MODEL_MATRIX（屏幕坐标）
+TreeWindProbe.gd:208 [string] sway_phase | instance uniform float sway_phase
+TreeWindProbe.gd:220 [string] sway_strength | sway_strength
+TreeWindProbe.gd:226 [string] sway_strength | sway_strength
+TreeWindProbe.gd:228 [string] wind_fast | wind_fast
+TreeWindProbe.gd:234 [string] sway_strength | sway_strength
+TreeWindProbe.gd:279 [string] TREE_WIND_PROBE | TREE_WIND_PROBE done pass=%d fail=%d

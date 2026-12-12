@@ -1,0 +1,1 @@
+{"total": 8878, "files": 247, "kinds": {"member_lower": 994, "member_snake": 974, "param_snake": 873, "local_snake_underscored": 1066, "member_underscore": 101, "local_noprefix": 2803, "local_snake_noprefix": 715, "for_noprefix": 424, "for_snake_noprefix": 171, "for_snake_underscored": 212, "param_unused_snake": 105, "const": 13, "method": 414, "signal_name": 13}}

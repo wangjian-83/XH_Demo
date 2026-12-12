@@ -1,0 +1,7625 @@
+{
+ "Assets/Scripts/Adventure/adventure_mgr.gd": {
+  "_static_init": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "bind": {
+   "kind": "func",
+   "ext_files": 26,
+   "decl_files": 1
+  },
+  "unbind": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "is_live": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "Instance": {
+   "kind": "var",
+   "ext_files": 61,
+   "decl_files": 1
+  },
+  "_live": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NullService": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/adventure_model_define.gd": {
+  "copy_monster_meta": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "GRASS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "DIRT": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "FOREST": {
+   "kind": "const",
+   "ext_files": 5,
+   "decl_files": 1
+  },
+  "WATER": {
+   "kind": "const",
+   "ext_files": 10,
+   "decl_files": 1
+  },
+  "ROCK": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "ROAD": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "CITY_ROAD": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "MOUNTAIN_STAIRS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "TOWN_PLAZA": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "BRIDGE": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "RUIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "LAVA": {
+   "kind": "const",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "TERRAIN_NAMES": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "OBJECT_NAMES": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "MONSTER_META_KEYS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PROPS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "WATER_ROCKS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "WATER_ROCK_NAMES": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "CITY_BUILDINGS": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "TREE_PROPS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "CITY_BUILDING_NAMES": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "WATER_BUILDING_KEYS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "MINE_RESOURCES": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "RESOURCE_NAMES": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "OWNER_NAMES": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "ROCK_FOOTPRINT_PROPS": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "BUILDING_PROPS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "GATE_PASSABLE_PROPS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "BUILDING_ART_SCALE": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "BUILDING_ART_PROPS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "WATCHTOWER_PASSAGE": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "PROP_HEIGHTS": {
+   "kind": "const",
+   "ext_files": 7,
+   "decl_files": 2
+  },
+  "BIRD_SHAPE_NAMES": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "BIRD_CHASE_NAMES": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/adventure_service.gd": {
+  "bind_world_sim": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "unbind_world_sim": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "craft_capabilities": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "has_craft_capability": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "add_craft_capability": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "remove_craft_capability": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "clear_craft_capabilities": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "has_run_snapshot": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "set_pending_map_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "take_pending_map_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_pending_map_path": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_run_snapshot": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_world_sim": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "RunSnapshotScript": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/module.gd": {
+  "Setup": {
+   "kind": "func",
+   "ext_files": 21,
+   "decl_files": 1
+  },
+  "Activate": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "Teardown": {
+   "kind": "func",
+   "ext_files": 12,
+   "decl_files": 1
+  },
+  "adventure": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NpcDialogueHost": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/null_adventure_service.gd": {
+  "has_run_snapshot": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "set_pending_map_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "take_pending_map_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "craft_capabilities": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "has_craft_capability": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "add_craft_capability": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "remove_craft_capability": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "clear_craft_capabilities": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  }
+ },
+ "Assets/Scripts/Adventure/walk_logic.gd": {
+  "pick_wander_cell": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "pause_seconds": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "WANDER_ATTEMPTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "RETRY_SECONDS": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "WANDER_RADIUS_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WANDER_PAUSE_DEFAULT": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/world_hosts.gd": {
+  "snapshot": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "env_bridge": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "objects": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "dig": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "team": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "hero": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "input": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "npc": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "monster": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "battle": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "hud": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "loader": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/world_input.gd": {
+  "_ready": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_exit_tree": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "InputPriority": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "InputActive": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnMap": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnCharacter": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnTeamEdit": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnTeamSlot": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnInteract": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnMoveRange": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnCancel": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OnQuest": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_view": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "InputMgrScript": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/world_input_view.gd": {
+  "setup": {
+   "kind": "func",
+   "ext_files": 17,
+   "decl_files": 3
+  },
+  "_ref": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_call": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_call_arg": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_handle_free_camera_input": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "center_camera_on": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "toggle_free_camera": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_map_input": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_hero_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_hero_cell": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_report_hero_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "move_hero_to": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_on_map_mouse_exited": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_try_open_fishing": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cell_in_view": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "fishing_release_spot": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_request_hero_move": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "big_map_path_to": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_tick_path_job": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_finish_path_job": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cancel_path_job": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_sim_path_pending": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_path_window": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_start_hero_path": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_cells_to_vec": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_tick_hero_locomotion": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_poll_buff_speed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "refresh_hero_speed": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_base_hero_speed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_buffed_hero_speed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_setup_hero_locomotion": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_sync_hero_cell_to_pixels": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_settle_hero_on_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_hero_move_finished": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_after_hero_arrived": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_request_encounter_battle": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_teleport_hero": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "input_ready": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_big_map": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_quest_detail": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_open_character": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_team_slot": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_interact": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_move_range": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_cancel": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_toggle_move_range": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_compute_move_range": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_move_range_radius": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_paint_range": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_close_move_range": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_tick_direct_control": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "input_text_captured": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_direct_input_allowed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_poll_direct_vector": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_keyboard_screen_vector": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_stick_direction": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_stop_direct_walk": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_hero_blocked": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_camera_pos_for_hero": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_floating_stick_platform": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_floating_stick_enabled": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_handle_floating_stick_input": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_begin_floating_stick": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_update_floating_stick": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_finish_floating_stick": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cancel_floating_stick": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_handle_plane_tap": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cell_at_viewport": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mouse_viewport_pos": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_read_move_mode": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_read_door_trigger": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_door_trigger_changed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_effective_move_mode": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_move_mode_changed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_move_mode": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_center_on": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_zoom_camera": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_camera_zoom_to_layers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_camera_pos_for": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_clamped_camera_pos": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_clamp_camera": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_try_player_move": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_on_teleport_requested": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_sync_range_scale": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_host": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_refs": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_hud_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_battle_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_objects_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_weather_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fog_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fish_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_disaster_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_bird_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interaction_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stream_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sim_mod": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_tile": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_move_range": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_size": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cam_step": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cam_min": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cam_max": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_path_margin": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_path_step_us": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_touch_grace": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_threshold": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_speed_const": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_around_neighbors": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_try_player_move": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_hero_pos": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_fn_clock_minute": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_sync_range_scale": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_fn_world_visible": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_hero_ground": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_arrival_cell": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_arrival_msec": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_bird_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_camera_seg_start": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_camera_zoom": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_free_camera": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_free_camera_drag": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_direct_walking": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_disaster_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_fish_layer": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_fog_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_free_blocked": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_gate_pairs": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_grid": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hero_cell": {
+   "kind": "var",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "_hero_controller": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_hero_def": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_hero_facing": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_hero_speed_px": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hero_stun_until_minute": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_buff_speed_poll": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_token": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_hover_cell": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hud": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_interaction": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_last_touch_msec": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_loaded": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_h": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_map_size": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_w": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_move_mode": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_moving": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_object_stream": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_objects": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 5
+  },
+  "_pending_encounter_id": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_active": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_range_cells": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_image": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_texture": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_sim": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_stick_drag_moved": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_pointer": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_press_cell": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_press_viewport": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_shown": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_touch_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_stick_vec": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_edit_open": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_turn_move": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_walk_last_pos": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "ai_panel": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "ground": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "map": {
+   "kind": "var",
+   "ext_files": 4,
+   "decl_files": 4
+  },
+  "map_clip": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "map_root": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "range_edge": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "range_overlay": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "room_mode": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "virtual_joystick": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "weather_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "Gen": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 4
+  },
+  "InputModel": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SimModel": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "LocomotionModel": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HeroController": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MediumGround": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "Protocol": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MAP_PATH_STEP_US": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MAP_PATH_SYNC_US": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MAP_PATH_MAX_EXPANDED": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SPAWN_SHIFT_RING": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  }
+ },
+ "Assets/Scripts/Adventure/world_loader.gd": {
+  "setup": {
+   "kind": "func",
+   "ext_files": 17,
+   "decl_files": 3
+  },
+  "teardown": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 2
+  },
+  "release_world_core": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "assemble_view_layers": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "teardown_fog_layer": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_call": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_call_arg": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_ref": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_restore_legacy_party_if_needed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_load_world": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_sim_boot": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_options": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_setup_ground": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_apply_tuning": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_setup_layers": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_apply_layer_geometry": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_objects_staged": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "_snapshot_starts_intact": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_settlement_cells": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_object_store": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_sim_events": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_store_object_added": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_store_object_moved": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_store_object_removed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_store_footprint_changed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "spawn_object": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "despawn_object": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "_build_grid_staged": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_grid_build_ratio": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_grid_build_text": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_find_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_find_path_budgeted": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_rock_footprint": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_interact_art_rect": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interaction_cell_walkable": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interact_cell_center": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interact_cell_at": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_dig_ground": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_dig_target_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_nearest_open_cell": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_on_back": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "check_pending_defeat": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_show_pending_defeat": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_feather_count": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_refresh_pending_cost": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_set_pending_revive_busy": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pending_defeat_revive": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_pending_feather_ad": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pending_defeat_back": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_close_pending_overlay": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "revive_at_start": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_end_run_and_back": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_apply_room_mode": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_pending_defeat_overlay": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pending_revive_busy": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_host": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_refs": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_fn_title_text": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_set_world_frozen": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_back": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_clock_day_changed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_clock_minute_changed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_nearest_open_cell": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_hero_pos": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_fn_fit_texture": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_game_hours": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_hero_cell_now": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_range_active_now": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_interaction_cell_walkable": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_interact_art_rect": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_interact_cell_center": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_interact_cell_at": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_apply_room_mode": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fn_sync_range_scale": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_arrival_cell": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_arrival_msec": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_bird_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_camera_zoom": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_clock": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_debris": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_disaster_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_env": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_fish_layer": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_fog_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_gate_pairs": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_grid": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_grid_footprints": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_start_cell": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_cell": {
+   "kind": "var",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "_hero_controller": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_hero_speed_px": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hero_stun_tint": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_hero_stun_until_minute": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hero_token": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_interact_art_offsets": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interact_art_sizes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interact_buildings": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interact_names": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interact_shapes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_interact_sprites": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interaction": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_loaded": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_bird": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_clock": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_groups": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_h": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_map_interactables": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_size": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_tuning": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_w": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_world_events": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_music_regions": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_member_cells": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_map_growth_enabled": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_enemy_exp_enabled": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_dynamic_level": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_battle_rounds": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_monster_ledger": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_moving": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_object_store": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_object_stream": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_objects": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 5
+  },
+  "_objects_by_cell": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_range_active": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_range_cells": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_image": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_texture": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_settlement_cells": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_sim": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_snapshot": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_spawner": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_ledger": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_type_image": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_type_texture": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_weather_debug_allowed": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_world_events": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "back_button": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_close": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "fog": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "ground": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "map": {
+   "kind": "var",
+   "ext_files": 4,
+   "decl_files": 4
+  },
+  "map_button": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "map_clip": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "map_root": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "objects_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "other_center": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "range_edge": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "range_overlay": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "room_mode": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "title_label": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "weather_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "weather_rain": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "weather_typhoon": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_hero_facing": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_hud_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_battle": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hero_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_input_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_monster": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_npc": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_team": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "big_map": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "bottom_bar": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "chat_popup": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "debug_panel": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "minimap": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "settings_button": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "AdventureModelDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 5
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "TILE_W": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TILE_H": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TILE": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_MIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_MAX": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_STEP": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "VIEW_MARGIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "POOL_TTL": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "MOVE_RANGE": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "SHALLOW_WATER_MAX_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WORLD_LOGIC_SECONDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "LIGHTNING_STUN_GAME_MINUTES": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LIGHTNING_STUN_RADIUS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PATH_WINDOW_MARGIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "PATH_STEP_BUDGET_US": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "PATH_SYNC_BUDGET_US": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LOAD_SLICE_US": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "LOAD_MAP_SHARE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_GLOW_MARGIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_GLOW_WIDTH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_XRAY_Z": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NPC_GLOW_COLOR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NPC_OCCLUSION_INTERVAL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MAP_INDEX": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "Gen": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 4
+  },
+  "MapDoc": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldSimScript": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DefeatScene": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "REVIVE_FEATHER": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SimModel": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "InteractionService": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "InteractShapes": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 3
+  },
+  "ObjectStreamLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "BirdLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FishLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DisasterLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WeatherLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FogMinimapLayer": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WORLD_HUD_SCENE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WORLD_LOADING_SCENE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "GATHER_LOADING_SCENE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "VIEW_BATTLE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "FOLLOW_LEASH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FOLLOW_REPATH_SECONDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PROP_HEIGHTS": {
+   "kind": "const",
+   "ext_files": 7,
+   "decl_files": 2
+  },
+  "HERO_SIZE": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "HERO_ART_SCALE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_RIG_DIR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_HIP_UV_Y": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_SPEED_PX": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "NPC_WALK_SPEED_SCALE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MONSTER_AI_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MONSTER_AI_SYNC_SECONDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NPC_AI_RESUME_BUFFER": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_SETTINGS_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_LOD_ENABLED_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_LOD_NEAR_INTERVAL_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_MONSTER_THINK_BUDGET_MS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_MONSTER_PATH_NODE_BUDGET": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_LOD_FAR_INTERVAL_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_LOD_HYSTERESIS_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_PERCEIVE_RADIUS_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_DIALOGUE_EVENT_TTL_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_MOD_ANGER_SPEED_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_MOD_FEAR_SPEED_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AI_MOD_ANGER_RADIUS_DEFAULT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "TOUCH_MOUSE_GRACE_MS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "FREE_WALK_STEP_PX": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_LEG_SWING_DEG": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_LEG_LIFT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_BODY_BOB": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HOVER_TINT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ARRIVAL_EVENT_GRACE_MS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "STICK_DRAG_THRESHOLD": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "DEFAULT_REVEAL_STEP": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SPAWN_SHIFT_RING": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  }
+ },
+ "Assets/Scripts/Adventure/world_logic.gd": {
+  "block_of_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "in_bounds": {
+   "kind": "func",
+   "ext_files": 16,
+   "decl_files": 1
+  },
+  "terrain_at": {
+   "kind": "func",
+   "ext_files": 9,
+   "decl_files": 1
+  },
+  "forest_tree_hash_of": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "forest_tree_hash": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "cell_center": {
+   "kind": "func",
+   "ext_files": 9,
+   "decl_files": 1
+  },
+  "cell_at": {
+   "kind": "func",
+   "ext_files": 8,
+   "decl_files": 1
+  },
+  "cell_at_float": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "hero_pos": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "camera_pos": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "visible_cell_rect": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "object_pos": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "fit_texture": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "points_bounds": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "is_gate_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "can_step": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "step_pixels": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "find_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "heap_push": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "heap_pop": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "window_search_begin": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "window_search_step": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "window_search_path": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "window_search_target": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "window_search_stats": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_window_finish_fallback": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_window_build_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "compute_move_range": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "blocked_edge_cells": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "gate_passages": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "deep_water_cells": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "deep_water_scan_begin": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "deep_water_scan_step": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "deep_water_scan_result": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "rgba_word": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "reveal_cells": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "walk_amount_step": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "walk_rate": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "walk_pose": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "facing_dir": {
+   "kind": "func",
+   "ext_files": 6,
+   "decl_files": 1
+  },
+  "minimap_hero_pos": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "minimap_hero_pos_f": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "cell_anchor": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "cell_anchor_f": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "iso_anchor_f": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "iso_anchor_view": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "smooth_curve": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "AdventureModelDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 5
+  },
+  "NEIGHBORS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "BLOCK_SIZE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "BLOCK_SHIFT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DEFAULT_TILE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/world_view.gd": {
+  "_ready": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "set_world_frozen": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_process": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_exit_tree": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_create_snapshot_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_env_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_team_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_hero_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_refresh_hero_speed_host": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_object_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_dig_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_input_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_npc_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_monster_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_battle_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_hud_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_create_loader_module": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_snapshot_take_pending_map_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_snapshot_restore_pending_map_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_snapshot_restore_craft_capabilities": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_snapshot_dig_state": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_snapshot_restore_dig_state": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_env_push_event": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_debug_reveal_all_fog": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_debug_toggle_free_camera": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_debug_fish_report": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_debug_center_camera": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_big_map_path_to": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "input_toggle_team_edit": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "controlled_id_now": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "input_text_captured": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_ready": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_big_map": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_quest_detail": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_open_character": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_team_slot": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_interact": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_toggle_move_range": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "input_cancel": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_cell_in_rain": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_apply_lightning_stun": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_clock_minute_changed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "is_world_unit_stunned": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_clock_game_minute": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_profile_changed": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_hero_ground_point": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_set_hero_glow": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_try_player_move": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_on_teleport_requested": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_sync_range_scale": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_apply_test_teleport": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "move_hero_to": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_range_active_now": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_ai_view_tier": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_title_text": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_on_clock_day_changed": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_interact_art_rect": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interaction_cell_walkable": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interact_cell_center": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_interact_cell_at": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_dig_ground": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_nearest_open_cell": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_on_back": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_end_run_and_back": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "revive_at_start": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "_apply_room_mode": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_find_path": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "spawn_object": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "despawn_object": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "_pw": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fit_texture": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_hero_pos": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_cell_center_world": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_game_hours": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_cell_now": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_logic_timer": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_world_logic_elapsed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "weather_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_fog_layer": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_world_frozen": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pending_encounter_id": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "room_mode": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_snapshot": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_env": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_objects": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 5
+  },
+  "_dig": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hero_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_team": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_input_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_npc": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_monster": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_battle": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_hud_view": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "_loader": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_loaded": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "TILE_W": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TILE_H": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TILE": {
+   "kind": "const",
+   "ext_files": 3,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_MIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_MAX": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "CAMERA_ZOOM_STEP": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "MOVE_RANGE": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "WORLD_LOGIC_SECONDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "PATH_WINDOW_MARGIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "PATH_STEP_BUDGET_US": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "AudioPrefs": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldInput": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "VIEW_BATTLE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "RunSnapshot": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldSnapshot": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldEnvBridge": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldObjectView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldDigView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldHeroView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldTeamView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldInputView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldNpcView": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldMonsterBridge": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldBattleBridge": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldHudBridge": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldLoader": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WorldHosts": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HERO_SIZE": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "HERO_SPEED_PX": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "TOUCH_MOUSE_GRACE_MS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "AROUND_NEIGHBORS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "STICK_DRAG_THRESHOLD": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 2
+  }
+ },
+ "Assets/Scripts/Adventure/map_document.gd": {
+  "open": {
+   "kind": "func",
+   "ext_files": 7,
+   "decl_files": 1
+  },
+  "open_map": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_load_scene_config": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reset": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_load_map": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_map": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "options": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "clock": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "world_events": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "tuning": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "music_regions": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "bird": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "normalize_mode": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_fixed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_density": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_respawn_days": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_base": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_battle_rounds": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_mine_count": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_mine_spacing": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "normalize_roster": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "index_path": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "map_path": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "map": {
+   "kind": "var",
+   "ext_files": 4,
+   "decl_files": 4
+  },
+  "content_mode": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "fixed_monsters": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_density": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_roster": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_respawn_days": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_base": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_battle_rounds": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_dynamic_level": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_dynamic_spread": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_level_min": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "monster_level_max": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "map_level_cap": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "growth_enabled": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "enemy_exp_enabled": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "mine_per_zone": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "mine_spacing": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "groups": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "interactables": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "dig": {
+   "kind": "var",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "ConstDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "Gen": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 4
+  },
+  "AdventureModelDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 5
+  },
+  "SCENE_DIR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MODE_RANDOM": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MODE_PARTIAL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MODE_FIXED": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/map_gen_job.gd": {
+  "_init": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "step": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "_step_terrain": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_tiles_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_coast_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_rock_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_forest_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_dirt_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_roads": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_begin": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_fill_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_objects_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_anchors_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_path_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_finish": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_sea_setup": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_sea_tables": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_fbm_table": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_sea_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_cell_value": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_rows_worker": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_sea_sort": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_sea_apply": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_connect": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_pass": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_bridge_along": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_bridge_cells": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_connect_fast": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_bfs_chunk": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_bridge_from_index": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_component": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_component_fallback": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_land_set": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_label_begin": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_label_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_begin": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_free": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_groups_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_rock_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_cluster_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_sink_fast": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_lakes_fast": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lakes_try_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lakes_filter_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_pockets_fast": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pockets_pick_main": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pockets_fill_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridor_scan_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridor_bfs_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridor_objects_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_corridors_fast": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridor_begin": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridors_done": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_corridor_reset": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_mountains": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_init": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_walk_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_push_frame": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_end_frame": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_rock_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_mountain_passages": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_bfs_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_bfs_finish": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_carve_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_carve_finish": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_objects_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_free": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_seeds": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_finish_seeds": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seeds_field_collect": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seeds_field_expand": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seeds_scan": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_zone_map": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_map_chunk": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_map_worker": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_dict_chunk": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_erase_chunk": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_buckets_build": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_buckets_assemble": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_player_zone": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_zone_legacy": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_zone_begin": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_zone_water_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_zone_score_step": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rebuild_rock_cover": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_player_towns": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_neutral_town": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_fallback_towns": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_fixed_monsters": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_normalize_roster": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_kinds": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_zone_chest": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_flush_chest_queue": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_chest_one": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_expand_chest_placements": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_assign_default_chest_defs": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_chest_def": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chest_row_key": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chest_row_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_load_chest_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_monsters": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_village_blocked": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_monster_art_blocked": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_spot_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_formula_monsters": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_assign_enemy": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roll_monster_level": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_enemy_pool_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_character_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_character_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_enemy_name": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_enemy_table_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_finalize_terrain": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_roster_monsters": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_for_leader": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_row_list": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_row_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_resolve_leader_tag": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_of_selection": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_make_roster_monster": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_mines": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_clear_mine_doors": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_shape_of_object": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_shape_cells": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_object_blocks": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_walk_offsets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reserve_object": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reserve_all_shapes": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_owner_id": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_spot_fits": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_filter_mine_spots": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_clear_interact_passages": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_overlaps_owners": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_passage_removable": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_groups": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_strip_village_group_monsters": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_dig": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seed_dig_near_start": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_level_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_type_key": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_type_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_level_for": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_entry": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_monster_levels": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_spot_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_counts": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_step_finish": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_cell_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_phase_progress": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_next_phase": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_skip_to": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "map": {
+   "kind": "var",
+   "ext_files": 4,
+   "decl_files": 4
+  },
+  "done": {
+   "kind": "var",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "progress": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "status": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_options": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_width": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_height": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_poi_scale": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_content_mode": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fixed_monsters": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_density": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_roster": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_respawn_days": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dynamic_level_base": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dynamic_level_spread": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_level_min": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_level_max": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_base": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_monster_art_blocked": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_config": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_types": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_types_loaded": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dig_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_village_blocked": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_groups": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_enemy_pool": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_enemy_pool_loaded": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_character_table": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_character_table_loaded": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chest_rows": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chest_rows_loaded": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chest_queue": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_template_chest_configured": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_rows": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_team_rows_loaded": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_players": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_target": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_land_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rng": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_tiles": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_ratio": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mountain_objects": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_cover": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_land": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_land_set": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_seeds": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_of": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_objects": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 5
+  },
+  "_occupied": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reserved_blocked": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reserved_walk": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_interact_shapes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_shapes_reserved": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_starts": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_owners": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_player_zones": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_phase": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_phase_credit": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_progress_done": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_progress_total": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_total": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_target_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_islands": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_centers": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_spans": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_ca": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_sa": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_stretch": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_noise": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_row": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_heights": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_tab": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_tab_min_x": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_tab_min_y": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_tab_span_y": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_x_idx": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_x_u": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_y_idx": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_y_v": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sea_threshold": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_passes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_kind": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_water_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_setup_done": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_mountains": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_spots": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_terrain_ids": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_placed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_chains": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_per_zone": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_base": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mine_spacing": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fast": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_buckets": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_cell_pos": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_cursor": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_ids": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_keys": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_cells_by_zone": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_bucket_pos": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_zone_buckets_started": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_component_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_land_set_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seeds_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_seed_land": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_wf_dist": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_wf_queue": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_wf_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_wf_tail": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_wf_row": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_terrain_row": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_target": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_painted": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_guard": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_forest_target": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_forest_painted": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_forest_guard": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dirt_total": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dirt_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_grid": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_row": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_obj_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_anchors": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_roads_linked": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_use_field": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_row": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_best": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_best_score": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_best_water": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pz_best_center": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pockets_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pockets_started": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_label": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_groups": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_queue": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_tail": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_scan": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_active": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_gid": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_main": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_group_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lab_cell_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_cleared": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_y": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_keys": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_key_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_visited": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_group": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_queue": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_touches_land": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_scan_done": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_bfs_done": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_obj_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_kept": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_active": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cor_saved_cleared": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_result": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_painted": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_extent": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_walkable": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_chain_count": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_chain_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_ends": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_stack": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_rock_total": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_rock_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_total": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_steps": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_cursor": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mt_cluster_active": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_main": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_dist": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_parent": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_frontier": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_next": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_pocket": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_pocket_keys": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_key_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_cell": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_guard": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_active": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_cleared": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_kept": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mp_obj_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_main": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_absorbed": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_bridge_rng": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_dist": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_parent": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_frontier": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cx_tail": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_visited": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_queue": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_scan": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_cluster": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_head": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_tail": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_touches": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_active": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_sink_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_group_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_cell_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sink_main": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lakes_stage": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_target": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_channel_budget": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_painted": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_misses": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_centers": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_filter_index": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lk_kept": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "Gen": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 4
+  },
+  "AdventureModelDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 5
+  },
+  "InteractShapes": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 3
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "ENEMIES_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "HEROES_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "CHESTS_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_TERRAIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SEA_SETUP": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SEA_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SEA_SORT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SEA_APPLY": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SINK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_MOUNTAINS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_LAKES": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_CONNECT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_COMPONENT": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_LAND_SET": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_SEEDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_ZONE_MAP": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_PLAYER_ZONE": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_PLAYER_TOWNS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_NEUTRAL_TOWN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_FALLBACK_TOWNS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_KINDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_ROADS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_TOWN_PATHS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_CORRIDORS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_POCKETS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_MINES": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_PROPS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "VILLAGE_MARGIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_MONSTERS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_GROUPS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_DIG": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_COUNTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "P_FINISH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "CONNECT_MAX_PASSES": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FAST_MIN_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MINE_DOOR_CLEAR_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MINE_DOOR_CLEAR_AXIS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ZONE_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ERASE_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FIELD_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FIELD_BFS_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SEEDS_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "POCKET_LABEL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "POCKET_FILL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "CORRIDOR_SCAN_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "CORRIDOR_BFS_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "CORRIDOR_OBJECTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MOUNTAIN_WALK_STEPS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MOUNTAIN_ROCK_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MOUNTAIN_CLUSTER_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PASSAGE_LABEL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PASSAGE_BFS_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PASSAGE_CARVE_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PASSAGE_OBJECTS_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "CONNECT_BFS_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_TRY_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_GRID_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_FILTER_OBJECTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SINK_LABEL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SINK_FILL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "SINK_ROCK_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "COMPONENT_LABEL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAND_SET_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "TERRAIN_ROW_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "COAST_ROW_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ROCK_BAND_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "FOREST_BAND_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DIRT_PATCH_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ROADS_ROW_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ROADS_OBJECT_CHUNK": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "PLAYER_ZONE_WATER_ROWS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "WEIGHTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DIG_START_RADIUS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DIG_START_MIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "DIG_QUALITY_COLORS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/map_generator.gd": {
+  "set_rock_cover": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "set_manual_mass_footprints": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "mass_footprint_of": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "generate": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "create_job": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "save_map": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "load_map": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "summary": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "terrain_name": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "is_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "object_name": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_new_tiles": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_coastline": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "lake_target_cells": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "lake_blob_budget": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_lakes": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_grow_water": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_touches_foreign_water": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lake_spot_clean": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_lake_cell_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_channel_cell_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "count_water": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_connect_nearby_lakes": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_channel": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_carve_rock": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_forest": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_dirt": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_blob": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_set_tile": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_terrain_at": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_walkable": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_dry_around": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_art_gap": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dry_ring": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_dry_around_field": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_move_cost": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hash01": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_value_noise": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fbm": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_fill_dry_pockets": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_clear_start_area": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_random_land_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_mountains": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_sink_islands": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_open_mountain_passages": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_object_covers_cleared": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_ridge_start": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_ridge_target": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_ridge_can_paint": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_walk_ridge": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_paint_ridge_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_merge_mountain_groups": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_merge_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_path_from": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mountain_groups": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_ridge_seal_keep_clear": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_random_prop_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_carve_props": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_carve_water_rocks": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_label_walkable": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_largest_component": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_pick_zone_seeds": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_zone_map": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_shape_offsets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_blocked_offsets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_passage_offsets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_all_shape_offsets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_shape_fits": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_reserve_shape_cells": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_nearest_shape_fit": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_town": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_build_town_cluster": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_l_corridor": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cluster_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cluster_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_path_clear_behind": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_add_cluster_prop": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_json_rows": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "load_groups": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_local_extent_side": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "group_is_settlement": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "settlement_rects": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_cell_of_any": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "group_major_building_count": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "group_box_size": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "load_npcs": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "load_enemies": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "enemy_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "enemy_team_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "runtime_team_config": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "enemy_name": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_random_enemy_key": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "group_of": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "npc_of": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_random_prop_key": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_random_npc_key": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_groups": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_place_fixed_group": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_group_instance": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sample_party_members": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_try_group_at_anchor": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_near_shape": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_group_cell_ok": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_place_kind": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_collect_ridge_mine_spots": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_mountain_art_index": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mountain_art_covers_other": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pick_ridge_mine_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_too_close_to_mine": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_would_orphan_mine": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_ridge_links": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_build_zone_buckets": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_sync_zone_buckets": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_random_zone_cell_bucketed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_random_zone_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_free_neighbor": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_connect_roads": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_draw_town_paths": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_pave_city_path": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_pave_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_open_road_corridors": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_object_by_id": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_unique_object_id": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_chebyshev": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_grow_marks": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_grow_stamp": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "rock_cover": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "manual_mass_footprints": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "AdventureModelDefine": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 5
+  },
+  "InteractShapes": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 3
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "GROUPS_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NPCS_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ENEMIES_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "HEROES_PATH": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "GROUP_ANCHOR_ATTEMPTS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ZONE_LAND_CELLS_DEFAULT": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "ZONE_MIN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "MINE_FRONT_OFFSETS": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "MINE_PER_ZONE_DEFAULT": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "MINE_SPACING_DEFAULT": {
+   "kind": "const",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "RIDGE_MERGE_GAP_DEFAULT": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "RIDGE_MERGE_ROUNDS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MOUNTAIN_FOOTPRINT_BIG": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MOUNTAIN_FOOTPRINT_SMALL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_SMALL_CELLS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_CELLS_PER_BLOB": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_LINK_DIST": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_LINK_MAX": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_LINK_TOTAL_MIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_LINK_TOTAL_MAX": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "LAKE_CHANNEL_SHARE": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "SETTLEMENT_TOWN_MARGIN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ZONE_POS_SPAN_BITS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "ZONE_POS_SPAN": {
+   "kind": "const",
+   "ext_files": 1,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/big_map_markers.gd": {
+  "set_markers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "map_size": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "clear_markers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_notification": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_draw": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_cell_uv": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_draw_building": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_draw_resource": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_draw_chest": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_draw_mine": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_draw_town": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_items": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_map_size": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "DRAW_ORDER": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "FILL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "TOWN_FILL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TOWN_NEUTRAL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  }
+ },
+ "Assets/Scripts/Adventure/big_map_pan.gd": {
+  "_ready": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_layout_stage": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_apply_offset": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_on_visibility_changed": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_center_on_hero": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_gui_input": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_make_coord_label": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_hide_coord_label": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_update_coord_label": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cell_at": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_offset": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_dragging": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_press_pos": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_press_moved": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_coord_label": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "cell_picked": {
+   "kind": "signal",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/fog_minimap_layer.gd": {
+  "set_reveal_radius": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "setup": {
+   "kind": "func",
+   "ext_files": 17,
+   "decl_files": 3
+  },
+  "set_map_objects": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "bind_sim": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "sim_bound": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "teardown": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 2
+  },
+  "fog_texture": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "is_explored": {
+   "kind": "func",
+   "ext_files": 4,
+   "decl_files": 1
+  },
+  "reveal_all_debug": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "reveal_radius": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "export_explored": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "import_explored": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "_redraw_fog_texture": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "configure_fog": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "reveal_buildings": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "_player_side": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_cell_from_variant": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "reveal_around": {
+   "kind": "func",
+   "ext_files": 3,
+   "decl_files": 1
+  },
+  "_sim_reveal_radius": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_paint_sim_result": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "reveal_start": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "reveal_with_radius": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_paint_and_emit": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "apply_explored": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "reveal_cell": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "setup_minimap": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "update_minimap": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "patch_minimap_cells": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_mini_class_at": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "update_minimap_at": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_update_minimap_view": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_refresh_mini_markers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_update_big_map_hero_at": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "refresh_big_map_markers": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_marker_kind": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_footprint": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 2
+  },
+  "mark_rock_cell": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "unmark_rock_cell": {
+   "kind": "func",
+   "ext_files": 2,
+   "decl_files": 1
+  },
+  "clear_rock_cells": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "rock_masked": {
+   "kind": "func",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_reveal_radius": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "minimap": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 2
+  },
+  "mini_texture": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "mini_hero": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_image": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_hero": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_title": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_aspect": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "big_map_markers": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "mini_markers": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "_objects": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 5
+  },
+  "_tile": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_prop_heights": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_texture_loader": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_map_w": {
+   "kind": "var",
+   "ext_files": 1,
+   "decl_files": 3
+  },
+  "_map_h": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_mini_view_center": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_view_span": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_material": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_ready": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_tiles": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_terrain": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_classes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_words": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_bytes": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_color_words": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_edge_words": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_image": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_mini_base_texture": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_sim": {
+   "kind": "var",
+   "ext_files": 2,
+   "decl_files": 3
+  },
+  "_explored": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_reveal_all_debug": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fog_image": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_fog_texture": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_footprints": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_rock_mask_cells": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "cells_revealed": {
+   "kind": "signal",
+   "ext_files": 1,
+   "decl_files": 1
+  },
+  "WorldLogic": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 6
+  },
+  "REVEAL_RADIUS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "START_REVEAL_RADIUS": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MINIMAP_CLASS_INLAND": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MINIMAP_CLASS_SEA": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "MINIMAP_LOCAL_SPAN": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  }
+ },
+ "Assets/Scripts/Adventure/mini_map_markers.gd": {
+  "set_markers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "clear_markers": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_notification": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_draw": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_draw_unit": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "_draw_town": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_draw_building": {
+   "kind": "func",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "_items": {
+   "kind": "var",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "DRAW_ORDER": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "MONSTER_COLOR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "NPC_COLOR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "OUTLINE_COLOR": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HOUSE_WALL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "HOUSE_ROOF": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 1
+  },
+  "TOWN_FILL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  },
+  "TOWN_NEUTRAL": {
+   "kind": "const",
+   "ext_files": 0,
+   "decl_files": 2
+  }
+ }
+}

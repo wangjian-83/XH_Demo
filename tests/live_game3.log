@@ -1,0 +1,24 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 19-26-38.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 193648277
+HITCH[明显] f=4597 用时=1016.4ms(平时16.7) 调度=1004.1 物理=0.0 脚本=8.4 绘制=3.9 | 帧间:队列前=1002.72;帧间:队列后=1.34;天气运行时=0.20;天气闸=0.00 | 节点+106/-0 Control@root/Main/WorldHolder;ColorRect@Main/WorldHolder/World;Control@Main/WorldHolder/World;Node2D@WorldHolder/World/MapClip;ColorRect@World/MapClip/MapRoot;ColorRect@World/MapClip/MapRoot
+HITCH 事件 map.open_requested<-Main._on_map_open=990.98
+HITCH 前后几帧(第4597帧附近) f4594=16.68[平:调11.30/物0.03/脚0.06/绘5.30] f4595=16.71[平:调11.28/物0.02/脚0.04/绘5.37] f4596=16.64[平:调11.25/物0.04/脚0.07/绘5.28] f4597=1016.36[明显:调1004.06/物0.01/脚8.41/绘3.88]
+HITCH[抖动] f=4612 用时=33.2ms(平时16.7) 调度=7.4 物理=0.0 脚本=8.5 绘制=17.3 | 视图外其余=8.46;天气画面=0.02;世界逻辑拍=0.02;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=4719 用时=30.1ms(平时16.7) 调度=7.3 物理=0.0 脚本=21.8 绘制=1.0 | 视图外其余=21.79;世界逻辑拍=0.02;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH[抖动] f=4748 用时=33.1ms(平时16.7) 调度=7.0 物理=0.0 脚本=8.9 绘制=17.3 | 视图外其余=8.84;天气画面=0.02;世界逻辑拍=0.01;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=4798 用时=32.3ms(平时16.6) 调度=6.1 物理=0.0 脚本=8.7 绘制=17.5 | 视图外其余=8.64;世界逻辑拍=0.03;天气画面=0.03;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=4803 用时=33.1ms(平时16.6) 调度=7.1 物理=0.0 脚本=8.9 绘制=17.2 | 视图外其余=8.84;世界逻辑拍=0.02;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH[抖动] f=4811 用时=33.6ms(平时16.6) 调度=7.4 物理=0.0 脚本=8.8 绘制=17.4 | 视图外其余=8.76;世界逻辑拍=0.01;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH[抖动] f=4819 用时=30.0ms(平时16.6) 调度=3.8 物理=0.0 脚本=8.9 绘制=17.2 | 视图外其余=8.92;世界逻辑拍=0.01;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH[抖动] f=4841 用时=27.2ms(平时16.6) 调度=1.0 物理=0.0 脚本=9.0 绘制=17.1 | 视图外其余=8.98;世界逻辑拍=0.01;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH[明显] f=4842 用时=196.8ms(平时16.6) 调度=0.9 物理=0.0 脚本=195.2 绘制=0.7 | 视图外其余=195.14;天气画面=0.03;世界逻辑拍=0.02;天气闸=0.00 | 节点+0/-0 
+HITCH 前后几帧(第4842帧附近) f4839=11.56[平:调2.04/物0.01/脚8.29/绘1.22] f4840=22.82[平:调7.15/物0.01/脚15.11/绘0.55] f4841=27.16[抖动:调1.04/物0.01/脚8.99/绘17.12] f4842=196.78[明显:调0.86/物0.01/脚195.19/绘0.72]
+HITCH[尖峰] f=4847 用时=106.8ms(平时16.6) 调度=0.1 物理=0.0 脚本=105.6 绘制=1.0 | 视图外其余=105.60;世界逻辑拍=0.04;天气闸=0.00;池清扫拍=0.00 | 节点+816/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;Panel@root/Kernel/@Control@46;TextureRect@Kernel/@Control@46/Badge
+HITCH[抖动] f=4881 用时=35.6ms(平时16.6) 调度=0.1 物理=0.0 脚本=33.0 绘制=2.5 | 视图外其余=32.84;镜头与流式=0.09;鸟=0.03;时钟拍=0.02 | 节点+720/-240 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@57;TextureRect@MapRoot/Objects/@Control@57;TextureRect@MapRoot/Objects/@Control@57;Panel@MapRoot/Objects/@Control@57;TextureRect@Objects/@Control@57/Badge
+HITCH[尖峰] f=5278 用时=81.4ms(平时16.7) 调度=80.0 物理=0.0 脚本=0.2 绘制=1.1 | 天气画面=0.04;镜头与流式=0.03;台风画面=0.03;鸟=0.02 | 节点+0/-0 
+PERF 统计 帧=5279 平时=16.67ms 窗口最差=81.36ms 尖峰=4 抖动=9 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 19-26-38.csv

@@ -1,0 +1,13 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE hero_move boot
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 1485394457
+PROBE start=(64, 10)
+PROBE line (8, 0) -> (-1, -1)
+PROBE line (8, 8) -> (72, 18)
+PROBE line (0, -8) -> (64, 2)
+  PASS B屏幕匀速 | expect=600 (8, 8):600px/s(438~799) (0, -8):600px/s(596~608)
+RESULT: 1 passed, 0 failed

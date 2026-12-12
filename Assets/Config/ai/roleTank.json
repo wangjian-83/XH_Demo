@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "battle",
+  "id": "roleTank",
+  "name": "英雄·坦克",
+  "desc": "坦克通用战斗策略：有敌人就出手；承伤由数值与站位负责（嘲讽/减伤规则未进棋战，先不编造）。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "attackBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condEnemy",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "enemyCount",
+                "value": 0
+              }
+            },
+            {
+              "id": "leafAttack",
+              "type": "action",
+              "props": {
+                "action": "cast",
+                "tag": "attack"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWait",
+          "type": "action",
+          "props": {
+            "action": "wait"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "attackBranch": [
+        340,
+        80
+      ],
+      "condEnemy": [
+        620,
+        80
+      ],
+      "leafAttack": [
+        900,
+        80
+      ],
+      "leafWait": [
+        340,
+        260
+      ]
+    }
+  }
+}

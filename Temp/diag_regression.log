@@ -1,0 +1,57 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+DIAG heroes rows=9
+DIAG heroes_with_tag=0
+DIAG hero0 name=剑客 tag=<null> sprite=art/units/swordsmanMale.webp portrait_size=0
+DIAG scenes rows=5
+DIAG worldEvents config_keys=9 disaster_pool=["quake", "volcano", "typhoon"] random_disasterPool=["quake", "typhoon"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] InstallUIScenes (res://Assets/Scripts/Adventure/WorldHudBridge.gd:449)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] Run (res://Temp/DiagRegressionProbe.gd:48)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 1949659023
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,506)
+GROUP_OBJ prop watchtower group=grp_test_npc (121,297)
+GROUP_OBJ prop inn group=grp_test_npc (128,296)
+GROUP_OBJ prop cottage group=grp_test_npc (116,305)
+GROUP_OBJ prop paifang group=grp_test_npc (128,297)
+GROUP_OBJ npc npcDaoren group=grp_test_npc (117,297)
+GROUP_OBJ npc npcXingjiao group=grp_test_npc (123,297)
+GROUP_OBJ npc npcHuxiaocui group=grp_test_npc (118,306)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npcAiWife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npcAiRogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npcAiVendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npcMedicineMerchant group=grp_ai_test3 (138,296)
+GROUP_OBJ npc npcHerbMaster group=grp_ai_test3 (139,301)
+GROUP_OBJ npc npcScholar group=grp_ai_test3 (143,308)
+INTERACT_DATA buildings=2026-12-08T06:10:17 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+DIAG objectstream cells=242 nonempty=242
+DIAG specs cells=4361
+DIAG monster scheduler=true alive=9
+DIAG typhoon before=-1 after=-1
+DIAG done
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 11 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

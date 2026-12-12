@@ -1,0 +1,10 @@
+{
+  "version": "probe-0.0.1",
+  "files": [
+    {
+      "path": "data/hotfix_probe.json",
+      "size": 117,
+      "sha256": "f5dd223017d9c0269cfb3d9db74f0df080d85eebeffafa186839d62990db8099"
+    }
+  ]
+}

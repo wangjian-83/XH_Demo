@@ -1,0 +1,8 @@
+PASS server_ready
+PASS wechat_login_ok
+PASS wechat_login_has_token
+PASS wechat_invalid_code
+PASS wechat_platform_error
+PASS identity_written_as_wechat
+
+==== wechat_login: PASS 6 / FAIL 0 ====

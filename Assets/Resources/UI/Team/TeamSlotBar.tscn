@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Team/TeamSlotCell.tscn" id="1_cell"]
+
+[node name="TeamSlotBar" type="Control"]
+custom_minimum_size = Vector2(76, 196)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="Slot1" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "1"
+
+[node name="Slot6" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "6"
+
+[node name="Slot2" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "2"
+
+[node name="Slot7" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "7"
+
+[node name="Slot3" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "3"
+
+[node name="Slot8" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "8"
+
+[node name="Slot4" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "4"
+
+[node name="Slot9" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "9"
+
+[node name="Slot5" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "5"
+
+[node name="Slot10" parent="Grid" instance=ExtResource("1_cell")]
+layout_mode = 2
+text = "0"

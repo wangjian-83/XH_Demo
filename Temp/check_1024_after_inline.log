@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SNAPSHOT CHECK 1024x1024 seed=11 ...
+  PASS 1024x1024 seed=11（wall 基线 26777ms → 改后 13766ms）
+
+SNAPSHOT RESULT: 1 passed, 0 failed

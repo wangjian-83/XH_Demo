@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "tag": "synth_greater_healing",
+    "name": "强效治疗药水",
+    "door": "synth",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "synth_greater_healing": 1
+    },
+    "materials": {
+      "potion_healing": 2,
+      "mat_arcane_dust": 1
+    },
+    "blueprint": "bp_synth_greater_healing",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "tag": "synth_greater_mana",
+    "name": "强效法力药水",
+    "door": "synth",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "synth_greater_mana": 1
+    },
+    "materials": {
+      "potion_greater_mana": 2,
+      "mat_arcane_dust": 1
+    },
+    "blueprint": "bp_synth_greater_mana",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "tag": "synth_royal_ruby",
+    "name": "皇家红宝石",
+    "door": "synth",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "mat_royal_ruby": 1
+    },
+    "materials": {
+      "mat_veiled_crystal": 3,
+      "mat_arcane_dust": 2
+    },
+    "blueprint": "bp_synth_royal_ruby",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "tag": "synth_heart_flame",
+    "name": "合成心法·烈焰",
+    "door": "synth",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "heart_flame_1": 1
+    },
+    "materials": {
+      "mat_royal_ruby": 1,
+      "mat_arcane_dust": 5
+    },
+    "blueprint": "bp_synth_heart_flame",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "tag": "synth_artifact_orb",
+    "name": "合成法器·聚灵珠",
+    "door": "synth",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "artifact_orb_1": 1
+    },
+    "materials": {
+      "mat_royal_ruby": 1,
+      "mat_veiled_crystal": 2
+    },
+    "blueprint": "bp_synth_artifact_orb",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  }
+]

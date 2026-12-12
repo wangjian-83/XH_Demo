@@ -1,0 +1,34 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE window_search start
+  PASS 开阔地找到路径 | steps=6
+  PASS 起终点正确 | start=(10, 10) end=(15, 10)
+  PASS 路径不越窗 | window=[P: (0, 0), S: (21, 21)]
+  PASS 目标就是点击格 | target=(15, 10)
+  PASS 墙边落在最近可达列 | target=(11, 8)
+  PASS 目标比英雄更接近点击点 | target=(11, 8) hero=(10, 10) click=(15, 10)
+  PASS 目标可走 | (11, 8)
+  PASS 路径终点是新目标 | end=(11, 8)
+  PASS 回退路径不越窗 | window=[P: (0, 0), S: (21, 21)]
+  PASS 红格落在旁边 | target=(14, 9) ring=1
+  PASS 红格目标比英雄更接近点击点 | target=(14, 9)
+  PASS 红格路径终点正确 | end=(14, 9)
+  PASS 围死目标落在圈外 | target=(13, 9)
+  PASS 圈外目标比英雄更接近点击点 | target=(13, 9)
+  PASS 围死目标路径终点正确 | end=(13, 9)
+  PASS 墙外有路也不出去 | target=(17, 13)
+  PASS 搜索格全在窗口内 | window=[P: (5, 5), S: (21, 21)]
+  PASS 路径全在窗口内 | steps=3
+  PASS 点击格仍不可达 | target=(17, 13)
+  PASS 确实分成多片 | slices=7
+  PASS 切片结果与一次跑完一致 | one=31 sliced=31
+  PASS 门缝路径到达 | [(1, 1), (2, 1), (2, 2), (3, 3), (4, 3), (4, 4)]
+  PASS 门缝斜边被使用 | [(1, 1), (2, 1), (2, 2), (3, 3), (4, 3), (4, 4)]
+  PERF 41x41 total=21.1ms slices=6 max_slice=3.55ms expanded=1680 visited=1680
+  PASS 最坏档跑完 | { "done": true, "expanded": 1680, "visited": 1680, "has_goal": false, "target": (29, 19), "path_len": 10, "fallback": true }
+  PASS 确实展开满窗口 | expanded=1680
+  PASS 单次切片不超过 8ms | max=3.55ms
+  PASS 最坏档也不越窗 | window=[P: (0, 0), S: (41, 41)]
+RESULT: 27 passed, 0 failed

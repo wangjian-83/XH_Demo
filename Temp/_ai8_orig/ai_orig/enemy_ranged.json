@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "battle",
+  "id": "enemy_ranged",
+  "name": "远程消耗",
+  "desc": "远程敌人：开局优先冰霜技能，冷却中则退回普通攻击。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "opening",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "after_start",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "round",
+                "value": 0
+              }
+            },
+            {
+              "id": "ice_once",
+              "type": "repeat",
+              "props": {
+                "times": 1
+              },
+              "children": [
+                {
+                  "id": "cast_ice",
+                  "type": "action",
+                  "props": {
+                    "action": "cast",
+                    "tag": "ice"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallback_shot",
+          "type": "action",
+          "props": {
+            "action": "cast",
+            "tag": "attack"
+          }
+        }
+      ]
+    }
+  }
+}

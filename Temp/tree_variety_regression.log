@@ -1,0 +1,277 @@
+=== _herb_gather_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS  资源名：草药
+  PASS  奖励：出的是采药表配置的宁神花（mat_peacebloom）
+  PASS  奖励：数量按采药表 1~3 随机
+  PASS  采集：资源点被采集 provider 认领
+  PASS  采集：来源识别为 herb
+  PASS  渲染：草药图标 lotus-flower
+  PASS  奖励：不同采药资源 ID 出不同配置产出
+RESULT: 7 passed, 0 failed
+=== _gather_world_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_gather_world_probe.gd:23)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 418943140
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (459,509)
+GROUP_OBJ prop watchtower group=grp_test_npc (117,305)
+GROUP_OBJ prop inn group=grp_test_npc (126,296)
+GROUP_OBJ prop cottage group=grp_test_npc (116,308)
+GROUP_OBJ prop paifang group=grp_test_npc (120,300)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (118,307)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (127,297)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (118,306)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (137,302)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (146,307)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (142,307)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE 世界里能找到可采的树/石 PASS
+PROBE 目标旁边有可站格 PASS
+PROBE E 受理采集 PASS
+PROBE 采集读条正在跑 PASS
+PROBE 读条结束后物件被采集掉（5921 → 5920） PASS
+PROBE 读条已结束 PASS
+PROBE gather_world done pass=6 fail=0
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _gather_cancel_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_gather_cancel_probe.gd:27)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 1022148124
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (458,510)
+GROUP_OBJ prop watchtower group=grp_test_npc (122,305)
+GROUP_OBJ prop inn group=grp_test_npc (118,296)
+GROUP_OBJ prop cottage group=grp_test_npc (122,308)
+GROUP_OBJ prop paifang group=grp_test_npc (118,300)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (123,302)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (119,297)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (118,304)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (134,302)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (135,305)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (136,301)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+GC click_move: running_before=true running_after=false cancelled=1 done=0 moved=true
+GC direct_move: running_before=true running_after=true cancelled=0 done=0 direct_walking=false
+GC idle_complete: done=1 cancelled=0 running=false
+GC move_allowed: moving=false hero=(969, 44)
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _enemy_gather_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_enemy_gather_probe.gd:19)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 1951793703
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (460,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,511)
+GROUP_OBJ prop watchtower group=grp_test_npc (128,306)
+GROUP_OBJ prop inn group=grp_test_npc (119,307)
+GROUP_OBJ prop cottage group=grp_test_npc (124,306)
+GROUP_OBJ prop paifang group=grp_test_npc (116,303)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (124,301)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (116,308)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (123,302)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (138,305)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (144,307)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (142,304)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE 找到精英 PASS
+PROBE 精英旁有可放测试资源的空格 PASS
+PROBE 测试资源进入世界仓库 PASS
+PROBE 怪物桥提供精英工作点查询 PASS
+PROBE 怪物桥提供敌方资源消耗入口 PASS
+PROBE 工作点位于资源旁 PASS
+PROBE 敌方执行模仿采集 PASS
+PROBE 资源从共享世界消失 PASS
+PROBE 玩家背包不获得资源 PASS
+RESULT: 9 passed, 0 failed
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 11 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _npc_group_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 组库读出 2 组 PASS
+PROBE 组库首个带成员的组：grp_test_npc PASS
+PROBE NPC 表读出 9 行 PASS
+PROBE NPC 行带对话 id PASS
+PROBE 空组 → 盒子 2×2 PASS
+PROBE 1 NPC → 盒子 2×2 PASS
+PROBE 1 怪 → 盒子 2×2 PASS
+PROBE 4 NPC → 盒子 3×3 PASS
+PROBE 9 NPC → 盒子 4×4 PASS
+PROBE 1 建筑(估 4 格)+1 NPC → 盒子 3×3 PASS
+PROBE 5 建筑（估 4 格）→ 盒子 6×6 PASS
+PROBE 建筑带附加NPC多占一格（5×(1+3+1) → 盒子 7×7） PASS
+GROUP_OBJ prop watchtower group=grp_test_npc (124,298)
+GROUP_OBJ prop inn group=grp_test_npc (118,303)
+GROUP_OBJ prop cottage group=grp_test_npc (122,307)
+GROUP_OBJ prop paifang group=grp_test_npc (126,304)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (125,299)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (117,304)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (117,308)
+GROUP_OBJ monster  group=grp_probe_monster (202,202)
+PROBE 组库全量参与时地图可生成 PASS
+PROBE 组物件 8 件 PASS
+PROBE 组实例 1 个（组库全量各落 1 处） PASS
+PROBE 每个实例成员齐全（7 件/组，一件不少） PASS
+PROBE 成员全部落在自动盒内（尺寸按成员算：13×13） PASS
+PROBE NPC 物件都能回 NPC 表（立绘/对话齐全） PASS
+PROBE 组元素都落在合法地格（0 个坏格） PASS
+PROBE 组元素写死的 AI/对话抄到物件上（0 个没抄到） PASS
+PROBE 组内怪物已刷出 PASS
+PROBE 组怪类型 = monster PASS
+PROBE 组怪 enemy_id 写对 PASS
+PROBE 组怪等级写对（3） PASS
+PROBE 组怪按局部坐标落位（200+1, 200+1） PASS
+PROBE 交互服务认得 npc 类型 PASS
+PROBE NPC 所在格可点击命中 PASS
+PROBE 相邻一格可触发 NPC 交互 PASS
+PROBE NPC 交互只抛一次事件 PASS
+PROBE 事件名是 npc.talk_requested PASS
+PROBE payload 带对话 id npc_1 PASS
+PROBE payload 带 npc_id PASS
+PROBE AI 走 NPC 表、任务走写死的测试绑定（表里没有 quest） PASS
+PROBE E 键可交互相邻 NPC（没配交互点也认） PASS
+PROBE 表里没有的 NPC 只发提示不崩 PASS
+PROBE 带对话覆盖的 NPC 可交互 PASS
+PROBE 物件对话覆盖优先于 NPC 表行（npc_2） PASS
+PROBE 物件 AI/任务覆盖随事件带出去（组元素写死的值） PASS
+ENTER_ROOM id=prop_1 variant=watchtower hero_cell=(12, 11)
+PROBE 带房间定义的建筑可交互 PASS
+PROBE 物件房间覆盖 → 直接抛进房间事件（scene） PASS
+ENTER_ROOM id=prop_2 variant=watchtower hero_cell=(15, 14)
+PROBE 没带房间覆盖的建筑读建筑数据（没配就只提示） PASS
+PROBE 空对象成员也估占地（1建筑估4格+1NPC → 盒子3×3） PASS
+PROBE 空对象成员的组可整组落位 PASS
+PROBE 空对象成员一件不少（落了 2 件） PASS
+PROBE 任意建筑落成了具体景物（shrubs） PASS
+PROBE 任意NPC落成了表里的人（npc_huxiaocui，立绘齐全） PASS
+PROBE 随机成员也带组标记 PASS
+PROBE 带附加NPC的组可整组落位 PASS
+PROBE 建筑与附加NPC都落了 PASS
+PROBE 独立NPC行照常落 PASS
+PROBE 附加NPC紧贴建筑脚印（任一脚印格切比雪夫距离 ≤ 1） PASS
+PROBE 建筑没定义房间 → 物件不带 scene_id（读建筑数据） PASS
+PROBE 附加NPC定位撑盒（≥7，实测 8） PASS
+PROBE 带定位附加NPC的组可整组落位 PASS
+PROBE 建筑与定位附加NPC都落了 PASS
+PROBE 附加NPC按组框内固定位置刷（组点+局部(6,0)） PASS
+PROBE NPC 行附加的 AI/事件抄到物件上（覆盖角色数据） PASS
+PROBE 没附加 AI/事件的 NPC 物件不带覆盖键 PASS
+PROBE 带房间定义的组可整组落位 PASS
+PROBE 建筑行房间抄到物件上（覆盖建筑数据） PASS
+PROBE 附加固定位与建筑脚印冲突时组仍落位 PASS
+PROBE 建筑没定义房间就不带键（冲突组实例） PASS
+PROBE 冲突时附加NPC降级贴建筑（不落在脚印上） PASS
+PROBE 带奖励覆盖的宝箱可交互 PASS
+PROBE params.rewards 直接发奖（物品×3 + 金币10） PASS
+PROBE 有奖励覆盖时不读宝箱表掉落 PASS
+PROBE 开箱后物件移除 PASS
+PROBE 没带奖励的宝箱可交互 PASS
+PROBE 没带奖励 → 走宝箱表掉落（battle_common ×2） PASS
+PROBE 固定位置组按 X/Y 落位（12,10） PASS
+PROBE 固定组成员齐全（2 件） PASS
+PROBE 成员全部落在指定盒内（3×3 @ 12,10） PASS
+PROBE 固定组+局部坐标：建筑精确落在组点（12,10） PASS
+PROBE 固定组+局部坐标：NPC 精确落在组点+(1,1) PASS
+PROBE 盒内的水被抹成草地 PASS
+PROBE 盒内随机物件被清场移除、盒外不受影响 PASS
+PROBE 被移除物件的占用/预约引用已释放（无悬挂 id） PASS
+PROBE 整盒进占用/预约：后续随机物件避让 PASS
+PROBE 局部定位成员撑大盒子（NPC@(5,3) → 6×6） PASS
+PROBE 建筑@(2,2)（估 1 格）→ 盒子 3×3 PASS
+PROBE 局部定位建筑按整块画格撑盒（瞭望塔@(4,6) → 盒 ≥ 11，实测 11） PASS
+PROBE 局部定位组可整组落位 PASS
+PROBE 局部定位成员按相对坐标刚性落位（道人-塔 = (-4,-6)，实测 (-4, -6)） PASS
+PROBE 建筑带局部坐标时附加NPC仍贴建筑脚印 PASS
+PROBE 局部坐标冲突宽容降级：组仍落齐（2 件） PASS
+PROBE 降级成员不与定位成员重格 PASS
+PROBE npc_group done pass=86 fail=0

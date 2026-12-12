@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "codeWindows": [
+    {
+      "id": 2,
+      "title": "pub10 - 抖音开发者工具 [管理员]",
+      "focused": false,
+      "project": {
+        "uri": {
+          "$mid": 1,
+          "fsPath": "e:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\pub10",
+          "external": "",
+          "path": "e:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\pub10",
+          "scheme": "file"
+        },
+        "name": "循环",
+        "projectType": "microgame",
+        "uiState": {
+          "workbench": {
+            "width": 1280,
+            "height": 800
+          },
+          "workbench-lite": {
+            "width": 412,
+            "height": 800
+          }
+        },
+        "isAppPlugin": false,
+        "workbenchMode": "workbench",
+        "trusted": true,
+        "session": "71635aba-daa9-4124-a91e-83c225c4044a",
+        "startTime": 1795333510435,
+        "appDistPath": "C:\\Users\\Admin\\AppData\\Roaming\\@byted\\vela\\public\\93e352e87dfda6c9dbc780dd6307f5767c766a59\\app-dist"
+      }
+    },
+    {
+      "id": 4,
+      "title": "抖音开发者工具",
+      "focused": true,
+      "project": {
+        "uri": {
+          "$mid": 1,
+          "fsPath": "e:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\pub_plus",
+          "external": "",
+          "path": "e:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\pub_plus",
+          "scheme": "file"
+        },
+        "name": "循环",
+        "projectType": "microgame",
+        "uiState": {
+          "workbench": {
+            "width": 1280,
+            "height": 800
+          },
+          "workbench-lite": {
+            "width": 412,
+            "height": 800
+          }
+        },
+        "isAppPlugin": false,
+        "trusted": true,
+        "session": "682cb08b-3408-4d86-b240-7e7cba3b525e",
+        "startTime": 1795334686729,
+        "appDistPath": "C:\\Users\\Admin\\AppData\\Roaming\\@byted\\vela\\public\\7665df562131beb2d6f73f4692abb0623599f488\\app-dist",
+        "workbenchMode": "workbench"
+      }
+    }
+  ]
+}

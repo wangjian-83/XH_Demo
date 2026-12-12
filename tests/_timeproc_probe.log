@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE floor_ref max_fps=0
+PROBE spin_us=0 wall_avg=6898 wall_max=6915 proc_avg=359 proc_max=359 phys_avg=207 fps_mon=133.0
+PROBE spin_us=1000 wall_avg=6899 wall_max=6983 proc_avg=1831 proc_max=1936 phys_avg=28 fps_mon=144.2
+PROBE spin_us=3000 wall_avg=6898 wall_max=7245 proc_avg=3340 proc_max=3851 phys_avg=14 fps_mon=145.0
+PROBE done

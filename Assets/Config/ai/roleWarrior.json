@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "battle",
+  "id": "roleWarrior",
+  "name": "英雄·战士",
+  "desc": "战士通用战斗策略：优先用 attack 标签技能打敌人；没有可用技能就等待。角色特定 ai 字段可整张覆盖。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "attackBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condEnemy",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "enemyCount",
+                "value": 0
+              }
+            },
+            {
+              "id": "leafAttack",
+              "type": "action",
+              "props": {
+                "action": "cast",
+                "tag": "attack"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWait",
+          "type": "action",
+          "props": {
+            "action": "wait"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "attackBranch": [
+        340,
+        80
+      ],
+      "condEnemy": [
+        620,
+        80
+      ],
+      "leafAttack": [
+        900,
+        80
+      ],
+      "leafWait": [
+        340,
+        260
+      ]
+    }
+  }
+}

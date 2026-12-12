@@ -1,0 +1,697 @@
+@tool
+extends VBoxContainer
+
+## 情绪调参面板：读取/编辑 emotions.json，内置「事件回放」模拟曲线（不依赖游戏运行时）。
+## 数据字段全部按 JSON 键自动生成（遍历键，不写死情绪名/性格名/事件名）。
+## 模拟直接驱动纯计算层 emotion_model.gd：选事件+性格 → 注入 → tick 衰减 →
+## 各通道折线 + 阈值虚线 + 当前情绪名；调阈值/冲量/衰减立刻能看到曲线变化。
+## 只在编辑器内工作，游戏运行时不会加载这里。
+
+const EmotionModel := preload("res://Assets/Scripts/AI/emotion_model.gd")
+const DEFAULT_DATA_PATH := "res://Assets/Config/data/emotions.json"
+## 保存写回前的备份后缀（首次保存做快照，之后不覆盖，保住最初原样）。
+const BACKUP_SUFFIX := ".bak_emotionpanel_2026-11-14"
+## 模拟用 actor key：面板只有一块情绪板。
+const ACTOR_KEY := "panel_probe"
+## 曲线最多保留的点数，超出从头丢弃。
+const HISTORY_CAP := 400
+## 通道颜色按 emotions 数组顺序循环取用（数据驱动，颜色只做区分）。
+const CHANNEL_COLORS: Array[Color] = [
+	Color(0.92, 0.38, 0.34), Color(0.36, 0.62, 0.95), Color(0.42, 0.80, 0.45),
+	Color(0.95, 0.78, 0.32), Color(0.78, 0.50, 0.92), Color(0.36, 0.82, 0.80),
+	Color(0.94, 0.55, 0.72), Color(0.70, 0.70, 0.72),
+]
+## 已知顶层键的中文说明；没写进这里的键原样显示（键名来自数据，不算写死）。
+const KEY_LABELS := {
+	"emotions": "情绪通道",
+	"decay_per_minute": "每分钟衰减",
+	"thresholds": "阈值",
+	"events": "事件冲量",
+	"personalities": "性格系数",
+	"reunion_days": "重逢天数（游戏天）",
+}
+
+## 数据文件路径：探针/调试可指向临时副本，默认真实 emotions.json。
+var data_path := DEFAULT_DATA_PATH
+
+## 规则字典：模型与本面板共享同一份引用（见 _attach_model），字段编辑原地生效。
+var _rules: Dictionary = {}
+var _model = null
+var _channel_names: Array = []
+## 通道名 -> 历史值数组（与 CurveView 共享引用）。
+var _history: Dictionary = {}
+var _personality := ""
+
+var _status: Label = null
+var _current_label: Label = null
+var _event_picker: OptionButton = null
+var _personality_picker: OptionButton = null
+var _speed_spin: SpinBox = null
+var _curve: CurveView = null
+var _legend: HBoxContainer = null
+var _fields_box: VBoxContainer = null
+## 字段控件按桶登记，探针经它们走「真实 SpinBox 编辑链路」改值。
+var _scalar_spins: Dictionary = {}
+var _threshold_spins: Dictionary = {}
+var _event_rows: Dictionary = {}
+var _event_spins: Dictionary = {}
+var _personality_rows: Dictionary = {}
+var _personality_spins: Dictionary = {}
+
+
+func _ready() -> void:
+	custom_minimum_size = Vector2(430, 430)
+	_build_ui()
+	debug_load()
+
+
+func _process(delta: float) -> void:
+	# 编辑器内每帧推进模拟：倍速 0 = 暂停（探针会关掉 process 手动 tick）。
+	if _speed_spin == null:
+		return
+	_tick_simulation(delta * _speed_spin.value)
+
+
+# ------------------------------------------------------------------ UI
+
+func _build_ui() -> void:
+	var head := Label.new()
+	# 标题带版本标记：还显示旧标题就说明停靠面板还在跑旧脚本，需要重载一次。
+	head.text = "情绪调参（emotions.json · 曲线回放 v1）"
+	head.add_theme_font_size_override("font_size", 16)
+	add_child(head)
+
+	var toolbar := HFlowContainer.new()
+	toolbar.add_theme_constant_override("h_separation", 6)
+	toolbar.add_theme_constant_override("v_separation", 4)
+	add_child(toolbar)
+	toolbar.add_child(_make_button("加载", _on_reload))
+	toolbar.add_child(_make_button("保存", _on_save))
+	toolbar.add_child(_make_button("重置模拟", _on_reset_pressed))
+	_status = Label.new()
+	_status.text = "未加载"
+	_status.custom_minimum_size = Vector2(0, 22)
+	add_child(_status)
+
+	# ---- 模拟回放区
+	var sim_bar := HFlowContainer.new()
+	sim_bar.add_theme_constant_override("h_separation", 6)
+	sim_bar.add_theme_constant_override("v_separation", 4)
+	add_child(sim_bar)
+	sim_bar.add_child(_make_plain_label("事件"))
+	_event_picker = OptionButton.new()
+	_event_picker.custom_minimum_size = Vector2(110, 0)
+	sim_bar.add_child(_event_picker)
+	sim_bar.add_child(_make_plain_label("性格"))
+	_personality_picker = OptionButton.new()
+	_personality_picker.custom_minimum_size = Vector2(100, 0)
+	_personality_picker.item_selected.connect(_on_personality_selected)
+	sim_bar.add_child(_personality_picker)
+	sim_bar.add_child(_make_button("注入", _on_inject_pressed))
+	sim_bar.add_child(_make_plain_label("倍速"))
+	_speed_spin = SpinBox.new()
+	_speed_spin.min_value = 0.0
+	_speed_spin.max_value = 1000.0
+	_speed_spin.step = 1.0
+	_speed_spin.value = 60.0
+	_speed_spin.custom_minimum_size = Vector2(70, 0)
+	_speed_spin.tooltip_text = "0 = 暂停；60 = 现实 1 秒 ≈ 游戏 1 分钟"
+	sim_bar.add_child(_speed_spin)
+
+	_current_label = Label.new()
+	_current_label.text = "当前情绪：—"
+	add_child(_current_label)
+
+	_legend = HBoxContainer.new()
+	_legend.add_theme_constant_override("h_separation", 8)
+	add_child(_legend)
+
+	_curve = CurveView.new()
+	_curve.custom_minimum_size = Vector2(430, 200)
+	_curve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_curve.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	add_child(_curve)
+
+	# ---- 数据字段区（可滚动，字段按 JSON 键自动生成）
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(0, 240)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+	_fields_box = VBoxContainer.new()
+	_fields_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_fields_box.add_theme_constant_override("separation", 4)
+	scroll.add_child(_fields_box)
+
+
+func _on_reload() -> void:
+	debug_load()
+
+
+func _on_save() -> void:
+	debug_save()
+
+
+func _on_reset_pressed() -> void:
+	debug_reset()
+	_set_status("模拟已重置（规则改动保留）")
+
+
+func _on_inject_pressed() -> void:
+	if _model == null:
+		_set_status("数据未加载，先点「加载」")
+		return
+	if _event_picker == null or _event_picker.selected < 0:
+		_set_status("没有可选事件（events 为空）")
+		return
+	var event_id := _event_picker.get_item_text(_event_picker.selected)
+	_apply_event(event_id)
+	_set_status("已注入事件 %s（性格 %s）" % [event_id, _personality])
+
+
+func _on_personality_selected(index: int) -> void:
+	if _personality_picker != null:
+		_personality = _personality_picker.get_item_text(index)
+
+
+# ------------------------------------------------------------------ 数据加载 / 保存
+
+func debug_load() -> bool:
+	var path := _normalize_path(data_path)
+	if not FileAccess.file_exists(path):
+		_set_status("找不到数据文件：" + path)
+		return false
+	var text := FileAccess.get_file_as_string(path)
+	# JSON.parse_string 会把所有数字读成 float（4.5 实测），保存时整数字段（阈值/冲量/
+	# reunion_days）会漂成 60.0 的写法，把整份文件的数字格式全改了。str_to_var 用 Godot
+	# 变量文本解析同一份数据：整数落成 int、小数落成 float，保存写回不漂型。
+	# JSON 数据是变量文本的子集（数字/字符串/布尔/null/数组/字典），能解就用它；
+	# 解不动（比如带 \uXXXX 转义）再退回 JSON.parse_string。
+	var typed: Variant = str_to_var(text)
+	if typed is Dictionary:
+		_load_rules(typed as Dictionary)
+		return true
+	var parsed: Variant = JSON.parse_string(text)
+	if not (parsed is Dictionary):
+		_set_status("JSON 解析失败（不是字典）：" + path)
+		return false
+	_load_rules(parsed as Dictionary)
+	return true
+
+
+## 手动塞数据：不经过磁盘，探针/调试用。
+func debug_load_dict(rules: Dictionary) -> bool:
+	_load_rules(rules)
+	return true
+
+
+func debug_save() -> bool:
+	if _rules.is_empty():
+		_set_status("没有可保存的数据，先点「加载」")
+		return false
+	var path := _normalize_path(data_path)
+	var backup_path := path + BACKUP_SUFFIX
+	# 首次保存做快照；之后不覆盖备份，保住最初原样。
+	if not FileAccess.file_exists(backup_path):
+		var backup := FileAccess.open(backup_path, FileAccess.WRITE)
+		if backup == null:
+			_set_status("备份写入失败：%s（错误码 %d）" % [backup_path, FileAccess.get_open_error()])
+			return false
+		backup.store_string(FileAccess.get_file_as_string(path))
+		backup.close()
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		_set_status("无法写入文件：%s（错误码 %d）" % [path, FileAccess.get_open_error()])
+		return false
+	file.store_string(JSON.stringify(_rules, "  ", false) + "\n")
+	file.close()
+	_set_status("已保存 %s（备份 %s）" % [path, BACKUP_SUFFIX])
+	return true
+
+
+func _load_rules(rules: Dictionary) -> void:
+	_rules = rules.duplicate(true)
+	_channel_names.clear()
+	var emotions: Variant = _rules.get("emotions", [])
+	if emotions is Array:
+		for entry in emotions:
+			_channel_names.append(str(entry))
+	_attach_model()
+	_rebuild_all()
+	_set_status(_load_status_text())
+
+
+func _attach_model() -> void:
+	# 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。
+	# 面板是调参前端，把规则字典按引用塞给纯计算层（对私有成员的一次性写入，仅此一处）；
+	# 之后字段编辑原地改 _rules，模型下一拍 / 下一次注入 / 下一次 current() 立刻看到新值。
+	_model = EmotionModel.new()
+	_model._rules = _rules
+	_history.clear()
+
+
+func _load_status_text() -> String:
+	var field_count := _scalar_spins.size() + _threshold_spins.size() \
+		+ _count_nested(_event_spins) + _count_nested(_personality_spins)
+	return "已加载 %s（%d 通道 / %d 事件 / %d 性格 / %d 个可调字段）" % [
+		data_path, _channel_names.size(), _dict_of(_rules, "events").size(),
+		_dict_of(_rules, "personalities").size(), field_count,
+	]
+
+
+# ------------------------------------------------------------------ 模拟回放
+
+func _tick_simulation(delta_seconds: float) -> void:
+	if _model == null or delta_seconds <= 0.0:
+		return
+	_model.tick(delta_seconds)
+	_record_snapshot()
+
+
+func _apply_event(event_id: String) -> void:
+	_model.apply_event(ACTOR_KEY, event_id, _model.personality_coeffs(_personality))
+	_record_snapshot()
+
+
+func _record_snapshot() -> void:
+	if _model == null:
+		return
+	var board: Dictionary = _model.values(ACTOR_KEY)
+	for channel in _channel_names:
+		if not _history.has(channel):
+			_history[channel] = []
+		var series: Array = _history[channel]
+		series.append(float(board.get(channel, 0.0)))
+		while series.size() > HISTORY_CAP:
+			series.pop_front()
+	_update_current_label()
+	if _curve != null:
+		_curve.queue_redraw()
+
+
+func _update_current_label() -> void:
+	if _current_label == null:
+		return
+	if _model == null:
+		_current_label.text = "当前情绪：—"
+		return
+	_current_label.text = "当前情绪：" + _model.current(ACTOR_KEY)
+
+
+func _rebuild_all() -> void:
+	_history.clear()
+	_fill_pickers()
+	_rebuild_legend()
+	_build_fields()
+	_update_current_label()
+	if _curve == null:
+		return
+	_curve.channels = _channel_names.duplicate()
+	_curve.colors = _channel_colors()
+	_curve.history = _history
+	var thresholds_ref: Variant = _rules.get("thresholds", {})
+	_curve.thresholds = thresholds_ref if thresholds_ref is Dictionary else {}
+	_curve.queue_redraw()
+
+
+func _fill_pickers() -> void:
+	var prior_event := _selected_text(_event_picker)
+	var prior_personality := _selected_text(_personality_picker)
+	_event_picker.clear()
+	var events: Dictionary = _dict_of(_rules, "events")
+	for event_id in events.keys():
+		_event_picker.add_item(str(event_id))
+	_pick_selection(_event_picker, prior_event, "")
+	_personality_picker.clear()
+	var personalities: Dictionary = _dict_of(_rules, "personalities")
+	for personality in personalities.keys():
+		_personality_picker.add_item(str(personality))
+	_pick_selection(_personality_picker, prior_personality, "default")
+	_personality = _selected_text(_personality_picker)
+
+
+func _rebuild_legend() -> void:
+	_clear_children(_legend)
+	var colors := _channel_colors()
+	if _channel_names.is_empty():
+		var hint := Label.new()
+		hint.text = "（无通道）"
+		_legend.add_child(hint)
+		return
+	for channel in _channel_names:
+		var swatch := ColorRect.new()
+		swatch.color = colors[str(channel)]
+		swatch.custom_minimum_size = Vector2(12, 12)
+		_legend.add_child(swatch)
+		var label := Label.new()
+		label.text = str(channel)
+		_legend.add_child(label)
+
+
+# ------------------------------------------------------------------ 字段生成（按 JSON 键自动生成）
+
+func _build_fields() -> void:
+	_clear_children(_fields_box)
+	_scalar_spins.clear()
+	_threshold_spins.clear()
+	_event_rows.clear()
+	_event_spins.clear()
+	_personality_rows.clear()
+	_personality_spins.clear()
+	if _rules.is_empty():
+		var hint := Label.new()
+		hint.text = "未加载数据：点「加载」读取 emotions.json"
+		_fields_box.add_child(hint)
+		return
+	for key in _rules.keys():
+		var value: Variant = _rules[key]
+		if value is Dictionary:
+			_build_dict_section(_fields_box, str(key), value, 0, str(key))
+		elif value is Array:
+			_build_array_row(_fields_box, str(key), value)
+		else:
+			_build_scalar_row(_fields_box, _label_for(str(key)), _rules, str(key), true)
+
+
+## 字典段：全标量 → 单行内联（thresholds 一行、每个事件/性格一行）；
+## 还有子字典 → 分组标题后逐项递归（events / personalities 的外层）。
+func _build_dict_section(parent: Control, key: String, dict: Dictionary, depth: int, section_key: String) -> void:
+	var all_scalar := true
+	for child_key in dict.keys():
+		if dict[child_key] is Dictionary or dict[child_key] is Array:
+			all_scalar = false
+			break
+	if all_scalar:
+		var row := HBoxContainer.new()
+		parent.add_child(row)
+		row.add_child(_make_name_label(_label_for(key) if depth == 0 else str(key)))
+		for child_key in dict.keys():
+			row.add_child(_make_dim_label(str(child_key)))
+			var spin := _make_scalar_spin(dict, str(child_key), dict[child_key])
+			row.add_child(spin)
+			match section_key:
+				"thresholds":
+					_threshold_spins[str(child_key)] = spin
+				"events":
+					if not _event_spins.has(str(key)):
+						_event_spins[str(key)] = {}
+					(_event_spins[str(key)] as Dictionary)[str(child_key)] = spin
+				"personalities":
+					if not _personality_spins.has(str(key)):
+						_personality_spins[str(key)] = {}
+					(_personality_spins[str(key)] as Dictionary)[str(child_key)] = spin
+		if depth == 1:
+			match section_key:
+				"events":
+					_event_rows[key] = row
+				"personalities":
+					_personality_rows[key] = row
+		return
+	var header := Label.new()
+	header.text = _label_for(key)
+	header.add_theme_font_size_override("font_size", 14)
+	parent.add_child(header)
+	for child_key in dict.keys():
+		var child: Variant = dict[child_key]
+		if child is Dictionary:
+			_build_dict_section(parent, str(child_key), child, depth + 1, section_key)
+		elif child is Array:
+			_build_array_row(parent, str(child_key), child)
+		else:
+			_build_scalar_row(parent, str(child_key), dict, str(child_key), false)
+
+
+## register_scalar：只有顶层标量（decay_per_minute / reunion_days 这类）进 _scalar_spins 桶，
+## 嵌套字典里的散落标量不入桶，避免和顶层键撞名。
+func _build_scalar_row(parent: Control, title: String, target: Dictionary, key: String, register_scalar: bool) -> void:
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	row.add_child(_make_name_label(title))
+	var spin := _make_scalar_spin(target, key, target.get(key, 0.0))
+	row.add_child(spin)
+	if register_scalar:
+		_scalar_spins[key] = spin
+
+
+func _build_array_row(parent: Control, key: String, value: Array) -> void:
+	var row := HBoxContainer.new()
+	parent.add_child(row)
+	var parts := PackedStringArray()
+	for entry in value:
+		parts.append(str(entry))
+	var label := Label.new()
+	label.text = "%s：%s（只读）" % [_label_for(key), "、".join(parts)]
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+
+
+func _make_scalar_spin(target: Dictionary, key: String, value: Variant) -> SpinBox:
+	var spin := SpinBox.new()
+	spin.min_value = -1000.0
+	spin.max_value = 1000.0
+	var is_int := value is int
+	spin.step = 1.0 if is_int else 0.1
+	spin.value = float(value)
+	spin.custom_minimum_size = Vector2(92, 0)
+	spin.value_changed.connect(_on_field_value_changed.bind(target, key, is_int))
+	return spin
+
+
+## 所有字段编辑的唯一写入口：原地改 _rules 的对应字典（与模型共享引用）。
+func _on_field_value_changed(new_value: float, target: Dictionary, key: String, is_int: bool) -> void:
+	target[key] = int(round(new_value)) if is_int else new_value
+
+
+# ------------------------------------------------------------------ 小工具
+
+func _make_button(text: String, handler: Callable) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.pressed.connect(handler)
+	return button
+
+
+func _make_plain_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	return label
+
+
+func _make_name_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.custom_minimum_size = Vector2(120, 0)
+	return label
+
+
+func _make_dim_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.modulate = Color(1.0, 1.0, 1.0, 0.65)
+	label.custom_minimum_size = Vector2(52, 0)
+	return label
+
+
+func _set_status(text: String) -> void:
+	if _status != null:
+		_status.text = text
+
+
+func _label_for(key: String) -> String:
+	return str(KEY_LABELS.get(key, key))
+
+
+func _dict_of(source: Dictionary, key: String) -> Dictionary:
+	var value: Variant = source.get(key, {})
+	return value if value is Dictionary else {}
+
+
+func _selected_text(picker: OptionButton) -> String:
+	if picker == null or picker.selected < 0 or picker.item_count == 0:
+		return ""
+	return picker.get_item_text(picker.selected)
+
+
+func _pick_selection(picker: OptionButton, prior: String, fallback: String) -> void:
+	for candidate in [prior, fallback]:
+		if candidate.is_empty():
+			continue
+		for i in range(picker.item_count):
+			if picker.get_item_text(i) == candidate:
+				picker.select(i)
+				return
+	if picker.item_count > 0:
+		picker.select(0)
+
+
+func _channel_colors() -> Dictionary:
+	var out := {}
+	for i in range(_channel_names.size()):
+		out[_channel_names[i]] = CHANNEL_COLORS[i % CHANNEL_COLORS.size()]
+	return out
+
+
+func _count_nested(source: Dictionary) -> int:
+	var total := 0
+	for key in source.keys():
+		var inner: Variant = source[key]
+		if inner is Dictionary:
+			total += (inner as Dictionary).size()
+	return total
+
+
+func _clear_children(node: Node) -> void:
+	for child in node.get_children():
+		node.remove_child(child)
+		child.queue_free()
+
+
+func _normalize_path(path: String) -> String:
+	return path.replace("\\", "/")
+
+
+# ------------------------------------------------------------------ 探针 / 调试入口
+
+func debug_state() -> Dictionary:
+	return {
+		"data_path": data_path,
+		"loaded": not _rules.is_empty(),
+		"channels": _channel_names.duplicate(),
+		"scalar_count": _scalar_spins.size(),
+		"threshold_count": _threshold_spins.size(),
+		"event_count": _event_rows.size(),
+		"event_field_count": _count_nested(_event_spins),
+		"personality_count": _personality_rows.size(),
+		"personality_field_count": _count_nested(_personality_spins),
+		"personality": _personality,
+		"current_emotion": _model.current(ACTOR_KEY) if _model != null else "",
+	}
+
+
+func debug_values() -> Dictionary:
+	if _model == null:
+		return {}
+	var board: Dictionary = _model.values(ACTOR_KEY)
+	return board.duplicate()
+
+
+func debug_inject(event_id: String) -> bool:
+	if _model == null:
+		return false
+	if not _dict_of(_rules, "events").has(event_id):
+		return false
+	_apply_event(event_id)
+	return true
+
+
+func debug_tick(delta_seconds: float) -> void:
+	_tick_simulation(delta_seconds)
+
+
+func debug_reset() -> void:
+	if _model != null:
+		_model.clear()
+	_history.clear()
+	_update_current_label()
+	if _curve != null:
+		_curve.queue_redraw()
+
+
+func debug_set_personality(personality: String) -> bool:
+	if _personality_picker == null:
+		return false
+	for i in range(_personality_picker.item_count):
+		if _personality_picker.get_item_text(i) == personality:
+			_personality_picker.select(i)
+			_personality = personality
+			return true
+	return false
+
+
+func debug_set_threshold(emotion: String, value: float) -> bool:
+	return _set_spin_value(_threshold_spins.get(emotion, null), value)
+
+
+func debug_set_decay(value: float) -> bool:
+	return _set_spin_value(_scalar_spins.get("decay_per_minute", null), value)
+
+
+func debug_set_event_impulse(event_id: String, emotion: String, value: float) -> bool:
+	var raw: Variant = _event_spins.get(event_id, null)
+	if not (raw is Dictionary):
+		return false
+	return _set_spin_value((raw as Dictionary).get(emotion, null), value)
+
+
+## 经真实 SpinBox 改值：程序赋值同样触发 value_changed，走面板的正式编辑链路。
+func _set_spin_value(spin: Variant, value: float) -> bool:
+	if not (spin is SpinBox):
+		return false
+	(spin as SpinBox).value = value
+	return true
+
+
+# ------------------------------------------------------------------ 曲线自绘控件
+
+class CurveView:
+	extends Control
+
+	## 通道名（emotions 数组顺序）。
+	var channels: Array = []
+	## 通道名 -> 颜色。
+	var colors: Dictionary = {}
+	## 通道名 -> 历史值数组（与面板共享引用）。
+	var history: Dictionary = {}
+	## 通道名 -> 阈值（与 _rules.thresholds 共享引用，改字段立刻反映）。
+	var thresholds: Dictionary = {}
+
+	func _draw() -> void:
+		var area := size
+		if area.x <= 20.0 or area.y <= 20.0:
+			return
+		draw_rect(Rect2(Vector2.ZERO, area), Color(0.10, 0.11, 0.13))
+		var top_value := 100.0
+		for key in thresholds.keys():
+			top_value = maxf(top_value, float(thresholds[key]) + 10.0)
+		var plot := Rect2(Vector2(34.0, 8.0),
+			Vector2(maxf(area.x - 44.0, 10.0), maxf(area.y - 16.0, 10.0)))
+		var font := ThemeDB.fallback_font
+		# 横向网格 + 刻度
+		for grid_value in [0, 25, 50, 75, 100]:
+			if float(grid_value) > top_value:
+				continue
+			var y := _value_y(float(grid_value), plot, top_value)
+			var line_color := Color(1.0, 1.0, 1.0, 0.22) if grid_value == 0 else Color(1.0, 1.0, 1.0, 0.10)
+			draw_line(Vector2(plot.position.x, y), Vector2(plot.end.x, y), line_color, 1.0)
+			if font != null:
+				draw_string(font, Vector2(2.0, y + 4.0), str(grid_value),
+					HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1.0, 1.0, 1.0, 0.45))
+		# 阈值虚线（颜色跟通道）
+		for channel in channels:
+			if not thresholds.has(channel):
+				continue
+			var channel_color: Color = colors.get(channel, Color.WHITE)
+			var threshold := float(thresholds[channel])
+			var y := _value_y(threshold, plot, top_value)
+			draw_dashed_line(Vector2(plot.position.x, y), Vector2(plot.end.x, y),
+				Color(channel_color, 0.6), 1.0, 4.0)
+			if font != null:
+				draw_string(font, Vector2(plot.end.x - 64.0, y - 4.0), "阈 %.0f" % threshold,
+					HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(channel_color, 0.85))
+		# 各通道折线
+		for channel in channels:
+			var series: Array = history.get(channel, [])
+			if series.size() < 2:
+				continue
+			var count := series.size()
+			var points := PackedVector2Array()
+			points.resize(count)
+			for i in range(count):
+				var x := plot.position.x + plot.size.x * float(i) / float(count - 1)
+				points[i] = Vector2(x, _value_y(float(series[i]), plot, top_value))
+			draw_polyline(points, colors.get(channel, Color.WHITE), 1.5, true)
+
+	func _value_y(value: float, plot: Rect2, top_value: float) -> float:
+		var ratio := clampf(value / top_value, 0.0, 1.0)
+		return plot.end.y - ratio * plot.size.y

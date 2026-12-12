@@ -1,0 +1,177 @@
+{
+ "Assets/Scripts/Adventure/bird_brain.gd": {
+  "new": "Assets/Scripts/Adventure/BirdBrain.gd",
+  "func": 43,
+  "var": 45,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/bird_fly_fx.gd": {
+  "new": "Assets/Scripts/Adventure/BirdFlyFx.gd",
+  "func": 17,
+  "var": 21,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/bird_layer.gd": {
+  "new": "Assets/Scripts/Adventure/BirdLayer.gd",
+  "func": 66,
+  "var": 42,
+  "signal": 0,
+  "const": 3
+ },
+ "Assets/Scripts/Adventure/bird_path.gd": {
+  "new": "Assets/Scripts/Adventure/BirdPath.gd",
+  "func": 14,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/dig_glow_layer.gd": {
+  "new": "Assets/Scripts/Adventure/DigGlowLayer.gd",
+  "func": 10,
+  "var": 5,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/disaster_layer.gd": {
+  "new": "Assets/Scripts/Adventure/DisasterLayer.gd",
+  "func": 38,
+  "var": 38,
+  "signal": 0,
+  "const": 2
+ },
+ "Assets/Scripts/Adventure/fish_jump_fx.gd": {
+  "new": "Assets/Scripts/Adventure/FishJumpFx.gd",
+  "func": 7,
+  "var": 12,
+  "signal": 1,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/fish_layer.gd": {
+  "new": "Assets/Scripts/Adventure/FishLayer.gd",
+  "func": 30,
+  "var": 15,
+  "signal": 0,
+  "const": 2
+ },
+ "Assets/Scripts/Adventure/fish_spot_marker.gd": {
+  "new": "Assets/Scripts/Adventure/FishSpotMarker.gd",
+  "func": 4,
+  "var": 4,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/fishing_rig.gd": {
+  "new": "Assets/Scripts/Adventure/FishingRig.gd",
+  "func": 4,
+  "var": 5,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/fishing_rules.gd": {
+  "new": "Assets/Scripts/Adventure/FishingRules.gd",
+  "func": 1,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/music_region_layer.gd": {
+  "new": "Assets/Scripts/Adventure/MusicRegionLayer.gd",
+  "func": 14,
+  "var": 5,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/object_stream_layer.gd": {
+  "new": "Assets/Scripts/Adventure/ObjectStreamLayer.gd",
+  "func": 88,
+  "var": 61,
+  "signal": 1,
+  "const": 3
+ },
+ "Assets/Scripts/Adventure/weather_layer.gd": {
+  "new": "Assets/Scripts/Adventure/WeatherLayer.gd",
+  "func": 52,
+  "var": 76,
+  "signal": 2,
+  "const": 2
+ },
+ "Assets/Scripts/Adventure/world_dig_ledger.gd": {
+  "new": "Assets/Scripts/Adventure/WorldDigLedger.gd",
+  "func": 15,
+  "var": 4,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/world_dig_view.gd": {
+  "new": "Assets/Scripts/Adventure/WorldDigView.gd",
+  "func": 7,
+  "var": 4,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/world_battle_bridge.gd": {
+  "new": "Assets/Scripts/Adventure/WorldBattleBridge.gd",
+  "func": 19,
+  "var": 19,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/world_env_bridge.gd": {
+  "new": "Assets/Scripts/Adventure/WorldEnvBridge.gd",
+  "func": 51,
+  "var": 9,
+  "signal": 0,
+  "const": 4
+ },
+ "Assets/Scripts/Adventure/world_event_runtime.gd": {
+  "new": "Assets/Scripts/Adventure/WorldEventRuntime.gd",
+  "func": 32,
+  "var": 17,
+  "signal": 1,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/world_hud_bridge.gd": {
+  "new": "Assets/Scripts/Adventure/WorldHudBridge.gd",
+  "func": 44,
+  "var": 58,
+  "signal": 0,
+  "const": 3
+ },
+ "Assets/Scripts/Adventure/run_snapshot.gd": {
+  "new": "Assets/Scripts/Adventure/RunSnapshot.gd",
+  "func": 9,
+  "var": 1,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/world_snapshot.gd": {
+  "new": "Assets/Scripts/Adventure/WorldSnapshot.gd",
+  "func": 24,
+  "var": 7,
+  "signal": 0,
+  "const": 2
+ },
+ "Assets/Scripts/Adventure/sim/world_sim.gd": {
+  "new": "Assets/Scripts/Adventure/sim/WorldSim.gd",
+  "func": 207,
+  "var": 53,
+  "signal": 0,
+  "const": 16
+ },
+ "Assets/Scripts/Adventure/sim/world_sim_codec.gd": {
+  "new": "Assets/Scripts/Adventure/sim/WorldSimCodec.gd",
+  "func": 16,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/sim/world_sim_model_define.gd": {
+  "new": "Assets/Scripts/Adventure/sim/WorldSimModelDefine.gd",
+  "func": 3,
+  "var": 0,
+  "signal": 0,
+  "const": 1
+ }
+}

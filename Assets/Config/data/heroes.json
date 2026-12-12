@@ -1,0 +1,539 @@
+[
+  {
+    "id": 1,
+    "name": "剑客",
+    "title": "裂风",
+    "desc": "以剑意催动烈焰的近战角色。",
+    "icon": "knight-banner",
+    "sprite": "art/units/swordsmanMale.webp",
+    "sizeW": 1.0,
+    "sizeH": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 3.0,
+    "stats": {
+      "atk": 22.0,
+      "maxHp": 300.0,
+      "def": 12.0,
+      "speed": 18.0,
+      "crit": 0.08,
+      "dodge": 0.03,
+      "critDamage": 1.5,
+      "maxMp": 60.0
+    },
+    "skills": [
+      "2",
+      "10",
+      "11",
+      "12",
+      "1"
+    ],
+    "ai": "",
+    "role": "warrior",
+    "strengthMultiplier": 1.25
+  },
+  {
+    "id": 2,
+    "name": "蚌精",
+    "title": "逐月",
+    "desc": "寄居巨蚌的水灵，以寒潮与珠光远程压制敌人。",
+    "icon": "crystal-ball",
+    "sprite": "art/units/clamSpirit.webp",
+    "sizeW": 2.0,
+    "sizeH": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 3.0,
+    "stats": {
+      "atk": 20.0,
+      "maxHp": 240.0,
+      "def": 8.0,
+      "speed": 22.0,
+      "crit": 0.12,
+      "dodge": 0.06,
+      "critDamage": 1.6,
+      "maxMp": 60.0
+    },
+    "skills": [
+      "3",
+      "13",
+      "16",
+      "1"
+    ],
+    "ai": "",
+    "role": "tank",
+    "strengthMultiplier": 1.25
+  },
+  {
+    "id": 3,
+    "name": "狐灵",
+    "title": "观星",
+    "desc": "修行千年的白狐，以狐火与雷法扰乱战局。",
+    "icon": "crystal-ball",
+    "sprite": "art/units/foxSpirit.webp",
+    "sizeW": 2.0,
+    "sizeH": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 4.0,
+    "stats": {
+      "atk": 27.0,
+      "maxHp": 220.0,
+      "def": 6.0,
+      "speed": 15.0,
+      "crit": 0.1,
+      "dodge": 0.02,
+      "critDamage": 1.7,
+      "maxMp": 90.0
+    },
+    "skills": [
+      "5",
+      "4",
+      "14",
+      "15",
+      "1"
+    ],
+    "ai": "",
+    "role": "healer",
+    "strengthMultiplier": 1.25
+  },
+  {
+    "id": 4,
+    "name": "白泽",
+    "title": "",
+    "desc": "游荡山野的白色灵兽，群起时极难对付。",
+    "icon": "skull-mask",
+    "sprite": "art/units/baize.webp",
+    "sizeW": 2.0,
+    "sizeH": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 1,
+    "isBoss": false,
+    "stats": {
+      "atk": 13.0,
+      "maxHp": 170.0,
+      "def": 4.0,
+      "speed": 15.0,
+      "crit": 0.05,
+      "dodge": 0.02,
+      "critDamage": 1.4
+    },
+    "skills": [
+      "1",
+      "6"
+    ],
+    "ai": "enemyMelee",
+    "loot": [
+      {
+        "id": "剑客残片",
+        "weight": 28.0
+      },
+      {
+        "id": "弓手残片",
+        "weight": 22.0
+      },
+      {
+        "id": "青锋剑粗胚",
+        "weight": 20.0
+      },
+      {
+        "id": "玄铁甲粗胚",
+        "weight": 18.0
+      },
+      {
+        "id": "疾风靴粗胚",
+        "weight": 18.0
+      },
+      {
+        "id": "烈焰斩残页",
+        "weight": 14.0
+      },
+      {
+        "id": "寒冰箭残页",
+        "weight": 12.0
+      },
+      {
+        "id": "天生神力微光",
+        "weight": 10.0
+      },
+      {
+        "id": "兽肉",
+        "weight": 30.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  },
+  {
+    "id": 5,
+    "name": "山魈",
+    "title": "",
+    "desc": "盘踞山道的山魈，挥杖驱赶过路人。",
+    "icon": "skull-mask",
+    "sprite": "art/units/shanxiao.webp",
+    "sizeW": 2.0,
+    "sizeH": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 2,
+    "isBoss": false,
+    "stats": {
+      "atk": 17.0,
+      "maxHp": 230.0,
+      "def": 7.0,
+      "speed": 13.0,
+      "crit": 0.08,
+      "dodge": 0.03,
+      "critDamage": 1.5,
+      "maxMp": 40.0
+    },
+    "skills": [
+      "1",
+      "7"
+    ],
+    "ai": "enemyMelee",
+    "loot": [
+      {
+        "id": "剑客残片",
+        "weight": 28.0
+      },
+      {
+        "id": "弓手残片",
+        "weight": 22.0
+      },
+      {
+        "id": "青锋剑粗胚",
+        "weight": 20.0
+      },
+      {
+        "id": "玄铁甲粗胚",
+        "weight": 18.0
+      },
+      {
+        "id": "疾风靴粗胚",
+        "weight": 18.0
+      },
+      {
+        "id": "烈焰斩残页",
+        "weight": 14.0
+      },
+      {
+        "id": "寒冰箭残页",
+        "weight": 12.0
+      },
+      {
+        "id": "天生神力微光",
+        "weight": 10.0
+      },
+      {
+        "id": "兽肉",
+        "weight": 30.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  },
+  {
+    "id": 6,
+    "name": "麒麟",
+    "title": "",
+    "desc": "被深渊气息侵蚀的麒麟，以寒灵气远击。",
+    "icon": "skull-mask",
+    "sprite": "art/units/qilin.webp",
+    "sizeW": 3.0,
+    "sizeH": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 3,
+    "isBoss": false,
+    "stats": {
+      "atk": 20.0,
+      "maxHp": 200.0,
+      "def": 5.0,
+      "speed": 21.0,
+      "crit": 0.12,
+      "dodge": 0.05,
+      "critDamage": 1.6,
+      "maxMp": 40.0
+    },
+    "skills": [
+      "1",
+      "3"
+    ],
+    "ai": "enemyRanged",
+    "loot": [
+      {
+        "id": "剑客残魂",
+        "weight": 20.0
+      },
+      {
+        "id": "弓手残魂",
+        "weight": 16.0
+      },
+      {
+        "id": "青锋剑精制",
+        "weight": 18.0
+      },
+      {
+        "id": "玄铁甲精制",
+        "weight": 16.0
+      },
+      {
+        "id": "烈焰斩秘卷",
+        "weight": 14.0
+      },
+      {
+        "id": "焚心心法残篇",
+        "weight": 10.0
+      },
+      {
+        "id": "金刚心法残篇",
+        "weight": 10.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  },
+  {
+    "id": 7,
+    "name": "妖蛮",
+    "title": "",
+    "desc": "盘踞深渊入口的蛇尾妖蛮。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguaiBrute.webp",
+    "sizeW": 2.0,
+    "sizeH": 3.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 5,
+    "isBoss": true,
+    "stats": {
+      "atk": 28.0,
+      "maxHp": 620.0,
+      "def": 18.0,
+      "speed": 10.0,
+      "crit": 0.06,
+      "dodge": 0.0,
+      "critDamage": 1.5
+    },
+    "skills": [
+      "8",
+      "1"
+    ],
+    "ai": "bossControlBt",
+    "loot": [
+      {
+        "id": "剑客英魂",
+        "weight": 16.0
+      },
+      {
+        "id": "弓手英魂",
+        "weight": 14.0
+      },
+      {
+        "id": "术士残魂",
+        "weight": 10.0
+      },
+      {
+        "id": "青锋剑灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "玄铁甲灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "烈焰斩真传",
+        "weight": 12.0
+      },
+      {
+        "id": "聚灵珠灵胚",
+        "weight": 10.0
+      },
+      {
+        "id": "焚心心法心诀",
+        "weight": 8.0
+      },
+      {
+        "id": "天生神力灵光",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  },
+  {
+    "id": 8,
+    "name": "妖姬",
+    "title": "",
+    "desc": "以魂火滋养深渊的妖姬。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguaiEnchantress.webp",
+    "sizeW": 1.0,
+    "sizeH": 3.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 6,
+    "isBoss": true,
+    "stats": {
+      "atk": 34.0,
+      "maxHp": 520.0,
+      "def": 10.0,
+      "speed": 16.0,
+      "crit": 0.1,
+      "dodge": 0.03,
+      "critDamage": 1.7,
+      "maxMp": 90.0
+    },
+    "skills": [
+      "9",
+      "7"
+    ],
+    "ai": "bossControlBt",
+    "loot": [
+      {
+        "id": "剑客英魂",
+        "weight": 16.0
+      },
+      {
+        "id": "弓手英魂",
+        "weight": 14.0
+      },
+      {
+        "id": "术士残魂",
+        "weight": 10.0
+      },
+      {
+        "id": "青锋剑灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "玄铁甲灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "烈焰斩真传",
+        "weight": 12.0
+      },
+      {
+        "id": "聚灵珠灵胚",
+        "weight": 10.0
+      },
+      {
+        "id": "焚心心法心诀",
+        "weight": 8.0
+      },
+      {
+        "id": "天生神力灵光",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  },
+  {
+    "id": 9,
+    "name": "无面剑主",
+    "title": "",
+    "desc": "没有面孔的剑客，每一击都像在试炼。",
+    "icon": "skull-mask",
+    "sprite": "art/units/swordswomanFemale.webp",
+    "sizeW": 1.0,
+    "sizeH": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 7,
+    "isBoss": true,
+    "stats": {
+      "atk": 40.0,
+      "maxHp": 480.0,
+      "def": 12.0,
+      "speed": 24.0,
+      "crit": 0.15,
+      "dodge": 0.08,
+      "critDamage": 1.8
+    },
+    "skills": [
+      "8",
+      "1"
+    ],
+    "ai": "bossAggressive",
+    "loot": [
+      {
+        "id": "剑客英魂",
+        "weight": 16.0
+      },
+      {
+        "id": "弓手英魂",
+        "weight": 14.0
+      },
+      {
+        "id": "术士残魂",
+        "weight": 10.0
+      },
+      {
+        "id": "青锋剑灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "玄铁甲灵纹",
+        "weight": 15.0
+      },
+      {
+        "id": "烈焰斩真传",
+        "weight": 12.0
+      },
+      {
+        "id": "聚灵珠灵胚",
+        "weight": 10.0
+      },
+      {
+        "id": "焚心心法心诀",
+        "weight": 8.0
+      },
+      {
+        "id": "天生神力灵光",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strengthMultiplier": 1.0
+  }
+]

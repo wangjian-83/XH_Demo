@@ -1,0 +1,75 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:324)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _run (res://tests/_b11_live_world_probe.gd:27)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 622860861
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (120,307)
+GROUP_OBJ prop inn group=grp_test_npc (122,298)
+GROUP_OBJ prop cottage group=grp_test_npc (120,299)
+GROUP_OBJ prop paifang group=grp_test_npc (125,298)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (121,304)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (122,299)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (116,300)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (140,298)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (143,304)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (140,305)
+INTERACT_DATA buildings=2026-11-28T11:29:34 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE hero_token=@Control@184:<Control#255533780988> map_root=MapRoot:<Node2D#172335564681> map_clip=MapClip:<Control#172302010356>
+PROBE sim=true store=true grid=true grid_ready=true grid_stage=done gate_pairs=10
+PROBE ledger=true brains=7 scheduler=true
+PROBE ledger alive=1812 total=1812
+PROBE hero_cell=(66, 118)
+PROBE building cottage@(56,108) blocked=8 solid=8 tokens=["prop:cottage:land"]
+PROBE building temple@(61,108) blocked=4 solid=4 tokens=["prop:temple:land"]
+PROBE building inn@(56,113) blocked=8 solid=8 tokens=["prop:inn:land"]
+PROBE building pavilion@(51,111) blocked=9 solid=9 tokens=["prop:pavilion:land"]
+PROBE building tower@(53,103) blocked=4 solid=4 tokens=["prop:tower:land"]
+PROBE building pavilion@(441,267) blocked=9 solid=9 tokens=[]
+PROBE building watchtower@(448,267) blocked=8 solid=8 tokens=[]
+PROBE building inn@(439,274) blocked=8 solid=8 tokens=[]
+PROBE brain id=monster_3309 cell=(61, 64) state=guard kind=wait moving=false
+PROBE brain id=monster_3833 cell=(36, 76) state= kind= moving=false
+PROBE brain id=monster_4198 cell=(44, 82) state= kind= moving=false
+PROBE brain id=monster_4268 cell=(59, 99) state= kind= moving=false
+PROBE brain id=monster_4343 cell=(49, 80) state= kind= moving=false
+PROBE brain id=monster_4711 cell=(39, 109) state= kind= moving=false
+PROBE motion window=5s brains=7 moved=7 still=0 missing=0
+PROBE motion monster_3309 (61, 64) -> (62, 64) state=patrol kind=wander
+PROBE motion monster_3833 (36, 76) -> (35, 75) state=patrol kind=wander
+PROBE motion monster_4198 (44, 82) -> (46, 82) state=patrol kind=wander
+PROBE motion monster_4268 (59, 99) -> (61, 99) state=patrol kind=wander
+PROBE motion monster_4343 (49, 80) -> (50, 80) state=patrol kind=wander
+PROBE motion monster_4711 (39, 109) -> (36, 106) state=patrol kind=wander
+PROBE motion monster_4859 (34, 108) -> (35, 107) state=patrol kind=wander
+PROBE DONE
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 11 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

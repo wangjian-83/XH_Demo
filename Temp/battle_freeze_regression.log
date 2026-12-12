@@ -1,0 +1,233 @@
+=== _world_battle_guard_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 世界视图提供冻结开关
+  PASS 玩家进战后世界逻辑冻结
+  PASS 地图与天气层停止处理
+  PASS 战斗界面所在根节点不冻结
+  PASS 战斗结束后世界恢复处理
+  PASS 无头战斗提供队伍锁
+  PASS 首支队伍可以锁住战斗
+  PASS 同一队伍不能同时开另一场无头战斗
+  PASS 守方队伍也不能重复开战
+  PASS 无关队伍可以并行
+  PASS 战斗结束后释放队伍锁
+RESULT: 11 passed, 0 failed
+=== _battle_request_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 队伍账本提供战斗单位展开 PASS
+PROBE 战斗单位只收有敌人 id 的成员（2） PASS
+PROBE 第一名成员使用稳定 uid PASS
+PROBE 第一名成员保留世界 id PASS
+PROBE 第一名成员保留敌人与等级 PASS
+PROBE 第二名成员使用稳定 uid PASS
+PROBE 第二名成员保留世界 id PASS
+PROBE 战斗服务提供显式双方解析 PASS
+SCRIPT ERROR: Invalid call to function 'build_enemy' in base 'RefCounted (FakeMeta)'. Expected 3 argument(s).
+   at: BattleService._build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+   GDScript backtrace (most recent call first):
+       [0] _build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+       [1] resolve_request_teams (res://Assets/Scripts/Battle/battle_service.gd:128)
+       [2] _test_explicit_teams (res://tests/_battle_request_probe.gd:82)
+       [3] _run (res://tests/_battle_request_probe.gd:34)
+PROBE 玩家一方仍取世界出场队 PASS
+PROBE 玩家一方映射到核心蓝方 PASS
+PROBE 守方展开两名成员（0） FAIL
+PROBE 构建敌人时传入稳定 uid FAIL
+SCRIPT ERROR: Invalid call to function 'build_enemy' in base 'RefCounted (FakeMeta)'. Expected 3 argument(s).
+   at: BattleService._build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+   GDScript backtrace (most recent call first):
+       [0] _build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+       [1] resolve_request_teams (res://Assets/Scripts/Battle/battle_service.gd:128)
+       [2] _test_explicit_teams (res://tests/_battle_request_probe.gd:105)
+       [3] _run (res://tests/_battle_request_probe.gd:34)
+PROBE 怪物先攻击时玩家仍映射蓝方、怪物仍映射红方 FAIL
+SCRIPT ERROR: Invalid call to function 'build_enemy' in base 'RefCounted (FakeMeta)'. Expected 3 argument(s).
+   at: BattleService._build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+   GDScript backtrace (most recent call first):
+       [0] _build_enemy_specs (res://Assets/Scripts/Battle/battle_service.gd:157)
+       [1] resolve_request_teams (res://Assets/Scripts/Battle/battle_service.gd:104)
+       [2] _test_legacy_request (res://tests/_battle_request_probe.gd:116)
+       [3] _run (res://tests/_battle_request_probe.gd:35)
+PROBE 旧 party 请求保持兼容 PASS
+PROBE 旧 party 仍强制蓝方 PASS
+PROBE 旧 enemies 请求保持兼容 FAIL
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array')
+   at: _test_legacy_request (res://tests/_battle_request_probe.gd:128)
+   GDScript backtrace (most recent call first):
+       [0] _test_legacy_request (res://tests/_battle_request_probe.gd:128)
+       [1] _run (res://tests/_battle_request_probe.gd:35)
+PROBE first_fail: 守方展开两名成员（0）
+RESULT: 12 passed, 4 failed
+=== _battle_settlement_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 战斗核脚本已预热进缓存
+  PASS 战术界面场景已预热进缓存
+  PASS 胜利口径：outcome = victory
+  PASS 胜利口径：victory = true
+  PASS 胜利口径：reason 透传
+  PASS 胜利口径：BATTLE_FINISHED 带 victory
+  PASS 胜利口径：发 MONSTER_DIED（1 条）
+  PASS MONSTER_DIED payload.id = 世界怪 id
+  PASS MONSTER_DIED payload.source = world_battle
+  PASS 败退口径：outcome = defeat
+  PASS 败退口径：victory = false
+  PASS 败退口径：不发 MONSTER_DIED
+  PASS 非世界遭遇：胜利照常
+  PASS 非世界遭遇：不发 MONSTER_DIED
+  PASS 超时口径：outcome = timeout
+  PASS 超时口径：victory = false（蓝方血多也不算赢）
+  PASS 超时口径：不发奖励
+  PASS 超时口径：不判世界怪死亡
+RESULT: 19 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _hero_state_persistence_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 角色服务提供当前法力
+  PASS 新英雄当前法力等于上限
+  PASS 下一场按保存生命开场
+  PASS 下一场按保存法力开场
+  PASS 0 血英雄不参战
+  PASS 全队 0 血时没有可上场队伍
+  PASS 法力药品可日常使用
+  PASS 日常使用实际恢复法力
+  PASS 战后结算探针战斗胜利
+  PASS 胜利后写回当前生命
+  PASS 胜利后写回当前法力
+  PASS 重复结算不重复写状态
+  PASS 失败后保留剩余生命
+  PASS 失败后保留剩余法力
+RESULT: 14 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _ui_pause_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_ui_pause_probe.gd:20)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 597490061
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (127,296)
+GROUP_OBJ prop inn group=grp_test_npc (118,305)
+GROUP_OBJ prop cottage group=grp_test_npc (118,296)
+GROUP_OBJ prop paifang group=grp_test_npc (117,306)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (124,299)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (120,304)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (118,297)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (144,307)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (139,306)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (134,302)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+[CHECK] OK  B 面板打开
+[CHECK] OK  B 面板不暂停世界
+[CHECK] FAIL B 面板外鼠标事件仍进地图
+[CHECK] OK  B 面板开着角色能走
+[CHECK] OK  Esc 关 B 面板
+[CHECK] OK  M 大地图打开
+[CHECK] OK  大地图开着角色能走
+[CHECK] OK  Esc 关大地图
+[CHECK] OK  设置面板暂停游戏
+[CHECK] OK  暂停期间角色不动
+[CHECK] OK  暂停期间时钟停表
+[CHECK] OK  Esc 关设置面板
+[CHECK] OK  关设置后恢复游戏
+[CHECK] OK  恢复后角色能走
+[CHECK] FAIL 暂停时设置关闭按钮可用
+[CHECK] FAIL 点关闭按钮后恢复游戏
+[PAUSE_PROBE] checks=16 failed=3
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 15 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _gather_world_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_gather_world_probe.gd:23)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 1248095787
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (127,306)
+GROUP_OBJ prop inn group=grp_test_npc (128,301)
+GROUP_OBJ prop cottage group=grp_test_npc (120,302)
+GROUP_OBJ prop paifang group=grp_test_npc (123,296)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (128,305)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (126,297)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (122,301)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (142,309)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (142,308)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (137,303)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE 世界里能找到可采的树/石 PASS
+PROBE 目标旁边有可站格 PASS
+PROBE E 受理采集 PASS
+PROBE 采集读条正在跑 PASS
+PROBE 读条结束后物件被采集掉（6132 → 6131） PASS
+PROBE 读条已结束 PASS
+PROBE gather_world done pass=6 fail=0
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

@@ -1,0 +1,595 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Parse Error: Identifier "target" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:282)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "target" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:283)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "onFinished" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:492)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "onFinished" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:493)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "onFinished" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:494)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:517)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:522)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:523)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestHandle" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:524)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestHandle" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:524)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestHandle" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:525)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestSlot" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:526)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestHandle" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:527)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestHandle" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:528)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "oldestSlot" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:529)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:540)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "playerAt" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:542)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:543)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:544)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "slots" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:545)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "restart" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:587)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "old" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:595)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:596)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:599)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "old" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:600)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "fadeIn" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:601)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "old" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:602)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "old" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:604)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "old" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:604)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "fadeIn" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:604)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:605)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:606)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:607)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:608)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "fadeIn" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:609)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "target_db" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:609)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:609)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:610)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "fadeIn" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:611)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:612)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "target_db" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:612)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "fadeIn" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:612)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:613)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:624)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:637)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:638)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:749)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:752)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:754)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:758)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:759)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:766)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:768)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:769)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "onFinished" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:773)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "layer" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:777)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "finishedId" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:816)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:831)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:831)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:832)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:832)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:833)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:841)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:842)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:845)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:846)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "lower" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:851)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:854)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:855)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "theora" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:857)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "theora" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:858)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "ttNode" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:863)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "ttNode" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:864)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "ttNode" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:864)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "ttNode" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:865)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:870)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:871)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:879)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:882)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "linear" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:882)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "linear" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:882)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:887)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:889)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:894)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:896)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:901)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "bus" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:901)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:906)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "next" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:907)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:958)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:961)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_cacheKey" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:961)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "cacheKey" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:962)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "cacheKey" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:963)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:964)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:966)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "cacheKey" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:969)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:980)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:980)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "path" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:981)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "hasExt" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:990)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:991)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:994)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "out" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:995)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "remote" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1001)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "remote" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1003)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "gateway" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1010)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "gateway" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1012)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_root" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1012)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1021)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "resource" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1022)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1056)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1058)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1061)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1064)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1065)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1072)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1074)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1075)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1076)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "wasTop" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1077)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1086)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1093)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "zone" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1093)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "raw" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1099)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "raw" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1099)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "raw" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1101)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "snapshot" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1130)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "snapshot" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1131)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "entry" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1132)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "entry" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1133)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "track" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1135)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "track" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1135)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1190)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1191)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1192)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1193)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1194)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1195)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1196)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1197)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1197)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Identifier "player3d" not declared in the current scope.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1198)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Audio/Module.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+ERROR: Failed to load script "res://Assets/Scripts/Audio/Module.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: Setup (res://Assets/Scripts/Audio/Module.gd:15)
+   GDScript backtrace (most recent call first):
+       [0] Setup (res://Assets/Scripts/Audio/Module.gd:15)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:250)
+ERROR: [ERROR] 模块 Setup 失败: audio
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] Error (res://Assets/Scripts/Core/util/GameLog.gd:30)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:252)
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest"]

@@ -1,0 +1,12 @@
+{
+  "backend": "wechat",
+  "mockLogin": false,
+  "forceMockLogin": false,
+  "appId": "",
+  "rewardAdUnitId": "adunit-xxxxxxxxxxxxxxxx",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": false,
+  "adForceMock": false,
+  "cdnBaseUrl": ""
+}

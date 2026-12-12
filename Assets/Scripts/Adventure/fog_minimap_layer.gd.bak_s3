@@ -1,0 +1,615 @@
+extends Node2D
+
+## 迷雾与小地图件（结构优化清单 10.2"可登记可摘的独立节点"）：
+## 探索迷雾的数据与纹理、小地图/大地图的底图·迷雾材质·英雄点、石堆轮廓进显示遮罩那套。
+## 从 world_view.gd 原样搬来，行为零改动，只改了"依赖从哪来"：
+##   · 小地图与大地图的场景节点（%Minimap/%MiniTexture/%MiniHero，大地图子场景里的
+##     %BigMapImage/%BigMapHero/%BigMapTitle/%Aspect）一律 setup(...) 显式传入；
+##   · 地图装载用 configure_fog(...) 灌尺寸并建迷雾图（对应原 world_view._setup_layers
+##     里迷雾那半段）；迷雾纹理经 fog_texture() 交回世界侧，转发给主迷雾 shader
+##     （explored_map）、天气件雨丝遮罩等消费方；
+##   · 石堆轮廓的贴图加载以 texture_loader Callable 注入（原 Kernel.assets.load_texture），
+##     石头规格表 prop_heights（原 PROP_HEIGHTS）与格尺寸 tile（原 TILE）setup 传入。
+## 不找视图、不引用 world_view 类型；要世界上抛的事走 signal。
+## 迷雾单一写入口径不变：所有揭雾都汇到 reveal_around —— 写 _fog_image、揭过才
+## _fog_texture.update(...) 一次，再整批上抛 cells_revealed 给世界侧揭立绘。
+## 节拍不变：揭雾是事件驱动（英雄每步、己方城镇开局、鸟落点预留 reveal_cell）；
+## 小地图按需刷新（装载、行军结束、传送、灾后、开大图）；本件没有逐帧逻辑。
+
+## 预载同名逻辑类：不依赖编辑器的 global class 缓存。
+@warning_ignore("shadowed_global_identifier")
+const WorldLogic := preload("res://Assets/Scripts/Adventure/world_logic.gd")
+
+## 视野半径：英雄每步、己方城镇每个建筑格都按这个半径揭雾。
+## 3 → 6（11-02 用户口径）：等距投影下 3 格在屏幕上只有水平 132、竖直 66 像素，
+## 竖直方向比角色立绘还矮，看着像"人已经走进黑雾里"。6 格后竖直半高 132 像素，
+## 角色头顶上方留出约 1.5 个身位。揭雾发点不变（每踏一格一次，0 延迟）。
+const REVEAL_RADIUS := 6
+
+## 开局那一次的揭雾半径（格）：只用在进图站定那一下，走路仍按 REVEAL_RADIUS。
+## 4 格 = 61 格圆（11-03 用户口径：开局那圈太大，收到 4）。
+const START_REVEAL_RADIUS := 4
+
+## 小地图显示类：地形号只有 0..11，这两个只给底图配色用（同一地形号 WATER 分成海域/内陆）。
+const MINIMAP_CLASS_INLAND := 12
+const MINIMAP_CLASS_SEA := 13
+
+## 小地图局部窗口：正方形局部视图，取 96×96 个等距单位铺满 192×192 小图（2 像素/单位），
+## 视野比屏幕大约 3 倍；一格约 4×2 像素。窗口夹在世界内，框里整块都是地图。
+const MINIMAP_LOCAL_SPAN := 96.0
+
+## 视野半径（格）。Editor 可调：进图时按地图的 tuning.reveal_radius 覆写。
+var _reveal_radius := REVEAL_RADIUS
+
+## 揭雾后往世界上抛：世界侧按原 _reveal_tokens 的口径给这批格子揭立绘（物件池归视图）。
+signal cells_revealed(cells: Array, animate: bool)
+
+
+## 设置视野半径（格）：Editor 的 tuning.reveal_radius，不配就用常量 6。
+func set_reveal_radius(value: float) -> void:
+	_reveal_radius = maxi(int(roundf(value)), 1)
+
+## —— 场景引用（setup 传入，不找视图）——
+var minimap: Control
+var mini_texture: TextureRect
+var mini_hero: Panel
+var big_map_image: TextureRect
+var big_map_hero: Panel
+var big_map_title: Label
+var big_map_aspect: AspectRatioContainer
+## 大地图标记层（big_map.tscn 的 %BigMapMarkers），由本件灌数据。
+var big_map_markers: Control
+## 小地图动态点层（%MiniMarkers）：怪红/NPC绿；玩家白点是 MiniHero。
+var mini_markers: Control
+## 世界物件仓库的活数组（set_map_objects 灌入），小地图动态点从这份读。
+var _objects: Array = []
+
+## —— 依赖参数（setup 传入）——
+## 格尺寸：原 world_view.TILE（石堆轮廓按格菱形采样）；数值须与视图侧保持一致。
+var _tile := Vector2(176.0, 88.0)
+## 石头规格表：原 world_view.PROP_HEIGHTS（视图自留一份，这里收同一份引用）。
+var _prop_heights: Dictionary = {}
+## 石头贴图加载：原 Kernel.assets.load_texture，以 Callable 注入。
+var _texture_loader: Callable
+
+## —— 地图尺寸（configure_fog 传入）——
+var _map_w := 64
+var _map_h := 64
+
+## 小地图局部视图（每帧跟玩家走，clamp 在世界内）；大地图始终整图。
+var _mini_view_center := Vector2.ZERO
+var _mini_view_span := Vector2(MINIMAP_LOCAL_SPAN, MINIMAP_LOCAL_SPAN)
+var _mini_material: ShaderMaterial
+
+## —— 以下成员与 world_view 原名一一对应，搬来未改 ——
+var _explored: Dictionary = {}
+var _fog_image: Image
+var _fog_texture: ImageTexture
+## 石堆轮廓缓存：variant -> 盖住的格子偏移数组（原 _rock_footprints）。
+var _rock_footprints: Dictionary = {}
+## 被石堆轮廓盖住的格子（原 _rock_mask_cells）：画行走范围显示时跳过。
+var _rock_mask_cells: Dictionary = {}
+
+
+## 依赖显式传入（原 world_view 的 @onready 引用与常量，改为这里收参数）：
+##   minimap_node      = %Minimap（小地图容器，量尺寸用）
+##   mini_texture_node = %MiniTexture（小地图底图，迷雾材质挂它身上）
+##   mini_hero_node    = %MiniHero（小地图英雄点）
+##   big_map_image_node / big_map_hero_node / big_map_title_node / big_map_aspect_node
+##                     = 大地图子场景里的 %BigMapImage/%BigMapHero/%BigMapTitle/%Aspect
+##   tile              = TILE（Vector2(176, 88)）
+##   prop_heights      = PROP_HEIGHTS
+##   texture_loader    = Kernel.assets.load_texture（石堆贴图加载）
+##   marker_node       = %BigMapMarkers（大地图标记层，可为空；空则不画标记）
+##   mini_marker_node  = %MiniMarkers（小地图怪/NPC点层，可为空；空则不画）
+func setup(minimap_node: Control, mini_texture_node: TextureRect, mini_hero_node: Panel,
+		big_map_image_node: TextureRect, big_map_hero_node: Panel,
+		big_map_title_node: Label, big_map_aspect_node: AspectRatioContainer,
+		tile: Vector2, prop_heights: Dictionary, texture_loader: Callable,
+		marker_node: Control = null, mini_marker_node: Control = null) -> void:
+	minimap = minimap_node
+	mini_texture = mini_texture_node
+	mini_hero = mini_hero_node
+	big_map_image = big_map_image_node
+	big_map_hero = big_map_hero_node
+	big_map_title = big_map_title_node
+	big_map_aspect = big_map_aspect_node
+	_tile = tile
+	_prop_heights = prop_heights
+	_texture_loader = texture_loader
+	big_map_markers = marker_node
+	mini_markers = mini_marker_node
+
+
+## 世界物件仓库的活数组灌进来（小地图动态点只读位置/类型，不复制物件）。
+func set_map_objects(objects: Array) -> void:
+	_objects = objects
+
+
+## 摘件：清掉迷雾与石堆状态、放开纹理引用；场景节点归视图，这里不碰。
+## 本件没有逐帧逻辑，无需渲染闸门。
+func teardown() -> void:
+	_explored.clear()
+	_fog_image = null
+	_fog_texture = null
+	_rock_footprints.clear()
+	_rock_mask_cells.clear()
+	_mini_material = null
+	_objects = []
+
+
+## 迷雾纹理统一出口：主迷雾层 shader（explored_map）、天气件雨丝遮罩、
+## 小地图/大图迷雾材质都吃同一张图；世界侧从这里取去转发。
+func fog_texture() -> ImageTexture:
+	return _fog_texture
+
+
+## 只读查询：这一格探过没有。视图侧读 _explored 的地方（物件复现/鱼窝/鸟判定）改走这里。
+func is_explored(cell: Vector2i) -> bool:
+	return _explored.has(cell)
+
+
+## 揭一回的视野半径（格），Editor 可调。
+func reveal_radius() -> int:
+	return _reveal_radius
+
+
+# ------------------------------------------------------------------ 跑局快照（B4）
+
+## 导出探索表（浅拷贝，键 Vector2i）：调用方打包成 base64 位图存快照。
+func export_explored() -> Dictionary:
+	return _explored.duplicate()
+
+
+## 导入探索表（B4）：先清空，再按格写回探索表与迷雾图；纹理整张刷新一次。
+## 复用 reveal 的"写 _fog_image → update 一次"口径，但不发 cells_revealed——
+## 立绘挂载由装载后的首轮流式按已探索判定自己铺开，逐格动画不上抛。
+func import_explored(explored: Dictionary) -> void:
+	if _fog_image == null:
+		return
+	_explored.clear()
+	_fog_image.fill(Color(0, 0, 0, 0))
+	for raw in explored.keys():
+		var cell := _cell_from_variant(raw)
+		if not WorldLogic.in_bounds(cell, _map_w, _map_h):
+			continue
+		_explored[cell] = true
+		_fog_image.set_pixel(cell.x, cell.y, Color.WHITE)
+	if _fog_texture != null:
+		_fog_texture.update(_fog_image)
+	if _mini_material != null:
+		_refresh_mini_markers()
+
+
+## 地图装载（原 world_view._setup_layers 里迷雾那半段，原样搬）：
+## 探索表清空，按地图尺寸建迷雾图与纹理；世界侧随后取 fog_texture() 转发消费方。
+func configure_fog(map_w: int, map_h: int) -> void:
+	_map_w = map_w
+	_map_h = map_h
+	_explored.clear()
+	_fog_image = Image.create(_map_w, _map_h, false, Image.FORMAT_RGBA8)
+	_fog_image.fill(Color(0, 0, 0, 0))
+	_fog_texture = ImageTexture.create_from_image(_fog_image)
+
+
+# ------------------------------------------------------------------ 揭雾
+
+## 己方城镇按“建筑格子 + 外围 REVEAL_RADIUS 格”提供视野；中立/敌方城镇不揭雾。
+## （原 world_view._reveal_buildings 原样搬；objects/starts 由世界侧传入。）
+func reveal_buildings(objects: Array, starts: Array) -> void:
+	var side := _player_side(starts)
+	for raw in objects:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) != "town" or str(obj.get("owner", "")) != side:
+			continue
+		var footprint: Array = [Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))]
+		for raw_cell in obj.get("cluster", []):
+			footprint.append(_cell_from_variant(raw_cell))
+		footprint.append(_cell_from_variant(obj.get("gate", null)))
+		for value in footprint:
+			var cell := value as Vector2i
+			if WorldLogic.in_bounds(cell, _map_w, _map_h):
+				reveal_around(cell, false)
+
+
+func _player_side(starts: Array) -> String:
+	if starts.is_empty():
+		return "blue"
+	return str((starts[0] as Dictionary).get("owner", "blue"))
+
+
+## 地图内存里 cluster/gate 是 Vector2i，存盘再读回来会变成 "(x, y)" 字符串，两种都认。
+func _cell_from_variant(value: Variant) -> Vector2i:
+	if value is Vector2i:
+		return value
+	if value is Array and (value as Array).size() >= 2:
+		var arr: Array = value
+		return Vector2i(int(arr[0]), int(arr[1]))
+	if value is Dictionary:
+		var dict: Dictionary = value
+		if dict.has("x") and dict.has("y"):
+			return Vector2i(int(dict["x"]), int(dict["y"]))
+		return Vector2i(-1, -1)
+	var text := str(value).strip_edges()
+	if text.begins_with("(") and text.ends_with(")"):
+		var parts := text.substr(1, text.length() - 2).split(",", false)
+		if parts.size() >= 2:
+			return Vector2i(int(parts[0].strip_edges()), int(parts[1].strip_edges()))
+	return Vector2i(-1, -1)
+
+
+func reveal_around(center: Vector2i, animate := true) -> void:
+	reveal_with_radius(center, _reveal_radius, animate)
+
+
+## 开局揭一次（半径 START_REVEAL_RADIUS，不淡入）。之后走路仍走 reveal_around。
+func reveal_start(center: Vector2i) -> void:
+	reveal_with_radius(center, START_REVEAL_RADIUS, false)
+
+
+func reveal_with_radius(center: Vector2i, radius: int, animate: bool) -> void:
+	if _fog_image == null:
+		return
+	var touched := WorldLogic.reveal_cells(center, radius, _explored, _map_w, _map_h, _tile)
+	for raw_cell in touched:
+		var cell: Vector2i = raw_cell
+		_explored[cell] = true
+		_fog_image.set_pixel(cell.x, cell.y, Color.WHITE)
+	if touched.is_empty():
+		return
+	_fog_texture.update(_fog_image)
+	# 立绘揭出归世界侧（物件池在视图）：整批上抛，逐格口径与原 _reveal_tokens 一致。
+	cells_revealed.emit(touched, animate)
+
+
+## 对外揭雾入口（预留：鸟落点揭雾——鸟件上抛落点信号，世界侧转到这里）。
+## 与英雄踏格同一口径：以该格为中心、REVEAL_RADIUS 半径揭雾，立绘揭出走 cells_revealed。
+func reveal_cell(cell: Vector2i) -> void:
+	reveal_around(cell, true)
+
+
+# ------------------------------------------------------------------ 小地图
+
+## 小地图（原 world_view._setup_minimap 原样搬）：
+## 地形配色表烘成底图，小图/大图共用同一张纹理与同一份迷雾材质；tiles 由世界侧传入。
+## 11-10 用户口径：山脉黄、树深绿、内陆水浅蓝、海域深蓝；水/林/山沿四邻描边。
+## 海域 = 从图边连通的水，其余水算内陆湖/河；只影响配色，不改地形号。
+func setup_minimap(tiles: Array) -> void:
+	var colors := [
+		Color("80a85e"), Color("a28254"), Color("2f5a2f"),
+		Color("6fd0ee"), Color("e2c24a"), Color("d6b674"),
+		Color("baaa96"), Color("9c917f"), Color("d2c9b5"), Color("8c8171"),
+		Color("787068"), Color("b8452a"),
+		Color("6fd0ee"), Color("1d4f86"),
+	]
+	var edge_colors := {
+		AdventureModelDefine.FOREST: Color("223e22"),
+		AdventureModelDefine.ROCK: Color("8f7418"),
+		MINIMAP_CLASS_INLAND: Color("2a7f9e"),
+		MINIMAP_CLASS_SEA: Color("0c2c52"),
+	}
+	# 底图整块快写：先把颜色表量化成 RGBA 小端双字（截断口径与 set_pixel 逐位一致），
+	# 再按行查表灌 PackedInt32Array，最后一趟 to_byte_array() 交给 create_from_data，
+	# 省掉逐格 set_pixel 的 Color 装箱；地形号到颜色下标的映射不变。
+	var miss_word := WorldLogic.rgba_word(Color.MAGENTA)
+	var color_words := PackedInt32Array()
+	color_words.resize(256)
+	for i in range(256):
+		if i < colors.size():
+			var entry: Color = colors[i]
+			color_words[i] = WorldLogic.rgba_word(entry)
+		else:
+			color_words[i] = miss_word
+	# 地形号先摊成一格一字节：描边要查四邻，按 byte 数组读比回读 Array 行快。
+	var terrain := PackedByteArray()
+	terrain.resize(_map_w * _map_h)
+	for y in range(_map_h):
+		var row: Array = tiles[y] if y < tiles.size() else []
+		var base := y * _map_w
+		for x in range(_map_w):
+			var terrain_id := int(row[x]) if x < row.size() else 0
+			terrain[base + x] = clampi(terrain_id, 0, 255) if terrain_id >= 0 else 255
+	# 海域判定：从图边所有水格出发，四邻连通的水都算海；剩下的水是内陆湖/河。
+	var sea_mask := PackedByteArray()
+	sea_mask.resize(_map_w * _map_h)
+	var queue := PackedInt32Array()
+	for x in range(_map_w):
+		var top := x
+		if terrain[top] == AdventureModelDefine.WATER and sea_mask[top] == 0:
+			sea_mask[top] = 1
+			queue.append(top)
+		var bottom := (_map_h - 1) * _map_w + x
+		if terrain[bottom] == AdventureModelDefine.WATER and sea_mask[bottom] == 0:
+			sea_mask[bottom] = 1
+			queue.append(bottom)
+	for y in range(_map_h):
+		var left := y * _map_w
+		if terrain[left] == AdventureModelDefine.WATER and sea_mask[left] == 0:
+			sea_mask[left] = 1
+			queue.append(left)
+		var right := y * _map_w + _map_w - 1
+		if terrain[right] == AdventureModelDefine.WATER and sea_mask[right] == 0:
+			sea_mask[right] = 1
+			queue.append(right)
+	var cursor := 0
+	while cursor < queue.size():
+		var idx := queue[cursor]
+		cursor += 1
+		var x := idx % _map_w
+		var y := idx / _map_w
+		if x > 0 and terrain[idx - 1] == AdventureModelDefine.WATER and sea_mask[idx - 1] == 0:
+			sea_mask[idx - 1] = 1
+			queue.append(idx - 1)
+		if x < _map_w - 1 and terrain[idx + 1] == AdventureModelDefine.WATER and sea_mask[idx + 1] == 0:
+			sea_mask[idx + 1] = 1
+			queue.append(idx + 1)
+		if y > 0 and terrain[idx - _map_w] == AdventureModelDefine.WATER and sea_mask[idx - _map_w] == 0:
+			sea_mask[idx - _map_w] = 1
+			queue.append(idx - _map_w)
+		if y < _map_h - 1 and terrain[idx + _map_w] == AdventureModelDefine.WATER and sea_mask[idx + _map_w] == 0:
+			sea_mask[idx + _map_w] = 1
+			queue.append(idx + _map_w)
+	var classes := terrain.duplicate()
+	for i in range(classes.size()):
+		if terrain[i] == AdventureModelDefine.WATER:
+			classes[i] = MINIMAP_CLASS_SEA if sea_mask[i] == 1 else MINIMAP_CLASS_INLAND
+	var words := PackedInt32Array()
+	words.resize(_map_w * _map_h)
+	for i in range(words.size()):
+		words[i] = color_words[classes[i]]
+	# 描边只做四类有实心形状的显示类；图边也算边界，海岸线不会缺一圈。
+	var edge_words := {}
+	for raw_id in edge_colors:
+		edge_words[int(raw_id)] = WorldLogic.rgba_word(edge_colors[raw_id])
+	for y in range(_map_h):
+		var base := y * _map_w
+		for x in range(_map_w):
+			var class_id := int(classes[base + x])
+			if not edge_words.has(class_id):
+				continue
+			var bordered := x == 0 or x == _map_w - 1 or y == 0 or y == _map_h - 1
+			if not bordered:
+				var index := base + x
+				bordered = int(classes[index - 1]) != class_id \
+					or int(classes[index + 1]) != class_id \
+					or int(classes[index - _map_w]) != class_id \
+					or int(classes[index + _map_w]) != class_id
+			if bordered:
+				words[base + x] = edge_words[class_id]
+	var texture := ImageTexture.create_from_image(
+		Image.create_from_data(_map_w, _map_h, false, Image.FORMAT_RGBA8, words.to_byte_array()))
+	# 等距投影由 shader 反算：TextureRect 只挂一张 1:1 占位纹理决定画出来的矩形
+	# （小图是正方形，大图由 AspectRatioContainer 拉成 2:1），真正的底图/迷雾都走 shader uniform。
+	var placeholder := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+	placeholder.fill(Color.WHITE)
+	var placeholder_texture := ImageTexture.create_from_image(placeholder)
+	mini_texture.texture = placeholder_texture
+	# 标记点按 fit_texture 的留边矩形换算，绘制方式必须和它一致，不能改成裁切铺满。
+	mini_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	big_map_image.texture = placeholder_texture
+	# 等距整图的包围盒是 2:1（宽 W+H、高 (W+H)/2）。
+	big_map_aspect.ratio = 2.0
+	big_map_title.text = "世界地图 · %d×%d" % [_map_w, _map_h]
+	var shader := load("res://Assets/Resources/Shaders/minimap_fog.gdshader") as Shader
+	var mini_material := ShaderMaterial.new()
+	mini_material.shader = shader
+	mini_texture.material = mini_material
+	var big_material := ShaderMaterial.new()
+	big_material.shader = shader
+	big_map_image.material = big_material
+	_mini_material = mini_material
+	for raw in [mini_material, big_material]:
+		var material: ShaderMaterial = raw
+		material.set_shader_parameter("base_map", texture)
+		material.set_shader_parameter("explored_map", _fog_texture)
+		material.set_shader_parameter("map_size", Vector2(_map_w, _map_h))
+	var map_span := float(_map_w + _map_h)
+	big_material.set_shader_parameter("view_center", Vector2(map_span * 0.5, map_span * 0.25))
+	big_material.set_shader_parameter("view_span", Vector2(map_span, map_span * 0.5))
+	_mini_view_span = Vector2(MINIMAP_LOCAL_SPAN, MINIMAP_LOCAL_SPAN)
+	_mini_view_center = Vector2(map_span * 0.5, map_span * 0.25)
+	mini_material.set_shader_parameter("view_center", _mini_view_center)
+	mini_material.set_shader_parameter("view_span", _mini_view_span)
+	mini_material.set_shader_parameter("outside_alpha", 1.0)
+	mini_material.set_shader_parameter("circular", 1.0)
+	big_material.set_shader_parameter("outside_alpha", 0.0)
+	big_material.set_shader_parameter("circular", 0.0)
+
+
+func update_minimap(hero_cell: Vector2i) -> void:
+	update_minimap_at(Vector2(hero_cell))
+
+
+## 浮点格坐标版本：移动途中逐帧调，点跟着脚下的连续位置走，不等走到终点才跳。
+func update_minimap_at(cell_pos: Vector2) -> void:
+	if minimap == null or minimap.size.x <= 0.0:
+		return
+	_update_minimap_view(cell_pos)
+	_refresh_mini_markers()
+	var drawn := WorldLogic.fit_texture(minimap.size, mini_texture.texture, Vector2.ZERO)
+	var anchor := WorldLogic.iso_anchor_view(cell_pos, _map_h, _mini_view_center, _mini_view_span)
+	# 圆形小图：玩家贴边时把点夹在内切圆里，别跑到框外。
+	var delta := anchor - Vector2(0.5, 0.5)
+	var dist := delta.length()
+	if dist > 0.46:
+		anchor = Vector2(0.5, 0.5) + delta / dist * 0.46
+	mini_hero.position = drawn.position + anchor * drawn.size - Vector2(3, 3)
+	_update_big_map_hero_at(cell_pos)
+
+
+## 小地图局部窗口：正方形 96×96 等距单位，view 的 u/v 包围盒夹在世界内；
+## 玩家贴世界边时仍在窗口里，格网外的角由 shader 用 fog_color 补满（不透视世界）。
+func _update_minimap_view(cell_pos: Vector2) -> void:
+	var map_span := float(_map_w + _map_h)
+	var hero_u := cell_pos.x - cell_pos.y + float(_map_h)
+	var hero_v := (cell_pos.x + cell_pos.y) * 0.5 + 0.5
+	var half := MINIMAP_LOCAL_SPAN * 0.5
+	_mini_view_span = Vector2(MINIMAP_LOCAL_SPAN, MINIMAP_LOCAL_SPAN)
+	_mini_view_center = Vector2(
+		clampf(hero_u, half, maxf(half, map_span - half)),
+		clampf(hero_v, half, maxf(half, map_span * 0.5 - half)))
+	if _mini_material != null:
+		_mini_material.set_shader_parameter("view_center", _mini_view_center)
+		_mini_material.set_shader_parameter("view_span", _mini_view_span)
+
+
+## 小地图标记：城镇/房子 + 怪红/NPC绿，只收已探索且落在当前局部窗口里的。
+## 当前世界只有 monster（守卫）；type=="npc" 或物件带 npc/peaceful 标记时按 NPC 画绿点。
+func _refresh_mini_markers() -> void:
+	if mini_markers == null:
+		return
+	var items: Array = []
+	for raw in _objects:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		var type := str(obj.get("type", ""))
+		var kind := ""
+		var owner := ""
+		if type == "town":
+			kind = "town"
+			owner = str(obj.get("owner", ""))
+		elif type == "prop":
+			var variant := str(obj.get("variant", ""))
+			if AdventureModelDefine.CITY_BUILDINGS.has(variant) or variant == "paifang":
+				kind = "building"
+		elif type == "monster" or type == "npc" or bool(obj.get("npc", false)) or bool(obj.get("peaceful", false)):
+			var is_npc := type == "npc" or bool(obj.get("npc", false)) or bool(obj.get("peaceful", false))
+			kind = "npc" if is_npc else "monster"
+		if kind.is_empty():
+			continue
+		var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if cell.x < 0 or cell.y < 0 or not is_explored(cell):
+			continue
+		var uv := WorldLogic.iso_anchor_view(Vector2(cell), _map_h, _mini_view_center, _mini_view_span)
+		if uv.x < 0.0 or uv.x > 1.0 or uv.y < 0.0 or uv.y > 1.0:
+			continue
+		items.append({"uv": uv, "kind": kind, "owner": owner})
+	mini_markers.call("set_markers", items)
+
+
+## 大图英雄点按格子比例设锚点：地图无论放大到多少、窗口怎么变，点都压在那一格中心。
+func _update_big_map_hero_at(cell_pos: Vector2) -> void:
+	if big_map_hero == null:
+		return
+	var anchor := WorldLogic.cell_anchor_f(cell_pos, _map_w, _map_h)
+	var rx := anchor.x
+	var ry := anchor.y
+	big_map_hero.anchor_left = rx
+	big_map_hero.anchor_right = rx
+	big_map_hero.anchor_top = ry
+	big_map_hero.anchor_bottom = ry
+
+
+# ------------------------------------------------------------------ 大地图标记
+
+## 标记只在已探索格出现：城镇/矿洞/资源点/宝箱/房子。
+## objects 传物件仓库的活数组（宝箱开了、物件被摘，下次打开大图就少一个）。
+func refresh_big_map_markers(objects: Array) -> void:
+	if big_map_markers == null:
+		return
+	var items: Array = []
+	for raw in objects:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if cell.x < 0 or cell.y < 0 or not is_explored(cell):
+			continue
+		var kind := _marker_kind(obj)
+		if kind.is_empty():
+			continue
+		items.append({
+			"cell": cell,
+			"kind": kind,
+			"owner": str(obj.get("owner", "")),
+			"resource": str(obj.get("resource", "")),
+		})
+	big_map_markers.call("set_markers", items, Vector2i(_map_w, _map_h))
+
+
+func _marker_kind(obj: Dictionary) -> String:
+	var type := str(obj.get("type", ""))
+	# 怪物不上大地图（11-10 用户口径：不然成全景雷达，怪没有秘密）；小地图只画地形与玩家。
+	if type == "town" or type == "mine" or type == "resource" or type == "chest":
+		return type
+	if type == "prop":
+		var variant := str(obj.get("variant", ""))
+		if AdventureModelDefine.CITY_BUILDINGS.has(variant) or variant == "paifang":
+			return "building"
+	return ""
+
+
+# ------------------------------------------------------------------ 石堆轮廓进显示遮罩
+
+## 石头立绘实际盖住的格子：按格子菱形里 alpha 的覆盖率取轮廓，只用来遮范围显示，不改寻路。
+## （原 world_view._rock_footprint 原样搬；贴图加载改走注入的 texture_loader，
+## TILE_W/TILE_H/PROP_HEIGHTS 改收 setup 传入的 _tile/_prop_heights。）
+func _rock_footprint(variant: String) -> Array:
+	if _rock_footprints.has(variant):
+		return _rock_footprints[variant]
+	var offsets: Array = []
+	var texture: Texture2D = _texture_loader.call("art/world/props/%s.webp" % variant)
+	if texture != null and texture.get_width() > 0 and texture.get_height() > 0:
+		var image := texture.get_image()
+		if image != null and not image.is_empty():
+			var target_height := float(_prop_heights.get(variant, 180.0))
+			var target_width := target_height * float(texture.get_width()) / float(texture.get_height())
+			if target_width > 430.0:
+				target_width = 430.0
+				target_height = target_width * float(texture.get_height()) / float(texture.get_width())
+			var img_w := image.get_width()
+			var img_h := image.get_height()
+			for dy in range(-6, 7):
+				for dx in range(-6, 7):
+					var center_x := float(dx - dy) * _tile.x * 0.5
+					var center_y := float(dx + dy) * _tile.y * 0.5
+					var covered := 0
+					var samples := 0
+					for oy in [-0.68, -0.23, 0.23, 0.68]:
+						for ox in [-0.68, -0.23, 0.23, 0.68]:
+							var sx := center_x + float(ox) * _tile.x * 0.5
+							var sy := center_y + float(oy) * _tile.y * 0.5
+							if absf(sx) / (_tile.x * 0.5) + absf(sy) / (_tile.y * 0.5) > 1.0:
+								continue
+							samples += 1
+							var u := (sx + target_width * 0.5) / target_width
+							var v := (sy + target_height) / target_height
+							if u < 0.0 or u > 1.0 or v < 0.0 or v > 1.0:
+								continue
+							var px := clampi(int(u * float(img_w)), 0, img_w - 1)
+							var py := clampi(int(v * float(img_h)), 0, img_h - 1)
+							if image.get_pixel(px, py).a > 0.5:
+								covered += 1
+					if samples > 0 and covered * 5 >= samples:
+						offsets.append(Vector2i(dx, dy))
+	_rock_footprints[variant] = offsets
+	return offsets
+
+
+## 登记一格石堆遮罩（原 world_view._collect_map_object 里 if 块内的那几行原样搬；
+## "是不是石堆 prop"的类型判断留在世界侧，认出后把格子与 variant 传进来）。
+func mark_rock_cell(cell: Vector2i, variant: String) -> void:
+	_rock_mask_cells[cell] = true
+	for raw_off in _rock_footprint(variant):
+		var off: Vector2i = raw_off
+		var masked := cell + off
+		if WorldLogic.in_bounds(masked, _map_w, _map_h):
+			_rock_mask_cells[masked] = true
+
+
+## 台风把石堆卷上天时撤销遮罩（原 world_view 台风卷走物件段里的 _rock_mask_cells.erase(cell)）。
+func unmark_rock_cell(cell: Vector2i) -> void:
+	_rock_mask_cells.erase(cell)
+
+
+## 重建物件登记前清空（原 world_view._build_objects_staged 里的 _rock_mask_cells.clear()）。
+func clear_rock_cells() -> void:
+	_rock_mask_cells.clear()
+
+
+## 只读查询：这一格被石堆轮廓盖着（世界侧画行走范围显示时跳过它）。
+func rock_masked(cell: Vector2i) -> bool:
+	return _rock_mask_cells.has(cell)

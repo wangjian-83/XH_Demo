@@ -1,0 +1,49 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+-- 纯 ctx 条件判定
+  PASS dialogue_active 真分支（ctx.dialogue=true）
+  PASS dialogue_active 假分支（ctx.dialogue=false）
+  PASS dialogue_active 缺失落空
+  PASS 小于(法力比例) 真分支（10/100 < 0.3）
+  PASS 小于(法力比例) 假分支（50/100 >= 0.3）
+  PASS 小于(法力比例) 缺失落空（无 ctx 当满）
+  PASS 小于(法力比例) 无蓝单位落空（max_mp=0 当满）
+  PASS 左值=法力比例 时按 0~1 写（value 0.3）
+  PASS 大于(状态条数) 真分支（2 > 1）
+  PASS 大于(状态条数) 假分支（2 不大于 2）
+  PASS 大于(状态条数) 缺失落空（0 > 0 不成立）
+  PASS enemy_type_boss 真分支（ctx.enemy_boss=true）
+  PASS enemy_type_boss 缺失落空
+  PASS enemy_type_ranged 真分支
+  PASS enemy_type_healer 真分支
+  PASS random_chance 真分支（roll 0.1 < 50%）
+  PASS random_chance 假分支（roll 0.9 >= 50%）
+  PASS random_chance 缺失落空
+  PASS 存在(自身状态) 真分支
+  PASS 存在(自身状态) 假分支
+  PASS 存在(目标状态) 真分支
+  PASS 存在(技能可用) 真分支
+  PASS 存在(技能可用) 假分支
+  PASS 大于(金币) 真分支
+  PASS gold_gt 缺失落空
+  PASS 大于(物品数量) 真分支（5 > 3）
+  PASS has_item 假分支（5 不大于 5）
+  PASS 大于(物品数量) 缺失落空
+  PASS 等于(任务状态) 真分支（已完成=2）
+  PASS 等于(任务状态) 假分支（2 != 1）
+-- 棋战真喂 ctx
+  FAIL choose_action 被调用一次
+  PASS 树计划走通（t_hit → r1）
+  FAIL ctx.mp = 10
+  FAIL ctx.max_mp = 100
+  FAIL ctx.status_count = 2（身上 2 个状态）
+  FAIL ctx.enemy_boss = true（对面有首领）
+  FAIL ctx.status_ids 是数组
+  FAIL ctx.ready_skills 是数组
+  FAIL ctx.enemy_ranged 是布尔
+  FAIL ctx.enemy_healer 是布尔
+  FAIL ctx.dialogue 存在且恒 false
+
+RESULT: 31 passed, 10 failed

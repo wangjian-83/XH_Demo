@@ -1,0 +1,74 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+  PASS 空数据只有地面
+  PASS 空数据当前是地面
+  PASS 空数据速度=300，与接入前一致
+  PASS 空数据姿态=walk
+  PASS 能力列表按数据声明
+  PASS active 生效
+  PASS 跑档读数据
+  PASS 默认档按介质取
+  PASS 没写的档回落到缺省
+  PASS 没声明的介质不能切
+  PASS 只声明能力、不写参数也能解析
+  PASS air 参数全走缺省
+  PASS 字符串 JSON 也能解析
+  PASS 单点路径不接受
+  PASS 两点以上开始走
+  PASS 半秒走 50 像素 | (50.0, 0.0)
+  PASS 还没到第一个路点
+  PASS 当前段进度=0.5
+  PASS 1 秒到第一个路点 | (100.0, 0.0)
+  PASS 路点数 +1
+  PASS 下一段时长=100/100
+  PASS 走完
+  PASS 落在终点 | (100.0, 100.0)
+  PASS 走完自动停
+  PASS 一帧跨过路点不丢距离 | (15.0, 0.0)
+  PASS 跨过的路点记进 index
+  PASS 步频用整段时长（10/100），不用剩余距离
+  PASS 暂停时不动
+  PASS 恢复后走完
+  PASS 没绑网格时地面未就绪
+  PASS 绑网格后就绪
+  PASS 空地可过
+  PASS 实心格不可过
+  PASS 越界不可过
+  PASS 一步代价=1
+  PASS 注入查询后地面就绪
+  PASS 注入通行=真
+  PASS 注入通行=假
+  PASS 注入代价生效
+  PASS 水面未接数据时未就绪
+  PASS 注入地形查询后就绪
+  PASS 水地形可过
+  PASS 非水地形不可过
+  PASS 空中未接高度轴未就绪
+  PASS 地下未接层数据未就绪
+  PASS 请求移动成功
+  PASS 镜头段=出发格到下一格
+  PASS 刚出发时段进度=0
+  PASS 没到格不发 step
+  PASS 走了 30/100 像素，段进度=0.3
+  PASS 跨过第一格发一次
+  PASS 第二格再发一次
+  PASS 走完发 finished
+  PASS 脚下格更新
+  PASS 走完回 idle
+  PASS 控制器速度来自模型
+  PASS 再次请求移动
+  PASS 暂停期间不动
+  PASS 恢复后走完
+  PASS 实心格拒绝
+  PASS 拒绝原因=cell
+  PASS 中止回 idle
+  PASS 中止不发 finished
+  PASS 没有可用介质时不能动
+  PASS 未接入介质拒绝移动
+  PASS 拒绝原因=mode
+  PASS 能切回有介质的档
+  PASS 数据没声明的介质切不过去
+
+RESULT: 68 passed, 0 failed
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

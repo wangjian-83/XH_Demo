@@ -1,0 +1,1378 @@
+{
+  "files": [
+    {
+      "path": "Addons/EventEditor/plugin.gd",
+      "scene": {
+        "_mount_panel": "MountPanel",
+        "_unmount_panel": "UnmountPanel",
+        "_reload_panel": "ReloadPanel"
+      },
+      "member": {
+        "_panel": "panel",
+        "_dock": "dock"
+      },
+      "scopes": [
+        {
+          "start": 24,
+          "end": 45,
+          "names": {
+            "resource": "_resource",
+            "script": "_script"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Addons/EventEditor/event_graph_store.gd",
+      "scene": {
+        "new_dialogue": "NewDialogue",
+        "new_dialogue_node": "NewDialogueNode",
+        "new_trigger": "NewTrigger",
+        "trigger_type_name": "TriggerTypeName",
+        "next_id": "NextId",
+        "load_file": "LoadFile",
+        "save_file": "SaveFile",
+        "graph_to_text": "GraphToText",
+        "text_to_graph": "TextToGraph",
+        "normalize_graph": "NormalizeGraph",
+        "_normalize_node": "NormalizeNode",
+        "_normalize_option": "NormalizeOption",
+        "_normalize_trigger": "NormalizeTrigger",
+        "_normalize_items": "NormalizeItems",
+        "_normalize_enemies": "NormalizeEnemies",
+        "_normalize_rewards": "NormalizeRewards",
+        "_normalize_reward_row": "NormalizeRewardRow",
+        "_normalize_constraints": "NormalizeConstraints",
+        "_normalize_constraint_row": "NormalizeConstraintRow",
+        "_normalize_item": "NormalizeItem",
+        "_append_extras": "AppendExtras",
+        "validate": "Validate",
+        "_collect_reachable": "CollectReachable",
+        "_collect_trigger": "CollectTrigger",
+        "_has_end_path": "HasEndPath",
+        "_as_dict": "AsDict",
+        "_as_array": "AsArray",
+        "_id_or_empty": "IdOrEmpty",
+        "_nullable_id": "NullableId",
+        "_to_int": "ToInt",
+        "_normalize_pos": "NormalizePos",
+        "_number_or": "NumberOr"
+      },
+      "member": {},
+      "scopes": [
+        {
+          "start": 64,
+          "end": 76,
+          "names": {
+            "clean_tag": "_cleanTag",
+            "node": "_node",
+            "root": "_root"
+          }
+        },
+        {
+          "start": 77,
+          "end": 90,
+          "names": {
+            "position": "_position"
+          }
+        },
+        {
+          "start": 91,
+          "end": 128,
+          "names": {
+            "display_name": "displayName",
+            "trigger_type": "_triggerType",
+            "position": "_position",
+            "trigger": "_trigger"
+          }
+        },
+        {
+          "start": 148,
+          "end": 161,
+          "names": {
+            "used": "_used",
+            "raw_key": "_rawKey",
+            "index": "_index"
+          }
+        },
+        {
+          "start": 162,
+          "end": 179,
+          "names": {
+            "text": "_text",
+            "parser": "_parser"
+          }
+        },
+        {
+          "start": 180,
+          "end": 196,
+          "names": {
+            "normalized": "_normalized",
+            "dir_path": "_dirPath",
+            "error": "_error",
+            "file": "_file"
+          }
+        },
+        {
+          "start": 201,
+          "end": 209,
+          "names": {
+            "parsed": "_parsed"
+          }
+        },
+        {
+          "start": 210,
+          "end": 255,
+          "names": {
+            "source": "_source",
+            "graph": "_graph",
+            "nodes": "_nodes",
+            "raw_nodes": "_rawNodes",
+            "node_map": "_nodeMap",
+            "raw_key": "_rawKey",
+            "key": "_key",
+            "triggers": "_triggers",
+            "raw_triggers": "_rawTriggers",
+            "trigger_map": "_triggerMap",
+            "has_root": "_hasRoot",
+            "root": "_root",
+            "start_id": "_startId",
+            "root_keys": "_rootKeys",
+            "keep_root": "_keepRoot"
+          }
+        },
+        {
+          "start": 256,
+          "end": 279,
+          "names": {
+            "source": "_source",
+            "node": "_node",
+            "raw_id": "_rawId",
+            "portrait": "_portrait",
+            "portrait_text": "_portraitText",
+            "options": "_options",
+            "entry": "_entry"
+          }
+        },
+        {
+          "start": 280,
+          "end": 290,
+          "names": {
+            "source": "_source",
+            "option": "_option"
+          }
+        },
+        {
+          "start": 291,
+          "end": 343,
+          "names": {
+            "source": "_source",
+            "trigger": "_trigger",
+            "raw_id": "_rawId",
+            "trigger_type": "_triggerType",
+            "require": "_require",
+            "mode": "_mode",
+            "panel_args": "_panelArgs",
+            "field": "_field"
+          }
+        },
+        {
+          "start": 344,
+          "end": 350,
+          "names": {
+            "items": "_items",
+            "entry": "_entry"
+          }
+        },
+        {
+          "start": 351,
+          "end": 359,
+          "names": {
+            "enemies": "_enemies",
+            "entry": "_entry",
+            "enemy_text": "_enemyText"
+          }
+        },
+        {
+          "start": 360,
+          "end": 380,
+          "names": {
+            "rows": "_rows",
+            "raw": "_raw",
+            "entry": "_entry",
+            "row": "_row",
+            "gold": "_gold",
+            "item": "_item",
+            "item_id": "_itemId"
+          }
+        },
+        {
+          "start": 381,
+          "end": 396,
+          "names": {
+            "source": "_source",
+            "type_text": "_typeText",
+            "row": "_row"
+          }
+        },
+        {
+          "start": 397,
+          "end": 405,
+          "names": {
+            "rows": "_rows",
+            "entry": "_entry",
+            "row": "_row"
+          }
+        },
+        {
+          "start": 406,
+          "end": 418,
+          "names": {
+            "source": "_source",
+            "type_text": "_typeText",
+            "row": "_row"
+          }
+        },
+        {
+          "start": 419,
+          "end": 434,
+          "names": {
+            "item": "_item",
+            "source": "_source"
+          }
+        },
+        {
+          "start": 435,
+          "end": 444,
+          "names": {
+            "key": "_key",
+            "key_text": "_keyText"
+          }
+        },
+        {
+          "start": 445,
+          "end": 626,
+          "names": {
+            "errors": "_errors",
+            "tag": "_tag",
+            "nodes": "_nodes",
+            "triggers": "_triggers",
+            "root_id": "_rootId",
+            "root_count": "_rootCount",
+            "raw_key": "_rawKey",
+            "root_trigger": "_rootTrigger",
+            "start": "_start",
+            "seen_node_ids": "_seenNodeIds",
+            "key": "_key",
+            "node": "_node",
+            "node_id": "_nodeId",
+            "options_value": "_optionsValue",
+            "options": "_options",
+            "index": "_index",
+            "option": "_option",
+            "option_next": "_optionNext",
+            "option_trigger": "_optionTrigger",
+            "node_next": "_nodeNext",
+            "seen_trigger_ids": "_seenTriggerIds",
+            "trigger": "_trigger",
+            "trigger_id": "_triggerId",
+            "type_text": "_typeText",
+            "gold": "_gold",
+            "items": "_items",
+            "item": "_item",
+            "enemy_count": "_enemyCount",
+            "entry": "_entry",
+            "rewards": "_rewards",
+            "reward": "_reward",
+            "reward_type": "_rewardType",
+            "panel_args": "_panelArgs",
+            "mode": "_mode",
+            "constraints": "_constraints",
+            "constraint": "_constraint",
+            "constraint_type": "_constraintType",
+            "next_node": "_nextNode",
+            "next_trigger": "_nextTrigger",
+            "reach": "_reach",
+            "reach_nodes": "_reachNodes",
+            "reach_triggers": "_reachTriggers"
+          }
+        },
+        {
+          "start": 627,
+          "end": 651,
+          "names": {
+            "root_trigger": "rootTrigger",
+            "reach_nodes": "_reachNodes",
+            "reach_triggers": "_reachTriggers",
+            "stack_nodes": "_stackNodes",
+            "node_id": "_nodeId",
+            "node": "_node",
+            "node_next": "_nodeNext",
+            "entry": "_entry",
+            "option": "_option",
+            "option_next": "_optionNext",
+            "option_trigger": "_optionTrigger"
+          }
+        },
+        {
+          "start": 652,
+          "end": 667,
+          "names": {
+            "trigger_id": "triggerId",
+            "reach_triggers": "reachTriggers",
+            "stack_nodes": "stackNodes",
+            "queue": "_queue",
+            "current": "_current",
+            "trigger": "_trigger",
+            "next_node": "_nextNode",
+            "next_trigger": "_nextTrigger"
+          }
+        },
+        {
+          "start": 668,
+          "end": 690,
+          "names": {
+            "reach_nodes": "reachNodes",
+            "reach_triggers": "reachTriggers",
+            "raw_key": "_rawKey",
+            "trigger": "_trigger",
+            "node": "_node",
+            "options": "_options",
+            "entry": "_entry",
+            "option": "_option"
+          }
+        },
+        {
+          "start": 705,
+          "end": 713,
+          "names": {
+            "text": "_text"
+          }
+        },
+        {
+          "start": 714,
+          "end": 729,
+          "names": {
+            "text": "_text"
+          }
+        },
+        {
+          "start": 730,
+          "end": 746,
+          "names": {
+            "default_x": "_defaultX",
+            "default_y": "_defaultY",
+            "result": "_result",
+            "pair": "_pair",
+            "point": "_point",
+            "point_map": "_pointMap"
+          }
+        },
+        {
+          "start": 747,
+          "end": 760,
+          "names": {
+            "text": "_text"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Addons/EventEditor/event_editor_panel.gd",
+      "scene": {
+        "StoreScript": "STORE_SCRIPT",
+        "_build_ui": "BuildUi",
+        "_add_button": "AddButton",
+        "_add_section": "AddSection",
+        "_add_line": "AddLine",
+        "_add_readonly": "AddReadonly",
+        "_add_spin": "AddSpin",
+        "_add_inline_spin": "AddInlineSpin",
+        "_add_text": "AddText",
+        "_load_initial": "LoadInitial",
+        "_set_graph_data": "SetGraphData",
+        "_rebuild_graph": "RebuildGraph",
+        "_add_dialogue_graph_node": "AddDialogueGraphNode",
+        "_add_trigger_graph_node": "AddTriggerGraphNode",
+        "_add_output_row": "AddOutputRow",
+        "_register_graph_node": "RegisterGraphNode",
+        "_connect_from_data": "ConnectFromData",
+        "_connect_names": "ConnectNames",
+        "_trigger_summary": "TriggerSummary",
+        "_sync_positions": "SyncPositions",
+        "_write_pos": "WritePos",
+        "_on_end_node_move": "OnEndNodeMove",
+        "_on_connection_request": "OnConnectionRequest",
+        "_on_disconnection_request": "OnDisconnectionRequest",
+        "_prune_port": "PrunePort",
+        "_disconnect_connection": "DisconnectConnection",
+        "_on_node_selected": "OnNodeSelected",
+        "_on_node_deselected": "OnNodeDeselected",
+        "_on_delete_nodes_request": "OnDeleteNodesRequest",
+        "_on_delete_selected": "OnDeleteSelected",
+        "_delete_keys": "DeleteKeys",
+        "_build_sidebar": "BuildSidebar",
+        "_clear_sidebar": "ClearSidebar",
+        "_refresh_sidebar": "RefreshSidebar",
+        "_build_dialogue_sidebar": "BuildDialogueSidebar",
+        "_add_option_row": "AddOptionRow",
+        "_on_add_option": "OnAddOption",
+        "_on_remove_option": "OnRemoveOption",
+        "_add_reward_row": "AddRewardRow",
+        "_add_constraint_row": "AddConstraintRow",
+        "_add_value_row": "AddValueRow",
+        "_rebuild_value_row": "RebuildValueRow",
+        "_type_label": "TypeLabel",
+        "_value_is_numeric": "ValueIsNumeric",
+        "_value_has_table": "ValueHasTable",
+        "_on_value_type_changed": "OnValueTypeChanged",
+        "_on_add_reward": "OnAddReward",
+        "_on_add_constraint": "OnAddConstraint",
+        "_on_remove_value_row": "OnRemoveValueRow",
+        "_on_value_pick_pressed": "OnValuePickPressed",
+        "_on_reward_pick_search": "OnRewardPickSearch",
+        "_fill_pick_list": "FillPickList",
+        "_table_id": "TableId",
+        "_on_reward_pick_selected": "OnRewardPickSelected",
+        "_pick_display_text": "PickDisplayText",
+        "_data_entry_name": "DataEntryName",
+        "_data_table": "DataTable",
+        "_panel_rows": "PanelRows",
+        "_panel_arg_options": "PanelArgOptions",
+        "_fill_panel_arg_row": "FillPanelArgRow",
+        "_collect_value_rows": "CollectValueRows",
+        "_collect_reward_rows": "CollectRewardRows",
+        "_collect_constraint_rows": "CollectConstraintRows",
+        "_build_trigger_sidebar": "BuildTriggerSidebar",
+        "_on_apply_node": "OnApplyNode",
+        "_apply_dialogue": "ApplyDialogue",
+        "_apply_trigger": "ApplyTrigger",
+        "_set_field_error": "SetFieldError",
+        "_on_new_pressed": "OnNewPressed",
+        "_on_new_confirmed": "OnNewConfirmed",
+        "_default_tag": "DefaultTag",
+        "_on_open_pressed": "OnOpenPressed",
+        "_on_open_file_selected": "OnOpenFileSelected",
+        "_on_save": "OnSave",
+        "_on_save_as": "OnSaveAs",
+        "_on_save_file_selected": "OnSaveFileSelected",
+        "_write_file": "WriteFile",
+        "_on_validate": "OnValidate",
+        "_current_tag": "CurrentTag",
+        "_on_tag_changed": "OnTagChanged",
+        "_update_file_label": "UpdateFileLabel",
+        "_show_message": "ShowMessage",
+        "_set_status": "SetStatus",
+        "_on_add_node": "OnAddNode",
+        "_on_graph_popup_request": "OnGraphPopupRequest",
+        "_on_add_menu_id": "OnAddMenuId",
+        "_create_node": "CreateNode",
+        "_select_key": "SelectKey",
+        "_next_free_pos": "NextFreePos",
+        "_lookup_node_name": "LookupNodeName",
+        "_trigger_type": "TriggerType",
+        "_make_key": "MakeKey",
+        "_key_kind": "KeyKind",
+        "_key_id": "KeyId",
+        "_items_text": "ItemsText",
+        "_parse_items": "ParseItems",
+        "_parse_enemies": "ParseEnemies",
+        "_pos_to_vector": "PosToVector",
+        "_id_text": "IdText",
+        "_as_dict": "AsDict",
+        "_as_array": "AsArray",
+        "_safe_file_name": "SafeFileName"
+      },
+      "member": {
+        "_store": "store",
+        "_data": "data",
+        "_file_path": "filePath",
+        "_split": "split",
+        "_graph_edit": "graphEdit",
+        "_props_box": "propsBox",
+        "_options_box": "optionsBox",
+        "_file_label": "fileLabel",
+        "_status": "status",
+        "_tag_edit": "tagEdit",
+        "_add_type_picker": "addTypePicker",
+        "_open_dialog": "openDialog",
+        "_save_dialog": "saveDialog",
+        "_message": "message",
+        "_new_dialog": "newDialog",
+        "_new_tag_edit": "newTagEdit",
+        "_add_menu": "addMenu",
+        "_popup_graph_pos": "popupGraphPos",
+        "_key_to_name": "keyToName",
+        "_name_to_key": "nameToKey",
+        "_selected_kind": "selectedKind",
+        "_selected_id": "selectedId",
+        "_selected_keys": "selectedKeys",
+        "_f_speaker": "fSpeaker",
+        "_f_text": "fText",
+        "_f_portrait": "fPortrait",
+        "_f_uitype": "fUitype",
+        "_f_continue": "fContinue",
+        "_f_enemies": "fEnemies",
+        "_f_level": "fLevel",
+        "_f_require": "fRequire",
+        "_f_max_rounds": "fMaxRounds",
+        "_f_gold": "fGold",
+        "_f_items": "fItems",
+        "_f_x": "fX",
+        "_f_y": "fY",
+        "_f_mode": "fMode",
+        "_f_time": "fTime",
+        "_f_turns": "fTurns",
+        "_f_quest_id": "fQuestId",
+        "_f_loot_bonus": "fLootBonus",
+        "_f_panel_id": "fPanelId",
+        "_f_panel_arg": "fPanelArg",
+        "_f_panel_arg_box": "fPanelArgBox",
+        "_f_panel_extra": "fPanelExtra",
+        "_f_rewards_box": "fRewardsBox",
+        "_f_reward_rows": "fRewardRows",
+        "_f_constraints_box": "fConstraintsBox",
+        "_f_constraint_rows": "fConstraintRows",
+        "_pick_popup": "pickPopup",
+        "_pick_title": "pickTitle",
+        "_pick_search": "pickSearch",
+        "_pick_list": "pickList",
+        "_pick_row": "pickRow",
+        "_reward_tables": "rewardTables",
+        "_f_error": "fError",
+        "_f_option_rows": "fOptionRows"
+      },
+      "scopes": [
+        {
+          "start": 97,
+          "end": 253,
+          "names": {
+            "head": "_head",
+            "toolbar": "_toolbar",
+            "node_bar": "_nodeBar",
+            "type_label": "_typeLabel",
+            "label_text": "_labelText",
+            "tag_bar": "_tagBar",
+            "tag_label": "_tagLabel",
+            "side_scroll": "_sideScroll",
+            "i": "_i",
+            "pick_box": "_pickBox",
+            "new_box": "_newBox",
+            "new_label": "_newLabel",
+            "tail": "_tail"
+          }
+        },
+        {
+          "start": 254,
+          "end": 261,
+          "names": {
+            "button": "_button"
+          }
+        },
+        {
+          "start": 262,
+          "end": 270,
+          "names": {
+            "separator": "_separator",
+            "label": "_label"
+          }
+        },
+        {
+          "start": 271,
+          "end": 281,
+          "names": {
+            "label_text": "labelText",
+            "label": "_label",
+            "edit": "_edit"
+          }
+        },
+        {
+          "start": 282,
+          "end": 294,
+          "names": {
+            "label_text": "labelText",
+            "label": "_label",
+            "value_label": "_valueLabel"
+          }
+        },
+        {
+          "start": 295,
+          "end": 308,
+          "names": {
+            "label_text": "labelText",
+            "min_value": "minValue",
+            "max_value": "maxValue",
+            "label": "_label",
+            "spin": "_spin"
+          }
+        },
+        {
+          "start": 309,
+          "end": 326,
+          "names": {
+            "label_text": "labelText",
+            "max_value": "maxValue",
+            "box": "_box",
+            "label": "_label",
+            "spin": "_spin"
+          }
+        },
+        {
+          "start": 327,
+          "end": 341,
+          "names": {
+            "label_text": "labelText",
+            "label": "_label",
+            "edit": "_edit"
+          }
+        },
+        {
+          "start": 342,
+          "end": 353,
+          "names": {
+            "sample": "_sample",
+            "data": "_data"
+          }
+        },
+        {
+          "start": 354,
+          "end": 368,
+          "names": {
+            "file_path": "filePath"
+          }
+        },
+        {
+          "start": 369,
+          "end": 392,
+          "names": {
+            "child": "_child",
+            "index": "_index",
+            "nodes": "_nodes",
+            "raw_key": "_rawKey",
+            "triggers": "_triggers"
+          }
+        },
+        {
+          "start": 393,
+          "end": 421,
+          "names": {
+            "graph_node": "_graphNode",
+            "speaker": "_speaker",
+            "display": "_display",
+            "body": "_body",
+            "text": "_text",
+            "options": "_options",
+            "i": "_i",
+            "option": "_option"
+          }
+        },
+        {
+          "start": 422,
+          "end": 445,
+          "names": {
+            "graph_node": "_graphNode",
+            "type_text": "_typeText",
+            "display": "_display",
+            "type_label": "_typeLabel",
+            "body": "_body"
+          }
+        },
+        {
+          "start": 446,
+          "end": 461,
+          "names": {
+            "graph_node": "graphNode",
+            "row_box": "_rowBox",
+            "label": "_label"
+          }
+        },
+        {
+          "start": 462,
+          "end": 472,
+          "names": {
+            "graph_node": "graphNode",
+            "key": "_key"
+          }
+        },
+        {
+          "start": 473,
+          "end": 509,
+          "names": {
+            "nodes": "_nodes",
+            "raw_key": "_rawKey",
+            "node_id": "_nodeId",
+            "node": "_node",
+            "from_name": "_fromName",
+            "options": "_options",
+            "next_id": "_nextId",
+            "i": "_i",
+            "option": "_option",
+            "trigger_id": "_triggerId",
+            "triggers": "_triggers",
+            "trigger": "_trigger",
+            "next_node": "_nextNode",
+            "next_trigger": "_nextTrigger"
+          }
+        },
+        {
+          "start": 510,
+          "end": 517,
+          "names": {
+            "from_name": "fromName",
+            "from_port": "fromPort",
+            "to_name": "toName"
+          }
+        },
+        {
+          "start": 518,
+          "end": 605,
+          "names": {
+            "type_text": "_typeText",
+            "lines": "_lines",
+            "names": "_names",
+            "entry": "_entry",
+            "enemy": "_enemy",
+            "require_text": "_requireText",
+            "require_names": "_requireNames",
+            "battle_gold": "_battleGold",
+            "battle_items": "_battleItems",
+            "rewards": "_rewards",
+            "reward": "_reward",
+            "reward_type": "_rewardType",
+            "reward_label": "_rewardLabel",
+            "quest_id": "_questId",
+            "constraints": "_constraints",
+            "constraint": "_constraint",
+            "constraint_type": "_constraintType",
+            "constraint_label": "_constraintLabel",
+            "next_node": "_nextNode",
+            "next_trigger": "_nextTrigger"
+          }
+        },
+        {
+          "start": 606,
+          "end": 616,
+          "names": {
+            "raw_key": "_rawKey",
+            "key": "_key",
+            "node_name": "_nodeName",
+            "graph_node": "_graphNode"
+          }
+        },
+        {
+          "start": 617,
+          "end": 631,
+          "names": {
+            "kind": "_kind",
+            "id": "_id",
+            "position": "_position",
+            "nodes": "_nodes",
+            "triggers": "_triggers"
+          }
+        },
+        {
+          "start": 638,
+          "end": 703,
+          "names": {
+            "from_node": "fromNode",
+            "from_port": "fromPort",
+            "to_node": "toNode",
+            "to_port": "toPort",
+            "source": "_source",
+            "target": "_target",
+            "source_kind": "_sourceKind",
+            "source_id": "_sourceId",
+            "target_kind": "_targetKind",
+            "target_id": "_targetId",
+            "triggers": "_triggers",
+            "trigger": "_trigger",
+            "nodes": "_nodes",
+            "node": "_node",
+            "options": "_options",
+            "option_index": "_optionIndex",
+            "option": "_option"
+          }
+        },
+        {
+          "start": 704,
+          "end": 749,
+          "names": {
+            "from_node": "fromNode",
+            "from_port": "fromPort",
+            "to_node": "toNode",
+            "to_port": "toPort",
+            "source": "_source",
+            "target": "_target",
+            "source_kind": "_sourceKind",
+            "target_kind": "_targetKind",
+            "target_id": "_targetId",
+            "triggers": "_triggers",
+            "trigger_id": "_triggerId",
+            "trigger": "_trigger",
+            "node_id": "_nodeId",
+            "nodes": "_nodes",
+            "node": "_node",
+            "options": "_options",
+            "option_index": "_optionIndex",
+            "option": "_option"
+          }
+        },
+        {
+          "start": 750,
+          "end": 769,
+          "names": {
+            "from_node": "fromNode",
+            "from_port": "fromPort",
+            "keep_kind": "keepKind",
+            "keep_name": "keepName",
+            "source": "_source",
+            "source_kind": "_sourceKind",
+            "raw_conn": "_rawConn",
+            "conn": "_conn",
+            "target_name": "_targetName",
+            "target": "_target",
+            "kind": "_kind"
+          }
+        },
+        {
+          "start": 781,
+          "end": 792,
+          "names": {
+            "info": "_info"
+          }
+        },
+        {
+          "start": 793,
+          "end": 815,
+          "names": {
+            "info": "_info",
+            "key": "_key",
+            "raw_key": "_rawKey",
+            "remaining": "_remaining"
+          }
+        },
+        {
+          "start": 816,
+          "end": 824,
+          "names": {
+            "keys": "_keys",
+            "raw_name": "_rawName",
+            "info": "_info"
+          }
+        },
+        {
+          "start": 825,
+          "end": 831,
+          "names": {
+            "keys": "_keys"
+          }
+        },
+        {
+          "start": 832,
+          "end": 893,
+          "names": {
+            "filtered": "_filtered",
+            "blocked_root": "_blockedRoot",
+            "raw_key": "_rawKey",
+            "key": "_key",
+            "nodes": "_nodes",
+            "triggers": "_triggers",
+            "removed_nodes": "_removedNodes",
+            "removed_triggers": "_removedTriggers",
+            "kind": "_kind",
+            "id": "_id",
+            "node": "_node",
+            "entry": "_entry",
+            "option": "_option",
+            "trigger": "_trigger",
+            "start": "_start"
+          }
+        },
+        {
+          "start": 903,
+          "end": 939,
+          "names": {
+            "child": "_child"
+          }
+        },
+        {
+          "start": 946,
+          "end": 982,
+          "names": {
+            "nodes": "_nodes",
+            "node": "_node",
+            "portrait": "_portrait",
+            "options": "_options",
+            "hint": "_hint",
+            "entry": "_entry"
+          }
+        },
+        {
+          "start": 983,
+          "end": 1016,
+          "names": {
+            "box": "_box",
+            "header": "_header",
+            "title": "_title",
+            "remove_button": "_removeButton",
+            "text_edit": "_textEdit",
+            "current": "_current",
+            "next_id": "_nextId",
+            "next_label": "_nextLabel",
+            "parent": "_parent"
+          }
+        },
+        {
+          "start": 1021,
+          "end": 1037,
+          "names": {
+            "i": "_i",
+            "row_box": "_rowBox",
+            "header": "_header"
+          }
+        },
+        {
+          "start": 1046,
+          "end": 1085,
+          "names": {
+            "rows_array": "rowsArray",
+            "with_item_count": "withItemCount",
+            "constraint_style": "constraintStyle",
+            "default_type": "_defaultType",
+            "row": "_row",
+            "box": "_box",
+            "head": "_head",
+            "type_picker": "_typePicker",
+            "key": "_key",
+            "item_index": "_itemIndex",
+            "remove_button": "_removeButton",
+            "value_host": "_valueHost"
+          }
+        },
+        {
+          "start": 1086,
+          "end": 1122,
+          "names": {
+            "host": "_host",
+            "child": "_child",
+            "type_text": "_typeText",
+            "constraint_style": "_constraintStyle",
+            "pick_label": "_pickLabel",
+            "pick_button": "_pickButton",
+            "value_label": "_valueLabel",
+            "value_spin": "_valueSpin"
+          }
+        },
+        {
+          "start": 1123,
+          "end": 1132,
+          "names": {
+            "type_text": "typeText",
+            "constraint_style": "constraintStyle"
+          }
+        },
+        {
+          "start": 1133,
+          "end": 1136,
+          "names": {
+            "type_text": "typeText"
+          }
+        },
+        {
+          "start": 1137,
+          "end": 1140,
+          "names": {
+            "type_text": "typeText"
+          }
+        },
+        {
+          "start": 1141,
+          "end": 1150,
+          "names": {
+            "picker": "_picker"
+          }
+        },
+        {
+          "start": 1163,
+          "end": 1174,
+          "names": {
+            "rows_array": "rowsArray",
+            "i": "_i",
+            "box": "_box"
+          }
+        },
+        {
+          "start": 1175,
+          "end": 1184,
+          "names": {
+            "kind": "_kind"
+          }
+        },
+        {
+          "start": 1189,
+          "end": 1204,
+          "names": {
+            "filter_text": "filterText",
+            "kind": "_kind",
+            "needle": "_needle",
+            "entry": "_entry",
+            "data": "_data",
+            "id": "_id",
+            "display_name": "_displayName",
+            "index": "_index"
+          }
+        },
+        {
+          "start": 1211,
+          "end": 1221,
+          "names": {
+            "id": "_id",
+            "button": "_button"
+          }
+        },
+        {
+          "start": 1222,
+          "end": 1228,
+          "names": {
+            "display_name": "_displayName"
+          }
+        },
+        {
+          "start": 1229,
+          "end": 1237,
+          "names": {
+            "entry": "_entry",
+            "data": "_data",
+            "display_name": "_displayName"
+          }
+        },
+        {
+          "start": 1238,
+          "end": 1254,
+          "names": {
+            "table_name": "_tableName",
+            "rows": "_rows",
+            "path": "_path",
+            "parsed": "_parsed"
+          }
+        },
+        {
+          "start": 1255,
+          "end": 1268,
+          "names": {
+            "table_name": "tableName",
+            "rows": "_rows",
+            "path": "_path",
+            "parsed": "_parsed"
+          }
+        },
+        {
+          "start": 1269,
+          "end": 1292,
+          "names": {
+            "key_field": "_keyField",
+            "out": "_out",
+            "raw": "_raw",
+            "row": "_row",
+            "key": "_key",
+            "label": "_label"
+          }
+        },
+        {
+          "start": 1293,
+          "end": 1350,
+          "names": {
+            "current_args": "currentArgs",
+            "child": "_child",
+            "panel_id": "_panelId",
+            "note": "_note",
+            "def": "_def",
+            "arg_key": "_argKey",
+            "arg_label": "_argLabel",
+            "picker": "_picker",
+            "empty_index": "_emptyIndex",
+            "current_value": "_currentValue",
+            "found": "_found",
+            "option": "_option",
+            "option_index": "_optionIndex",
+            "legacy_index": "_legacyIndex",
+            "extra_parts": "_extraParts",
+            "extra_key": "_extraKey",
+            "extra_note": "_extraNote"
+          }
+        },
+        {
+          "start": 1351,
+          "end": 1367,
+          "names": {
+            "rows_source": "rowsSource",
+            "numeric_types": "numericTypes",
+            "with_item_count": "withItemCount",
+            "rows": "_rows",
+            "raw_row": "_rawRow",
+            "row": "_row",
+            "type_text": "_typeText",
+            "out": "_out",
+            "id": "_id"
+          }
+        },
+        {
+          "start": 1376,
+          "end": 1600,
+          "names": {
+            "triggers": "_triggers",
+            "trigger": "_trigger",
+            "type_text": "_typeText",
+            "type_label": "_typeLabel",
+            "next_node": "_nextNode",
+            "next_trigger": "_nextTrigger",
+            "next_text": "_nextText",
+            "next_label": "_nextLabel",
+            "names": "_names",
+            "entry": "_entry",
+            "require_label": "_requireLabel",
+            "pair": "_pair",
+            "pair_index": "_pairIndex",
+            "wanted_require": "_wantedRequire",
+            "i": "_i",
+            "hint": "_hint",
+            "xy_row": "_xyRow",
+            "mode_label": "_modeLabel",
+            "current_mode": "_currentMode",
+            "time_box": "_timeBox",
+            "time_label": "_timeLabel",
+            "turns_box": "_turnsBox",
+            "turns_label": "_turnsLabel",
+            "turn_mode": "_turnMode",
+            "use_turn": "_useTurn",
+            "bonus_label": "_bonusLabel",
+            "panel_hint": "_panelHint",
+            "panel_label": "_panelLabel",
+            "empty_index": "_emptyIndex",
+            "def_id": "_defId",
+            "item_index": "_itemIndex",
+            "current_panel": "_currentPanel",
+            "panel_matched": "_panelMatched",
+            "legacy_index": "_legacyIndex",
+            "panel_args": "_panelArgs",
+            "def_value": "_defValue"
+          }
+        },
+        {
+          "start": 1611,
+          "end": 1641,
+          "names": {
+            "nodes": "_nodes",
+            "node": "_node",
+            "portrait": "_portrait",
+            "options": "_options",
+            "raw_row": "_rawRow",
+            "row": "_row",
+            "text_edit": "_textEdit",
+            "option": "_option",
+            "continue_text": "_continueText"
+          }
+        },
+        {
+          "start": 1642,
+          "end": 1701,
+          "names": {
+            "triggers": "_triggers",
+            "trigger": "_trigger",
+            "turn_mode": "_turnMode",
+            "bonus_text": "_bonusText",
+            "bonus_value": "_bonusValue",
+            "panel_id": "_panelId",
+            "arg_key": "_argKey",
+            "panel_args": "_panelArgs",
+            "picked": "_picked"
+          }
+        },
+        {
+          "start": 1717,
+          "end": 1724,
+          "names": {
+            "tag": "_tag"
+          }
+        },
+        {
+          "start": 1725,
+          "end": 1731,
+          "names": {
+            "index": "_index"
+          }
+        },
+        {
+          "start": 1739,
+          "end": 1748,
+          "names": {
+            "file_path": "filePath",
+            "normalized": "_normalized",
+            "data": "_data"
+          }
+        },
+        {
+          "start": 1749,
+          "end": 1755,
+          "names": {
+            "tag": "_tag"
+          }
+        },
+        {
+          "start": 1764,
+          "end": 1767,
+          "names": {
+            "file_path": "filePath"
+          }
+        },
+        {
+          "start": 1768,
+          "end": 1796,
+          "names": {
+            "file_path": "filePath",
+            "normalized": "_normalized",
+            "tag": "_tag",
+            "nodes": "_nodes",
+            "saved": "_saved",
+            "issues": "_issues"
+          }
+        },
+        {
+          "start": 1797,
+          "end": 1810,
+          "names": {
+            "issues": "_issues"
+          }
+        },
+        {
+          "start": 1811,
+          "end": 1819,
+          "names": {
+            "tag": "_tag"
+          }
+        },
+        {
+          "start": 1820,
+          "end": 1826,
+          "names": {
+            "new_text": "newText"
+          }
+        },
+        {
+          "start": 1827,
+          "end": 1837,
+          "names": {
+            "path_text": "_pathText"
+          }
+        },
+        {
+          "start": 1852,
+          "end": 1860,
+          "names": {
+            "index": "_index"
+          }
+        },
+        {
+          "start": 1861,
+          "end": 1866,
+          "names": {
+            "at_position": "atPosition"
+          }
+        },
+        {
+          "start": 1873,
+          "end": 1898,
+          "names": {
+            "add_type": "addType",
+            "graph_pos": "graphPos",
+            "pos": "_pos",
+            "position": "_position",
+            "kind": "_kind",
+            "new_id": "_newId",
+            "nodes": "_nodes",
+            "triggers": "_triggers",
+            "start_id": "_startId"
+          }
+        },
+        {
+          "start": 1899,
+          "end": 1911,
+          "names": {
+            "key": "_key",
+            "graph_node": "_graphNode"
+          }
+        },
+        {
+          "start": 1912,
+          "end": 1919,
+          "names": {
+            "count": "_count"
+          }
+        },
+        {
+          "start": 1920,
+          "end": 1926,
+          "names": {
+            "node_name": "nodeName",
+            "key": "_key"
+          }
+        },
+        {
+          "start": 1927,
+          "end": 1933,
+          "names": {
+            "trigger_id": "triggerId",
+            "triggers": "_triggers"
+          }
+        },
+        {
+          "start": 1946,
+          "end": 1953,
+          "names": {
+            "lines": "_lines",
+            "entry": "_entry",
+            "item": "_item"
+          }
+        },
+        {
+          "start": 1954,
+          "end": 1972,
+          "names": {
+            "items": "_items",
+            "raw_line": "_rawLine",
+            "line": "_line",
+            "parts": "_parts",
+            "item_id": "_itemId",
+            "qty": "_qty",
+            "qty_text": "_qtyText"
+          }
+        },
+        {
+          "start": 1973,
+          "end": 1981,
+          "names": {
+            "enemies": "_enemies",
+            "raw_part": "_rawPart",
+            "enemy": "_enemy"
+          }
+        },
+        {
+          "start": 1982,
+          "end": 1994,
+          "names": {
+            "pair": "_pair",
+            "point": "_point"
+          }
+        },
+        {
+          "start": 2009,
+          "end": 2015,
+          "names": {
+            "safe": "_safe",
+            "bad": "_bad"
+          }
+        }
+      ]
+    }
+  ]
+}

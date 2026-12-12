@@ -1,0 +1,256 @@
+[
+  {
+    "id": "1",
+    "name": "村长的委托",
+    "description": "循环村最近不太平，白泽成群下山袭扰牲畜，村民人心惶惶。村长请你清除这些威胁，并顺手采些兽肉回来给受伤的村民补身子。完成后重重有赏。",
+    "objectives": [
+      {
+        "type": "kill",
+        "target": "白泽",
+        "count": 3.0
+      },
+      {
+        "type": "collect",
+        "target": "兽肉",
+        "count": 5.0
+      }
+    ],
+    "conditions": [
+      {
+        "type": "level",
+        "value": 2.0
+      }
+    ],
+    "rewards": [
+      {
+        "type": "gold",
+        "value": 100.0
+      },
+      {
+        "type": "spirit",
+        "value": 10.0
+      },
+      {
+        "type": "item",
+        "id": "木材",
+        "value": 5.0
+      },
+      {
+        "type": "item",
+        "id": "兽肉",
+        "value": 3.0
+      },
+      {
+        "type": "item",
+        "id": "小血瓶",
+        "value": 2.0
+      },
+      {
+        "type": "item",
+        "id": "青锋剑粗胚",
+        "value": 1.0
+      }
+    ],
+    "lootChanceMultiplier": 3.0
+  },
+  {
+    "id": "2",
+    "name": "山道清剿",
+    "description": "山道被山魈盘踞，过往行人屡遭驱赶。带上你的剑客，清剿山魈与白泽，打通这条山路。",
+    "objectives": [
+      {
+        "type": "kill",
+        "target": "山魈",
+        "count": 2.0
+      },
+      {
+        "type": "kill",
+        "target": "白泽",
+        "count": 1.0
+      }
+    ],
+    "conditions": [
+      {
+        "type": "character",
+        "target": "剑客"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "gold",
+        "value": 60.0
+      },
+      {
+        "type": "item",
+        "id": "木材",
+        "value": 2.0
+      },
+      {
+        "type": "item",
+        "id": "石料",
+        "value": 4.0
+      },
+      {
+        "type": "item",
+        "id": "疾风靴粗胚",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "玄铁甲粗胚",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "火把",
+        "value": 3.0
+      }
+    ],
+    "lootChanceMultiplier": 2.0
+  },
+  {
+    "id": "3",
+    "name": "修缮哨塔",
+    "description": "村口的哨塔年久失修，需要大量木材与石料。修习过心法的你应当能胜任这份细致活，收集材料交给村长。",
+    "objectives": [
+      {
+        "type": "collect",
+        "target": "木材",
+        "count": 8.0
+      },
+      {
+        "type": "collect",
+        "target": "石料",
+        "count": 6.0
+      }
+    ],
+    "conditions": [
+      {
+        "type": "manual",
+        "target": "焚心心法"
+      }
+    ],
+    "rewards": [
+      {
+        "type": "talentPoint",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "木材",
+        "value": 8.0
+      },
+      {
+        "type": "item",
+        "id": "石料",
+        "value": 6.0
+      },
+      {
+        "type": "item",
+        "id": "布匹",
+        "value": 4.0
+      },
+      {
+        "type": "item",
+        "id": "兽肉",
+        "value": 3.0
+      },
+      {
+        "type": "item",
+        "id": "小血瓶",
+        "value": 2.0
+      },
+      {
+        "type": "item",
+        "id": "火把",
+        "value": 2.0
+      },
+      {
+        "type": "item",
+        "id": "青锋剑粗胚",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "玄铁甲粗胚",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "疾风靴粗胚",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "铁盔",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "护肩·左",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "护肩·右",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "皮手套·左",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "皮手套·右",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "麻绳腰带",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "布裤",
+        "value": 1.0
+      },
+      {
+        "type": "item",
+        "id": "木材",
+        "value": 2.0
+      }
+    ],
+    "lootChanceMultiplier": 5.0
+  },
+  {
+    "id": "4",
+    "name": "行脚商人的委托",
+    "description": "行脚商人的货担缺了些山货：兽肉×3、木材×4。凑齐了交到他手上，他按行价付钱答谢。",
+    "objectives": [
+      {
+        "type": "collect",
+        "target": "兽肉",
+        "count": 3.0
+      },
+      {
+        "type": "collect",
+        "target": "木材",
+        "count": 4.0
+      }
+    ],
+    "conditions": [],
+    "rewards": [
+      {
+        "type": "gold",
+        "value": 60.0
+      },
+      {
+        "type": "item",
+        "id": "小血瓶",
+        "value": 2.0
+      }
+    ],
+    "lootChanceMultiplier": 2.0
+  }
+]

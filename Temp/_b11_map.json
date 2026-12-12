@@ -1,0 +1,2026 @@
+{
+"alpha_at": {
+"new": "alphaAt",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"apply_hero_cell": {
+"new": "applyHeroCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"area_has_tree": {
+"new": "areaHasTree",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"base_day": {
+"new": "baseDay",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3
+}
+},
+"best_g": {
+"new": "bestG",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 3,
+"tests\\_window_search_probe.gd": 1
+}
+},
+"body_bob": {
+"new": "bodyBob",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"by_mode": {
+"new": "byMode",
+"files": {
+"Assets\\Scripts\\Adventure\\NpcBrain.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1,
+"Assets\\Scripts\\Locomotion\\locomotion_model.gd": 3,
+"tests\\_ai_lod_probe.gd": 4,
+"tests\\_npc_social_probe.gd": 2
+}
+},
+"c_around_neighbors": {
+"new": "cAroundNeighbors",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_cam_max": {
+"new": "cCamMax",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_cam_min": {
+"new": "cCamMin",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_cam_step": {
+"new": "cCamStep",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_hero_size": {
+"new": "cHeroSize",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_hero_speed_px": {
+"new": "cHeroSpeedPx",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_move_range": {
+"new": "cMoveRange",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_path_margin": {
+"new": "cPathMargin",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_path_step_us": {
+"new": "cPathStepUs",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_stick_threshold": {
+"new": "cStickThreshold",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_tile": {
+"new": "cTile",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"c_touch_grace": {
+"new": "cTouchGrace",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"cancel_floating_stick": {
+"new": "cancelFloatingStick",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"cancel_path_job": {
+"new": "cancelPathJob",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"cell_center_world": {
+"new": "cellCenterWorld",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"center_on": {
+"new": "centerOn",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"chest_placements": {
+"new": "chestPlacements",
+"files": {
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 1,
+"tests\\_chest_wiring_probe.gd": 1
+}
+},
+"click_px": {
+"new": "clickPx",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 2
+}
+},
+"clock_running": {
+"new": "clockRunning",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"content_mode": {
+"new": "contentMode",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 1,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\test_dig_generation.gd": 1,
+"tests\\_block_window_stream_probe.gd": 1,
+"tests\\_dig_world_probe.gd": 1,
+"tests\\_editor_panel_probe.gd": 1,
+"tests\\_empty_enemy_pool_probe.gd": 1,
+"tests\\_group_enemy_team_probe.gd": 1,
+"tests\\_group_location_probe.gd": 1,
+"tests\\_map_mem_probe.gd": 1,
+"tests\\_map_options_probe.gd": 1,
+"tests\\_monster_block_window_probe.gd": 1,
+"tests\\_monster_death_entry_probe.gd": 1,
+"tests\\_monster_ledger_probe.gd": 1,
+"tests\\_monster_mode_probe.gd": 3,
+"tests\\_monster_name_probe.gd": 2,
+"tests\\_monster_pool_probe.gd": 6,
+"tests\\_monster_respawn_daily_probe.gd": 1,
+"tests\\_monster_respawn_plumb_probe.gd": 8,
+"tests\\_monster_respawn_probe.gd": 1,
+"tests\\_random_team_gen_probe.gd": 1,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\_trace_w.gd": 1,
+"tests\\_tree_wind_probe.gd": 1
+}
+},
+"cycle_base": {
+"new": "cycleBase",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3
+}
+},
+"default_seed": {
+"new": "defaultSeed",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1
+}
+},
+"dig_cells": {
+"new": "digCells",
+"files": {
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 1,
+"tests\\test_dig_generation.gd": 8,
+"tests\\_dig_world_probe.gd": 1
+}
+},
+"dig_glow": {
+"new": "digGlow",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldDigView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_dig_glow_refresh_probe.gd": 1,
+"tests\\_dig_world_probe.gd": 1,
+"tests\\_mountain_dig_probe.gd": 1,
+"tests\\_world_dig_module_probe.gd": 1
+}
+},
+"disaster_pool": {
+"new": "disasterPool",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_thunder_probe.gd": 1,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"done_count": {
+"new": "doneCount",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"duration_hours": {
+"new": "durationHours",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 7,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3,
+"Addons\\random_map_editor\\map_editor_panel.gd": 5,
+"tests\\_fog_life_probe.gd": 2,
+"tests\\_schedule_probe.gd": 1,
+"tests\\_thunder_probe.gd": 3,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"dynamic_level_base": {
+"new": "dynamicLevelBase",
+"files": {
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_group_enemy_team_probe.gd": 1
+}
+},
+"find_path": {
+"new": "findPath",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"fish_pose": {
+"new": "fishPose",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 3
+}
+},
+"fit_texture": {
+"new": "fitTexture",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"fixed_monsters": {
+"new": "fixedMonsters",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 1,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\_block_window_stream_probe.gd": 1,
+"tests\\_editor_panel_probe.gd": 1,
+"tests\\_group_location_probe.gd": 1,
+"tests\\_map_mem_probe.gd": 1,
+"tests\\_monster_block_window_probe.gd": 1,
+"tests\\_monster_death_entry_probe.gd": 1,
+"tests\\_monster_ledger_probe.gd": 1,
+"tests\\_monster_mode_probe.gd": 3,
+"tests\\_monster_name_probe.gd": 1,
+"tests\\_monster_pool_probe.gd": 3,
+"tests\\_monster_respawn_daily_probe.gd": 1,
+"tests\\_monster_respawn_plumb_probe.gd": 2,
+"tests\\_random_team_gen_probe.gd": 1,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\_tree_wind_probe.gd": 1
+}
+},
+"fn_add_child": {
+"new": "fnAddChild",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_ai_view_tier": {
+"new": "fnAiViewTier",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldMonsterBridge.gd": 1
+}
+},
+"fn_apply_room_mode": {
+"new": "fnApplyRoomMode",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_back": {
+"new": "fnBack",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_big_map_path_to": {
+"new": "fnBigMapPathTo",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_cancel_path_job": {
+"new": "fnCancelPathJob",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_cell_in_rain": {
+"new": "fnCellInRain",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldMonsterBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"fn_clock_day_changed": {
+"new": "fnClockDayChanged",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_clock_minute": {
+"new": "fnClockMinute",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"fn_clock_minute_changed": {
+"new": "fnClockMinuteChanged",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_dig_ground": {
+"new": "fnDigGround",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_effective_move_mode": {
+"new": "fnEffectiveMoveMode",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"tests\\_world_hud_module_probe.gd": 1
+}
+},
+"fn_find_path": {
+"new": "fnFindPath",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"fn_fish_report": {
+"new": "fnFishReport",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_fit_texture": {
+"new": "fnFitTexture",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"fn_free_camera_center": {
+"new": "fnFreeCameraCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_game_hours": {
+"new": "fnGameHours",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_hero_cell_now": {
+"new": "fnHeroCellNow",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_hero_ground": {
+"new": "fnHeroGround",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"fn_hero_pos": {
+"new": "fnHeroPos",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"fn_interact_art_rect": {
+"new": "fnInteractArtRect",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"fn_interact_cell_at": {
+"new": "fnInteractCellAt",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_interact_cell_center": {
+"new": "fnInteractCellCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_interaction_cell_walkable": {
+"new": "fnInteractionCellWalkable",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_is_stunned": {
+"new": "fnIsStunned",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldMonsterBridge.gd": 1
+}
+},
+"fn_minimap_nodes": {
+"new": "fnMinimapNodes",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"fn_nearest_open_cell": {
+"new": "fnNearestOpenCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_range_active_now": {
+"new": "fnRangeActiveNow",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_reveal_all_fog": {
+"new": "fnRevealAllFog",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_set_world_frozen": {
+"new": "fnSetWorldFrozen",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_battle_module_probe.gd": 1
+}
+},
+"fn_stick_direction": {
+"new": "fnStickDirection",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_sync_range_scale": {
+"new": "fnSyncRangeScale",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_teleport_hero": {
+"new": "fnTeleportHero",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"tests\\_world_hud_module_probe.gd": 1
+}
+},
+"fn_title_text": {
+"new": "fnTitleText",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"fn_toggle_free_camera": {
+"new": "fnToggleFreeCamera",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"fn_try_player_move": {
+"new": "fnTryPlayerMove",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"fn_weather_nodes": {
+"new": "fnWeatherNodes",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"fn_world_visible": {
+"new": "fnWorldVisible",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"forest_tree": {
+"new": "forestTree",
+"files": {
+"Assets\\Scripts\\Adventure\\InteractionService.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldMarkers.gd": 1,
+"Assets\\Scripts\\Adventure\\interactions\\ForestTreeProvider.gd": 2,
+"tests\\_gather_provider_config_probe.gd": 1,
+"tests\\_tree_interact_probe.gd": 3
+}
+},
+"from_click": {
+"new": "fromClick",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 2
+}
+},
+"from_px": {
+"new": "fromPx",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 1
+}
+},
+"full_random": {
+"new": "fullRandom",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\_thunder_probe.gd": 2
+}
+},
+"get_ai_button": {
+"new": "getAiButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_ai_panel": {
+"new": "getAiPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_back_button": {
+"new": "getBackButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_battle_center": {
+"new": "getBattleCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_big_map": {
+"new": "getBigMap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_big_map_close": {
+"new": "getBigMapClose",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_bottom_bar": {
+"new": "getBottomBar",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_chat_popup": {
+"new": "getChatPopup",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_controlled_id": {
+"new": "getControlledId",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"get_debug_panel": {
+"new": "getDebugPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_fog": {
+"new": "getFog",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_ground": {
+"new": "getGround",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"get_map": {
+"new": "getMap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"get_map_button": {
+"new": "getMapButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_map_clip": {
+"new": "getMapClip",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"get_map_root": {
+"new": "getMapRoot",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 4,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"get_minimap": {
+"new": "getMinimap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_objects_layer": {
+"new": "getObjectsLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 4,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"get_other_center": {
+"new": "getOtherCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_battle_module_probe.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"get_range_edge": {
+"new": "getRangeEdge",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_range_overlay": {
+"new": "getRangeOverlay",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_room_mode": {
+"new": "getRoomMode",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"get_scene_center": {
+"new": "getSceneCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_world_battle_module_probe.gd": 1
+}
+},
+"get_settings_button": {
+"new": "getSettingsButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_team_edit_panel": {
+"new": "getTeamEditPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_team_slot_bar": {
+"new": "getTeamSlotBar",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_team_toggle": {
+"new": "getTeamToggle",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"get_title_label": {
+"new": "getTitleLabel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_ui_center": {
+"new": "getUiCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"tests\\_world_battle_module_probe.gd": 1
+}
+},
+"get_virtual_joystick": {
+"new": "getVirtualJoystick",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"get_weather_layer": {
+"new": "getWeatherLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"get_weather_rain": {
+"new": "getWeatherRain",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"get_weather_typhoon": {
+"new": "getWeatherTyphoon",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"goal_px": {
+"new": "goalPx",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 2
+}
+},
+"growth_enabled": {
+"new": "growthEnabled",
+"files": {
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3,
+"tests\\_enemy_growth_switch_probe.gd": 4
+}
+},
+"has_goal": {
+"new": "hasGoal",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 4
+}
+},
+"has_reveal_buff": {
+"new": "hasRevealBuff",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldDigView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_world_dig_module_probe.gd": 1
+}
+},
+"hero_click": {
+"new": "heroClick",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"tests\\_monster_encounter_probe.gd": 1
+}
+},
+"hero_controller": {
+"new": "heroController",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"hero_facing": {
+"new": "heroFacing",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_world_interaction_probe.gd": 1
+}
+},
+"hero_ground_point": {
+"new": "heroGroundPoint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 2
+}
+},
+"hero_hip_point": {
+"new": "heroHipPoint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"hero_local_rect": {
+"new": "heroLocalRect",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1
+}
+},
+"hero_points": {
+"new": "heroPoints",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1
+}
+},
+"hero_pos": {
+"new": "heroPos",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"hero_rig_textures": {
+"new": "heroRigTextures",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"hero_stun_tint": {
+"new": "heroStunTint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"hero_stun_until": {
+"new": "heroStunUntil",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"hero_token": {
+"new": "heroToken",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 2,
+"tests\\_thunder_stun_probe.gd": 1
+}
+},
+"hour_seconds": {
+"new": "hourSeconds",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"idle_hint": {
+"new": "idleHint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"in_view_candidates": {
+"new": "inViewCandidates",
+"files": {
+"Assets\\Scripts\\Adventure\\FishLayer.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldView.gd": 1
+}
+},
+"init_controlled_id": {
+"new": "initControlledId",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"interval_days": {
+"new": "intervalDays",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"interval_hours": {
+"new": "intervalHours",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 6,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4,
+"tests\\_fog_life_probe.gd": 2
+}
+},
+"interval_minutes": {
+"new": "intervalMinutes",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 2,
+"Addons\\random_map_editor\\map_editor_panel.gd": 6,
+"tests\\_thunder_probe.gd": 2
+}
+},
+"is_visible_in_tree": {
+"new": "isVisibleInTree",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"leg_l": {
+"new": "legL",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 5,
+"tests\\_hero_webp_probe.gd": 1
+}
+},
+"leg_l_y": {
+"new": "legLY",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"leg_r": {
+"new": "legR",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 5,
+"tests\\_hero_webp_probe.gd": 1
+}
+},
+"leg_r_y": {
+"new": "legRY",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"make_hero_layer": {
+"new": "makeHeroLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"map_h": {
+"new": "mapH",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldDigView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1,
+"tests\\_camera_edges_probe.gd": 1,
+"tests\\_disaster_probe.gd": 1,
+"tests\\_monster_brain_probe.gd": 5,
+"tests\\_thunder_probe.gd": 1,
+"tests\\_thunder_stun_probe.gd": 1,
+"tests\\_tree_wind_probe.gd": 1,
+"tests\\_world_dig_module_probe.gd": 1,
+"tests\\_world_interaction_probe.gd": 1
+}
+},
+"map_level_cap": {
+"new": "mapLevelCap",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"map_w": {
+"new": "mapW",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1,
+"tests\\_camera_edges_probe.gd": 1,
+"tests\\_disaster_probe.gd": 1,
+"tests\\_monster_brain_probe.gd": 4,
+"tests\\_thunder_probe.gd": 1,
+"tests\\_thunder_stun_probe.gd": 1,
+"tests\\_tree_wind_probe.gd": 1,
+"tests\\_world_interaction_probe.gd": 1
+}
+},
+"max_expanded": {
+"new": "maxExpanded",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"mine_per_zone": {
+"new": "minePerZone",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 2,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\_editor_panel_probe.gd": 1,
+"tests\\_gen_1024_lowwater_probe.gd": 1,
+"tests\\_gen_1024_phases_probe.gd": 1,
+"tests\\_gen_1024_probe.gd": 1,
+"tests\\_gen_1024_water_ab_probe.gd": 1,
+"tests\\_gen_512_probe.gd": 1,
+"tests\\_mine_density_probe.gd": 3,
+"tests\\_mine_world_scale_probe.gd": 2,
+"tests\\_repro_town_loss.gd": 1
+}
+},
+"mine_spacing": {
+"new": "mineSpacing",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 2,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\_editor_panel_probe.gd": 1,
+"tests\\_gen_1024_lowwater_probe.gd": 1,
+"tests\\_gen_1024_phases_probe.gd": 1,
+"tests\\_gen_1024_probe.gd": 1,
+"tests\\_gen_1024_water_ab_probe.gd": 1,
+"tests\\_gen_512_probe.gd": 1,
+"tests\\_mine_density_probe.gd": 3,
+"tests\\_mine_world_scale_probe.gd": 3,
+"tests\\_repro_town_loss.gd": 1
+}
+},
+"monster_base": {
+"new": "monsterBase",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\test_dig_generation.gd": 1,
+"tests\\_dig_world_probe.gd": 1,
+"tests\\_empty_enemy_pool_probe.gd": 1,
+"tests\\_group_enemy_team_probe.gd": 1,
+"tests\\_monster_name_probe.gd": 2,
+"tests\\_monster_respawn_plumb_probe.gd": 7,
+"tests\\_monster_respawn_probe.gd": 2,
+"tests\\_random_team_gen_probe.gd": 1,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\_trace_w.gd": 1
+}
+},
+"monster_battle_rounds": {
+"new": "monsterBattleRounds",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_monster_respawn_plumb_probe.gd": 4,
+"tests\\_monster_respawn_probe.gd": 2,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\sim\\_netE_world_sim_probe.gd": 1
+}
+},
+"monster_density": {
+"new": "monsterDensity",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 1,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 3,
+"tests\\test_dig_generation.gd": 1,
+"tests\\_dig_world_probe.gd": 1,
+"tests\\_editor_panel_probe.gd": 1,
+"tests\\_group_location_probe.gd": 1,
+"tests\\_map_mem_probe.gd": 1,
+"tests\\_monster_pool_probe.gd": 10,
+"tests\\_monster_respawn_plumb_probe.gd": 5,
+"tests\\_random_team_gen_probe.gd": 1,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\sim\\_netE_walk_determinism_probe.gd": 1
+}
+},
+"monster_dynamic_level": {
+"new": "monsterDynamicLevel",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"monster_dynamic_spread": {
+"new": "monsterDynamicSpread",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"monster_level_max": {
+"new": "monsterLevelMax",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"monster_level_min": {
+"new": "monsterLevelMin",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 4
+}
+},
+"monster_respawn_days": {
+"new": "monsterRespawnDays",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 2,
+"Assets\\Scripts\\Adventure\\MapGenJob.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_block_window_stream_probe.gd": 1,
+"tests\\_monster_block_window_probe.gd": 1,
+"tests\\_monster_death_entry_probe.gd": 1,
+"tests\\_monster_ledger_probe.gd": 1,
+"tests\\_monster_respawn_daily_probe.gd": 1,
+"tests\\_monster_respawn_plumb_probe.gd": 8,
+"tests\\_monster_respawn_probe.gd": 3,
+"tests\\_repro_town_loss.gd": 1,
+"tests\\_tree_wind_probe.gd": 1
+}
+},
+"nearest_open_cell": {
+"new": "nearestOpenCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"new_cell": {
+"new": "newCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"next_hour": {
+"new": "nextHour",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 25,
+"tests\\_realtime_probe.gd": 2,
+"tests\\_schedule_probe.gd": 4,
+"tests\\_warmup_probe.gd": 2
+}
+},
+"no_path": {
+"new": "noPath",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSimModelDefine.gd": 2
+}
+},
+"now_hour": {
+"new": "nowHour",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3
+}
+},
+"objects_by_cell": {
+"new": "objectsByCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_disaster_probe.gd": 1
+}
+},
+"objects_done": {
+"new": "objectsDone",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"objects_layer": {
+"new": "objectsLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1,
+"tests\\_battle_center_probe.gd": 1,
+"tests\\_fog_fix_probe.gd": 1,
+"tests\\_fog_mountain_probe.gd": 1,
+"tests\\_mountain_dig_probe.gd": 1,
+"tests\\_npc_marker_probe.gd": 1,
+"tests\\_stream_order_probe.gd": 4,
+"tests\\_visible_probe.gd": 1,
+"tests\\_world_object_module_probe.gd": 1
+}
+},
+"objects_total": {
+"new": "objectsTotal",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1,
+"tests\\mapGenSnapshotBaseline.json": 4,
+"tests\\mapGenSnapshotBaseline102420261130.json": 1,
+"tests\\mapGenSnapshotBaseline20261130.json": 4,
+"tests\\mapGenSnapshotBaselinePreBuilding20261104.json": 4,
+"tests\\mapGenSnapshotBaselinePreGroupspawn20261112.json": 4,
+"tests\\mapGenSnapshotBaselinePreMinefix20261102.json": 4,
+"tests\\mapGenSnapshotBaselinePreRange20261105.json": 4,
+"tests\\map_gen_snapshot_probe.gd": 3
+}
+},
+"old_cell": {
+"new": "oldCell",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"path_len": {
+"new": "pathLen",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLogic.gd": 1
+}
+},
+"pick_disaster": {
+"new": "pickDisaster",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"pick_weather": {
+"new": "pickWeather",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"push_event": {
+"new": "pushEvent",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"random_params": {
+"new": "randomParams",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 4,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_fog_life_probe.gd": 1,
+"tests\\_fog_wind_probe.gd": 1,
+"tests\\_thunder_probe.gd": 3,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"rebase_hour": {
+"new": "rebaseHour",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3
+}
+},
+"rebuild_hero": {
+"new": "rebuildHero",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"refresh_followers": {
+"new": "refreshFollowers",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"refresh_hero_speed": {
+"new": "refreshHeroSpeed",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"refresh_team_slot_bar": {
+"new": "refreshTeamSlotBar",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"repeat_days": {
+"new": "repeatDays",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 4,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_thunder_probe.gd": 1,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"require_walkable": {
+"new": "requireWalkable",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"resort_sprites": {
+"new": "resortSprites",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"round_end": {
+"new": "roundEnd",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3
+}
+},
+"scan_y": {
+"new": "scanY",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"set_ai_panel": {
+"new": "setAiPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_back_button": {
+"new": "setBackButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_battle_center": {
+"new": "setBattleCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_big_map": {
+"new": "setBigMap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_big_map_close": {
+"new": "setBigMapClose",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_bottom_bar": {
+"new": "setBottomBar",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_chat_popup": {
+"new": "setChatPopup",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_controlled_id": {
+"new": "setControlledId",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_debug_panel": {
+"new": "setDebugPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_direct_walking": {
+"new": "setDirectWalking",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_fog": {
+"new": "setFog",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_free_blocked": {
+"new": "setFreeBlocked",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_ground": {
+"new": "setGround",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"set_hero_glow": {
+"new": "setHeroGlow",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1
+}
+},
+"set_hero_stun_tint": {
+"new": "setHeroStunTint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_hero_stun_until": {
+"new": "setHeroStunUntil",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_hero_xray": {
+"new": "setHeroXray",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldObjectView.gd": 1
+}
+},
+"set_hint": {
+"new": "setHint",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_map": {
+"new": "setMap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"set_map_button": {
+"new": "setMapButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_map_clip": {
+"new": "setMapClip",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"set_map_root": {
+"new": "setMapRoot",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 4,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1
+}
+},
+"set_minimap": {
+"new": "setMinimap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_moving": {
+"new": "setMoving",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEnvBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_objects_layer": {
+"new": "setObjectsLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 4,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldNpcView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_other_center": {
+"new": "setOtherCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_range_edge": {
+"new": "setRangeEdge",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_range_overlay": {
+"new": "setRangeOverlay",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_room_mode": {
+"new": "setRoomMode",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1,
+"tests\\_world_input_module_probe.gd": 1
+}
+},
+"set_scene_center": {
+"new": "setSceneCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"set_settings_button": {
+"new": "setSettingsButton",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_team_edit_panel": {
+"new": "setTeamEditPanel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_team_slot_bar": {
+"new": "setTeamSlotBar",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_team_toggle": {
+"new": "setTeamToggle",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"set_title_label": {
+"new": "setTitleLabel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_ui_center": {
+"new": "setUiCenter",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldBattleBridge.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldHudBridge.gd": 1
+}
+},
+"set_virtual_joystick": {
+"new": "setVirtualJoystick",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1
+}
+},
+"set_weather_layer": {
+"new": "setWeatherLayer",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 2,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"tests\\_world_loader_module_probe.gd": 1
+}
+},
+"set_weather_rain": {
+"new": "setWeatherRain",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"set_weather_typhoon": {
+"new": "setWeatherTyphoon",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1
+}
+},
+"setup_locomotion": {
+"new": "setupLocomotion",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"show_weather_debug": {
+"new": "showWeatherDebug",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\MapDocument.gd": 3,
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_enemy_growth_switch_probe.gd": 1,
+"tests\\_map_mem_probe.gd": 1
+}
+},
+"skip_build": {
+"new": "skipBuild",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"soft_shadow_texture": {
+"new": "softShadowTexture",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"step_budget_us": {
+"new": "stepBudgetUs",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"switch_control": {
+"new": "switchControl",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"sync_budget_us": {
+"new": "syncBudgetUs",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1,
+"tests\\sim\\_netE_world_hero_probe.gd": 2
+}
+},
+"sync_hero_cell_to_pixels": {
+"new": "syncHeroCellToPixels",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldTeamView.gd": 1
+}
+},
+"timeline_index": {
+"new": "timelineIndex",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3,
+"tests\\sim\\_netE_world_sim_probe.gd": 1
+}
+},
+"trigger_disaster": {
+"new": "triggerDisaster",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 2,
+"Assets\\Scripts\\Adventure\\sim\\WorldSimModelDefine.gd": 1,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"try_interact_key": {
+"new": "tryInteractKey",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldView.gd": 1
+}
+},
+"update_hero_label": {
+"new": "updateHeroLabel",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"update_minimap": {
+"new": "updateMinimap",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"update_occlusion": {
+"new": "updateOcclusion",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+},
+"visible_rect": {
+"new": "visibleRect",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldDigView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1,
+"tests\\_dig_glow_refresh_probe.gd": 1
+}
+},
+"walk_to": {
+"new": "walkTo",
+"files": {
+"Assets\\Scripts\\Adventure\\InteractionService.gd": 4,
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 2,
+"tests\\interact_point_probe.gd": 11,
+"tests\\_inn_door_shot_probe.gd": 1,
+"tests\\_point_chain_probe.gd": 4,
+"tests\\_shrine_walk_probe.gd": 1,
+"tests\\_tree_interact_probe.gd": 2,
+"tests\\_world_interaction_probe.gd": 2
+}
+},
+"was_moving": {
+"new": "wasMoving",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldInputView.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"weather_periods": {
+"new": "weatherPeriods",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 3,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3,
+"tests\\_thunder_probe.gd": 1
+}
+},
+"weather_pool": {
+"new": "weatherPool",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 1,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_fog_life_probe.gd": 1,
+"tests\\_thunder_probe.gd": 1,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"weather_sets": {
+"new": "weatherSets",
+"files": {
+"Assets\\Resources\\MapData\\world.json": 1,
+"Assets\\Scripts\\Adventure\\WorldEventRuntime.gd": 4,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 3,
+"Addons\\random_map_editor\\map_editor_panel.gd": 2,
+"tests\\_thunder_probe.gd": 4,
+"tests\\sim\\_netE_world_fogclock_probe.gd": 1
+}
+},
+"wind_liftable": {
+"new": "windLiftable",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldLoader.gd": 1,
+"Assets\\Scripts\\Adventure\\sim\\WorldSim.gd": 1
+}
+},
+"world_roster": {
+"new": "worldRoster",
+"files": {
+"Assets\\Scripts\\Adventure\\WorldHeroView.gd": 1,
+"Assets\\Scripts\\Adventure\\WorldHosts.gd": 1
+}
+}
+}

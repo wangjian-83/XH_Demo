@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "equipType": "weapon",
+    "quality": 1,
+    "stats": {
+      "atk": 8,
+      "crit": 0.03
+    },
+    "name": "武器·白"
+  },
+  {
+    "id": 2,
+    "equipType": "weapon",
+    "quality": 2,
+    "stats": {
+      "atk": 12,
+      "crit": 0.045
+    },
+    "name": "武器·绿"
+  },
+  {
+    "id": 3,
+    "equipType": "weapon",
+    "quality": 3,
+    "stats": {
+      "atk": 16,
+      "crit": 0.06
+    },
+    "name": "武器·蓝"
+  },
+  {
+    "id": 4,
+    "equipType": "weapon",
+    "quality": 4,
+    "stats": {
+      "atk": 21,
+      "crit": 0.08
+    },
+    "name": "武器·紫"
+  },
+  {
+    "id": 5,
+    "equipType": "weapon",
+    "quality": 5,
+    "stats": {
+      "atk": 27,
+      "crit": 0.1
+    },
+    "name": "武器·橙"
+  },
+  {
+    "id": 6,
+    "equipType": "weapon",
+    "quality": 6,
+    "stats": {
+      "atk": 34,
+      "crit": 0.12
+    },
+    "name": "武器·红"
+  },
+  {
+    "id": 7,
+    "equipType": "weapon",
+    "quality": 7,
+    "stats": {
+      "atk": 42,
+      "crit": 0.15
+    },
+    "name": "武器·金"
+  },
+  {
+    "id": 8,
+    "equipType": "armor",
+    "quality": 1,
+    "stats": {
+      "def": 10,
+      "maxHp": 60
+    },
+    "name": "护甲·白"
+  },
+  {
+    "id": 9,
+    "equipType": "armor",
+    "quality": 2,
+    "stats": {
+      "def": 14,
+      "maxHp": 85
+    },
+    "name": "护甲·绿"
+  },
+  {
+    "id": 10,
+    "equipType": "armor",
+    "quality": 3,
+    "stats": {
+      "def": 18,
+      "maxHp": 115
+    },
+    "name": "护甲·蓝"
+  },
+  {
+    "id": 11,
+    "equipType": "armor",
+    "quality": 4,
+    "stats": {
+      "def": 23,
+      "maxHp": 150
+    },
+    "name": "护甲·紫"
+  },
+  {
+    "id": 12,
+    "equipType": "armor",
+    "quality": 5,
+    "stats": {
+      "def": 29,
+      "maxHp": 190
+    },
+    "name": "护甲·橙"
+  },
+  {
+    "id": 13,
+    "equipType": "armor",
+    "quality": 6,
+    "stats": {
+      "def": 36,
+      "maxHp": 240
+    },
+    "name": "护甲·红"
+  },
+  {
+    "id": 14,
+    "equipType": "armor",
+    "quality": 7,
+    "stats": {
+      "def": 45,
+      "maxHp": 300
+    },
+    "name": "护甲·金"
+  },
+  {
+    "id": 15,
+    "name": "饰品·白",
+    "equipType": "accessory",
+    "quality": 1,
+    "stats": {
+      "atk": 2,
+      "speed": 1
+    }
+  },
+  {
+    "id": 16,
+    "name": "饰品·绿",
+    "equipType": "accessory",
+    "quality": 2,
+    "stats": {
+      "atk": 3,
+      "speed": 2
+    }
+  },
+  {
+    "id": 17,
+    "name": "饰品·蓝",
+    "equipType": "accessory",
+    "quality": 3,
+    "stats": {
+      "atk": 5,
+      "speed": 3
+    }
+  },
+  {
+    "id": 18,
+    "name": "饰品·紫",
+    "equipType": "accessory",
+    "quality": 4,
+    "stats": {
+      "atk": 7,
+      "speed": 4
+    }
+  },
+  {
+    "id": 19,
+    "name": "饰品·橙",
+    "equipType": "accessory",
+    "quality": 5,
+    "stats": {
+      "atk": 9,
+      "speed": 5
+    }
+  },
+  {
+    "id": 20,
+    "name": "饰品·红",
+    "equipType": "accessory",
+    "quality": 6,
+    "stats": {
+      "atk": 11,
+      "speed": 6
+    }
+  },
+  {
+    "id": 21,
+    "name": "饰品·金",
+    "equipType": "accessory",
+    "quality": 7,
+    "stats": {
+      "atk": 14,
+      "speed": 8
+    }
+  }
+]

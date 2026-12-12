@@ -1,0 +1,53 @@
+{
+	"cases": [
+		{
+			"h": 1024,
+			"object_types": {
+				"chest": 116,
+				"mine": 57,
+				"monster": 456,
+				"mountain": 1710,
+				"prop": 302,
+				"resource": 332,
+				"rock": 137,
+				"town": 2
+			},
+			"objects_hash": "1571208798",
+			"objects_total": 3112,
+			"options": {
+				"forest": 0.21,
+				"height": 1024,
+				"players": 1,
+				"rock": 0.08,
+				"sea": 0.05,
+				"seed": 11,
+				"water": 0.27,
+				"width": 1024,
+				"zone_land_cells": 10000
+			},
+			"roads_count": 8855,
+			"roads_hash": "1584305563",
+			"seed": 11,
+			"starts_hash": "218655471",
+			"tile_counts": [
+				445227,
+				51791,
+				143776,
+				333084,
+				65843,
+				8499,
+				47,
+				0,
+				0,
+				309
+			],
+			"tiles_hash": "1253048831",
+			"towns_hash": "2203536995",
+			"w": 1024,
+			"wall_ms": 26777.411,
+			"zones_count": 57,
+			"zones_hash": "3579148771"
+		}
+	],
+	"version": 1
+}

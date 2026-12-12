@@ -1,0 +1,75 @@
+class_name ClockLogic
+extends RefCounted
+
+# 时钟纯计算层：昼夜换算、小数小时、昼夜判定、压色系数、天数与日期文本。
+# 只做数学与格式化，不持有状态、不发信号、不碰节点；昼夜多长由调用方算好传进来。
+
+
+# 一个游戏小时多少现实秒：一圈 24 小时摊在「白天+夜晚」这段现实时间里。
+static func HourSecondsOf(dayMinutes: float, nightMinutes: float) -> float:
+	return (dayMinutes + nightMinutes) * 60.0 / ClockModelDefine.HOURS_PER_DAY
+
+
+# 入夜的钟点：白天占一圈的 day/(day+night)，从白天起点往后数，越过 24 点绕回来。
+static func NightHourOf(dayMinutes: float, nightMinutes: float) -> float:
+	var _cycle := dayMinutes + nightMinutes
+	var _share := ClockModelDefine.HOURS_PER_DAY * dayMinutes / _cycle
+	return fmod(ClockModelDefine.DAY_HOUR + _share, ClockModelDefine.HOURS_PER_DAY)
+
+
+# 黄昏/黎明各占交界前这么多个游戏小时；白天或夜晚本身不足 1 小时就跟着缩，免得两段重叠。
+static func TransitionHours(dayMinutes: float, nightMinutes: float) -> float:
+	var _cycle := dayMinutes + nightMinutes
+	var _dayHours := ClockModelDefine.HOURS_PER_DAY * dayMinutes / _cycle
+	var _nightHours := ClockModelDefine.HOURS_PER_DAY * nightMinutes / _cycle
+	return minf(ClockModelDefine.TRANSITION_HOURS, minf(_dayHours, _nightHours))
+
+
+# 从 from 顺时针走到 to 走了几个钟点。
+static func Clockwise(from: float, to: float) -> float:
+	return fmod(to - from + ClockModelDefine.HOURS_PER_DAY, ClockModelDefine.HOURS_PER_DAY)
+
+
+# 24 小时制的小数小时，0.0–24.0。
+static func HoursFromSeconds(totalSeconds: float, secondsPerHour: float) -> float:
+	return fmod(totalSeconds / secondsPerHour, ClockModelDefine.HOURS_PER_DAY)
+
+
+# 判断某钟点是否在白天 .
+static func IsDayAt(hour: float, nightHour: float) -> bool:
+	return Clockwise(ClockModelDefine.DAY_HOUR, hour) \
+		< Clockwise(ClockModelDefine.DAY_HOUR, nightHour)
+
+
+# 0.0 = 白天全亮，1.0 = 夜晚全暗；入夜前、天亮前各过渡 transition 个小时。
+static func DarknessAt(hour: float, nightHour: float, transition: float) -> float:
+	var _dayLength := Clockwise(ClockModelDefine.DAY_HOUR, nightHour)
+	var _pos := Clockwise(ClockModelDefine.DAY_HOUR, hour)
+	if transition <= 0.0:
+		return 0.0 if _pos < _dayLength else 1.0
+	if _pos >= _dayLength:
+		var _dawnStart := ClockModelDefine.HOURS_PER_DAY - transition
+		if _pos >= _dawnStart:
+			return 1.0 - (_pos - _dawnStart) / transition
+		return 1.0
+	if _pos >= _dayLength - transition:
+		return (_pos - (_dayLength - transition)) / transition
+	return 0.0
+
+
+# 小数小时转 HH:MM 文本 .
+static func TimeTextAt(hour: float) -> String:
+	var _h := int(floor(hour))
+	var _m := int(floor((hour - float(_h)) * 60.0))
+	return "%02d:%02d" % [_h, _m]
+
+
+# 每满一圈 24 个游戏小时加一天。
+static func DaysFromSeconds(totalSeconds: float, secondsPerHour: float) -> int:
+	return int(floor(totalSeconds / (ClockModelDefine.HOURS_PER_DAY * secondsPerHour)))
+
+
+# 从起始 unix 时间往后滚 days 天，按公历滚月滚年。
+static func DateTextAt(startDateUnix: int, days: int) -> String:
+	var _date := Time.get_datetime_dict_from_unix_time(startDateUnix + days * 86400)
+	return "%d年%d月%d日" % [int(_date.get("year", 0)), int(_date.get("month", 0)), int(_date.get("day", 0))]

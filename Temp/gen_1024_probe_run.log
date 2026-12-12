@@ -1,0 +1,28 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+RUN 1024x1024 seed=11  WALL=49862 ms  steps=7633
+   sea_rows        14591 ms   29.3%  steps=1024  max=24.8
+   player_zone      5419 ms   10.9%  steps=80    max=101.8
+   zone_map         4972 ms   10.0%  steps=259   max=57.9
+   counts           4169 ms    8.4%  steps=1     max=4168.8
+   mountains        4118 ms    8.3%  steps=425   max=260.8
+   lakes            3743 ms    7.5%  steps=2650  max=89.8
+   pockets          3444 ms    6.9%  steps=495   max=23.6
+   connect          2885 ms    5.8%  steps=335   max=80.0
+   sink             2465 ms    4.9%  steps=520   max=24.2
+   seeds            2262 ms    4.5%  steps=101   max=94.3
+RUN 1024x1024 seed=22  WALL=51069 ms  steps=7698
+   sea_rows        15530 ms   30.4%  steps=1024  max=23.3
+   player_zone      5556 ms   10.9%  steps=80    max=104.0
+   zone_map         5011 ms    9.8%  steps=259   max=61.1
+   lakes            4179 ms    8.2%  steps=2689  max=104.8
+   counts           3813 ms    7.5%  steps=1     max=3812.8
+   mountains        3687 ms    7.2%  steps=427   max=243.9
+   pockets          3466 ms    6.8%  steps=495   max=24.3
+   connect          3076 ms    6.0%  steps=335   max=84.7
+   sink             2460 ms    4.8%  steps=520   max=24.7
+   seeds            2264 ms    4.4%  steps=131   max=99.7
+PROBE DONE
+EXIT=0

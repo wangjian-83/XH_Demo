@@ -1,0 +1,55 @@
+=== TOKEN SNAKE (non-uppercase; engine API listed for eyeball) ===
+count: 17
+### append_array (1)
+    WorldSim.gd:577 _events.append_array(pendingEvents)
+### begins_with (1)
+    WorldSim.gd:2844 if _text.begins_with("(") and _text.ends_with(")"):
+### cell_size (1)
+    WorldSim.gd:1012 grid.cell_size = Vector2(1, 1)
+### class_name (2)
+    WorldSim.gd:1 class_name WorldSim
+    WorldSimModelDefine.gd:1 class_name WorldSimModel
+### diagonal_mode (1)
+    WorldSim.gd:1013 grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+### ends_with (1)
+    WorldSim.gd:2844 if _text.begins_with("(") and _text.ends_with(")"):
+### get_ticks_usec (7)
+    WorldSim.gd:693 var _started := Time.get_ticks_usec()
+    WorldSim.gd:696 var _left: int = _budget - int(Time.get_ticks_usec() - _started)
+### has_method (3)
+    WorldSim.gd:307 if disasterBridge != null and disasterBridge.has_method("TriggerDisasterAt"):
+    WorldSim.gd:315 if disasterBridge.has_method("Disasters"):
+### is_connected (4)
+    WorldSim.gd:1101 if store.ObjectAdded.is_connected(OnStoreObjectAdded):
+    WorldSim.gd:1103 if store.ObjectRemoved.is_connected(OnStoreObjectRemoved):
+### is_empty (80)
+    WorldSim.gd:170 if _slot.is_empty() or not bool(_slot.get("alive", false)):
+    WorldSim.gd:174 if _obj.is_empty() or str(_obj.get("type", "")) != "monster":
+### is_point_solid (2)
+    WorldSim.gd:2498 if not grid.is_point_solid(cell):
+    WorldSim.gd:2506 return grid.is_point_solid(cell)
+### is_valid (5)
+    WorldSim.gd:991 var _keepOld := keepOldCheck.is_valid() and bool(keepOldCheck.call())
+    WorldSim.gd:1881 var _hasTreePort := _treePort is Callable and (_treePort as Callable).is_valid()
+### is_valid_int (2)
+    WorldSim.gd:2846 if _parts.size() >= 2 and _parts[0].strip_edges().is_valid_int() \
+    WorldSim.gd:2847 and _parts[1].strip_edges().is_valid_int():
+### randi_range (4)
+    WorldSim.gd:1853 rng.randi_range(0, maxi(MapW - 1, 0)),
+    WorldSim.gd:1854 rng.randi_range(0, maxi(MapH - 1, 0)))
+### set_point_solid (19)
+    WorldSim.gd:989 grid.set_point_solid(newCell, true)
+    WorldSim.gd:993 grid.set_point_solid(oldCell, false)
+### set_point_weight_scale (1)
+    WorldSim.gd:1053 grid.set_point_weight_scale(Vector2i(_x, _y), 2.0)
+### strip_edges (11)
+    WorldSim.gd:179 var _aiId := str(_obj.get("worldAi", "")).strip_edges()
+    WorldSim.gd:417 var _capability := str(_rawCapability).strip_edges()
+
+=== UPPER CONSTS: 135 ===
+AROUND_NEIGHBORS AUTH_LOCAL BRAIN_SCRIPT BUILDING_PROPS CLOCK_LOGIC CMD_INTERACT CMD_MOVE CMD_TICK CMD_USE_SKILL DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES DIG_LEDGER_SCRIPT DIRECT_NEIGHBORS ENEMY_GROWTH_SCRIPT ERROR_CODE ERR_BAD_COMMAND ERR_BATTLE_BUSY ERR_BLOCKED ERR_BUSY ERR_NOT_IMPLEMENTED ERR_NOT_LOADED ERR_NOT_OWNER ERR_NO_PATH ERR_NO_TARGET ERR_OUT_OF_RANGE ERR_STALE_REV EVENT_OBJECT_ADDED EVENT_OBJECT_REMOVED FOLLOWER_OFFSETS GATE_PASSABLE_PROPS HERO_ID LEDGER_SCRIPT MOVE_RANGE NPC_BRAIN_SCRIPT PATH_STEP_BUDGET_US PATH_SYNC_BUDGET_US RNG_AI RNG_DISASTER RNG_EVENTS RNG_MAP RNG_SEED_OFFSETS RNG_STREAMS RUNTIME_SCRIPT SCHEDULER_SCRIPT SPAWNER_SCRIPT SPAWN_SHIFT_RING STATE_CLOCK STATE_FOG STATE_HERO STATE_OBJECTS STATE_VERSION STORE_SCRIPT TEAM_LEDGER_SCRIPT TYPE_FLOAT TYPE_INT WATCHTOWER_PASSAGE WCMD_BATTLE_FINISHED WCMD_CLOCK_CONTROL WCMD_CONTROL_SWITCH WCMD_CRAFT_CAPABILITY WCMD_DESPAWN WCMD_DIALOGUE WCMD_DIG WCMD_EMOTION WCMD_GATHER_CANCEL WCMD_HERO_SETTLE WCMD_HERO_STEP WCMD_HERO_TELEPORT WCMD_LOAD_CHECKPOINT WCMD_MEMBER_AI WCMD_MEMBER_STEP WCMD_QUERY_MOVE_RANGE WCMD_QUERY_PATH WCMD_REVEAL WCMD_REVEAL_BUILDINGS WCMD_SET_WEATHER WCMD_SNAPSHOT WCMD_SPAWN WCMD_TRIGGER_DISASTER WEVT_BATTLE_REQUEST WEVT_CLOCK_DAY_CHANGED WEVT_CLOCK_MINUTE_CHANGED WEVT_CLOCK_RUNNING_CHANGED WEVT_DISASTER_ENDED WEVT_DISASTER_STARTED WEVT_EMOTION WEVT_FOG_REVEALED WEVT_FOOTPRINT_CHANGED WEVT_HERO_BLOCKED WEVT_HERO_MOVED WEVT_HERO_PATH_FINISHED WEVT_HERO_PATH_STARTED WEVT_HERO_STUN_END WEVT_HERO_STUN_START WEVT_INTERACTION_RESULT WEVT_INTERACTION_TIMED_BEGIN WEVT_INTERACTION_TIMED_END WEVT_MEMBER_MOVED WEVT_MONSTER_DIED WEVT_MONSTER_STEP WEVT_NOTICE WEVT_NPC_FACING WEVT_NPC_STEP WEVT_NPC_TALK WEVT_OBJECT_ADDED WEVT_OBJECT_MOVED WEVT_OBJECT_REMOVED WEVT_RESOURCE_GATHERED WEVT_RESPAWNED WEVT_UNIT_STUNNED WEVT_WEATHER_CHANGED WEVT_WORLD_EVENT_TEXT WGRID_STAGE_DONE WGRID_STAGE_IDLE WGRID_STAGE_OBJECTS WGRID_STAGE_ROADS WGRID_STAGE_TERRAIN WGRID_STAGE_WATER WKEY_CONFIG WKEY_CRAFT_CAPABILITIES WKEY_DISASTERS WKEY_ENCOUNTER WKEY_FLAGS WKEY_MAP WKEY_MONSTERS WKEY_NPCS WKEY_PARTY WKEY_RESOURCES WKEY_RNG WKEY_RUN WKEY_V WKEY_WEATHER WKEY_WORLD_EVENTS WORLD_MODEL WREVEAL_RADIUS_DEFAULT WREVEAL_START_RADIUS
+
+=== FUNC/PARAM ISSUES: 1 ===
+    ('WorldSim.gd', 821, 'param_used_with__', '_cmd')
+
+=== DECL ISSUES: 0 ===

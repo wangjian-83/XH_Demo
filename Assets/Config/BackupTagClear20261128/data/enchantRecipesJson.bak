@@ -1,0 +1,166 @@
+[
+  {
+    "id": 1,
+    "name": "烈焰附魔",
+    "output": "enchant_flame",
+    "cost": {
+      "enchant_dust": 3
+    },
+    "tag": "recipe_flame",
+    "door": "enchant",
+    "blueprint": "bp_enchant_flame",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "name": "霜寒附魔",
+    "output": "enchant_frost",
+    "cost": {
+      "enchant_dust": 3
+    },
+    "tag": "recipe_frost",
+    "door": "enchant",
+    "blueprint": "bp_enchant_frost",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "name": "汲血附魔",
+    "output": "enchant_vampire",
+    "cost": {
+      "enchant_dust": 4
+    },
+    "tag": "recipe_vampire",
+    "door": "enchant",
+    "blueprint": "bp_enchant_vampire",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "name": "雷罚附魔",
+    "output": "enchant_thunder",
+    "cost": {
+      "enchant_dust": 4
+    },
+    "tag": "recipe_thunder",
+    "door": "enchant",
+    "blueprint": "bp_enchant_thunder",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "name": "附魔武器·敏捷",
+    "output": "enchant_test_agility",
+    "cost": {
+
+    },
+    "tag": "recipe_test_agility",
+    "door": "enchant",
+    "blueprint": "bp_enchant_test_agility",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 6,
+    "name": "附魔武器·吸血",
+    "output": "enchant_test_lifesteal",
+    "cost": {
+
+    },
+    "tag": "recipe_test_lifesteal",
+    "door": "enchant",
+    "blueprint": "bp_enchant_test_lifesteal",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 7,
+    "name": "附魔武器·冰霜",
+    "output": "enchant_test_frost",
+    "cost": {
+
+    },
+    "tag": "recipe_test_frost",
+    "door": "enchant",
+    "blueprint": "bp_enchant_test_frost",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 8,
+    "name": "附魔武器·雷霆",
+    "output": "enchant_test_thunder",
+    "cost": {
+
+    },
+    "tag": "recipe_test_thunder",
+    "door": "enchant",
+    "blueprint": "bp_enchant_test_thunder",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 9,
+    "name": "烈焰属性附魔",
+    "tag": "recipe_flame_attribute",
+    "door": "enchant",
+    "output": "enchant_flame_attribute",
+    "blueprint": "bp_enchant_flame_attribute",
+    "duration_seconds": 2.0,
+    "success_chance": 1.0,
+    "refund_ratio": 1.0,
+    "workbench": "none",
+    "cost": {
+      "enchant_dust": 3
+    }
+  },
+  {
+    "id": 10,
+    "name": "霜寒属性附魔",
+    "tag": "recipe_frost_attribute",
+    "door": "enchant",
+    "output": "enchant_frost_attribute",
+    "blueprint": "bp_enchant_frost_attribute",
+    "duration_seconds": 2.0,
+    "success_chance": 1.0,
+    "refund_ratio": 1.0,
+    "workbench": "none",
+    "cost": {
+      "enchant_dust": 3
+    }
+  },
+  {
+    "id": 11,
+    "name": "汲血属性附魔",
+    "tag": "recipe_vampire_attribute",
+    "door": "enchant",
+    "output": "enchant_vampire_attribute",
+    "blueprint": "bp_enchant_vampire_attribute",
+    "duration_seconds": 2.0,
+    "success_chance": 1.0,
+    "refund_ratio": 1.0,
+    "workbench": "none",
+    "cost": {
+      "enchant_dust": 3
+    }
+  },
+  {
+    "id": 12,
+    "name": "雷罚属性附魔",
+    "tag": "recipe_thunder_attribute",
+    "door": "enchant",
+    "output": "enchant_thunder_attribute",
+    "blueprint": "bp_enchant_thunder_attribute",
+    "duration_seconds": 2.0,
+    "success_chance": 1.0,
+    "refund_ratio": 1.0,
+    "workbench": "none",
+    "cost": {
+      "enchant_dust": 3
+    }
+  }
+]

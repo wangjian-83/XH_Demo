@@ -1,0 +1,6 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+CraftButton 位置/尺寸: [P: (-420.0, -98.0), S: (56.0, 72.0)]
+CRAFT_RUNTIME_PROBE PASS
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

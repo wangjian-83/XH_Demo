@@ -1,0 +1,27 @@
+PASS zone_server_starts
+PASS login_zone_main
+PASS login_main_no_save
+PASS login_zone_z2_same_uid
+PASS login_z2_no_save
+PASS put_main_rev1
+PASS put_z2_rev1_independent
+PASS get_main_data
+PASS get_z2_data
+PASS put_main_rev2
+PASS z2_rev_untouched_by_main
+PASS relogin_main_sees_rev2
+PASS relogin_z2_sees_rev1
+PASS legacy_login_defaults_main
+PASS legacy_put_defaults_main
+PASS legacy_get_defaults_main
+PASS login_badZone_400
+PASS get_badZone_400
+PASS put_badZone_400
+PASS header_get_missing_zone_404
+PASS header_put_zone_ok
+PASS header_get_zone_data
+PASS legacy_schema_server_starts
+PASS legacy_save_migrated_to_main
+PASS legacy_other_zone_empty
+
+==== zoneId: PASS 25 / FAIL 0 ====

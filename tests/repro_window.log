@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 18-44-05.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 710459476
+HITCH[明显] f=253 用时=542.0ms(平时16.7) 调度=528.4 物理=0.0 脚本=8.1 绘制=5.4 | 帧间:队列前=527.10;帧间:队列后=1.35;天气运行时=0.03;天气闸=0.00 | 节点+106/-0 Control@root/Main/WorldHolder;ColorRect@Main/WorldHolder/World;Control@Main/WorldHolder/World;Node2D@WorldHolder/World/MapClip;ColorRect@World/MapClip/MapRoot;ColorRect@World/MapClip/MapRoot
+HITCH 事件 map.open_requested<-Main._on_map_open=526.47
+HITCH 前后几帧(第253帧附近) f250=16.72[平:调0.12/物0.02/脚0.02/绘16.56] f251=16.72[平:调0.23/物0.03/脚0.05/绘16.41] f252=16.55[平:调0.32/物0.04/脚0.06/绘16.14] f253=541.97[明显:调528.44/物0.01/脚8.08/绘5.44]
+HITCH[抖动] f=386 用时=25.6ms(平时16.7) 调度=0.1 物理=0.0 脚本=24.9 绘制=0.7 | 视图外其余=24.79;天气画面=0.04;世界逻辑拍=0.02;天气闸=0.00 | 节点+0/-0 
+HITCH[明显] f=541 用时=198.5ms(平时16.7) 调度=0.1 物理=0.0 脚本=197.6 绘制=0.7 | 视图外其余=197.60;世界逻辑拍=0.02;天气闸=0.00;时钟拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第541帧附近) f538=16.74[平:调0.08/物0.01/脚8.50/绘8.15] f539=16.61[平:调0.06/物0.01/脚14.66/绘1.89] f540=16.71[平:调0.06/物0.01/脚9.31/绘7.33] f541=198.46[明显:调0.08/物0.01/脚197.64/绘0.73]
+HITCH[尖峰] f=546 用时=105.9ms(平时16.7) 调度=0.1 物理=0.0 脚本=104.6 绘制=1.2 | 视图外其余=104.51;世界逻辑拍=0.05;天气画面=0.03;天气闸=0.00 | 节点+816/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;Panel@root/Kernel/@Control@46;TextureRect@Kernel/@Control@46/Badge
+HITCH[抖动] f=560 用时=25.3ms(平时16.7) 调度=0.1 物理=0.0 脚本=24.6 绘制=0.6 | 视图外其余=24.49;天气画面=0.03;世界逻辑拍=0.02;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=578 用时=44.0ms(平时16.7) 调度=0.1 物理=0.0 脚本=40.7 绘制=3.2 | 视图外其余=40.53;台风画面=0.09;天气画面=0.03;时钟拍=0.03 | 节点+1308/-282 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@69;TextureRect@MapRoot/Objects/@Control@69;TextureRect@MapRoot/Objects/@Control@69;Panel@MapRoot/Objects/@Control@69;TextureRect@Objects/@Control@69/Badge
+PERF 统计 帧=899 平时=16.66ms 窗口最差=17.03ms 尖峰=3 抖动=3 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 18-44-05.csv

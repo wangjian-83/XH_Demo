@@ -1,0 +1,22 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 未写平台名默认桌面
+  PASS 桌面对外不算原生
+  PASS 桌面登录走模拟凭据
+  PASS 未注册平台登录失败
+  PASS 未注册平台错误明确
+  PASS 未注册平台不算原生
+  PASS 平台名切到抖音
+  PASS 桌面环境抖音后端不可用
+  PASS 平台名切到微信
+  PASS 微信未接入不假装登录成功
+  PASS 平台名切到安卓
+  PASS 安卓未接入不假装登录成功
+  PASS 注册表含桌面
+  PASS 注册表含抖音
+  PASS 注册表含微信
+  PASS 注册表含安卓
+  PASS 未注册平台取不到后端
+[NETC_PLATFORM] RESULT pass=17 fail=0

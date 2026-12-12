@@ -1,0 +1,2319 @@
+{
+  "version": 1,
+  "desc": "AI 行为图编辑器参数表：面板按这里生成中文可视控件，不在面板脚本里写死字段。运行时口径仍是英文键（check/action/props），中文只做显示层。",
+  "node_types": {
+    "behavior_tree": [
+      {
+        "id": "sequence",
+        "label": "顺序",
+        "can_parent": true
+      },
+      {
+        "id": "selector",
+        "label": "选择",
+        "can_parent": true
+      },
+      {
+        "id": "condition",
+        "label": "条件"
+      },
+      {
+        "id": "action",
+        "label": "动作"
+      },
+      {
+        "id": "inverter",
+        "label": "取反",
+        "can_parent": true
+      },
+      {
+        "id": "repeat",
+        "label": "重复",
+        "can_parent": true
+      },
+      {
+        "id": "subtree",
+        "label": "子树"
+      },
+      {
+        "id": "parallel",
+        "label": "并行",
+        "can_parent": true
+      },
+      {
+        "id": "random_selector",
+        "label": "随机选择",
+        "can_parent": true
+      },
+      {
+        "id": "cooldown",
+        "label": "冷却",
+        "can_parent": true
+      },
+      {
+        "id": "force_success",
+        "label": "强制成功",
+        "can_parent": true
+      },
+      {
+        "id": "force_fail",
+        "label": "强制失败",
+        "can_parent": true
+      }
+    ],
+    "fsm": [
+      {
+        "id": "state",
+        "label": "状态"
+      },
+      {
+        "id": "transition",
+        "label": "过渡"
+      },
+      {
+        "id": "path",
+        "label": "轨迹预设"
+      }
+    ]
+  },
+  "node_fields": {
+    "state": [
+      {
+        "key": "name",
+        "label": "状态名称",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "desc",
+        "label": "状态说明",
+        "type": "multiline",
+        "default": ""
+      }
+    ],
+    "path": [
+      {
+        "key": "name",
+        "label": "状态名称",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "key": "desc",
+        "label": "状态说明",
+        "type": "multiline",
+        "default": ""
+      }
+    ],
+    "transition": [
+      {
+        "key": "priority",
+        "label": "优先级（数字小的先判）",
+        "type": "int",
+        "default": 0,
+        "min": 0,
+        "max": 999
+      }
+    ],
+    "repeat": [
+      {
+        "key": "times",
+        "label": "重复次数",
+        "type": "int",
+        "default": 1,
+        "min": 1,
+        "max": 50
+      }
+    ],
+    "cooldown": [
+      {
+        "key": "seconds",
+        "label": "冷却时长",
+        "type": "float",
+        "default": 5,
+        "min": 0,
+        "max": 3600,
+        "step": 0.5,
+        "suffix": "秒"
+      }
+    ],
+    "subtree": [
+      {
+        "key": "tree",
+        "label": "引用图",
+        "type": "tree",
+        "default": ""
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "always",
+      "label": "总是",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "hp_below",
+      "label": "血量低于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "血量比例",
+          "type": "percent",
+          "default": 30
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "hp_above",
+      "label": "血量高于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "血量比例",
+          "type": "percent",
+          "default": 70
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "enemy_count_gt",
+      "label": "敌人数多于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "人数",
+          "type": "int",
+          "default": 0,
+          "min": 0
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "ally_hp_below",
+      "label": "队友血量低于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "血量比例",
+          "type": "percent",
+          "default": 50
+        },
+        {
+          "key": "include_self",
+          "label": "把自身算进队友",
+          "type": "bool",
+          "default": true
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "round_gt",
+      "label": "回合数大于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "回合",
+          "type": "int",
+          "default": 1,
+          "min": 0
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "enemy_count_lt",
+      "label": "敌人数少于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "人数",
+          "type": "int",
+          "default": 1,
+          "min": 0
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "actor_near",
+      "label": "靠近主角",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "actor_far",
+      "label": "远离主角",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离超过",
+          "type": "float",
+          "default": 8,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "enemy_near",
+      "label": "靠近敌人",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 14,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "in_rain",
+      "label": "在雨中",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "rain_far",
+      "label": "远离雨区",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "perch_near",
+      "label": "靠近落点",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "perched",
+      "label": "已栖息",
+      "fields": [],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "airborne",
+      "label": "在空中",
+      "fields": [],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "state_time_gt",
+      "label": "状态时间超过",
+      "fields": [
+        {
+          "key": "value",
+          "label": "时间",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 36000,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "home_near",
+      "label": "靠近家",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "point_near",
+      "label": "靠近点位",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "is_day",
+      "label": "白天",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "is_night",
+      "label": "夜晚",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "hour_gt",
+      "label": "小时大于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "小时",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 24,
+          "step": 0.5,
+          "suffix": "时"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "hour_lt",
+      "label": "小时小于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "小时",
+          "type": "float",
+          "default": 18,
+          "min": 0,
+          "max": 24,
+          "step": 0.5,
+          "suffix": "时"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "npc_near",
+      "label": "附近有 NPC",
+      "fields": [
+        {
+          "key": "key",
+          "label": "指定 NPC（留空 = 最近任意）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "npc_angry_near",
+      "label": "附近有发怒的 NPC",
+      "fields": [
+        {
+          "key": "key",
+          "label": "指定 NPC（留空 = 最近任意）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 7,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "prop_near",
+      "label": "附近有可破坏物",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 5,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "bb_gt",
+      "label": "黑板大于",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "比较值",
+          "type": "float",
+          "default": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "bb_lt",
+      "label": "黑板小于",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "比较值",
+          "type": "float",
+          "default": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "bb_eq",
+      "label": "黑板等于",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "比较值",
+          "type": "float",
+          "default": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "bb_has",
+      "label": "黑板有键",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "dialogue_active",
+      "label": "对话中",
+      "fields": [],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "mp_below",
+      "label": "蓝量低于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "蓝量比例",
+          "type": "percent",
+          "default": 30
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "status_count_gt",
+      "label": "状态数大于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "状态条数",
+          "type": "int",
+          "default": 0,
+          "min": 0
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "enemy_type_boss",
+      "label": "敌方有首领",
+      "fields": [],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "random_chance",
+      "label": "随机概率",
+      "fields": [
+        {
+          "key": "value",
+          "label": "概率",
+          "type": "percent",
+          "default": 50
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "has_status",
+      "label": "自身有状态",
+      "fields": [
+        {
+          "key": "key",
+          "label": "状态",
+          "type": "status",
+          "default": ""
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "target_has_status",
+      "label": "目标有状态",
+      "fields": [
+        {
+          "key": "key",
+          "label": "状态",
+          "type": "status",
+          "default": ""
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "skill_ready",
+      "label": "技能可用",
+      "fields": [
+        {
+          "key": "key",
+          "label": "技能",
+          "type": "skill",
+          "default": ""
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "enemy_type_ranged",
+      "label": "敌方有远程",
+      "fields": [],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "enemy_type_healer",
+      "label": "敌方有治疗",
+      "fields": [],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "gold_gt",
+      "label": "金币大于",
+      "fields": [
+        {
+          "key": "value",
+          "label": "金币",
+          "type": "int",
+          "default": 100,
+          "min": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "has_item",
+      "label": "持有物品",
+      "fields": [
+        {
+          "key": "key",
+          "label": "物品",
+          "type": "item",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "数量",
+          "type": "int",
+          "default": 1,
+          "min": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "battle"
+      ]
+    },
+    {
+      "id": "quest_state",
+      "label": "任务状态",
+      "fields": [
+        {
+          "key": "key",
+          "label": "任务",
+          "type": "quest",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "状态",
+          "type": "enum",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "label": "未接"
+            },
+            {
+              "value": 1,
+              "label": "可接"
+            },
+            {
+              "value": 2,
+              "label": "已完成"
+            }
+          ]
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "bb_str_eq",
+      "label": "黑板文本等于",
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ],
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "比较文本",
+          "type": "text",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "cast",
+      "label": "施法",
+      "fields": [
+        {
+          "key": "skill_id",
+          "label": "指定技能（留空 = 按标签挑）",
+          "type": "skill",
+          "default": "",
+          "auto": false
+        },
+        {
+          "key": "tag",
+          "label": "按技能标签挑",
+          "type": "skill_tag",
+          "default": "attack",
+          "options": [
+            {
+              "value": "",
+              "label": "不按标签"
+            },
+            {
+              "value": "attack",
+              "label": "攻击"
+            },
+            {
+              "value": "heal",
+              "label": "治疗"
+            },
+            {
+              "value": "flame",
+              "label": "火"
+            },
+            {
+              "value": "ice",
+              "label": "冰"
+            },
+            {
+              "value": "thunder",
+              "label": "雷"
+            },
+            {
+              "value": "water",
+              "label": "水"
+            },
+            {
+              "value": "dark",
+              "label": "暗"
+            }
+          ]
+        },
+        {
+          "key": "target",
+          "label": "目标选择",
+          "type": "enum",
+          "default": "",
+          "options": [
+            {
+              "value": "",
+              "label": "自动（治疗最伤 / 攻击最低血）"
+            },
+            {
+              "value": "self",
+              "label": "自己"
+            },
+            {
+              "value": "random_enemy",
+              "label": "随机敌人"
+            },
+            {
+              "value": "random_ally",
+              "label": "随机友方"
+            }
+          ]
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "wait",
+      "label": "等待",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "skip",
+      "label": "跳过",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "pass",
+      "label": "通过",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "none",
+      "label": "无动作",
+      "fields": [],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "cruise",
+      "label": "巡航",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            150,
+            230
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        },
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "range",
+          "default": [
+            8,
+            14
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "circle",
+      "label": "盘旋",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            90,
+            130
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "land",
+      "label": "降落",
+      "fields": [
+        {
+          "key": "kinds",
+          "label": "可落种类",
+          "type": "land_kinds",
+          "default": [
+            "tree",
+            "rock",
+            "mountain",
+            "ground"
+          ],
+          "options": [
+            {
+              "value": "tree",
+              "label": "树"
+            },
+            {
+              "value": "rock",
+              "label": "岩石"
+            },
+            {
+              "value": "mountain",
+              "label": "山"
+            },
+            {
+              "value": "ground",
+              "label": "地面"
+            }
+          ]
+        },
+        {
+          "key": "max_dist",
+          "label": "搜索距离",
+          "type": "int",
+          "default": 12,
+          "min": 1,
+          "max": 60,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "perch",
+      "label": "栖息",
+      "fields": [
+        {
+          "key": "duration",
+          "label": "栖息时长",
+          "type": "range",
+          "default": [
+            4,
+            12
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "takeoff",
+      "label": "起飞",
+      "fields": [
+        {
+          "key": "alt",
+          "label": "爬升高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    },
+    {
+      "id": "flee",
+      "label": "逃跑",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            420,
+            600
+          ],
+          "min": 0,
+          "max": 4000,
+          "step": 10,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "from",
+          "label": "逃跑参照",
+          "type": "enum",
+          "default": "threat",
+          "options": [
+            {
+              "value": "threat",
+              "label": "威胁者"
+            }
+          ]
+        }
+      ],
+      "units": [
+        "monster",
+        "bird"
+      ]
+    },
+    {
+      "id": "wander",
+      "label": "闲逛",
+      "fields": [
+        {
+          "key": "radius",
+          "label": "半径",
+          "type": "int",
+          "default": 3,
+          "min": 1,
+          "max": 60,
+          "suffix": "格"
+        },
+        {
+          "key": "anchor",
+          "label": "闲逛中心",
+          "type": "enum",
+          "default": "home",
+          "options": [
+            {
+              "value": "home",
+              "label": "出生格"
+            },
+            {
+              "value": "current",
+              "label": "当前位置"
+            }
+          ]
+        },
+        {
+          "key": "pause",
+          "label": "每步停留",
+          "type": "range",
+          "default": [
+            1.2,
+            3.2
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.1,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "chase",
+      "label": "追踪",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "repath",
+          "label": "重算间隔",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 60,
+          "step": 0.05,
+          "suffix": "秒"
+        },
+        {
+          "key": "stop",
+          "label": "贴身距离",
+          "type": "float",
+          "default": 1.6,
+          "min": 0,
+          "max": 60,
+          "step": 0.1,
+          "suffix": "格"
+        },
+        {
+          "key": "leash",
+          "label": "缰绳距离",
+          "type": "float",
+          "default": 14,
+          "min": 0,
+          "max": 999,
+          "step": 1,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "monster"
+      ]
+    },
+    {
+      "id": "engage",
+      "label": "顶上去开战",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "monster"
+      ]
+    },
+    {
+      "id": "home",
+      "label": "回家",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 110,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "goto",
+      "label": "走到指定点",
+      "fields": [
+        {
+          "key": "point",
+          "label": "目标点（格）",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "arrive",
+          "label": "到达半径",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 60,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 110,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "follow",
+      "label": "跟随",
+      "fields": [
+        {
+          "key": "stop",
+          "label": "贴身距离",
+          "type": "float",
+          "default": 2,
+          "min": 0,
+          "max": 60,
+          "step": 0.1,
+          "suffix": "格"
+        },
+        {
+          "key": "repath",
+          "label": "重算间隔",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 60,
+          "step": 0.05,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "set",
+      "label": "写变量",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "写入值",
+          "type": "bb_value",
+          "default": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "add",
+      "label": "累加变量",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bb_key",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "累加量",
+          "type": "float",
+          "default": 1,
+          "step": 1
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "patrol_route",
+      "label": "多点巡逻",
+      "fields": [
+        {
+          "key": "points",
+          "label": "巡逻点列（格）",
+          "type": "points",
+          "default": []
+        },
+        {
+          "key": "wait",
+          "label": "每点停留",
+          "type": "range",
+          "default": [
+            1,
+            3
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.1,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "guard_point",
+      "label": "驻点",
+      "fields": [
+        {
+          "key": "point",
+          "label": "驻守点（格）",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "alert",
+          "label": "警戒半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "face",
+      "label": "转向",
+      "fields": [
+        {
+          "key": "target",
+          "label": "朝向",
+          "type": "enum",
+          "default": "actor",
+          "options": [
+            {
+              "value": "actor",
+              "label": "主角"
+            },
+            {
+              "value": "point",
+              "label": "指定点"
+            }
+          ]
+        },
+        {
+          "key": "point",
+          "label": "指定点（朝向选「指定点」时生效）",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "sit",
+      "label": "坐下",
+      "fields": [
+        {
+          "key": "point",
+          "label": "坐下位置",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "duration",
+          "label": "坐多久",
+          "type": "range",
+          "default": [
+            3,
+            8
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "sleep",
+      "label": "睡觉",
+      "fields": [
+        {
+          "key": "point",
+          "label": "睡觉位置",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "duration",
+          "label": "睡多久",
+          "type": "range",
+          "default": [
+            30,
+            60
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 1,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "work",
+      "label": "工作",
+      "fields": [
+        {
+          "key": "point",
+          "label": "工作位置",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "duration",
+          "label": "工作多久",
+          "type": "range",
+          "default": [
+            4,
+            10
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "eat",
+      "label": "吃饭",
+      "fields": [
+        {
+          "key": "point",
+          "label": "吃饭位置",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "duration",
+          "label": "吃多久",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "use_object",
+      "label": "使用物件",
+      "fields": [
+        {
+          "key": "point",
+          "label": "物件位置",
+          "type": "point",
+          "x_key": "x",
+          "y_key": "y",
+          "optional": true,
+          "default_x": 0,
+          "default_y": 0
+        },
+        {
+          "key": "duration",
+          "label": "使用时长",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "talk",
+      "label": "交谈",
+      "fields": [
+        {
+          "key": "dist",
+          "label": "触发距离",
+          "type": "float",
+          "default": 2,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "npc",
+        "monster"
+      ]
+    },
+    {
+      "id": "provoke",
+      "label": "挑衅",
+      "fields": [
+        {
+          "key": "target",
+          "label": "目标 NPC（留空 = 黑板目标 / 最近）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 4,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "focus",
+          "label": "互相站住",
+          "type": "float",
+          "default": 4.5,
+          "min": 0.5,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "event",
+          "label": "目标收到的情绪事件",
+          "type": "event",
+          "default": "insult"
+        },
+        {
+          "key": "self_event",
+          "label": "自己收到的情绪事件",
+          "type": "event",
+          "default": "taunt"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "soothe",
+      "label": "安抚",
+      "fields": [
+        {
+          "key": "target",
+          "label": "目标 NPC（留空 = 黑板目标 / 最近发怒者）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 7,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 4,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "focus",
+          "label": "互相站住",
+          "type": "float",
+          "default": 4.5,
+          "min": 0.5,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "event",
+          "label": "目标收到的情绪事件",
+          "type": "event",
+          "default": "soothe"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "vandalize",
+      "label": "搞破坏",
+      "fields": [
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 5,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 3,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "witness",
+          "label": "目击半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "event",
+          "label": "目击者情绪事件",
+          "type": "event",
+          "default": "attacked"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "hide",
+      "label": "躲藏",
+      "fields": [],
+      "units": [
+        "npc"
+      ]
+    },
+    {
+      "id": "defend",
+      "label": "防御",
+      "fields": [],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "retreat",
+      "label": "撤退",
+      "fields": [],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "use_item",
+      "label": "使用道具",
+      "fields": [
+        {
+          "key": "item",
+          "label": "道具",
+          "type": "item",
+          "default": "",
+          "empty_label": "（自动挑）"
+        }
+      ],
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "bt",
+      "label": "跑某张图",
+      "state_only": true,
+      "fields": [
+        {
+          "key": "tree",
+          "label": "引用图",
+          "type": "tree",
+          "default": ""
+        }
+      ],
+      "units": [
+        "npc",
+        "monster",
+        "bird",
+        "battle"
+      ]
+    },
+    {
+      "id": "path",
+      "label": "轨迹（画路线）",
+      "state_only": true,
+      "fields": [
+        {
+          "key": "pick",
+          "label": "多条路线怎么选",
+          "type": "enum",
+          "default": "random",
+          "options": [
+            {
+              "value": "random",
+              "label": "随机一条"
+            }
+          ]
+        },
+        {
+          "key": "shape",
+          "label": "形状（鸟用）",
+          "type": "enum",
+          "default": "any",
+          "auto": false,
+          "options": [
+            {
+              "value": "any",
+              "label": "任意"
+            },
+            {
+              "value": "circle",
+              "label": "盘旋"
+            },
+            {
+              "value": "straight",
+              "label": "直线"
+            },
+            {
+              "value": "long_arc",
+              "label": "长弧"
+            },
+            {
+              "value": "short_arc",
+              "label": "短弧"
+            },
+            {
+              "value": "s_curve",
+              "label": "S 弯"
+            },
+            {
+              "value": "double_bend",
+              "label": "双折"
+            },
+            {
+              "value": "swoop",
+              "label": "俯冲"
+            },
+            {
+              "value": "hop",
+              "label": "跳跃"
+            },
+            {
+              "value": "orbit",
+              "label": "环绕"
+            },
+            {
+              "value": "spiral",
+              "label": "螺旋"
+            },
+            {
+              "value": "turn_back",
+              "label": "折返"
+            }
+          ]
+        },
+        {
+          "key": "length",
+          "label": "航段长度（鸟用）",
+          "type": "range",
+          "default": [
+            260,
+            900
+          ],
+          "min": 0,
+          "max": 5000,
+          "step": 10,
+          "auto": false
+        },
+        {
+          "key": "speed",
+          "label": "速度（鸟用）",
+          "type": "range",
+          "default": [
+            150,
+            230
+          ],
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "auto": false,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度（鸟用）",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "auto": false
+        },
+        {
+          "key": "duration",
+          "label": "时长（鸟用）",
+          "type": "range",
+          "default": [
+            8,
+            14
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "auto": false,
+          "suffix": "秒"
+        },
+        {
+          "key": "smooth",
+          "label": "平滑（鸟用）",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "auto": false
+        }
+      ],
+      "units": [
+        "bird"
+      ]
+    }
+  ],
+  "known_key_names": {
+    "target.npc": "社交目标"
+  },
+  "emotion_names": {
+    "angry": "愤怒",
+    "moved": "感动",
+    "fear": "恐惧",
+    "happy": "快乐"
+  },
+  "bb_value_sources": {
+    "target.npc": "npc"
+  },
+  "emotion_events": {
+    "reunion": "重逢",
+    "insult": "被挑逗",
+    "gift": "收礼",
+    "attacked": "目击打砸",
+    "taunt": "挑衅上头",
+    "soothe": "被安抚",
+    "talk": "交谈"
+  },
+  "bb_types": [
+    {
+      "id": "number",
+      "label": "数值"
+    },
+    {
+      "id": "string",
+      "label": "文本"
+    },
+    {
+      "id": "bool",
+      "label": "开关"
+    }
+  ],
+  "system_keys": [
+    {
+      "key": "emotion.*",
+      "label": "情绪值（情绪层每拍写入，行为图只读）"
+    },
+    {
+      "key": "target.npc",
+      "label": "社交目标（写变量写入；挑衅 / 安抚的目标留空时从这里取）"
+    },
+    {
+      "key": "cd.*",
+      "label": "冷却标记（冷却节点自己写）"
+    }
+  ],
+  "unit_types": [
+    {
+      "id": "npc",
+      "label": "人物"
+    },
+    {
+      "id": "monster",
+      "label": "怪物"
+    },
+    {
+      "id": "bird",
+      "label": "飞鸟"
+    },
+    {
+      "id": "battle",
+      "label": "棋战"
+    }
+  ],
+  "common_action_fields": {
+    "npc": [
+      {
+        "key": "hold",
+        "label": "最短持续",
+        "type": "float",
+        "default": 0,
+        "min": 0,
+        "max": 3600,
+        "step": 0.5,
+        "suffix": "秒",
+        "auto": false
+      }
+    ]
+  }
+}

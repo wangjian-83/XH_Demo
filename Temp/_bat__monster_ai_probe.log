@@ -1,0 +1,51 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+PROBE aTreeLoaded PASS
+PROBE bIsBt PASS
+PROBE cStateGuard PASS
+PROBE dGuardActionWait PASS
+PROBE eStatePatrol PASS
+PROBE fPatrolActionWander PASS
+PROBE gWanderHasParams PASS
+PROBE hStateChase PASS
+PROBE iChaseActionChase PASS
+PROBE jChaseHasParams PASS
+PROBE kStateEngage PASS
+PROBE lEngageActionEngage PASS
+PROBE mEngageBackChase PASS
+PROBE nStateReturn PASS
+PROBE oReturnActionHome PASS
+PROBE pHomeBackPatrol PASS
+PROBE qGuardSeesChase PASS
+PROBE q2StateAlert PASS
+PROBE q3AlertActionFace PASS
+PROBE q4AlertHolds PASS
+PROBE q5AlertLeaveGuard PASS
+PROBE q6AlertAggroChase PASS
+PROBE rGuardSeesChase PASS
+PROBE sMissingDistanceKeepsChase PASS
+PROBE tBtNearStateLeaf PASS
+PROBE uBtNearActionPassthrough PASS
+PROBE vBtFarStateLeaf PASS
+PROBE wBtFarActionWander PASS
+PROBE xBtWaitLeafIntent PASS
+PROBE yBtUnknownActionEmpty PASS
+PROBE heroATreeLoaded PASS
+PROBE heroBGuard PASS
+PROBE heroCPatrol PASS
+PROBE heroDWork PASS
+PROBE heroEWorkGuard PASS
+PROBE heroFWorkReady PASS
+PROBE heroGWorkAlert PASS
+PROBE heroHAlertChase PASS
+PROBE heroIChaseReturn PASS
+PROBE pointNear: 到了选到达枝 PASS
+PROBE pointNear: 没到选继续枝 PASS
+PROBE isDay: 白天走日枝 PASS
+PROBE isDay: 夜里落夜枝 PASS
+PROBE hour_gt: 18 点走晚枝 PASS
+PROBE hour_gt: 6 点走早枝 PASS
+RESULT: 45 passed, 0 failed

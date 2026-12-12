@@ -1,0 +1,867 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.078, 0.102, 0.149, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cubePanel"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.055, 0.063, 0.09, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bagPanel"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 2.0
+content_margin_bottom = 8.0
+bg_color = Color(0.055, 0.063, 0.09, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.55, 0.7, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.47, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16, 0.15, 0.21, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.22, 0.19, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Theme" id="Theme_cell"]
+Button/styles/normal = SubResource("StyleBoxFlat_cell")
+Button/styles/hover = SubResource("StyleBoxFlat_hover")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+
+[node name="FusionView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_left = 20.0
+offset_top = 72.0
+offset_right = 468.0
+offset_bottom = 593.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Margin" type="MarginContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="Column" type="VBoxContainer" parent="Frame/Margin"]
+layout_mode = 2
+theme = SubResource("Theme_cell")
+theme_override_constants/separation = 24
+
+[node name="Tabs" type="HBoxContainer" parent="Frame/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Tab1" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = "合成"
+
+[node name="Tab2" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = "锻造"
+
+[node name="Tab3" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = "烹饪"
+
+[node name="Tab4" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Tab5" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Tab6" type="Button" parent="Frame/Margin/Column/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 30)
+layout_mode = 2
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="Body" type="HBoxContainer" parent="Frame/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="LeftColumn" type="VBoxContainer" parent="Frame/Margin/Column/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="CubePanel" type="PanelContainer" parent="Frame/Margin/Column/Body/LeftColumn"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cubePanel")
+
+[node name="CubeGrid" type="GridContainer" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="Cell01" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell02" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell03" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell04" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell05" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell06" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell07" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell08" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell09" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell10" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell11" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell12" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell13" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell14" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell15" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell16" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell17" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell18" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell19" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell20" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell21" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell22" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell23" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell24" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell25" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell26" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell27" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell28" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell29" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell30" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell31" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell32" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell33" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell34" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell35" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Cell36" type="Button" parent="Frame/Margin/Column/Body/LeftColumn/CubePanel/CubeGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="TransmuteButton" type="Button" parent="Frame/Margin/Column/Body/LeftColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "转化"
+
+[node name="RightColumn" type="VBoxContainer" parent="Frame/Margin/Column/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BagPanel" type="PanelContainer" parent="Frame/Margin/Column/Body/RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bagPanel")
+
+[node name="BagBox" type="VBoxContainer" parent="Frame/Margin/Column/Body/RightColumn/BagPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BagLabel" type="Label" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "物品栏"
+horizontal_alignment = 1
+
+[node name="BagTabs" type="HBoxContainer" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BagTab1" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+text = "杂物"
+
+[node name="BagTab2" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+text = "装备"
+
+[node name="BagTab3" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+text = "药品"
+
+[node name="BagTab4" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 14
+text = "矿物"
+
+[node name="BagScroll" type="ScrollContainer" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(212, 120)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BagGrid" type="GridContainer" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 5
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="Bag01" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag02" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag03" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag04" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag05" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag06" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag07" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag08" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag09" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag10" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag11" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag12" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag13" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag14" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag15" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag16" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag17" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag18" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag19" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag20" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag21" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag22" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag23" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag24" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag25" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag26" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag27" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag28" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag29" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag30" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag31" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag32" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag33" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag34" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag35" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag36" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag37" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag38" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag39" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag40" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag41" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag42" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag43" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag44" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag45" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag46" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag47" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag48" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag49" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag50" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag51" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag52" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag53" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag54" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag55" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag56" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag57" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag58" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag59" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12
+
+[node name="Bag60" type="Button" parent="Frame/Margin/Column/Body/RightColumn/BagPanel/BagBox/BagScroll/BagGrid"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+expand_icon = true
+theme_override_font_sizes/font_size = 12

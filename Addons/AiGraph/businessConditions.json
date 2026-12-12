@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "desc": "业务条件节点：不是框架的比较算子，而是这个游戏里具体的世界判断（在雨中、靠近主角、附近有 NPC…）。每个都是一个独立的图节点类型，实现文件在 Assets/Scripts/AI/nodes/business/；加一个业务条件 = 这里加一条 + 加一个实现文件，框架参数表不动。",
+  "nodes": [
+    {
+      "id": "actorNear",
+      "label": "靠近主角",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "主角距离在给定格数以内成立。距离由执行器每拍算好喂进来。"
+    },
+    {
+      "id": "actorFar",
+      "label": "远离主角",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离超过",
+          "type": "float",
+          "default": 8,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "主角距离大于给定格数成立。主角距离未知时判否，不会误判成“远”。"
+    },
+    {
+      "id": "chaseFar",
+      "label": "目标离追逐起点超过",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离超过",
+          "type": "float",
+          "default": 14,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "本次追逐起点到目标的距离大于给定格数成立（追逐范围）。距离未知时判否，不会把怪瞎放回家。"
+    },
+    {
+      "id": "enemyNear",
+      "label": "靠近敌人",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 14,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "最近敌人距离在给定格数以内成立（飞鸟用；敌人距离由世界侧给）。"
+    },
+    {
+      "id": "inRain",
+      "label": "在雨中",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "所在位置正在下雨成立。"
+    },
+    {
+      "id": "rainFar",
+      "label": "远离雨区",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "所在位置不在下雨成立（是 inRain 的反面）。"
+    },
+    {
+      "id": "perchNear",
+      "label": "靠近落点",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "附近有可落点（树/岩/山/地面）且在给定格数内成立。0 = 附近没有落点。"
+    },
+    {
+      "id": "perched",
+      "label": "已栖息",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "自己当前已经停在落点上（栖息中）成立。"
+    },
+    {
+      "id": "airborne",
+      "label": "在空中",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "自己在空中（未栖息）成立。"
+    },
+    {
+      "id": "homeNear",
+      "label": "靠近家",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "离出生格（家）的距离在给定格数内成立。用来判断“走回家了”。"
+    },
+    {
+      "id": "pointNear",
+      "label": "靠近点位",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "离当前 goto/巡逻目标点的距离在给定格数内成立。"
+    },
+    {
+      "id": "isDay",
+      "label": "白天",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "现在是白天成立（时钟由世界侧喂）。"
+    },
+    {
+      "id": "isNight",
+      "label": "夜晚",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "现在是夜晚成立（是 isDay 的反面）。"
+    },
+    {
+      "id": "npcNear",
+      "label": "附近有 NPC",
+      "fields": [
+        {
+          "key": "key",
+          "label": "指定 NPC（留空 = 最近任意）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "附近有 NPC 且在给定格数内成立。填了“指定 NPC”就只认那一个人。"
+    },
+    {
+      "id": "npcAngryNear",
+      "label": "附近有发怒的 NPC",
+      "fields": [
+        {
+          "key": "key",
+          "label": "指定 NPC（留空 = 最近任意）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 7,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "附近有正在发怒的 NPC 且在给定格数内成立。可指定是哪一个。"
+    },
+    {
+      "id": "propNear",
+      "label": "附近有可破坏物",
+      "fields": [
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 5,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "附近有可破坏物且在给定格数内成立。"
+    },
+    {
+      "id": "dialogueActive",
+      "label": "对话中",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "玩家正在和自己对话成立。用来让 NPC 对话中站住不动。"
+    },
+    {
+      "id": "enemyTypeBoss",
+      "label": "敌方有首领",
+      "fields": [],
+      "units": [
+        "battle"
+      ],
+      "desc": "敌方里有首领成立（棋战用）。"
+    },
+    {
+      "id": "randomChance",
+      "label": "随机概率",
+      "fields": [
+        {
+          "key": "value",
+          "label": "概率",
+          "type": "percent",
+          "default": 50
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "按给定百分比随机成立。每次进入该阶段只摇一次，同一阶段内结果不变。"
+    },
+    {
+      "id": "enemyTypeRanged",
+      "label": "敌方有远程",
+      "fields": [],
+      "units": [
+        "battle"
+      ],
+      "desc": "敌方里有远程单位成立（棋战用，按敌方技能判定）。"
+    },
+    {
+      "id": "enemyTypeHealer",
+      "label": "敌方有治疗",
+      "fields": [],
+      "units": [
+        "battle"
+      ],
+      "desc": "敌方里有治疗单位成立（棋战用，按敌方技能判定）。"
+    }
+  ]
+}

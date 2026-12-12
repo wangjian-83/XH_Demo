@@ -1,0 +1,106 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE a_task_script PASS
+PROBE b_route_script PASS
+PROBE c_window_script PASS
+PROBE d_one_cell_step PASS
+PROBE e_cell_roundtrip PASS
+PROBE f_default_two_points PASS
+PROBE g_default_left_margin PASS
+PROBE h_default_right_margin PASS
+PROBE i_default_center_line PASS
+PROBE j_default_anchor PASS
+PROBE k_bends_flat_points PASS
+PROBE l_bends_flat_unchanged PASS
+PROBE m_bends_bulge PASS
+PROBE n_bends_keeps_start PASS
+PROBE o_bends_keeps_end PASS
+PROBE p_smooth_dense PASS
+PROBE q_smooth_keeps_start PASS
+PROBE r_smooth_keeps_end PASS
+PROBE s_spec_preset PASS
+PROBE t_spec_anchor PASS
+PROBE u_spec_points PASS
+PROBE v_spec_random_pick_always_valid PASS
+PROBE w_anchor_same_shape PASS
+PROBE x_anchor_translates PASS
+PROBE x2_vector_points_accepted PASS
+PROBE y_anchor_edge_x PASS
+PROBE z_window_canvas PASS
+PROBE aa_window_route_loaded PASS
+PROBE ab_window_no_stale_selection PASS
+PROBE ab2_canvas_add_point PASS
+PROBE ab3_canvas_selects_new PASS
+PROBE ab4_canvas_delete_point PASS
+PROBE ab5_canvas_smooth PASS
+PROBE ac_window_serializes_points PASS
+PROBE ca_old_data_one_record PASS
+PROBE cb_old_data_routes_loaded PASS
+PROBE cc_add_record PASS
+PROBE cd_add_record_selects_new PASS
+PROBE ce_record_name_numbered PASS
+PROBE cf_new_record_default_route PASS
+PROBE cg_record_inherits_view PASS
+PROBE ch_switch_record PASS
+PROBE ci_switch_loads_routes PASS
+PROBE cj_switch_loads_view PASS
+PROBE ck_remove_record_floor PASS
+PROBE cl_apply_payload_shape PASS
+PROBE cm_apply_record_fields PASS
+PROBE ad_panel_builds PASS
+PROBE ae_panel_has_path_button PASS
+PROBE ae2_path_button_hidden_by_default PASS
+PROBE af_panel_title_marker PASS
+PROBE ba_bt_vocab_has_land_and_path PASS
+PROBE bc_plain_action_no_path_button PASS
+PROBE bd_path_action_shows_button PASS
+PROBE be_path_action_props PASS
+PROBE bg_path_action_recognized PASS
+PROBE bh_structure_node_not_path PASS
+PROBE aq_structured_controls_exist PASS
+PROBE ar_action_vocab_has_path PASS
+PROBE at_action_changed_to_path PASS
+PROBE au_action_path_shows_button PASS
+PROBE av_params_follow_action PASS
+PROBE aw_canvas_title_follows_type PASS
+PROBE aw2_canvas_summary_follows_action PASS
+PROBE ax_routes_written PASS
+PROBE ax2_records_written PASS
+ERROR: Window 0 spawned at invalid position: (50, -30).
+   at: popup (scene/main/window.cpp:2045)
+   GDScript backtrace (most recent call first):
+       [0] open_for (res://Addons/AiGraph/path_preset_window.gd:77)
+       [1] _open_path_editor_for (res://Addons/AiGraph/ai_graph_panel.gd:4768)
+       [2] _on_bt_action_changed (res://Addons/AiGraph/ai_graph_panel.gd:4667)
+       [3] _check_structured_editing (res://tests/_path_editor_probe.gd:398)
+       [4] _ready (res://tests/_path_editor_probe.gd:38)
+PROBE ay_view_kept_on_reselect PASS
+PROBE az_same_action_keeps_params PASS
+PROBE ba2_type_picker_has_condition PASS
+PROBE bb2_type_to_condition PASS
+PROBE bc2_type_switch_resets_props PASS
+PROBE bd2_condition_hides_path_button PASS
+PROBE be2_when_picker_visible_on_condition PASS
+PROBE bf2_value_hidden_for_always PASS
+PROBE bg2_when_default_value PASS
+PROBE bh2_value_editable PASS
+PROBE bi2_when_value_written PASS
+PROBE bj2_canvas_summary_follows FAIL: 名称：未知条件
+数值：20格
+PROBE ak_flow_loads_bt PASS
+PROBE al_flow_has_cruise_node PASS
+PROBE am_cruise_is_path_action PASS
+PROBE an_flow_button_visible_on_path PASS
+PROBE ao_flow_window_created PASS
+PROBE ap_flow_window_has_route PASS
+PROBE aq_flow_routes_written PASS
+PROBE aq2_flow_records_written PASS
+PROBE aq3_toplevel_matches_active_record PASS
+PROBE ar_flow_export_has_tree PASS
+PROBE as_flow_export_contains_path_node PASS
+PROBE at_flow_export_routes PASS
+PROBE first_fail: bj2_canvas_summary_follows: 名称：未知条件
+数值：20格
+RESULT: 89 passed, 1 failed

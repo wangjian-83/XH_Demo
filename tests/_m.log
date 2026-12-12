@@ -1,0 +1,46 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest"]
+WORLD SEED 2017784661
+GROUP_OBJ npc npc_daoren group=grp_test_npc (56,136)
+GROUP_OBJ prop watchtower group=grp_test_npc (55,137)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (63,145)
+GROUP_OBJ prop inn group=grp_test_npc (65,147)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (62,137)
+GROUP_OBJ prop cottage group=grp_test_npc (66,136)
+GROUP_OBJ prop paifang group=grp_test_npc (59,141)
+INTERACT_DATA buildings=2026-11-12T16:07:28 temple_passage=12 temple_blocked=3 temple_art=auto
+PROBE 世界里有 NPC 单位 PASS
+PROBE 世界里有带任务的 NPC PASS
+PROBE 任务模块已装载 PASS
+PROBE 任务 1 可接 PASS
+PROBE 不存在的任务不可接 PASS
+PROBE NPC 有黄色描边环 PASS
+PROBE NPC 描边是黄色（(1.0, 0.82, 0.28, 1.0)） PASS
+PROBE NPC 单位表里没有怪物/敌人（敌人不会挂描边） PASS
+PROBE NPC 被不透明件盖住时判定为遮挡 PASS
+PROBE 移走遮挡后判定恢复为未遮挡 PASS
+PROBE 遮挡时黄环亮起 PASS
+PROBE 离开遮挡黄环收起 PASS
+PROBE 世界里有不带任务的 NPC PASS
+PROBE 普通 NPC 旁边有可站格 PASS
+PROBE 普通 NPC 进范围头顶是“...” PASS
+PROBE 普通 NPC 进范围气泡类型是 talk PASS
+PROBE 远处不在普通 NPC 交互范围 PASS
+PROBE 普通 NPC 出范围后气泡收掉 PASS
+PROBE 任务 NPC 旁边有可站格 PASS
+PROBE 近处处于任务 NPC 交互范围 PASS
+PROBE 任务 NPC 近处“!”与“...”并列 PASS
+PROBE 任务 NPC 近处仍有“!” PASS
+PROBE 任务 NPC 近处同时有“...” PASS
+PROBE 任务 NPC 远处有可站格 PASS
+PROBE 远处不在 NPC 交互范围 PASS
+PROBE 任务 1 处于可接状态 PASS
+PROBE 任务 NPC 远处头顶是“!” PASS
+PROBE 任务 NPC 远处气泡类型是 quest PASS
+PROBE 静态可交互目标进范围头顶是“...” PASS
+PROBE 怪物进范围也没有任何头顶气泡 PASS
+PROBE 目标离开范围后气泡收掉 PASS
+PROBE npc_marker done pass=31 fail=0

@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "nearDecisionInterval": 0.0,
+  "farDecisionInterval": 1.0,
+  "viewHysteresisCells": 2,
+  "perceiveRadiusCells": 8,
+  "monsterThinkBudgetMs": 2.0,
+  "monsterPathNodeBudget": 150,
+  "modulation": {
+    "angerSpeedBonus": 0.5,
+    "fearSpeedBonus": -0.2,
+    "angerWanderRadiusBonus": 1.0
+  },
+  "npcWalkSpeedScale": 0.35,
+  "npcSocialScanRadius": 12.0,
+  "npcPauseOnDialogue": true,
+  "npcDialogueResumeBuffer": 5.0,
+  "npcDialogueEventTtl": 5.0,
+  "npcDefaultAi": "城镇日常Bt"
+}

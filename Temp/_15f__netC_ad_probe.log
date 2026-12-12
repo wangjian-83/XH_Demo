@@ -1,0 +1,53 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 激励视频 mock 成功并发奖
+  PASS 成功路径 attempts=1
+  PASS 桌面走 mock 路径
+  PASS 展示前后各 flush 一次
+  PASS 奖励回调恰好一次
+  PASS reward_granted 信号一次
+  PASS 完成后 is_busy=false
+  PASS 重复 onClose 仍成功一次
+  PASS 重复 onClose 只发一次奖
+  PASS 重复 grant_reward 返回 duplicate
+  PASS 重复 grant 不再回调
+  PASS 激励视频缺 ID 返回 missing_ad_unit
+  PASS 插屏缺 ID 返回 missing_ad_unit
+  PASS banner 缺 ID 返回 missing_ad_unit
+  PASS 预加载缺 ID 返回 missing_ad_unit
+  PASS 缺 ID 不展示不 flush
+  PASS 空ID+mock兜底：激励成功并发奖
+  PASS 空ID+mock兜底走 mock
+  PASS 失败重试后成功
+  PASS 重试到第 3 次成功
+  PASS 重试链只前后各 flush 一次
+  PASS 重试成功只发一次奖
+  PASS 三次失败返回 mock_ad_error
+  PASS 最多尝试 3 次
+  PASS 失败不发奖
+  PASS 失败也只前后各 flush 一次
+  PASS ad_failed 信号一次
+  PASS 插屏 mock 成功
+  PASS 插屏 attempts=1
+  PASS 插屏前后各 flush 一次
+  PASS banner mock 成功
+  PASS banner 展示前后各 flush 一次
+  PASS hide_banner 不报错
+  PASS pause 后 is_paused=true
+  PASS 暂停时展示返回 ad_paused
+  PASS 暂停时不 flush
+  PASS resume 后 is_paused=false
+  PASS 恢复后正常展示发奖
+  PASS 恢复后前后各 flush 一次
+  PASS 激励视频预加载（mock）
+  PASS 插屏预加载（mock）
+SCRIPT ERROR: Invalid call. Nonexistent function '_on_feather_ad_confirmed' in base 'Control (TacticsView.gd)'.
+   at: _test_revive_ad_reward_gate (res://tests/_netC_ad_probe.gd:212)
+   GDScript backtrace (most recent call first):
+       [0] _test_revive_ad_reward_gate (res://tests/_netC_ad_probe.gd:212)
+       [1] _run (res://tests/_netC_ad_probe.gd:63)
+[NETC_AD] RESULT pass=41 fail=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

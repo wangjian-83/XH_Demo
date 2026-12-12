@@ -1,0 +1,27 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE fog_fix boot
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 509433769
+PROBE saved id=map_614417 size=256x512 seed=614417 objects=1720
+PROBE REGISTRY objects=1720 footprints=1299 cover_cells=4271
+PROBE CASE anchor=(46, 141) hero=(42, 138) cover=(43, 138) cheb_hero_anchor=4 reveal_radius=3
+PROBE OBJECT mountain_1 variant=big footprint=[(0, 0), (-3, -3), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] cells=9
+PROBE BEFORE anchor_explored=false tokens_at_anchor=0
+PROBE INDEX cell=(46, 141) anchors=[(46, 141), (46, 142)]
+PROBE INDEX cell=(43, 138) anchors=[(46, 141), (46, 140), (45, 139)]
+PROBE INDEX cell=(44, 138) anchors=[(46, 141), (46, 140), (45, 139)]
+PROBE INDEX cell=(43, 139) anchors=[(46, 141)]
+PROBE INDEX cell=(44, 139) anchors=[(46, 141), (46, 140), (46, 142)]
+PROBE INDEX cell=(45, 139) anchors=[(46, 141), (46, 140), (45, 139)]
+PROBE INDEX cell=(44, 140) anchors=[(46, 141), (46, 142)]
+PROBE INDEX cell=(45, 140) anchors=[(46, 141), (46, 142)]
+PROBE INDEX cell=(46, 140) anchors=[(46, 141), (46, 140)]
+PROBE TOKEN key=mountain:big visible=true at_anchor=true pos=(36516.0, 7987.0)
+PROBE AFTER anchor_explored=false cover_explored=true tokens_at_anchor=1 visible=1 streamed_cover=true
+PROBE LAYER visible_mountains_at_anchor=1 visible_mountains_total=3
+PROBE RESTREAM tokens_at_anchor=1
+PROBE RESULT PASS fails=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

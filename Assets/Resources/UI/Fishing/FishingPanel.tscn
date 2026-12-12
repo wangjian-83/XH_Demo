@@ -1,0 +1,381 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/FishingPanel.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelBg"]
+bg_color = Color(0.05, 0.06, 0.09, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.22, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+bg_color = Color(0.12, 0.15, 0.21, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.4, 0.5, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+bg_color = Color(0.18, 0.22, 0.3, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.54, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+bg_color = Color(0.08, 0.1, 0.15, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.54, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BtnDisabled"]
+bg_color = Color(0.08, 0.09, 0.12, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.23, 0.29, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BarBg"]
+bg_color = Color(0.05, 0.06, 0.09, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.22, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="FishingPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="LeftPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -240.0
+offset_right = 296.0
+offset_bottom = 240.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelBg")
+
+[node name="LeftBox" type="VBoxContainer" parent="LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "钓鱼"
+
+[node name="SpotLabel" type="Label" parent="LeftPanel/LeftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "鱼点"
+
+[node name="StatusLabel" type="Label" parent="LeftPanel/LeftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+text = "未甩杆"
+
+[node name="SectionTitle1" type="Label" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+text = "鱼竿与技能"
+
+[node name="SkillRow" type="HBoxContainer" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkillKey" type="Label" parent="LeftPanel/LeftBox/SkillRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "钓鱼技能"
+
+[node name="SkillValue" type="Label" parent="LeftPanel/LeftBox/SkillRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "0"
+horizontal_alignment = 2
+
+[node name="BaitRow" type="HBoxContainer" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BaitKey" type="Label" parent="LeftPanel/LeftBox/BaitRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "鱼食加成"
+
+[node name="BaitValue" type="Label" parent="LeftPanel/LeftBox/BaitRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "无"
+horizontal_alignment = 2
+
+[node name="BaitTimeRow" type="HBoxContainer" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BaitTimeKey" type="Label" parent="LeftPanel/LeftBox/BaitTimeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "剩余时间"
+
+[node name="BaitTimeValue" type="Label" parent="LeftPanel/LeftBox/BaitTimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "--:--"
+horizontal_alignment = 2
+
+[node name="RodRow" type="HBoxContainer" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RodKey" type="Label" parent="LeftPanel/LeftBox/RodRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "鱼竿"
+
+[node name="RodValue" type="Label" parent="LeftPanel/LeftBox/RodRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 13
+text = "默认鱼竿"
+horizontal_alignment = 2
+
+[node name="LeftSpacer" type="Control" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Tip" type="Label" parent="LeftPanel/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.52, 0.46, 1)
+theme_override_font_sizes/font_size = 12
+text = "视野内的鱼点点击即可开钓"
+
+[node name="RightPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -316.0
+offset_top = -240.0
+offset_right = -16.0
+offset_bottom = 240.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("PanelBg")
+
+[node name="RightBox" type="VBoxContainer" parent="RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="BagTitle" type="Label" parent="RightPanel/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+text = "钓鱼背包"
+
+[node name="BagScroll" type="ScrollContainer" parent="RightPanel/RightBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BagGrid" type="GridContainer" parent="RightPanel/RightBox/BagScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="BasketTitle" type="Label" parent="RightPanel/RightBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 15
+text = "鱼篓 0/20"
+
+[node name="BasketGrid" type="GridContainer" parent="RightPanel/RightBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="BottomBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -72.0
+offset_right = 230.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Banner" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -118.0
+offset_right = 330.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaitBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -86.0
+offset_right = 230.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+value = 0.0
+show_percentage = false
+theme_override_styles/background = SubResource("BarBg")
+theme_override_styles/fill = SubResource("BarFill")
+
+[node name="RodButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/disabled = SubResource("BtnDisabled")
+text = "甩杆"
+
+[node name="ReelButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/disabled = SubResource("BtnDisabled")
+text = "收线"
+
+[node name="QuitButton" type="Button" parent="BottomBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/hover = SubResource("BtnHover")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/disabled = SubResource("BtnDisabled")
+text = "收杆"

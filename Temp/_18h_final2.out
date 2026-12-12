@@ -1,0 +1,66 @@
+TOTAL 60
+  dot            12
+  dup-func       8
+  func           6
+  string         26
+  token          8
+AiLodProbe.gd:119 [func] _initialize | func _initialize() -> void:
+AiPerfProbe.gd:56 [func] _initialize | func _initialize() -> void:
+AiPerfProbe.gd:38 [token] get_basename | 		var _id := path.get_file().get_basename()
+AiPerfProbe.gd:38 [dot] get_basename | 		var _id := path.get_file().get_basename()
+AiPerfProbe.gd:99 [string] world_perf | world_perf:%d
+AiPerfProbe.gd:113 [string] avg_tick | WORLD: actors=%d ticks=%d avg_tick=%.1fms max_tick=%.1fms
+AiPerfProbe.gd:113 [string] max_tick | WORLD: actors=%d ticks=%d avg_tick=%.1fms max_tick=%.1fms
+AiPerfProbe.gd:161 [string] first_fail | first_fail:
+BtIndependenceProbe.gd:62 [func] _initialize | func _initialize() -> void:
+BtIndependenceProbe.gd:44 [token] get_basename | 		var _id := path.get_file().get_basename()
+BtIndependenceProbe.gd:239 [token] to_lower | 	return str(_row.get("unit", "")).to_lower() == "battle"
+BtIndependenceProbe.gd:247 [token] strip_edges | 		return (rows.get(str(skillId).strip_edges(), {}) as Dictionary).duplicate(true)
+BtIndependenceProbe.gd:44 [dot] get_basename | 		var _id := path.get_file().get_basename()
+BtIndependenceProbe.gd:239 [dot] to_lower | 	return str(_row.get("unit", "")).to_lower() == "battle"
+BtIndependenceProbe.gd:247 [dot] strip_edges | 		return (rows.get(str(skillId).strip_edges(), {}) as Dictionary).duplicate(true)
+BtIndependenceProbe.gd:278 [string] first_fail | first_fail:
+BtNativeProbe.gd:57 [func] _initialize | func _initialize() -> void:
+BtNativeProbe.gd:27 [token] strip_edges | 		return (rows.get(str(skillId).strip_edges(), {}) as Dictionary).duplicate(true)
+BtNativeProbe.gd:39 [token] get_basename | 		var _id := path.get_file().get_basename()
+BtNativeProbe.gd:303 [token] is_valid_float | 			if _key.is_valid_float() and is_equal_approx(float(_key), roundf(float(_key))):
+BtNativeProbe.gd:27 [dot] strip_edges | 		return (rows.get(str(skillId).strip_edges(), {}) as Dictionary).duplicate(true)
+BtNativeProbe.gd:39 [dot] get_basename | 		var _id := path.get_file().get_basename()
+BtNativeProbe.gd:303 [dot] is_valid_float | 			if _key.is_valid_float() and is_equal_approx(float(_key), roundf(float(_key))):
+BtNativeProbe.gd:94 [string] advance_then_body | %s 没有 advance_then_body / fallback_unknown_mode 旧骨架
+BtNativeProbe.gd:94 [string] fallback_unknown_mode | %s 没有 advance_then_body / fallback_unknown_mode 旧骨架
+BtNativeProbe.gd:323 [string] first_fail | first_fail:
+MonsterAiProbe.gd:224 [string] hour_gt | hour_gt: 18 点走晚枝
+MonsterAiProbe.gd:227 [string] hour_gt | hour_gt: 6 点走早枝
+MonsterAiProbe.gd:325 [string] first_fail | PROBE first_fail:
+MonsterBrainProbe.gd:121 [func] _initialize | func _initialize() -> void:
+MonsterBrainProbe.gd:472 [token] distance_to | 	Check(_world.token.position.distance_to(_anchor) > 0.5, "token: 迈步途中离开了格心（插值在走）")
+MonsterBrainProbe.gd:56 [dot] DEFAULT_TILE | 				int(state["mapH"]), WORLD_LOGIC_REF.DEFAULT_TILE)
+MonsterBrainProbe.gd:80 [dot] DEFAULT_TILE | 				int(state["mapW"]), int(state["mapH"]), WORLD_LOGIC_REF.DEFAULT_TILE)
+MonsterBrainProbe.gd:108 [dot] DEFAULT_TILE | 			return WORLD_LOGIC_REF.StepPixels(toCell - fromCell, WORLD_LOGIC_REF.DEFAULT_TILE)
+MonsterBrainProbe.gd:472 [dot] distance_to | 	Check(_world.token.position.distance_to(_anchor) > 0.5, "token: 迈步途中离开了格心（插值在走）")
+MonsterBrainProbe.gd:242 [string] chase_origin | chase_origin: 起点不在出生格（%s）
+MonsterBrainProbe.gd:247 [string] chase_origin | chase_origin: 记录本轮追逐起点（%s）
+MonsterBrainProbe.gd:250 [string] chase_origin | chase_origin: ctx.chaseDist 按起点到目标给
+MonsterBrainProbe.gd:251 [string] chase_origin | chase_origin: 追出去后离开起点（%s）
+MonsterBrainProbe.gd:256 [string] chase_origin | chase_origin: 回家先回本次起点（%s）
+MonsterBrainProbe.gd:262 [string] chase_origin | chase_origin: 第二轮追出去（%s）
+MonsterBrainProbe.gd:265 [string] chase_origin | chase_origin: 出圈回传回起点（%s）
+MonsterBrainProbe.gd:271 [string] chase_origin | chase_origin: 第三轮离开起点（%s）
+MonsterBrainProbe.gd:278 [string] chase_origin | chase_origin: 起点被占则就近空格（%s）
+MonsterBrainProbe.gd:514 [string] first_fail | first_fail:
+MonsterModeProbe.gd:21 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MonsterModeProbe.gd:58 [string] enemy_id | 固定档 enemy_id/等级齐全
+MonsterSchedulerProbe.gd:43 [func] _initialize | func _initialize() -> void:
+MonsterSchedulerProbe.gd:113 [string] tick_motion | tick_motion：不问 AI（询问 %d 次）
+MonsterSchedulerProbe.gd:114 [string] tick_motion | tick_motion：不产生状态
+MonsterSchedulerProbe.gd:116 [string] tick_think | tick_think：真问一次 AI（%d）
+MonsterSchedulerProbe.gd:117 [string] tick_think | tick_think：状态落地 wait
+AiLodProbe.gd:66 [dup-func] LoadJson | [66, 69, 96]
+AiLodProbe.gd:80 [dup-func] Assets | [80, 83]
+AiPerfProbe.gd:32 [dup-func] LoadJson | [32, 37, 142]
+AiPerfProbe.gd:47 [dup-func] Assets | [47, 52]
+BtIndependenceProbe.gd:38 [dup-func] LoadJson | [38, 43]
+BtIndependenceProbe.gd:53 [dup-func] Assets | [53, 58]
+BtNativeProbe.gd:33 [dup-func] LoadJson | [33, 38]
+BtNativeProbe.gd:48 [dup-func] Assets | [48, 53]

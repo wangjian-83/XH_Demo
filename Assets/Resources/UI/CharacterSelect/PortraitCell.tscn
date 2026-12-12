@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/CharacterSelect/PortraitCell.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="CellNormal"]
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="CellHover"]
+bg_color = Color(0.1, 0.13, 0.19, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="CellSelected"]
+bg_color = Color(0.14, 0.17, 0.24, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.85, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="FrameStyle"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Shader" id="MaskShader"]
+code = "shader_type canvas_item;
+uniform vec4 clip_rect;
+uniform float radius;
+uniform vec2 tex_px;
+
+void fragment() {
+	vec2 p = UV * tex_px;
+	vec2 half_sz = (clip_rect.zw - clip_rect.xy) * 0.5;
+	vec2 ctr = (clip_rect.xy + clip_rect.zw) * 0.5;
+	vec2 q = abs(p - ctr) - (half_sz - vec2(radius));
+	float d = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - radius;
+	float a = 1.0 - smoothstep(0.0, 1.0, d);
+	vec4 tex = texture(TEXTURE, UV);
+	COLOR = vec4(tex.rgb, tex.a * a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="MaskMat"]
+shader = SubResource("MaskShader")
+
+[node name="PortraitCell" type="Button"]
+toggle_mode = true
+focus_mode = 0
+custom_minimum_size = Vector2(0, 104.85)
+theme_override_styles/normal = SubResource("CellNormal")
+theme_override_styles/hover = SubResource("CellHover")
+theme_override_styles/pressed = SubResource("CellSelected")
+script = ExtResource("1_script")
+
+[node name="Art" type="TextureRect" parent="."]
+layout_mode = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("MaskMat")
+
+[node name="Border" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("FrameStyle")

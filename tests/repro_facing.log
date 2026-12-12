@@ -1,0 +1,11 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 1416988080
+FACE seen_east=true seen_south=true flip_sync=true turn_frame=25
+  PASS 第一段朝屏幕右
+  PASS 踏进拐点就朝屏幕左
+  PASS 立绘 flip_h 与朝向同帧
+RESULT: 3 passed, 0 failed

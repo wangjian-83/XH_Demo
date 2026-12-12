@@ -1,0 +1,81 @@
+extends Node
+
+## NPC 日常 AI 探针（真地图）：
+##   1) NPC 单位挂上 npc_daily_life（物件/表行没配 ai 时的默认图）；
+##   2) 一拍后 AI 服务真的给出状态（不再是纯硬编码计时散步）；
+##   3) 对话开始 → 暂停停走；对话结束 → 恢复。
+## 不做移动断言：夜里 NPC 可能已经站在出生格，站着不动是合法结果。
+##
+## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/_npc_daily_probe.tscn
+
+var _view: Node = null
+var _frames := 0
+var _started := false
+var _pass := 0
+var _fail := 0
+var _first_fail := ""
+
+
+func _ready() -> void:
+	if not await Kernel.boot():
+		push_error("Kernel 启动失败")
+		get_tree().quit(1)
+		return
+	var packed := load("res://Assets/Scene/World/world_view.tscn") as PackedScene
+	_view = packed.instantiate()
+	add_child(_view)
+
+
+func _process(_delta: float) -> void:
+	_frames += 1
+	if _view == null or _started:
+		return
+	if _view.get("_loaded") != true:
+		if _frames > 20000:
+			print("PROBE timeout")
+			get_tree().quit(1)
+		return
+	_started = true
+	_run()
+
+
+func _run() -> void:
+	await get_tree().create_timer(0.8).timeout
+	var units: Dictionary = _view.get("_npc_units")
+	_check(not units.is_empty(), "地图上有 NPC（%d 个）" % units.size())
+	if units.is_empty():
+		_finish()
+		return
+	var key := str(units.keys()[0])
+	var unit: Dictionary = units[key]
+	_check(not str(unit.get("ai", "")).is_empty(), "NPC 挂上了 AI 图（%s）" % str(unit.get("ai")))
+	await get_tree().create_timer(2.5).timeout
+	_check(not str(unit.get("ai_state", "")).is_empty(),
+		"AI 给出了状态（%s / %s）" % [str(unit.get("ai_state", "")), str(unit.get("ai_kind", ""))])
+	var obj: Dictionary = unit.get("obj", {})
+	_view.call("_on_dialogue_started", {"object": obj})
+	await get_tree().create_timer(0.3).timeout
+	_check(bool(unit.get("ai_paused", false)), "对话开始 → ai_paused")
+	var control = unit.get("control")
+	_check(control != null and not control.is_moving(), "对话中停走")
+	_view.call("_on_dialogue_ended", {"object": obj})
+	_check(not bool(unit.get("ai_paused", true)), "对话结束 → 恢复")
+	_finish()
+
+
+func _check(condition: bool, label: String) -> void:
+	if condition:
+		_pass += 1
+		print("PROBE %s PASS" % label)
+	else:
+		_fail += 1
+		if _first_fail.is_empty():
+			_first_fail = label
+		print("PROBE %s FAIL" % label)
+
+
+func _finish() -> void:
+	if not _first_fail.is_empty():
+		print("PROBE first_fail: " + _first_fail)
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	get_tree().quit(0 if _fail == 0 else 1)

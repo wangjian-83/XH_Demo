@@ -1,0 +1,41 @@
+leftovers: 4165
+Temp/_16k_orig/EmotionTuningPanel.gd:13 [string] bak_emotionpanel_2026 | .bak_emotionpanel_2026-11-14
+Temp/_16k_orig/EmotionTuningPanel.gd:215 [token] str_to_var | var _typed: Variant = str_to_var(_text)
+Temp/_16k_orig/EmotionTuningPanel.gd:703 [dot] _x | if _area._x <= 20.0 or _area._y <= 20.0:
+Temp/_16k_orig/EmotionTuningPanel.gd:703 [dot] _y | if _area._x <= 20.0 or _area._y <= 20.0:
+Temp/_16k_orig/EmotionTuningPanel.gd:710 [dot] _x | Vector2(maxf(_area._x - 44.0, 10.0), maxf(_area._y - 16.0, 10.0)))
+Temp/_16k_orig/EmotionTuningPanel.gd:710 [dot] _y | Vector2(maxf(_area._x - 44.0, 10.0), maxf(_area._y - 16.0, 10.0)))
+Temp/_16k_orig/EmotionTuningPanel.gd:718 [dot] _x | draw_line(Vector2(_plot.position._x, _y), Vector2(_plot.end._x, _y), _lineColor, 1.0)
+Temp/_16k_orig/EmotionTuningPanel.gd:729 [dot] _x | draw_dashed_line(Vector2(_plot.position._x, _y), Vector2(_plot.end._x, _y),
+Temp/_16k_orig/EmotionTuningPanel.gd:732 [dot] _x | draw_string(_font, Vector2(_plot.end._x - 64.0, _y - 4.0), "阈 %.0f" % _threshold,
+Temp/_16k_orig/EmotionTuningPanel.gd:743 [dot] _x | var _x := _plot.position._x + _plot.size._x * float(_i) / float(_count - 1)
+Temp/_16l_orig/AiGraphPanel.gd:217 [token] push_error | push_error("AI 参数表不存在：" + SCHEMA_PATH)
+Temp/_16l_orig/AiGraphPanel.gd:221 [token] push_error | push_error("AI 参数表解析失败：" + SCHEMA_PATH)
+Temp/_16l_orig/AiGraphPanel.gd:282 [token] push_error | push_error("业务条件表解析失败：" + BUSINESS_PATH)
+Temp/_16l_orig/AiGraphPanel.gd:1632 [dot] _text | usageLabel._text = "使用此图的单位：战斗 · " + ("；".join(_parts) if not _parts.is_empty()
+Temp/_16l_orig/AiGraphPanel.gd:1933 [string] ai_tree | ai_tree_%d
+Temp/_16l_orig/AiGraphPanel.gd:2150 [dot] _text | _query = nodeFilter._text.strip_edges()
+Temp/_16l_orig/AiGraphPanel.gd:2369 [dot] _size | _width += BT_H_GAP * float(maxi(_kids._size() - 1, 0))
+Temp/_16l_orig/AiGraphPanel.gd:2389 [dot] _size | var _lastW: float = (memo.get(str(_kids[_kids._size() - 1]),
+Temp/_16l_orig/AiGraphPanel.gd:2390 [dot] _size | BtCardSize(str(_kids[_kids._size() - 1]))) as Vector2).x
+Temp/_16l_orig/AiGraphPanel.gd:2522 [string] ai_node | ai_node_%d
+Temp/_16l_orig/AiGraphPanel.gd:4480 [string] d_x | field_%s_%d_x
+Temp/_16l_orig/AiGraphPanel.gd:4489 [string] d_y | field_%s_%d_y
+Temp/_16l_orig/AiGraphPanel.gd:4601 [dot] _title | (_graphNode as GraphNode)._title = _title
+Temp/_adv2_orig/InteractShapes.gd:29 [string] town_blue | art/world/towns/town_blue.webp
+Temp/_adv2_orig/InteractShapes.gd:30 [string] town_gold | art/world/towns/town_gold.webp
+Temp/_adv2_orig/InteractShapes.gd:41 [string] mountain_big | art/world/mountains/mountain_big.webp
+Temp/_adv2_orig/InteractShapes.gd:43 [string] hill_small | art/world/mountains/hill_small.webp
+Temp/_adv2_orig/InteractShapes.gd:45 [string] rock_group | art/world/mountains/rock_group.webp
+Temp/_adv2_orig/InteractShapes.gd:47 [string] rock_one | art/world/mountains/rock_one.webp
+Temp/_adv2_orig/InteractShapes.gd:97 [string] town_blue | town_blue.webp
+Temp/_adv2_orig/InteractShapes.gd:108 [string] town_blue | town_blue.webp
+Temp/_adv2_orig/InteractShapes.gd:108 [string] town_gold | town_gold.webp
+Temp/_adv2_orig/InteractShapes.gd:161 [dot] BUILDING_ART_SCALE | "scale": ADVENTURE_MODEL_DEFINE.BUILDING_ART_SCALE,
+Temp/_adv2_orig/InteractShapes.gd:172 [dot] PROP_HEIGHTS | "height": float(ADVENTURE_MODEL_DEFINE.PROP_HEIGHTS.get(_variant, 180.0)),
+Temp/_adv2_orig/InteractShapes.gd:173 [dot] BUILDING_ART_SCALE | "scale": (ADVENTURE_MODEL_DEFINE.BUILDING_ART_SCALE
+Temp/_adv2_orig/InteractShapes.gd:174 [dot] BUILDING_ART_PROPS | if ADVENTURE_MODEL_DEFINE.BUILDING_ART_PROPS.has(_variant) else 1.0),
+Temp/_adv2_orig/InteractShapes.gd:315 [token] is_zero_approx | if not (is_zero_approx(_dx) and is_zero_approx(_dy)):
+Temp/_adv2_orig/InteractionService.gd:179 [dot] MODE_QUEUED | gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+Temp/_adv2_orig/InteractionService.gd:179 [dot] MODE_LOCAL | gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+Temp/_adv2_orig/InteractionService.gd:258 [string] INTERACTION_MISSING | INTERACTION_MISSING object_id=%s cell=%s

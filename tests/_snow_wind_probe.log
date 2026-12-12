@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-05 15-51-34.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+HITCH[抖动] f=94 用时=32.1ms(平时16.7) 调度=31.7 物理=0.0 脚本=0.0 绘制=0.4 | 帧间:队列前=31.67;帧间:队列后=0.00 | 节点+0/-0 
+HITCH[抖动] f=103 用时=30.6ms(平时16.7) 调度=30.3 物理=0.0 脚本=0.0 绘制=0.3 | 帧间:队列前=30.33;帧间:队列后=0.00 | 节点+0/-0 
+HITCH[抖动] f=159 用时=26.1ms(平时16.7) 调度=25.7 物理=0.0 脚本=0.0 绘制=0.3 | 帧间:队列前=25.71;帧间:队列后=0.00 | 节点+0/-0 
+PROBE wind=0.0 dt=0.141 shape(H/V)=2.063 drift=2px/s fall=23px/s
+PROBE wind=1.0 dt=0.138 shape(H/V)=2.138 drift=8px/s fall=24px/s
+PROBE wind=2.0 dt=0.143 shape(H/V)=2.070 drift=16px/s fall=23px/s
+PROBE PASS shape    2.063 -> 2.070 (须接近，禁用横条)
+PROBE PASS drift_x  2 -> 16 px/s (须大于0、且仍慢于下坠)
+PROBE PASS fall_y   23 -> 23 px/s (须不变)
+PROBE PASS ratio    drift/fall = 0.67 (风2)
+PROBE PASS anchor shift=-120.0px（原点右移 120，雪格应左移 120）
+PERF 统计 帧=171 平时=16.67ms 窗口最差=32.08ms 尖峰=0 抖动=3 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-05 15-51-34.csv

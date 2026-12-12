@@ -1,0 +1,5 @@
+_bag_all_categories_page_probe | RESULT: 14 passed, 9 failed
+_bag_category_page_probe | RESULT: 2 passed, 2 failed
+_bag_equipment_ux_probe | RESULT: 3 passed, 3 failed
+_bag_migration_probe | (no-result/timeout)
+_bag_tools_shot | (no-result/timeout)

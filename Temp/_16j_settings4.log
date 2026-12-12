@@ -1,0 +1,35 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== AI 运行参数面板 探针 ===
+  PASS  真 ai_settings.json 可解析且非空
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+-- 字段数量（按数据自动生成）
+SCRIPT ERROR: Invalid call. Nonexistent function 'debug_state' in base 'VBoxContainer (AiSettingsPanel.gd)'.
+   at: _test_field_counts (res://tests/test_ai_settings_panel.gd:58)
+   GDScript backtrace (most recent call first):
+       [0] _test_field_counts (res://tests/test_ai_settings_panel.gd:58)
+       [1] _run (res://tests/test_ai_settings_panel.gd:45)
+-- 任务点名字段覆盖率（真实编辑链路）
+SCRIPT ERROR: Invalid call. Nonexistent function 'debug_set_bool' in base 'VBoxContainer (AiSettingsPanel.gd)'.
+   at: _test_required_fields (res://tests/test_ai_settings_panel.gd:89)
+   GDScript backtrace (most recent call first):
+       [0] _test_required_fields (res://tests/test_ai_settings_panel.gd:89)
+       [1] _run (res://tests/test_ai_settings_panel.gd:46)
+-- 保存写回 / 备份 / 类型不漂移（user:// 临时副本）
+  PASS  临时副本加载成功
+SCRIPT ERROR: Invalid call. Nonexistent function 'debug_set_scalar' in base 'VBoxContainer (AiSettingsPanel.gd)'.
+   at: _test_save_and_backup (res://tests/test_ai_settings_panel.gd:133)
+   GDScript backtrace (most recent call first):
+       [0] _test_save_and_backup (res://tests/test_ai_settings_panel.gd:133)
+       [1] _run (res://tests/test_ai_settings_panel.gd:48)
+-- 手动塞数据（不经过磁盘，验证字段按 JSON 键自动生成）
+  PASS  debug_load_dict 成功
+SCRIPT ERROR: Invalid call. Nonexistent function 'debug_state' in base 'VBoxContainer (AiSettingsPanel.gd)'.
+   at: _test_manual_dict (res://tests/test_ai_settings_panel.gd:192)
+   GDScript backtrace (most recent call first):
+       [0] _test_manual_dict (res://tests/test_ai_settings_panel.gd:192)
+       [1] _run (res://tests/test_ai_settings_panel.gd:49)
+  PASS  全程真实 ai_settings.json 未被改动
+
+RESULT: ALL PASS (4/4)

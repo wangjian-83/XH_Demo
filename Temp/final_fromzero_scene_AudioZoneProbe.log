@@ -1,0 +1,47 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+PASS 音频模块已装载
+PASS 前台域 = world
+PASS 世界 BGM 已开播
+PASS 世界循环音效在播
+PASS 全局音效在播
+SCRIPT ERROR: Invalid call. Nonexistent function 'getPlaybackPosition' in base 'AudioStreamPlayer'.
+   at: AudioService.FreezeZone (res://Assets/Scripts/Audio/AudioService.gd:1111)
+   GDScript backtrace (most recent call first):
+       [0] FreezeZone (res://Assets/Scripts/Audio/AudioService.gd:1111)
+       [1] EnterZone (res://Assets/Scripts/Audio/AudioService.gd:1063)
+       [2] EnterZone (res://Assets/Scripts/Audio/AudioMgr.gd:236)
+       [3] Run (res://tests/AudioZoneProbe.gd:34)
+       [4] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+PASS 前台域 = battle
+FAIL 进战斗 → 世界 BGM 停住（等回来续播）
+FAIL 进战斗 → 没有音乐在播
+FAIL 进战斗 → 世界循环音效暂停（记位置）
+PASS 进战斗 → 全局音效不受影响
+PASS 战斗里播的音效正常出声
+PASS 销毁战斗域 → 前台回到 world
+PASS 回世界 → BGM 按原位续播
+PASS 回世界 → 循环音效续播
+FAIL 战斗音效随战斗域销毁
+PASS 全局音效一直在播
+SCRIPT ERROR: Invalid call. Nonexistent function 'getPlaybackPosition' in base 'AudioStreamPlayer'.
+   at: AudioService.FreezeZone (res://Assets/Scripts/Audio/AudioService.gd:1111)
+   GDScript backtrace (most recent call first):
+       [0] FreezeZone (res://Assets/Scripts/Audio/AudioService.gd:1111)
+       [1] EnterZone (res://Assets/Scripts/Audio/AudioService.gd:1063)
+       [2] EnterZone (res://Assets/Scripts/Audio/AudioMgr.gd:236)
+       [3] Run (res://tests/AudioZoneProbe.gd:54)
+       [4] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+FAIL 第二次进战斗 → BGM 再停
+PASS 第二次回世界 → BGM 仍能续播
+PASS reset_zones → 音乐清空
+FAIL reset_zones → 世界循环音效清空
+PASS reset_zones → 全局音效保留
+AUDIO_ZONE_PROBE done pass=15 fail=6
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

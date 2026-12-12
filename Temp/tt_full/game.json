@@ -1,0 +1,19 @@
+{
+  "deviceOrientation": "landscape",
+  "enableIOSHighPerformanceMode": true,
+  "enableIOSHighPerformanceModePlus": false,
+  "enableWebGL2": true,
+  "menuButtonStyle": "dark",
+  "plugins": {
+    "GodotPlugin": {
+      "provider": "tte22494997d29862c12",
+      "version": "1.1.27"
+    }
+  },
+  "subpackages": [
+    {
+      "name": "godot",
+      "root": "godot"
+    }
+  ]
+}

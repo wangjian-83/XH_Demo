@@ -1,0 +1,35 @@
+=== SOURCE FILES ===
+  52 Assets/Scripts/Locomotion/click_control.gd
+ 165 Assets/Scripts/Locomotion/hero_controller.gd
+  57 Assets/Scripts/Locomotion/joystick_control.gd
+   4 Assets/Scripts/Locomotion/locomotion_medium.gd
+ 117 Assets/Scripts/Locomotion/locomotion_model.gd
+   8 Assets/Scripts/Locomotion/locomotion_model_define.gd
+  26 Assets/Scripts/Locomotion/locomotion_mover.gd
+   2 Assets/Scripts/Locomotion/medium_air.gd
+  16 Assets/Scripts/Locomotion/medium_ground.gd
+   2 Assets/Scripts/Locomotion/medium_underground.gd
+  24 Assets/Scripts/Locomotion/medium_water.gd
+ 104 Assets/Scripts/Locomotion/role_control_base.gd
+=== EXTERNAL CONSUMERS ===
+    Assets/Scripts\Adventure\WorldInputView.gd
+    Assets/Scripts\Adventure\WorldNpcView.gd
+    Assets/Scripts\Adventure\WorldTeamView.gd
+    Assets/Scripts\Battle\core\GridBattle.gd
+    tests\locomotion_unit.gd
+    tests\_talisman_buff_probe.gd
+    tests\sim\_netE_walk_determinism_probe.gd
+=== FILE RENAMES ===
+ RENAME click_control.gd -> ClickControl.gd
+ RENAME hero_controller.gd -> HeroController.gd
+ RENAME joystick_control.gd -> JoystickControl.gd
+ RENAME locomotion_medium.gd -> LocomotionMedium.gd
+ RENAME locomotion_model.gd -> LocomotionModel.gd
+ RENAME locomotion_model_define.gd -> LocomotionModelDefine.gd
+ RENAME locomotion_mover.gd -> LocomotionMover.gd
+ RENAME medium_air.gd -> MediumAir.gd
+ RENAME medium_ground.gd -> MediumGround.gd
+ RENAME medium_underground.gd -> MediumUnderground.gd
+ RENAME medium_water.gd -> MediumWater.gd
+ RENAME role_control_base.gd -> RoleControlBase.gd
+TOTAL files: 19 APPLIED

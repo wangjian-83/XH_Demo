@@ -1,0 +1,97 @@
+{
+  "Tag": "npcTestTriggers",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "狐妖·小翠",
+      "Text": "测试用事件图：选一个动作，看看触发链能不能走通。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "奖励（50 金币 + 木材×2）",
+          "NextNodeId": null,
+          "TriggerEventId": "t_reward"
+        },
+        {
+          "Text": "传送（到 70,94）",
+          "NextNodeId": null,
+          "TriggerEventId": "t_teleport"
+        },
+        {
+          "Text": "战斗（狼 + 山贼）",
+          "NextNodeId": null,
+          "TriggerEventId": "t_battle"
+        },
+        {
+          "Text": "禁锢（5 秒）",
+          "NextNodeId": null,
+          "TriggerEventId": "t_imprison"
+        },
+        {
+          "Text": "任务（村长的委托）",
+          "NextNodeId": null,
+          "TriggerEventId": "t_quest"
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "t_reward": {
+      "Id": "t_reward",
+      "Type": "reward",
+      "Name": "测试奖励",
+      "Rewards": [
+        {
+          "Type": "gold",
+          "Id": null,
+          "Value": 50
+        },
+        {
+          "Type": "item",
+          "Id": "木材",
+          "Value": 2
+        }
+      ]
+    },
+    "t_teleport": {
+      "Id": "t_teleport",
+      "Type": "teleport",
+      "Name": "测试传送",
+      "X": 70,
+      "Y": 94
+    },
+    "t_battle": {
+      "Id": "t_battle",
+      "Type": "battle",
+      "Name": "测试战斗",
+      "Gold": 0,
+      "Items": [],
+      "Enemies": [
+        "白泽",
+        "山魈"
+      ],
+      "Level": 1
+    },
+    "t_imprison": {
+      "Id": "t_imprison",
+      "Type": "imprison",
+      "Name": "测试禁锢",
+      "Mode": "time",
+      "Time": 5,
+      "Turns": 1
+    },
+    "t_quest": {
+      "Id": "t_quest",
+      "Type": "quest",
+      "Name": "测试任务",
+      "QuestId": "1"
+    }
+  }
+}

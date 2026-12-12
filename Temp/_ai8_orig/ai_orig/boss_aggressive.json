@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "battle",
+  "id": "boss_aggressive",
+  "name": "首领强攻",
+  "desc": "血量健康时反复使用重击，重击冷却或自身残血时改用普通攻击。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "heavy_attack",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "healthy",
+              "type": "inverter",
+              "props": {},
+              "children": [
+                {
+                  "id": "low_hp",
+                  "type": "condition",
+                  "props": {
+                    "check": "lt",
+                    "left": "hp_ratio",
+                    "value": 0.3
+                  }
+                }
+              ]
+            },
+            {
+              "id": "smash_once",
+              "type": "repeat",
+              "props": {
+                "times": 1
+              },
+              "children": [
+                {
+                  "id": "cast_smash",
+                  "type": "action",
+                  "props": {
+                    "action": "cast",
+                    "skillId": 8
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "basic_attack",
+          "type": "action",
+          "props": {
+            "action": "cast",
+            "skillId": 1
+          }
+        }
+      ]
+    }
+  }
+}

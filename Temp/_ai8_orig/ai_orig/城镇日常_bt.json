@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "daily",
+  "id": "城镇日常_bt",
+  "name": "城镇日常",
+  "desc": "城镇居民的一天最小集：对话中站住；夜里走回出生格；白天在出生格附近闲逛。具体做事（坐下/工作/吃饭）等表现层节点上线后再扩展。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "ev_greet",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件支线（2026-11-16）：被招呼就回一句招呼（不期待回应）。全 NPC 共用的默认反应。"
+          },
+          "children": [
+            {
+              "id": "ev_greet_guard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "greet",
+                "note": "收到招呼 ID。"
+              }
+            },
+            {
+              "id": "ev_greet_say",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.greet",
+                "stateName": "reply",
+                "note": "按 ID 说招呼，不期待回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ev_default",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件兜底：有事件但不认识这个 ID，说一句默认反应，不刷屏。"
+          },
+          "children": [
+            {
+              "id": "ev_default_guard",
+              "type": "condition",
+              "props": {
+                "check": "exists",
+                "left": "bb",
+                "key": "event.id",
+                "note": "只要还有没处理的事件就成立（前面支线都没命中时才到这）。"
+              }
+            },
+            {
+              "id": "ev_default_say",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.default",
+                "stateName": "reply",
+                "note": "未知事件 ID 的默认回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "talk_branch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "cond_dialogue",
+              "type": "dialogue_active",
+              "props": {}
+            },
+            {
+              "id": "leaf_wait_talk",
+              "type": "action",
+              "props": {
+                "action": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "id": "night_branch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "cond_night",
+              "type": "is_night",
+              "props": {}
+            },
+            {
+              "id": "leaf_home",
+              "type": "action",
+              "props": {
+                "action": "home",
+                "speed": 90
+              }
+            }
+          ]
+        },
+        {
+          "id": "leaf_wander",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 4,
+            "pause": [
+              1.2,
+              3.2
+            ],
+            "speed": 90
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "talk_branch": [
+        340,
+        80
+      ],
+      "cond_dialogue": [
+        620,
+        80
+      ],
+      "leaf_wait_talk": [
+        900,
+        80
+      ],
+      "night_branch": [
+        340,
+        240
+      ],
+      "cond_night": [
+        620,
+        240
+      ],
+      "leaf_home": [
+        900,
+        240
+      ],
+      "leaf_wander": [
+        340,
+        420
+      ]
+    }
+  }
+}

@@ -1,0 +1,1107 @@
+extends RefCounted
+
+## NPC 日常执行器（2026-11-14 拆件定案）：从 world_view.gd 整体搬出，行为零变化。
+## 决策（什么时候闲逛/巡逻/回家/交谈）全在 Assets/Config/ai/*.json 的行为树里，
+## 这里只负责"怎么执行"：挑格、寻路、计时、转向、生活动作视觉占位与对话请求。
+## 世界能力全部走 npc_world.gd 门面的 Callable（视图在 _setup_npc_brain 里灌），
+## 执行器不认 world_view / 节点 / 地图；全体 NPC 共用一个实例，函数都带 unit 参数。
+## world_view.gd 保留同名薄转发，旧调用方与探针零改动。
+
+@warning_ignore("shadowed_global_identifier")
+const WorldLogic := preload("res://Assets/Scripts/Adventure/world_logic.gd")
+
+## NPC 默认日常图：物件/行没配 ai 时用这张（BT：对话中站着、夜里回家、白天闲逛）。
+const NPC_AI_DEFAULT := "npc_daily_life"
+
+## 生活动作缺省时长：单源取 AIModelDefine.LIFE_DURATIONS，这里只起别名，数值不许重复写。
+const SIT_DURATION := AIModelDefine.LIFE_DURATIONS["sit"]
+const SLEEP_DURATION := AIModelDefine.LIFE_DURATIONS["sleep"]
+const WORK_DURATION := AIModelDefine.LIFE_DURATIONS["work"]
+const EAT_DURATION := AIModelDefine.LIFE_DURATIONS["eat"]
+const OBJECT_DURATION := AIModelDefine.LIFE_DURATIONS["use_object"]
+
+## 生活动作 → 头顶动作字（没有动作的字面缩写用词名首位）。
+const LIFE_ACTION_MARKS := {
+	"sit": "坐", "sleep": "Zzz", "work": "工", "eat": "食", "use_object": "用",
+	# 社交动作的状态反馈（2026-11-15）：挑逗/安抚/破坏/躲藏，真结果走情绪事件。
+	"provoke": "挑", "soothe": "劝", "vandalize": "砸", "hide": "躲",
+}
+## 社交近邻扫描半径（格）：npc_near / npc_angry_near / prop_near 的 ctx 快照都按这个上限扫。
+## 条件再按各自 value 过滤；超过这个半径的图条件会落空（图里别写更大的半径）。
+const SOCIAL_SCAN_RADIUS := 12.0
+## 社交动作到位半径（格）：approach 到这里就发事件、双方站住面对面。
+## 3.5 格是“隔着两三步说话”的极限；再远会像各说各话，必须继续走近。
+const SOCIAL_REACH := 3.5
+## 社交对话停顿缺省（秒）：动作没写 focus 时，说/听完一句后双方站住面对彼此。
+const SOCIAL_FOCUS_DEFAULT := 4.5
+## 破坏动作的目击半径（格）：范围内 NPC 收 attacked（目睹威胁）事件。
+const VANDALIZE_WITNESS_RADIUS := 6.0
+## 睡觉时角色贴图的暗色（只调 sprite，不碰影子/黄环/头顶挂件）。
+const LIFE_SLEEP_DIM := Color(0.55, 0.55, 0.62)
+
+## AI LOD 缺省（ai_settings.json 缺文件/缺字段时的同值代码默认；2026-11-14 分级定案）。
+const LOD_ENABLED_DEFAULT := true
+const LOD_NEAR_INTERVAL_DEFAULT := 0.0
+const LOD_FAR_INTERVAL_DEFAULT := 1.0
+## 感知半径缺省（perceive_radius_cells）：英雄格走进这个半径（格，欧氏）算"目睹威胁"。
+const PERCEIVE_RADIUS_DEFAULT := 8
+## 感知复位外扩格数：离开感知半径这么多格才重新武装（防边缘反复进出连环发）。
+const PERCEIVE_EDGE_CELLS := 2
+## 情绪调制缺省（ai_settings.json modulation 段同值默认；情绪值 0–100 归一到 0–1 再乘）。
+const MOD_ANGER_SPEED_DEFAULT := 0.5
+const MOD_FEAR_SPEED_DEFAULT := -0.2
+const MOD_ANGER_RADIUS_DEFAULT := 1.0
+## 调制后走速乘数下限：惧怕减成叠满也不许倒着走/卡死。
+const EMOTION_SPEED_FLOOR := 0.3
+
+## 世界门面（npc_world.gd）。
+var _world = null
+
+## LOD/情绪调制/感知参数（ai_settings.json）：世界侧加载后经 apply_settings 灌入；
+## 没灌（单元探针直接 new）用同值代码默认——近档每拍、远档 1 秒、感知 8 格、调制加成同表。
+var _lod: Dictionary = {
+	"enabled": LOD_ENABLED_DEFAULT,
+	"near_decision_interval": LOD_NEAR_INTERVAL_DEFAULT,
+	"far_decision_interval": LOD_FAR_INTERVAL_DEFAULT,
+	"perceive_radius_cells": PERCEIVE_RADIUS_DEFAULT,
+	"modulation": {
+		"anger_speed_bonus": MOD_ANGER_SPEED_DEFAULT,
+		"fear_speed_bonus": MOD_FEAR_SPEED_DEFAULT,
+		"anger_wander_radius_bonus": MOD_ANGER_RADIUS_DEFAULT,
+	},
+}
+
+
+## world = npc_world.gd 门面；全体 NPC 共用一个执行器，函数都带 unit 参数。
+func setup(world) -> void:
+	_world = world
+
+
+## 灌 LOD/情绪调制/感知参数（世界侧唯一加载点在 world_view._ai_settings）。
+## 只收白名单键；类型不对/缺失的字段保持代码默认（缺文件/缺字段同值默认）。
+func apply_settings(settings: Dictionary) -> void:
+	if settings.has("enabled") and (settings["enabled"] is bool):
+		_lod["enabled"] = settings["enabled"]
+	for key in ["near_decision_interval", "far_decision_interval", "perceive_radius_cells"]:
+		if settings.has(key) and (settings[key] is int or settings[key] is float):
+			_lod[key] = float(settings[key])
+	var mod: Variant = settings.get("modulation", null)
+	if mod is Dictionary:
+		var target: Dictionary = _lod["modulation"]
+		for key in ["anger_speed_bonus", "fear_speed_bonus", "anger_wander_radius_bonus"]:
+			if (mod as Dictionary).has(key) \
+					and ((mod as Dictionary)[key] is int or (mod as Dictionary)[key] is float):
+				target[key] = float((mod as Dictionary)[key])
+
+
+## NPC 的 AI 图 id：物件 ai > NPC 表行 ai > 默认日常图。
+func _npc_ai_id_of(obj: Dictionary, row: Dictionary) -> String:
+	var ai_id := str(obj.get("ai", "")).strip_edges()
+	if ai_id.is_empty():
+		ai_id = str(row.get("ai", "")).strip_edges()
+	if ai_id.is_empty():
+		ai_id = NPC_AI_DEFAULT
+	return ai_id
+
+
+## 每拍向 AI 服务要一次意图，把动作翻成“挑目标格 -> 现有 ClickControl 寻路”。
+## 没有 AI 结果时回退旧的随机散步，保证 NPC 不会站死。
+## LOD（2026-11-14 定案）：choose_intent 按档位间隔调用（视野内 near 间隔=0 每拍、
+## 视野外 far 间隔）；移动插值/走格/计时照每帧跑（平滑不能降频）——远档未问的帧
+## 按上一拍状态推进当前动作，不走回落散步。
+func _tick_npc_ai(unit: Dictionary, delta: float) -> void:
+	unit["ai_idle"] = maxf(float(unit.get("ai_idle", 0.0)) - delta, 0.0)
+	unit["ai_repath"] = maxf(float(unit.get("ai_repath", 0.0)) - delta, 0.0)
+	unit["ai_act_left"] = maxf(float(unit.get("ai_act_left", 0.0)) - delta, 0.0)
+	# 情绪调制走速（连续量）：每拍把 walk.speed 校正成 基准×乘数；无情绪层乘数恒 1（写回原值）。
+	_npc_apply_emotion_modulation(unit)
+	# 社交对话停顿：被搭话/安抚的一方站住、面向对方；双方都停了才像在交流。
+	if _npc_social_focus_tick(unit, delta):
+		return
+	# 动作最小持续时间：图里写了 hold 就至少占这么久，期间不换状态（避免动作一闪而过）。
+	unit["ai_hold"] = maxf(float(unit.get("ai_hold", 0.0)) - delta, 0.0)
+	var hold_left := float(unit.get("ai_hold", 0.0))
+	var ask := _npc_should_ask(unit, delta)
+	var asked := ask and hold_left <= 0.0
+	var reply: Dictionary = {}
+	if asked and AIMgr.is_live():
+		var service = AIMgr.Instance
+		if service != null and service.has_method("choose_intent"):
+			var got = service.choose_intent(_npc_actor(unit), _npc_ctx(unit))
+			if got is Dictionary:
+				reply = got
+	if asked:
+		var state := str(reply.get("state", "")).strip_edges()
+		var action: Dictionary = {}
+		if reply.get("action") is Dictionary:
+			action = reply.get("action")
+		var next_kind := str(action.get("action", "")).to_lower().strip_edges()
+		if state.is_empty() or next_kind.is_empty():
+			# AI 没给出状态（回落随机散步）：生活动作视觉一并撤掉，NPC 恢复普通样子。
+			_npc_life_visual_exit(unit)
+			_npc_ai_fallback(unit, delta)
+			return
+		if state != str(unit.get("ai_state", "")) or next_kind != str(unit.get("ai_kind", "")):
+			unit["ai_state"] = state
+			unit["ai_kind"] = next_kind
+			unit["ai_state_time"] = 0.0
+			unit["ai_idle"] = 0.0
+			unit["ai_repath"] = 0.0
+			unit["ai_action"] = action.duplicate(true)
+			unit["goto_target"] = _npc_action_point(action) if next_kind == "goto" else Vector2i(-1, -1)
+			unit["ai_points"] = _npc_points(action)
+			unit["ai_patrol_i"] = 0
+			unit["ai_point"] = _npc_point(action)
+			unit["ai_act_left"] = 0.0
+			unit["talk_fired"] = false
+			# 社交动作同状态只触发一次（挑衅/安抚/破坏）；换状态时复位，由图的过渡控制节奏。
+			unit["act_fired"] = false
+			# 动作最短持续时间（秒）：0/缺省 = 不额外锁定，交给图的过渡。
+			unit["ai_hold"] = maxf(_npc_num(action.get("hold"), 0.0), 0.0)
+			unit["ai_roll"] = _world.rng.randf()
+			# 生活动作视觉占位：换状态先撤旧标记/暗化，新状态是生活动作再挂新的。
+			_npc_life_visual_exit(unit)
+			if LIFE_ACTION_MARKS.has(next_kind):
+				_npc_life_visual_enter(unit, next_kind)
+			match next_kind:
+				"sit":
+					unit["ai_act_left"] = _npc_duration(action, SIT_DURATION)
+				"sleep":
+					unit["ai_act_left"] = _npc_duration(action, SLEEP_DURATION)
+				"work":
+					unit["ai_act_left"] = _npc_duration(action, WORK_DURATION)
+				"eat":
+					unit["ai_act_left"] = _npc_duration(action, EAT_DURATION)
+				"use_object":
+					unit["ai_act_left"] = _npc_duration(action, OBJECT_DURATION)
+	unit["ai_state_time"] = float(unit.get("ai_state_time", 0.0)) + delta
+	if float(unit.get("ai_repath", 0.0)) > 0.0:
+		return
+	var current: Dictionary = unit.get("ai_action", {})
+	# 执行段每拍都跑（含远档未问的帧）：kind 取 unit 里存的上一拍动作种类，
+	# asked 帧状态换新时上面已同步写回，两条路径在这一点上等值。
+	var kind := str(unit.get("ai_kind", ""))
+	match kind:
+		"wander":
+			if float(unit.get("ai_idle", 0.0)) > 0.0:
+				return
+			var radius := _npc_wander_radius(unit, current)
+			var target := _npc_pick_target(unit, radius)
+			if not _npc_walk_to(unit, target):
+				unit["ai_repath"] = 0.6
+		"goto":
+			var point: Vector2i = unit.get("goto_target", Vector2i(-1, -1))
+			if point.x < 0:
+				return
+			var arrive := maxf(_npc_num(current.get("arrive"), 1.0), 0.0)
+			if Vector2(point - unit["cell"]).length() <= arrive:
+				return
+			if not _npc_walk_to(unit, point):
+				unit["ai_repath"] = 0.6
+		"home":
+			var home: Vector2i = unit["home"]
+			if unit["cell"] == home:
+				return
+			if not _npc_walk_to(unit, home):
+				unit["ai_repath"] = 0.6
+		"patrol_route":
+			_tick_npc_patrol(unit)
+		"guard_point":
+			_tick_npc_guard(unit)
+		"face":
+			_tick_npc_face(unit)
+		"sit":
+			_tick_npc_timed(unit, SIT_DURATION)
+		"sleep":
+			_tick_npc_timed(unit, SLEEP_DURATION)
+		"work":
+			_tick_npc_timed(unit, WORK_DURATION)
+		"eat":
+			_tick_npc_timed(unit, EAT_DURATION)
+		"use_object":
+			_tick_npc_timed(unit, OBJECT_DURATION)
+		"talk":
+			_tick_npc_talk(unit)
+		"provoke":
+			_tick_npc_provoke(unit)
+		"soothe":
+			_tick_npc_soothe(unit)
+		"vandalize":
+			_tick_npc_vandalize(unit)
+		"hide":
+			_tick_npc_hide(unit)
+		_:
+			# wait / 未登记动作：站住；正在迈的那一步由控制器走完。
+			pass
+
+
+# ------------------------------------------------------------------ LOD 决策节拍（2026-11-14 定案）
+
+## 近档每拍问（间隔 0），远档按 far 间隔问；只闸 choose_intent，执行段照每帧。
+## 没接档位判定（旧假世界/单元探针）按近档：节拍与分级上线前一致。
+func _npc_should_ask(unit: Dictionary, delta: float) -> bool:
+	var interval := _npc_decision_interval(unit)
+	if interval <= 0.0:
+		return true
+	unit["ai_ask_acc"] = float(unit.get("ai_ask_acc", 0.0)) + delta
+	if float(unit["ai_ask_acc"]) < interval:
+		return false
+	unit["ai_ask_acc"] = 0.0
+	return true
+
+
+## 当前档位的决策间隔；顺带刷新档位状态（滞回在视图侧判，unit 带上一拍档位进来）。
+func _npc_decision_interval(unit: Dictionary) -> float:
+	var near := _npc_view_near(unit)
+	if not bool(_lod.get("enabled", LOD_ENABLED_DEFAULT)):
+		return 0.0
+	if near:
+		return maxf(float(_lod.get("near_decision_interval", LOD_NEAR_INTERVAL_DEFAULT)), 0.0)
+	return maxf(float(_lod.get("far_decision_interval", LOD_FAR_INTERVAL_DEFAULT)), 0.0)
+
+
+## 视野档位：0=近（视野内/滞回内），1=远。记下本拍档位（unit["ai_view_near"]）供下一拍滞回。
+func _npc_view_near(unit: Dictionary) -> bool:
+	var raw: Variant = _world.get("view_tier") if _world != null else null
+	if not (raw is Callable) or not (raw as Callable).is_valid():
+		return true
+	var tier := int((raw as Callable).call(unit.get("cell", Vector2i(-1, -1)),
+		bool(unit.get("ai_view_near", false))))
+	unit["ai_view_near"] = tier == 0
+	return tier == 0
+
+
+# ------------------------------------------------------------------ 情绪调制（连续量，2026-11-14 定案）
+
+## 情绪值归一（0–100 → 0–1）：AIMgr 没装/无情绪层/没这个情绪返回 0（乘数恒 1，行为不变）。
+func _emotion_norm(actor: Dictionary, name: String) -> float:
+	if not AIMgr.is_live():
+		return 0.0
+	var values: Dictionary = AIMgr.Instance.emotion_values(actor)
+	return clampf(float(values.get(name, 0.0)) / 100.0, 0.0, 1.0)
+
+
+## 情绪调制走速乘数：1 + 怒×加成 + 惧×减成，下限 EMOTION_SPEED_FLOOR 防负。
+func _emotion_speed_mult(actor: Dictionary) -> float:
+	var mod: Dictionary = _lod.get("modulation", {})
+	var mult := 1.0 \
+		+ _emotion_norm(actor, "angry") * float(mod.get("anger_speed_bonus", MOD_ANGER_SPEED_DEFAULT)) \
+		+ _emotion_norm(actor, "fear") * float(mod.get("fear_speed_bonus", MOD_FEAR_SPEED_DEFAULT))
+	return maxf(mult, EMOTION_SPEED_FLOOR)
+
+
+## 情绪调制走速：unit 的 walk 档速度 = 基准 × 乘数（model 是引用，写回下一脚起步就吃到）。
+## unit 没带 model/walk_speed_base（旧假 unit/探针）不动；无情绪层乘数恒 1 = 写回原值。
+func _npc_apply_emotion_modulation(unit: Dictionary) -> void:
+	var model: Dictionary = unit.get("model", {})
+	var base := float(unit.get("walk_speed_base", 0.0))
+	if model.is_empty() or base <= 0.0:
+		return
+	var by_mode: Dictionary = model.get("by_mode", {})
+	var ground: Dictionary = by_mode.get("ground", {})
+	var tiers: Dictionary = ground.get("tiers", {})
+	var walk: Dictionary = tiers.get("walk", {})
+	if walk.is_empty():
+		return
+	walk["speed"] = base * _emotion_speed_mult(_npc_actor(unit))
+
+
+## 闲逛半径：动作 radius（缺省 3）+ 怒气加成（连续量）；下限 1。
+func _npc_wander_radius(unit: Dictionary, action: Dictionary) -> int:
+	var mod: Dictionary = _lod.get("modulation", {})
+	var radius := maxi(int(round(_npc_num(action.get("radius"), 3.0))), 1)
+	radius += int(roundf(_emotion_norm(_npc_actor(unit), "angry")
+		* float(mod.get("anger_wander_radius_bonus", MOD_ANGER_RADIUS_DEFAULT))))
+	return maxi(radius, 1)
+
+
+# ------------------------------------------------------------------ 感知 fear 事件源（2026-11-14 定案）
+# attacked 事件 = 目睹威胁：英雄格走进 perceive_radius_cells（且未冷却）发一次；
+# 离开半径 + PERCEIVE_EDGE_CELLS 格才复位可再发。目睹开战走 perceive_battle
+# （world_view._on_battle_started 排班）。AIMgr 没装时空转，无事发生。
+
+## 世界 1Hz 拍调用（world_view._tick_npc_perception 排班）：英雄接近的边缘检测。
+func tick_perception(unit: Dictionary) -> void:
+	if not AIMgr.is_live():
+		return
+	var hero := _hero_cell()
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if hero.x < 0 or cell.x < 0:
+		return
+	var radius := float(_lod.get("perceive_radius_cells", PERCEIVE_RADIUS_DEFAULT))
+	var dist := Vector2(hero - cell).length()
+	if bool(unit.get("percep_armed", true)) and dist <= radius:
+		# 进入半径：发一次 attacked，冷却到英雄退出半径 + 2 格为止。
+		unit["percep_armed"] = false
+		AIMgr.Instance.apply_emotion_event(_npc_actor(unit), "attacked")
+		return
+	if dist > radius + float(PERCEIVE_EDGE_CELLS):
+		unit["percep_armed"] = true
+
+
+## 目睹开战：开战位置（英雄格，战斗必在英雄身边开打）在感知半径内同样发一次 attacked；
+## 每次开战独立计，不占接近分支的冷却。
+func perceive_battle(unit: Dictionary, at_cell: Vector2i) -> void:
+	if not AIMgr.is_live():
+		return
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if at_cell.x < 0 or cell.x < 0:
+		return
+	if Vector2(at_cell - cell).length() > float(_lod.get("perceive_radius_cells", PERCEIVE_RADIUS_DEFAULT)):
+		return
+	AIMgr.Instance.apply_emotion_event(_npc_actor(unit), "attacked")
+
+
+## 没有 AI 结果时的旧行为：计时到就在出生格 3 格内挑一格（保证 NPC 照样活着）。
+func _npc_ai_fallback(unit: Dictionary, delta: float) -> void:
+	unit["timer"] = float(unit.get("timer", 0.0)) - delta
+	if float(unit["timer"]) > 0.0:
+		return
+	var target := _npc_pick_target(unit)
+	if not _npc_walk_to(unit, target):
+		unit["timer"] = _world.rng.randf_range(1.2, 2.6)
+
+
+## 让控制器走一条到目标格的路；路径占用/不可达返回 false（调用方设冷却）。
+func _npc_walk_to(unit: Dictionary, target: Vector2i) -> bool:
+	if target.x < 0:
+		return false
+	var control = unit["control"]
+	var token := unit["token"] as Control
+	if control == null or token == null or control.is_moving():
+		return false
+	if _world == null or not _world.path.is_valid() or not _world.occupied.is_valid():
+		return false
+	var path: Array = _world.path.call(unit["cell"], target)
+	if path.size() < 2:
+		return false
+	for raw_cell in path:
+		var step: Vector2i = raw_cell
+		if step != unit["cell"] and _occupied_at(step):
+			return false
+	control.request_move(path, token.position)
+	unit["timer"] = 0.0
+	return true
+
+
+## 日常 AI 的 actor：uid 带世界实例前缀（门面的 view_id = 拆件前视图 get_instance_id()），
+## 状态机进度按 uid 记账，拆件前后必须是同一个 uid。
+func _npc_actor(unit: Dictionary) -> Dictionary:
+	var obj: Dictionary = unit.get("obj", {})
+	return {
+		"uid": "npc:%d:%s" % [_world.view_id, str(obj.get("id", ""))],
+		"name": str(obj.get("name", "npc")),
+		"side": "neutral",
+		"ai": str(unit.get("ai", "")),
+		"personality": str((unit.get("row", {}) as Dictionary).get("personality", "default")),
+		"hp": 1.0,
+		"max_hp": 1.0,
+	}
+
+
+## 日常 AI 的 ctx：距离按格（欧氏），时钟走顶部时钟，dialogue 记“正在对话”。
+func _npc_ctx(unit: Dictionary) -> Dictionary:
+	var cell: Vector2i = unit.get("cell", _hero_cell())
+	var hero := _hero_cell()
+	var size := _map_size()
+	var actor_dist := 9999.0
+	if WorldLogic.in_bounds(hero, size.x, size.y) and cell.x >= 0:
+		actor_dist = Vector2(hero - cell).length()
+	var home: Vector2i = unit.get("home", cell)
+	var home_dist := 9999.0
+	if home.x >= 0 and cell.x >= 0:
+		home_dist = Vector2(home - cell).length()
+	var point: Vector2i = unit.get("goto_target", Vector2i(-1, -1))
+	var point_dist := 9999.0
+	if point.x >= 0 and cell.x >= 0:
+		point_dist = Vector2(point - cell).length()
+	# 社交距离：最近的其他 NPC / 最近一个正在发怒的 NPC / 最近的可破坏物。
+	# 全部来自视图门面的近邻快照（隐藏中的 NPC 不返回），缺失按“无限远”落空。
+	var npc_dist := 9999.0
+	var npc_angry_dist := 9999.0
+	# 指定 NPC 表的距离表：BT/FSM 用 npc_near(key=...) 选“找谁”，不再只能取最近。
+	var npc_dists := {}
+	var npc_angry_dists := {}
+	var self_id := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+	if cell.x >= 0:
+		for entry in _scan_npcs(unit):
+			if str(entry.get("id", "")) == self_id:
+				continue
+			var entry_dist := float(entry.get("dist", 9999.0))
+			npc_dist = minf(npc_dist, entry_dist)
+			var variant := str(entry.get("variant", "")).strip_edges()
+			if not variant.is_empty():
+				npc_dists[variant] = minf(float(npc_dists.get(variant, 9999.0)), entry_dist)
+			if bool(entry.get("angry", false)):
+				npc_angry_dist = minf(npc_angry_dist, entry_dist)
+				if not variant.is_empty():
+					npc_angry_dists[variant] = minf(
+						float(npc_angry_dists.get(variant, 9999.0)), entry_dist)
+	var prop_dist := 9999.0
+	if cell.x >= 0:
+		for entry in _scan_props(unit):
+			prop_dist = minf(prop_dist, float(entry.get("dist", 9999.0)))
+	var hour := 12.0
+	var is_day := true
+	# 门面没接（表没活）时闭包按正午/白天兜底，和拆件前 _npc_ctx 的缺省一致。
+	if _world.now_hour.is_valid():
+		hour = float(_world.now_hour.call())
+	if _world.is_day.is_valid():
+		is_day = bool(_world.is_day.call())
+	return {
+		"round": 0,
+		"actor_dist": actor_dist,
+		"home_dist": home_dist,
+		"point_dist": point_dist,
+		"npc_dist": npc_dist,
+		"npc_angry_dist": npc_angry_dist,
+		"npc_dists": npc_dists,
+		"npc_angry_dists": npc_angry_dists,
+		"prop_dist": prop_dist,
+		"state_time": float(unit.get("ai_state_time", 0.0)),
+		"hour": hour,
+		"is_day": is_day,
+		"roll": float(unit.get("ai_roll", 0.0)),
+		"gold": _npc_gold(),
+		"items": _ctx_items(),
+		"quests": _ctx_quests(),
+		"dialogue": bool(unit.get("ai_paused", false)),
+		"enemies": [],
+		"allies": [],
+		"data": null,
+	}
+
+
+func _npc_action_point(action: Dictionary) -> Vector2i:
+	var raw_x: Variant = action.get("x", null)
+	var raw_y: Variant = action.get("y", null)
+	if (raw_x is int or raw_x is float) and (raw_y is int or raw_y is float):
+		return Vector2i(roundi(float(raw_x)), roundi(float(raw_y)))
+	return Vector2i(-1, -1)
+
+
+## NPC ctx.gold：走门面 gold（视图灌 DataMgr 金币）；没接（假世界/探针）给 0。
+func _npc_gold() -> int:
+	if _world == null or not _world.gold.is_valid():
+		return 0
+	return int(_world.gold.call())
+
+
+func _npc_num(raw: Variant, fallback: float) -> float:
+	if raw is int or raw is float:
+		return float(raw)
+	if raw is Array and (raw as Array).size() >= 2:
+		return _world.rng.randf_range(float((raw as Array)[0]), float((raw as Array)[1]))
+	return fallback
+
+
+## 闲逛的停留时长：动作 pause 参数（[min,max] 或数字），缺省 1.2–3.2 秒。
+func _npc_pause_of(unit: Dictionary) -> float:
+	var action: Dictionary = unit.get("ai_action", {})
+	var raw: Variant = action.get("pause", null)
+	if raw is int or raw is float:
+		return maxf(float(raw), 0.1)
+	if raw is Array and (raw as Array).size() >= 2:
+		return maxf(_world.rng.randf_range(float((raw as Array)[0]), float((raw as Array)[1])), 0.1)
+	return _world.rng.randf_range(1.2, 3.2)
+
+
+## 多点巡逻：按点列循环走，每到一个点歇 wait 秒。
+func _tick_npc_patrol(unit: Dictionary) -> void:
+	var points: Array = unit.get("ai_points", [])
+	if points.is_empty():
+		return
+	if float(unit.get("ai_idle", 0.0)) > 0.0:
+		return
+	var index := clampi(int(unit.get("ai_patrol_i", 0)), 0, points.size() - 1)
+	var target: Vector2i = points[index]
+	if Vector2(target - unit["cell"]).length() <= 1.0:
+		var action: Dictionary = unit.get("ai_action", {})
+		unit["ai_idle"] = _npc_range(action.get("wait", null), Vector2(1.0, 3.0))
+		unit["ai_patrol_i"] = (index + 1) % points.size()
+		return
+	if not _npc_walk_to(unit, target):
+		unit["ai_repath"] = 0.6
+
+
+## 驻点：走到点位站住；主角进警戒半径就转向（只转向）。
+func _tick_npc_guard(unit: Dictionary) -> void:
+	var point: Vector2i = unit.get("ai_point", Vector2i(-1, -1))
+	if point.x < 0:
+		return
+	if Vector2(point - unit["cell"]).length() > 1.0:
+		if not _npc_walk_to(unit, point):
+			unit["ai_repath"] = 0.6
+		return
+	var hero := _hero_cell()
+	var action: Dictionary = unit.get("ai_action", {})
+	var alert := _npc_num(action.get("alert"), 6.0)
+	if hero.x >= 0 and Vector2(hero - point).length() <= alert:
+		_npc_face_to(unit, hero)
+
+
+## 转向：指定点/主角；站住只翻朝向。
+func _tick_npc_face(unit: Dictionary) -> void:
+	var target: Vector2i = unit.get("ai_point", Vector2i(-1, -1))
+	if target.x < 0:
+		target = _hero_cell()
+	if target.x >= 0:
+		_npc_face_to(unit, target)
+
+
+## 定时生活动作（坐/睡/工作/吃/用物件）：可选点位先走，站住计时，计时到重来一轮。
+func _tick_npc_timed(unit: Dictionary, fallback: Vector2) -> void:
+	var point: Vector2i = unit.get("ai_point", Vector2i(-1, -1))
+	if point.x >= 0 and Vector2(point - unit["cell"]).length() > 1.0:
+		if not _npc_walk_to(unit, point):
+			unit["ai_repath"] = 0.6
+		return
+	if float(unit.get("ai_act_left", 0.0)) <= 0.0:
+		var action: Dictionary = unit.get("ai_action", {})
+		unit["ai_act_left"] = _npc_duration(action, fallback)
+
+
+# ------------------------------------------------------------------ 生活动作视觉占位
+# 2026-11-14 定案第 4 项：sit/sleep/work/eat/use_object 逻辑已通，这里补"可确定的状态
+# 反馈"——头顶动作字 + 睡觉调暗；都是静态视觉状态，不伪造动画。真坐姿/睡姿贴图待美术，
+# 美术到位后删这两个函数换动画驱动即可；文字与颜色是占位参数，集中在此可调。
+
+## 进入生活动作：头顶动作字 Label + 睡觉暗化。重复进入会先清旧标记。
+func _npc_life_visual_enter(unit: Dictionary, kind: String) -> void:
+	_npc_life_visual_exit(unit)
+	var token := unit.get("token") as Control
+	if token == null:
+		return
+	var mark_text := str(LIFE_ACTION_MARKS.get(kind, ""))
+	if not mark_text.is_empty():
+		var mark := Label.new()
+		mark.name = "LifeActionMark"
+		mark.text = mark_text
+		mark.add_theme_font_size_override("font_size", 12)
+		mark.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
+		mark.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
+		mark.add_theme_constant_override("outline_size", 3)
+		mark.position = Vector2(_world.hero_size.x * 0.5 - 12.0, -26.0)
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		token.add_child(mark)
+		unit["life_mark"] = mark
+	if kind == "sleep":
+		var sprite := unit.get("sprite") as TextureRect
+		if sprite != null:
+			sprite.modulate = LIFE_SLEEP_DIM
+			unit["life_dimmed"] = true
+
+
+## 离开生活动作：清动作字、恢复明暗。状态切走 / AI 回落兜底时都调。
+func _npc_life_visual_exit(unit: Dictionary) -> void:
+	# 躲藏视觉与生活动作共用同一个“离开状态”出口：状态切走/回落兜底都要显形。
+	_npc_hidden_exit(unit)
+	var mark := unit.get("life_mark")
+	if mark != null and is_instance_valid(mark):
+		mark.queue_free()
+	unit.erase("life_mark")
+	if bool(unit.get("life_dimmed", false)):
+		var sprite := unit.get("sprite") as TextureRect
+		if sprite != null:
+			sprite.modulate = Color(1.0, 1.0, 1.0)
+	unit.erase("life_dimmed")
+
+
+## 交谈：主角在 dist 内发一次 NPC_TALK_REQUESTED；同一状态只发一次，随后站住转向。
+func _tick_npc_talk(unit: Dictionary) -> void:
+	var hero := _hero_cell()
+	if hero.x < 0:
+		return
+	var action: Dictionary = unit.get("ai_action", {})
+	var dist := _npc_num(action.get("dist"), 2.0)
+	if Vector2(hero - unit["cell"]).length() > dist:
+		return
+	_npc_face_to(unit, hero)
+	if bool(unit.get("talk_fired", false)):
+		return
+	var row: Dictionary = unit.get("row", {})
+	var obj: Dictionary = unit.get("obj", {})
+	var dialogue := str(row.get("dialogue", ""))
+	if row.is_empty() or dialogue.is_empty():
+		return
+	unit["talk_fired"] = true
+	# 门面原则（2026-11-14 lodfix 定案）：发布走视图闭包（Kernel 只许视图碰）；
+	# 没接（假世界/单元探针）就静默跳过，talk_fired 已置位不重发。
+	if _world == null or not _world.talk.is_valid():
+		return
+	_world.talk.call({
+		"npc_id": str(obj.get("variant", "")),
+		"dialogue": dialogue,
+		"ai": str(row.get("ai", "")),
+		"quest": str(row.get("quest", "")),
+		"name": str(row.get("name", obj.get("name", "路人"))),
+		"portrait": str(row.get("portrait", "")),
+		"object": obj,
+	})
+
+
+# ------------------------------------------------------------------ 社交动作（2026-11-15 定案）
+# 全部是通用能力：谁是地痞、谁安抚谁、躲去哪，全由行为图 + 数据决定；
+# 这里只做“找最近目标 -> 走到位 -> 发一条情绪事件”。跨 NPC 情绪一律走
+# EMOTION_EVENT 主题（门面 emotion_event），执行器不直调别人的情绪层。
+
+## 视图门面的近邻快照（NPC）。没接门面/没坐标给空表 = 所有社交条件落空。
+func _scan_npcs(unit: Dictionary) -> Array:
+	if _world == null or not _world.npc_scan.is_valid():
+		return []
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if cell.x < 0:
+		return []
+	var raw: Variant = _world.npc_scan.call(cell, SOCIAL_SCAN_RADIUS)
+	return raw if raw is Array else []
+
+
+## 视图门面的近邻快照（可破坏物，type=prop）。没接给空表。
+func _scan_props(unit: Dictionary) -> Array:
+	if _world == null or not _world.prop_scan.is_valid():
+		return []
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if cell.x < 0:
+		return []
+	var raw: Variant = _world.prop_scan.call(cell, SOCIAL_SCAN_RADIUS)
+	return raw if raw is Array else []
+
+
+## 半径内最近的其他 NPC；angry_only = 只要当前情绪为 angry 的（情绪阈值走 emotions.json）。
+func _nearest_npc(unit: Dictionary, angry_only: bool, radius: float,
+		target_key := "") -> Dictionary:
+	var self_id := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+	var best: Dictionary = {}
+	var best_dist := INF
+	for raw in _scan_npcs(unit):
+		if not (raw is Dictionary):
+			continue
+		var entry: Dictionary = raw
+		if str(entry.get("id", "")) == self_id:
+			continue
+		if not target_key.is_empty() and str(entry.get("variant", "")) != target_key:
+			continue
+		if angry_only and not bool(entry.get("angry", false)):
+			continue
+		var dist := float(entry.get("dist", INF))
+		if dist > radius:
+			continue
+		if dist < best_dist:
+			best_dist = dist
+			best = entry
+	return best
+
+
+## 半径内最近的可破坏物（type=prop）。
+func _nearest_prop(unit: Dictionary, radius: float) -> Dictionary:
+	var best: Dictionary = {}
+	var best_dist := INF
+	for raw in _scan_props(unit):
+		if not (raw is Dictionary):
+			continue
+		var entry: Dictionary = raw
+		var dist := float(entry.get("dist", INF))
+		if dist > radius:
+			continue
+		if dist < best_dist:
+			best_dist = dist
+			best = entry
+	return best
+
+
+## 走到 target 的 reach 格内。到了返回 true；正在走/走不过去返回 false。
+## 目标格本身可能被 NPC/物件占着：在 target 周围 ring_max 圈里挑可站格再寻路。
+func _npc_approach(unit: Dictionary, target: Vector2i, reach: float, ring_max: int = 2) -> bool:
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if target.x < 0 or cell.x < 0:
+		return false
+	if Vector2(target - cell).length() <= reach:
+		return true
+	var control = unit.get("control")
+	if control == null or control.is_moving():
+		return false
+	var size := _map_size()
+	var best_cell := Vector2i(-1, -1)
+	var best_dist := INF
+	for ring in range(1, ring_max + 1):
+		for dx in range(-ring, ring + 1):
+			for dy in range(-ring, ring + 1):
+				if maxi(absi(dx), absi(dy)) != ring:
+					continue
+				var candidate := target + Vector2i(dx, dy)
+				if not WorldLogic.in_bounds(candidate, size.x, size.y):
+					continue
+				if candidate == cell or _solid_at(candidate) or _occupied_at(candidate):
+					continue
+				var candidate_dist := Vector2(candidate - cell).length()
+				if candidate_dist < best_dist:
+					best_dist = candidate_dist
+					best_cell = candidate
+		if best_cell.x >= 0:
+			break
+	if best_cell.x < 0:
+		return false
+	if not _npc_walk_to(unit, best_cell):
+		unit["ai_repath"] = 0.6
+	return false
+
+
+## 发一条情绪事件（走视图门面 → EMOTION_EVENT 主题；目标按 npc_id 找）。
+## source_id/focus_seconds 只给“被搭话方”用：目标收到后站住并面向说话方，持续 focus 秒。
+func _npc_fire_emotion(npc_id: String, event_id: String, source_id := "", focus_seconds := 0.0) -> void:
+	if npc_id.is_empty() or _world == null or not _world.emotion_event.is_valid():
+		return
+	var payload := {"event": event_id, "npc_id": npc_id}
+	if not source_id.is_empty() and focus_seconds > 0.0:
+		payload["source_id"] = source_id
+		payload["focus_seconds"] = focus_seconds
+	_world.emotion_event.call(payload)
+
+
+## 社交对话停顿：对方搭话/安抚自己后，站住并面向对方。
+## 只影响执行器（不停行为图本身），时间到自动解除；移动中的那一步让控制器走完。
+func _npc_social_focus_tick(unit: Dictionary, delta: float) -> bool:
+	var until := float(unit.get("social_until", 0.0)) - delta
+	unit["social_until"] = until
+	if until <= 0.0:
+		unit.erase("social_partner")
+		unit.erase("social_role")
+		return false
+	var partner_id := str(unit.get("social_partner", ""))
+	if partner_id.is_empty():
+		return false
+	var partner := _npc_partner_by_id(unit, partner_id)
+	if partner.is_empty():
+		unit.erase("social_partner")
+		unit.erase("social_role")
+		unit["social_until"] = 0.0
+		return false
+	_npc_face_to(unit, partner.get("cell", Vector2i(-1, -1)))
+	return true
+
+
+func _npc_partner_by_id(unit: Dictionary, partner_id: String) -> Dictionary:
+	for raw in _scan_npcs(unit):
+		if not (raw is Dictionary):
+			continue
+		var entry: Dictionary = raw
+		if str(entry.get("id", "")) == partner_id:
+			return entry
+	return {}
+
+
+## 挑衅：走到最近的 NPC 身边 -> 目标收 event（默认 insult=生气），自己收 self_event
+## （默认 taunt=上头）。事件名也是动作参数，换一套情绪规则不用改执行器。
+## 同状态只发一次；节奏由图的过渡/状态时间控制，不在执行器里写冷却。
+func _tick_npc_provoke(unit: Dictionary) -> void:
+	var action: Dictionary = unit.get("ai_action", {})
+	var dist := _npc_num(action.get("dist"), 6.0)
+	var reach := maxf(_npc_num(action.get("reach"), SOCIAL_REACH), 0.5)
+	var target_key := str(action.get("target", "")).strip_edges()
+	var target := _nearest_npc(unit, false, dist, target_key)
+	if target.is_empty():
+		return
+	var target_cell: Vector2i = target.get("cell", Vector2i(-1, -1))
+	if not _npc_approach(unit, target_cell, reach):
+		return
+	_npc_face_to(unit, target_cell)
+	if bool(unit.get("act_fired", false)):
+		return
+	unit["act_fired"] = true
+	var self_id := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+	var focus := maxf(_npc_num(action.get("focus"), SOCIAL_FOCUS_DEFAULT), 0.5)
+	# 说话方也站住面向对方；被搭话方由事件里的 source_id/focus_seconds 进入同一段停顿。
+	unit["social_partner"] = str(target.get("id", ""))
+	unit["social_until"] = focus
+	unit["social_role"] = "speaker"
+	var event_id := str(action.get("event", "insult")).strip_edges()
+	if event_id.is_empty():
+		event_id = "insult"
+	_npc_fire_emotion(str(target.get("id", "")), event_id, self_id, focus)
+	var self_event := str(action.get("self_event", "taunt")).strip_edges()
+	if not self_event.is_empty():
+		_npc_fire_emotion(self_id, self_event)
+
+
+## 安抚：走到最近一个正在发怒的 NPC 身边 -> 目标收 event（默认 soothe：降怒/降惧）。
+func _tick_npc_soothe(unit: Dictionary) -> void:
+	var action: Dictionary = unit.get("ai_action", {})
+	var dist := _npc_num(action.get("dist"), 6.0)
+	var reach := maxf(_npc_num(action.get("reach"), SOCIAL_REACH), 0.5)
+	var target_key := str(action.get("target", "")).strip_edges()
+	var target := _nearest_npc(unit, true, dist, target_key)
+	if target.is_empty():
+		return
+	var target_cell: Vector2i = target.get("cell", Vector2i(-1, -1))
+	if not _npc_approach(unit, target_cell, reach):
+		return
+	_npc_face_to(unit, target_cell)
+	if bool(unit.get("act_fired", false)):
+		return
+	unit["act_fired"] = true
+	var self_id := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+	var focus := maxf(_npc_num(action.get("focus"), SOCIAL_FOCUS_DEFAULT), 0.5)
+	unit["social_partner"] = str(target.get("id", ""))
+	unit["social_until"] = focus
+	unit["social_role"] = "speaker"
+	var event_id := str(action.get("event", "soothe")).strip_edges()
+	if event_id.is_empty():
+		event_id = "soothe"
+	_npc_fire_emotion(str(target.get("id", "")), event_id, self_id, focus)
+
+
+## 搞破坏：走到最近的可破坏物旁 -> witness 格内目击 NPC 收 event（默认 attacked=目睹威胁）。
+## 物件本身暂不做碎裂表现（表现层占位口径）；真实后果是周围 NPC 的情绪。
+func _tick_npc_vandalize(unit: Dictionary) -> void:
+	var action: Dictionary = unit.get("ai_action", {})
+	var dist := _npc_num(action.get("dist"), 5.0)
+	var reach := maxf(_npc_num(action.get("reach"), SOCIAL_REACH), 0.5)
+	var witness := maxf(_npc_num(action.get("witness"), VANDALIZE_WITNESS_RADIUS), 0.0)
+	var target := _nearest_prop(unit, dist)
+	if target.is_empty():
+		return
+	var target_cell: Vector2i = target.get("cell", Vector2i(-1, -1))
+	if not _npc_approach(unit, target_cell, reach):
+		return
+	_npc_face_to(unit, target_cell)
+	if bool(unit.get("act_fired", false)):
+		return
+	unit["act_fired"] = true
+	var event_id := str(action.get("event", "attacked")).strip_edges()
+	if event_id.is_empty():
+		event_id = "attacked"
+	var self_id := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+	for raw in _scan_npcs(unit):
+		if not (raw is Dictionary):
+			continue
+		var entry: Dictionary = raw
+		if str(entry.get("id", "")) == self_id:
+			continue
+		if float(entry.get("dist", INF)) > witness:
+			continue
+		_npc_fire_emotion(str(entry.get("id", "")), event_id)
+
+
+## 躲藏：走回自己的家（出生格），到家后贴图与黄环一起隐藏 = 进屋躲起来。
+## 离开躲藏状态由状态切换统一恢复（_npc_life_visual_exit 里 unhide）。
+func _tick_npc_hide(unit: Dictionary) -> void:
+	var home: Vector2i = unit.get("home", Vector2i(-1, -1))
+	if home.x < 0:
+		return
+	if unit.get("cell", Vector2i(-1, -1)) != home:
+		if not _npc_walk_to(unit, home):
+			unit["ai_repath"] = 0.6
+		return
+	_npc_hidden_enter(unit)
+
+
+func _npc_hidden_enter(unit: Dictionary) -> void:
+	if bool(unit.get("hidden", false)):
+		return
+	unit["hidden"] = true
+	var token := unit.get("token") as Control
+	if token != null:
+		token.visible = false
+	var layer := unit.get("xray_layer") as Control
+	if layer != null and is_instance_valid(layer):
+		layer.visible = false
+
+
+func _npc_hidden_exit(unit: Dictionary) -> void:
+	if not bool(unit.get("hidden", false)):
+		return
+	unit.erase("hidden")
+	var token := unit.get("token") as Control
+	if token != null and is_instance_valid(token):
+		token.visible = true
+	var layer := unit.get("xray_layer") as Control
+	if layer != null and is_instance_valid(layer):
+		layer.visible = true
+
+
+func _npc_face_to(unit: Dictionary, target: Vector2i) -> void:
+	var cell: Vector2i = unit.get("cell", Vector2i(-1, -1))
+	if target.x < 0 or cell.x < 0:
+		return
+	if _world == null or not _world.set_facing.is_valid():
+		return
+	_world.set_facing.call(unit, WorldLogic.facing_dir(cell, target))
+
+
+## props 里的格子坐标；缺失/区间给 (-1,-1)。
+func _npc_point(action: Dictionary) -> Vector2i:
+	return _npc_action_point(action)
+
+
+## props 里的点列：[[x,y],...] 或 [{x,y},...]。
+func _npc_points(action: Dictionary) -> Array:
+	var out: Array = []
+	var raw: Variant = action.get("points", [])
+	if not (raw is Array):
+		return out
+	for item in raw:
+		if item is Array and (item as Array).size() >= 2:
+			var pair: Array = item
+			if (pair[0] is int or pair[0] is float) and (pair[1] is int or pair[1] is float):
+				out.append(Vector2i(roundi(float(pair[0])), roundi(float(pair[1]))))
+		elif item is Dictionary:
+			var point := _npc_action_point(item)
+			if point.x >= 0:
+				out.append(point)
+	return out
+
+
+## 动作的时长：duration 数字或 [min,max]，缺省在 fallback 区间里摇。
+func _npc_duration(action: Dictionary, fallback: Vector2) -> float:
+	return _npc_range(action.get("duration", null), fallback)
+
+
+## 区间/数字抽值：数字原样，[min,max] 摇一枪，缺失用 fallback 区间。
+func _npc_range(raw: Variant, fallback: Vector2) -> float:
+	if raw is int or raw is float:
+		return maxf(float(raw), 0.1)
+	if raw is Array and (raw as Array).size() >= 2:
+		return maxf(_world.rng.randf_range(float((raw as Array)[0]), float((raw as Array)[1])), 0.1)
+	return _world.rng.randf_range(fallback.x, fallback.y)
+
+
+func _npc_pick_target(unit: Dictionary, radius := 3) -> Vector2i:
+	var home: Vector2i = unit["home"]
+	var size := _map_size()
+	for _attempt in range(16):
+		var offset := Vector2i(_world.rng.randi_range(-radius, radius),
+			_world.rng.randi_range(-radius, radius))
+		if offset == Vector2i.ZERO:
+			continue
+		var cell := home + offset
+		if cell == _hero_cell() or not WorldLogic.in_bounds(cell, size.x, size.y):
+			continue
+		if _solid_at(cell) or _occupied_at(cell):
+			continue
+		return cell
+	return Vector2i(-1, -1)
+
+
+## 只对 NPC 自己身上的采样点做遮挡判定；敌人 token 没有这层挂件，不会跟着亮。
+func _npc_occluded(unit: Dictionary) -> bool:
+	var token := unit.get("token") as Control
+	var sprite := unit.get("sprite") as TextureRect
+	if token == null or sprite == null or not is_instance_valid(token) or not is_instance_valid(sprite):
+		return false
+	var texture := sprite.texture
+	var points: PackedVector2Array = unit.get("occ_points", PackedVector2Array())
+	if texture == null or points.is_empty():
+		return false
+	var flip := sprite.flip_h
+	var center_x := sprite.position.x + sprite.size.x * 0.5
+	var min_x := INF
+	var min_y := INF
+	var max_x := -INF
+	var max_y := -INF
+	var local_points := PackedVector2Array()
+	for point in points:
+		var local := point
+		if flip:
+			local.x = 2.0 * center_x - local.x
+		local_points.append(local)
+		min_x = minf(min_x, local.x)
+		min_y = minf(min_y, local.y)
+		max_x = maxf(max_x, local.x)
+		max_y = maxf(max_y, local.y)
+	var npc_rect := Rect2(token.position + Vector2(min_x, min_y),
+		Vector2(max_x - min_x, max_y - min_y))
+	for child in _world_object_children():
+		if child == token or not (child is Control):
+			continue
+		var occ := child as Control
+		if not occ.visible or not _world_draws_in_front(occ, token):
+			continue
+		if occ.has_meta("tornado") or not occ.has_meta("tex") or not occ.has_meta("drawn_rect"):
+			continue
+		var occ_tex: Texture2D = occ.get_meta("tex")
+		if occ_tex == null:
+			continue
+		var drawn: Rect2 = occ.get_meta("drawn_rect")
+		var occ_rect := Rect2(occ.position + drawn.position, drawn.size)
+		if not occ_rect.intersects(npc_rect):
+			continue
+		var covered := 0
+		for local in local_points:
+			if _world_alpha_at(occ_tex, drawn, token.position + local - occ.position) > 0.35:
+				covered += 1
+				if covered >= 3:
+					return true
+	return false
+
+
+# ------------------------------------------------------------------ 世界门面取数（缺一个按"拿不到"处理）
+
+## 英雄当前格；门面没接给 (-1,-1)（与怪执行器同口径）。
+func _hero_cell() -> Vector2i:
+	if _world == null or not _world.hero_cell.is_valid():
+		return Vector2i(-1, -1)
+	var raw: Variant = _world.hero_cell.call()
+	return raw if raw is Vector2i else Vector2i(-1, -1)
+
+
+## 当前地图尺寸 (W,H)；门面没接给 (-1,-1)（in_bounds 自然落空）。
+func _map_size() -> Vector2i:
+	if _world == null or not _world.map_size.is_valid():
+		return Vector2i(-1, -1)
+	var raw: Variant = _world.map_size.call()
+	return raw if raw is Vector2i else Vector2i(-1, -1)
+
+
+## 地形红格；门面没接按"不挡"处理。
+func _solid_at(cell: Vector2i) -> bool:
+	if _world == null or not _world.solid.is_valid():
+		return false
+	return bool(_world.solid.call(cell))
+
+
+## 仓库占用；门面没接按"不挡"处理。
+func _occupied_at(cell: Vector2i) -> bool:
+	if _world == null or not _world.occupied.is_valid():
+		return false
+	return bool(_world.occupied.call(cell))
+
+
+## ctx.items：世界侧每拍缓存的背包计数；没接给空字典（与怪执行器同口径）。
+func _ctx_items() -> Dictionary:
+	if _world != null and _world.items.is_valid():
+		var raw: Variant = _world.items.call()
+		if raw is Dictionary:
+			return raw
+	return {}
+
+
+## ctx.quests：世界侧每拍缓存的任务状态；没接给空字典。
+func _ctx_quests() -> Dictionary:
+	if _world != null and _world.quests.is_valid():
+		var raw: Variant = _world.quests.call()
+		if raw is Dictionary:
+			return raw
+	return {}
+
+
+## 遮挡判定候选：物件层扁平子件列表；没接给空表（没人挡，不亮）。
+func _world_object_children() -> Array:
+	if _world != null and _world.object_children.is_valid():
+		var raw: Variant = _world.object_children.call()
+		if raw is Array:
+			return raw
+	return []
+
+
+## "谁画在谁前面"；没接按"画在前面=false"处理（不判遮挡）。
+func _world_draws_in_front(occ: Control, token: Control) -> bool:
+	if _world == null or not _world.draws_in_front.is_valid():
+		return false
+	return bool(_world.draws_in_front.call(occ, token))
+
+
+## 物件贴图 alpha 采样；没接按 0（全透明，不判遮挡）。
+func _world_alpha_at(texture: Texture2D, drawn: Rect2, local: Vector2) -> float:
+	if _world == null or not _world.alpha_at.is_valid():
+		return 0.0
+	return float(_world.alpha_at.call(texture, drawn, local))

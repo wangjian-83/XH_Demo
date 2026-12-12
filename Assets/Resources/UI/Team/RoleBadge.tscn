@@ -1,0 +1,123 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://Assets/Scripts/UI/RoleBadge.gd" id="2_script"]
+[ext_resource type="Shader" path="res://Assets/Resources/Shaders/UiCircleMask.gdshader" id="3_mask"]
+
+[sub_resource type="ShaderMaterial" id="CircleMask"]
+shader = ExtResource("3_mask")
+
+[sub_resource type="StyleBoxFlat" id="BarStyle"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.078, 0.102, 0.149, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.4)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="AvatarStyle"]
+bg_color = Color(0.16, 0.17, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.75)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="RoleBadge" type="Control"]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="NameBar" type="PanelContainer" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 4.0
+offset_right = 160.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BarStyle")
+
+[node name="NameMargin" type="MarginContainer" parent="NameBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 10
+
+[node name="Name" type="Label" parent="NameBar/NameMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 18
+text = "领主"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelBar" type="PanelContainer" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 32.0
+offset_right = 160.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BarStyle")
+
+[node name="LevelMargin" type="MarginContainer" parent="LevelBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_right = 10
+
+[node name="Level" type="Label" parent="LevelBar/LevelMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 13
+text = "Lv.1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Avatar" type="Panel" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 60.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("AvatarStyle")
+
+[node name="Portrait" type="TextureRect" parent="Avatar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("CircleMask")
+expand_mode = 1
+stretch_mode = 5

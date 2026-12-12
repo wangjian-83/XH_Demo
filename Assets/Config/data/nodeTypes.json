@@ -1,0 +1,184 @@
+[
+  {
+    "id": "battle",
+    "name": "遭遇",
+    "category": "battle",
+    "icon": "crossed-swords",
+    "threat": 10,
+    "params": {
+      "enemyCount": [
+        1,
+        1
+      ],
+      "levelRange": [
+        1,
+        3
+      ],
+      "rewardTable": "battleCommon",
+      "battleFlow": "default"
+    }
+  },
+  {
+    "id": "elite",
+    "name": "精英",
+    "category": "battle",
+    "icon": "skull-mask",
+    "threat": 25,
+    "params": {
+      "enemyCount": [
+        1,
+        1
+      ],
+      "levelRange": [
+        3,
+        5
+      ],
+      "rewardTable": "battleElite",
+      "battleFlow": "default"
+    }
+  },
+  {
+    "id": "boss",
+    "name": "首领",
+    "category": "boss",
+    "icon": "skull-mask",
+    "threat": 60,
+    "params": {
+      "enemyCount": [
+        1,
+        1
+      ],
+      "levelRange": [
+        5,
+        7
+      ],
+      "rewardTable": "boss",
+      "battleFlow": "default"
+    }
+  },
+  {
+    "id": "reward",
+    "name": "宝藏",
+    "category": "event",
+    "icon": "treasure-map",
+    "threat": 0,
+    "params": {
+      "rewardTables": [
+        "battleCommon",
+        "battleElite",
+        "rest"
+      ],
+      "choices": 3
+    }
+  },
+  {
+    "id": "dialogueTraveler",
+    "name": "迷路的旅人",
+    "category": "event",
+    "icon": "compass",
+    "threat": 0,
+    "params": {
+      "dialogueId": "lost_traveler"
+    }
+  },
+  {
+    "id": "dialogueShrine",
+    "name": "低语神龛",
+    "category": "event",
+    "icon": "compass",
+    "threat": 0,
+    "params": {
+      "dialogueId": "whispering_shrine"
+    }
+  },
+  {
+    "id": "shop",
+    "name": "商店",
+    "category": "event",
+    "icon": "shop",
+    "threat": 0,
+    "params": {
+      "stock": 3,
+      "priceMultiplier": 1.0,
+      "categories": [
+        "equipment",
+        "skill",
+        "heart",
+        "talent"
+      ],
+      "refreshCost": 0
+    }
+  },
+  {
+    "id": "rest",
+    "name": "休整",
+    "category": "event",
+    "icon": "healing",
+    "threat": 0,
+    "params": {
+      "healPercent": 0.3,
+      "revive": 1
+    }
+  },
+  {
+    "id": "upgrade",
+    "name": "升级",
+    "category": "event",
+    "icon": "upgrade",
+    "threat": 0,
+    "params": {
+      "choices": 3,
+      "pool": [
+        "team_atk",
+        "team_hp",
+        "team_def",
+        "skill_level"
+      ]
+    }
+  },
+  {
+    "id": "teleportRandom",
+    "name": "随机传送",
+    "category": "teleport",
+    "icon": "compass",
+    "threat": 0,
+    "params": {
+      "direction": "any",
+      "allowBackward": true,
+      "allowVisited": true,
+      "canLandBoss": false,
+      "optional": true
+    }
+  },
+  {
+    "id": "teleportChoice",
+    "name": "选择传送",
+    "category": "teleport",
+    "icon": "compass",
+    "threat": 0,
+    "params": {
+      "direction": "any",
+      "allowBackward": true,
+      "allowVisited": true,
+      "canLandBoss": false,
+      "choices": 3,
+      "optional": true
+    }
+  },
+  {
+    "id": "start",
+    "name": "起点",
+    "category": "special",
+    "icon": "compass",
+    "threat": 0,
+    "params": {}
+  },
+  {
+    "id": "end",
+    "name": "终点",
+    "category": "special",
+    "icon": "castle",
+    "threat": 0,
+    "params": {}
+  }
+]

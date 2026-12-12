@@ -1,0 +1,40 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS setup 读取 network.zone_id=main
+  PASS login 成功
+  PASS login body zone_id=main
+  PASS get_save 成功
+  PASS get_save URL 带 zone_id=main
+  PASS get_save 仍无 body
+  PASS put_save 成功
+  PASS put body zone_id=main
+  PASS set_zone_id 生效
+  PASS 切区后 get_save 成功
+  PASS 切区后 URL zone_id=z2
+  PASS 切区后 put_save 成功
+  PASS 切区后 put body zone_id=z2
+  PASS 空 zone 回落 main
+WARNING: 服务重复注册，后注册覆盖前一个: net
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] Register (res://Assets/Scripts/Core/services/ServiceRegistry.gd:17)
+       [1] _new_net (res://tests/_net_zone_probe.gd:66)
+       [2] _run (res://tests/_net_zone_probe.gd:121)
+  PASS 缺省配置 zone_id=main
+  PASS 缺省 login body zone_id=main
+WARNING: 服务重复注册，后注册覆盖前一个: net
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] Register (res://Assets/Scripts/Core/services/ServiceRegistry.gd:17)
+       [1] _new_net (res://tests/_net_zone_probe.gd:66)
+       [2] _run (res://tests/_net_zone_probe.gd:131)
+  PASS 配置 zone_id=z3
+  PASS z3 login body 逐字
+RESULT: 18 passed, 0 failed
+PROBE_DONE
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

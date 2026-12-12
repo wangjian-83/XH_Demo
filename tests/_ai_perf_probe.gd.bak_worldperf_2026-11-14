@@ -1,0 +1,95 @@
+extends SceneTree
+
+## AI 决策性能探针：BT / FSM 每拍从根重估的成本（纯逻辑，不读盘、不碰世界）。
+## 200 个单位 × 200 拍 = 4 万次 choose_intent，报告总耗时/单次均值/峰值；
+## 阈值给得很宽（单次 < 2ms），只拦截数量级退化，不拿机器性能当断言。
+## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/_ai_perf_probe.gd
+
+const AIServiceScript := preload("res://Assets/Scripts/AI/ai_service.gd")
+const ACTORS := 200
+const TICKS := 200
+const MAX_AVG_USEC := 2000.0
+
+var _pass := 0
+var _fail := 0
+var _first_fail := ""
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var service = AIServiceScript.new()
+	var bt := {
+		"id": "perf_bt", "type": "behavior_tree",
+		"tree": {"root": {"id": "root", "type": "selector", "props": {}, "children": [
+			{"id": "near", "type": "sequence", "props": {}, "children": [
+				{"id": "cond", "type": "condition",
+					"props": {"check": "actor_near", "value": 20}},
+				{"id": "leaf", "type": "action", "props": {"action": "wander"}},
+			]},
+			{"id": "fallback", "type": "action", "props": {"action": "wait"}},
+		]}},
+	}
+	var fsm := {
+		"id": "perf_fsm", "type": "fsm",
+		"fsm": {
+			"initial": "idle",
+			"states": [{"id": "idle", "actions": [{"action": "wait"}]}],
+			"transitions": [{"from": "idle", "to": "idle", "when": {"check": "actor_near", "value": 5}}],
+		},
+	}
+	var ctx := {"actor_dist": 3.0, "home_dist": 0.0, "state_time": 1.0}
+	var bt_stat := _measure(service, bt, ctx)
+	var fsm_stat := _measure(service, fsm, ctx)
+	print("BT  : total=%dms avg=%.1fus max=%dus calls=%d"
+		% [bt_stat["total_us"] / 1000, bt_stat["avg_us"], bt_stat["max_us"], bt_stat["calls"]])
+	print("FSM : total=%dms avg=%.1fus max=%dus calls=%d"
+		% [fsm_stat["total_us"] / 1000, fsm_stat["avg_us"], fsm_stat["max_us"], fsm_stat["calls"]])
+	_check(float(bt_stat["avg_us"]) < MAX_AVG_USEC,
+		"BT 单次均值 < 2ms（%.1fus）" % float(bt_stat["avg_us"]))
+	_check(float(fsm_stat["avg_us"]) < MAX_AVG_USEC,
+		"FSM 单次均值 < 2ms（%.1fus）" % float(fsm_stat["avg_us"]))
+	_finish()
+
+
+func _measure(service, definition: Dictionary, base_ctx: Dictionary) -> Dictionary:
+	var total_start := Time.get_ticks_usec()
+	var max_us := 0
+	var calls := 0
+	for i in range(ACTORS):
+		var actor := {
+			"uid": "perf:%d" % i, "name": "perf", "side": "neutral", "ai": "",
+			"hp": 1.0, "max_hp": 1.0,
+		}
+		for _tick in range(TICKS):
+			var start := Time.get_ticks_usec()
+			service.choose_intent_from_tree(actor, base_ctx, definition)
+			max_us = maxi(max_us, int(Time.get_ticks_usec() - start))
+			calls += 1
+	var total_us := int(Time.get_ticks_usec() - total_start)
+	return {
+		"total_us": total_us,
+		"avg_us": float(total_us) / float(maxi(calls, 1)),
+		"max_us": max_us,
+		"calls": calls,
+	}
+
+
+func _check(condition: bool, label: String) -> void:
+	if condition:
+		_pass += 1
+		print("  PASS  " + label)
+	else:
+		_fail += 1
+		if _first_fail.is_empty():
+			_first_fail = label
+		print("  FAIL  " + label)
+
+
+func _finish() -> void:
+	if not _first_fail.is_empty():
+		print("first_fail: " + _first_fail)
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	quit(0 if _fail == 0 else 1)

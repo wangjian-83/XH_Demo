@@ -1,0 +1,51 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE a_scene_loads PASS
+PROBE a_nodes PASS
+PROBE a_rod_enabled PASS
+PROBE a_reel_disabled PASS
+PROBE a_bar_hidden PASS
+PROBE b_cast_called PASS
+PROBE b_waiting PASS
+PROBE b_bite_time_once PASS
+PROBE b_reel_enabled PASS
+PROBE b_rod_disabled PASS
+PROBE b_banner_cast PASS
+PROBE b_bar_shown PASS
+PROBE c_reel_called PASS
+PROBE c_idle PASS
+PROBE c_no_fish PASS
+PROBE c_buttons_reset PASS
+PROBE c_status PASS
+PROBE c_banner_reel PASS
+PROBE c_no_bite_event PASS
+PROBE d_bite PASS
+PROBE d_bite_event_on PASS
+PROBE d_status_bite PASS
+PROBE d_banner_bite PASS
+PROBE d_bar_hidden_at_bite PASS
+PROBE d_reel_called PASS
+PROBE d_idle_after_catch PASS
+PROBE d_bite_event_off PASS
+PROBE d_not_landed_yet PASS
+PROBE d_landed_after_fly PASS
+PROBE d_bag_matches_basket PASS
+PROBE d_catch_status PASS
+PROBE d_banner_catch PASS
+PROBE e_bite_on_again PASS
+PROBE e_escaped PASS
+PROBE e_bite_off_escape PASS
+PROBE e_escape_text PASS
+PROBE e_banner_escape PASS
+PROBE e_no_second_bite PASS
+PROBE e_reel_from_escaped PASS
+PROBE e_empty_text PASS
+PROBE e_buttons_reset PASS
+PROBE f_grid_full PASS
+PROBE f_bag_full PASS
+PROBE f_cap_holds PASS
+PROBE g_auto_process PASS
+PROBE g_bar_advances PASS
+RESULT: 46 passed, 0 failed

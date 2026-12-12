@@ -1,0 +1,170 @@
+# AI 节点总表（BT / FSM）与开发分工
+
+状态标记：✓ = 已落地并有消费端；① = 第一批（在有执行器的世界里能跑）；② = 待系统（棋战 ctx / 新执行器 / 数据）；③ = 待美术/交互；✕ = 暂缓（当前运行时模型不支持，理由见末节）。
+
+## 一、已落地（✓）
+
+### 图结构（BT）
+- ✓ sequence 顺序
+- ✓ selector 选择
+- ✓ condition 条件叶子
+- ✓ action 动作叶子
+- ✓ inverter 取反
+- ✓ repeat 重复
+- ✓ subtree 子树（引用另一张 BT，共用 ctx / 黑板）
+
+### FSM
+- ✓ state 状态
+- ✓ transition 过渡
+- ✓ path 轨迹预设（鸟的寻路任务）
+- ✓ 状态动作「跑某张图 bt」（引用的 BT 产出动作，状态 id 仍是 FSM 状态）
+- ✓ 状态动作 / 过渡里的黑板写入与读取
+
+### 动作词表（BT 动作 + FSM 状态动作共用）
+- ✓ cast 施法（skill_id / tag / target）
+- ✓ wait / skip / pass / none 等待类
+- ✓ cruise / circle / land / perch / takeoff / flee（飞行）
+- ✓ wander 闲逛
+- ✓ chase 追踪
+- ✓ engage 顶上去开战
+- ✓ home 回家
+- ✓ set 写黑板
+- ✓ add 累加黑板
+
+### 条件词表（BT 条件 + FSM 过渡共用）
+- ✓ always
+- ✓ hp_below / hp_above
+- ✓ enemy_count_gt / enemy_count_lt
+- ✓ ally_hp_below
+- ✓ round_gt
+- ✓ actor_near / actor_far（主角距离，格）
+- ✓ enemy_near（最近敌人距离，格）
+- ✓ in_rain / rain_far
+- ✓ perch_near / perched / airborne
+- ✓ state_time_gt
+- ✓ home_near（出生格距离，格）
+- ✓ bb_gt / bb_lt / bb_eq / bb_has（黑板）
+
+### 黑板
+- ✓ 每单位一块（uid 为键），FSM / 引用的 BT / 子树共用
+- ✓ 图里 set/add 写；条件 bb_* 读；执行器可读写
+- ✓ 面板：变量名 / 变量值（数值）；字符串值走属性 JSON
+
+## 二、第一批（① → 2026-11-14 已落地，dialogue_active 顺延到 NPC 执行器）
+
+### 生活动作（✓）
+- ✓ goto 走到指定点（格子坐标、到达半径、速度；ctx.point_dist）
+- ✓ flee 逃跑（背向主角跑，不触发战斗）
+- ✓ follow 跟随（跟主角保持距离，不触发战斗）
+
+### 生活条件（✓）
+- ✓ point_near（到达当前 goto 点位）
+- ✓ is_day / is_night（白天/夜晚）
+- ✓ hour_gt / hour_lt（小时大于/小于）
+- ✓ dialogue_active（对话中）—— NPC 执行器已接；对话开始/结束暂停与恢复
+
+### 消费端（✓）
+- 动作 → monster_brain（地面执行器）+ NPC 执行器（world_view，接管原硬编码散步）
+- 条件 → monster_brain / NPC ctx（时钟、goto 点位距离、对话状态）
+
+## 三、待系统（②）
+
+### 战斗动作（棋战）
+- ✓ defend 防御（当回合第一次受伤减半；出手时挂 defending，回合开始清）
+- ✓ retreat 撤退（按可达格最大化远离最近敌人，走 move 计划）
+- ② use_item 使用道具（棋战没有道具/背包规则，先按等待接口占位）
+
+### 战斗条件
+- ✓ mp_below（棋战 ctx 已喂 mp / max_mp；value 走百分比写法）
+- ✓ status_count_gt（棋战 ctx 已喂 status_count）
+- ✓ enemy_type_boss（棋战 ctx 已喂 enemy_boss）
+- ✓ has_status / target_has_status（ctx.status_ids / target_status_ids；面板「参数名」填状态 ID）
+- ✓ skill_ready（ctx.ready_skills；面板「参数名」填技能 ID）
+- ✓ enemy_type_ranged / enemy_type_healer（棋战 ctx 按敌方技能判定）
+
+### 生活结构/动作
+- ✓ patrol_route 多点巡逻（地面执行器按点列循环 + 点间停留）
+- ✓ guard_point 驻点（到位站住 + 警戒半径转向）
+- ✓ random_chance（执行器每次进入状态摇一次 ctx.roll，同状态内稳定）
+- ✓ gold_gt（世界 ctx 喂 DataMgr 金币）
+- ✓ has_item（世界逻辑拍缓存背包 def_id→qty）
+- ✓ quest_state（任务 ID 表 + QuestMgr 状态：0 未接/1 可接/2 完成）
+
+### 分类AI / 角色特定AI（✓ 数据+解析；消费端待托管）
+- ✓ heroes.json 加 role（剑客 warrior / 蚌精 tank / 狐灵 healer）与 ai 覆盖字段
+- ✓ 分类图 role_warrior / role_tank / role_healer（面板可编辑）
+- ✓ 解析链：角色特定 ai > role_<role> > 空（meta_logic._resolve_ai）
+- ② 玩家战斗托管开关：当前玩家手动，分类图只对 AI 驱动单位生效（敌方仍按行 ai）
+
+### NPC 日常（✓ 2026-11-14 第二批）
+- ✓ NPC 执行器（world_view 接管原硬编码散步，走 ai_graph → choose_intent → ClickControl；对话暂停/朝向/黄环/遮挡保持不变）
+- ✓ 情绪计算层（emotions.json：事件加减 + 性格系数 + 衰减；唯一写情绪；黑板镜像 emotion.*；行为图写 emotion.* 被拒）
+- ✓ 情绪状态机示例（npc_mood：calm/angry/moved，每个状态跑对应 BT；对话一次发 talk 事件；狐妖·小翠已挂 npc_mood）
+- ✓ 性格系数：npc 行 personality（kind/grumpy/default）→ apply_emotion_event 时生效
+- ② gift / attacked / reunion 事件源（需要送礼、NPC 受击、NPC 关系系统；EMOTION_EVENT 主题已预留）
+- ✓ 性能探针：tests/_ai_perf_probe.gd（BT 19.4µs/次、FSM 14.4µs/次 @ 4 万次）
+
+## 四、待美术 / 交互（③）—— 逻辑已接，表现待美术
+
+- ③ sit 坐下（逻辑✓：到位/计时/循环；动画待美术）
+- ③ sleep 睡觉（逻辑✓）
+- ③ work 工作（逻辑✓）
+- ③ eat 吃饭（逻辑✓）
+- ③ use_object 使用物件（逻辑✓）
+- ✓ talk 交谈（NPC 执行器：主角在 dist 内发 NPC_TALK_REQUESTED；怪只转向）
+- ✓ face 转向（逻辑✓）
+
+## 五、结构节点（2026-11-14 全部落地）
+
+- ✓ parallel（单动作并行：条件并行跑，动作取第一个 halt；非真多动作并发）
+- ✓ random_selector（用执行器每次进入状态摇的 ctx.roll 稳定选支）
+- ✓ cooldown（黑板 cd.<key> 时间戳；冷却中整支失败）
+- ✓ force_success / force_fail（控制糖，运行时已支持）
+- 备注：真正的多动作并行（边跑边追）仍需升级 BT 运行时；当前语义已在注释与表里写明。
+
+## 六、黑板键约定（建议，待④定稿）
+
+- `emotion.*`：情绪数值（anger / moved / fear…），情绪层唯一写
+- `need.*`：需求值（hunger / energy / social…），日常系统写
+- `fact.*`：世界事实（last_seen_hero、dialogue_target…），执行器写
+- `tmp.*`：图内临时变量（动作冷却、随机种子结果）
+- 图里只读 `emotion.*`；写只走 set/add（行为节点不许直接改情绪，只发事件由情绪层裁决）
+
+## 七、开发分工（建议的 agent 波次）
+
+文件所有权先定死，避免并行改同一个文件：
+
+- **Wave 1（并行）**
+  - Agent A「生活执行器」：`monster_brain.gd` + `monster_world.gd` + `world_view.gd`（goto/flee/follow + ctx：时钟/对话/点位距离）+ 探针
+  - Agent B「编辑器面板」：`ai_graph_panel.gd` + `tests/test_ai_editor.gd`（新动作/条件下的中文标签、默认值、结构化字段、图引用）
+  - Agent C「战斗 ctx」：`grid_battle.gd`（+ 战斗侧 ctx 喂 mp/statuses/类型）+ 探针（可选，先不阻塞生活线）
+- **Wave 2（串行，依赖 Wave 1）**
+  - Agent D「NPC 执行器」：复用地面执行器接管 world_view 的 NPC 散步；对话暂停/遮挡/头顶气泡保持现状
+  - Agent E「情绪层」：事件表 + 性格系数 + 衰减 + `emotion.*` 黑板；情绪 FSM 用「跑图」挂各情绪 BT
+- **Wave 3**
+  - 我：合流、全量探针、回归、面板手测清单
+- **模型通道说明**
+  - 本机 Agent 工具没有 model 参数，子 agent 的模型由 agent 定义决定，不能按任务指定；ZCode 是无 CLI 的 Electron 应用。ZCode 的 GLM-5.3-Flash 只能经本机网关 `127.0.0.1:8788` 当“生成/审查工人”调用（已实测可用，中文需 UTF-8 文件传参），不能自主读写仓库/跑探针。
+
+## 八、验收口径
+
+- 每个节点三件套：面板中文项 + 默认参数 + 运行时消费端 + 探针至少一条断言。
+- 没有消费端的节点不落（避免死节点）；暂缓项只在表里登记。
+- 面板交付必须报：停靠面板名 + 点哪里 + 需要重载插件。
+
+## 九、补充候选（ZCode GLM-5.3-Flash 评审，2026-11-14）
+
+由本机网关 `127.0.0.1:8788` 的 `zcode/GLM-5.3-Flash` 对总表做缺口评审，建议项（尚未拍板，标 ②/③ 表示依赖）：
+
+- 【战斗】attack 普攻（cast 的别名，tag=attack）—— ② 可做，避免每棵树手写 cast+tag
+- 【战斗】select_target 选目标写黑板（最近/最脆/仇恨最高）—— ② 与 cast 的目标选择重叠，先不单列
+- 【战斗】in_battle 战斗中/脱战（根分流）—— ② 世界与棋战分属两套执行器，先不单列
+- 【战斗】受击/仇恨条件（近 N 回合被打过/被嘲讽）—— ② 棋战 ctx 补事件标记
+- 【战斗】force_success / force_fail / retry 装饰器 —— ✕ 与暂缓的装饰器同因（无记忆），retry 需要尝试计数
+- 【生活】schedule 日程查询（按时段把"该去哪/做什么"写入黑板）—— ② 需要日程数据表；比逐时段条件分支省节点
+- 【生活】find_nearest 最近设施查询（空床/椅子/工作台写入黑板）—— ② 需要设施索引；use_object/goto 的前置选点
+- 【生活】affinity 好感度/关系条件 —— ② 需要关系数据表
+- 【生活】in_region 区域/室内外/禁区判定 —— ② 需要分区数据
+- 【生活】emote 表情/动作/音效 —— ③ 需要表现层
+
+评审备注：该通道是原始模型（不是 agent），长回答会先消耗大量推理 token；`max_tokens` 给到 8192 才拿到正文，不能自主读写仓库或跑探针。

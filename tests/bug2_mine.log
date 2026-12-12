@@ -1,0 +1,131 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE mine_grid boot
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 1188065711
+PROBE saved id=map_614417 size=256x512 seed=614417 objects=1720
+PROBE registry objects=1720 footprints=1299
+PROBE mines=50
+PROBE front offset (1, 0) -> 屏幕(88,44)
+PROBE front offset (0, 1) -> 屏幕(-88,44)
+PROBE front offset (2, 0) -> 屏幕(176,88)
+PROBE front offset (0, 2) -> 屏幕(-176,88)
+PROBE front offset (1, 1) -> 屏幕(0,88)
+PROBE MINE 0 cell=(66, 82) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=0 (1, 0) 森林 obj=monster fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 1 cell=(65, 37) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=1 (1, 0) 草地 obj=monster fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 2 cell=(63, 40) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=2 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 3 cell=(34, 56) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=3 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 山岩 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 4 cell=(45, 45) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=4 cell=(45, 46) tile=草地 covered_by=["(48, 49):mountain:big 雾外", "(47, 49):mountain:big 雾外", "(46, 48):mountain:big"]
+PROBE FRONT_ART mine=4 cell=(45, 47) tile=草地 covered_by=["(48, 49):mountain:big 雾外", "(47, 49):mountain:big 雾外", "(46, 48):mountain:big", "(45, 48):mountain:big"]
+PROBE FRONT_ART mine=4 cell=(46, 46) tile=草地 covered_by=["(48, 49):mountain:big 雾外"]
+PROBE FRONT mine=4 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=1 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=1 | (1, 1) 草地 obj=- fp=0 solid=1
+PROBE MINE 5 cell=(186, 493) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=5 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 6 cell=(31, 99) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=6 cell=(31, 101) tile=草地 covered_by=["(31, 102):mountain:big"]
+PROBE FRONT mine=6 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=1 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 7 cell=(158, 150) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=7 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 8 cell=(152, 152) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=8 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 9 cell=(186, 148) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=9 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 草地 obj=monster fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 10 cell=(153, 447) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=10 (1, 0) 草地 obj=monster fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 11 cell=(175, 418) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=11 cell=(175, 420) tile=森林 covered_by=["(177, 423):mountain:big 雾外"]
+PROBE FRONT mine=11 (1, 0) 草地 obj=monster fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=1 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 12 cell=(147, 449) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=12 (1, 0) 泥土 obj=- fp=0 solid=0 | (0, 1) 泥土 obj=- fp=0 solid=0 | (2, 0) 泥土 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 13 cell=(177, 417) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=13 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 14 cell=(163, 432) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=14 (1, 0) 森林 obj=monster fp=0 solid=0 | (0, 1) 山岩 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 山岩 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 15 cell=(196, 223) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=15 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 16 cell=(198, 197) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=16 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 17 cell=(219, 231) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=17 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 山岩 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 山岩 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 18 cell=(217, 216) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=18 cell=(217, 217) tile=草地 covered_by=["(218, 218):mountain:big"]
+PROBE FRONT_ART mine=18 cell=(218, 217) tile=草地 covered_by=["(218, 218):mountain:big"]
+PROBE FRONT mine=18 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=1 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=1
+PROBE MINE 19 cell=(209, 209) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=19 (1, 0) 泥土 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 泥土 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 20 cell=(173, 387) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=20 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 21 cell=(190, 252) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=21 cell=(192, 252) tile=山岩 covered_by=["(194, 253):mountain:big 雾外"]
+PROBE FRONT mine=21 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 草地 obj=monster fp=0 solid=0 | (2, 0) 山岩 obj=- fp=0 solid=1 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 22 cell=(222, 368) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=22 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 泥土 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 23 cell=(227, 365) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=23 (1, 0) 泥土 obj=- fp=0 solid=0 | (0, 1) 泥土 obj=- fp=0 solid=0 | (2, 0) 泥土 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 24 cell=(205, 248) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=24 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 25 cell=(45, 119) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=25 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 26 cell=(46, 125) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=26 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 泥土 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 泥土 obj=- fp=0 solid=0 | (1, 1) 泥土 obj=- fp=0 solid=0
+PROBE MINE 27 cell=(38, 110) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=27 cell=(38, 112) tile=草地 covered_by=["(40, 115):mountain:big 雾外", "(41, 115):mountain:big 雾外"]
+PROBE FRONT mine=27 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=1 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 28 cell=(32, 98) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=28 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 29 cell=(80, 116) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=29 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 30 cell=(151, 390) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=30 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 泥土 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 山岩 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 31 cell=(114, 475) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=31 (1, 0) 草地 obj=monster fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 32 cell=(46, 142) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=32 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 山岩 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 山岩 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 33 cell=(32, 90) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=33 (1, 0) 草地 obj=monster fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 34 cell=(36, 55) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=34 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 山岩 obj=- fp=0 solid=0 | (2, 0) 山岩 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 35 cell=(10, 490) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=35 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=monster fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 36 cell=(9, 491) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=36 (1, 0) 森林 obj=monster fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 37 cell=(33, 467) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=37 (1, 0) 森林 obj=monster fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 38 cell=(13, 14) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=38 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 泥土 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 39 cell=(53, 54) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=39 (1, 0) 泥土 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 40 cell=(182, 155) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=40 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 41 cell=(150, 153) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=41 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 山岩 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 42 cell=(179, 152) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=42 cell=(180, 152) tile=草地 covered_by=["(182, 154):mountain:big", "(182, 153):mountain:big", "(182, 155):mine"]
+PROBE FRONT_ART mine=42 cell=(179, 153) tile=草地 covered_by=["(182, 155):mine"]
+PROBE FRONT_ART mine=42 cell=(181, 152) tile=草地 covered_by=["(182, 154):mountain:big", "(182, 153):mountain:big"]
+PROBE FRONT_ART mine=42 cell=(180, 153) tile=草地 covered_by=["(182, 154):mountain:big", "(182, 155):mine"]
+PROBE FRONT mine=42 (1, 0) 草地 obj=- fp=0 solid=1 | (0, 1) 草地 obj=- fp=0 solid=1 | (2, 0) 草地 obj=- fp=0 solid=1 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=1
+PROBE MINE 43 cell=(148, 154) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=43 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 山岩 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 44 cell=(192, 139) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=44 (1, 0) 森林 obj=- fp=0 solid=0 | (0, 1) 森林 obj=- fp=0 solid=0 | (2, 0) 森林 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 森林 obj=- fp=0 solid=0
+PROBE MINE 45 cell=(131, 457) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=45 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 46 cell=(112, 476) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=46 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 47 cell=(137, 451) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT_ART mine=47 cell=(139, 451) tile=草地 covered_by=["(142, 453):mountain:big 雾外", "(142, 454):mountain:big 雾外"]
+PROBE FRONT mine=47 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=1 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE MINE 48 cell=(160, 436) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=48 (1, 0) 山岩 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 山岩 obj=- fp=0 solid=0 | (0, 2) 森林 obj=- fp=0 solid=0 | (1, 1) 山岩 obj=- fp=0 solid=0
+PROBE MINE 49 cell=(134, 453) tile=山岩 footprint=[(0, 0), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] anchor_solid=true body_open=0/7 open=[]
+PROBE FRONT mine=49 (1, 0) 草地 obj=- fp=0 solid=0 | (0, 1) 草地 obj=- fp=0 solid=0 | (2, 0) 草地 obj=- fp=0 solid=0 | (0, 2) 草地 obj=- fp=0 solid=0 | (1, 1) 草地 obj=- fp=0 solid=0
+PROBE SUMMARY anchor_solid=50/50 body_open_cells=0/350 front_bare=0 front_art=14 front_art_unseen=11 front_obj=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

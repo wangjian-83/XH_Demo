@@ -1,0 +1,13 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SNAPSHOT CHECK 512x512 seed=11 ...
+  PASS 512x512 seed=11（wall 基线 16432ms → 改后 6926ms）
+SNAPSHOT CHECK 512x512 seed=22 ...
+  PASS 512x512 seed=22（wall 基线 17396ms → 改后 5762ms）
+SNAPSHOT CHECK 512x512 seed=33 ...
+  PASS 512x512 seed=33（wall 基线 17356ms → 改后 10719ms）
+SNAPSHOT CHECK 256x256 seed=11 ...
+  PASS 256x256 seed=11（wall 基线 2921ms → 改后 5853ms）
+
+SNAPSHOT RESULT: 4 passed, 0 failed

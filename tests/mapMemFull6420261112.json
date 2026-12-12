@@ -1,0 +1,47 @@
+{
+	"baseline_camp": {
+		"buffer_mb": 16.3201217651367,
+		"label": "baseline_camp",
+		"nodes": 84,
+		"objects": 1717,
+		"orphans": 0,
+		"resources": 95,
+		"rss_mb": 246.359375,
+		"static_mb": 87.1887178421021,
+		"tex_mb": 13.985387802124
+	},
+	"boot_ok": true,
+	"delta_world": {
+		"nodes": 1678,
+		"rss_mb": 106.390625,
+		"static_mb": 69.9451351165771,
+		"tex_mb": 51.1492853164673
+	},
+	"load_ms": 2748,
+	"map": {
+		"grid_cells": 4096,
+		"height": 64,
+		"objects": 178,
+		"specs_cells": 626,
+		"specs_count": 636,
+		"tokens": 60,
+		"width": 64,
+		"zones": 2
+	},
+	"peak_static_mb": 157.132822990417,
+	"seed": 20261112,
+	"settled": {
+		"buffer_mb": 24.7705688476563,
+		"label": "settled",
+		"nodes": 1762,
+		"objects": 5805,
+		"orphans": 0,
+		"resources": 292,
+		"rss_mb": 352.75,
+		"static_mb": 157.133852958679,
+		"tex_mb": 65.1346731185913
+	},
+	"size": 64,
+	"static_max_at_settled_mb": 169.473238945007,
+	"total_ms": 5084
+}

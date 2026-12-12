@@ -1,0 +1,82 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Static function "cell_to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:33)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:34)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:35)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:36)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:37)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:38)
+SCRIPT ERROR: Parse Error: Static function "cell_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:39)
+SCRIPT ERROR: Parse Error: Static function "cell_to_key()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:40)
+SCRIPT ERROR: Parse Error: Static function "key_to_cell()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:41)
+SCRIPT ERROR: Parse Error: Static function "key_to_cell()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:42)
+SCRIPT ERROR: Parse Error: Static function "cells_to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:49)
+SCRIPT ERROR: Parse Error: Static function "cells_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:51)
+SCRIPT ERROR: Parse Error: Static function "cells_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:53)
+SCRIPT ERROR: Parse Error: Static function "to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:71)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:75)
+SCRIPT ERROR: Parse Error: Static function "to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:78)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:79)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:80)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:81)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:82)
+SCRIPT ERROR: Parse Error: Static function "fog_pack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:93)
+SCRIPT ERROR: Parse Error: Static function "pack_fog()" not found in base "res://Assets/Scripts/Adventure/RunSnapshot.gd".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:94)
+SCRIPT ERROR: Parse Error: Static function "fog_unpack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:96)
+SCRIPT ERROR: Parse Error: Static function "fog_pack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:101)
+SCRIPT ERROR: Parse Error: Static function "fog_unpack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:102)
+SCRIPT ERROR: Parse Error: Static function "fog_unpack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:104)
+SCRIPT ERROR: Parse Error: Static function "fog_pack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:106)
+SCRIPT ERROR: Parse Error: Static function "fog_unpack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:108)
+SCRIPT ERROR: Parse Error: Static function "fog_unpack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:114)
+SCRIPT ERROR: Parse Error: Static function "fog_state_to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:121)
+SCRIPT ERROR: Parse Error: Static function "fog_pack()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:123)
+SCRIPT ERROR: Parse Error: Static function "fog_state_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:124)
+SCRIPT ERROR: Parse Error: Static function "fog_state_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:126)
+SCRIPT ERROR: Parse Error: Static function "rng_to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:133)
+SCRIPT ERROR: Parse Error: Static function "rng_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:134)
+SCRIPT ERROR: Parse Error: Static function "to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:135)
+SCRIPT ERROR: Parse Error: Static function "from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:135)
+SCRIPT ERROR: Parse Error: Static function "rng_from_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:136)
+SCRIPT ERROR: Parse Error: Static function "rng_to_wire()" not found in base "WorldSimCodec".
+   at: GDScript::reload (res://tests/sim/_netE_world_codec_probe.gd:137)
+ERROR: Failed to load script "res://tests/sim/_netE_world_codec_probe.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)

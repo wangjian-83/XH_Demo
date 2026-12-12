@@ -1,0 +1,103 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE aTaskScript PASS
+PROBE bRouteScript PASS
+PROBE cWindowScript PASS
+PROBE dOneCellStep PASS
+PROBE eCellRoundtrip PASS
+PROBE fDefaultTwoPoints PASS
+PROBE gDefaultLeftMargin PASS
+PROBE hDefaultRightMargin PASS
+PROBE iDefaultCenterLine PASS
+PROBE jDefaultAnchor PASS
+PROBE kBendsFlatPoints PASS
+PROBE lBendsFlatUnchanged PASS
+PROBE mBendsBulge PASS
+PROBE nBendsKeepsStart PASS
+PROBE oBendsKeepsEnd PASS
+PROBE pSmoothDense PASS
+PROBE qSmoothKeepsStart PASS
+PROBE rSmoothKeepsEnd PASS
+PROBE sSpecPreset PASS
+PROBE tSpecAnchor PASS
+PROBE uSpecPoints PASS
+PROBE vSpecRandomPickAlwaysValid PASS
+PROBE wAnchorSameShape PASS
+PROBE xAnchorTranslates PASS
+PROBE x2VectorPointsAccepted PASS
+PROBE yAnchorEdgeX PASS
+PROBE zWindowCanvas PASS
+PROBE aaWindowRouteLoaded PASS
+PROBE abWindowNoStaleSelection PASS
+PROBE ab2CanvasAddPoint PASS
+PROBE ab3CanvasSelectsNew PASS
+PROBE ab4CanvasDeletePoint PASS
+PROBE ab5CanvasSmooth PASS
+PROBE acWindowSerializesPoints PASS
+PROBE caOldDataOneRecord PASS
+PROBE cbOldDataRoutesLoaded PASS
+PROBE ccAddRecord PASS
+PROBE cdAddRecordSelectsNew PASS
+PROBE ceRecordNameNumbered PASS
+PROBE cfNewRecordDefaultRoute PASS
+PROBE cgRecordInheritsView PASS
+PROBE chSwitchRecord PASS
+PROBE ciSwitchLoadsRoutes PASS
+PROBE cjSwitchLoadsView PASS
+PROBE ckRemoveRecordFloor PASS
+PROBE clApplyPayloadShape PASS
+PROBE cmApplyRecordFields PASS
+PROBE adPanelBuilds PASS
+PROBE aePanelHasPathButton PASS
+PROBE ae2PathButtonHiddenByDefault PASS
+PROBE afPanelTitleMarker PASS
+PROBE baBtVocabHasLandAndPath PASS
+PROBE bcPlainActionNoPathButton PASS
+PROBE bdPathActionShowsButton PASS
+PROBE bePathActionProps PASS
+PROBE bgPathActionRecognized PASS
+PROBE bhStructureNodeNotPath PASS
+PROBE aqStructuredControlsExist PASS
+PROBE arActionVocabHasPath PASS
+PROBE atActionChangedToPath PASS
+PROBE auActionPathShowsButton PASS
+PROBE avParamsFollowAction PASS
+PROBE awCanvasTitleFollowsType PASS
+PROBE aw2CanvasSummaryFollowsAction PASS
+PROBE axRoutesWritten PASS
+PROBE ax2RecordsWritten PASS
+ERROR: Window 0 spawned at invalid position: (50, -30).
+   at: popup (scene/main/window.cpp:2045)
+   GDScript backtrace (most recent call first):
+       [0] OpenFor (res://Addons/AiGraph/PathPresetWindow.gd:77)
+       [1] OpenPathEditorFor (res://Addons/AiGraph/AiGraphPanel.gd:4764)
+       [2] OnBtActionChanged (res://Addons/AiGraph/AiGraphPanel.gd:4663)
+       [3] CheckStructuredEditing (res://tests/PathEditorProbe.gd:398)
+       [4] _ready (res://tests/PathEditorProbe.gd:38)
+PROBE ayViewKeptOnReselect PASS
+PROBE azSameActionKeepsParams PASS
+PROBE ba2TypePickerHasCondition PASS
+PROBE bb2TypeToCondition PASS
+PROBE bc2TypeSwitchResetsProps PASS
+PROBE bd2ConditionHidesPathButton PASS
+PROBE be2WhenPickerVisibleOnCondition PASS
+PROBE bf2ValueHiddenForAlways PASS
+PROBE bg2WhenDefaultValue PASS
+PROBE bh2ValueEditable PASS
+PROBE bi2WhenValueWritten PASS
+PROBE bj2CanvasSummaryFollows PASS
+PROBE akFlowLoadsBt PASS
+PROBE alFlowHasCruiseNode PASS
+PROBE amCruiseIsPathAction PASS
+PROBE anFlowButtonVisibleOnPath PASS
+PROBE aoFlowWindowCreated PASS
+PROBE apFlowWindowHasRoute PASS
+PROBE aqFlowRoutesWritten PASS
+PROBE aq2FlowRecordsWritten PASS
+PROBE aq3ToplevelMatchesActiveRecord PASS
+PROBE arFlowExportHasTree PASS
+PROBE asFlowExportContainsPathNode PASS
+PROBE atFlowExportRoutes PASS
+RESULT: 90 passed, 0 failed

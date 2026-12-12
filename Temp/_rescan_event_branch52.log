@@ -1,0 +1,31 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+---- 五分支全图校验输出 ----
+  PASS 五分支校验零问题（实际 0 条：）
+  PASS save_file 导出成功（编辑器保存同一条路）
+  PASS 导出文件存在 dialogues/npc_branch_test.json
+  PASS 导出 JSON 为 2 空格缩进
+  PASS 导出 JSON 为 LF 换行
+  PASS load_file 读回成功（编辑器打开同一条路）
+  PASS 读回 Tag 一致
+  PASS 读回 StartNodeId 一致
+  PASS 读回 2 个对话节点（n1 主对话 + n2 分支对话）
+  PASS 读回 5 个多选项（实际 5）
+  PASS 选项1 走对话分支 n2
+  PASS 选项2 挂奖励触发 t1
+  PASS 选项3 挂传送触发 t2
+  PASS 选项4 挂战斗触发 t3
+  PASS 选项5 挂任务触发 t4
+  PASS 奖励分支读回：金币100 + 灵气10
+  PASS 传送分支读回：(10,12)
+  PASS 战斗分支读回：敌人 1（白泽）等级 2
+  PASS 任务分支读回：类型 quest，任务编号 1
+  PASS 读回后再校验零问题（）
+  PASS 任务编号留空时校验报「缺少任务编号」（实际：任务触发 t4 缺少任务编号）
+  PASS 去掉任务分支后四分支校验零问题（）
+
+EXPORT: E:/GodotProject/WebGameGD/XunHuanGD/Assets/Config/data/dialogues/npc_branch_test.json
+
+RESULT: 22 passed, 0 failed

@@ -1,0 +1,4 @@
+Icons in this folder are from Game Icons (https://game-icons.net), fetched through the Iconify API.
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+Authors: the Game Icons contributors listed on each icon page at game-icons.net.
+Modifications: color and size were changed when downloading the SVG.

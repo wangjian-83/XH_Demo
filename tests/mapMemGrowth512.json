@@ -1,0 +1,91 @@
+{
+	"explored": 262144,
+	"full_fog_measured_mb": 18.6974296569824,
+	"full_tree_est_mb": 50.9400604934692,
+	"per_explored_cell_bytes": 81.0959509263357,
+	"per_tree_kb": 1.791544921875,
+	"results": [
+		{
+			"explored": 485,
+			"label": "A_loaded",
+			"nodes": 1436,
+			"pool_idle": 128,
+			"rss_mb": 397.4140625,
+			"specs_cells": 2139,
+			"static_mb": 191.097138404846,
+			"tex_mb": 73.8341016769409,
+			"tree_done": 0
+		},
+		{
+			"explored": 5137,
+			"label": "B_r40",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 400.46484375,
+			"specs_cells": 2171,
+			"static_mb": 195.801686286926,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 32
+		},
+		{
+			"explored": 20385,
+			"label": "C_r80",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 401.734375,
+			"specs_cells": 2171,
+			"static_mb": 197.155175209045,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 32
+		},
+		{
+			"explored": 20385,
+			"label": "C2_tree2000",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 404.58203125,
+			"specs_cells": 4169,
+			"static_mb": 200.610745429993,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 2032
+		},
+		{
+			"explored": 20385,
+			"label": "C3_tree4000",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 408.4765625,
+			"specs_cells": 6162,
+			"static_mb": 204.10985660553,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 4032
+		},
+		{
+			"explored": 262144,
+			"label": "D_fullfog",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 468.984375,
+			"specs_cells": 6162,
+			"static_mb": 222.807286262512,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 4032
+		},
+		{
+			"explored": 262144,
+			"label": "E_idle15s",
+			"nodes": 2219,
+			"pool_idle": 149,
+			"rss_mb": 469.03125,
+			"specs_cells": 6162,
+			"static_mb": 222.809559822083,
+			"tex_mb": 73.9174337387085,
+			"tree_done": 4032
+		}
+	],
+	"seed": 0,
+	"size": 512,
+	"specs_cells": 6162,
+	"tree_cells_total": 29116,
+	"tree_done": 4032
+}

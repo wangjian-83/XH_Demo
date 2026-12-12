@@ -1,0 +1,547 @@
+{
+	"clock": {
+		"dayMinutes": 4.0,
+		"nightMinutes": 2.0
+	},
+	"contentMode": "partial",
+	"dig": {
+		"宝藏": {
+			"count": 2,
+			"mode": "density"
+		},
+		"遗珍": {
+			"count": 3,
+			"mode": "density"
+		}
+	},
+	"enemyExpEnabled": true,
+	"fixedMonsters": [
+		{
+			"countMax": 1,
+			"countMin": 1,
+			"enemyId": "无面剑主",
+			"levelMax": 8,
+			"levelMin": 7,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 2,
+			"countMin": 1,
+			"enemyId": "妖姬",
+			"levelMax": 7,
+			"levelMin": 6,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 2,
+			"countMin": 1,
+			"enemyId": "妖蛮",
+			"levelMax": 6,
+			"levelMin": 5,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 2,
+			"countMin": 1,
+			"enemyId": "麒麟",
+			"levelMax": 4,
+			"levelMin": 3,
+			"respawnDays": 5
+		}
+	],
+	"groups": [
+		{
+			"battleCountMax": 4,
+			"battleCountMin": 2,
+			"elements": [
+				{
+					"enemy": "妖姬",
+					"engageMode": "passive",
+					"kind": "monster",
+					"level": 6,
+					"teamId": "敌方英雄测试队",
+					"teamKind": "elite",
+					"teamLeader": true,
+					"worldAi": "enemyHeroBt"
+				},
+				{
+					"enemy": "妖蛮",
+					"engageMode": "passive",
+					"kind": "monster",
+					"level": 5,
+					"teamId": "敌方英雄测试队",
+					"teamKind": "elite",
+					"worldAi": "enemyHeroBt"
+				},
+				{
+					"enemy": "无面剑主",
+					"engageMode": "passive",
+					"kind": "monster",
+					"level": 7,
+					"teamId": "敌方英雄测试队",
+					"teamKind": "elite",
+					"worldAi": "enemyHeroBt"
+				},
+				{
+					"enemy": "麒麟",
+					"engageMode": "passive",
+					"kind": "monster",
+					"level": 3,
+					"teamId": "敌方英雄测试队",
+					"teamKind": "elite",
+					"worldAi": "enemyHeroBt"
+				}
+			],
+			"eliteId": "敌方英雄测试队",
+			"fixed": true,
+			"id": "grp_enemy_hero_01",
+			"name": "敌方英雄测试队",
+			"x": 454.0,
+			"y": 503.0
+		},
+		{
+			"elements": [],
+			"id": "grp_63636",
+			"name": "新组"
+		},
+		{
+			"elements": [
+				{
+					"kind": "building",
+					"npc": "npcDaoren",
+					"sceneId": "res://Assets/Resources/Scene/Room/RoomDefault.tscn",
+					"variant": "watchtower"
+				},
+				{
+					"kind": "building",
+					"npc": "npcXingjiao",
+					"variant": "inn"
+				},
+				{
+					"kind": "building",
+					"npc": "npcHuxiaocui",
+					"variant": "cottage"
+				},
+				{
+					"kind": "building",
+					"variant": "paifang"
+				}
+			],
+			"fixed": true,
+			"id": "grp_test_npc",
+			"name": "测试：AI与事件",
+			"x": 115.0,
+			"y": 295.0
+		},
+		{
+			"elements": [
+				{
+					"kind": "building",
+					"variant": "cottage",
+					"x": 3.0,
+					"y": 3.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcAiWife",
+					"x": 5.0,
+					"y": 2.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcAiRogue",
+					"x": 7.0,
+					"y": 4.0
+				},
+				{
+					"kind": "building",
+					"variant": "lantern",
+					"x": 9.0,
+					"y": 5.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcAiVendor",
+					"x": 13.0,
+					"y": 9.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcMedicineMerchant"
+				},
+				{
+					"kind": "npc",
+					"npc": "npcHerbMaster"
+				},
+				{
+					"kind": "npc",
+					"npc": "npcScholar"
+				}
+			],
+			"fixed": true,
+			"id": "grp_ai_test3",
+			"name": "AI社交测试：泼皮/贤妻/商贩",
+			"x": 132.0,
+			"y": 295.0
+		}
+	],
+	"height": 1024,
+	"id": "map_731212",
+	"interactables": {
+		"buildings": [
+			{
+				"buildingId": "客栈",
+				"sceneId": "room_default",
+				"sceneMode": "fixed",
+				"scenes": [
+					{
+						"locked": false,
+						"mode": "fixed",
+						"sceneId": "room_default"
+					}
+				]
+			}
+		],
+		"chests": [],
+		"eventBoxes": [],
+		"resources": []
+	},
+	"mapLevelCap": 255,
+	"minePerZone": 1,
+	"mineSpacing": 4,
+	"monsterBase": 5,
+	"monsterBattleRounds": 0,
+	"monsterDensity": 1.4,
+	"monsterDynamicLevel": false,
+	"monsterDynamicSpread": 2,
+	"monsterLevelMax": 90,
+	"monsterLevelMin": 1,
+	"monsterRespawnDays": 5,
+	"monsterRoster": [
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "白泽",
+			"levelMax": 2,
+			"levelMin": 1,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "山魈",
+			"levelMax": 3,
+			"levelMin": 2,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "麒麟",
+			"levelMax": 4,
+			"levelMin": 3,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "妖蛮",
+			"levelMax": 6,
+			"levelMin": 5,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "妖姬",
+			"levelMax": 7,
+			"levelMin": 6,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 70,
+			"countMin": 50,
+			"enemyId": "无面剑主",
+			"levelMax": 8,
+			"levelMin": 7,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "白泽群",
+			"levelMax": 3,
+			"levelMin": 1,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "山魈伙",
+			"levelMax": 4,
+			"levelMin": 2,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "山野混队",
+			"levelMax": 4,
+			"levelMin": 2,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 80,
+			"enemyId": "废墟双煞",
+			"levelMax": 6,
+			"levelMin": 5,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 80,
+			"countMin": 60,
+			"enemyId": "剑主亲卫",
+			"levelMax": 8,
+			"levelMin": 7,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 80,
+			"enemyId": "妖姬法团",
+			"levelMax": 8,
+			"levelMin": 6,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 99,
+			"countMin": 99,
+			"enemyId": "巡山小队",
+			"levelMax": 4,
+			"levelMin": 2,
+			"respawnDays": 5
+		},
+		{
+			"countMax": 80,
+			"countMin": 60,
+			"enemyId": "山大王",
+			"levelMax": 7,
+			"levelMin": 5,
+			"respawnDays": 5
+		}
+	],
+	"name": "随机地图 731212",
+	"options": {
+		"forest": 0.18,
+		"minePerZone": 1,
+		"mineSpacing": 4,
+		"ridgeMergeGap": 2,
+		"rock": 0.07,
+		"sea": 0.01,
+		"showWeatherDebug": true,
+		"water": 0.11,
+		"zoneLandCells": 10000
+	},
+	"players": 1,
+	"seed": 731212,
+	"tuning": {
+		"heroSpeed": 500.0,
+		"revealRadius": 6,
+		"revealStep": 3,
+		"windSpeedLight": 1.5,
+		"windSpeedModerate": 3.0
+	},
+	"version": 1,
+	"width": 1024,
+	"worldEvents": {
+		"bird": {
+			"chase": "fleeFast",
+			"gapMax": 0.5,
+			"gapMin": 0.1,
+			"maxActive": 3,
+			"nightSpawn": false,
+			"rainSpawn": true,
+			"restMax": 60,
+			"restMin": 15,
+			"shapes": [
+				"straight",
+				"longArc",
+				"shortArc",
+				"sCurve",
+				"doubleBend",
+				"swoop",
+				"hop",
+				"loopSmall",
+				"loopBig",
+				"spiral"
+			],
+			"speed": 1.0,
+			"tracks": [
+				{
+					"curve": 1.0,
+					"mode": "curve",
+					"points": [
+						[
+							-0.146095722913742,
+							-0.0528967268764973
+						],
+						[
+							0.0338476039469242,
+							0.13602015376091
+						],
+						[
+							0.42490553855896,
+							0.0528967268764973
+						],
+						[
+							0.899559199810028,
+							0.34508815407753
+						],
+						[
+							1.16168141365051,
+							0.231738030910492
+						]
+					]
+				},
+				{
+					"curve": 0.5,
+					"mode": "curve",
+					"points": [
+						[
+							-0.114924438297749,
+							0.994962215423584
+						],
+						[
+							0.264798492193222,
+							0.806045353412628
+						],
+						[
+							0.685610830783844,
+							0.94962215423584
+						],
+						[
+							1.12200880050659,
+							0.904282093048096
+						]
+					]
+				},
+				{
+					"curve": 1.0,
+					"mode": "curve",
+					"points": [
+						[
+							-0.0936712920665741,
+							0.193954661488533
+						],
+						[
+							0.247795969247818,
+							0.204030230641365
+						],
+						[
+							0.628935754299164,
+							0.763224184513092
+						],
+						[
+							1.05399870872498,
+							1.00251889228821
+						]
+					]
+				},
+				{
+					"curve": 1.0,
+					"mode": "curve",
+					"points": [
+						[
+							-0.0979219228029251,
+							0.91183876991272
+						],
+						[
+							0.616183876991272,
+							0.909319877624512
+						],
+						[
+							0.960484862327576,
+							0.48110830783844
+						],
+						[
+							0.72528338432312,
+							0.075566753745079
+						],
+						[
+							0.287468522787094,
+							0.236775815486908
+						],
+						[
+							0.0593513809144497,
+							-0.133501261472702
+						]
+					]
+				}
+			],
+			"waveMax": 3,
+			"waveMin": 1
+		},
+		"disaster": {
+			"pool": [
+				"quake",
+				"volcano",
+				"typhoon"
+			],
+			"timeline": []
+		},
+		"fog": {
+			"densityMax": 0.8,
+			"densityMin": 0.5
+		},
+		"gameEvents": [],
+		"mode": "random",
+		"rain": {
+			"heavyRain": {
+				"lightning": true,
+				"thunder": true
+			},
+			"lightRain": {
+				"lightning": true,
+				"thunder": true
+			},
+			"moderateRain": {
+				"lightning": true,
+				"thunder": true
+			}
+		},
+		"randomParams": {
+			"disaster": {
+				"quake": {},
+				"typhoon": {}
+			},
+			"disasterPool": [
+				"quake",
+				"typhoon"
+			],
+			"thunder": {
+				"chance": 0.07
+			},
+			"weather": {
+				"cloud": {},
+				"fog": {},
+				"heavyRain": {},
+				"lightRain": {},
+				"lightWind": {},
+				"moderateRain": {},
+				"moderateWind": {}
+			},
+			"weatherPool": [
+				"lightRain",
+				"moderateRain",
+				"heavyRain",
+				"lightWind",
+				"moderateWind",
+				"cloud",
+				"fog"
+			]
+		},
+		"seed": 142111,
+		"weatherSets": []
+	}
+}

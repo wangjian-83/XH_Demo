@@ -1,0 +1,1828 @@
+{
+  "version": 1,
+  "desc": "AI 行为图编辑器参数表：面板按这里生成中文可视控件，不在面板脚本里写死字段。运行时口径仍是英文键（check/action/props），中文只做显示层。",
+  "nodeTypes": {
+    "behaviorTree": [
+      {
+        "id": "sequence",
+        "label": "顺序",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。"
+      },
+      {
+        "id": "selector",
+        "label": "选择",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "选择：从左到右挨个试，第一个成功的就采用；全都失败才算失败。用来表达“优先做 A，不行就做 B”。"
+      },
+      {
+        "id": "prioritySelector",
+        "label": "优先级选择",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "优先级选择：和选择一样，但子节点按「优先级」数字从大到小排，数字相同才看连线顺序。"
+      },
+      {
+        "id": "condition",
+        "label": "条件",
+        "group": "叶子",
+        "desc": "条件：判断一个条件是否成立，不产生动作。通常放在顺序的开头当闸门。"
+      },
+      {
+        "id": "action",
+        "label": "动作",
+        "group": "叶子",
+        "desc": "动作：让执行器做一件事（走、追、打、坐…）。AI 层只出意图，具体怎么执行由对应执行器负责。"
+      },
+      {
+        "id": "inverter",
+        "label": "取反",
+        "group": "装饰器",
+        "canParent": true,
+        "desc": "取反：把子节点的成败反过来。常用来写“没有…的时候”。"
+      },
+      {
+        "id": "repeat",
+        "label": "重复",
+        "group": "装饰器",
+        "canParent": true,
+        "desc": "重复：把子节点连续执行指定次数，全部成功才算成功。"
+      },
+      {
+        "id": "subtree",
+        "label": "子树",
+        "group": "复用",
+        "desc": "子树：引用另一张行为树，共用同一块黑板和上下文。用来复用一整段逻辑。"
+      },
+      {
+        "id": "parallel",
+        "label": "并行",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "并行：所有子节点同一拍都跑，条件可并行判定，动作只取第一个；任一失败则整条失败。"
+      },
+      {
+        "id": "randomSelector",
+        "label": "随机选择",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "随机选择：每次进入时按随机数挑一个分支来跑，同一阶段内结果固定，不会每拍乱跳。"
+      },
+      {
+        "id": "cooldown",
+        "label": "冷却",
+        "group": "装饰器",
+        "canParent": true,
+        "desc": "冷却：用黑板记一个时间戳，冷却时间内整支失败；成功执行后刷新时间戳。"
+      },
+      {
+        "id": "forceSuccess",
+        "label": "强制成功",
+        "group": "装饰器",
+        "canParent": true,
+        "desc": "强制成功：不管子节点成败，都当成功。用来表达“这里没命中也是正常情况”。"
+      },
+      {
+        "id": "forceFail",
+        "label": "强制失败",
+        "group": "装饰器",
+        "canParent": true,
+        "desc": "强制失败：执行子节点，但结果一律算失败。"
+      }
+    ]
+  },
+  "nodeGroupOrder": [
+    "基础逻辑",
+    "装饰器",
+    "复用",
+    "叶子"
+  ],
+  "nodeFields": {
+    "repeat": [
+      {
+        "key": "times",
+        "label": "重复次数",
+        "type": "int",
+        "default": 1,
+        "min": 1,
+        "max": 50
+      }
+    ],
+    "cooldown": [
+      {
+        "key": "seconds",
+        "label": "冷却时长",
+        "type": "float",
+        "default": 5,
+        "min": 0,
+        "max": 3600,
+        "step": 0.5,
+        "suffix": "秒"
+      }
+    ],
+    "subtree": [
+      {
+        "key": "tree",
+        "label": "引用图",
+        "type": "tree",
+        "default": ""
+      },
+      {
+        "key": "stateName",
+        "label": "对外状态名（留空 = 用引用的叶子名）",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "btPriorityField": {
+    "key": "priority",
+    "label": "优先级（数字大的先执行）",
+    "type": "int",
+    "default": 0,
+    "min": -999,
+    "max": 999
+  },
+  "checks": [
+    {
+      "id": "gt",
+      "label": "大于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值 大于 比较值 时成立。左值可以是黑板变量、状态时长、敌人数、回合数、血量比例等。"
+    },
+    {
+      "id": "gte",
+      "label": "大于等于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值 ≥ 比较值。"
+    },
+    {
+      "id": "lt",
+      "label": "小于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值 小于 比较值。"
+    },
+    {
+      "id": "lte",
+      "label": "小于等于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值 ≤ 比较值。"
+    },
+    {
+      "id": "eq",
+      "label": "等于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值等于比较值；两边都是数字按数字比，否则按文本比（状态名、文本变量走这条）。"
+    },
+    {
+      "id": "neq",
+      "label": "不等于",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值不等于比较值。"
+    },
+    {
+      "id": "exists",
+      "label": "存在",
+      "operator": true,
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "左值在上下文里存在（黑板有这个键、身上有这个状态、这个技能可用）。没有比较值。"
+    },
+    {
+      "id": "always",
+      "label": "总是",
+      "fields": [],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "恒成立。常用来兜底：放在选择器最后一条，前面都不满足时走这里。"
+    }
+  ],
+  "actions": [
+    {
+      "id": "cast",
+      "label": "施法",
+      "fields": [
+        {
+          "key": "skillId",
+          "label": "指定技能（留空 = 按标签挑）",
+          "type": "skill",
+          "default": "",
+          "auto": false
+        },
+        {
+          "key": "tag",
+          "label": "按技能标签挑",
+          "type": "skillTag",
+          "default": "attack",
+          "options": [
+            {
+              "value": "",
+              "label": "不按标签"
+            },
+            {
+              "value": "attack",
+              "label": "攻击"
+            },
+            {
+              "value": "heal",
+              "label": "治疗"
+            },
+            {
+              "value": "flame",
+              "label": "火"
+            },
+            {
+              "value": "ice",
+              "label": "冰"
+            },
+            {
+              "value": "thunder",
+              "label": "雷"
+            },
+            {
+              "value": "water",
+              "label": "水"
+            },
+            {
+              "value": "dark",
+              "label": "暗"
+            }
+          ]
+        },
+        {
+          "key": "target",
+          "label": "目标选择",
+          "type": "enum",
+          "default": "",
+          "options": [
+            {
+              "value": "",
+              "label": "自动（治疗最伤 / 攻击最低血）"
+            },
+            {
+              "value": "self",
+              "label": "自己"
+            },
+            {
+              "value": "randomEnemy",
+              "label": "随机敌人"
+            },
+            {
+              "value": "randomAlly",
+              "label": "随机友方"
+            }
+          ]
+        }
+      ],
+      "units": [
+        "battle"
+      ],
+      "desc": "放一个技能。可以指定技能 ID，也可以只给标签让 AI 从会的技能里按权重挑；目标留空则自动挑（治疗选最伤的、攻击选血最少的）。棋战专用。"
+    },
+    {
+      "id": "wait",
+      "label": "等待",
+      "fields": [],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "原地待机一拍。世界侧执行器会站住不动；棋战里没有技能就等于不出手。"
+    },
+    {
+      "id": "skip",
+      "label": "跳过",
+      "fields": [],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "跳过，什么也不做（和等待等价，用于占位）。"
+    },
+    {
+      "id": "pass",
+      "label": "通过",
+      "fields": [],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "通过，不做动作（和等待等价）。"
+    },
+    {
+      "id": "none",
+      "label": "无动作",
+      "fields": [],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "无动作（和等待等价）。"
+    },
+    {
+      "id": "cruise",
+      "label": "巡航",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            150,
+            230
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        },
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "range",
+          "default": [
+            8,
+            14
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "巡航：从当前位置算一条随机弧形航段飞过去，飞完再算下一条。飞鸟专用。"
+    },
+    {
+      "id": "circle",
+      "label": "盘旋",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            90,
+            130
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "盘旋：在当前区域绕圈（椭圆盘绕或收拢螺旋）。飞鸟专用。"
+    },
+    {
+      "id": "land",
+      "label": "降落",
+      "fields": [
+        {
+          "key": "kinds",
+          "label": "可落种类",
+          "type": "landKinds",
+          "default": [
+            "tree",
+            "rock",
+            "mountain",
+            "ground"
+          ],
+          "options": [
+            {
+              "value": "tree",
+              "label": "树"
+            },
+            {
+              "value": "rock",
+              "label": "岩石"
+            },
+            {
+              "value": "mountain",
+              "label": "山"
+            },
+            {
+              "value": "ground",
+              "label": "地面"
+            }
+          ]
+        },
+        {
+          "key": "maxDist",
+          "label": "搜索距离",
+          "type": "int",
+          "default": 12,
+          "min": 1,
+          "max": 60,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "降落：朝最近的可落点下降，落到点上后自动进入已栖息状态。飞鸟专用。"
+    },
+    {
+      "id": "perch",
+      "label": "栖息",
+      "fields": [
+        {
+          "key": "duration",
+          "label": "栖息时长",
+          "type": "range",
+          "default": [
+            4,
+            12
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "栖息：停在落点上歇一段随机时长；在天上被要求栖息时会先降落。飞鸟专用。"
+    },
+    {
+      "id": "takeoff",
+      "label": "起飞",
+      "fields": [
+        {
+          "key": "alt",
+          "label": "爬升高度",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "起飞：从落点爬升回巡航高度，之后通常接回巡航。飞鸟专用。"
+    },
+    {
+      "id": "flee",
+      "label": "逃跑",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "range",
+          "default": [
+            420,
+            600
+          ],
+          "min": 0,
+          "max": 4000,
+          "step": 10,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "duration",
+          "label": "时长",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "from",
+          "label": "逃跑参照",
+          "type": "enum",
+          "default": "threat",
+          "options": [
+            {
+              "value": "threat",
+              "label": "威胁者"
+            }
+          ]
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "逃跑：背向威胁或雨区高速飞离一段时长，不触发战斗。"
+    },
+    {
+      "id": "wander",
+      "label": "闲逛",
+      "fields": [
+        {
+          "key": "radius",
+          "label": "半径",
+          "type": "int",
+          "default": 3,
+          "min": 1,
+          "max": 60,
+          "suffix": "格"
+        },
+        {
+          "key": "anchor",
+          "label": "闲逛中心",
+          "type": "enum",
+          "default": "home",
+          "options": [
+            {
+              "value": "home",
+              "label": "出生格"
+            },
+            {
+              "value": "current",
+              "label": "当前位置"
+            }
+          ]
+        },
+        {
+          "key": "pause",
+          "label": "每步停留",
+          "type": "range",
+          "default": [
+            1.2,
+            3.2
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.1,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "闲逛：在给定半径内挑一个能站的格子走过去，到了歇一会儿再挑下一格。中心可以是出生格或当前位置。"
+    },
+    {
+      "id": "chase",
+      "label": "追踪",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "repath",
+          "label": "重算间隔",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 60,
+          "step": 0.05,
+          "suffix": "秒"
+        },
+        {
+          "key": "stop",
+          "label": "贴身距离",
+          "type": "float",
+          "default": 1.6,
+          "min": 0,
+          "max": 60,
+          "step": 0.1,
+          "suffix": "格"
+        },
+        {
+          "key": "leash",
+          "label": "缰绳距离",
+          "type": "float",
+          "default": 14,
+          "min": 0,
+          "max": 999,
+          "step": 1,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "追踪：朝主角贴身一圈里最近的可站格走。离出生格超过缰绳距离就不再往外追。"
+    },
+    {
+      "id": "engage",
+      "label": "顶上去开战",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "交战：贴上主角（八方相邻）时发一次遭遇战请求；没贴上之前按追踪走。"
+    },
+    {
+      "id": "home",
+      "label": "回家",
+      "fields": [
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 110,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "回家：走回出生格。到了之后一般由阶段推进切回闲逛。"
+    },
+    {
+      "id": "goto",
+      "label": "走到指定点",
+      "fields": [
+        {
+          "key": "point",
+          "label": "目标点（格）",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "arrive",
+          "label": "到达半径",
+          "type": "float",
+          "default": 1,
+          "min": 0,
+          "max": 60,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 110,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "走到指定格点，到给定半径内就算到达。"
+    },
+    {
+      "id": "follow",
+      "label": "跟随",
+      "fields": [
+        {
+          "key": "stop",
+          "label": "贴身距离",
+          "type": "float",
+          "default": 2,
+          "min": 0,
+          "max": 60,
+          "step": 0.1,
+          "suffix": "格"
+        },
+        {
+          "key": "repath",
+          "label": "重算间隔",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 60,
+          "step": 0.05,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 130,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "跟随主角，保持给定距离，不触发战斗。"
+    },
+    {
+      "id": "set",
+      "label": "写变量",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bbKey",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "写入值",
+          "type": "bbValue",
+          "default": 0
+        }
+      ],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "写黑板：把某个变量直接设成给定值。不产生动作，同一拍继续往后跑（先备参数再干活）。"
+    },
+    {
+      "id": "add",
+      "label": "累加变量",
+      "fields": [
+        {
+          "key": "key",
+          "label": "黑板变量",
+          "type": "bbKey",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "累加量",
+          "type": "float",
+          "default": 1,
+          "step": 1
+        }
+      ],
+      "units": [
+        "daily",
+        "battle"
+      ],
+      "desc": "累加黑板：把某个数值变量加上给定值。不产生动作，同一拍继续往后跑。"
+    },
+    {
+      "id": "patrolRoute",
+      "label": "多点巡逻",
+      "fields": [
+        {
+          "key": "points",
+          "label": "巡逻点列（格）",
+          "type": "points",
+          "default": []
+        },
+        {
+          "key": "wait",
+          "label": "每点停留",
+          "type": "range",
+          "default": [
+            1,
+            3
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.1,
+          "suffix": "秒"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "多点巡逻：按配置的点位循环走，点与点之间可以停留。"
+    },
+    {
+      "id": "guardPoint",
+      "label": "驻点",
+      "fields": [
+        {
+          "key": "point",
+          "label": "驻守点（格）",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "alert",
+          "label": "警戒半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "驻点：走到指定点站住，并在警戒半径内转向。"
+    },
+    {
+      "id": "face",
+      "label": "转向",
+      "fields": [
+        {
+          "key": "target",
+          "label": "朝向",
+          "type": "enum",
+          "default": "actor",
+          "options": [
+            {
+              "value": "actor",
+              "label": "主角"
+            },
+            {
+              "value": "point",
+              "label": "指定点"
+            }
+          ]
+        },
+        {
+          "key": "point",
+          "label": "指定点（朝向选「指定点」时生效）",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "转向：朝向主角或指定格点，不移动。"
+    },
+    {
+      "id": "sit",
+      "label": "坐下",
+      "fields": [
+        {
+          "key": "point",
+          "label": "坐下位置",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "duration",
+          "label": "坐多久",
+          "type": "range",
+          "default": [
+            3,
+            8
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "坐下：走到点位后坐下持续一段时间（表现层目前是头顶「坐」字占位）。"
+    },
+    {
+      "id": "sleep",
+      "label": "睡觉",
+      "fields": [
+        {
+          "key": "point",
+          "label": "睡觉位置",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "duration",
+          "label": "睡多久",
+          "type": "range",
+          "default": [
+            30,
+            60
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 1,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "睡觉：走到点位后睡一段时间（头顶「Zzz」+ 贴图调暗占位）。"
+    },
+    {
+      "id": "work",
+      "label": "工作",
+      "fields": [
+        {
+          "key": "point",
+          "label": "工作位置",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "duration",
+          "label": "工作多久",
+          "type": "range",
+          "default": [
+            4,
+            10
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "工作：走到点位后工作一段时间（头顶「工」字占位）。"
+    },
+    {
+      "id": "eat",
+      "label": "吃饭",
+      "fields": [
+        {
+          "key": "point",
+          "label": "吃饭位置",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "duration",
+          "label": "吃多久",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "吃饭：走到点位后吃一段时间（头顶「食」字占位）。"
+    },
+    {
+      "id": "useObject",
+      "label": "使用物件",
+      "fields": [
+        {
+          "key": "point",
+          "label": "物件位置",
+          "type": "point",
+          "xKey": "x",
+          "yKey": "y",
+          "optional": true,
+          "defaultX": 0,
+          "defaultY": 0
+        },
+        {
+          "key": "duration",
+          "label": "使用时长",
+          "type": "range",
+          "default": [
+            3,
+            6
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "使用物件：走到点位后使用一端时间（头顶「用」字占位）。"
+    },
+    {
+      "id": "say",
+      "label": "说一句",
+      "fields": [
+        {
+          "key": "line",
+          "label": "台词",
+          "type": "speechLine",
+          "default": ""
+        },
+        {
+          "key": "target",
+          "label": "说给谁（留空 = 回应当前事件来源 / 独白）",
+          "type": "npc",
+          "default": ""
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "说一句：按台词 ID 从台词池取文本、语气和时长，显示头顶泡泡并进聊天框。回应时目标留空 = 当前事件来源；主动开口时选一个目标；没有目标就是独白。AI 层只存 ID，不存文本。"
+    },
+    {
+      "id": "talk",
+      "label": "交谈",
+      "fields": [
+        {
+          "key": "dist",
+          "label": "触发距离",
+          "type": "float",
+          "default": 2,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "交谈：主角靠近到给定距离时发出搭话请求；地面怪只转向。"
+    },
+    {
+      "id": "provoke",
+      "label": "挑衅",
+      "fields": [
+        {
+          "key": "target",
+          "label": "目标 NPC（留空 = 黑板目标 / 最近）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 4,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "focus",
+          "label": "互相站住",
+          "type": "float",
+          "default": 4.5,
+          "min": 0.5,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "event",
+          "label": "目标收到的情绪事件",
+          "type": "event",
+          "default": "insult"
+        },
+        {
+          "key": "selfEvent",
+          "label": "自己收到的情绪事件",
+          "type": "event",
+          "default": "taunt"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "挑衅：走到目标 NPC 面前挑逗，目标收到 insult 事件（涨怒），自己收到 taunt。目标留空则在搜索半径内找最近的。"
+    },
+    {
+      "id": "soothe",
+      "label": "安抚",
+      "fields": [
+        {
+          "key": "target",
+          "label": "目标 NPC（留空 = 黑板目标 / 最近发怒者）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 7,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 4,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "focus",
+          "label": "互相站住",
+          "type": "float",
+          "default": 4.5,
+          "min": 0.5,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "event",
+          "label": "目标收到的情绪事件",
+          "type": "event",
+          "default": "soothe"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "安抚：走到正在发怒的 NPC 身边劝解，目标收到 soothe 事件（降怒降惧）。"
+    },
+    {
+      "id": "vandalize",
+      "label": "搞破坏",
+      "fields": [
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 5,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "最短持续",
+          "type": "float",
+          "default": 3,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "witness",
+          "label": "目击半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "event",
+          "label": "目击者情绪事件",
+          "type": "event",
+          "default": "attacked"
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "搞破坏：走到最近的可破坏物旁砸它，范围内目击的 NPC 收到 attacked 事件。"
+    },
+    {
+      "id": "hide",
+      "label": "躲藏",
+      "fields": [],
+      "units": [
+        "daily"
+      ],
+      "desc": "躲藏：走回出生格并把自己藏起来（贴图和脚下黄环一起隐藏），离开这个阶段自动显形。"
+    },
+    {
+      "id": "defend",
+      "label": "防御",
+      "fields": [],
+      "units": [
+        "battle"
+      ],
+      "desc": "防御：本回合第一次受伤减半。棋战专用。"
+    },
+    {
+      "id": "retreat",
+      "label": "撤退",
+      "fields": [],
+      "units": [
+        "battle"
+      ],
+      "desc": "撤退：往远离最近敌人的方向移动到最远的可达格。棋战专用。"
+    },
+    {
+      "id": "useItem",
+      "label": "使用道具",
+      "fields": [
+        {
+          "key": "item",
+          "label": "道具",
+          "type": "item",
+          "default": "",
+          "emptyLabel": "（自动挑）"
+        }
+      ],
+      "units": [
+        "battle"
+      ],
+      "desc": "使用道具：可以指定道具，也可以不指定由 AI 按道具池顺序自动挑。棋战专用。"
+    },
+    {
+      "id": "path",
+      "label": "轨迹（画飞行路线）",
+      "fields": [
+        {
+          "key": "to",
+          "label": "终点（留空 = 随机航段）",
+          "type": "text",
+          "default": "randomLeg"
+        },
+        {
+          "key": "pick",
+          "label": "多条路线怎么选",
+          "type": "enum",
+          "default": "random",
+          "options": [
+            {
+              "value": "random",
+              "label": "随机一条"
+            }
+          ]
+        },
+        {
+          "key": "shape",
+          "label": "形状（鸟用）",
+          "type": "enum",
+          "default": "any",
+          "auto": false,
+          "options": [
+            {
+              "value": "any",
+              "label": "任意"
+            },
+            {
+              "value": "circle",
+              "label": "盘旋"
+            },
+            {
+              "value": "straight",
+              "label": "直线"
+            },
+            {
+              "value": "longArc",
+              "label": "长弧"
+            },
+            {
+              "value": "shortArc",
+              "label": "短弧"
+            },
+            {
+              "value": "sCurve",
+              "label": "S 弯"
+            },
+            {
+              "value": "doubleBend",
+              "label": "双折"
+            },
+            {
+              "value": "swoop",
+              "label": "俯冲"
+            },
+            {
+              "value": "hop",
+              "label": "跳跃"
+            },
+            {
+              "value": "orbit",
+              "label": "环绕"
+            },
+            {
+              "value": "spiral",
+              "label": "螺旋"
+            },
+            {
+              "value": "turnBack",
+              "label": "折返"
+            }
+          ]
+        },
+        {
+          "key": "length",
+          "label": "航段长度（鸟用）",
+          "type": "range",
+          "default": [
+            260,
+            900
+          ],
+          "min": 0,
+          "max": 5000,
+          "step": 10,
+          "auto": false
+        },
+        {
+          "key": "speed",
+          "label": "速度（鸟用）",
+          "type": "range",
+          "default": [
+            150,
+            230
+          ],
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "auto": false,
+          "suffix": "像素/秒"
+        },
+        {
+          "key": "alt",
+          "label": "高度（鸟用）",
+          "type": "range",
+          "default": [
+            120,
+            190
+          ],
+          "min": 0,
+          "max": 2000,
+          "step": 5,
+          "auto": false
+        },
+        {
+          "key": "duration",
+          "label": "时长（鸟用）",
+          "type": "range",
+          "default": [
+            8,
+            14
+          ],
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "auto": false,
+          "suffix": "秒"
+        },
+        {
+          "key": "smooth",
+          "label": "平滑（鸟用）",
+          "type": "float",
+          "default": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "auto": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "轨迹：按画好的路线或形状飞一条完整航段。点侧栏「轨迹编辑面板」可以手画路线。飞鸟专用。"
+    }
+  ],
+  "knownKeyNames": {
+    "target.npc": "社交目标"
+  },
+  "emotionNames": {
+    "angry": "愤怒",
+    "moved": "感动",
+    "fear": "恐惧",
+    "happy": "快乐"
+  },
+  "bbValueSources": {
+    "target.npc": "npc"
+  },
+  "emotionEvents": {
+    "reunion": "重逢",
+    "insult": "被挑逗",
+    "gift": "收礼",
+    "attacked": "目击打砸",
+    "taunt": "挑衅上头",
+    "soothe": "被安抚",
+    "talk": "交谈"
+  },
+  "bbTypes": [
+    {
+      "id": "number",
+      "label": "数值"
+    },
+    {
+      "id": "string",
+      "label": "文本"
+    },
+    {
+      "id": "bool",
+      "label": "开关"
+    }
+  ],
+  "systemKeys": [
+    {
+      "key": "emotion.*",
+      "label": "情绪值（情绪层每拍写入，行为图只读）"
+    },
+    {
+      "key": "target.npc",
+      "label": "社交目标（写变量写入；挑衅 / 安抚的目标留空时从这里取）"
+    },
+    {
+      "key": "cd.*",
+      "label": "冷却标记（冷却节点自己写）"
+    }
+  ],
+  "unitTypes": [
+    {
+      "id": "daily",
+      "label": "日常"
+    },
+    {
+      "id": "battle",
+      "label": "战斗"
+    }
+  ],
+  "commonActionFields": {
+    "daily": [
+      {
+        "key": "hold",
+        "label": "最短持续",
+        "type": "float",
+        "default": 0,
+        "min": 0,
+        "max": 3600,
+        "step": 0.5,
+        "suffix": "秒",
+        "auto": false
+      },
+      {
+        "key": "stateName",
+        "label": "对外状态名（留空 = 用节点名）",
+        "type": "text",
+        "default": "",
+        "auto": false
+      }
+    ],
+    "battle": [
+      {
+        "key": "stateName",
+        "label": "对外状态名（留空 = 用节点名）",
+        "type": "text",
+        "default": "",
+        "auto": false
+      }
+    ]
+  },
+  "leftValues": [
+    {
+      "id": "bb",
+      "label": "黑板变量",
+      "type": "text",
+      "needsKey": "bbKey",
+      "units": [
+        "daily",
+        "battle"
+      ]
+    },
+    {
+      "id": "stateTime",
+      "label": "当前状态时长（秒）",
+      "type": "number",
+      "units": [
+        "daily",
+        "battle"
+      ]
+    },
+    {
+      "id": "enemyCount",
+      "label": "敌人数",
+      "type": "number",
+      "units": [
+        "daily",
+        "battle"
+      ]
+    },
+    {
+      "id": "round",
+      "label": "回合数",
+      "type": "number",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "hpRatio",
+      "label": "自己血量比例（0~1）",
+      "type": "number",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "allyMinHp",
+      "label": "队友最低血量比例（0~1）",
+      "type": "number",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "mpRatio",
+      "label": "自己法力比例（0~1）",
+      "type": "number",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "statusCount",
+      "label": "自己状态条数",
+      "type": "number",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "gold",
+      "label": "金币",
+      "type": "number",
+      "units": [
+        "daily"
+      ]
+    },
+    {
+      "id": "hour",
+      "label": "当前小时（0~24）",
+      "type": "number",
+      "units": [
+        "daily"
+      ]
+    },
+    {
+      "id": "item",
+      "label": "物品数量",
+      "type": "number",
+      "needsKey": "item",
+      "units": [
+        "daily",
+        "battle"
+      ]
+    },
+    {
+      "id": "quest",
+      "label": "任务状态值",
+      "type": "number",
+      "needsKey": "quest",
+      "units": [
+        "daily",
+        "battle"
+      ]
+    },
+    {
+      "id": "status",
+      "label": "自身有状态",
+      "type": "bool",
+      "needsKey": "status",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "targetStatus",
+      "label": "目标有状态",
+      "type": "bool",
+      "needsKey": "status",
+      "units": [
+        "battle"
+      ]
+    },
+    {
+      "id": "skill",
+      "label": "技能可用",
+      "type": "bool",
+      "needsKey": "skill",
+      "units": [
+        "battle"
+      ]
+    }
+  ]
+}

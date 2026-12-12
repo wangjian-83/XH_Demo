@@ -1,0 +1,137 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+BENCH begin mode=cascade godot=4.5.2-stable (official)
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 1477105913
+BENCH map seed=1477105913 objects=1651 tiles=256x512
+BENCH floor frames=300 wall_avg_us=18504.6 wall_max_us=508254 proc_avg_us=297399.3
+BENCH b key=full i=0 proc_us=619.0
+BENCH b key=full i=1 proc_us=714.4
+BENCH b key=full i=2 proc_us=848.0
+BENCH b key=full i=3 proc_us=744.1
+BENCH b key=full i=4 proc_us=520.0
+BENCH b key=full i=5 proc_us=498.4
+BENCH b key=full i=6 proc_us=402.0
+BENCH b key=full i=7 proc_us=412.8
+BENCH b key=full i=8 proc_us=532.0
+BENCH b key=full i=9 proc_us=532.0
+BENCH b key=full i=10 proc_us=1406.2
+BENCH b key=full i=11 proc_us=1421.0
+BENCH b key=full i=12 proc_us=1066.8
+BENCH b key=full i=13 proc_us=1020.0
+BENCH b key=full i=14 proc_us=736.3
+BENCH b key=full i=15 proc_us=650.0
+BENCH b key=full i=16 proc_us=591.2
+BENCH round key=full frames=1011 wall_s=8.01 fps=126 proc_us=749.3 proc_max_us=1421.0 wall_us=7917.1 wall_max_us=16328 p50_bucket=650.0 p95_bucket=1421.0 worst_bucket=1421.0 best_bucket=402.0
+BENCH detach key=bird ok
+BENCH b key=bird i=0 proc_us=360.0
+BENCH b key=bird i=1 proc_us=401.2
+BENCH b key=bird i=2 proc_us=550.0
+BENCH b key=bird i=3 proc_us=550.0
+BENCH b key=bird i=4 proc_us=625.2
+BENCH b key=bird i=5 proc_us=644.0
+BENCH b key=bird i=6 proc_us=480.3
+BENCH b key=bird i=7 proc_us=217.0
+BENCH b key=bird i=8 proc_us=217.0
+BENCH b key=bird i=9 proc_us=248.9
+BENCH b key=bird i=10 proc_us=250.0
+BENCH b key=bird i=11 proc_us=299.5
+BENCH b key=bird i=12 proc_us=340.0
+BENCH b key=bird i=13 proc_us=375.1
+BENCH b key=bird i=14 proc_us=603.0
+BENCH b key=bird i=15 proc_us=603.0
+BENCH b key=bird i=16 proc_us=474.0
+BENCH b key=bird i=17 proc_us=423.0
+BENCH b key=bird i=18 proc_us=456.3
+BENCH b key=bird i=19 proc_us=534.0
+BENCH round key=bird frames=1160 wall_s=8.00 fps=145 proc_us=429.1 proc_max_us=644.0 wall_us=6897.9 wall_max_us=7355 p50_bucket=456.3 p95_bucket=644.0 worst_bucket=644.0 best_bucket=217.0
+BENCH detach key=fish ok
+BENCH b key=fish i=0 proc_us=448.0
+BENCH b key=fish i=1 proc_us=406.5
+BENCH b key=fish i=2 proc_us=282.0
+BENCH b key=fish i=3 proc_us=282.0
+BENCH b key=fish i=4 proc_us=521.2
+BENCH b key=fish i=5 proc_us=569.0
+BENCH b key=fish i=6 proc_us=1901.9
+BENCH b key=fish i=7 proc_us=3768.0
+BENCH b key=fish i=8 proc_us=3768.0
+BENCH b key=fish i=9 proc_us=422.0
+BENCH b key=fish i=10 proc_us=422.0
+BENCH b key=fish i=11 proc_us=562.0
+BENCH b key=fish i=12 proc_us=662.0
+BENCH b key=fish i=13 proc_us=608.0
+BENCH b key=fish i=14 proc_us=338.0
+BENCH b key=fish i=15 proc_us=338.0
+BENCH b key=fish i=16 proc_us=375.5
+BENCH b key=fish i=17 proc_us=388.0
+BENCH b key=fish i=18 proc_us=453.7
+BENCH b key=fish i=19 proc_us=585.0
+BENCH round key=fish frames=1160 wall_s=8.00 fps=145 proc_us=864.3 proc_max_us=3768.0 wall_us=6897.9 wall_max_us=7302 p50_bucket=453.7 p95_bucket=3768.0 worst_bucket=3768.0 best_bucket=282.0
+BENCH detach key=object_stream ok
+BENCH b key=object_stream i=0 proc_us=361.0
+BENCH b key=object_stream i=1 proc_us=428.0
+BENCH b key=object_stream i=2 proc_us=562.0
+BENCH b key=object_stream i=3 proc_us=562.0
+BENCH b key=object_stream i=4 proc_us=245.8
+BENCH b key=object_stream i=5 proc_us=217.0
+BENCH b key=object_stream i=6 proc_us=227.0
+BENCH b key=object_stream i=7 proc_us=237.0
+BENCH b key=object_stream i=8 proc_us=237.3
+BENCH b key=object_stream i=9 proc_us=241.0
+BENCH b key=object_stream i=10 proc_us=241.0
+BENCH b key=object_stream i=11 proc_us=228.3
+BENCH b key=object_stream i=12 proc_us=222.0
+BENCH b key=object_stream i=13 proc_us=251.3
+BENCH b key=object_stream i=14 proc_us=339.0
+BENCH b key=object_stream i=15 proc_us=339.0
+BENCH b key=object_stream i=16 proc_us=274.0
+BENCH b key=object_stream i=17 proc_us=261.0
+BENCH b key=object_stream i=18 proc_us=345.2
+BENCH b key=object_stream i=19 proc_us=463.0
+BENCH round key=object_stream frames=1160 wall_s=8.00 fps=145 proc_us=309.0 proc_max_us=562.0 wall_us=6898.1 wall_max_us=7481 p50_bucket=261.0 p95_bucket=562.0 worst_bucket=562.0 best_bucket=217.0
+BENCH detach key=weather ok
+BENCH b key=weather i=0 proc_us=491.0
+BENCH b key=weather i=1 proc_us=385.0
+BENCH b key=weather i=2 proc_us=202.0
+BENCH b key=weather i=3 proc_us=202.0
+BENCH b key=weather i=4 proc_us=348.3
+BENCH b key=weather i=5 proc_us=356.0
+BENCH b key=weather i=6 proc_us=424.3
+BENCH b key=weather i=7 proc_us=484.0
+BENCH b key=weather i=8 proc_us=471.3
+BENCH b key=weather i=9 proc_us=375.0
+BENCH b key=weather i=10 proc_us=375.0
+BENCH b key=weather i=11 proc_us=297.3
+BENCH b key=weather i=12 proc_us=264.0
+BENCH b key=weather i=13 proc_us=264.3
+BENCH b key=weather i=14 proc_us=265.0
+BENCH b key=weather i=15 proc_us=265.0
+BENCH b key=weather i=16 proc_us=233.8
+BENCH b key=weather i=17 proc_us=229.0
+BENCH b key=weather i=18 proc_us=220.9
+BENCH b key=weather i=19 proc_us=211.0
+BENCH round key=weather frames=1160 wall_s=8.00 fps=145 proc_us=321.9 proc_max_us=491.0 wall_us=6897.9 wall_max_us=7253 p50_bucket=297.3 p95_bucket=491.0 worst_bucket=491.0 best_bucket=202.0
+BENCH detach key=world_events ok
+BENCH b key=world_events i=0 proc_us=496.0
+BENCH b key=world_events i=1 proc_us=406.7
+BENCH b key=world_events i=2 proc_us=263.0
+BENCH b key=world_events i=3 proc_us=263.0
+BENCH b key=world_events i=4 proc_us=424.4
+BENCH b key=world_events i=5 proc_us=430.0
+BENCH b key=world_events i=6 proc_us=379.0
+BENCH b key=world_events i=7 proc_us=340.0
+BENCH b key=world_events i=8 proc_us=322.4
+BENCH b key=world_events i=9 proc_us=223.0
+BENCH b key=world_events i=10 proc_us=223.0
+BENCH b key=world_events i=11 proc_us=254.5
+BENCH b key=world_events i=12 proc_us=266.0
+BENCH b key=world_events i=13 proc_us=470.9
+BENCH b key=world_events i=14 proc_us=913.0
+BENCH b key=world_events i=15 proc_us=913.0
+BENCH b key=world_events i=16 proc_us=370.3
+BENCH b key=world_events i=17 proc_us=310.0
+BENCH b key=world_events i=18 proc_us=296.9
+BENCH b key=world_events i=19 proc_us=283.0
+BENCH round key=world_events frames=1160 wall_s=8.00 fps=145 proc_us=396.2 proc_max_us=913.0 wall_us=6897.6 wall_max_us=7277 p50_bucket=340.0 p95_bucket=913.0 worst_bucket=913.0 best_bucket=223.0
+BENCH done mode=cascade

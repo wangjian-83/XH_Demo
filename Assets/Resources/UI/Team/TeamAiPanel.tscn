@@ -1,0 +1,189 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://Assets/Scripts/UI/TeamAIPanel.gd" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="FrameStyle"]
+bg_color = Color(0.08, 0.09, 0.12, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.4, 0.3, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TeamAIPanel" type="PanelContainer"]
+theme = ExtResource("1_theme")
+theme_override_styles/panel = SubResource("FrameStyle")
+script = ExtResource("2_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Box" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="PanelTitle" type="Label" parent="Margin/Box/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = "队伍行为"
+
+[node name="CloseButton" type="Button" parent="Margin/Box/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "关闭"
+
+[node name="Hint" type="Label" parent="Margin/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.52, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "行为在不被控制时生效"
+
+[node name="Row1" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "1"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row1"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row2" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "2"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row2"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row3" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "3"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row3"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row4" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row4"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "4"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row4"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row5" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row5"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "5"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row5"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row6" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row6"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "6"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row6"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="Row7" type="HBoxContainer" parent="Margin/Box"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Box/Row7"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "7"
+
+[node name="Mode" type="OptionButton" parent="Margin/Box/Row7"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+
+[node name="DragLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DragTop" type="Control" parent="DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+
+[node name="DragBottom" type="Control" parent="DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+
+[node name="DragLeft" type="Control" parent="DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 12.0
+grow_vertical = 2
+
+[node name="DragRight" type="Control" parent="DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+grow_vertical = 2

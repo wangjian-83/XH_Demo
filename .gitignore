@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Qoder local session files (not part of the game)
+.qoder-credits/
+
+# Scratch files
+.tmp_*
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini

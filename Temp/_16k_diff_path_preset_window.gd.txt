@@ -1,0 +1,1543 @@
+--- orig/path_preset_window.gd
++++ new/path_preset_window.gd
+@@ -24,3 +24,3 @@
+ ## 每条记录：{"name", "view": [w, h], "zoom", "margin", "pick", "routes"}。
+-signal applied(data: Dictionary)
++signal Applied(data: Dictionary)
+ 
+@@ -30,27 +30,27 @@
+ 
+-var _canvas: PathCanvas = null
+-var _route_picker: OptionButton = null
+-var _record_picker: OptionButton = null
+-var _view_w: SpinBox = null
+-var _view_h: SpinBox = null
+-var _zoom_box: SpinBox = null
+-var _margin_box: SpinBox = null
+-var _smooth_box: SpinBox = null
+-var _point_x: SpinBox = null
+-var _point_y: SpinBox = null
+-var _seg_kind: OptionButton = null
+-var _seg_bend: HSlider = null
+-var _seg_bend_label: Label = null
+-var _hint: Label = null
+-var _status: Label = null
+-var _routes: Array = []
+-var _pick := "random"
+-var _view_px := DEFAULT_VIEW
+-var _zoom := DEFAULT_ZOOM
+-var _margin := DEFAULT_MARGIN
+-var _current := 0
+-# 记录库：_routes/_view_px 等只是"当前记录"的 live 状态，进出都走 _store_record/_load_record。
+-var _records: Array = []
+-var _record := 0
+-var _syncing := false
++var canvas: PathCanvas = null
++var routePicker: OptionButton = null
++var recordPicker: OptionButton = null
++var viewW: SpinBox = null
++var viewH: SpinBox = null
++var zoomBox: SpinBox = null
++var marginBox: SpinBox = null
++var smoothBox: SpinBox = null
++var pointX: SpinBox = null
++var pointY: SpinBox = null
++var segKind: OptionButton = null
++var segBend: HSlider = null
++var segBendLabel: Label = null
++var hint: Label = null
++var status: Label = null
++var routes: Array = []
++var pick := "random"
++var viewPx := DEFAULT_VIEW
++var zoom := DEFAULT_ZOOM
++var margin := DEFAULT_MARGIN
++var current := 0
++# 记录库：routes/viewPx 等只是"当前记录"的 live 状态，进出都走 StoreRecord/LoadRecord。
++var records: Array = []
++var record := 0
++var syncing := false
+ 
+@@ -60,3 +60,3 @@
+ 	size = Vector2i(1180, 780)
+-	_build_ui()
++	BuildUi()
+ 	close_requested.connect(hide)
+@@ -67,7 +67,7 @@
+ ## 打开并载入节点属性里的记录；老数据（顶层 routes）合成一条记录，不丢东西。
+-func open_for(props: Dictionary) -> void:
+-	var action := _path_action(props)
+-	_records = _records_of(action)
+-	_record = clampi(int(action.get("record", 0)), 0, _records.size() - 1)
+-	_load_record()
++func OpenFor(props: Dictionary) -> void:
++	var _action := PathAction(props)
++	records = RecordsOf(_action)
++	record = clampi(int(_action.get("record", 0)), 0, records.size() - 1)
++	LoadRecord()
+ 	# 第一次弹出居中显示；已经在屏上（比如又点了一次按钮）就提到最前，别让用户以为没反应。
+@@ -81,12 +81,12 @@
+ ## Path（轨迹预设）节点和普通 State 都把 path 动作放在 actions[] 里，就从那里找。
+-func _path_action(props: Dictionary) -> Dictionary:
++func PathAction(props: Dictionary) -> Dictionary:
+ 	if str(props.get("action", "")).to_lower() == "path":
+ 		return props
+-	var actions: Variant = props.get("actions", [])
+-	if actions is Array:
+-		for entry in actions:
+-			if entry is Dictionary:
+-				var action: Dictionary = entry
+-				if str(action.get("action", "")).to_lower() == "path":
+-					return action
++	var _actions: Variant = props.get("actions", [])
++	if _actions is Array:
++		for _entry in _actions:
++			if _entry is Dictionary:
++				var _action: Dictionary = _entry
++				if str(_action.get("action", "")).to_lower() == "path":
++					return _action
+ 	return {}
+@@ -95,11 +95,11 @@
+ ## 节点动作里的记录列表，保证至少一条。老数据（没有 records）把顶层字段合成一条记录。
+-func _records_of(action: Dictionary) -> Array:
+-	var out: Array = []
+-	var raw: Variant = action.get("records", [])
+-	if raw is Array:
+-		for entry in raw:
+-			if entry is Dictionary:
+-				out.append(_normalize_record(entry))
+-	if out.is_empty():
+-		out.append(_normalize_record({
++func RecordsOf(action: Dictionary) -> Array:
++	var _out: Array = []
++	var _raw: Variant = action.get("records", [])
++	if _raw is Array:
++		for _entry in _raw:
++			if _entry is Dictionary:
++				_out.append(NormalizeRecord(_entry))
++	if _out.is_empty():
++		_out.append(NormalizeRecord({
+ 			"name": "记录 1",
+@@ -111,20 +111,328 @@
+ 		}))
+-	return out
+-
+-
+-func _normalize_record(raw: Dictionary) -> Dictionary:
+-	var view := _vec2_of(raw.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
+-	var zoom := maxf(float(raw.get("zoom", DEFAULT_ZOOM)), 0.05)
+-	var margin := clampf(float(raw.get("margin", DEFAULT_MARGIN)), 0.0, 20.0)
+-	var routes: Array = []
+-	var raw_routes: Variant = raw.get("routes", [])
+-	if raw_routes is Array:
+-		for raw_route in raw_routes:
+-			if raw_route is Dictionary:
+-				routes.append(_normalize_route(raw_route, view, zoom, margin))
+-	if routes.is_empty():
+-		routes.append(PATH_ROUTE.DefaultRoute(view, zoom, margin))
++	return _out
++
++
++func NormalizeRecord(raw: Dictionary) -> Dictionary:
++	var _view := Vec2Of(raw.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
++	var _zoom := maxf(float(raw.get("zoom", DEFAULT_ZOOM)), 0.05)
++	var _margin := clampf(float(raw.get("margin", DEFAULT_MARGIN)), 0.0, 20.0)
++	var _routes: Array = []
++	var _rawRoutes: Variant = raw.get("routes", [])
++	if _rawRoutes is Array:
++		for _rawRoute in _rawRoutes:
++			if _rawRoute is Dictionary:
++				_routes.append(NormalizeRoute(_rawRoute, _view, _zoom, _margin))
++	if _routes.is_empty():
++		_routes.append(PATH_ROUTE.DefaultRoute(_view, _zoom, _margin))
+ 	return {
+ 		"name": str(raw.get("name", "")),
+-		"view": view,
++		"view": _view,
++		"zoom": _zoom,
++		"margin": _margin,
++		"pick": "random",
++		"routes": _routes,
++	}
++
++
++func NormalizeRoute(raw: Dictionary, view: Vector2, zoom: float, margin: float) -> Dictionary:
++	var _points: Array = []
++	var _rawPoints: Variant = raw.get("points", [])
++	if _rawPoints is Array:
++		for _point in _rawPoints:
++			if _point is Array and (_point as Array).size() >= 2:
++				var _pair: Array = _point
++				_points.append([float(_pair[0]), float(_pair[1])])
++	if _points.size() < 2:
++		_points = PATH_ROUTE.DefaultRoute(view, zoom, margin)["points"]
++	var _bends: Array = []
++	var _rawBends: Variant = raw.get("bends", [])
++	if _rawBends is Array:
++		for _value in _rawBends:
++			_bends.append(clampf(float(_value), -1.0, 1.0))
++	while _bends.size() < _points.size() - 1:
++		_bends.append(0.0)
++	return {
++		"anchor": str(raw.get("anchor", "view")),
++		"smooth": clampf(float(raw.get("smooth", 0.0)), 0.0, 1.0),
++		"points": _points,
++		"bends": _bends,
++	}
++
++
++# ------------------------------------------------------------------ 界面
++
++func BuildUi() -> void:
++	var _margin := MarginContainer.new()
++	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	for _side in ["left", "right", "top", "bottom"]:
++		_margin.add_theme_constant_override("margin_" + _side, 8)
++	add_child(_margin)
++	var _root := VBoxContainer.new()
++	_margin.add_child(_root)
++
++	# 记录条：一条记录 = 一套完整预设（视野参数 + 若干条路径）。
++	# "增加"新建 N 条，下拉浏览以往创建的记录；删除受下限保护（至少留一条）。
++	var _recBar := HBoxContainer.new()
++	_root.add_child(_recBar)
++	_recBar.add_child(MakeLabel("记录"))
++	recordPicker = OptionButton.new()
++	recordPicker.custom_minimum_size = Vector2(190, 0)
++	recordPicker.item_selected.connect(OnRecordSelected)
++	_recBar.add_child(recordPicker)
++	var _addRecordBtn := MakeButton("增加", OnAddRecord)
++	_addRecordBtn.tooltip_text = "新建一条记录（沿用当前视野参数）。以往创建的记录都在下拉里，可随时切回。"
++	_recBar.add_child(_addRecordBtn)
++	_recBar.add_child(MakeButton("删除记录", OnRemoveRecord))
++	_recBar.add_child(VSeparator.new())
++	var _recHint := MakeLabel("一条记录 = 一套完整预设；路径在记录内部，运行时抽当前记录里的路径。")
++	_recHint.modulate = Color(0.62, 0.70, 0.80)
++	_recBar.add_child(_recHint)
++
++	var _bar := HBoxContainer.new()
++	_root.add_child(_bar)
++	_bar.add_child(MakeLabel("路径"))
++	routePicker = OptionButton.new()
++	routePicker.custom_minimum_size = Vector2(150, 0)
++	routePicker.item_selected.connect(OnRouteSelected)
++	_bar.add_child(routePicker)
++	_bar.add_child(MakeButton("新增路径", OnAddRoute))
++	_bar.add_child(MakeButton("删除路径", OnRemoveRoute))
++	_bar.add_child(VSeparator.new())
++
++	_bar.add_child(MakeLabel("视野宽"))
++	viewW = MakeSpin(320, 7680, 1, DEFAULT_VIEW.x)
++	_bar.add_child(viewW)
++	_bar.add_child(MakeLabel("高"))
++	viewH = MakeSpin(240, 4320, 1, DEFAULT_VIEW.y)
++	_bar.add_child(viewH)
++	_bar.add_child(MakeLabel("缩放"))
++	zoomBox = MakeSpin(0.1, 2.0, 0.05, DEFAULT_ZOOM)
++	_bar.add_child(zoomBox)
++	_bar.add_child(MakeLabel("外扩格"))
++	marginBox = MakeSpin(0.0, 20.0, 0.5, DEFAULT_MARGIN)
++	_bar.add_child(marginBox)
++	for _box in [viewW, viewH, zoomBox, marginBox]:
++		_box.value_changed.connect(OnViewChanged)
++
++	_bar.add_child(VSeparator.new())
++	_bar.add_child(MakeLabel("平滑"))
++	smoothBox = MakeSpin(0.0, 1.0, 0.05, 0.0)
++	smoothBox.value_changed.connect(OnSmoothChanged)
++	_bar.add_child(smoothBox)
++	_bar.add_child(MakeButton("平滑处理", OnSmoothPressed))
++
++	var _body := HBoxContainer.new()
++	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	_root.add_child(_body)
++
++	var _canvasScript := PathCanvas
++	canvas = _canvasScript.new()
++	canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
++	canvas.custom_minimum_size = Vector2(760, 520)
++	canvas.Changed.connect(OnCanvasChanged)
++	canvas.SelectionChanged.connect(RefreshSide)
++	_body.add_child(canvas)
++
++	var _side := VBoxContainer.new()
++	_side.custom_minimum_size = Vector2(230, 0)
++	_body.add_child(_side)
++	_side.add_child(MakeLabel("控制点"))
++	_side.add_child(MakeLabel("格 X（视野中心为 0）"))
++	pointX = MakeSpin(-200.0, 200.0, 0.05, 0.0)
++	pointX.value_changed.connect(OnPointMoved)
++	_side.add_child(pointX)
++	_side.add_child(MakeLabel("格 Y"))
++	pointY = MakeSpin(-200.0, 200.0, 0.05, 0.0)
++	pointY.value_changed.connect(OnPointMoved)
++	_side.add_child(pointY)
++	_side.add_child(MakeButton("删除该控制点", OnDeletePoint))
++
++	_side.add_child(HSeparator.new())
++	_side.add_child(MakeLabel("线段"))
++	segKind = OptionButton.new()
++	segKind.add_item("直线")
++	segKind.add_item("弧线")
++	segKind.item_selected.connect(OnSegKind)
++	_side.add_child(segKind)
++	segBendLabel = MakeLabel("弯曲量 0.00")
++	_side.add_child(segBendLabel)
++	segBend = HSlider.new()
++	segBend.min_value = -1.0
++	segBend.max_value = 1.0
++	segBend.step = 0.05
++	segBend.value_changed.connect(OnSegBend)
++	_side.add_child(segBend)
++
++	_side.add_child(HSeparator.new())
++	_side.add_child(MakeLabel("规则"))
++	_side.add_child(MakeLabel("多条路径时"))
++	var _pickBox := OptionButton.new()
++	_pickBox.add_item("随机抽一条")
++	_pickBox.disabled = true
++	_side.add_child(_pickBox)
++	hint = MakeLabel("右键空白处加控制点；左键点选控制点可拖动；Delete 删除。\n路径跟着视野走：镜头移动后仍在屏幕同一位置。")
++	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	_side.add_child(hint)
++
++	var _foot := HBoxContainer.new()
++	_root.add_child(_foot)
++	status = MakeLabel("")
++	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	status.modulate = Color(0.75, 0.85, 0.95)
++	_foot.add_child(status)
++	_foot.add_child(MakeButton("保存到节点", OnApply))
++	_foot.add_child(MakeButton("关闭", hide))
++
++
++func MakeLabel(text: String) -> Label:
++	var _label := Label.new()
++	_label.text = text
++	return _label
++
++
++func MakeButton(text: String, callback: Callable) -> Button:
++	var _button := Button.new()
++	_button.text = text
++	_button.pressed.connect(callback)
++	return _button
++
++
++func MakeSpin(minValue: float, maxValue: float, step: float, value: float) -> SpinBox:
++	var _box := SpinBox.new()
++	_box.min_value = minValue
++	_box.max_value = maxValue
++	_box.step = step
++	_box.value = value
++	_box.custom_minimum_size = Vector2(86, 0)
++	return _box
++
++
++# ------------------------------------------------------------------ 载入 / 同步
++
++func SyncControls() -> void:
++	syncing = true
++	SyncRecordPicker()
++	routePicker.clear()
++	for _i in range(routes.size()):
++		routePicker.add_item("路径 %d" % (_i + 1))
++	if routePicker.item_count > 0:
++		current = clampi(current, 0, routes.size() - 1)
++		routePicker.select(current)
++	viewW.value = viewPx.x
++	viewH.value = viewPx.y
++	zoomBox.value = zoom
++	marginBox.value = margin
++	syncing = false
++
++
++func CurrentRoute() -> Dictionary:
++	if routes.is_empty():
++		return {}
++	return routes[clampi(current, 0, routes.size() - 1)]
++
++
++func LoadCurrent() -> void:
++	var _route := CurrentRoute()
++	if _route.is_empty() or canvas == null:
++		return
++	canvas.LoadRoute(_route, viewPx, zoom)
++	syncing = true
++	smoothBox.value = float(_route.get("smooth", 0.0))
++	syncing = false
++	canvas.queue_redraw()
++	RefreshSide()
++
++
++func StoreFromCanvas() -> void:
++	var _route := CurrentRoute()
++	if _route.is_empty() or canvas == null:
++		return
++	# 画布内部用 Vector2，存盘必须是 [x, y]：JSON 化之后才能被运行时读懂。
++	var _points: Array = []
++	for _cellPos in canvas.points:
++		_points.append([_cellPos.x, _cellPos.y])
++	_route["points"] = _points
++	_route["bends"] = canvas.bends.duplicate(true)
++	_route["smooth"] = canvas.smooth
++	_route["anchor"] = "view"
++
++
++# ------------------------------------------------------------------ 记录
++
++## 顶部记录下拉 = 以往创建记录的浏览入口；文字带上路径数方便辨认是哪条。
++func SyncRecordPicker() -> void:
++	recordPicker.clear()
++	for _i in range(records.size()):
++		var _rec: Dictionary = records[_i]
++		var _count: int = (_rec.get("routes", []) as Array).size()
++		recordPicker.add_item("%s（%d 条路径）" % [str(_rec.get("name", "记录")), _count])
++	if recordPicker.item_count > 0:
++		recordPicker.select(clampi(record, 0, recordPicker.item_count - 1))
++
++
++## 把界面上的 live 状态（画布路线 + 视野参数）存回当前记录。
++func StoreRecord() -> void:
++	if records.is_empty():
++		return
++	StoreFromCanvas()
++	var _rec: Dictionary = records[clampi(record, 0, records.size() - 1)]
++	_rec["routes"] = routes.duplicate(true)
++	_rec["view"] = viewPx
++	_rec["zoom"] = zoom
++	_rec["margin"] = margin
++	_rec["pick"] = pick
++
++
++## 把当前记录读进 live 状态并刷新全部控件（路径下拉、视野参数、画布）。
++func LoadRecord() -> void:
++	if records.is_empty():
++		return
++	record = clampi(record, 0, records.size() - 1)
++	var _rec: Dictionary = records[record]
++	routes = (_rec.get("routes", []) as Array).duplicate(true)
++	if routes.is_empty():
++		routes.append(PATH_ROUTE.DefaultRoute(viewPx, zoom, margin))
++	viewPx = Vec2Of(_rec.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
++	zoom = maxf(float(_rec.get("zoom", DEFAULT_ZOOM)), 0.05)
++	margin = clampf(float(_rec.get("margin", DEFAULT_MARGIN)), 0.0, 20.0)
++	pick = "random"
++	SyncControls()
++	LoadCurrent()
++
++
++func OnRecordSelected(index: int) -> void:
++	if syncing:
++		return
++	StoreRecord()
++	record = index
++	LoadRecord()
++	SetStatus("已切到 %s。" % RecordName(record))
++
++
++func OnAddRecord() -> void:
++	StoreRecord()
++	records.append(BlankRecord())
++	record = records.size() - 1
++	LoadRecord()
++	SetStatus("已新建 %s（共 %d 条记录）。以往创建的记录都在下拉里，可随时切回。" % [
++		RecordName(record), records.size()])
++
++
++func OnRemoveRecord() -> void:
++	if records.size() <= 1:
++		SetStatus("至少要留一条记录。")
++		return
++	var _gone := RecordName(record)
++	records.remove_at(record)
++	record = clampi(record, 0, records.size() - 1)
++	LoadRecord()
++	SetStatus("已删除 %s，剩 %d 条记录。" % [_gone, records.size()])
++
++
++## 新记录：沿用当前视野参数，路线给一条默认的（视野外 N 格横穿）。
++func BlankRecord() -> Dictionary:
++	return {
++		"name": NextRecordName(),
++		"view": viewPx,
+ 		"zoom": zoom,
+@@ -132,3 +440,3 @@
+ 		"pick": "random",
+-		"routes": routes,
++		"routes": [PATH_ROUTE.DefaultRoute(viewPx, zoom, margin)],
+ 	}
+@@ -136,314 +444,6 @@
+ 
+-func _normalize_route(raw: Dictionary, view: Vector2, zoom: float, margin: float) -> Dictionary:
+-	var points: Array = []
+-	var raw_points: Variant = raw.get("points", [])
+-	if raw_points is Array:
+-		for point in raw_points:
+-			if point is Array and (point as Array).size() >= 2:
+-				var pair: Array = point
+-				points.append([float(pair[0]), float(pair[1])])
+-	if points.size() < 2:
+-		points = PATH_ROUTE.DefaultRoute(view, zoom, margin)["points"]
+-	var bends: Array = []
+-	var raw_bends: Variant = raw.get("bends", [])
+-	if raw_bends is Array:
+-		for value in raw_bends:
+-			bends.append(clampf(float(value), -1.0, 1.0))
+-	while bends.size() < points.size() - 1:
+-		bends.append(0.0)
+-	return {
+-		"anchor": str(raw.get("anchor", "view")),
+-		"smooth": clampf(float(raw.get("smooth", 0.0)), 0.0, 1.0),
+-		"points": points,
+-		"bends": bends,
+-	}
+-
+-
+-# ------------------------------------------------------------------ 界面
+-
+-func _build_ui() -> void:
+-	var margin := MarginContainer.new()
+-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+-	for side in ["left", "right", "top", "bottom"]:
+-		margin.add_theme_constant_override("margin_" + side, 8)
+-	add_child(margin)
+-	var root := VBoxContainer.new()
+-	margin.add_child(root)
+-
+-	# 记录条：一条记录 = 一套完整预设（视野参数 + 若干条路径）。
+-	# "增加"新建 N 条，下拉浏览以往创建的记录；删除受下限保护（至少留一条）。
+-	var rec_bar := HBoxContainer.new()
+-	root.add_child(rec_bar)
+-	rec_bar.add_child(_label("记录"))
+-	_record_picker = OptionButton.new()
+-	_record_picker.custom_minimum_size = Vector2(190, 0)
+-	_record_picker.item_selected.connect(_on_record_selected)
+-	rec_bar.add_child(_record_picker)
+-	var add_record_btn := _button("增加", _on_add_record)
+-	add_record_btn.tooltip_text = "新建一条记录（沿用当前视野参数）。以往创建的记录都在下拉里，可随时切回。"
+-	rec_bar.add_child(add_record_btn)
+-	rec_bar.add_child(_button("删除记录", _on_remove_record))
+-	rec_bar.add_child(VSeparator.new())
+-	var rec_hint := _label("一条记录 = 一套完整预设；路径在记录内部，运行时抽当前记录里的路径。")
+-	rec_hint.modulate = Color(0.62, 0.70, 0.80)
+-	rec_bar.add_child(rec_hint)
+-
+-	var bar := HBoxContainer.new()
+-	root.add_child(bar)
+-	bar.add_child(_label("路径"))
+-	_route_picker = OptionButton.new()
+-	_route_picker.custom_minimum_size = Vector2(150, 0)
+-	_route_picker.item_selected.connect(_on_route_selected)
+-	bar.add_child(_route_picker)
+-	bar.add_child(_button("新增路径", _on_add_route))
+-	bar.add_child(_button("删除路径", _on_remove_route))
+-	bar.add_child(VSeparator.new())
+-
+-	bar.add_child(_label("视野宽"))
+-	_view_w = _spin(320, 7680, 1, DEFAULT_VIEW.x)
+-	bar.add_child(_view_w)
+-	bar.add_child(_label("高"))
+-	_view_h = _spin(240, 4320, 1, DEFAULT_VIEW.y)
+-	bar.add_child(_view_h)
+-	bar.add_child(_label("缩放"))
+-	_zoom_box = _spin(0.1, 2.0, 0.05, DEFAULT_ZOOM)
+-	bar.add_child(_zoom_box)
+-	bar.add_child(_label("外扩格"))
+-	_margin_box = _spin(0.0, 20.0, 0.5, DEFAULT_MARGIN)
+-	bar.add_child(_margin_box)
+-	for box in [_view_w, _view_h, _zoom_box, _margin_box]:
+-		box.value_changed.connect(_on_view_changed)
+-
+-	bar.add_child(VSeparator.new())
+-	bar.add_child(_label("平滑"))
+-	_smooth_box = _spin(0.0, 1.0, 0.05, 0.0)
+-	_smooth_box.value_changed.connect(_on_smooth_changed)
+-	bar.add_child(_smooth_box)
+-	bar.add_child(_button("平滑处理", _on_smooth_pressed))
+-
+-	var body := HBoxContainer.new()
+-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+-	root.add_child(body)
+-
+-	var canvas_script := PathCanvas
+-	_canvas = canvas_script.new()
+-	_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	_canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
+-	_canvas.custom_minimum_size = Vector2(760, 520)
+-	_canvas.changed.connect(_on_canvas_changed)
+-	_canvas.selection_changed.connect(_refresh_side)
+-	body.add_child(_canvas)
+-
+-	var side := VBoxContainer.new()
+-	side.custom_minimum_size = Vector2(230, 0)
+-	body.add_child(side)
+-	side.add_child(_label("控制点"))
+-	side.add_child(_label("格 X（视野中心为 0）"))
+-	_point_x = _spin(-200.0, 200.0, 0.05, 0.0)
+-	_point_x.value_changed.connect(_on_point_moved)
+-	side.add_child(_point_x)
+-	side.add_child(_label("格 Y"))
+-	_point_y = _spin(-200.0, 200.0, 0.05, 0.0)
+-	_point_y.value_changed.connect(_on_point_moved)
+-	side.add_child(_point_y)
+-	side.add_child(_button("删除该控制点", _on_delete_point))
+-
+-	side.add_child(HSeparator.new())
+-	side.add_child(_label("线段"))
+-	_seg_kind = OptionButton.new()
+-	_seg_kind.add_item("直线")
+-	_seg_kind.add_item("弧线")
+-	_seg_kind.item_selected.connect(_on_seg_kind)
+-	side.add_child(_seg_kind)
+-	_seg_bend_label = _label("弯曲量 0.00")
+-	side.add_child(_seg_bend_label)
+-	_seg_bend = HSlider.new()
+-	_seg_bend.min_value = -1.0
+-	_seg_bend.max_value = 1.0
+-	_seg_bend.step = 0.05
+-	_seg_bend.value_changed.connect(_on_seg_bend)
+-	side.add_child(_seg_bend)
+-
+-	side.add_child(HSeparator.new())
+-	side.add_child(_label("规则"))
+-	side.add_child(_label("多条路径时"))
+-	var pick_box := OptionButton.new()
+-	pick_box.add_item("随机抽一条")
+-	pick_box.disabled = true
+-	side.add_child(pick_box)
+-	_hint = _label("右键空白处加控制点；左键点选控制点可拖动；Delete 删除。\n路径跟着视野走：镜头移动后仍在屏幕同一位置。")
+-	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+-	side.add_child(_hint)
+-
+-	var foot := HBoxContainer.new()
+-	root.add_child(foot)
+-	_status = _label("")
+-	_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+-	_status.modulate = Color(0.75, 0.85, 0.95)
+-	foot.add_child(_status)
+-	foot.add_child(_button("保存到节点", _on_apply))
+-	foot.add_child(_button("关闭", hide))
+-
+-
+-func _label(text: String) -> Label:
+-	var label := Label.new()
+-	label.text = text
+-	return label
+-
+-
+-func _button(text: String, callback: Callable) -> Button:
+-	var button := Button.new()
+-	button.text = text
+-	button.pressed.connect(callback)
+-	return button
+-
+-
+-func _spin(min_value: float, max_value: float, step: float, value: float) -> SpinBox:
+-	var box := SpinBox.new()
+-	box.min_value = min_value
+-	box.max_value = max_value
+-	box.step = step
+-	box.value = value
+-	box.custom_minimum_size = Vector2(86, 0)
+-	return box
+-
+-
+-# ------------------------------------------------------------------ 载入 / 同步
+-
+-func _sync_controls() -> void:
+-	_syncing = true
+-	_sync_record_picker()
+-	_route_picker.clear()
+-	for i in range(_routes.size()):
+-		_route_picker.add_item("路径 %d" % (i + 1))
+-	if _route_picker.item_count > 0:
+-		_current = clampi(_current, 0, _routes.size() - 1)
+-		_route_picker.select(_current)
+-	_view_w.value = _view_px.x
+-	_view_h.value = _view_px.y
+-	_zoom_box.value = _zoom
+-	_margin_box.value = _margin
+-	_syncing = false
+-
+-
+-func _current_route() -> Dictionary:
+-	if _routes.is_empty():
+-		return {}
+-	return _routes[clampi(_current, 0, _routes.size() - 1)]
+-
+-
+-func _load_current() -> void:
+-	var route := _current_route()
+-	if route.is_empty() or _canvas == null:
+-		return
+-	_canvas.load_route(route, _view_px, _zoom)
+-	_syncing = true
+-	_smooth_box.value = float(route.get("smooth", 0.0))
+-	_syncing = false
+-	_canvas.queue_redraw()
+-	_refresh_side()
+-
+-
+-func _store_from_canvas() -> void:
+-	var route := _current_route()
+-	if route.is_empty() or _canvas == null:
+-		return
+-	# 画布内部用 Vector2，存盘必须是 [x, y]：JSON 化之后才能被运行时读懂。
+-	var points: Array = []
+-	for cell_pos in _canvas.points:
+-		points.append([cell_pos.x, cell_pos.y])
+-	route["points"] = points
+-	route["bends"] = _canvas.bends.duplicate(true)
+-	route["smooth"] = _canvas.smooth
+-	route["anchor"] = "view"
+-
+-
+-# ------------------------------------------------------------------ 记录
+-
+-## 顶部记录下拉 = 以往创建记录的浏览入口；文字带上路径数方便辨认是哪条。
+-func _sync_record_picker() -> void:
+-	_record_picker.clear()
+-	for i in range(_records.size()):
+-		var rec: Dictionary = _records[i]
+-		var count: int = (rec.get("routes", []) as Array).size()
+-		_record_picker.add_item("%s（%d 条路径）" % [str(rec.get("name", "记录")), count])
+-	if _record_picker.item_count > 0:
+-		_record_picker.select(clampi(_record, 0, _record_picker.item_count - 1))
+-
+-
+-## 把界面上的 live 状态（画布路线 + 视野参数）存回当前记录。
+-func _store_record() -> void:
+-	if _records.is_empty():
+-		return
+-	_store_from_canvas()
+-	var rec: Dictionary = _records[clampi(_record, 0, _records.size() - 1)]
+-	rec["routes"] = _routes.duplicate(true)
+-	rec["view"] = _view_px
+-	rec["zoom"] = _zoom
+-	rec["margin"] = _margin
+-	rec["pick"] = _pick
+-
+-
+-## 把当前记录读进 live 状态并刷新全部控件（路径下拉、视野参数、画布）。
+-func _load_record() -> void:
+-	if _records.is_empty():
+-		return
+-	_record = clampi(_record, 0, _records.size() - 1)
+-	var rec: Dictionary = _records[_record]
+-	_routes = (rec.get("routes", []) as Array).duplicate(true)
+-	if _routes.is_empty():
+-		_routes.append(PATH_ROUTE.DefaultRoute(_view_px, _zoom, _margin))
+-	_view_px = _vec2_of(rec.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
+-	_zoom = maxf(float(rec.get("zoom", DEFAULT_ZOOM)), 0.05)
+-	_margin = clampf(float(rec.get("margin", DEFAULT_MARGIN)), 0.0, 20.0)
+-	_pick = "random"
+-	_sync_controls()
+-	_load_current()
+-
+-
+-func _on_record_selected(index: int) -> void:
+-	if _syncing:
+-		return
+-	_store_record()
+-	_record = index
+-	_load_record()
+-	_set_status("已切到 %s。" % _record_name(_record))
+-
+-
+-func _on_add_record() -> void:
+-	_store_record()
+-	_records.append(_blank_record())
+-	_record = _records.size() - 1
+-	_load_record()
+-	_set_status("已新建 %s（共 %d 条记录）。以往创建的记录都在下拉里，可随时切回。" % [
+-		_record_name(_record), _records.size()])
+-
+-
+-func _on_remove_record() -> void:
+-	if _records.size() <= 1:
+-		_set_status("至少要留一条记录。")
+-		return
+-	var gone := _record_name(_record)
+-	_records.remove_at(_record)
+-	_record = clampi(_record, 0, _records.size() - 1)
+-	_load_record()
+-	_set_status("已删除 %s，剩 %d 条记录。" % [gone, _records.size()])
+-
+-
+-## 新记录：沿用当前视野参数，路线给一条默认的（视野外 N 格横穿）。
+-func _blank_record() -> Dictionary:
+-	return {
+-		"name": _next_record_name(),
+-		"view": _view_px,
+-		"zoom": _zoom,
+-		"margin": _margin,
+-		"pick": "random",
+-		"routes": [PATH_ROUTE.DefaultRoute(_view_px, _zoom, _margin)],
+-	}
+-
+-
+-func _record_name(index: int) -> String:
+-	if index < 0 or index >= _records.size():
++func RecordName(index: int) -> String:
++	if index < 0 or index >= records.size():
+ 		return "记录"
+-	return str((_records[index] as Dictionary).get("name", "记录"))
++	return str((records[index] as Dictionary).get("name", "记录"))
+ 
+@@ -451,9 +451,9 @@
+ ## 记录名自动编号：扫现有名字取最大号 + 1，删除后新建也不重号。
+-func _next_record_name() -> String:
+-	var top := 0
+-	for rec in _records:
+-		var text := str((rec as Dictionary).get("name", ""))
+-		if text.begins_with("记录 "):
+-			top = maxi(top, int(text.trim_prefix("记录 ")))
+-	return "记录 %d" % (top + 1)
++func NextRecordName() -> String:
++	var _top := 0
++	for _rec in records:
++		var _text := str((_rec as Dictionary).get("name", ""))
++		if _text.begins_with("记录 "):
++			_top = maxi(_top, int(_text.trim_prefix("记录 ")))
++	return "记录 %d" % (_top + 1)
+ 
+@@ -462,43 +462,43 @@
+ 
+-func _on_route_selected(index: int) -> void:
+-	_store_from_canvas()
+-	_current = index
+-	_load_current()
+-
+-
+-func _on_add_route() -> void:
+-	_store_from_canvas()
+-	_routes.append(PATH_ROUTE.DefaultRoute(_view_px, _zoom, _margin))
+-	_current = _routes.size() - 1
+-	_sync_controls()
+-	_load_current()
+-
+-
+-func _on_remove_route() -> void:
+-	if _routes.size() <= 1:
+-		_set_status("至少要留一条路径。")
+-		return
+-	_routes.remove_at(clampi(_current, 0, _routes.size() - 1))
+-	_current = clampi(_current, 0, _routes.size() - 1)
+-	_sync_controls()
+-	_load_current()
+-
+-
+-func _on_view_changed(_value: float) -> void:
+-	if _syncing:
+-		return
+-	_view_px = Vector2(_view_w.value, _view_h.value)
+-	_zoom = float(_zoom_box.value)
+-	_margin = float(_margin_box.value)
+-	if _canvas != null:
+-		_canvas.view_px = _view_px
+-		_canvas.zoom = _zoom
+-		_canvas.queue_redraw()
+-
+-
+-func _on_smooth_changed(value: float) -> void:
+-	if _syncing or _canvas == null:
+-		return
+-	_canvas.smooth = value
+-	_canvas.queue_redraw()
++func OnRouteSelected(index: int) -> void:
++	StoreFromCanvas()
++	current = index
++	LoadCurrent()
++
++
++func OnAddRoute() -> void:
++	StoreFromCanvas()
++	routes.append(PATH_ROUTE.DefaultRoute(viewPx, zoom, margin))
++	current = routes.size() - 1
++	SyncControls()
++	LoadCurrent()
++
++
++func OnRemoveRoute() -> void:
++	if routes.size() <= 1:
++		SetStatus("至少要留一条路径。")
++		return
++	routes.remove_at(clampi(current, 0, routes.size() - 1))
++	current = clampi(current, 0, routes.size() - 1)
++	SyncControls()
++	LoadCurrent()
++
++
++func OnViewChanged(_value: float) -> void:
++	if syncing:
++		return
++	viewPx = Vector2(viewW.value, viewH.value)
++	zoom = float(zoomBox.value)
++	margin = float(marginBox.value)
++	if canvas != null:
++		canvas.viewPx = viewPx
++		canvas.zoom = zoom
++		canvas.queue_redraw()
++
++
++func OnSmoothChanged(value: float) -> void:
++	if syncing or canvas == null:
++		return
++	canvas.smooth = value
++	canvas.queue_redraw()
+ 
+@@ -507,131 +507,131 @@
+ ## 只改强度、不动控制点——再拉回 0 就回到原来的折线。
+-func _on_smooth_pressed() -> void:
+-	if _canvas == null:
+-		return
+-	_syncing = true
+-	_smooth_box.value = 0.8
+-	_syncing = false
+-	_canvas.smooth = 0.8
+-	_canvas.queue_redraw()
+-	_set_status("已平滑（拉平滑滑块到 0 可还原折线）。")
+-
+-
+-func _on_canvas_changed() -> void:
+-	_store_from_canvas()
+-	_refresh_side()
+-
+-
+-func _refresh_side() -> void:
+-	if _canvas == null:
+-		return
+-	_syncing = true
+-	var point_index: int = _canvas.selected_point
+-	var has_point := point_index >= 0 and point_index < _canvas.points.size()
+-	_point_x.editable = has_point
+-	_point_y.editable = has_point
+-	if has_point:
+-		var cell_pos: Vector2 = _canvas.points[point_index]
+-		_point_x.value = cell_pos.x
+-		_point_y.value = cell_pos.y
+-	var seg_index: int = _canvas.selected_seg
+-	var has_seg := seg_index >= 0 and seg_index < _canvas.bends.size()
+-	_seg_kind.disabled = not has_seg
+-	_seg_bend.editable = has_seg
+-	if has_seg:
+-		var bend := float(_canvas.bends[seg_index])
+-		_seg_kind.select(0 if absf(bend) < 0.001 else 1)
+-		_seg_bend.value = bend
+-		_seg_bend_label.text = "弯曲量 %.2f" % bend
++func OnSmoothPressed() -> void:
++	if canvas == null:
++		return
++	syncing = true
++	smoothBox.value = 0.8
++	syncing = false
++	canvas.smooth = 0.8
++	canvas.queue_redraw()
++	SetStatus("已平滑（拉平滑滑块到 0 可还原折线）。")
++
++
++func OnCanvasChanged() -> void:
++	StoreFromCanvas()
++	RefreshSide()
++
++
++func RefreshSide() -> void:
++	if canvas == null:
++		return
++	syncing = true
++	var _pointIndex: int = canvas.selectedPoint
++	var _hasPoint := _pointIndex >= 0 and _pointIndex < canvas.points.size()
++	pointX.editable = _hasPoint
++	pointY.editable = _hasPoint
++	if _hasPoint:
++		var _cellPos: Vector2 = canvas.points[_pointIndex]
++		pointX.value = _cellPos.x
++		pointY.value = _cellPos.y
++	var _segIndex: int = canvas.selectedSeg
++	var _hasSeg := _segIndex >= 0 and _segIndex < canvas.bends.size()
++	segKind.disabled = not _hasSeg
++	segBend.editable = _hasSeg
++	if _hasSeg:
++		var _bend := float(canvas.bends[_segIndex])
++		segKind.select(0 if absf(_bend) < 0.001 else 1)
++		segBend.value = _bend
++		segBendLabel.text = "弯曲量 %.2f" % _bend
+ 	else:
+-		_seg_bend_label.text = "弯曲量 —"
+-	_syncing = false
+-
+-
+-func _on_point_moved(_value: float) -> void:
+-	if _syncing or _canvas == null or _canvas.selected_point < 0:
+-		return
+-	if _canvas.selected_point >= _canvas.points.size():
+-		return
+-	_canvas.points[_canvas.selected_point] = Vector2(_point_x.value, _point_y.value)
+-	_canvas.queue_redraw()
+-	_store_from_canvas()
+-
+-
+-func _on_delete_point() -> void:
+-	if _canvas == null:
+-		return
+-	_canvas.delete_selected_point()
+-
+-
+-func _on_seg_kind(index: int) -> void:
+-	if _syncing or _canvas == null:
+-		return
+-	var seg_index: int = _canvas.selected_seg
+-	if seg_index < 0 or seg_index >= _canvas.bends.size():
+-		return
+-	_canvas.bends[seg_index] = 0.0 if index == 0 else (0.35 if float(_canvas.bends[seg_index]) == 0.0 else _canvas.bends[seg_index])
+-	_canvas.queue_redraw()
+-	_store_from_canvas()
+-	_refresh_side()
+-
+-
+-func _on_seg_bend(value: float) -> void:
+-	if _syncing or _canvas == null:
+-		return
+-	var seg_index: int = _canvas.selected_seg
+-	if seg_index < 0 or seg_index >= _canvas.bends.size():
+-		return
+-	_canvas.bends[seg_index] = value
+-	_seg_bend_label.text = "弯曲量 %.2f" % value
+-	_canvas.queue_redraw()
+-	_store_from_canvas()
+-
+-
+-func _on_apply() -> void:
+-	# 窗口没经过 open_for（理论上不会发生）也能兜底：live 状态合成一条记录再存。
++		segBendLabel.text = "弯曲量 —"
++	syncing = false
++
++
++func OnPointMoved(_value: float) -> void:
++	if syncing or canvas == null or canvas.selectedPoint < 0:
++		return
++	if canvas.selectedPoint >= canvas.points.size():
++		return
++	canvas.points[canvas.selectedPoint] = Vector2(pointX.value, pointY.value)
++	canvas.queue_redraw()
++	StoreFromCanvas()
++
++
++func OnDeletePoint() -> void:
++	if canvas == null:
++		return
++	canvas.DeleteSelectedPoint()
++
++
++func OnSegKind(index: int) -> void:
++	if syncing or canvas == null:
++		return
++	var _segIndex: int = canvas.selectedSeg
++	if _segIndex < 0 or _segIndex >= canvas.bends.size():
++		return
++	canvas.bends[_segIndex] = 0.0 if index == 0 else (0.35 if float(canvas.bends[_segIndex]) == 0.0 else canvas.bends[_segIndex])
++	canvas.queue_redraw()
++	StoreFromCanvas()
++	RefreshSide()
++
++
++func OnSegBend(value: float) -> void:
++	if syncing or canvas == null:
++		return
++	var _segIndex: int = canvas.selectedSeg
++	if _segIndex < 0 or _segIndex >= canvas.bends.size():
++		return
++	canvas.bends[_segIndex] = value
++	segBendLabel.text = "弯曲量 %.2f" % value
++	canvas.queue_redraw()
++	StoreFromCanvas()
++
++
++func OnApply() -> void:
++	# 窗口没经过 OpenFor（理论上不会发生）也能兜底：live 状态合成一条记录再存。
++	if records.is_empty():
++		var _blank := BlankRecord()
++		_blank["routes"] = []
++		records.append(_blank)
++	StoreRecord()
++	var _records: Array = []
++	for _rec in records:
++		var _entry: Dictionary = _rec
++		var _routes: Array = []
++		for _route in (_entry.get("routes", []) as Array):
++			_routes.append({
++				"anchor": str(_route.get("anchor", "view")),
++				"smooth": clampf(float(_route.get("smooth", 0.0)), 0.0, 1.0),
++				"points": (_route.get("points", []) as Array).duplicate(true),
++				"bends": (_route.get("bends", []) as Array).duplicate(true),
++			})
++		if _routes.is_empty():
++			continue
++		var _view := Vec2Of(_entry.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
++		_records.append({
++			"name": str(_entry.get("name", "")),
++			"view": [_view.x, _view.y],
++			"zoom": float(_entry.get("zoom", DEFAULT_ZOOM)),
++			"margin": float(_entry.get("margin", DEFAULT_MARGIN)),
++			"pick": str(_entry.get("pick", "random")),
++			"routes": _routes,
++		})
+ 	if _records.is_empty():
+-		var blank := _blank_record()
+-		blank["routes"] = []
+-		_records.append(blank)
+-	_store_record()
+-	var records: Array = []
+-	for rec in _records:
+-		var entry: Dictionary = rec
+-		var routes: Array = []
+-		for route in (entry.get("routes", []) as Array):
+-			routes.append({
+-				"anchor": str(route.get("anchor", "view")),
+-				"smooth": clampf(float(route.get("smooth", 0.0)), 0.0, 1.0),
+-				"points": (route.get("points", []) as Array).duplicate(true),
+-				"bends": (route.get("bends", []) as Array).duplicate(true),
+-			})
+-		if routes.is_empty():
+-			continue
+-		var view := _vec2_of(entry.get("view", DEFAULT_VIEW), DEFAULT_VIEW)
+-		records.append({
+-			"name": str(entry.get("name", "")),
+-			"view": [view.x, view.y],
+-			"zoom": float(entry.get("zoom", DEFAULT_ZOOM)),
+-			"margin": float(entry.get("margin", DEFAULT_MARGIN)),
+-			"pick": str(entry.get("pick", "random")),
+-			"routes": routes,
+-		})
+-	if records.is_empty():
+-		_set_status("没有可保存的记录。")
+-		return
+-	var active := clampi(_record, 0, records.size() - 1)
+-	applied.emit({"records": records, "active": active})
+-	_set_status("已写回节点：共 %d 条记录，当前生效第 %d 条（记得在面板上点“应用修改”或直接保存文件）。" % [
+-		records.size(), active + 1])
+-
+-
+-func _set_status(text: String) -> void:
+-	if _status != null:
+-		_status.text = text
+-
+-
+-func _vec2_of(value: Variant, fallback: Vector2) -> Vector2:
++		SetStatus("没有可保存的记录。")
++		return
++	var _active := clampi(record, 0, _records.size() - 1)
++	Applied.emit({"records": _records, "active": _active})
++	SetStatus("已写回节点：共 %d 条记录，当前生效第 %d 条（记得在面板上点“应用修改”或直接保存文件）。" % [
++		_records.size(), _active + 1])
++
++
++func SetStatus(text: String) -> void:
++	if status != null:
++		status.text = text
++
++
++func Vec2Of(value: Variant, fallback: Vector2) -> Vector2:
+ 	if value is Array and (value as Array).size() >= 2:
+-		var pair: Array = value
+-		return Vector2(float(pair[0]), float(pair[1]))
++		var _pair: Array = value
++		return Vector2(float(_pair[0]), float(_pair[1]))
+ 	if value is Vector2:
+@@ -647,4 +647,4 @@
+ 
+-	signal changed
+-	signal selection_changed
++	signal Changed
++	signal SelectionChanged
+ 
+@@ -653,8 +653,8 @@
+ 	var smooth := 0.0
+-	var view_px := Vector2(1920.0, 1080.0)
++	var viewPx := Vector2(1920.0, 1080.0)
+ 	var zoom := 0.5
+-	var selected_point := -1
+-	var selected_seg := -1
+-
+-	var _drag := -1
++	var selectedPoint := -1
++	var selectedSeg := -1
++
++	var drag := -1
+ 	const HIT_POINT := 10.0
+@@ -667,15 +667,15 @@
+ 
+-	func load_route(route: Dictionary, new_view: Vector2, new_zoom: float) -> void:
++	func LoadRoute(route: Dictionary, newView: Vector2, newZoom: float) -> void:
+ 		points = []
+-		var raw_points: Variant = route.get("points", [])
+-		if raw_points is Array:
+-			for point in raw_points:
+-				if point is Array and (point as Array).size() >= 2:
+-					var pair: Array = point
+-					points.append(Vector2(float(pair[0]), float(pair[1])))
++		var _rawPoints: Variant = route.get("points", [])
++		if _rawPoints is Array:
++			for _point in _rawPoints:
++				if _point is Array and (_point as Array).size() >= 2:
++					var _pair: Array = _point
++					points.append(Vector2(float(_pair[0]), float(_pair[1])))
+ 		bends = []
+-		var raw_bends: Variant = route.get("bends", [])
+-		if raw_bends is Array:
+-			for value in raw_bends:
+-				bends.append(clampf(float(value), -1.0, 1.0))
++		var _rawBends: Variant = route.get("bends", [])
++		if _rawBends is Array:
++			for _value in _rawBends:
++				bends.append(clampf(float(_value), -1.0, 1.0))
+ 		while bends.size() < maxi(points.size() - 1, 0):
+@@ -683,6 +683,6 @@
+ 		smooth = clampf(float(route.get("smooth", 0.0)), 0.0, 1.0)
+-		view_px = new_view
+-		zoom = new_zoom
+-		selected_point = -1
+-		selected_seg = -1
++		viewPx = newView
++		zoom = newZoom
++		selectedPoint = -1
++		selectedSeg = -1
+ 		queue_redraw()
+@@ -691,23 +691,23 @@
+ 
+-	func _view_world() -> Vector2:
+-		return view_px / maxf(zoom, 0.01)
++	func ViewWorld() -> Vector2:
++		return viewPx / maxf(zoom, 0.01)
+ 
+ 	## 世界像素 -> 画布：视野框占画布的 1/1.5，四周留出画 "外扩格" 的余地。
+-	func _scale() -> float:
+-		var world := _view_world()
+-		if world.x <= 1.0 or world.y <= 1.0:
++	func Scale() -> float:
++		var _world := ViewWorld()
++		if _world.x <= 1.0 or _world.y <= 1.0:
+ 			return 1.0
+-		return minf(size.x / (world.x * 1.5), size.y / (world.y * 1.5))
+-
+-	func _center() -> Vector2:
++		return minf(size.x / (_world.x * 1.5), size.y / (_world.y * 1.5))
++
++	func Center() -> Vector2:
+ 		return size * 0.5
+ 
+-	func world_to_canvas(world_pos: Vector2) -> Vector2:
+-		return _center() + world_pos * _scale()
+-
+-	func canvas_to_world(canvas_pos: Vector2) -> Vector2:
+-		var s := _scale()
+-		if s <= 0.0001:
++	func WorldToCanvas(worldPos: Vector2) -> Vector2:
++		return Center() + worldPos * Scale()
++
++	func CanvasToWorld(canvasPos: Vector2) -> Vector2:
++		var _s := Scale()
++		if _s <= 0.0001:
+ 			return Vector2.ZERO
+-		return (canvas_pos - _center()) / s
++		return (canvasPos - Center()) / _s
+ 
+@@ -717,34 +717,34 @@
+ 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.12, 0.15))
+-		_draw_grid()
+-		_draw_view_box()
+-		_draw_path()
+-		_draw_points()
++		DrawGrid()
++		DrawViewBox()
++		DrawPath()
++		DrawPoints()
+ 
+ 	## 等距格网：两组斜线。太密看不清，所以每 5 格一条亮的、每格一条极淡的。
+-	func _draw_grid() -> void:
+-		var a := Vector2(PATH_ROUTE.CELL.x, PATH_ROUTE.CELL.y)
+-		var b := Vector2(-PATH_ROUTE.CELL.x, PATH_ROUTE.CELL.y)
+-		var s := _scale()
+-		var span := 4000.0
+-		for i in range(-40, 41):
+-			var through := b * float(i)
+-			var color := Color(1, 1, 1, 0.12 if i % 5 == 0 else 0.04)
+-			draw_line(world_to_canvas(through - a * span), world_to_canvas(through + a * span), color, 1.0)
+-			through = a * float(i)
+-			draw_line(world_to_canvas(through - b * span), world_to_canvas(through + b * span), color, 1.0)
++	func DrawGrid() -> void:
++		var _a := Vector2(PATH_ROUTE.CELL.x, PATH_ROUTE.CELL.y)
++		var _b := Vector2(-PATH_ROUTE.CELL.x, PATH_ROUTE.CELL.y)
++		var _s := Scale()
++		var _span := 4000.0
++		for _i in range(-40, 41):
++			var _through := _b * float(_i)
++			var _color := Color(1, 1, 1, 0.12 if _i % 5 == 0 else 0.04)
++			draw_line(WorldToCanvas(_through - _a * _span), WorldToCanvas(_through + _a * _span), _color, 1.0)
++			_through = _a * float(_i)
++			draw_line(WorldToCanvas(_through - _b * _span), WorldToCanvas(_through + _b * _span), _color, 1.0)
+ 		# 视野中心
+-		draw_circle(world_to_canvas(Vector2.ZERO), 3.0, Color(0.9, 0.9, 0.9, 0.5))
+-
+-	func _draw_view_box() -> void:
+-		var half := _view_world() * 0.5
+-		var top_left := world_to_canvas(-half)
+-		var box := Rect2(top_left, _view_world() * _scale())
+-		draw_rect(box, Color(0.35, 0.65, 1.0, 0.10))
+-		draw_rect(box, Color(0.45, 0.75, 1.0, 0.85), false, 2.0)
+-		var font := ThemeDB.fallback_font
+-		var font_size := get_theme_default_font_size()
+-		draw_string(font, top_left + Vector2(8, 18), "视野 %d×%d" % [int(view_px.x), int(view_px.y)],
+-			HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0.75, 0.88, 1.0))
+-
+-	func _draw_path() -> void:
++		draw_circle(WorldToCanvas(Vector2.ZERO), 3.0, Color(0.9, 0.9, 0.9, 0.5))
++
++	func DrawViewBox() -> void:
++		var _half := ViewWorld() * 0.5
++		var _topLeft := WorldToCanvas(-_half)
++		var _box := Rect2(_topLeft, ViewWorld() * Scale())
++		draw_rect(_box, Color(0.35, 0.65, 1.0, 0.10))
++		draw_rect(_box, Color(0.45, 0.75, 1.0, 0.85), false, 2.0)
++		var _font := ThemeDB.fallback_font
++		var _fontSize := get_theme_default_font_size()
++		draw_string(_font, _topLeft + Vector2(8, 18), "视野 %d×%d" % [int(viewPx.x), int(viewPx.y)],
++			HORIZONTAL_ALIGNMENT_LEFT, -1, _fontSize, Color(0.75, 0.88, 1.0))
++
++	func DrawPath() -> void:
+ 		if points.size() < 2:
+@@ -752,33 +752,33 @@
+ 		# 原始折线（淡）
+-		var control := PackedVector2Array()
+-		for cell_pos in points:
+-			control.append(world_to_canvas(PATH_ROUTE.CellToWorld(cell_pos)))
+-		draw_polyline(control, Color(1, 1, 1, 0.18), 1.0)
++		var _control := PackedVector2Array()
++		for _cellPos in points:
++			_control.append(WorldToCanvas(PATH_ROUTE.CellToWorld(_cellPos)))
++		draw_polyline(_control, Color(1, 1, 1, 0.18), 1.0)
+ 		# 生效曲线：每段弯曲 + 整体平滑
+-		var world_pts: PackedVector2Array = PATH_ROUTE.RoutePoints(points, bends, smooth)
+-		var canvas_pts := PackedVector2Array()
+-		for world_pos in world_pts:
+-			canvas_pts.append(world_to_canvas(world_pos))
+-		if canvas_pts.size() >= 2:
+-			draw_polyline(canvas_pts, Color(1.0, 0.82, 0.35), 2.0)
++		var _worldPts: PackedVector2Array = PATH_ROUTE.RoutePoints(points, bends, smooth)
++		var _canvasPts := PackedVector2Array()
++		for _worldPos in _worldPts:
++			_canvasPts.append(WorldToCanvas(_worldPos))
++		if _canvasPts.size() >= 2:
++			draw_polyline(_canvasPts, Color(1.0, 0.82, 0.35), 2.0)
+ 		# 选中线段高亮
+-		if selected_seg >= 0 and selected_seg < points.size() - 1:
+-			var a := world_to_canvas(PATH_ROUTE.CellToWorld(points[selected_seg]))
+-			var b := world_to_canvas(PATH_ROUTE.CellToWorld(points[selected_seg + 1]))
+-			draw_line(a, b, Color(1.0, 0.45, 0.35, 0.9), 3.0)
+-
+-	func _draw_points() -> void:
+-		var font := ThemeDB.fallback_font
+-		var font_size := get_theme_default_font_size()
+-		for i in range(points.size()):
+-			var canvas_pos := world_to_canvas(PATH_ROUTE.CellToWorld(points[i]))
+-			var color := Color(0.95, 0.35, 0.7)
+-			var radius := 6.0
+-			if i == selected_point:
+-				color = Color(1.0, 0.65, 0.25)
+-				radius = 8.0
+-			draw_circle(canvas_pos, radius, color)
+-			draw_circle(canvas_pos, radius + 1.5, Color(0, 0, 0, 0.45), false, 1.0)
+-			draw_string(font, canvas_pos + Vector2(9, -8), str(i + 1),
+-				HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0.9, 0.9, 0.9, 0.8))
++		if selectedSeg >= 0 and selectedSeg < points.size() - 1:
++			var _a := WorldToCanvas(PATH_ROUTE.CellToWorld(points[selectedSeg]))
++			var _b := WorldToCanvas(PATH_ROUTE.CellToWorld(points[selectedSeg + 1]))
++			draw_line(_a, _b, Color(1.0, 0.45, 0.35, 0.9), 3.0)
++
++	func DrawPoints() -> void:
++		var _font := ThemeDB.fallback_font
++		var _fontSize := get_theme_default_font_size()
++		for _i in range(points.size()):
++			var _canvasPos := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i]))
++			var _color := Color(0.95, 0.35, 0.7)
++			var _radius := 6.0
++			if _i == selectedPoint:
++				_color = Color(1.0, 0.65, 0.25)
++				_radius = 8.0
++			draw_circle(_canvasPos, _radius, _color)
++			draw_circle(_canvasPos, _radius + 1.5, Color(0, 0, 0, 0.45), false, 1.0)
++			draw_string(_font, _canvasPos + Vector2(9, -8), str(_i + 1),
++				HORIZONTAL_ALIGNMENT_LEFT, -1, _fontSize, Color(0.9, 0.9, 0.9, 0.8))
+ 
+@@ -788,15 +788,15 @@
+ 		if event is InputEventMouseButton:
+-			var mouse := event as InputEventMouseButton
+-			if mouse.button_index == MOUSE_BUTTON_RIGHT and mouse.pressed:
+-				_add_point_at(mouse.position)
++			var _mouse := event as InputEventMouseButton
++			if _mouse.button_index == MOUSE_BUTTON_RIGHT and _mouse.pressed:
++				AddPointAt(_mouse.position)
+ 				accept_event()
+ 				return
+-			if mouse.button_index == MOUSE_BUTTON_LEFT and mouse.pressed:
++			if _mouse.button_index == MOUSE_BUTTON_LEFT and _mouse.pressed:
+ 				grab_focus()
+-				_pick_at(mouse.position)
++				PickAt(_mouse.position)
+ 				accept_event()
+ 				return
+-			if mouse.button_index == MOUSE_BUTTON_LEFT and not mouse.pressed:
+-				if _drag >= 0:
+-					_drag = -1
++			if _mouse.button_index == MOUSE_BUTTON_LEFT and not _mouse.pressed:
++				if drag >= 0:
++					drag = -1
+ 					accept_event()
+@@ -804,13 +804,13 @@
+ 		elif event is InputEventMouseMotion:
+-			var motion := event as InputEventMouseMotion
+-			if _drag >= 0 and _drag < points.size():
+-				points[_drag] = PATH_ROUTE.WorldToCell(canvas_to_world(motion.position))
++			var _motion := event as InputEventMouseMotion
++			if drag >= 0 and drag < points.size():
++				points[drag] = PATH_ROUTE.WorldToCell(CanvasToWorld(_motion.position))
+ 				queue_redraw()
+-				changed.emit()
+-				selection_changed.emit()
++				Changed.emit()
++				SelectionChanged.emit()
+ 				accept_event()
+ 		elif event is InputEventKey:
+-			var key := event as InputEventKey
+-			if key.pressed and (key.keycode == KEY_DELETE or key.keycode == KEY_BACKSPACE):
+-				delete_selected_point()
++			var _key := event as InputEventKey
++			if _key.pressed and (_key.keycode == KEY_DELETE or _key.keycode == KEY_BACKSPACE):
++				DeleteSelectedPoint()
+ 				accept_event()
+@@ -818,17 +818,17 @@
+ 	## 右键：插在离点击位置最近的那一段后面；没选中就在末尾追加。
+-	func _add_point_at(canvas_pos: Vector2) -> void:
+-		var cell_pos := PATH_ROUTE.WorldToCell(canvas_to_world(canvas_pos))
+-		var insert_at := points.size()
++	func AddPointAt(canvasPos: Vector2) -> void:
++		var _cellPos := PATH_ROUTE.WorldToCell(CanvasToWorld(canvasPos))
++		var _insertAt := points.size()
+ 		if points.size() >= 2:
+-			var best := 1.0e9
+-			for i in range(points.size() - 1):
+-				var a := world_to_canvas(PATH_ROUTE.CellToWorld(points[i]))
+-				var b := world_to_canvas(PATH_ROUTE.CellToWorld(points[i + 1]))
+-				var closest := Geometry2D.get_closest_point_to_segment(canvas_pos, a, b)
+-				var dist := canvas_pos.distance_to(closest)
+-				if dist < best:
+-					best = dist
+-					insert_at = i + 1
+-		points.insert(insert_at, cell_pos)
+-		bends.insert(maxi(insert_at - 1, 0), 0.0)
++			var _best := 1.0e9
++			for _i in range(points.size() - 1):
++				var _a := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i]))
++				var _b := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i + 1]))
++				var _closest := Geometry2D.get_closest_point_to_segment(canvasPos, _a, _b)
++				var _dist := canvasPos.distance_to(_closest)
++				if _dist < _best:
++					_best = _dist
++					_insertAt = _i + 1
++		points.insert(_insertAt, _cellPos)
++		bends.insert(maxi(_insertAt - 1, 0), 0.0)
+ 		while bends.size() < points.size() - 1:
+@@ -837,38 +837,38 @@
+ 			bends.remove_at(bends.size() - 1)
+-		selected_point = insert_at
+-		selected_seg = -1
++		selectedPoint = _insertAt
++		selectedSeg = -1
+ 		queue_redraw()
+-		changed.emit()
+-		selection_changed.emit()
+-
+-	func _pick_at(canvas_pos: Vector2) -> void:
+-		selected_point = -1
+-		selected_seg = -1
+-		var best := HIT_POINT
+-		for i in range(points.size()):
+-			var p := world_to_canvas(PATH_ROUTE.CellToWorld(points[i]))
+-			var dist := canvas_pos.distance_to(p)
+-			if dist <= best:
+-				best = dist
+-				selected_point = i
+-		if selected_point >= 0:
+-			_drag = selected_point
++		Changed.emit()
++		SelectionChanged.emit()
++
++	func PickAt(canvasPos: Vector2) -> void:
++		selectedPoint = -1
++		selectedSeg = -1
++		var _best := HIT_POINT
++		for _i in range(points.size()):
++			var _p := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i]))
++			var _dist := canvasPos.distance_to(_p)
++			if _dist <= _best:
++				_best = _dist
++				selectedPoint = _i
++		if selectedPoint >= 0:
++			drag = selectedPoint
+ 			queue_redraw()
+-			selection_changed.emit()
++			SelectionChanged.emit()
+ 			return
+ 		# 没点到控制点就选线段：按生效曲线判，弧形段也能点中。
+-		var best_seg := HIT_LINE
+-		for i in range(points.size() - 1):
+-			var a := world_to_canvas(PATH_ROUTE.CellToWorld(points[i]))
+-			var b := world_to_canvas(PATH_ROUTE.CellToWorld(points[i + 1]))
+-			var closest := Geometry2D.get_closest_point_to_segment(canvas_pos, a, b)
+-			var dist := canvas_pos.distance_to(closest)
+-			if dist <= best_seg:
+-				best_seg = dist
+-				selected_seg = i
++		var _bestSeg := HIT_LINE
++		for _i in range(points.size() - 1):
++			var _a := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i]))
++			var _b := WorldToCanvas(PATH_ROUTE.CellToWorld(points[_i + 1]))
++			var _closest := Geometry2D.get_closest_point_to_segment(canvasPos, _a, _b)
++			var _dist := canvasPos.distance_to(_closest)
++			if _dist <= _bestSeg:
++				_bestSeg = _dist
++				selectedSeg = _i
+ 		queue_redraw()
+-		selection_changed.emit()
+-
+-	func delete_selected_point() -> void:
+-		if selected_point < 0 or selected_point >= points.size():
++		SelectionChanged.emit()
++
++	func DeleteSelectedPoint() -> void:
++		if selectedPoint < 0 or selectedPoint >= points.size():
+ 			return
+@@ -876,5 +876,5 @@
+ 			return
+-		points.remove_at(selected_point)
+-		if selected_point > 0 and selected_point - 1 < bends.size():
+-			bends.remove_at(selected_point - 1)
++		points.remove_at(selectedPoint)
++		if selectedPoint > 0 and selectedPoint - 1 < bends.size():
++			bends.remove_at(selectedPoint - 1)
+ 		else:
+@@ -883,7 +883,7 @@
+ 			bends.append(0.0)
+-		selected_point = -1
+-		selected_seg = -1
++		selectedPoint = -1
++		selectedSeg = -1
+ 		queue_redraw()
+-		changed.emit()
+-		selection_changed.emit()
+-
++		Changed.emit()
++		SelectionChanged.emit()
++

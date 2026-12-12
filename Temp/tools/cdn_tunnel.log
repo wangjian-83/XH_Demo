@@ -1,0 +1,233 @@
+{"level":"info","time":"2026-11-24T02:33:40Z","message":"Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps"}
+{"level":"info","time":"2026-11-24T02:33:40Z","message":"Requesting new quick Tunnel on trycloudflare.com..."}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"|  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"|  https://pursue-accomplish-boat-restaurants.trycloudflare.com                              |"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Version 2026.11.1 (Checksum 341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35)"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"GOOS: windows, GOVersion: go1.27.4, GoArch: amd64"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Settings: map[ha-connections:1 logfile:E:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\tools\\cdn_tunnel.log loglevel:info metrics:127.0.0.1:20242 no-autoupdate:true url:http://127.0.0.1:8792]"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"cloudflared will not automatically update on Windows systems."}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Generated Connector ID: 71d317c8-7809-4104-8daf-0ff4cfc0d8bd"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Initial protocol quic"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"ICMP proxy will use 192.168.0.3 as source for IPv4"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"ICMP proxy will use fe80::5c:e4a6:85fe:7bb8 in zone 以太网 as source for IPv6"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"ICMP proxy will use 192.168.0.3 as source for IPv4"}
+{"level":"info","event":0,"ip":"198.41.200.53","connIndex":0,"time":"2026-11-24T02:33:44Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"ICMP proxy will use fe80::5c:e4a6:85fe:7bb8 in zone 以太网 as source for IPv6"}
+{"level":"info","time":"2026-11-24T02:33:44Z","message":"Starting metrics server on 127.0.0.1:20242/metrics"}
+{"level":"info","event":0,"connection":"11e99615-3633-4502-adbc-5e68692200d3","connIndex":0,"location":"lax01","ip":"198.41.200.53","protocol":"quic","time":"2026-11-24T02:33:45Z","message":"Registered tunnel connection"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"+-------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|                               CONNECTIVITY PRE-CHECKS                               |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"+-------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  COMPONENT         TARGET                     STATUS  DETAILS                       |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|                                                                                     |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"|  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |"}
+{"level":"info","time":"2026-11-24T02:33:45Z","message":"+-------------------------------------------------------------------------------------+"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"DNS Resolution","target":"region1.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"DNS Resolution","target":"region2.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"UDP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"QUIC connection successful","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"UDP Connectivity","target":"region2.v2.argotunnel.com","status":"pass","details":"QUIC connection successful","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"TCP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"TCP Connectivity","target":"region2.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","component":"Cloudflare API","target":"api.cloudflare.com:443","status":"pass","details":"API is reachable","time":"2026-11-24T02:33:45Z","message":"precheck"}
+{"level":"info","run_id":"c1b44972-783a-4cb8-a538-2cc76e7b1a1e","hard_fail":false,"suggested_protocol":"quic","time":"2026-11-24T02:33:45Z","message":"precheck complete"}
+{"level":"error","event":0,"ip":"198.41.200.53","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:15:24Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.53","connIndex":0,"time":"2026-11-24T14:15:24Z","message":"Retrying connection in up to 2s"}
+{"level":"info","event":0,"ip":"198.41.200.193","connIndex":0,"time":"2026-11-24T14:15:24Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.193","connIndex":0,"error":"failed to dial to edge with quic: timeout: no recent network activity","time":"2026-11-24T14:15:29Z","message":"Failed to dial a quic connection"}
+{"level":"info","event":0,"ip":"198.41.200.193","connIndex":0,"time":"2026-11-24T14:15:29Z","message":"Retrying connection in up to 4s"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T14:15:32Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.63","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T14:15:42Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T14:15:42Z","message":"Retrying connection in up to 8s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T14:15:49Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T14:16:03Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.63","connIndex":0,"error":"failed to dial to edge with quic: timeout: no recent network activity","time":"2026-11-24T14:16:08Z","message":"Failed to dial a quic connection"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T14:16:08Z","message":"Retrying connection in up to 16s"}
+{"level":"error","error":"failed to dial to edge with quic: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:16:14Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.53","connIndex":0,"time":"2026-11-24T14:16:26Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.53","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:16:34Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.53","connIndex":0,"time":"2026-11-24T14:16:34Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:16:41Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T14:16:44Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.73","connIndex":0,"error":"failed to dial to edge with quic: timeout: no recent network activity","time":"2026-11-24T14:16:49Z","message":"Failed to dial a quic connection"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T14:16:49Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"failed to dial to edge with quic: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:17:19Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:19:03Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","event":0,"connection":"30e4640c-a505-4e83-89f7-011a89567a57","connIndex":0,"location":"lax08","ip":"198.41.192.37","protocol":"quic","time":"2026-11-24T14:19:04Z","message":"Registered tunnel connection"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"datagram manager error: timeout: no recent network activity","time":"2026-11-24T14:27:43Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:27:43Z","message":"Retrying connection in up to 2s"}
+{"level":"error","error":"datagram manager error: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:27:43Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.113","connIndex":0,"time":"2026-11-24T14:28:02Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.113","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T14:28:16Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.200.113","connIndex":0,"time":"2026-11-24T14:28:16Z","message":"Retrying connection in up to 4s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T14:28:17Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.113","connIndex":0,"time":"2026-11-24T14:28:23Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.113","connIndex":0,"error":"datagram manager error: timeout: no recent network activity","time":"2026-11-24T14:28:32Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.113","connIndex":0,"time":"2026-11-24T14:28:32Z","message":"Retrying connection in up to 8s"}
+{"level":"error","error":"datagram manager error: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:28:34Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.7","connIndex":0,"time":"2026-11-24T14:29:14Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.7","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:29:22Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.7","connIndex":0,"time":"2026-11-24T14:29:22Z","message":"Retrying connection in up to 16s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:29:23Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.47","connIndex":0,"time":"2026-11-24T14:29:25Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.47","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:29:38Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.47","connIndex":0,"time":"2026-11-24T14:29:38Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:29:47Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:29:54Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:30:03Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:30:03Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:30:23Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:32:04Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.13","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T14:32:13Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:32:13Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T14:32:30Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:33:57Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.13","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T14:34:05Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:34:05Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T14:34:19Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:38:17Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.13","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:38:24Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.13","connIndex":0,"time":"2026-11-24T14:38:24Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:38:32Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T14:40:38Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.73","connIndex":0,"error":"failed to dial to edge with quic: timeout: no recent network activity","time":"2026-11-24T14:40:43Z","message":"Failed to dial a quic connection"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T14:40:43Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"failed to dial to edge with quic: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:40:48Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.233","connIndex":0,"time":"2026-11-24T14:40:58Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.233","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T14:41:08Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.200.233","connIndex":0,"time":"2026-11-24T14:41:08Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T14:41:33Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.233","connIndex":0,"time":"2026-11-24T14:44:53Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.233","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T14:45:07Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.233","connIndex":0,"time":"2026-11-24T14:45:07Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T14:45:32Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:50:08Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T14:50:09Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:50:09Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T14:50:35Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:55:23Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T14:55:24Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:55:24Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T14:55:54Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:59:39Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T14:59:39Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T14:59:39Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T14:59:39Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:03:47Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:03:47Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:03:47Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:04:08Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:08:26Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:08:27Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:08:27Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:08:40Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:12:52Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:12:52Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:12:52Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:13:13Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:14:10Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:14:11Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:14:11Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:14:23Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:16:39Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:16:40Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:16:40Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:17:00Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:17:33Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:17:34Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:17:34Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:17:46Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:22:17Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:22:18Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:22:18Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:22:43Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:23:06Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:23:08Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:23:08Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:23:39Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:25:12Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:25:12Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:25:12Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:25:39Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:26:14Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:26:15Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:26:15Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:26:19Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:29:11Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:29:12Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:29:12Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:29:41Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:34:41Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:34:42Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:34:42Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:35:01Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:35:45Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:35:46Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:35:46Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:35:55Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:38:53Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:38:54Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:38:54Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:39:05Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:43:35Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:43:35Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:43:35Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:43:42Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:45:23Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:45:23Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:45:23Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:45:55Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:48:50Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T15:48:58Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:48:58Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T15:49:23Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:50:11Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"context deadline exceeded","time":"2026-11-24T15:50:20Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:50:20Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: context deadline exceeded","connIndex":0,"time":"2026-11-24T15:50:39Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:52:17Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:52:18Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:52:18Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:52:34Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:56:51Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T15:56:52Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T15:56:52Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T15:57:21Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:00:16Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T16:00:17Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:00:17Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T16:00:22Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:05:38Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"Unauthorized: Tunnel not found","time":"2026-11-24T16:05:39Z","message":"Register tunnel error from server side"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:05:39Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"control stream error: Unauthorized: Tunnel not found","connIndex":0,"time":"2026-11-24T16:06:05Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:11:15Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T16:11:24Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:11:24Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T16:11:33Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T16:14:20Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.63","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T16:14:30Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.63","connIndex":0,"time":"2026-11-24T16:14:30Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T16:14:42Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:16:12Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.192.37","connIndex":0,"error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","time":"2026-11-24T16:16:21Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.37","connIndex":0,"time":"2026-11-24T16:16:21Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"accept stream listener error: failed to accept QUIC stream: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T16:16:32Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.33","connIndex":0,"time":"2026-11-24T16:16:53Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.33","connIndex":0,"error":"datagram manager error: timeout: no recent network activity","time":"2026-11-24T16:17:02Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.200.33","connIndex":0,"time":"2026-11-24T16:17:02Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"datagram manager error: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T16:17:09Z","message":"Connection terminated"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T16:20:45Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"error","event":0,"ip":"198.41.200.73","connIndex":0,"error":"failed to dial to edge with quic: timeout: no recent network activity","time":"2026-11-24T16:20:50Z","message":"Failed to dial a quic connection"}
+{"level":"info","event":0,"ip":"198.41.200.73","connIndex":0,"time":"2026-11-24T16:20:50Z","message":"Retrying connection in up to 32s"}
+{"level":"error","error":"failed to dial to edge with quic: timeout: no recent network activity","connIndex":0,"time":"2026-11-24T16:21:15Z","message":"Connection terminated"}

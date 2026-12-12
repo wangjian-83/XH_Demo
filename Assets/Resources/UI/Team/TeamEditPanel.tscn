@@ -1,0 +1,496 @@
+[gd_scene load_steps=10 format=3 uid="uid://bcjrv3td4cm6c"]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Team/TeamSlotCell.tscn" id="2_cell"]
+[ext_resource type="Script" uid="uid://casqns06olr3d" path="res://Assets/Scripts/UI/TeamEditPanel.gd" id="3_script"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Team/TeamItemCell.tscn" id="4_item"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Team/TeamCategoryTab.tscn" id="5_tab"]
+
+[sub_resource type="StyleBoxFlat" id="FrameStyle"]
+bg_color = Color(0.078, 0.102, 0.149, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.55)
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eny5p"]
+bg_color = Color(0.14406255, 0.14406255, 0.14406249, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="PoolStyle"]
+bg_color = Color(0.055, 0.07, 0.105, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.25)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 3
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxFlat" id="ItemPanelStyle"]
+bg_color = Color(0.06, 0.08, 0.12, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.3)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TeamEditPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+script = ExtResource("3_script")
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = 188.0
+offset_right = 360.0
+offset_bottom = 614.0
+theme_override_styles/panel = SubResource("FrameStyle")
+
+[node name="Title" type="Label" parent="Frame"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 70.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "编 队"
+
+[node name="CloseButton" type="Button" parent="Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 303.0
+offset_top = 7.0
+offset_right = 348.0
+offset_bottom = 32.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_eny5p")
+text = "关  闭"
+
+[node name="PoolFrame" type="Panel" parent="Frame"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 58.0
+offset_bottom = 410.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PoolStyle")
+
+[node name="PoolScroll" type="ScrollContainer" parent="Frame"]
+layout_mode = 1
+offset_left = 11.0
+offset_top = 37.0
+offset_right = 55.0
+offset_bottom = 407.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="PoolVBox" type="VBoxContainer" parent="Frame/PoolScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="PoolCell1" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell2" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell3" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell4" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell5" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell6" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell7" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell8" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell9" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell10" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell11" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell12" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PoolCell13" parent="Frame/PoolScroll/PoolVBox" instance=ExtResource("2_cell")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LabelA" type="Label" parent="Frame"]
+layout_mode = 1
+offset_left = 77.0
+offset_top = 34.0
+offset_right = 109.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 0.9)
+theme_override_font_sizes/font_size = 10
+text = "当前队伍"
+
+[node name="TeamA" type="HBoxContainer" parent="Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 76.0
+offset_top = 48.0
+offset_right = 312.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="A1" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="A2" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="A3" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="A4" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="A5" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="A6" parent="Frame/TeamA" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Arrow" type="Label" parent="Frame"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 86.0
+offset_right = 206.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 12
+text = "下"
+horizontal_alignment = 1
+
+[node name="LabelB" type="Label" parent="Frame"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 94.0
+offset_right = 110.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 0.9)
+theme_override_font_sizes/font_size = 10
+text = "分离队伍"
+vertical_alignment = 1
+
+[node name="TeamB" type="HBoxContainer" parent="Frame"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 76.0
+offset_top = 110.0
+offset_right = 312.0
+offset_bottom = 146.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="B1" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="B2" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="B3" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="B4" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="B5" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="B6" parent="Frame/TeamB" instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="ItemFrame" type="Panel" parent="Frame"]
+layout_mode = 1
+offset_left = 72.0
+offset_top = 164.0
+offset_right = 324.0
+offset_bottom = 404.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("ItemPanelStyle")
+
+[node name="CategoryRow" type="HBoxContainer" parent="Frame/ItemFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 4.0
+offset_top = 9.0
+offset_right = 248.0
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="CategoryAll" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+button_pressed = true
+text = "全部"
+
+[node name="CategoryCharacter" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "角色"
+
+[node name="CategoryEquipment" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "装备"
+
+[node name="CategorySkill" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "技能"
+
+[node name="CategoryHeart" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "心法"
+
+[node name="CategoryTalent" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "天赋"
+
+[node name="CategoryArtifact" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "法器"
+
+[node name="CategoryMaterial" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "材料"
+
+[node name="CategoryConsumable" parent="Frame/ItemFrame/CategoryRow" instance=ExtResource("5_tab")]
+layout_mode = 2
+text = "消耗"
+
+[node name="ItemScroll" type="ScrollContainer" parent="Frame/ItemFrame"]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 36.0
+offset_right = 248.0
+offset_bottom = 232.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="ItemGrid" type="GridContainer" parent="Frame/ItemFrame/ItemScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 6
+
+[node name="ItemCell01" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell02" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell03" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell04" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell05" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell06" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell07" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell08" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell09" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell10" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell11" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell12" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell13" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell14" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell15" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell16" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell17" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell18" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell19" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell20" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell21" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell22" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell23" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell24" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell25" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell26" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell27" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell28" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell29" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell30" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell31" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell32" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell33" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell34" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell35" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell36" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="ItemCell37" parent="Frame/ItemFrame/ItemScroll/ItemGrid" instance=ExtResource("4_item")]
+layout_mode = 2
+
+[node name="DragLayer" type="Control" parent="Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DragTop" type="Control" parent="Frame/DragLayer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+
+[node name="DragBottom" type="Control" parent="Frame/DragLayer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+
+[node name="DragLeft" type="Control" parent="Frame/DragLayer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 12.0
+grow_vertical = 2
+
+[node name="DragRight" type="Control" parent="Frame/DragLayer"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+grow_vertical = 2

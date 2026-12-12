@@ -1,0 +1,18 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 假 tt 节点下 is_available=true
+  PASS login 成功回调触发
+  PASS code 透传
+  PASS anonymous_code 透传
+  PASS 不是超时兜底
+  PASS login 失败回调触发
+  PASS 广告 onClose 成功回调
+  PASS 广告位 ID 从 config 读
+  PASS 先 load→onLoad 再 show
+  PASS 未看完 isEnded=false 不透发奖励
+  PASS 广告 onError 失败回调
+  PASS 显式 ad_unit_id 覆盖 config
+  PASS 空广告位返回 missing_ad_unit
+[NETC_BRIDGE] RESULT pass=13 fail=0

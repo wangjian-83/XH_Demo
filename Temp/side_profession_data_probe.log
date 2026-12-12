@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+DATA_VALIDATION errors=0 warnings=2
+DATA_WARNING heroes / 未登记字段：role（保存时原样保留）
+DATA_WARNING items / 未登记字段：battle_use（保存时原样保留）
+SIDE_PROFESSION_RECIPE_PROBE PASS checked=31
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

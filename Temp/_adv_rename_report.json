@@ -1,0 +1,135 @@
+{
+ "Assets/Scripts/Adventure/adventure_mgr.gd": {
+  "new": "Assets/Scripts/Adventure/AdventureMgr.gd",
+  "func": 3,
+  "var": 1,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/adventure_model_define.gd": {
+  "new": "Assets/Scripts/Adventure/AdventureModelDefine.gd",
+  "func": 1,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/adventure_service.gd": {
+  "new": "Assets/Scripts/Adventure/AdventureService.gd",
+  "func": 10,
+  "var": 3,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/module.gd": {
+  "new": "Assets/Scripts/Adventure/Module.gd",
+  "func": 0,
+  "var": 0,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/null_adventure_service.gd": {
+  "new": "Assets/Scripts/Adventure/NullAdventureService.gd",
+  "func": 8,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/walk_logic.gd": {
+  "new": "Assets/Scripts/Adventure/WalkLogic.gd",
+  "func": 2,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/world_hosts.gd": {
+  "new": "Assets/Scripts/Adventure/WorldHosts.gd",
+  "func": 12,
+  "var": 0,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/world_input.gd": {
+  "new": "Assets/Scripts/Adventure/WorldInput.gd",
+  "func": 0,
+  "var": 1,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/world_input_view.gd": {
+  "new": "Assets/Scripts/Adventure/WorldInputView.gd",
+  "func": 84,
+  "var": 94,
+  "signal": 0,
+  "const": 8
+ },
+ "Assets/Scripts/Adventure/world_loader.gd": {
+  "new": "Assets/Scripts/Adventure/WorldLoader.gd",
+  "func": 53,
+  "var": 114,
+  "signal": 0,
+  "const": 15
+ },
+ "Assets/Scripts/Adventure/world_logic.gd": {
+  "new": "Assets/Scripts/Adventure/WorldLogic.gd",
+  "func": 47,
+  "var": 0,
+  "signal": 0,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/world_view.gd": {
+  "new": "Assets/Scripts/Adventure/WorldView.gd",
+  "func": 72,
+  "var": 20,
+  "signal": 0,
+  "const": 17
+ },
+ "Assets/Scripts/Adventure/map_document.gd": {
+  "new": "Assets/Scripts/Adventure/MapDocument.gd",
+  "func": 21,
+  "var": 20,
+  "signal": 0,
+  "const": 3
+ },
+ "Assets/Scripts/Adventure/map_gen_job.gd": {
+  "new": "Assets/Scripts/Adventure/MapGenJob.gd",
+  "func": 152,
+  "var": 230,
+  "signal": 0,
+  "const": 4
+ },
+ "Assets/Scripts/Adventure/map_generator.gd": {
+  "new": "Assets/Scripts/Adventure/MapGenerator.gd",
+  "func": 124,
+  "var": 3,
+  "signal": 0,
+  "const": 3
+ },
+ "Assets/Scripts/Adventure/big_map_markers.gd": {
+  "new": "Assets/Scripts/Adventure/BigMapMarkers.gd",
+  "func": 9,
+  "var": 2,
+  "signal": 0,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/big_map_pan.gd": {
+  "new": "Assets/Scripts/Adventure/BigMapPan.gd",
+  "func": 8,
+  "var": 5,
+  "signal": 1,
+  "const": 0
+ },
+ "Assets/Scripts/Adventure/fog_minimap_layer.gd": {
+  "new": "Assets/Scripts/Adventure/FogMinimapLayer.gd",
+  "func": 40,
+  "var": 36,
+  "signal": 1,
+  "const": 1
+ },
+ "Assets/Scripts/Adventure/mini_map_markers.gd": {
+  "new": "Assets/Scripts/Adventure/MiniMapMarkers.gd",
+  "func": 5,
+  "var": 1,
+  "signal": 0,
+  "const": 0
+ }
+}

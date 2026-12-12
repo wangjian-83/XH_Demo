@@ -1,0 +1,299 @@
+{
+  "version": "res-split-2",
+  "files": [
+    {
+      "path": "art/world/mountains/hill_small.webp",
+      "size": 25814,
+      "sha256": "e0229f0c2794e44952fab78047dc22779cc7fdbf57f66c50b70064288d1a0524",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/mountains/hill_small.webp"
+    },
+    {
+      "path": "art/world/mountains/mountain_big.webp",
+      "size": 41104,
+      "sha256": "aa5a7cf99e7ccfb3bd9717e3c92dd88344dc0879e708b21a257a721cd07f1553",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/mountains/mountain_big.webp"
+    },
+    {
+      "path": "art/world/mountains/rock_group.webp",
+      "size": 40798,
+      "sha256": "b30abbccd676cdc6ed996eb41773ff23b9a486fa53db8d8fd0cafaa4623d4ec3",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/mountains/rock_group.webp"
+    },
+    {
+      "path": "art/world/mountains/rock_one.webp",
+      "size": 37998,
+      "sha256": "54d3c03ea9c339be0648d79e97d84cdce4daab3010015a28b98531d3e2ff4a76",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/mountains/rock_one.webp"
+    },
+    {
+      "path": "art/world/props/bird_flap_down.webp",
+      "size": 716,
+      "sha256": "8e97c0c6bc534274088ed3e6cf87f501039a5b9ce98e59ff333977c7d7d60b1c",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bird_flap_down.webp"
+    },
+    {
+      "path": "art/world/props/bird_flap_spread.webp",
+      "size": 654,
+      "sha256": "2edf003ce4689b70b6653509920774581f85f4e40b47462ecf7e7a8e2a626120",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bird_flap_spread.webp"
+    },
+    {
+      "path": "art/world/props/bird_flap_up.webp",
+      "size": 920,
+      "sha256": "28d6b1bfba9fd702f29fcc2645bab54e3483927e556b96d0f6e8579b8eff93bd",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bird_flap_up.webp"
+    },
+    {
+      "path": "art/world/props/bonfire.webp",
+      "size": 15952,
+      "sha256": "6cf304faac1c440e6dff977fd04be30d38dab81e71f285c70a2d01779794fd3e",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bonfire.webp"
+    },
+    {
+      "path": "art/world/props/bush_clump.webp",
+      "size": 7946,
+      "sha256": "7da9513d50af36c4fbe683e5f520631a96059ac5d0aa3fab8fe8a1c6c8322490",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bush_clump.webp"
+    },
+    {
+      "path": "art/world/props/bush_cluster.webp",
+      "size": 5128,
+      "sha256": "892c8aa89ef6ac2847cc35610fff3316e8b1494d5a35e1632389eef1f0913416",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bush_cluster.webp"
+    },
+    {
+      "path": "art/world/props/bush_rock.webp",
+      "size": 11406,
+      "sha256": "97e122ac0a656bb2a74ca16a3475ca7a8c906c607fa2d3ef002418d46f636550",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/bush_rock.webp"
+    },
+    {
+      "path": "art/world/props/cottage.webp",
+      "size": 31058,
+      "sha256": "8b2e2f279bf3bb6438c183a9620fa85148a5271e5027b393b310edd3be1877c3",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/cottage.webp"
+    },
+    {
+      "path": "art/world/props/fish_leap_bend.webp",
+      "size": 380,
+      "sha256": "0ad9fae185f42d095171d5b7636d7d67c81bf47c57d8e2c2087e80341391ae45",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/fish_leap_bend.webp"
+    },
+    {
+      "path": "art/world/props/fish_leap_straight.webp",
+      "size": 354,
+      "sha256": "7af3ff3f123f2fb0f39728e1774b57e84bdaf85b87e76328cbfecfb1fe3f2740",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/fish_leap_straight.webp"
+    },
+    {
+      "path": "art/world/props/haystack.webp",
+      "size": 7474,
+      "sha256": "fc6ad8b33198a6093b8453ea615b4529b64ce5fd5cf159d113586095796645bb",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/haystack.webp"
+    },
+    {
+      "path": "art/world/props/inn.webp",
+      "size": 35894,
+      "sha256": "fd23557e0c3667feb5677682d28ac1b880338072f0a69f595553a91e13ee448b",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/inn.webp"
+    },
+    {
+      "path": "art/world/props/lantern.webp",
+      "size": 3976,
+      "sha256": "0e51f6ab61562dd4f3d7a93d6dd2816e489e09bd55d3c73848f2c075bcdbbbe6",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/lantern.webp"
+    },
+    {
+      "path": "art/world/props/paifang.webp",
+      "size": 25358,
+      "sha256": "0f30ee667e240882dd433844dbc5105eca2190aabf855a43ac614e827f1999da",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/paifang.webp"
+    },
+    {
+      "path": "art/world/props/pavilion.webp",
+      "size": 28176,
+      "sha256": "66496401d88e9fde6b1593e96a090985be06e0e892323b46f1e4c03e684ef77f",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/pavilion.webp"
+    },
+    {
+      "path": "art/world/props/rockery.webp",
+      "size": 15072,
+      "sha256": "4bff30029d74f058a653c0af9a0e32ae91a89d0abbe302319a4f0557c09024e4",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/rockery.webp"
+    },
+    {
+      "path": "art/world/props/rocks_a.webp",
+      "size": 8404,
+      "sha256": "79176f415e1730944e8ac035fa7cff0bdacf908b50151512df0761d1c95103fe",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/rocks_a.webp"
+    },
+    {
+      "path": "art/world/props/rock_formation.webp",
+      "size": 18098,
+      "sha256": "c8cee1e684580139d0b4beb94a0a4cfd32bd1729297cca718cf3d727c59f4ae0",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/rock_formation.webp"
+    },
+    {
+      "path": "art/world/props/shrine.webp",
+      "size": 5172,
+      "sha256": "610dd0002469266824880264dd39e4a6d974f990fead287ebcd1a4980a108fd9",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/shrine.webp"
+    },
+    {
+      "path": "art/world/props/shrubs.webp",
+      "size": 7286,
+      "sha256": "15e8737e5b72bba41cf636d73d90e8551ae224200e88c7dbe4e61300333f02c0",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/shrubs.webp"
+    },
+    {
+      "path": "art/world/props/street_lamp.webp",
+      "size": 2802,
+      "sha256": "042f2d6d5a9b2920f045cb90f28ca4a4252ddb0b68f41441241a0b1807aa7c19",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/street_lamp.webp"
+    },
+    {
+      "path": "art/world/props/temple.webp",
+      "size": 13546,
+      "sha256": "8abd0b944a17f0312d58f5366bfaadebccca61a74769ff5adddfec40aef5bf45",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/temple.webp"
+    },
+    {
+      "path": "art/world/props/tower.webp",
+      "size": 23780,
+      "sha256": "4cfd29ac4c68ff4f8b79f7916abfbc74539c094c403f7cfa56a1b459ab956856",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tower.webp"
+    },
+    {
+      "path": "art/world/props/tree_autumn.webp",
+      "size": 15814,
+      "sha256": "ed5e3074d82f7559db728dd745da8cbaa9396c35b8a18c99640e36a4472355ad",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_autumn.webp"
+    },
+    {
+      "path": "art/world/props/tree_green.webp",
+      "size": 13282,
+      "sha256": "0ff1583f310845c609bd9d1210e7fa51e40e6d1e71f44aa88b8c14135ad233e5",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_green.webp"
+    },
+    {
+      "path": "art/world/props/tree_pine.webp",
+      "size": 18450,
+      "sha256": "1299ae47da0ca4f8fcd5db857841de3e359d05b0f410adefab7e243027a4396f",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_pine.webp"
+    },
+    {
+      "path": "art/world/props/tree_pine_large.webp",
+      "size": 15302,
+      "sha256": "d918b2bdccc4b6a16b6efbd6a919ea15b982beb7525908a59dbe81221d29e87b",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_pine_large.webp"
+    },
+    {
+      "path": "art/world/props/tree_pine_small.webp",
+      "size": 10174,
+      "sha256": "163c6e9647ba88d21c3ca5be0440529b00b8a019ea3c8d1b0e590c12440680e0",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_pine_small.webp"
+    },
+    {
+      "path": "art/world/props/tree_pink.webp",
+      "size": 26438,
+      "sha256": "31baddd0bfd21252e2bf1e2f6f4574598e4b94784484ba8fc1656d8c3337cec8",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_pink.webp"
+    },
+    {
+      "path": "art/world/props/tree_willow.webp",
+      "size": 26338,
+      "sha256": "52665e16a2d4b4e6d53951888e8b41daa22d6150eac270be982655d9351d6b32",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_willow.webp"
+    },
+    {
+      "path": "art/world/props/tree_yellow.webp",
+      "size": 18324,
+      "sha256": "0584108f5a71234d9b6d395e286ef34bb9efd90ea72dfabf634600d41860e913",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/tree_yellow.webp"
+    },
+    {
+      "path": "art/world/props/watchtower.webp",
+      "size": 28526,
+      "sha256": "bb7dadf21ef913a2806f799ba6707c75ad18f1efef07d86b18b552f454adf1cd",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/props/watchtower.webp"
+    },
+    {
+      "path": "art/world/terrain/cobble.webp",
+      "size": 221518,
+      "sha256": "9ff741f4a6e4b3cdaee75edf5e7164f583440e7eab5cec662ffaf40aec4a5c39",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/cobble.webp"
+    },
+    {
+      "path": "art/world/terrain/dirt.webp",
+      "size": 36972,
+      "sha256": "fe5d0b30ad6095025f110dc07ddc70205a58fc83278d788114a8753438e02fe8",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/dirt.webp"
+    },
+    {
+      "path": "art/world/terrain/dirt_path.webp",
+      "size": 212618,
+      "sha256": "4f53a58d54a165b88274d7c2248e59ca84df7c8b04c66ba6d7bfcbc8db597722",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/dirt_path.webp"
+    },
+    {
+      "path": "art/world/terrain/forest.webp",
+      "size": 38352,
+      "sha256": "f0b9f30558663711ac9fa8163bf88506669752cb79d470712f2c9042b59488d2",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/forest.webp"
+    },
+    {
+      "path": "art/world/terrain/lava.webp",
+      "size": 86382,
+      "sha256": "686c637f3597f47f66138b6a7279c82e42d7e7b3a0cd124c5eda2083f4fe59fb",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/lava.webp"
+    },
+    {
+      "path": "art/world/terrain/rock.webp",
+      "size": 21042,
+      "sha256": "ff89210312769acbb53bca1ef666c47ff96d9e4a33443c4182f1a2b0c81c436c",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/rock.webp"
+    },
+    {
+      "path": "art/world/terrain/ruin.webp",
+      "size": 37044,
+      "sha256": "98b6dada32b9feed904bedee7c97f42c5b7556e2fa55050e3a8f92da881f46d5",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/ruin.webp"
+    },
+    {
+      "path": "art/world/terrain/water.webp",
+      "size": 75110,
+      "sha256": "86478791045b217bde49532097905338880a79b3386a45041f127559df78af72",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/terrain/water.webp"
+    },
+    {
+      "path": "art/world/towns/mine.webp",
+      "size": 22452,
+      "sha256": "018390c672db256bbcacc37f2104b876347247d34905aead72d1a902f29c4441",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/towns/mine.webp"
+    },
+    {
+      "path": "art/world/towns/town_blue.webp",
+      "size": 54214,
+      "sha256": "3cb25c7616655cdc0eb789c071718f81cea1168f4d3b80a6032cca3a64713a69",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/towns/town_blue.webp"
+    },
+    {
+      "path": "art/world/towns/town_gold.webp",
+      "size": 68000,
+      "sha256": "62a73f8c5325a0295defe65cfb2e72867f0bf825ea9a95bca2f58b39d5681f63",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/art/world/towns/town_gold.webp"
+    },
+    {
+      "path": "audio/bgm_daoshu.mp3",
+      "size": 1835302,
+      "sha256": "d20d2eaa9ff0894859ec86e263c5d81c23b531d8ce6bf1012ffab7cb61e40c22",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/audio/bgm_daoshu.mp3"
+    },
+    {
+      "path": "audio/sfx_rain.mp3",
+      "size": 484667,
+      "sha256": "4c40288f3e27c29f94cb96c70e5d6e6f38ee829bff54caf63ada97f2bc585d0e",
+      "url": "https://reflects-prior-salaries-drag.trycloudflare.com/audio/sfx_rain.mp3"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 954123959
+SCRIPT ERROR: Invalid assignment of property or key 'text' with value of type 'String' on a base object of type 'Nil'.
+   at: _run (res://tests/_teleport_probe.gd:39)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_teleport_probe.gd:39)

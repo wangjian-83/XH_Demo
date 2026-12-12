@@ -1,0 +1,34 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE hero_move boot
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+WORLD SEED 1542867557
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (126,303)
+GROUP_OBJ prop inn group=grp_test_npc (121,304)
+GROUP_OBJ prop cottage group=grp_test_npc (116,301)
+GROUP_OBJ prop paifang group=grp_test_npc (120,296)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (127,301)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (120,305)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (117,297)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (137,301)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (140,308)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (137,307)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE start=(719, 10)
+PROBE line (8, 0) -> (-1, -1)
+PROBE line (8, 8) -> (727, 18)
+PROBE line (0, -8) -> (-1, -1)
+  PASS B屏幕匀速 | expect=500 (8, 8):499px/s(304~525)
+RESULT: 1 passed, 0 failed

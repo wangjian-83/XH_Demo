@@ -1,0 +1,2772 @@
+@tool
+class_name AdventureMapGenerator
+extends RefCounted
+
+## 冒险地图随机生成器：地形 -> 最大连通陆块 -> 区域 -> 城镇/矿/资源/怪物/宝箱 -> A* 道路。
+## 同一 seed 完全可复现；不依赖场景与 Kernel。编辑器插件和游戏内共用同一份 JSON。
+## 地形编号与词表、景物/建筑关键字分组见 AdventureModelDefine。
+## 预载同名模型类：不依赖编辑器的 global class 缓存。
+@warning_ignore("shadowed_global_identifier")
+const AdventureModelDefine := preload("res://Assets/Scripts/Adventure/adventure_model_define.gd")
+@warning_ignore("shadowed_global_identifier")
+const InteractShapes := preload("res://Assets/Scripts/Adventure/interact_shapes.gd")
+
+## 组库与 NPC 表：编辑器「组」块和生成期共用同一份文件。
+## 组 = 盒子：整体落在地图某处（锚点是绝对世界坐标），成员在盒内随机挑格，
+## 每次生成掷的点都不同，但组内成员一件不少、一定跟着盒子一起出现。
+const GROUPS_PATH := "res://Assets/Resources/MapData/groups.json"
+const NPCS_PATH := "res://Assets/Config/data/npcs.json"
+## 落组挑锚点的重试次数：每组实例都要整组落成（成员一个都不能少），
+## 80 次在大图上足够；全部试完仍分不齐就整组跳过，不硬塞半组。
+const GROUP_ANCHOR_ATTEMPTS := 80
+
+## 区域数不再手填，按陆地面积自动摊：这么多格陆地算一个区（面板和游戏共用这一个默认值）。
+const ZONE_LAND_CELLS_DEFAULT := 10000
+## 再小的图也至少切出这么多个区，免得所有点位挤成一坨。
+const ZONE_MIN := 2
+## 矿洞正前方（屏幕下方）两排五格：山脊矿位收集、门前净空后处理、多 seed 规则探针共用这一份。
+## (1,0)/(0,1) 是第一排，(2,0)/(1,1)/(0,2) 是第二排。
+const MINE_FRONT_OFFSETS := [Vector2i(1, 0), Vector2i(0, 1), Vector2i(2, 0), Vector2i(0, 2), Vector2i(1, 1)]
+## 山脉缝合间距：两团山最近距离不超过这么多格就补山融成一团。面板"山脉缝合"那一格的初值，
+## 也是旧地图没存这个键时的口径；0 = 关闭。
+## 取 4 的来历：两团锚点相距 d 格，画面上大约留 d-2 格缝（大山立绘横向各压出 1 格）。
+## 左右各压 1 格意味着 2 格以内的视觉缝人根本走不进去——看着有缝、其实封死（用户 11-05 报的就是这个）。
+## 所以 4 = 把「≤2 格视觉缝」全补掉；补完还剩下的缝至少 3 格宽，中间留得下一条真能走的路。
+const RIDGE_MERGE_GAP_DEFAULT := 4
+## 缝合最多扫几轮：每轮把够近的团对补平，补完又可能贴上新团，八轮足够收敛。
+const RIDGE_MERGE_ROUNDS := 8
+
+## 山体真实占地：按运行时 _mass_footprint 的 alpha 采样算法预计算。
+## 生成器放山时查这张表，把 footprint 覆盖的格也标成 ROCK，不再只封锚点格。
+## 这样生成和运行时对"哪格能走"完全一致，不会再出现"看着有缝却走不了"的窄口。
+## 数据编辑器「场景物体」表里给这一档画过红格时，改用 manual_mass_footprints 里那几格
+## （见 mass_footprint_of），运行时那边 _object_footprint 也是手画优先，两边仍同一口径。
+const MOUNTAIN_FOOTPRINT_BIG := [
+	Vector2i(0, 0), Vector2i(-3, -3), Vector2i(-2, -3), Vector2i(-3, -2),
+	Vector2i(-2, -2), Vector2i(-1, -2), Vector2i(-2, -1), Vector2i(-1, -1), Vector2i(0, -1),
+]
+const MOUNTAIN_FOOTPRINT_SMALL := [
+	Vector2i(0, 0), Vector2i(-1, -1),
+]
+
+## 生成期山/石立绘盖住的格（格 -> 压着它的山/石锚点数组）。
+## 地图任务在放城镇/矿/景物之前灌好：物件的整块占地（红格 + 蓝格 + 交互点）
+## 不许压在这些格上——山石是运行时按立绘算 footprint，锚点之外不进 occupied，
+## 只靠 occupied 查不出这层重叠。只用于落点检查，运行时不读。
+static var rock_cover: Dictionary = {}
+
+
+static func set_rock_cover(cover: Dictionary) -> void:
+	rock_cover = cover
+
+
+## 数据编辑器「场景物体」表里手画的山石占地（场景物体键 -> 相对锚点的格偏移数组）。
+## 地图任务建图前灌好：画过红格的那一档，生成期刷山岩、缝合补山、预约保护格全部改用它，
+## 与运行时 _object_footprint 的手画口径一致；没画过的照旧查上面的 MOUNTAIN_FOOTPRINT_* 常量表。
+static var manual_mass_footprints: Dictionary = {}
+
+
+static func set_manual_mass_footprints(shapes: Dictionary) -> void:
+	manual_mass_footprints = {}
+	if shapes.is_empty():
+		return
+	for key in InteractShapes.MASS_ART.keys():
+		var shape := InteractShapes.shape_of(shapes, str(key))
+		if not InteractShapes.has_blocked(shape):
+			continue
+		manual_mass_footprints[str(key)] = InteractShapes.blocked_of(shape)
+
+
+## 这一档山石在生成期算几格占地：手画红格优先，没画按常量表（石头原本只封锚点那一格）。
+## 手画过但把格子全擦空 = 只封锚点，与运行时 _build_grid_staged 的"占地为空封锚点"同一口径。
+## 注意：生成期永远把锚点格算进来（运行时可以把它留成可走）。湖畔筛山、矿位、缝合都按
+## "山体锚点格是山岩"做事——手画时如果没画锚点，山会在湖后筛山那一步被整座剔掉（11-05 断档）。
+static func mass_footprint_of(type: String, variant: String) -> Array:
+	var manual: Variant = manual_mass_footprints.get(
+			InteractShapes.mass_key(type, variant), null)
+	if manual is Array:
+		var out: Array = (manual as Array).duplicate()
+		if not out.has(Vector2i.ZERO):
+			out.append(Vector2i.ZERO)
+		return out
+	if type == "mountain":
+		return MOUNTAIN_FOOTPRINT_BIG if variant == "big" else MOUNTAIN_FOOTPRINT_SMALL
+	return [Vector2i.ZERO]
+
+## 同步生成：内部就是分步任务一口气跑完，编辑器插件和测试不用改调用方式。
+static func generate(options: Dictionary = {}) -> Dictionary:
+	var job: Variant = create_job(options)
+	while not bool(job.done):
+		job.step()
+	return job.map
+
+
+## 分步生成任务：世界场景拿着它逐帧 step()，读条就能显示真实进度。
+static func create_job(options: Dictionary = {}) -> RefCounted:
+	return load("res://Assets/Scripts/Adventure/map_gen_job.gd").new(options)
+
+
+static func save_map(map: Dictionary, path: String) -> bool:
+	var dir := path.get_base_dir()
+	if not dir.is_empty() and not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("地图写入失败: " + path)
+		return false
+	file.store_string(JSON.stringify(map, "\t"))
+	file.close()
+	return true
+
+
+static func load_map(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var text := FileAccess.get_file_as_string(path)
+	if text.is_empty():
+		return {}
+	var parser := JSON.new()
+	if parser.parse(text) != OK or not (parser.data is Dictionary):
+		return {}
+	var map: Dictionary = parser.data as Dictionary
+	var tiles: Variant = map.get("tiles", [])
+	if tiles is Array:
+		for y in range((tiles as Array).size()):
+			var row: Variant = (tiles as Array)[y]
+			if not (row is Array):
+				continue
+			for x in range((row as Array).size()):
+				(row as Array)[x] = int((row as Array)[x])
+	var counts: Variant = map.get("counts", [])
+	if counts is Array:
+		for i in range((counts as Array).size()):
+			(counts as Array)[i] = int((counts as Array)[i])
+	return map
+
+
+static func summary(map: Dictionary) -> Dictionary:
+	var objects: Array = map.get("objects", [])
+	var by_type: Dictionary = {}
+	for raw in objects:
+		if raw is Dictionary:
+			var type := str((raw as Dictionary).get("type", ""))
+			by_type[type] = int(by_type.get(type, 0)) + 1
+	var counts: Array = map.get("counts", [])
+	var path_cells := 0
+	for terrain in range(AdventureModelDefine.ROAD, AdventureModelDefine.BRIDGE + 1):
+		if counts.size() > terrain:
+			path_cells += int(counts[terrain])
+	return {
+		"width": int(map.get("width", 0)),
+		"height": int(map.get("height", 0)),
+		"players": int(map.get("players", 0)),
+		"zones": (map.get("zones", []) as Array).size(),
+		"objects": objects.size(),
+		"by_type": by_type,
+		"roads": path_cells,
+		"water": int(counts[AdventureModelDefine.WATER]) if counts.size() > AdventureModelDefine.WATER else 0,
+		"rock": int(counts[AdventureModelDefine.ROCK]) if counts.size() > AdventureModelDefine.ROCK else 0,
+	}
+
+
+static func terrain_name(terrain: int) -> String:
+	if terrain >= 0 and terrain < AdventureModelDefine.TERRAIN_NAMES.size():
+		return str(AdventureModelDefine.TERRAIN_NAMES[terrain])
+	return "未知"
+
+
+## 所有可走的“路”地形：野外土路 / 城镇砖石路 / 山口石阶 / 城内石板地。
+static func is_path(terrain: int) -> bool:
+	return terrain >= AdventureModelDefine.ROAD and terrain <= AdventureModelDefine.BRIDGE
+
+
+static func object_name(obj: Dictionary) -> String:
+	var type := str(obj.get("type", ""))
+	var resource := str(obj.get("resource", ""))
+	if type == "prop":
+		return str(obj.get("name", "景物"))
+	if type == "mine":
+		return str(AdventureModelDefine.OBJECT_NAMES["mine"]) + "：" + str(AdventureModelDefine.RESOURCE_NAMES.get(resource, resource))
+	if type == "resource":
+		return str(AdventureModelDefine.RESOURCE_NAMES.get(resource, AdventureModelDefine.OBJECT_NAMES["resource"]))
+	return str(AdventureModelDefine.OBJECT_NAMES.get(type, type))
+
+
+# ------------------------------------------------------------------ 地形
+
+static func _new_tiles(width: int, height: int) -> Array:
+	var tiles: Array = []
+	for y in range(height):
+		var row: Array = []
+		for x in range(width):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	return tiles
+
+
+## 海岸线：海域滑杆为 0 时用的水圈——最外一圈固定是水，往里按水域密度再随机吃进几圈。
+static func _carve_coastline(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, density: float) -> void:
+	var border := 1 + int(round(maxf(0.0, density) * 6.0))
+	for y in range(height):
+		for x in range(width):
+			var edge: int = mini(mini(x, y), mini(width - 1 - x, height - 1 - y))
+			if edge == 0:
+				_set_tile(tiles, width, height, Vector2i(x, y), AdventureModelDefine.WATER)
+			elif edge <= border:
+				var chance := 0.75 - 0.18 * float(edge)
+				if rng.randf() < chance:
+					_set_tile(tiles, width, height, Vector2i(x, y), AdventureModelDefine.WATER)
+
+
+## 湖泊：按水域滑杆铺多而小的湖（半径 1~3、岸线锯齿），高低海域都照铺；
+## 湖只落在陆地上、绕开山岩和已有水面，铺完再把距离近的湖用 1 格宽水道串起来。
+static func _carve_lakes(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, density: float) -> void:
+	density = clampf(density, 0.0, 1.0)
+	var scale := clampf(sqrt(float(width * height) / 4096.0), 0.6, 2.4)
+	var count := clampi(int(round(density * 34.0 * scale)), 0, 60)
+	var centers: Array = []
+	var misses := 0
+	while centers.size() < count and misses < 24:
+		var radius := 1
+		var roll := rng.randf()
+		if roll > 0.72:
+			radius = 3
+		elif roll > 0.34:
+			radius = 2
+		var center := _random_lake_center(tiles, width, height, rng, radius)
+		if center.x < 0 and radius > 1:
+			radius = 1
+			center = _random_lake_center(tiles, width, height, rng, radius)
+		if center.x < 0:
+			misses += 1
+			continue
+		if _blob(tiles, width, height, center, radius, AdventureModelDefine.WATER, rng, 0.82, true) >= 3:
+			centers.append(center)
+		else:
+			misses += 1
+	_connect_lakes(tiles, width, height, rng, centers)
+
+
+## 湖心：中心 3×3 不能有山岩（湖不会被山脊切开），半径+1 格内不能有水
+## （湖不会贴着海长成海湾、也不会和上一个湖糊成一团）；图外按水算，所以湖也不会压到图边。
+static func _random_lake_center(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, radius: int) -> Vector2i:
+	var reach := radius + 1
+	for attempt in range(160):
+		var x := rng.randi_range(3, width - 4)
+		var y := rng.randi_range(3, height - 4)
+		var terrain := int(tiles[y][x])
+		if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK or is_path(terrain):
+			continue
+		var blocked := false
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				if int(tiles[y + dy][x + dx]) == AdventureModelDefine.ROCK:
+					blocked = true
+		for dy in range(-reach, reach + 1):
+			for dx in range(-reach, reach + 1):
+				if dx * dx + dy * dy > reach * reach:
+					continue
+				if _terrain_at(tiles, width, height, Vector2i(x + dx, y + dy)) == AdventureModelDefine.WATER:
+					blocked = true
+		if blocked:
+			continue
+		return Vector2i(x, y)
+	return Vector2i(-1, -1)
+
+
+## 湖间水道：按距离从近到远挑几对湖，在陆地上寻路开 1 格宽水带；山岩和水面不能走，
+## 每格带随机权重，水带就会绕着高地弯出来，而不是一条直线。
+static func _connect_lakes(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, centers: Array) -> void:
+	if centers.size() < 2:
+		return
+	var pairs: Array = []
+	for i in range(centers.size()):
+		for j in range(i + 1, centers.size()):
+			pairs.append({"a": centers[i], "b": centers[j], "d": _chebyshev(centers[i], centers[j])})
+	pairs.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x["d"]) < int(y["d"]))
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, width, height)
+	grid.cell_size = Vector2(1, 1)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for y in range(height):
+		for x in range(width):
+			var terrain := int(tiles[y][x])
+			if terrain == AdventureModelDefine.ROCK or terrain == AdventureModelDefine.WATER:
+				grid.set_point_solid(Vector2i(x, y), true)
+			else:
+				grid.set_point_weight_scale(Vector2i(x, y), rng.randf_range(1.0, 2.4))
+	var links := clampi(centers.size() / 2, 1, 14)
+	var linked := 0
+	var used: Dictionary = {}
+	for pair in pairs:
+		if linked >= links:
+			break
+		var a: Vector2i = pair["a"]
+		var b: Vector2i = pair["b"]
+		if used.has(a) and used.has(b):
+			continue
+		var from_cell := _lake_outlet(tiles, width, height, a, b)
+		var to_cell := _lake_outlet(tiles, width, height, b, a)
+		if from_cell.x < 0 or to_cell.x < 0:
+			continue
+		var path := grid.get_id_path(from_cell, to_cell)
+		if path.size() < 2:
+			continue
+		# A* 允许斜走，斜步的两格只是角对角相接；补一格正交邻居，水带才能实际连成一条。
+		var cells: Array = []
+		var prev := Vector2i(-1, -1)
+		for cell in path:
+			if prev.x >= 0 and prev.x != cell.x and prev.y != cell.y:
+				var first := Vector2i(prev.x, cell.y)
+				var second := Vector2i(cell.x, prev.y)
+				var bridge := first if rng.randf() < 0.5 else second
+				if int(tiles[bridge.y][bridge.x]) == AdventureModelDefine.ROCK:
+					bridge = second if bridge == first else first
+				if int(tiles[bridge.y][bridge.x]) != AdventureModelDefine.ROCK:
+					cells.append(bridge)
+			cells.append(cell)
+			prev = cell
+		var carved := 0
+		for cell in cells:
+			if int(tiles[cell.y][cell.x]) == AdventureModelDefine.WATER:
+				continue
+			tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+			carved += 1
+		if carved < 2:
+			continue
+		linked += 1
+		used[a] = true
+		used[b] = true
+
+
+## 出水口：只从这个湖自己的水面泛洪（4 邻居、离湖心 8 格内），
+## 挑挨着陆地、且离对方湖最近的那块地；不碰别人的水，湖就不会被接进海里。
+static func _lake_outlet(tiles: Array, width: int, height: int, center: Vector2i, toward: Vector2i) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_distance := 1e18
+	var seen: Dictionary = {center: true}
+	var queue: Array = [center]
+	var head := 0
+	while head < queue.size():
+		var water_cell: Vector2i = queue[head]
+		head += 1
+		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var land: Vector2i = water_cell + dir
+			if land.x < 1 or land.y < 1 or land.x >= width - 1 or land.y >= height - 1:
+				continue
+			var terrain := int(tiles[land.y][land.x])
+			if terrain == AdventureModelDefine.WATER:
+				if seen.has(land) or Vector2(land).distance_to(Vector2(center)) > 8.0:
+					continue
+				seen[land] = true
+				queue.append(land)
+				continue
+			if terrain == AdventureModelDefine.ROCK:
+				continue
+			var distance := Vector2(land).distance_squared_to(Vector2(toward))
+			if distance < best_distance:
+				best_distance = distance
+				best = land
+	return best
+
+
+## 按面积目标铺山岩：滑条写 9%，最终地图就约 9%（海 carve 之前先铺够，海里那部分随后被水覆盖）。
+static func _carve_rock(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, density: float) -> void:
+	var target := int(round(float(width * height) * clampf(density, 0.0, 0.85)))
+	var painted := 0
+	var guard := 0
+	while painted < target and guard < 8000:
+		guard += 1
+		var cell := Vector2i(rng.randi_range(2, width - 3), rng.randi_range(2, height - 3))
+		var length := rng.randi_range(8, 20)
+		for step in range(length):
+			var terrain := _terrain_at(tiles, width, height, cell)
+			if terrain != AdventureModelDefine.WATER and terrain != AdventureModelDefine.ROCK:
+				_set_tile(tiles, width, height, cell, AdventureModelDefine.ROCK)
+				painted += 1
+				if rng.randf() < 0.45:
+					var side := cell + (Vector2i(rng.randi_range(-1, 1), rng.randi_range(-1, 1)))
+					var side_terrain := _terrain_at(tiles, width, height, side)
+					if side_terrain != AdventureModelDefine.WATER and side_terrain != AdventureModelDefine.ROCK:
+						_set_tile(tiles, width, height, side, AdventureModelDefine.ROCK)
+						painted += 1
+			var dir: Vector2i = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN][rng.randi_range(0, 3)]
+			cell += dir
+			if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
+				break
+
+
+## 按面积目标铺森林：大块斑块直到铺满目标格数。
+static func _carve_forest(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, density: float) -> void:
+	var target := int(round(float(width * height) * clampf(density, 0.0, 0.85)))
+	var painted := 0
+	var guard := 0
+	while painted < target and guard < 8000:
+		guard += 1
+		var center := Vector2i(rng.randi_range(2, width - 3), rng.randi_range(2, height - 3))
+		painted += _blob(tiles, width, height, center, rng.randi_range(3, 6), AdventureModelDefine.FOREST, rng, 0.8, true)
+
+
+static func _carve_dirt(tiles: Array, width: int, height: int, rng: RandomNumberGenerator) -> void:
+	var patches := maxi(2, int(width * height / 500))
+	for i in range(patches):
+		var center := Vector2i(rng.randi_range(3, width - 4), rng.randi_range(3, height - 4))
+		_blob(tiles, width, height, center, rng.randi_range(3, 5), AdventureModelDefine.DIRT, rng, 0.75, true)
+
+
+static func _blob(tiles: Array, width: int, height: int, center: Vector2i, radius: int, terrain: int, rng: RandomNumberGenerator, chance: float, skip_water: bool) -> int:
+	var painted := 0
+	for dy in range(-radius, radius + 1):
+		for dx in range(-radius, radius + 1):
+			if dx * dx + dy * dy > radius * radius:
+				continue
+			if rng.randf() > chance:
+				continue
+			var cell := Vector2i(center.x + dx, center.y + dy)
+			if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+				continue
+			if skip_water and int(tiles[cell.y][cell.x]) in [AdventureModelDefine.WATER, AdventureModelDefine.ROCK]:
+				continue
+			if int(tiles[cell.y][cell.x]) == terrain:
+				continue
+			_set_tile(tiles, width, height, cell, terrain)
+			painted += 1
+	return painted
+
+
+static func _set_tile(tiles: Array, width: int, height: int, cell: Vector2i, terrain: int) -> void:
+	if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+		return
+	tiles[cell.y][cell.x] = terrain
+
+
+static func _terrain_at(tiles: Array, width: int, height: int, cell: Vector2i) -> int:
+	if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+		return AdventureModelDefine.WATER
+	return int(tiles[cell.y][cell.x])
+
+
+static func _walkable(terrain: int) -> bool:
+	return terrain != AdventureModelDefine.WATER and terrain != AdventureModelDefine.ROCK
+
+
+## 落点周围 margin 格内不能有水：建筑/矿洞/资源的立绘会压到水面，看起来像泡在水里。
+static func _dry_around(tiles: Array, width: int, height: int, cell: Vector2i, margin: int) -> bool:
+	for dy in range(-margin, margin + 1):
+		for dx in range(-margin, margin + 1):
+			if _terrain_at(tiles, width, height, cell + Vector2i(dx, dy)) == AdventureModelDefine.WATER:
+				return false
+	return true
+
+
+## 生成期给建筑留的空档，按建筑立绘系数等比例放大：立绘放大多少，建筑之间的缝、
+## 离水与离出生点的净空就跟着放大多少（否则放大的房子会互相压着画）。
+## 系数 1 时逐格等于旧口径；石灯/草垛这类不吃放大系数的摆件不走这里。
+static func _art_gap(cells: int) -> int:
+	return int(round(float(cells) * AdventureModelDefine.BUILDING_ART_SCALE))
+
+
+## 3×3 邻域内没有水（图外不算水，山仍可顶到图边）：山立绘底座比一格宽，邻格是水
+## 看起来就是山泡在水里。与 _dry_around 的差别只在图外语义：_dry_around 把图外当水。
+static func _dry_ring(tiles: Array, width: int, height: int, cell: Vector2i) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var nx: int = cell.x + dx
+			var ny: int = cell.y + dy
+			if nx < 0 or ny < 0 or nx >= width or ny >= height:
+				continue
+			if int(tiles[ny][nx]) == AdventureModelDefine.WATER:
+				return false
+	return true
+
+
+## 距离场版 _dry_around（>256² 分档用）：margin 方格不出图界且离水距离 > margin。
+## 与 _dry_around 逐格一致——图外按水算的口径折进边距判断，切比雪夫距离场由 8 邻 BFS 给出
+## （job 侧 seeds 阶段分块预计算，查询 O(1)）。
+static func _dry_around_field(dist: PackedInt32Array, width: int, height: int, cell: Vector2i, margin: int) -> bool:
+	if cell.x < margin or cell.y < margin or cell.x >= width - margin or cell.y >= height - margin:
+		return false
+	return dist[cell.y * width + cell.x] > margin
+
+
+static func _move_cost(terrain: int) -> float:
+	if terrain == AdventureModelDefine.FOREST:
+		return 2.0
+	return 1.0
+
+
+# ------------------------------------------------------------------ 陆块 / 区域
+
+static func _hash01(x: int, y: int, seed_value: int) -> float:
+	var n: int = x * 374761393 + y * 668265263 + seed_value * 1442695041
+	n = (n ^ (n >> 13)) * 1274126177
+	n = n ^ (n >> 16)
+	return float(absi(n) % 1000003) / 1000003.0
+
+
+static func _value_noise(x: float, y: float, seed_value: int) -> float:
+	var xi := floori(x)
+	var yi := floori(y)
+	var xf := x - float(xi)
+	var yf := y - float(yi)
+	var u := xf * xf * (3.0 - 2.0 * xf)
+	var v := yf * yf * (3.0 - 2.0 * yf)
+	var a := _hash01(xi, yi, seed_value)
+	var b := _hash01(xi + 1, yi, seed_value)
+	var c := _hash01(xi, yi + 1, seed_value)
+	var d := _hash01(xi + 1, yi + 1, seed_value)
+	return lerpf(lerpf(a, b, u), lerpf(c, d, u), v)
+
+
+static func _fbm(x: float, y: float, seed_value: int) -> float:
+	var total := 0.0
+	var amp := 0.5
+	var freq := 1.0
+	for i in range(4):
+		total += _value_noise(x * freq, y * freq, seed_value + i * 101) * amp
+		freq *= 2.0
+		amp *= 0.5
+	return total
+
+
+
+
+## 收尾：和被山围死、与主陆块断开的小块可行走地盘填回 ROCK，避免留下走不到的死角。
+static func _fill_dry_pockets(tiles: Array, width: int, height: int, fast: bool = false) -> void:
+	if fast:
+		# >256² 分档：共用 int 索引连通块标注（次序与字典版一致），主块判定与回填规则不变。
+		var labeled := _label_walkable(tiles, width, height)
+		var fast_groups: Array = labeled["groups"]
+		if fast_groups.size() <= 1:
+			return
+		var fast_main := 0
+		for i in range(fast_groups.size()):
+			if (fast_groups[i] as Array).size() > (fast_groups[fast_main] as Array).size():
+				fast_main = i
+		for i in range(fast_groups.size()):
+			if i == fast_main:
+				continue
+			for cell in fast_groups[i]:
+				tiles[cell.y][cell.x] = AdventureModelDefine.ROCK
+		return
+	var seen: Dictionary = {}
+	var groups: Array = []
+	for y in range(height):
+		for x in range(width):
+			var start := Vector2i(x, y)
+			if seen.has(start) or not _walkable(int(tiles[y][x])):
+				continue
+			var cells: Array = []
+			var queue: Array = [start]
+			var head := 0
+			seen[start] = true
+			while head < queue.size():
+				var cell: Vector2i = queue[head]
+				head += 1
+				cells.append(cell)
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var next: Vector2i = cell + dir
+					if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+						continue
+					if seen.has(next) or not _walkable(int(tiles[next.y][next.x])):
+						continue
+					seen[next] = true
+					queue.append(next)
+			groups.append(cells)
+	if groups.size() <= 1:
+		return
+	var main := 0
+	for i in range(groups.size()):
+		if (groups[i] as Array).size() > (groups[main] as Array).size():
+			main = i
+	for i in range(groups.size()):
+		if i == main:
+			continue
+		for cell in groups[i]:
+			tiles[cell.y][cell.x] = AdventureModelDefine.ROCK
+
+
+## 出生点清场：按立绘系数放大后的半径内山岩改草地，移走会挡路的山/石/景物；
+## 城镇保留，避免出生点被后放的石头/树围死走不动。
+static func _clear_start_area(tiles: Array, width: int, height: int, starts: Array, objects: Array) -> void:
+	if starts.is_empty():
+		return
+	var cleared: Dictionary = {}
+	for raw_start in starts:
+		if not (raw_start is Dictionary):
+			continue
+		var hero: Dictionary = (raw_start as Dictionary).get("hero", {})
+		var cx := int(hero.get("x", -1))
+		var cy := int(hero.get("y", -1))
+		if cx < 0 or cy < 0:
+			continue
+		for dy in range(-_art_gap(2), _art_gap(2) + 1):
+			for dx in range(-_art_gap(2), _art_gap(2) + 1):
+				var cell := Vector2i(cx + dx, cy + dy)
+				if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+					continue
+				cleared[cell] = true
+				if int(tiles[cell.y][cell.x]) == AdventureModelDefine.ROCK:
+					tiles[cell.y][cell.x] = AdventureModelDefine.GRASS
+	if cleared.is_empty():
+		return
+	var kept: Array = []
+	for raw in objects:
+		if not (raw is Dictionary):
+			kept.append(raw)
+			continue
+		var obj: Dictionary = raw
+		var type := str(obj.get("type", ""))
+		if type == "town":
+			kept.append(obj)
+			continue
+		var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		var blocking := type == "mountain" or type == "rock" or (type == "prop" and bool(obj.get("block", false)))
+		if cleared.has(cell) and blocking:
+			continue
+		kept.append(obj)
+	objects.clear()
+	objects.append_array(kept)
+
+
+static func _random_land_cell(tiles: Array, width: int, height: int, rng: RandomNumberGenerator) -> Vector2i:
+	for attempt in range(80):
+		var x := rng.randi_range(2, width - 3)
+		var y := rng.randi_range(2, height - 3)
+		var terrain := int(tiles[y][x])
+		if terrain != AdventureModelDefine.WATER and terrain != AdventureModelDefine.ROCK:
+			return Vector2i(x, y)
+	return Vector2i(-1, -1)
+
+
+## 山脉：沿平滑转向的长链连续行走，可侧向加厚、可分支、可在旧链端点续接；
+## 链长随地图尺寸增长，相邻格视觉相接，形成连绵山脉。格子改成 ROCK，世界场景不可行走。
+static func _carve_mountains(tiles: Array, width: int, height: int, rng: RandomNumberGenerator) -> Array:
+	var result: Array = []
+	var painted: Dictionary = {}
+	var extent := Vector2(float(width), float(height)).length()
+	var walkable_cells := 0
+	for y in range(height):
+		for x in range(width):
+			if _walkable(int(tiles[y][x])):
+				walkable_cells += 1
+	var chain_count := clampi(int(round(float(walkable_cells) / 800.0)), 3, 14)
+	var ends: Array = []
+	for chain_index in range(chain_count):
+		var start := _ridge_start(tiles, width, height, rng, ends)
+		if start.x < 0:
+			continue
+		var target := _ridge_target(start, width, height, rng, extent)
+		var end := _walk_ridge(tiles, width, height, rng, result, painted, chain_index, start, target, 0)
+		if end.x >= 0:
+			ends.append(end)
+	var area := width * height
+	for i in range(clampi(int(round(float(area) / 220.0)), 6, 120)):
+		var cell := _random_land_cell(tiles, width, height, rng)
+		if cell.x < 0:
+			continue
+		tiles[cell.y][cell.x] = AdventureModelDefine.ROCK
+		result.append({
+			"id": "rock_%d" % result.size(),
+			"type": "rock",
+			"x": cell.x,
+			"y": cell.y,
+			"variant": "group" if rng.randf() < 0.7 else "one",
+		})
+	# 石堆群：2~4 格连在一起，视觉上更密
+	for cluster in range(clampi(int(round(float(area) / 1500.0)), 2, 32)):
+		var cursor := _random_land_cell(tiles, width, height, rng)
+		if cursor.x < 0:
+			continue
+		for step in range(rng.randi_range(2, 4)):
+			if cursor.x < 1 or cursor.y < 1 or cursor.x >= width - 1 or cursor.y >= height - 1:
+				break
+			var terrain := int(tiles[cursor.y][cursor.x])
+			if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK:
+				break
+			tiles[cursor.y][cursor.x] = AdventureModelDefine.ROCK
+			result.append({
+				"id": "rock_%d" % result.size(),
+				"type": "rock",
+				"x": cursor.x,
+				"y": cursor.y,
+				"variant": "group",
+			})
+			cursor += Vector2i(rng.randi_range(-1, 1), rng.randi_range(-1, 1))
+	_open_mountain_passages(tiles, width, height, result)
+	return result
+
+
+## 孤岛：除最大可行走陆块外，其余可行走小块一律沉成水面，保证世界只有一块连通陆地。
+static func _sink_islands(tiles: Array, width: int, height: int, fast: bool = false) -> void:
+	if fast:
+		# >256² 分档：可行走连通块与海上孤岩两趟都换 int 索引 BFS，沉岛规则与字典版逐条一致。
+		var labeled := _label_walkable(tiles, width, height)
+		var groups: Array = labeled["groups"]
+		if groups.size() > 1:
+			var main := 0
+			for i in range(groups.size()):
+				if (groups[i] as Array).size() > (groups[main] as Array).size():
+					main = i
+			for i in range(groups.size()):
+				# 只沉掉 1~7 格的小碎块；成规模的岛屿保留，后面用石桥连起来。
+				if i == main or (groups[i] as Array).size() >= 8:
+					continue
+				for cell in groups[i]:
+					tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+		# 海上孤岩：整簇 ROCK 都不挨可行走陆地，也沉成水面
+		var total := width * height
+		var visited := PackedByteArray()
+		visited.resize(total)
+		var queue := PackedInt32Array()
+		queue.resize(total)
+		for y in range(height):
+			for x in range(width):
+				var start := y * width + x
+				if visited[start] != 0 or int(tiles[y][x]) != AdventureModelDefine.ROCK:
+					continue
+				var cluster: Array = []
+				var head := 0
+				var tail := 0
+				var touches_land := false
+				visited[start] = 1
+				queue[tail] = start
+				tail += 1
+				while head < tail:
+					var index := queue[head]
+					head += 1
+					@warning_ignore("integer_division")
+					var cy := index / width
+					var cx := index - cy * width
+					cluster.append(Vector2i(cx, cy))
+					for dy in range(-1, 2):
+						for dx in range(-1, 2):
+							if dx == 0 and dy == 0:
+								continue
+							var nx := cx + dx
+							var ny := cy + dy
+							if nx < 0 or ny < 0 or nx >= width or ny >= height:
+								continue
+							var terrain := int(tiles[ny][nx])
+							if terrain == AdventureModelDefine.ROCK:
+								var nindex := ny * width + nx
+								if visited[nindex] == 0:
+									visited[nindex] = 1
+									queue[tail] = nindex
+									tail += 1
+							elif terrain != AdventureModelDefine.WATER:
+								touches_land = true
+				if not touches_land:
+					for cell in cluster:
+						tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+		return
+	var comp: Dictionary = {}
+	var groups: Array = []
+	for y in range(height):
+		for x in range(width):
+			var start := Vector2i(x, y)
+			if comp.has(start) or not _walkable(int(tiles[y][x])):
+				continue
+			var cells: Array = []
+			var queue: Array = [start]
+			var head := 0
+			comp[start] = groups.size()
+			while head < queue.size():
+				var cell: Vector2i = queue[head]
+				head += 1
+				cells.append(cell)
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var next: Vector2i = cell + dir
+					if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+						continue
+					if comp.has(next) or not _walkable(int(tiles[next.y][next.x])):
+						continue
+					comp[next] = groups.size()
+					queue.append(next)
+			groups.append(cells)
+	if groups.size() <= 1:
+		return
+	var main := 0
+	for i in range(groups.size()):
+		if (groups[i] as Array).size() > (groups[main] as Array).size():
+			main = i
+	for i in range(groups.size()):
+		# 只沉掉 1~7 格的小碎块；成规模的岛屿保留，后面用石桥连起来。
+		if i == main or (groups[i] as Array).size() >= 8:
+			continue
+		for cell in groups[i]:
+			tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+	# 海上孤岩：整簇 ROCK 都不挨可行走陆地，也沉成水面
+	var visited: Dictionary = {}
+	for y in range(height):
+		for x in range(width):
+			var start := Vector2i(x, y)
+			if visited.has(start) or int(tiles[y][x]) != AdventureModelDefine.ROCK:
+				continue
+			var cluster: Array = []
+			var queue: Array = [start]
+			var head := 0
+			var touches_land := false
+			visited[start] = true
+			while head < queue.size():
+				var cell: Vector2i = queue[head]
+				head += 1
+				cluster.append(cell)
+				for dy in range(-1, 2):
+					for dx in range(-1, 2):
+						if dx == 0 and dy == 0:
+							continue
+						var next := cell + Vector2i(dx, dy)
+						if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+							continue
+						var terrain := int(tiles[next.y][next.x])
+						if terrain == AdventureModelDefine.ROCK:
+							if not visited.has(next):
+								visited[next] = true
+								queue.append(next)
+						elif terrain != AdventureModelDefine.WATER:
+							touches_land = true
+			if not touches_land:
+				for cell in cluster:
+					tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+
+
+## 山口：被山体整个围住、又不挨水也不挨图边的可行走小块，沿最薄的岩层凿一条路，
+## 中心铺 ROAD、两侧各清一格山体（共 3 格宽），并删掉凿掉位置的山/石物件。只穿岩不穿水。
+static func _open_mountain_passages(tiles: Array, width: int, height: int, objects: Array) -> void:
+	var comp: Dictionary = {}
+	var comp_cells: Array = []
+	for y in range(height):
+		for x in range(width):
+			var start := Vector2i(x, y)
+			if comp.has(start) or not _walkable(int(tiles[y][x])):
+				continue
+			var cells: Array = []
+			var queue: Array = [start]
+			var head := 0
+			comp[start] = comp_cells.size()
+			while head < queue.size():
+				var cell: Vector2i = queue[head]
+				head += 1
+				cells.append(cell)
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var next: Vector2i = cell + dir
+					if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+						continue
+					if comp.has(next) or not _walkable(int(tiles[next.y][next.x])):
+						continue
+					comp[next] = comp_cells.size()
+					queue.append(next)
+			comp_cells.append(cells)
+	if comp_cells.size() <= 1:
+		return
+	var main_id := 0
+	for i in range(comp_cells.size()):
+		if (comp_cells[i] as Array).size() > (comp_cells[main_id] as Array).size():
+			main_id = i
+	var total := width * height
+	var dist: Array = []
+	dist.resize(total)
+	dist.fill(-1)
+	var parent: Array = []
+	parent.resize(total)
+	parent.fill(-1)
+	var frontier: Array = []
+	for raw_cell in comp_cells[main_id]:
+		var cell: Vector2i = raw_cell
+		var index := cell.y * width + cell.x
+		dist[index] = 0
+		parent[index] = index
+		frontier.append(cell)
+	var next_frontier: Array = []
+	var head := 0
+	var pocket_cell: Dictionary = {}
+	while true:
+		if head >= frontier.size():
+			if next_frontier.is_empty():
+				break
+			frontier = next_frontier
+			next_frontier = []
+			head = 0
+		var cell: Vector2i = frontier[head]
+		head += 1
+		var index := cell.y * width + cell.x
+		var depth := int(dist[index])
+		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + dir
+			if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+				continue
+			var nindex := next.y * width + next.x
+			if dist[nindex] >= 0:
+				continue
+			var terrain := int(tiles[next.y][next.x])
+			if terrain == AdventureModelDefine.WATER:
+				continue
+			var rock := terrain == AdventureModelDefine.ROCK
+			dist[nindex] = depth + (1 if rock else 0)
+			parent[nindex] = index
+			if rock:
+				next_frontier.append(next)
+			else:
+				frontier.append(next)
+			if rock:
+				continue
+			var id := int(comp.get(next, -1))
+			if id >= 0 and id != main_id and not pocket_cell.has(id):
+				pocket_cell[id] = next
+	if pocket_cell.is_empty():
+		return
+	var cleared: Dictionary = {}
+	for id in pocket_cell.keys():
+		var cell: Vector2i = pocket_cell[id]
+		var guard := 0
+		while guard < 400:
+			var index := cell.y * width + cell.x
+			if int(parent[index]) == index:
+				break
+			if int(tiles[cell.y][cell.x]) == AdventureModelDefine.ROCK:
+				tiles[cell.y][cell.x] = AdventureModelDefine.ROAD
+				cleared[cell] = true
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var side: Vector2i = cell + dir
+					if side.x < 1 or side.y < 1 or side.x >= width - 1 or side.y >= height - 1:
+						continue
+					if int(tiles[side.y][side.x]) == AdventureModelDefine.ROCK:
+						tiles[side.y][side.x] = AdventureModelDefine.DIRT
+						cleared[side] = true
+			var pindex := int(parent[index])
+			cell = Vector2i(pindex % width, pindex / width)
+			guard += 1
+	if cleared.is_empty():
+		return
+	# 凿开的格上不许再留着山/石立绘：只按锚点删会漏掉"锚点在旁边、立绘盖住凿口"的山，
+	# 运行时路面放行就把那格变成山里的可走格。按 footprint 命中删整座。
+	var kept: Array = []
+	for obj in objects:
+		if _object_covers_cleared(obj, cleared):
+			continue
+		kept.append(obj)
+	objects.clear()
+	objects.append_array(kept)
+
+
+## 物件锚点或立绘 footprint 是否压到被凿开的格。只对山/石算 footprint；
+## 其余物件仍按锚点（保持旧行为：锚点被凿掉就移除）。
+static func _object_covers_cleared(obj: Dictionary, cleared: Dictionary) -> bool:
+	if not (obj is Dictionary):
+		return false
+	var anchor := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+	if cleared.has(anchor):
+		return true
+	var type := str(obj.get("type", ""))
+	if type != "mountain" and type != "rock":
+		return false
+	var offsets: Array = mass_footprint_of(type,
+			str(obj.get("variant", "big" if type == "mountain" else "one")))
+	for raw_off in offsets:
+		if cleared.has(anchor + (raw_off as Vector2i)):
+			return true
+	return false
+
+
+static func _ridge_start(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, ends: Array) -> Vector2i:
+	if not ends.is_empty() and rng.randf() < 0.15:
+		return ends[rng.randi_range(0, ends.size() - 1)]
+	return _random_land_cell(tiles, width, height, rng)
+
+
+static func _ridge_target(start: Vector2i, width: int, height: int, rng: RandomNumberGenerator, extent: float) -> Vector2i:
+	var angle := rng.randf() * TAU
+	var distance := maxf(10.0, extent * rng.randf_range(0.12, 0.22))
+	var target := Vector2(start) + Vector2(cos(angle), sin(angle)) * distance
+	return Vector2i(clampi(roundi(target.x), 2, width - 3), clampi(roundi(target.y), 2, height - 3))
+
+
+static func _ridge_can_paint(tiles: Array, width: int, height: int, cell: Vector2i) -> bool:
+	if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
+		return false
+	# 山只画在"本格与 3×3 邻域都无水"的格子上：山立绘（big 360×285）比一格宽，
+	# 底座必然压到相邻格，邻格是水就成了"山刷到水里"。石头立绘小，不受这条管。
+	return _dry_ring(tiles, width, height, cell)
+
+
+## 朝目标点蜿蜒前进：主线按正弦摆动，遇水/图边/已画格侧移一格再试，连续受阻就收尾。
+## 途中按间隔斜向分叉一条短支岭（只分一级），整体是细长的连续山脉而不是闭环。
+static func _walk_ridge(tiles: Array, width: int, height: int, rng: RandomNumberGenerator, result: Array, painted: Dictionary, chain_id: int, start: Vector2i, target: Vector2i, depth: int) -> Vector2i:
+	var cursor := Vector2(start)
+	var phase := rng.randf() * TAU
+	var wobble := rng.randf_range(0.35, 0.6)
+	var last_valid := Vector2i(-1, -1)
+	var limit := int(Vector2(target - start).length() * 1.8) + 8
+	for step in range(limit):
+		var to_target := Vector2(target) - cursor
+		var distance := to_target.length()
+		if distance < 2.0:
+			break
+		var base := to_target / maxf(distance, 0.001)
+		var perp := Vector2(-base.y, base.x)
+		var heading := (base + perp * sin(float(step) * 0.14 + phase) * wobble).normalized()
+		var cell := Vector2i(roundi(cursor.x), roundi(cursor.y))
+		if not _ridge_can_paint(tiles, width, height, cell) or painted.has(cell):
+			cursor += perp
+			cell = Vector2i(roundi(cursor.x), roundi(cursor.y))
+			if not _ridge_can_paint(tiles, width, height, cell) or painted.has(cell):
+				break
+		last_valid = cell
+		_paint_ridge_cell(tiles, result, painted, chain_id, cell, rng)
+		if rng.randf() < 0.15:
+			var side := cell + Vector2i(roundi(perp.x), roundi(perp.y))
+			if _ridge_can_paint(tiles, width, height, side) and not painted.has(side):
+				_paint_ridge_cell(tiles, result, painted, chain_id, side, rng)
+		if depth < 1 and step > 8 and step % 24 == 0 and rng.randf() < 0.35:
+			var side_sign := 1.0 if rng.randf() < 0.5 else -1.0
+			var branch_end := cursor + perp * side_sign * rng.randf_range(15.0, 35.0) + base * rng.randf_range(5.0, 20.0)
+			var branch_cell := Vector2i(clampi(roundi(branch_end.x), 2, width - 3), clampi(roundi(branch_end.y), 2, height - 3))
+			_walk_ridge(tiles, width, height, rng, result, painted, chain_id, cell, branch_cell, depth + 1)
+		cursor += heading
+	return last_valid
+
+
+static func _paint_ridge_cell(tiles: Array, result: Array, painted: Dictionary, chain_id: int, cell: Vector2i, rng: RandomNumberGenerator) -> void:
+	painted[cell] = true
+	var variant := "big" if rng.randf() < 0.65 else "hill"
+	# 把真实 footprint 覆盖的格都标成 ROCK，不只锚点格。
+	var footprint := mass_footprint_of("mountain", variant)
+	for offset in footprint:
+		var covered: Vector2i = cell + offset
+		if covered.x >= 0 and covered.y >= 0 and covered.x < tiles[0].size() and covered.y < tiles.size():
+			tiles[covered.y][covered.x] = AdventureModelDefine.ROCK
+	result.append({
+		"id": "mountain_%d" % result.size(),
+		"type": "mountain",
+		"x": cell.x,
+		"y": cell.y,
+		"variant": variant,
+		"range": chain_id,
+	})
+
+
+## 山脉缝合：山按 8 连通归团；两团最近距离在 2~merge_gap 格之间时，沿最近那对格之间把空格
+## 补成山，两团融成一团——画面上两张山图之间不再留"看着连、其实一道窄缝"的口子。
+## 距离大于 merge_gap 的才允许是一条山谷/走廊；merge_gap = 0 关闭。
+## 只读几何、不吃随机数，≤256² 与 >256² 两条生成路径共用这一份，同 seed 结果一致。
+static func _merge_mountain_groups(tiles: Array, width: int, height: int, result: Array,
+		merge_gap: int, keep_clear: Dictionary) -> void:
+	if merge_gap < 2:
+		return
+	for round_index in range(RIDGE_MERGE_ROUNDS):
+		var occupied: Dictionary = {}
+		var mountains: Array = []
+		for raw in result:
+			if not (raw is Dictionary):
+				continue
+			var obj: Dictionary = raw
+			var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+			occupied[cell] = obj
+			if str(obj.get("type", "")) == "mountain":
+				mountains.append(cell)
+		if mountains.size() < 2:
+			return
+		var group_of := _mountain_groups(mountains)
+		var fills: Array = []
+		var used: Dictionary = {}
+		for raw_cell in mountains:
+			var cell: Vector2i = raw_cell
+			var path := _merge_path(cell, int(group_of[cell]), group_of, occupied, keep_clear,
+				tiles, width, height, merge_gap)
+			if path.is_empty():
+				continue
+			var blocked := false
+			for index in range(1, path.size() - 1):
+				if used.has(path[index]):
+					blocked = true
+					break
+			if blocked:
+				continue
+			var source: Dictionary = occupied[cell]
+			for index in range(1, path.size() - 1):
+				var mid: Vector2i = path[index]
+				used[mid] = true
+				fills.append([mid, str(source.get("variant", "big")), int(source.get("range", -1))])
+		if fills.is_empty():
+			return
+		for entry in fills:
+			var cell: Vector2i = entry[0]
+			var variant: String = str(entry[1])
+			# 缝合补的山也按真实 footprint 占格，不只锚点。
+			var footprint := mass_footprint_of("mountain", variant)
+			for offset in footprint:
+				var covered: Vector2i = cell + offset
+				if covered.x >= 0 and covered.y >= 0 and covered.x < width and covered.y < height:
+					tiles[covered.y][covered.x] = AdventureModelDefine.ROCK
+			var added := {
+				"id": "mountain_%d" % result.size(),
+				"type": "mountain",
+				"x": cell.x,
+				"y": cell.y,
+				"variant": variant,
+			}
+			if int(entry[2]) >= 0:
+				added["range"] = int(entry[2])
+			result.append(added)
+
+
+## 从一座山出发，在 merge_gap 步内找一条通向"别的团"的最短空格通路：只走能落子的空格
+## （不压物件、不落水边、不进路边/起点净空），找到就返回整条路径（含两端山）。
+static func _merge_path(cell: Vector2i, group: int, group_of: Dictionary, occupied: Dictionary,
+		keep_clear: Dictionary, tiles: Array, width: int, height: int, merge_gap: int) -> Array:
+	var came: Dictionary = {cell: cell}
+	var depth: Dictionary = {cell: 0}
+	var queue: Array = [cell]
+	var head := 0
+	while head < queue.size():
+		var current: Vector2i = queue[head]
+		head += 1
+		var steps := int(depth[current])
+		if steps >= merge_gap:
+			continue
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				if dx == 0 and dy == 0:
+					continue
+				var next := current + Vector2i(dx, dy)
+				if group_of.has(next):
+					if int(group_of[next]) != group:
+						# 目标山不在 BFS 的 came 表里，回溯到当前格再把目标接上
+						var path := _path_from(came, cell, current)
+						path.append(next)
+						return path
+					continue
+				if came.has(next) or occupied.has(next) or keep_clear.has(next):
+					continue
+				if is_path(int(_terrain_at(tiles, width, height, next))):
+					continue
+				if not _ridge_can_paint(tiles, width, height, next):
+					continue
+				came[next] = current
+				depth[next] = steps + 1
+				queue.append(next)
+	return []
+
+
+## 回溯出 cell -> target 的整条路径（含两端）。
+static func _path_from(came: Dictionary, cell: Vector2i, target: Vector2i) -> Array:
+	var path: Array = [target]
+	var cursor := target
+	while cursor != cell:
+		cursor = came[cursor]
+		path.push_front(cursor)
+	return path
+
+
+## 山按 8 连通归团：返回 格 -> 团号（团号从 0 起，按落子顺序）。
+static func _mountain_groups(cells: Array) -> Dictionary:
+	var in_set: Dictionary = {}
+	for raw in cells:
+		in_set[raw] = true
+	var group_of: Dictionary = {}
+	var label := 0
+	for raw in cells:
+		var start: Vector2i = raw
+		if group_of.has(start):
+			continue
+		group_of[start] = label
+		var queue: Array = [start]
+		var head := 0
+		while head < queue.size():
+			var cell: Vector2i = queue[head]
+			head += 1
+			for dy in range(-1, 2):
+				for dx in range(-1, 2):
+					if dx == 0 and dy == 0:
+						continue
+					var next := cell + Vector2i(dx, dy)
+					if in_set.has(next) and not group_of.has(next):
+						group_of[next] = label
+						queue.append(next)
+		label += 1
+	return group_of
+
+
+## 补山不许落在这上面：每一格路的两侧 2 格（"路边不长山"）+ 每个英雄起点 2 格
+## （清过的开场空地）。这两处一旦被补上的山占住，等于把别的工序定的规则顶掉。
+static func _ridge_seal_keep_clear(tiles: Array, width: int, height: int, starts: Array,
+		objects: Array = [], shapes: Dictionary = {}) -> Dictionary:
+	var keep: Dictionary = {}
+	for y in range(height):
+		var row: Array = tiles[y]
+		for x in range(width):
+			if not is_path(int(row[x])):
+				continue
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					var cell := Vector2i(x + dx, y + dy)
+					if cell.x >= 0 and cell.y >= 0 and cell.x < width and cell.y < height:
+						keep[cell] = true
+	for raw_start in starts:
+		if not (raw_start is Dictionary):
+			continue
+		var hero: Dictionary = (raw_start as Dictionary).get("hero", {})
+		var cx := int(hero.get("x", -1))
+		var cy := int(hero.get("y", -1))
+		if cx < 0 or cy < 0:
+			continue
+		for dy in range(-2, 3):
+			for dx in range(-2, 3):
+				keep[Vector2i(cx + dx, cy + dy)] = true
+	# 矿洞净空：矿位本格和门前五格不许被后补的山压住。按反向占地算——
+	# 想保护格 P，就不能在 P - offset 落山（offset 取两种山的 footprint）。
+	var protected: Dictionary = {}
+	for raw in objects:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		var obj_cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		# 所有手画形状的整块占地（红格+蓝格+交互点）都保护：缝合补山不许盖到蓝格上，
+		# 否则运行时蓝格最后放行，又会把补上的山开出洞。
+		# 山/石只保护蓝格：场景物体表给山石画了红格之后，若连红格也算保护，
+		# 每座山周围一圈都成了净空，缝合就永远补不进去（11-05 断档）。红格本来就是山自己，
+		# 补到它旁边不算被占；蓝格是他手画的山口，必须留着。
+		var obj_type := str(obj.get("type", ""))
+		if not shapes.is_empty():
+			if obj_type == "mountain" or obj_type == "rock":
+				var mass_key := InteractShapes.key_of(obj)
+				for raw_off in _passage_offsets(mass_key, shapes):
+					protected[obj_cell + (raw_off as Vector2i)] = true
+			else:
+				var key := InteractShapes.key_of(obj)
+				for raw_off in _all_shape_offsets(key, shapes):
+					protected[obj_cell + (raw_off as Vector2i)] = true
+		if obj_type != "mine":
+			continue
+		protected[obj_cell] = true
+		for offset in MINE_FRONT_OFFSETS:
+			protected[obj_cell + offset] = true
+	for raw_cell in protected.keys():
+		var cell: Vector2i = raw_cell
+		for raw_variant in ["big", "hill"]:
+			var variant := str(raw_variant)
+			for offset in mass_footprint_of("mountain", variant):
+				keep[cell - offset] = true
+	return keep
+
+
+static func _random_prop_cell(tiles: Array, land: Array, occupied: Dictionary, rng: RandomNumberGenerator, dry_margin: int = 0, path_margin: int = 0, reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}, shape_key: String = "", shapes: Dictionary = {}, blocks := true) -> Vector2i:
+	if land.is_empty():
+		return Vector2i(-1, -1)
+	var map_h := tiles.size()
+	var map_w := (tiles[0] as Array).size() if map_h > 0 else 0
+	for attempt in range(220):
+		var cell: Vector2i = land[rng.randi_range(0, land.size() - 1)]
+		if occupied.has(cell) or reserved_blocked.has(cell):
+			continue
+		var terrain := int(tiles[cell.y][cell.x])
+		if is_path(terrain) or terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK:
+			continue
+		if dry_margin > 0 and not _dry_around(tiles, map_w, map_h, cell, dry_margin):
+			continue
+		if path_margin > 0 and not _path_clear_behind(tiles, map_w, map_h, cell, path_margin):
+			continue
+		# 物件自己画的整块占地也要能落：不许压到别人的障碍/通道，也不许压水。
+		if not _shape_fits(tiles, map_w, map_h, occupied, reserved_blocked, reserved_walk, cell, shape_key, shapes, blocks):
+			continue
+		return cell
+	return Vector2i(-1, -1)
+
+
+## 场景景物：树/灌木/建筑/山石/小摆件随机落点，block=true 的格子在游戏里不可行走。
+## 建筑类额外要求按立绘系数放大后的净空（默认档 3 格）无水（水里建筑以后走 WATER_BUILDING_KEYS 白名单）。
+static func _carve_props(tiles: Array, land: Array, objects: Array, occupied: Dictionary, rng: RandomNumberGenerator, multiplier: int = 1, reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}, shapes: Dictionary = {}) -> void:
+	for def in AdventureModelDefine.PROPS:
+		var key := str(def.get("key", ""))
+		var shape_key := "prop:%s" % key
+		var blocks := bool(def.get("block", false))
+		var dry_margin := _art_gap(2) if AdventureModelDefine.CITY_BUILDINGS.has(key) and not AdventureModelDefine.WATER_BUILDING_KEYS.has(key) else 0
+		# 建筑占地整块保封（压在路面上也封），挨着路就把路咬断，落点要离路一个占地进深。
+		var path_margin := _art_gap(4) if AdventureModelDefine.CITY_BUILDINGS.has(key) else 0
+		var count := int(def.get("count", 1)) * multiplier
+		for i in range(count):
+			var cell := _random_prop_cell(tiles, land, occupied, rng, dry_margin, path_margin, reserved_blocked, reserved_walk, shape_key, shapes, blocks)
+			if cell.x < 0:
+				continue
+			var obj := {
+				"id": "prop_%d" % objects.size(),
+				"type": "prop",
+				"x": cell.x,
+				"y": cell.y,
+				"variant": str(def.get("key", "")),
+				"name": str(def.get("name", "景物")),
+				"block": bool(def.get("block", false)),
+			}
+			objects.append(obj)
+			occupied[cell] = obj["id"]
+			_reserve_shape_cells(reserved_blocked, reserved_walk, cell, shape_key, str(obj["id"]), shapes, blocks)
+
+
+## 水中礁石：落在开阔水面上的石头景物，世界场景会在它脚下画一圈白色水线；
+## 只是装饰，不改地形也不挡路（水本来就不可走）。
+static func _carve_water_rocks(tiles: Array, width: int, height: int, objects: Array, occupied: Dictionary, rng: RandomNumberGenerator) -> void:
+	var count := clampi(int(round(float(width * height) / 600.0)), 4, 40)
+	var placed := 0
+	var attempts := 0
+	while placed < count and attempts < count * 80:
+		attempts += 1
+		var cell := Vector2i(rng.randi_range(1, width - 2), rng.randi_range(1, height - 2))
+		if int(tiles[cell.y][cell.x]) != AdventureModelDefine.WATER or occupied.has(cell):
+			continue
+		var water_neighbors := 0
+		for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + dir
+			if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+				continue
+			if int(tiles[next.y][next.x]) == AdventureModelDefine.WATER:
+				water_neighbors += 1
+		if water_neighbors < 2:
+			continue
+		var key: String = AdventureModelDefine.WATER_ROCKS[rng.randi_range(0, AdventureModelDefine.WATER_ROCKS.size() - 1)]
+		var obj := {
+			"id": "prop_%d" % objects.size(),
+			"type": "prop",
+			"x": cell.x,
+			"y": cell.y,
+			"variant": key,
+			"name": str(AdventureModelDefine.WATER_ROCK_NAMES.get(key, "礁石")),
+			"block": false,
+			"reef": true,
+		}
+		objects.append(obj)
+		occupied[cell] = obj["id"]
+		placed += 1
+
+
+## 可行走连通块标注（int 索引版，C 团生成降耗）：行序扫起点、4 邻 BFS，起扫次序与
+## 入队规则和各处旧 Vector2i 字典版完全一致，只是把哈希表换成 PackedInt32Array。
+## 返回 {"label": 格→组号（-1=不可走）, "groups": 每组陆格数组（出队序）}。
+## 供 >256² 分档的 component/sink/pockets/connect 复用；≤256 仍走各自原实现。
+@warning_ignore("integer_division")
+static func _label_walkable(tiles: Array, width: int, height: int) -> Dictionary:
+	var total := width * height
+	var label := PackedInt32Array()
+	label.resize(total)
+	label.fill(-1)
+	var groups: Array = []
+	var queue := PackedInt32Array()
+	queue.resize(total)
+	for y in range(height):
+		var row: Array = tiles[y]
+		for x in range(width):
+			var start := y * width + x
+			if label[start] >= 0 or not _walkable(int(row[x])):
+				continue
+			var cells: Array = []
+			var gid := groups.size()
+			label[start] = gid
+			var head := 0
+			var tail := 0
+			queue[tail] = start
+			tail += 1
+			while head < tail:
+				var index := queue[head]
+				head += 1
+				var cy := index / width
+				var cx := index - cy * width
+				cells.append(Vector2i(cx, cy))
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var nx: int = cx + (dir as Vector2i).x
+					var ny: int = cy + (dir as Vector2i).y
+					if nx < 0 or ny < 0 or nx >= width or ny >= height:
+						continue
+					var nindex := ny * width + nx
+					if label[nindex] >= 0:
+						continue
+					if not _walkable(int(tiles[ny][nx])):
+						continue
+					label[nindex] = gid
+					queue[tail] = nindex
+					tail += 1
+			groups.append(cells)
+	return {"label": label, "groups": groups}
+
+
+static func _largest_component(tiles: Array, width: int, height: int, fast: bool = false) -> Array:
+	if fast:
+		# >256² 分档：连通块标注换 int 索引版，返回的陆格数组与字典版逐格同序。
+		var labeled := _label_walkable(tiles, width, height)
+		var best: Array = []
+		for group in labeled["groups"]:
+			if (group as Array).size() > best.size():
+				best = group
+		return best
+	var visited: Dictionary = {}
+	var best: Array = []
+	for y in range(height):
+		for x in range(width):
+			var start := Vector2i(x, y)
+			if visited.has(start) or not _walkable(int(tiles[y][x])):
+				continue
+			var component: Array = []
+			var queue: Array = [start]
+			visited[start] = true
+			var head := 0
+			while head < queue.size():
+				var cell: Vector2i = queue[head]
+				head += 1
+				component.append(cell)
+				for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var next: Vector2i = cell + dir
+					if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+						continue
+					if visited.has(next) or not _walkable(int(tiles[next.y][next.x])):
+						continue
+					visited[next] = true
+					queue.append(next)
+			if component.size() > best.size():
+				best = component
+	return best
+
+
+static func _pick_zone_seeds(land: Array, count: int, rng: RandomNumberGenerator) -> Array:
+	var seeds: Array = []
+	if land.is_empty():
+		return seeds
+	var target := mini(count, maxi(1, land.size() / 40))
+	seeds.append(land[rng.randi_range(0, land.size() - 1)])
+	while seeds.size() < target:
+		var best_cell := Vector2i(-1, -1)
+		var best_distance := -1
+		for attempt in range(mini(160, land.size())):
+			var candidate: Vector2i = land[rng.randi_range(0, land.size() - 1)]
+			var nearest := 9999
+			for seed_cell in seeds:
+				nearest = mini(nearest, _chebyshev(candidate, seed_cell))
+			if nearest > best_distance:
+				best_distance = nearest
+				best_cell = candidate
+		if best_cell.x < 0 or best_distance <= 3:
+			break
+		seeds.append(best_cell)
+	return seeds
+
+
+static func _zone_map(land: Array, seeds: Array) -> Dictionary:
+	var result: Dictionary = {}
+	for cell in land:
+		var best := 0
+		var best_distance := 999999
+		for i in range(seeds.size()):
+			var dx: int = cell.x - (seeds[i] as Vector2i).x
+			var dy: int = cell.y - (seeds[i] as Vector2i).y
+			var distance := dx * dx + dy * dy
+			if distance < best_distance:
+				best_distance = distance
+				best = i
+		result[cell] = best
+	return result
+
+
+# ------------------------------------------------------------------ 物件
+
+## 表行 key -> 相对锚点的整块占地（障碍 ∪ 通道）；没有配置返回空数组。
+static func _shape_offsets(key: String, shapes: Dictionary) -> Array:
+	if shapes.is_empty() or key.is_empty():
+		return []
+	return InteractShapes.footprint_of(InteractShapes.shape_of(shapes, key))
+
+
+static func _blocked_offsets(key: String, shapes: Dictionary) -> Array:
+	if shapes.is_empty() or key.is_empty():
+		return []
+	return InteractShapes.blocked_of(InteractShapes.shape_of(shapes, key))
+
+
+## 可走偏移：通道 + 交互点/点击点；压着本物件手画红格的点格除外——
+## 那格归障碍（红格优先），不能既登记成蓝格又登记成红格。
+static func _passage_offsets(key: String, shapes: Dictionary) -> Array:
+	if shapes.is_empty() or key.is_empty():
+		return []
+	var shape := InteractShapes.shape_of(shapes, key)
+	var offsets: Array = InteractShapes.passage_of(shape)
+	var blocked_set: Dictionary = {}
+	for raw_own in InteractShapes.blocked_of(shape):
+		blocked_set[raw_own] = true
+	for raw_point in [InteractShapes.point_of(shape), InteractShapes.click_point_of(shape)]:
+		if raw_point is Vector2:
+			var point_cell: Vector2i = InteractShapes.point_cell(raw_point)
+			if blocked_set.has(point_cell) or offsets.has(point_cell):
+				continue
+			offsets.append(point_cell)
+	return offsets
+
+
+## 物件的整个画格范围：手画障碍 + 手画通道 + 交互点/点击点。
+## 放置检查用它跟山石 cover 比对：蓝格会变可走，红格是本体，任何一格都不许压山。
+static func _all_shape_offsets(key: String, shapes: Dictionary) -> Array:
+	var out: Array = _shape_offsets(key, shapes)
+	for raw in _passage_offsets(key, shapes):
+		if not out.has(raw):
+			out.append(raw)
+	return out
+
+
+## 这个物件的整块占地能不能落：在界内、不是水、没被已占格/预约格压住。
+## blocks=true：整块（障碍+通道）都不能压别人的红格/蓝格。
+## blocks=false：只有锚点要避开别人的红格；不挡路的装饰可以进可走圈。
+static func _shape_fits(tiles: Array, width: int, height: int, occupied: Dictionary,
+		reserved_blocked: Dictionary, reserved_walk: Dictionary, cell: Vector2i,
+		key: String, shapes: Dictionary, blocks := true) -> bool:
+	var offsets: Array = _shape_offsets(key, shapes)
+	if offsets.is_empty():
+		# 没画红/蓝格但画了交互点的物件（树/资源）：交互点格也是蓝格，照样不许压山。
+		if not rock_cover.is_empty():
+			for raw in _all_shape_offsets(key, shapes):
+				if rock_cover.has(cell + (raw as Vector2i)):
+					return false
+		# 没画形状的封路物件（树/山/石）锚点就是它的占地，同样不许进可走圈。
+		return not blocks or not (occupied.has(cell) or reserved_blocked.has(cell) or reserved_walk.has(cell))
+	for raw in _all_shape_offsets(key, shapes):
+		var at: Vector2i = cell + (raw as Vector2i)
+		if at.x < 0 or at.y < 0 or at.x >= width or at.y >= height:
+			return false
+		if int(tiles[at.y][at.x]) == AdventureModelDefine.WATER:
+			return false
+		if occupied.has(at) or reserved_blocked.has(at):
+			return false
+		if blocks and reserved_walk.has(at):
+			return false
+		# 整块占地（红格+蓝格+交互点）不许压山/石立绘：山石的 footprint 只有锚点在
+		# occupied 里，光靠上面那圈检查会漏掉立绘画到的其余格。
+		if not rock_cover.is_empty() and rock_cover.has(at):
+			return false
+	return true
+
+
+## 障碍格/可走格分别登记：障碍格谁都别刷；可走格只挡会封路的物件。
+## 不挡路的装饰不登记（锚点已经由 occupied 挡住）。
+static func _reserve_shape_cells(reserved_blocked: Dictionary, reserved_walk: Dictionary,
+		cell: Vector2i, key: String, id: String, shapes: Dictionary, blocks := true) -> void:
+	var shape := InteractShapes.shape_of(shapes, key)
+	var blocked_offsets: Array = InteractShapes.blocked_of(shape)
+	# 蓝格 = 通道 + 交互点/点击点；三者在运行时都会最后放行，登记成一整套可走区。
+	var walk_offsets: Array = _passage_offsets(key, shapes)
+	for raw in walk_offsets:
+		var at: Vector2i = cell + (raw as Vector2i)
+		if not reserved_walk.has(at):
+			reserved_walk[at] = id
+	if not blocks:
+		return
+	for raw in blocked_offsets:
+		var at: Vector2i = cell + (raw as Vector2i)
+		if not reserved_blocked.has(at):
+			reserved_blocked[at] = id
+	if blocked_offsets.is_empty() and walk_offsets.is_empty() and not reserved_blocked.has(cell):
+		reserved_blocked[cell] = id
+
+
+## 从 center 往外一圈圈找第一个整块占地可用（干燥、不压已占/预约格）的格子。
+static func _nearest_shape_fit(tiles: Array, width: int, height: int, occupied: Dictionary,
+		reserved_blocked: Dictionary, reserved_walk: Dictionary, center: Vector2i,
+		key: String, shapes: Dictionary, max_ring := 12) -> Vector2i:
+	for ring in range(1, max_ring + 1):
+		for dy in range(-ring, ring + 1):
+			for dx in range(-ring, ring + 1):
+				if maxi(absi(dx), absi(dy)) != ring:
+					continue
+				var cand := center + Vector2i(dx, dy)
+				if _shape_fits(tiles, width, height, occupied, reserved_blocked, reserved_walk,
+						cand, key, shapes):
+					return cand
+	return center
+
+
+static func _place_town(tiles: Array, width: int, height: int, zone_cells: Dictionary, objects: Array, occupied: Dictionary, zone_index: int, owner: String, zone_seeds: Array, rng: RandomNumberGenerator, force_at_seed: bool, zone_buckets: Dictionary = {}, zone_cell_pos: Dictionary = {}, reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}, shapes: Dictionary = {}) -> Dictionary:
+	var cell := Vector2i(-1, -1)
+	# 蓝城/金城各用各的占地与入口；旧表只有 "town" 时继续共用。
+	var town_key := InteractShapes.town_key_for_owner(owner)
+	if not InteractShapes.has_shape(shapes, town_key) and InteractShapes.has_shape(shapes, "town"):
+		town_key = "town"
+	if force_at_seed and zone_index < zone_seeds.size():
+		cell = zone_seeds[zone_index]
+		# 出生城按种子定区，但整块红+蓝必须落在干燥陆地：种子压水时在附近找一格。
+		if not _shape_fits(tiles, width, height, occupied, reserved_blocked, reserved_walk,
+				cell, town_key, shapes):
+			cell = _nearest_shape_fit(tiles, width, height, occupied, reserved_blocked,
+				reserved_walk, cell, town_key, shapes)
+	else:
+		# 城堡整块占地放不下就换一格再抽，别因为一条边挨水就整座中立城消失。
+		for attempt in range(8):
+			cell = _random_zone_cell(zone_cells, zone_index, zone_seeds, rng, occupied, zone_buckets, zone_cell_pos)
+			if cell.x < 0 or _shape_fits(tiles, width, height, occupied, reserved_blocked, reserved_walk, cell, town_key, shapes):
+				break
+			cell = Vector2i(-1, -1)
+	if cell.x < 0:
+		return {}
+	var obj := {
+		"id": "town_%d" % objects.size(),
+		"type": "town",
+		"x": cell.x,
+		"y": cell.y,
+		"zone": zone_index,
+		"owner": owner,
+		"name": str(AdventureModelDefine.OWNER_NAMES.get(owner, "城堡")) + "城堡",
+	}
+	objects.append(obj)
+	occupied[cell] = obj["id"]
+	# 城堡的整块占地先预约：后面刷的树/资源/矿洞都不会压进来。
+	_reserve_shape_cells(reserved_blocked, reserved_walk, cell, town_key, str(obj["id"]), shapes)
+	var layout := _build_town_cluster(tiles, width, height, objects, occupied, cell, rng, reserved_blocked, reserved_walk, shapes)
+	obj["cluster"] = layout["buildings"]
+	obj["gate"] = layout["gate"]
+	obj["cluster_expected"] = int(layout.get("expected", 0))
+	return obj
+
+
+## 城市 = 一组建筑：城镇主楼 + 3~4 栋配楼，南侧一座牌坊大门、门旁两盏石灯、门附近一座石龛。
+## 建筑都不可走；城内碎石路在 `_draw_town_paths` 里铺。
+static func _build_town_cluster(tiles: Array, width: int, height: int, objects: Array, occupied: Dictionary, center: Vector2i, rng: RandomNumberGenerator, reserved_shapes_blocked: Dictionary = {}, reserved_shapes_walk: Dictionary = {}, shapes: Dictionary = {}) -> Dictionary:
+	var spaced: Array = [center]
+	var reserved: Dictionary = {}
+	var gate := _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(2), _art_gap(3), true, spaced, -1, {}, "", shapes, "prop:paifang", reserved_shapes_blocked, reserved_shapes_walk)
+	if gate.x < 0:
+		gate = _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(2), _art_gap(4), true, spaced, -1, {}, "", shapes, "prop:paifang", reserved_shapes_blocked, reserved_shapes_walk)
+	if gate.x < 0:
+		gate = _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(4), _art_gap(12), true, spaced, -1, {}, "", shapes, "prop:paifang", reserved_shapes_blocked, reserved_shapes_walk)
+	if gate.x < 0:
+		gate = _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(2), _art_gap(12), false, spaced, -1, {}, "", shapes, "prop:paifang", reserved_shapes_blocked, reserved_shapes_walk)
+	if gate.x < 0:
+		gate = _cluster_cell(tiles, width, height, center, occupied, rng, 1, 20, false, [], -1, {}, "", shapes, "prop:paifang", reserved_shapes_blocked, reserved_shapes_walk)
+	if gate.x >= 0:
+		_add_cluster_prop(objects, occupied, gate, "paifang", "gate", reserved_shapes_blocked, reserved_shapes_walk, shapes)
+		spaced.append(gate)
+		# 城中心↔大门的走廊必须一直空着：配楼一落在走廊上，碎石路要么从房子里穿过去，
+		# 要么绕不开、直接断在门口（用户 11-04：门被堵住、出不了村）。两种 L 形都预留。
+		for raw_cell in _l_corridor(center, gate, 0) + _l_corridor(center, gate, 1):
+			var corridor_cell: Vector2i = raw_cell
+			reserved[corridor_cell] = true
+		var lantern_spots: Array = [gate]
+		for i in range(2):
+			var lantern_cell := _cluster_cell(tiles, width, height, gate, occupied, rng,
+				_art_gap(1), _art_gap(12), false, lantern_spots, 0, reserved,
+				"", shapes, "prop:lantern", reserved_shapes_blocked, reserved_shapes_walk)
+			if lantern_cell.x < 0:
+				lantern_cell = _cluster_cell(tiles, width, height, gate, occupied, rng, 1, 20, false, [], -1, reserved, "", shapes, "prop:lantern", reserved_shapes_blocked, reserved_shapes_walk)
+			if lantern_cell.x < 0:
+				break
+			_add_cluster_prop(objects, occupied, lantern_cell, "lantern", "lantern", reserved_shapes_blocked, reserved_shapes_walk, shapes)
+			lantern_spots.append(lantern_cell)
+		var shrine_cell := _cluster_cell(tiles, width, height, gate, occupied, rng, _art_gap(1), _art_gap(12), false, lantern_spots, 0, reserved, "", shapes, "prop:shrine", reserved_shapes_blocked, reserved_shapes_walk)
+		if shrine_cell.x < 0:
+			shrine_cell = _cluster_cell(tiles, width, height, gate, occupied, rng, 1, 20, false, [], -1, reserved, "", shapes, "prop:shrine", reserved_shapes_blocked, reserved_shapes_walk)
+		if shrine_cell.x >= 0:
+			_add_cluster_prop(objects, occupied, shrine_cell, "shrine", "shrine", reserved_shapes_blocked, reserved_shapes_walk, shapes)
+	var buildings: Array = []
+	var keys := AdventureModelDefine.CITY_BUILDINGS.duplicate()
+	for i in range(keys.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp: String = keys[i]
+		keys[i] = keys[j]
+		keys[j] = tmp
+	var count := rng.randi_range(4, 6)
+	for i in range(count):
+		var pick := str(keys[i % keys.size()])
+		var cell := _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(3), _art_gap(12), false, spaced, -1, reserved, pick, shapes, "", reserved_shapes_blocked, reserved_shapes_walk)
+		if cell.x < 0:
+			cell = _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(3), _art_gap(12), false, spaced, _art_gap(1), reserved, pick, shapes, "", reserved_shapes_blocked, reserved_shapes_walk)
+		if cell.x < 0:
+			# 小图/水边实在放不下时，退一步允许留 1 格缝（走廊仍然不许占）
+			cell = _cluster_cell(tiles, width, height, center, occupied, rng, _art_gap(1), _art_gap(12), false, [center], _art_gap(1), reserved, pick, shapes, "", reserved_shapes_blocked, reserved_shapes_walk)
+		if cell.x < 0:
+			# 数量不能少：最后只放宽"建筑间距"，红/蓝数据约束仍然不放宽。
+			cell = _cluster_cell(tiles, width, height, center, occupied, rng, 1, 20, false, [], -1, reserved, pick, shapes, "", reserved_shapes_blocked, reserved_shapes_walk)
+		if cell.x < 0:
+			continue
+		_add_cluster_prop(objects, occupied, cell, pick, "building", reserved_shapes_blocked, reserved_shapes_walk, shapes)
+		buildings.append(cell)
+		spaced.append(cell)
+	return {"buildings": buildings, "gate": gate, "expected": count}
+
+
+## 从 a 到 b 的 L 形折线格（含终点 b）：order 0 先横后竖，order 1 先竖后横。
+static func _l_corridor(a: Vector2i, b: Vector2i, order: int) -> Array:
+	var cells: Array = []
+	var cursor := a
+	if order == 1:
+		while cursor.y != b.y:
+			cursor.y += signi(b.y - cursor.y)
+			cells.append(cursor)
+		while cursor.x != b.x:
+			cursor.x += signi(b.x - cursor.x)
+			cells.append(cursor)
+		return cells
+	while cursor.x != b.x:
+		cursor.x += signi(b.x - cursor.x)
+		cells.append(cursor)
+	while cursor.y != b.y:
+		cursor.y += signi(b.y - cursor.y)
+		cells.append(cursor)
+	return cells
+
+
+## 从中心逐圈向外找最近的有效点：圈内顺序随机，但绝不跳过更近的圈。
+## 这样数据红蓝冲突时只会把这一栋挪到最近的空位，不会因为随机 240 次没抽中就把建筑漏掉。
+static func _cluster_cell(tiles: Array, width: int, height: int, center: Vector2i, occupied: Dictionary, rng: RandomNumberGenerator, min_radius: int, max_radius: int, south_only: bool, spaced: Array, gap: int = -1, reserved: Dictionary = {}, key: String = "", shapes: Dictionary = {}, shape_key: String = "", reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}) -> Vector2i:
+	for radius in range(min_radius, max_radius + 1):
+		var ring: Array = []
+		for dy in range(-radius, radius + 1):
+			for dx in range(-radius, radius + 1):
+				if maxi(absi(dx), absi(dy)) != radius:
+					continue
+				var offset := Vector2i(dx, dy)
+				if south_only and offset.x + offset.y <= 0:
+					continue
+				ring.append(offset)
+		for i in range(ring.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var tmp: Vector2i = ring[i]
+			ring[i] = ring[j]
+			ring[j] = tmp
+		for raw_off in ring:
+			var cell := center + (raw_off as Vector2i)
+			if _cluster_ok(tiles, width, height, cell, occupied, center, spaced, gap, reserved, key, shapes, shape_key, reserved_blocked, reserved_walk):
+				return cell
+	return Vector2i(-1, -1)
+
+
+static func _cluster_ok(tiles: Array, width: int, height: int, cell: Vector2i, occupied: Dictionary, center: Vector2i, spaced: Array, gap: int = -1, reserved: Dictionary = {}, key: String = "", shapes: Dictionary = {}, shape_key: String = "", reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}) -> bool:
+	# gap 缺省 -1 = 按立绘系数取的建筑缝；显式传 0/1 的（石灯贴门、放不下时退一档）照传的算。
+	# 缝的基数 3：两栋建筑的占地（墙身带最远探到身后 3 格多）叠在一起会把城里连成一片红。
+	if gap < 0:
+		gap = _art_gap(3)
+	if reserved.has(cell):
+		return false
+	if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
+		return false
+	if cell == center or occupied.has(cell):
+		return false
+	for raw_other in spaced:
+		var other: Vector2i = raw_other
+		if other == cell:
+			continue
+		if maxi(absi(other.x - cell.x), absi(other.y - cell.y)) <= gap:
+			return false
+	var terrain := int(tiles[cell.y][cell.x])
+	if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK or is_path(terrain):
+		return false
+	# 城镇建筑也不许贴着水，立绘会压到水面上。
+	if not _dry_around(tiles, width, height, cell, _art_gap(2)):
+		return false
+	# 建筑占地（含压在路面上的格）整块保封，一挨着路就把路咬断几格，
+	# 所以落点的"身后那一片"必须没有路面：占地只朝画面左后方铺（实测最远 (-4,-5)），
+	# 净空就按那一片量。牌坊（key 为空）是门本身，不适用。
+	if key != "" and not _path_clear_behind(tiles, width, height, cell, _art_gap(4)):
+		return false
+	# 候选自己的整块占地也要避水：蓝圈压到水面上，运行时那格永远不可走。
+	var probe_key := shape_key
+	if probe_key.is_empty() and not key.is_empty():
+		probe_key = "prop:%s" % key
+	# 整块占地（红格+蓝格+交互点）不许压山/石立绘：蓝格放置成功后会变成可走，
+	# 压在山体 footprint 上等于把山开出洞；山石只有锚点在 occupied 里，这里按 cover 查。
+	if not rock_cover.is_empty():
+		for raw_off in _all_shape_offsets(probe_key, shapes):
+			if rock_cover.has(cell + (raw_off as Vector2i)):
+				return false
+	for raw_off in _shape_offsets(probe_key, shapes):
+		var at: Vector2i = cell + (raw_off as Vector2i)
+		if at.x < 0 or at.y < 0 or at.x >= width or at.y >= height:
+			return false
+		if int(tiles[at.y][at.x]) == AdventureModelDefine.WATER:
+			return false
+	# 红格不许压进别人蓝格；蓝格也不许压进别人红格。蓝蓝/红红重叠不影响行走。
+	for raw_off in _blocked_offsets(probe_key, shapes):
+		var blocked_at: Vector2i = cell + (raw_off as Vector2i)
+		if reserved_walk.has(blocked_at):
+			return false
+	for raw_off in _passage_offsets(probe_key, shapes):
+		var walk_at: Vector2i = cell + (raw_off as Vector2i)
+		if reserved_blocked.has(walk_at):
+			return false
+	return true
+
+
+## 该格朝画面左后方 extent 格内没有任何路面（土路/砖石路/石阶/石板地/石桥）。
+static func _path_clear_behind(tiles: Array, width: int, height: int, cell: Vector2i, extent: int) -> bool:
+	for dy in range(-extent, 1):
+		for dx in range(-extent, 1):
+			var at := cell + Vector2i(dx, dy)
+			if at.x < 0 or at.y < 0 or at.x >= width or at.y >= height:
+				continue
+			if is_path(int(tiles[at.y][at.x])):
+				return false
+	return true
+
+
+static func _add_cluster_prop(objects: Array, occupied: Dictionary, cell: Vector2i, key: String, tag: String,
+		reserved_blocked: Dictionary = {}, reserved_walk: Dictionary = {}, shapes: Dictionary = {}) -> void:
+	var obj := {
+		"id": "prop_%d" % objects.size(),
+		"type": "prop",
+		"x": cell.x,
+		"y": cell.y,
+		"variant": key,
+		"name": str(AdventureModelDefine.CITY_BUILDING_NAMES.get(key, "建筑")),
+		"block": true,
+		"city": tag,
+	}
+	objects.append(obj)
+	occupied[cell] = obj["id"]
+	# 配楼/门/石灯/石龛自己画的整块占地也预约：后面刷的树/资源/矿洞不会压进来。
+	_reserve_shape_cells(reserved_blocked, reserved_walk, cell, "prop:%s" % key, str(obj["id"]), shapes)
+
+
+# ---------------------------------------------------------------- 组（整体刷出的小群落）
+
+## 读一张「顶层数组」配置（npcs.json / groups.json 同款）：读不出或不是数组返回空。
+static func _json_rows(path: String) -> Array:
+	if not FileAccess.file_exists(path):
+		return []
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return parsed if parsed is Array else []
+
+
+## 组库：跨图复用的建筑/NPC 小群落。编辑器「组」块存的就是这份文件。
+static func load_groups() -> Array:
+	return _json_rows(GROUPS_PATH)
+
+
+## 局部定位成员落在 (x,y) 时，盒子边长至少多少才罩得住它的整块画格：
+## 脚印偏移有正有负（建筑画格常往左/上伸，如瞭望塔 x∈[-3..0]），两侧都要算；
+## 没画形状的成员（NPC/无表建筑）占 1 格 → max(x+1, y+1)。
+static func _local_extent_side(x: int, y: int, key: String, shapes: Dictionary) -> int:
+	var hi := Vector2i.ZERO
+	var lo := Vector2i.ZERO
+	for raw in _shape_offsets(key, shapes):
+		var off: Vector2i = raw
+		hi.x = maxi(hi.x, off.x)
+		hi.y = maxi(hi.y, off.y)
+		lo.x = mini(lo.x, off.x)
+		lo.y = mini(lo.y, off.y)
+	return maxi(maxi(x + hi.x + 1, x - lo.x), maxi(y + hi.y + 1, y - lo.y))
+
+
+## 盒子自动尺寸：组装什么决定多大——成员越多盒子越大，正方形，人不用填宽高。
+## needed = Σ(建筑: 1 + 整块画格占地（红+蓝，建筑会把整块标成 taken，只算红格会把盒算小）；
+## NPC: 1)。边长 = ceil(sqrt(needed × 1.5))，夹在 2..30。留五成余量：
+## 框内总有格子被路/水/岩占了换不了位，紧巴巴的框落不成组。
+## shapes 传空（编辑器估算/探针）时建筑按 1 + 3 格估；生成器传真表算得准。
+## 带局部坐标（x/y）的成员会把盒子撑到罩住自己（含建筑整块画格），上限 64。
+static func group_box_size(def: Dictionary, shapes: Dictionary = {}) -> Vector2i:
+	var needed := 0
+	var extent := 0
+	var elements: Variant = def.get("elements", [])
+	if elements is Array:
+		for raw in elements:
+			if not (raw is Dictionary):
+				continue
+			var element: Dictionary = raw
+			var is_npc := str(element.get("kind", "")) == "npc"
+			if is_npc:
+				needed += 1
+			else:
+				var key := str(element.get("variant", ""))
+				var footprint := _shape_offsets("prop:%s" % key, shapes).size() if not key.is_empty() else 0
+				needed += 1 + (footprint if footprint > 0 else 3)
+				# 建筑可附加 NPC（生成时刷在建筑旁）：多占一格。
+				if not str(element.get("npc", "")).is_empty():
+					needed += 1
+			# 局部定位成员（组框内刚性坐标）：盒子必须罩住它和它的整块画格。
+			if element.has("x") and element.has("y"):
+				var local_key := "" if is_npc else "prop:%s" % str(element.get("variant", ""))
+				extent = maxi(extent, _local_extent_side(int(element.get("x", 0)),
+					int(element.get("y", 0)), local_key, shapes))
+			# 附加NPC自带局部定位（npc_x/npc_y）：同样罩进盒（附加是 1 格的人）。
+			if not is_npc and element.has("npc_x") and element.has("npc_y"):
+				extent = maxi(extent, _local_extent_side(int(element.get("npc_x", 0)),
+					int(element.get("npc_y", 0)), "", shapes))
+	var auto_side := clampi(ceili(sqrt(float(maxi(needed, 1)) * 1.5)), 2, 30)
+	var side := clampi(maxi(auto_side, extent), 2, 64)
+	return Vector2i(side, side)
+
+
+## NPC 表：立绘/对话都挂在表行上，地图物件只存 variant 引用，不改名也不丢对话。
+static func load_npcs() -> Array:
+	return _json_rows(NPCS_PATH)
+
+
+static func group_of(groups: Array, group_id: String) -> Dictionary:
+	for raw in groups:
+		if raw is Dictionary and str((raw as Dictionary).get("id", "")) == group_id:
+			return raw
+	return {}
+
+
+static func npc_of(npcs: Array, npc_id: String) -> Dictionary:
+	for raw in npcs:
+		if raw is Dictionary and str((raw as Dictionary).get("id", "")) == npc_id:
+			return raw
+	return {}
+
+
+## 组成员"任意建筑"：从景物全表随机挑一个键（和编辑器对象下拉同一份数据）。
+## 表是空的返回 ""，调用方据此跳过该成员。
+static func _random_prop_key(rng: RandomNumberGenerator) -> String:
+	var keys: Array = []
+	for def in AdventureModelDefine.PROPS:
+		if def is Dictionary and not str(def.get("key", "")).is_empty():
+			keys.append(str(def.get("key", "")))
+	if keys.is_empty():
+		return ""
+	return str(keys[rng.randi_range(0, keys.size() - 1)])
+
+
+## 组成员"任意NPC"：从 NPC 表随机挑一个 id（npcs 就是 load_npcs() 的行）。
+static func _random_npc_key(npcs: Array, rng: RandomNumberGenerator) -> String:
+	var ids: Array = []
+	for raw in npcs:
+		if raw is Dictionary and not str(raw.get("id", "")).is_empty():
+			ids.append(str(raw.get("id", "")))
+	if ids.is_empty():
+		return ""
+	return str(ids[rng.randi_range(0, ids.size() - 1)])
+
+
+## 落组：组库全量参与（组库即生成配置）。固定位置的组先按 def.x/def.y 指定落位并清场，
+## 随机组再在剩余空地挑锚点——固定组占掉的格查重过不去，随机流自然避让。
+## 返回落成的组实例数。
+static func _place_groups(tiles: Array, width: int, height: int, objects: Array, occupied: Dictionary,
+		reserved_blocked: Dictionary, reserved_walk: Dictionary, shapes: Dictionary,
+		rng: RandomNumberGenerator) -> int:
+	var groups := load_groups()
+	var npcs := load_npcs()
+	var placed := 0
+	for def_raw in groups:
+		if not (def_raw is Dictionary) or not bool((def_raw as Dictionary).get("fixed", false)):
+			continue
+		if _place_fixed_group(tiles, width, height, objects, occupied,
+				reserved_blocked, reserved_walk, shapes, rng, def_raw, npcs):
+			placed += 1
+	for def_raw in groups:
+		if not (def_raw is Dictionary) or bool((def_raw as Dictionary).get("fixed", false)):
+			continue
+		if _place_group_instance(tiles, width, height, objects, occupied,
+				reserved_blocked, reserved_walk, shapes, rng, def_raw, npcs):
+			placed += 1
+	# 临时调试：组落位坐标打到控制台（1 基），方便进图后用 /m 传送；不要时删掉这段。
+	for raw in objects:
+		if raw is Dictionary and not str((raw as Dictionary).get("group", "")).is_empty():
+			var obj: Dictionary = raw
+			print("GROUP_OBJ %s %s group=%s (%d,%d)" % [
+				str(obj.get("type", "")), str(obj.get("variant", "")),
+				str(obj.get("group", "")),
+				int(obj.get("x", -1)) + 1, int(obj.get("y", -1)) + 1])
+	return placed
+
+
+## 固定位置组：先清场再落位。盒区（含一圈余量）里已刷的零散随机物件整个移除
+## （山/矿与地形一体、town 是出生点，都不挪）、对应占用/预约释放、地形抹成草地——
+## 「其他物体继续随机，但不能影响固定组」在这里兑现。然后按 def.x/def.y 落组
+## （盒内已抹草，格检放宽）。落不齐整组跳过：位置问题回编辑器改数据，不在生成里兜底。
+static func _place_fixed_group(tiles: Array, width: int, height: int, objects: Array,
+		occupied: Dictionary, reserved_blocked: Dictionary, reserved_walk: Dictionary,
+		shapes: Dictionary, rng: RandomNumberGenerator, def: Dictionary, npcs: Array) -> bool:
+	var box := group_box_size(def, shapes)
+	var anchor := Vector2i(int(def.get("x", -1)), int(def.get("y", -1)))
+	if anchor.x < 1 or anchor.y < 1 or anchor.x + box.x > width - 1 or anchor.y + box.y > height - 1:
+		return false
+	var rect := Rect2i(anchor, box).intersection(Rect2i(0, 0, width, height))
+	var keep: Array = []
+	for raw in objects:
+		var obj: Dictionary = raw
+		var obj_type := str(obj.get("type", ""))
+		if obj_type == "mountain" or obj_type == "mine" or obj_type == "town":
+			keep.append(obj)
+			continue
+		if rect.has_point(Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))):
+			continue
+		keep.append(obj)
+	objects.clear()
+	objects.append_array(keep)
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			tiles[y][x] = AdventureModelDefine.GRASS
+			var clear_cell := Vector2i(x, y)
+			occupied.erase(clear_cell)
+			reserved_blocked.erase(clear_cell)
+			reserved_walk.erase(clear_cell)
+	if not _place_group_instance(tiles, width, height, objects, occupied,
+			reserved_blocked, reserved_walk, shapes, rng, def, npcs, anchor):
+		return false
+	# 整盒预约成红格：后面的随机组/物件查重时全避让（生成期口径，不进存档）。
+	for y in range(rect.position.y, rect.end.y):
+		for x in range(rect.position.x, rect.end.x):
+			var reserve_cell := Vector2i(x, y)
+			if not occupied.has(reserve_cell):
+				reserved_blocked[reserve_cell] = "fixed:" + str(def.get("id", ""))
+	return true
+
+
+## 落一个组实例（盒子语义）：组框整体挑锚点落位；框内成员全员必现。
+## 成员两级定位：组级（固定 X/Y 或随机挑空地）+ 成员级（element.x/y = 组框内局部坐标，
+## 刚性布局；不带的盒内随机）。每次生成掷的点都不同（随机部分）。
+## fixed_anchor 传有效格 = 固定位置组：不再掷锚点，直接在指定点落（清场由调用方负责）。
+## 锚点试 GROUP_ANCHOR_ATTEMPTS 次，全员分到位才整组落子；试完仍分不齐就整组跳过。
+static func _place_group_instance(tiles: Array, width: int, height: int, objects: Array, occupied: Dictionary,
+		reserved_blocked: Dictionary, reserved_walk: Dictionary, shapes: Dictionary,
+		rng: RandomNumberGenerator, def: Dictionary, npcs: Array,
+		fixed_anchor: Vector2i = Vector2i(-1, -1)) -> bool:
+	var group_id := str(def.get("id", ""))
+	# 盒子尺寸自动算（组装什么决定多大），数据里的旧 width/height 不再看。
+	var box := group_box_size(def, shapes)
+	var box_w := box.x
+	var box_h := box.y
+	var elements: Variant = def.get("elements", [])
+	if not (elements is Array) or (elements as Array).is_empty():
+		return false
+	# 有效成员：对象留空（null）= 只定种类，生成时在同表里随机挑一个；
+	# 具体对象必须在表里（表里查不到的丢弃，防止坏数据）。
+	# 成员可带局部坐标（element.x/y，组框内 0 基）：落位 = 组锚点 + 局部坐标，刚性布局；
+	# 不带的成员盒内随机。建筑元素可带附加NPC（element.npc）：没定位贴在建筑旁，
+	# 带 npc_x/npc_y 就按组框内固定位置刷；表里查不到就只丢附加，房子照刷。
+	var members: Array = []
+	for raw in elements:
+		if not (raw is Dictionary):
+			continue
+		var element: Dictionary = raw
+		var is_npc := str(element.get("kind", "")) == "npc"
+		var key := str(element.get("npc", "")) if is_npc else str(element.get("variant", ""))
+		if is_npc:
+			if key.is_empty():
+				key = _random_npc_key(npcs, rng)
+				if key.is_empty():
+					continue
+			elif npc_of(npcs, key).is_empty():
+				continue
+		elif key.is_empty():
+			key = _random_prop_key(rng)
+			if key.is_empty():
+				continue
+		var attach := ""
+		var attach_local := Vector2i(-1, -1)
+		if not is_npc:
+			attach = str(element.get("npc", ""))
+			if not attach.is_empty() and npc_of(npcs, attach).is_empty():
+				attach = ""
+			if element.has("npc_x") and element.has("npc_y"):
+				attach_local = Vector2i(maxi(0, int(element.get("npc_x", 0))),
+					maxi(0, int(element.get("npc_y", 0))))
+		var local := Vector2i(-1, -1)
+		if element.has("x") and element.has("y"):
+			local = Vector2i(maxi(0, int(element.get("x", 0))), maxi(0, int(element.get("y", 0))))
+		# 覆盖字段：不填 = 运行时读对应表行（角色数据）；填了 = 抄到物件上覆盖表行。
+		var ai := str(element.get("ai", "")) if is_npc else ""
+		var dialogue := str(element.get("dialogue", "")) if is_npc else ""
+		var scene_id := "" if is_npc else str(element.get("scene_id", ""))
+		members.append({"npc": is_npc, "key": key, "attach": attach, "attach_local": attach_local,
+			"local": local, "ai": ai, "dialogue": dialogue, "scene_id": scene_id})
+	if members.is_empty() or members.size() > box_w * box_h:
+		return false
+	# 排序：带局部坐标的成员先落（刚性布局先圈地），同类里建筑在前（占地大，先挑好挑）。
+	members.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var a_local := (a.get("local", Vector2i(-1, -1)) as Vector2i).x >= 0
+		var b_local := (b.get("local", Vector2i(-1, -1)) as Vector2i).x >= 0
+		if a_local != b_local:
+			return a_local
+		return not bool(a.get("npc", false)) and bool(b.get("npc", false)))
+	if fixed_anchor.x >= 0:
+		return _try_group_at_anchor(tiles, width, height, objects, occupied,
+				reserved_blocked, reserved_walk, shapes, rng, fixed_anchor, box_w, box_h,
+				group_id, members, npcs, true)
+	for attempt in range(GROUP_ANCHOR_ATTEMPTS):
+		var anchor := Vector2i(
+			rng.randi_range(2, maxi(2, width - box_w - 3)),
+			rng.randi_range(2, maxi(2, height - box_h - 3)))
+		if _try_group_at_anchor(tiles, width, height, objects, occupied,
+				reserved_blocked, reserved_walk, shapes, rng, anchor, box_w, box_h,
+				group_id, members, npcs):
+			return true
+	return false
+
+
+## 在锚点上试落整组：先模拟分配——带局部坐标的成员按（锚点+局部坐标）刚性落位，
+## 其余成员在洗牌后的框内格子按序各取第一个过检的格，
+## 本实例已占的格（含建筑脚下占地）记进 taken；全员有位才真正落子，否则换锚点重试。
+## fixed = 固定位置组（盒区已由调用方清场抹草）：格检放宽（不查离水/离路净空）。
+static func _try_group_at_anchor(tiles: Array, width: int, height: int, objects: Array,
+		occupied: Dictionary, reserved_blocked: Dictionary, reserved_walk: Dictionary,
+		shapes: Dictionary, rng: RandomNumberGenerator, anchor: Vector2i,
+		box_w: int, box_h: int, group_id: String, members: Array, npcs: Array,
+		fixed: bool = false) -> bool:
+	var cells: Array = []
+	for gy in range(box_h):
+		for gx in range(box_w):
+			cells.append(anchor + Vector2i(gx, gy))
+	# 用生成器自己的 rng 洗牌（Fisher-Yates），同种子同结果；洗牌序就是成员的掷格序。
+	for i in range(cells.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp: Variant = cells[i]
+		cells[i] = cells[j]
+		cells[j] = tmp
+	var taken: Dictionary = {}
+	var plan: Array = []
+	for raw_member in members:
+		var member: Dictionary = raw_member
+		var is_npc := bool(member.get("npc", false))
+		var key := str(member.get("key", ""))
+		var local: Vector2i = member.get("local", Vector2i(-1, -1))
+		var cell := Vector2i(-1, -1)
+		if local.x >= 0:
+			# 局部定位成员：格 = 组锚点 + 局部坐标（组内刚性布局）。
+			# 格被组内成员占了（数据冲突）→ 宽容降级为盒内随机；
+			# 地形/预约过不去 → 这个锚点摆不下这个布局，整组换锚点。
+			var want := anchor + local
+			if not taken.has(want):
+				if _group_cell_ok(tiles, width, height, occupied, reserved_blocked,
+						reserved_walk, shapes, want, key, not is_npc, fixed):
+					cell = want
+				else:
+					return false
+		if cell.x < 0:
+			for raw_cell in cells:
+				var candidate: Vector2i = raw_cell
+				if taken.has(candidate):
+					continue
+				if not _group_cell_ok(tiles, width, height, occupied, reserved_blocked,
+						reserved_walk, shapes, candidate, key, not is_npc, fixed):
+					continue
+				cell = candidate
+				break
+		if cell.x < 0:
+			return false
+		taken[cell] = true
+		if not is_npc:
+			# 建筑把脚下占地一起占掉：同组后面的成员不许落进这栋楼的脚印。
+			for raw_off in _shape_offsets("prop:%s" % key, shapes):
+				taken[cell + (raw_off as Vector2i)] = true
+			# 附加NPC：带局部定位（element.npc_x/npc_y）→ 按组框内固定位置刚性刷
+			# （地形过不去换锚点；被组内成员占了降级贴建筑）；没定位 → 先贴着建筑脚印挑
+			# （切比雪夫距离 ≤ 1），贴不下再退全盒任一空格；都没有就整组换锚点。
+			var attach := str(member.get("attach", ""))
+			if not attach.is_empty():
+				var attach_cell := Vector2i(-1, -1)
+				var attach_local: Vector2i = member.get("attach_local", Vector2i(-1, -1))
+				if attach_local.x >= 0:
+					var want_attach := anchor + attach_local
+					if not taken.has(want_attach):
+						if _group_cell_ok(tiles, width, height, occupied, reserved_blocked,
+								reserved_walk, shapes, want_attach, attach, false, fixed):
+							attach_cell = want_attach
+						else:
+							return false
+				if attach_cell.x < 0:
+					for want_near in [true, false]:
+						for raw_attach_cell in cells:
+							var attach_candidate: Vector2i = raw_attach_cell
+							if taken.has(attach_candidate):
+								continue
+							if want_near and not _near_shape(attach_candidate, cell, key, shapes):
+								continue
+							if not _group_cell_ok(tiles, width, height, occupied, reserved_blocked,
+									reserved_walk, shapes, attach_candidate, attach, false, fixed):
+								continue
+							attach_cell = attach_candidate
+							break
+						if attach_cell.x >= 0:
+							break
+				if attach_cell.x < 0:
+					return false
+				taken[attach_cell] = true
+				plan.append({"npc": true, "key": attach, "cell": attach_cell})
+		plan.append({"npc": is_npc, "key": key, "cell": cell,
+			"ai": str(member.get("ai", "")), "dialogue": str(member.get("dialogue", "")),
+			"scene_id": str(member.get("scene_id", ""))})
+	# 全员分到位：按计划落子（物件 id / 占地预约都走原有入口）。
+	for raw_item in plan:
+		var item: Dictionary = raw_item
+		var cell: Vector2i = item["cell"]
+		if bool(item.get("npc", false)):
+			var row := npc_of(npcs, str(item.get("key", "")))
+			var obj := {
+				"id": "npc_%d" % objects.size(),
+				"type": "npc",
+				"x": cell.x,
+				"y": cell.y,
+				"variant": str(row.get("id", "")),
+				"name": str(row.get("name", "人物")),
+				"portrait": str(row.get("portrait", "")),
+				"group": group_id,
+				"group_anchor": [anchor.x, anchor.y],
+			}
+			# 组元素上附加的覆盖字段：填了才带上，运行时优先于 NPC 表该行（角色数据）。
+			if not str(item.get("ai", "")).is_empty():
+				obj["ai"] = str(item.get("ai", ""))
+			if not str(item.get("dialogue", "")).is_empty():
+				obj["dialogue"] = str(item.get("dialogue", ""))
+			objects.append(obj)
+			# 只占生成期查重这一格；运行时不封路（npc 站着不挡道）。
+			occupied[cell] = str(obj["id"])
+		else:
+			_add_cluster_prop(objects, occupied, cell, str(item.get("key", "")),
+				"group:" + group_id, reserved_blocked, reserved_walk, shapes)
+			var placed_obj: Dictionary = objects[objects.size() - 1]
+			placed_obj["group"] = group_id
+			placed_obj["group_anchor"] = [anchor.x, anchor.y]
+			# 组元素上定义的进入房间：填了才带上，运行时优先于建筑数据/interactables。
+			if not str(item.get("scene_id", "")).is_empty():
+				placed_obj["scene_id"] = str(item.get("scene_id", ""))
+	return true
+
+
+## 附加NPC贴建筑找位：与建筑脚印（含锚点格）任一格的切比雪夫距离 ≤ 1。
+static func _near_shape(cell: Vector2i, base: Vector2i, key: String, shapes: Dictionary) -> bool:
+	for raw_off in _shape_offsets("prop:%s" % key, shapes):
+		var part: Vector2i = base + (raw_off as Vector2i)
+		if absi(cell.x - part.x) <= 1 and absi(cell.y - part.y) <= 1:
+			return true
+	return false
+
+
+## 组元素格检查：不压路/水/岩，不压已占格；建筑元素走 _shape_fits + 建筑离水/离路净空，
+## 与 _random_prop_cell 的建筑档口径一致（组里落出来的房子和散刷的房子同一套规矩）。
+## relaxed = 固定位置组：盒区已清场抹草，不再要求建筑离水/离路净空（用户指定的位置优先）。
+static func _group_cell_ok(tiles: Array, width: int, height: int, occupied: Dictionary,
+		reserved_blocked: Dictionary, reserved_walk: Dictionary, shapes: Dictionary,
+		cell: Vector2i, key: String, is_building: bool, relaxed: bool = false) -> bool:
+	if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
+		return false
+	var terrain := int(tiles[cell.y][cell.x])
+	if is_path(terrain) or terrain == AdventureModelDefine.WATER \
+			or terrain == AdventureModelDefine.ROCK or terrain == AdventureModelDefine.LAVA:
+		return false
+	if occupied.has(cell) or reserved_blocked.has(cell):
+		return false
+	if not is_building:
+		return true
+	if relaxed:
+		return true
+	if reserved_walk.has(cell):
+		return false
+	if not _shape_fits(tiles, width, height, occupied, reserved_blocked, reserved_walk,
+			cell, "prop:%s" % key, shapes, true):
+		return false
+	var dry_margin := _art_gap(2) if AdventureModelDefine.CITY_BUILDINGS.has(key) else 0
+	if dry_margin > 0 and not _dry_around(tiles, width, height, cell, dry_margin):
+		return false
+	var path_margin := _art_gap(4) if AdventureModelDefine.CITY_BUILDINGS.has(key) else 0
+	if path_margin > 0 and not _path_clear_behind(tiles, width, height, cell, path_margin):
+		return false
+	return true
+
+
+static func _place_kind(tiles: Array, width: int, height: int, zone_cells: Dictionary, objects: Array, occupied: Dictionary, zone_index: int, zone_seeds: Array, rng: RandomNumberGenerator, type: String, count: int, zone_buckets: Dictionary = {}, zone_cell_pos: Dictionary = {}, reserved_blocked: Dictionary = {}) -> void:
+	for i in range(count):
+		var cell := Vector2i(-1, -1)
+		for attempt in range(8):
+			cell = _random_zone_cell(zone_cells, zone_index, zone_seeds, rng, occupied, zone_buckets, zone_cell_pos)
+			if cell.x < 0:
+				return
+			# 红格（物件本体）里不刷资源点与宝箱；蓝格可走圈允许。
+			if not reserved_blocked.has(cell):
+				break
+			cell = Vector2i(-1, -1)
+		if cell.x < 0:
+			continue
+		var obj := {
+			"id": "%s_%d" % [type, objects.size()],
+			"type": type,
+			"x": cell.x,
+			"y": cell.y,
+			"zone": zone_index,
+			"name": str(AdventureModelDefine.OBJECT_NAMES.get(type, type)),
+		}
+		if type == "resource":
+			var resource: String = ["gold", "sawmill", "ore"][rng.randi_range(0, 2)]
+			obj["resource"] = resource
+			obj["name"] = str(AdventureModelDefine.RESOURCE_NAMES.get(resource, resource))
+		objects.append(obj)
+		occupied[cell] = obj["id"]
+
+
+## 山脊里的矿位：用山体格本身。按最近陆地分区，分「门朝南」和「任意朝向」两档，
+## 同区优先、全图兜底；已放矿的格及其 8 邻域不再给别的矿用，保证矿旁仍有山体。
+## 山脚按立绘系数放大后的净空（默认档 3 格）内有水的不做矿位：矿洞门口会正对海面，看起来像泡在水里。
+## 正前方（屏幕下方）有山/石立绘的不做矿位：矿洞要露在山的正面，不能被别的山体盖住。
+## 裸 ROCK 地形与 2~4 排外大山 footprint 不在这里判（也不耗随机），由 map_gen_job 的
+## _clear_mine_doors 在出图前统一兜底：前向五格裸 ROCK 改 DIRT、前向整锥清山/石立绘。
+static func _collect_ridge_mine_spots(zone_cells: Dictionary, mountain_by_cell: Dictionary, tiles: Array, width: int, height: int, art_blocked: Dictionary) -> Dictionary:
+	var spots: Dictionary = {}
+	# 山体真实占地索引：格 -> 压着它的山锚点（按 footprint 表，不只锚点格）。
+	# 矿位判定要用它：立绘比锚点大一圈，只按锚点判会出现"矿洞门口被山图盖住"。
+	var art_index := _mountain_art_index(mountain_by_cell)
+	for raw_cell in mountain_by_cell.keys():
+		var cell: Vector2i = raw_cell
+		if not _dry_around(tiles, width, height, cell, _art_gap(2)):
+			continue
+		var front_blocked := false
+		for offset in MINE_FRONT_OFFSETS:
+			if art_index.has(cell + offset) or art_blocked.has(cell + offset):
+				front_blocked = true
+				break
+		if front_blocked:
+			continue
+		# 别的山的立绘也不许盖住矿位本格：矿洞要压在山上，不能被山压。
+		# 这两条合起来就是"矿洞不许夹在纵向山体中间"：门前（屏幕下方）和本格
+		# 都不能有山图，只允许背后（屏幕上方）有山 = 站在纵向山体底部；
+		# 左右有山、上下无山 = 横向山体中间，同样允许。
+		if _mountain_art_covers_other(art_index, cell):
+			continue
+		var ridge_links := 0
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				if dx == 0 and dy == 0:
+					continue
+				if mountain_by_cell.has(cell + Vector2i(dx, dy)):
+					ridge_links += 1
+		if ridge_links == 0:
+			continue
+		var zone := -1
+		var south := false
+		for radius in range(1, 5):
+			for dy in range(-radius, radius + 1):
+				for dx in range(-radius, radius + 1):
+					if maxi(absi(dx), absi(dy)) != radius:
+						continue
+					var neighbor := cell + Vector2i(dx, dy)
+					if zone_cells.has(neighbor):
+						zone = int(zone_cells[neighbor])
+						south = dx + dy > 0
+						break
+				if zone >= 0:
+					break
+			if zone >= 0:
+				break
+		if zone < 0:
+			if not spots.has(-1):
+				spots[-1] = {"south": [], "any": []}
+			((spots[-1] as Dictionary)["any"] as Array).append(cell)
+			continue
+		if not spots.has(zone):
+			spots[zone] = {"south": [], "any": []}
+		var bucket: Dictionary = spots[zone]
+		(bucket["any"] as Array).append(cell)
+		if south:
+			(bucket["south"] as Array).append(cell)
+	return spots
+
+
+## 山体真实占地索引：格 -> 压着它的山锚点数组（同一格可能被多座山压着）。
+## 用 footprint 常量表算，口径与运行时 _mass_footprint 一致：立绘比锚点格大一圈。
+static func _mountain_art_index(mountain_by_cell: Dictionary) -> Dictionary:
+	var index: Dictionary = {}
+	for raw_cell in mountain_by_cell.keys():
+		var anchor: Vector2i = raw_cell
+		var variant := str((mountain_by_cell[anchor] as Dictionary).get("variant", "big"))
+		var footprint: Array = mass_footprint_of("mountain", variant)
+		for raw_off in footprint:
+			var covered: Vector2i = anchor + raw_off
+			var bucket: Array = index.get(covered, [])
+			bucket.append(anchor)
+			index[covered] = bucket
+	return index
+
+
+## 这一格是否被"别的山"的立绘盖住（排除 cell 自己那座山）。
+static func _mountain_art_covers_other(index: Dictionary, cell: Vector2i) -> bool:
+	for raw_anchor in index.get(cell, []):
+		if (raw_anchor as Vector2i) != cell:
+			return true
+	return false
+
+
+static func _pick_ridge_mine_cell(spots: Dictionary, zone_index: int, mountain_by_cell: Dictionary, placed: Array, rng: RandomNumberGenerator) -> Vector2i:
+	for local_only in [true, false]:
+		for band in ["south", "any"]:
+			var buckets: Array = []
+			if local_only and spots.has(zone_index):
+				buckets.append(spots[zone_index])
+			elif not local_only:
+				for zone_key in spots.keys():
+					buckets.append(spots[zone_key])
+			for bucket in buckets:
+				var pool: Array = (bucket as Dictionary)[band]
+				while not pool.is_empty():
+					var index := rng.randi_range(0, pool.size() - 1)
+					var cell: Vector2i = pool[index]
+					pool.remove_at(index)
+					if not mountain_by_cell.has(cell):
+						continue
+					if _ridge_links(cell, mountain_by_cell) == 0:
+						continue
+					if _would_orphan_mine(cell, placed, mountain_by_cell):
+						continue
+					((bucket as Dictionary)["south"] as Array).erase(cell)
+					((bucket as Dictionary)["any"] as Array).erase(cell)
+					return cell
+	return Vector2i(-1, -1)
+
+
+## 把这一格换成矿之后，已经放好的矿里会不会有哪座失去全部山体邻居。
+static func _would_orphan_mine(cell: Vector2i, placed: Array, mountain_by_cell: Dictionary) -> bool:
+	for raw in placed:
+		var mine_cell: Vector2i = raw
+		var links := 0
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				if dx == 0 and dy == 0:
+					continue
+				var neighbor := mine_cell + Vector2i(dx, dy)
+				if neighbor == cell:
+					continue
+				if mountain_by_cell.has(neighbor):
+					links += 1
+		if links == 0:
+			return true
+	return false
+
+
+static func _ridge_links(cell: Vector2i, mountain_by_cell: Dictionary) -> int:
+	var links := 0
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if dx == 0 and dy == 0:
+				continue
+			if mountain_by_cell.has(cell + Vector2i(dx, dy)):
+				links += 1
+	return links
+
+
+## 每区候选桶（>256² 分档用）：zone_map 定稿后建一次，cells 键序与旧实现
+## 全字典扫描出的 candidates 次序一致；alive 标记死格、count 是未占格数。
+## pos 把格子编成 zone*ZONE_POS_SPAN+槽位 的整数，供 occupied 反查同步。
+const ZONE_POS_SPAN_BITS := 21
+const ZONE_POS_SPAN := 1 << ZONE_POS_SPAN_BITS
+
+
+static func _build_zone_buckets(zone_cells: Dictionary) -> Dictionary:
+	var cells_by_zone: Dictionary = {}
+	var alive_by_zone: Dictionary = {}
+	var pos: Dictionary = {}
+	for raw_cell in zone_cells.keys():
+		var cell: Vector2i = raw_cell
+		var zone := int(zone_cells[cell])
+		var cells: Array = cells_by_zone.get(zone, [])
+		if cells.is_empty():
+			cells = []
+			cells_by_zone[zone] = cells
+			alive_by_zone[zone] = []
+		(cells as Array).append(cell)
+		(alive_by_zone[zone] as Array).append(1)
+		pos[cell] = zone * ZONE_POS_SPAN + (cells as Array).size() - 1
+	var buckets: Dictionary = {}
+	for zone in cells_by_zone.keys():
+		var cells: Array = cells_by_zone[zone]
+		var alive := PackedByteArray()
+		alive.resize(cells.size())
+		alive.fill(1)
+		buckets[zone] = {"cells": cells, "alive": alive, "count": cells.size()}
+	return {"buckets": buckets, "pos": pos}
+
+
+## 把不经过桶落子的占格（城门/配楼/守卫/英雄等）同步进桶：相关槽位记死、候选数递减。
+## 语义与旧实现一致：candidates 从不含 occupied 里的格。
+static func _sync_zone_buckets(buckets: Dictionary, pos: Dictionary, occupied: Dictionary) -> void:
+	for raw_cell in occupied.keys():
+		var code := int(pos.get(raw_cell, -1))
+		if code < 0:
+			continue
+		var bucket: Variant = buckets.get(code >> ZONE_POS_SPAN_BITS)
+		if bucket == null:
+			continue
+		var slot := code & (ZONE_POS_SPAN - 1)
+		var alive: PackedByteArray = bucket["alive"]
+		if alive[slot] != 0:
+			alive[slot] = 0
+			bucket["alive"] = alive
+			bucket["count"] = int(bucket["count"]) - 1
+
+
+## 桶版抽格：先把 occupied 同步进桶得出与旧实现一致的候选数 N，
+## 再 randi_range(0, N-1) 取第 index 个活格（次序=键序）。桶空时不耗随机数——
+## RNG 序列与旧版全字典扫描严格等价，只是省掉每次放点 17 万格的扫描。
+static func _random_zone_cell_bucketed(buckets: Dictionary, pos: Dictionary, zone_index: int, rng: RandomNumberGenerator, occupied: Dictionary) -> Vector2i:
+	var bucket: Variant = buckets.get(zone_index)
+	if bucket == null:
+		return Vector2i(-1, -1)
+	_sync_zone_buckets(buckets, pos, occupied)
+	var count := int(bucket["count"])
+	if count <= 0:
+		return Vector2i(-1, -1)
+	var index := rng.randi_range(0, count - 1)
+	var cells: Array = bucket["cells"]
+	var alive: PackedByteArray = bucket["alive"]
+	var seen := -1
+	for i in range(cells.size()):
+		if alive[i] == 0:
+			continue
+		seen += 1
+		if seen == index:
+			alive[i] = 0
+			bucket["alive"] = alive
+			bucket["count"] = count - 1
+			return cells[i]
+	return Vector2i(-1, -1)
+
+
+static func _random_zone_cell(zone_cells: Dictionary, zone_index: int, zone_seeds: Array, rng: RandomNumberGenerator, occupied: Dictionary, zone_buckets: Dictionary = {}, zone_cell_pos: Dictionary = {}) -> Vector2i:
+	if not zone_buckets.is_empty():
+		return _random_zone_cell_bucketed(zone_buckets, zone_cell_pos, zone_index, rng, occupied)
+	var candidates: Array = []
+	for cell in zone_cells.keys():
+		if int(zone_cells[cell]) == zone_index and not occupied.has(cell):
+			candidates.append(cell)
+	if candidates.is_empty():
+		return Vector2i(-1, -1)
+	return candidates[rng.randi_range(0, candidates.size() - 1)]
+
+
+static func _free_neighbor(x: int, y: int, width: int, height: int, land_cells: Dictionary, occupied: Dictionary) -> Vector2i:
+	var options: Array = []
+	for raw_dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+		var dir: Vector2i = raw_dir
+		var cell: Vector2i = Vector2i(x, y) + dir
+		if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+			continue
+		if land_cells.has(cell) and not occupied.has(cell):
+			options.append(cell)
+	if options.is_empty():
+		return Vector2i(-1, -1)
+	return options[0]
+
+
+# ------------------------------------------------------------------ 道路
+
+static func _connect_roads(tiles: Array, width: int, height: int, starts: Array, objects: Array, zone_seeds: Array) -> void:
+	if starts.is_empty():
+		return
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0, 0, width, height)
+	grid.cell_size = Vector2(1, 1)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for y in range(height):
+		for x in range(width):
+			var terrain := int(tiles[y][x])
+			if not _walkable(terrain):
+				grid.set_point_solid(Vector2i(x, y), true)
+			elif terrain == AdventureModelDefine.FOREST:
+				grid.set_point_weight_scale(Vector2i(x, y), 2.0)
+	# 已放好的阻挡建筑（城内配楼/城门等）也不让道路穿过
+	for obj in objects:
+		if str((obj as Dictionary).get("type", "")) != "prop":
+			continue
+		if not bool((obj as Dictionary).get("block", false)):
+			continue
+		var cell := Vector2i(int((obj as Dictionary)["x"]), int((obj as Dictionary)["y"]))
+		if cell.x >= 0 and cell.y >= 0 and cell.x < width and cell.y < height:
+			grid.set_point_solid(cell, true)
+	var anchors: Array = []
+	for start in starts:
+		var town := _object_by_id(objects, str((start as Dictionary).get("town", "")))
+		if not town.is_empty():
+			anchors.append(Vector2i(int(town["x"]), int(town["y"])))
+	for seed_cell in zone_seeds:
+		anchors.append(seed_cell)
+	for obj in objects:
+		if str((obj as Dictionary).get("type", "")) == "town":
+			var cell := Vector2i(int(obj["x"]), int(obj["y"]))
+			if not anchors.has(cell):
+				anchors.append(cell)
+	var linked: Dictionary = {}
+	for start in starts:
+		var town := _object_by_id(objects, str((start as Dictionary).get("town", "")))
+		if not town.is_empty():
+			linked[Vector2i(int(town["x"]), int(town["y"]))] = true
+	if linked.is_empty() and not anchors.is_empty():
+		linked[anchors[0]] = true
+	while linked.size() < anchors.size():
+		var from := Vector2i(-1, -1)
+		var to := Vector2i(-1, -1)
+		var best := 999999
+		for anchor in anchors:
+			if linked.has(anchor):
+				continue
+			for hub in linked.keys():
+				var d: int = _chebyshev(anchor, hub)
+				if d < best:
+					best = d
+					from = hub
+					to = anchor
+		if to.x < 0:
+			break
+		var path := grid.get_id_path(from, to)
+		if path.size() < 2:
+			linked[to] = true
+			continue
+		for i in range(1, path.size()):
+			var cell: Vector2i = path[i]
+			var terrain := int(tiles[cell.y][cell.x])
+			if _walkable(terrain):
+				tiles[cell.y][cell.x] = AdventureModelDefine.ROAD
+		linked[to] = true
+
+
+## 城镇路面：城中心向每栋配楼与大门各铺一条 L 形碎石路，城外按立绘系数放大后的
+## 半径（默认档 7 格）内的道路换成砖石路，再往外才是野外土路。广场只覆盖可走地面，不动水/山。
+static func _draw_town_paths(tiles: Array, width: int, height: int, objects: Array) -> void:
+	var towns: Array = []
+	for obj in objects:
+		if str((obj as Dictionary).get("type", "")) == "town":
+			towns.append(obj)
+	if towns.is_empty():
+		return
+	# 建筑本体所在格不铺碎石路：路铺到门口那格为止。视图里房子脚下那格必封，
+	# 路要铺过去就等于画一条直通屋里的路（还会把别的房子底下也铺上路）。
+	var house_cells: Dictionary = {}
+	for raw_obj in objects:
+		var solid: Dictionary = raw_obj
+		var solid_type := str(solid.get("type", ""))
+		if solid_type == "town":
+			continue
+		if solid_type == "mine":
+			house_cells[Vector2i(int(solid.get("x", -1)), int(solid.get("y", -1)))] = true
+			continue
+		if solid_type != "prop" or not bool(solid.get("block", false)):
+			continue
+		if AdventureModelDefine.GATE_PASSABLE_PROPS.has(str(solid.get("variant", ""))):
+			continue
+		house_cells[Vector2i(int(solid.get("x", -1)), int(solid.get("y", -1)))] = true
+	for raw_town in towns:
+		var town: Dictionary = raw_town
+		var center := Vector2i(int(town["x"]), int(town["y"]))
+		for raw_cell in town.get("cluster", []):
+			var building_cell: Vector2i = raw_cell
+			_pave_city_path(tiles, width, height, center, building_cell, house_cells)
+		var gate: Vector2i = town.get("gate", Vector2i(-1, -1))
+		if gate.x >= 0:
+			_pave_city_path(tiles, width, height, center, gate, house_cells)
+	for y in range(height):
+		for x in range(width):
+			if int(tiles[y][x]) != AdventureModelDefine.ROAD:
+				continue
+			var cell := Vector2i(x, y)
+			for raw_town in towns:
+				var town: Dictionary = raw_town
+				if absi(cell.x - int(town["x"])) + absi(cell.y - int(town["y"])) <= _art_gap(5):
+					tiles[y][x] = AdventureModelDefine.CITY_ROAD
+					break
+
+
+## L 形碎石路，只铺可走地面；遇到水/山就整条放弃。
+static func _pave_city_path(tiles: Array, width: int, height: int, from: Vector2i, to: Vector2i, blocked: Dictionary = {}) -> void:
+	# 两种 L 形都摆出来挑：先要既不过水/山、也不从别的建筑格上穿过的；
+	# 只剩穿过建筑的就不管了（小图放不下），但绝不铺进建筑格本体。
+	var fallback: Array = []
+	for order in [0, 1]:
+		var cells: Array = _l_corridor(from, to, order)
+		var crosses_building := false
+		var blocked_terrain := false
+		for raw_cell in cells:
+			var cell: Vector2i = raw_cell
+			if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+				blocked_terrain = true
+				break
+			var terrain := int(tiles[cell.y][cell.x])
+			if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK:
+				blocked_terrain = true
+				break
+			if cell != to and blocked.has(cell):
+				crosses_building = true
+		if blocked_terrain:
+			continue
+		if not crosses_building:
+			for raw_cell in cells:
+				var pave_cell: Vector2i = raw_cell
+				if blocked.has(pave_cell):
+					continue
+				_pave_cell(tiles, width, height, pave_cell)
+			return
+		if fallback.is_empty():
+			fallback = cells
+	if fallback.is_empty():
+		return
+	for raw_cell in fallback:
+		var cell: Vector2i = raw_cell
+		if blocked.has(cell):
+			continue
+		_pave_cell(tiles, width, height, cell)
+
+
+static func _pave_cell(tiles: Array, width: int, height: int, cell: Vector2i) -> void:
+	if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+		return
+	var terrain := int(tiles[cell.y][cell.x])
+	if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK:
+		return
+	tiles[cell.y][cell.x] = AdventureModelDefine.CITY_ROAD
+
+
+## 道路走廊：每格路两侧 2 格内的山体清成土路并删掉对应山/石物件，
+## 保证路穿过山区时前后都是空地、画面上能看出是一条路，而不是钻进山体。
+static func _open_road_corridors(tiles: Array, width: int, height: int, objects: Array) -> void:
+	var cleared: Dictionary = {}
+	for y in range(height):
+		for x in range(width):
+			if not is_path(int(tiles[y][x])):
+				continue
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					var cell := Vector2i(x + dx, y + dy)
+					if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
+						continue
+					if int(tiles[cell.y][cell.x]) == AdventureModelDefine.ROCK:
+						tiles[cell.y][cell.x] = AdventureModelDefine.DIRT
+						cleared[cell] = true
+	if cleared.is_empty():
+		return
+	# 清出来但四周只被水隔开的碎块会变成孤岛：改回水面，避免多出一块可行走陆地。
+	var visited: Dictionary = {}
+	for raw in cleared.keys():
+		var start: Vector2i = raw
+		if visited.has(start):
+			continue
+		var group: Array = []
+		var touches_land := false
+		var queue: Array = [start]
+		visited[start] = true
+		var head := 0
+		while head < queue.size():
+			var cell: Vector2i = queue[head]
+			head += 1
+			group.append(cell)
+			for dir in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var next: Vector2i = cell + dir
+				if next.x < 0 or next.y < 0 or next.x >= width or next.y >= height:
+					continue
+				if cleared.has(next):
+					if not visited.has(next):
+						visited[next] = true
+						queue.append(next)
+					continue
+				if _walkable(int(tiles[next.y][next.x])):
+					touches_land = true
+		if not touches_land:
+			for cell in group:
+				tiles[cell.y][cell.x] = AdventureModelDefine.WATER
+	var kept: Array = []
+	for obj in objects:
+		if cleared.has(Vector2i(int((obj as Dictionary)["x"]), int((obj as Dictionary)["y"]))):
+			continue
+		kept.append(obj)
+	objects.clear()
+	objects.append_array(kept)
+
+
+static func _object_by_id(objects: Array, id: String) -> Dictionary:
+	if id.is_empty():
+		return {}
+	for raw in objects:
+		if raw is Dictionary and str((raw as Dictionary).get("id", "")) == id:
+			return raw
+	return {}
+
+
+static func _chebyshev(a: Vector2i, b: Vector2i) -> int:
+	return maxi(absi(a.x - b.x), absi(a.y - b.y))

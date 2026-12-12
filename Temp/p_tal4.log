@@ -1,0 +1,24 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  神行符：使用成功
+  PASS  神行符：增益状态存在
+  PASS  神行符：速度词条 20%
+  PASS  神行符：英雄速度变快（18.0 → 21.6）
+  PASS  神行符：使用后消耗
+  PASS  透视符：使用成功
+  PASS  透视符：透视状态存在
+  PASS  增益：两条同时存在
+  PASS  到期：神行自动消失
+  PASS  到期：速度词条撤销
+  PASS  到期：英雄速度恢复
+  PASS  世界侧：改速立即写入（360.0）
+  PASS  世界侧：起步在走
+  PASS  世界侧：加速当真在走（36.0px）
+  PASS  世界侧：到期改速不打断行走
+  PASS  世界侧：到期速度回落（300.0）
+  PASS  世界侧：回落后的这一段按新速度走（30.0px）
+RESULT: 18 passed, 0 failed

@@ -1,0 +1,179 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Parse Error: Cannot find member "distanceTo" in base "Vector2".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:275)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "distanceTo()" not found in base Vector2.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:275)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dist" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:275)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pushWarning()" not found in base self.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:298)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tween" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:331)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tween" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:680)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pushWarning()" not found in base self.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:750)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pushWarning()" not found in base self.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:754)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "fileExists()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:832)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "getExtension" in base "String".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:839)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "getExtension()" not found in base String.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:839)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "endsWith" in base "String".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:851)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "endsWith()" not found in base String.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:851)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "setBusMute()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:896)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "isBusMute()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:901)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "busCount" in base "AudioServer".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:948)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "getBusName()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:949)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pushWarning()" not found in base self.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:959)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pushWarning()" not found in base self.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:966)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "fileExists()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:977)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "fileExists()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:980)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "getExtension" in base "String".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:987)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "getExtension()" not found in base String.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:987)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "hasExt" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:987)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "pathJoin" in base "String".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1015)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "pathJoin()" not found in base String.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1015)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "fileExists()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1023)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "getExtension" in base "String".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1025)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "getExtension()" not found in base String.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1025)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "loadFromFile()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1027)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "loadFromFile()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1029)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "loadFromFile()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1031)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "popBack" in base "Array[StringName]".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1085)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Function "popBack()" not found in base Array[StringName].
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1085)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "addBus()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1172)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot find member "busCount" in base "AudioServer".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1173)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "idx" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1173)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "setBusName()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1174)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Parse Error: Static function "setBusSend()" not found in base "GDScriptNativeClass".
+   at: GDScript::reload (res://Assets/Scripts/Audio/AudioService.gd:1175)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Audio/Module.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+ERROR: Failed to load script "res://Assets/Scripts/Audio/Module.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] Boot (res://Assets/Scripts/Autoload/Kernel.gd:232)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: Setup (res://Assets/Scripts/Audio/Module.gd:15)
+   GDScript backtrace (most recent call first):
+       [0] Setup (res://Assets/Scripts/Audio/Module.gd:15)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:250)
+ERROR: [ERROR] 模块 Setup 失败: audio
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] Error (res://Assets/Scripts/Core/util/GameLog.gd:30)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:252)
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest"]

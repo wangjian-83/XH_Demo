@@ -1,0 +1,45 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+PROBE kernel_boot PASS
+PROBE world_scene PASS
+WORLD SEED 1519476979
+PROBE world_loaded PASS
+PROBE object_stream PASS
+PROBE fog_layer PASS
+PROBE objects_layer PASS
+PROBE baseline_order PASS
+PROBE baseline_pairing PASS
+PROBE move_1_arrive PASS
+PROBE move_1_order PASS
+PROBE move_1_pairing PASS
+PROBE move_2_arrive PASS
+PROBE move_2_order PASS
+PROBE move_2_pairing PASS
+PROBE move_3_arrive PASS
+PROBE move_3_order PASS
+PROBE move_3_pairing PASS
+PROBE move_4_arrive PASS
+PROBE move_4_order PASS
+PROBE move_4_pairing PASS
+PROBE move_5_arrive PASS
+PROBE move_5_order PASS
+PROBE move_5_pairing PASS
+PROBE move_6_arrive PASS
+PROBE move_6_order PASS
+PROBE move_6_pairing PASS
+PROBE move_7_arrive PASS
+PROBE move_7_order PASS
+PROBE move_7_pairing PASS
+PROBE move_8_arrive PASS
+PROBE move_8_order PASS
+PROBE move_8_pairing PASS
+PROBE move_9_arrive PASS
+PROBE move_9_order PASS
+PROBE move_9_pairing PASS
+PROBE move_10_arrive PASS
+PROBE move_10_order PASS
+PROBE move_10_pairing PASS
+PROBE ten_moves PASS
+RESULT: 39 passed, 0 failed

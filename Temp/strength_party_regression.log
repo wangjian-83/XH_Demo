@@ -1,0 +1,479 @@
+=== _hero_strength_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 英雄编辑器提供强度系数
+  PASS 临时测试数据已提高玩家强度（1.25）
+  PASS 玩家攻击按强度系数计算
+RESULT: 3 passed, 0 failed
+=== _monster_party_size_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 地图Editor已保存4候选、2~4出战
+  PASS 随机队伍组可落图（种子 1）
+  PASS 种子 1 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 2）
+  PASS 种子 2 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 3）
+  PASS 种子 3 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 4）
+  PASS 种子 4 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 5）
+  PASS 种子 5 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 6）
+  PASS 种子 6 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 7）
+  PASS 种子 7 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 8）
+  PASS 种子 8 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 9）
+  PASS 种子 9 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 10）
+  PASS 种子 10 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 11）
+  PASS 种子 11 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 12）
+  PASS 种子 12 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 13）
+  PASS 种子 13 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 14）
+  PASS 种子 14 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 15）
+  PASS 种子 15 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 16）
+  PASS 种子 16 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 17）
+  PASS 种子 17 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 18）
+  PASS 种子 18 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 19）
+  PASS 种子 19 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 20）
+  PASS 种子 20 出战人数 2 在 2~4
+  PASS 多 seed 下实际人数不固定
+RESULT: 42 passed, 0 failed
+=== _monster_party_editor_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 组编辑器提供出战人数上下限
+  PASS 编辑器回读人数区间
+  PASS 编辑器修改写回组配置
+RESULT: 3 passed, 0 failed
+=== _equipment_wear_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  面板：通过 UI 服务打开角色面板
+  PASS  面板：背包里找得到完整形态装备
+  PASS  面板：双击背包装备后武器槽有实例
+  PASS  面板：穿上后攻击立即变高
+  PASS  面板：点击纸娃娃槽位不再卸下
+  PASS  面板：拖到背包后卸下
+  PASS  面板：卸下的实例出现在背包空格（1）
+  PASS  面板：背包里找得到未装备实例
+  PASS  面板：双击未装备实例再穿
+  PASS  养成：完整形态穿上有返回 ok
+  PASS  养成：生成了装备实例
+  PASS  养成：背包扣掉一件
+  PASS  养成：属性立即变高
+  PASS  养成：武器槽记录实例 uid
+  PASS  养成：不同槽位可以再穿一件
+  PASS  养成：头盔槽有实例
+  PASS  养成：同槽第二件可以换
+  PASS  养成：武器槽换成新实例
+  PASS  养成：旧实例退回未装备
+  PASS  养成：卸下清空槽位
+  PASS  养成：卸下后攻击回到基础值
+  PASS  养成：未装备实例可以再穿
+  PASS  养成：角色摘要带当前穿戴
+  PASS  养成：未完成形态拒绝穿戴
+  PASS  养成：拒绝原因是 not_final
+  PASS  养成：拒绝后背包不扣
+  PASS  养成：实例带属性/词条/附带技能字段
+  PASS  养成：穿戴后存档标脏
+  PASS  养成：存档体含装备实例 uid
+  PASS  养成：存档往返后装备实例仍在
+  PASS  养成：存档往返后仍保持穿戴
+RESULT: 32 passed, 0 failed
+=== _enemy_equip_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  成长开启：结算成功
+  PASS  两名成员都有成长记录
+  PASS  三件掉落都生成了实例
+  PASS  自动分配：先填空槽（m1=1 / m2=2）
+  PASS  两名成员武器槽互不串
+  PASS  实例挂在成员自己的池里
+  PASS  实例字段完整（含预解析 mods）
+  PASS  同槽替换：结算成功
+  PASS  同槽掉落入池且穿戴引用有效
+  PASS  同槽替换：旧实例保留在池里
+  PASS  decorate_units：等级按队伍行
+  PASS  decorate_units：只带已穿戴（1）
+  PASS  战斗单位：装备属性生效（29.1 > 15.1）
+  PASS  战斗单位：附带技能进技能列表
+  PASS  非完整装备：结算成功
+  PASS  非完整装备：只记物品数量
+  PASS  非完整装备：没有多出穿戴
+  PASS  玩家存档零变化
+  PASS  玩家背包零变化
+  PASS  clear 清空
+  PASS  成长关闭：不写入
+RESULT: 22 passed, 0 failed
+=== _hero_exp_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  战斗核心：伤害计入 damage_dealt（7）
+  PASS  胜利：outcome = victory
+  PASS  胜利：参战三人都有经验（3）
+  PASS  胜利：人人至少 1 点
+  PASS  战功：伤害最高者经验最多
+  PASS  战功：伤害+治疗者高于零战功者
+  PASS  阵亡且零战功：只拿基础，不升级
+  PASS  经验写入存档
+  PASS  非参战英雄不变
+  PASS  party_after 回传三人
+  PASS  party_after 保留阵亡成员
+  PASS  party_after 带 level/exp
+  PASS  发经验后存档标脏
+  PASS  同一场结算重复调用不重复发经验
+  PASS  失败：不发经验
+  PASS  失败：存档经验为零
+  PASS  超时：不发经验
+  PASS  超时：存档经验为零
+  PASS  等级差：低等级敌人也给经验（7）
+  PASS  等级差：高级敌人经验更多（55 > 7）
+  PASS  升级：经验跨阈值触发升级
+  PASS  升级：等级到 2
+  PASS  升级：写入存档
+  PASS  升级：party_after 回传新等级
+RESULT: 25 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _battle_settlement_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 战斗核脚本已预热进缓存
+  PASS 战术界面场景已预热进缓存
+  PASS 胜利口径：outcome = victory
+  PASS 胜利口径：victory = true
+  PASS 胜利口径：reason 透传
+  PASS 胜利口径：BATTLE_FINISHED 带 victory
+  PASS 胜利口径：发 MONSTER_DIED（1 条）
+  PASS MONSTER_DIED payload.id = 世界怪 id
+  PASS MONSTER_DIED payload.source = world_battle
+  PASS 败退口径：outcome = defeat
+  PASS 败退口径：victory = false
+  PASS 败退口径：不发 MONSTER_DIED
+  PASS 非世界遭遇：胜利照常
+  PASS 非世界遭遇：不发 MONSTER_DIED
+  PASS 超时口径：outcome = timeout
+  PASS 超时口径：victory = false（蓝方血多也不算赢）
+  PASS 超时口径：不发奖励
+  PASS 超时口径：不判世界怪死亡
+RESULT: 19 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _team_ledger_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+ERROR: Cannot open file 'res://tests/_team_ledger_probe.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1387)
+ERROR: Failed loading resource: res://tests/_team_ledger_probe.tscn.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading scene: res://tests/_team_ledger_probe.tscn.
+   at: start (main/main.cpp:4560)
+=== _monster_encounter_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS world_scene
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _run (res://tests/_monster_encounter_probe.gd:62)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 343651497
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,507)
+GROUP_OBJ prop watchtower group=grp_test_npc (122,302)
+GROUP_OBJ prop inn group=grp_test_npc (121,296)
+GROUP_OBJ prop cottage group=grp_test_npc (116,304)
+GROUP_OBJ prop paifang group=grp_test_npc (121,306)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (118,299)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (117,297)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (116,305)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (135,308)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (140,302)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (133,302)
+PASSAGE 整块占地清掉 2 件物件
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+  PASS world_loaded
+  PASS 地图上有怪（2550 只）
+  PASS 怪格装载即封路
+  PASS 贴边站住/路过不触发（英雄侧不触发；怪自己顶上来不算）
+  PASS 点怪格 → 走到贴身格落地开战（顶上去才打）
+  PASS 载荷 enemies = [boss_warlock]
+  PASS 载荷等级 = 怪的等级（6）
+  PASS 载荷 source = world_monster
+  PASS 载荷 world_monster_id = 世界怪 id（结算闭环用）
+  PASS 英雄侧触发：攻方显式为玩家
+  PASS 英雄侧触发：守方显式为怪物队伍
+  PASS 奖励归属归触发方玩家
+  PASS 玩家参与战斗标记为非无头
+  PASS 请求携带完整守方成员 id
+  PASS 请求携带完整守方战斗单位
+  PASS 怪死亡拆件 → 原格解封
+  PASS 英雄能走到原怪格上
+RESULT: 19 passed, 0 failed
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 11 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _npc_group_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 组库读出 2 组 PASS
+PROBE 组库首个带成员的组：grp_test_npc PASS
+PROBE NPC 表读出 9 行 PASS
+PROBE NPC 行带对话 id PASS
+PROBE 空组 → 盒子 2×2 PASS
+PROBE 1 NPC → 盒子 2×2 PASS
+PROBE 1 怪 → 盒子 2×2 PASS
+PROBE 4 NPC → 盒子 3×3 PASS
+PROBE 9 NPC → 盒子 4×4 PASS
+PROBE 1 建筑(估 4 格)+1 NPC → 盒子 3×3 PASS
+PROBE 5 建筑（估 4 格）→ 盒子 6×6 PASS
+PROBE 建筑带附加NPC多占一格（5×(1+3+1) → 盒子 7×7） PASS
+GROUP_OBJ prop watchtower group=grp_test_npc (124,298)
+GROUP_OBJ prop inn group=grp_test_npc (118,303)
+GROUP_OBJ prop cottage group=grp_test_npc (122,307)
+GROUP_OBJ prop paifang group=grp_test_npc (126,304)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (125,299)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (117,304)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (117,308)
+GROUP_OBJ monster  group=grp_probe_monster (202,202)
+PROBE 组库全量参与时地图可生成 PASS
+PROBE 组物件 8 件 PASS
+PROBE 组实例 1 个（组库全量各落 1 处） PASS
+PROBE 每个实例成员齐全（7 件/组，一件不少） PASS
+PROBE 成员全部落在自动盒内（尺寸按成员算：13×13） PASS
+PROBE NPC 物件都能回 NPC 表（立绘/对话齐全） PASS
+PROBE 组元素都落在合法地格（0 个坏格） PASS
+PROBE 组元素写死的 AI/对话抄到物件上（0 个没抄到） PASS
+PROBE 组内怪物已刷出 PASS
+PROBE 组怪类型 = monster PASS
+PROBE 组怪 enemy_id 写对 PASS
+PROBE 组怪等级写对（3） PASS
+PROBE 组怪按局部坐标落位（200+1, 200+1） PASS
+PROBE 交互服务认得 npc 类型 PASS
+PROBE NPC 所在格可点击命中 PASS
+PROBE 相邻一格可触发 NPC 交互 PASS
+PROBE NPC 交互只抛一次事件 PASS
+PROBE 事件名是 npc.talk_requested PASS
+PROBE payload 带对话 id npc_1 PASS
+PROBE payload 带 npc_id PASS
+PROBE AI 走 NPC 表、任务走写死的测试绑定（表里没有 quest） PASS
+PROBE E 键可交互相邻 NPC（没配交互点也认） PASS
+PROBE 表里没有的 NPC 只发提示不崩 PASS
+PROBE 带对话覆盖的 NPC 可交互 PASS
+PROBE 物件对话覆盖优先于 NPC 表行（npc_2） PASS
+PROBE 物件 AI/任务覆盖随事件带出去（组元素写死的值） PASS
+ENTER_ROOM id=prop_1 variant=watchtower hero_cell=(12, 11)
+PROBE 带房间定义的建筑可交互 PASS
+PROBE 物件房间覆盖 → 直接抛进房间事件（scene） PASS
+ENTER_ROOM id=prop_2 variant=watchtower hero_cell=(15, 14)
+PROBE 没带房间覆盖的建筑读建筑数据（没配就只提示） PASS
+PROBE 空对象成员也估占地（1建筑估4格+1NPC → 盒子3×3） PASS
+PROBE 空对象成员的组可整组落位 PASS
+PROBE 空对象成员一件不少（落了 2 件） PASS
+PROBE 任意建筑落成了具体景物（shrubs） PASS
+PROBE 任意NPC落成了表里的人（npc_huxiaocui，立绘齐全） PASS
+PROBE 随机成员也带组标记 PASS
+PROBE 带附加NPC的组可整组落位 PASS
+PROBE 建筑与附加NPC都落了 PASS
+PROBE 独立NPC行照常落 PASS
+PROBE 附加NPC紧贴建筑脚印（任一脚印格切比雪夫距离 ≤ 1） PASS
+PROBE 建筑没定义房间 → 物件不带 scene_id（读建筑数据） PASS
+PROBE 附加NPC定位撑盒（≥7，实测 8） PASS
+PROBE 带定位附加NPC的组可整组落位 PASS
+PROBE 建筑与定位附加NPC都落了 PASS
+PROBE 附加NPC按组框内固定位置刷（组点+局部(6,0)） PASS
+PROBE NPC 行附加的 AI/事件抄到物件上（覆盖角色数据） PASS
+PROBE 没附加 AI/事件的 NPC 物件不带覆盖键 PASS
+PROBE 带房间定义的组可整组落位 PASS
+PROBE 建筑行房间抄到物件上（覆盖建筑数据） PASS
+PROBE 附加固定位与建筑脚印冲突时组仍落位 PASS
+PROBE 建筑没定义房间就不带键（冲突组实例） PASS
+PROBE 冲突时附加NPC降级贴建筑（不落在脚印上） PASS
+PROBE 带奖励覆盖的宝箱可交互 PASS
+PROBE params.rewards 直接发奖（物品×3 + 金币10） PASS
+PROBE 有奖励覆盖时不读宝箱表掉落 PASS
+PROBE 开箱后物件移除 PASS
+PROBE 没带奖励的宝箱可交互 PASS
+PROBE 没带奖励 → 走宝箱表掉落（battle_common ×2） PASS
+PROBE 固定位置组按 X/Y 落位（12,10） PASS
+PROBE 固定组成员齐全（2 件） PASS
+PROBE 成员全部落在指定盒内（3×3 @ 12,10） PASS
+PROBE 固定组+局部坐标：建筑精确落在组点（12,10） PASS
+PROBE 固定组+局部坐标：NPC 精确落在组点+(1,1) PASS
+PROBE 盒内的水被抹成草地 PASS
+PROBE 盒内随机物件被清场移除、盒外不受影响 PASS
+PROBE 被移除物件的占用/预约引用已释放（无悬挂 id） PASS
+PROBE 整盒进占用/预约：后续随机物件避让 PASS
+PROBE 局部定位成员撑大盒子（NPC@(5,3) → 6×6） PASS
+PROBE 建筑@(2,2)（估 1 格）→ 盒子 3×3 PASS
+PROBE 局部定位建筑按整块画格撑盒（瞭望塔@(4,6) → 盒 ≥ 11，实测 11） PASS
+PROBE 局部定位组可整组落位 PASS
+PROBE 局部定位成员按相对坐标刚性落位（道人-塔 = (-4,-6)，实测 (-4, -6)） PASS
+PROBE 建筑带局部坐标时附加NPC仍贴建筑脚印 PASS
+PROBE 局部坐标冲突宽容降级：组仍落齐（2 件） PASS
+PROBE 降级成员不与定位成员重格 PASS
+PROBE npc_group done pass=86 fail=0
+=== _gather_world_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_gather_world_probe.gd:23)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 1956542568
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (460,508)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (460,507)
+GROUP_OBJ prop watchtower group=grp_test_npc (120,302)
+GROUP_OBJ prop inn group=grp_test_npc (126,296)
+GROUP_OBJ prop cottage group=grp_test_npc (127,307)
+GROUP_OBJ prop paifang group=grp_test_npc (127,300)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (116,304)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (124,297)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (122,303)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (141,298)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (139,309)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (144,297)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+PROBE 世界里能找到可采的树/石 PASS
+PROBE 目标旁边有可站格 PASS
+PROBE E 受理采集 PASS
+PROBE 采集读条正在跑 PASS
+PROBE 读条结束后物件被采集掉（5587 → 5586） PASS
+PROBE 读条已结束 PASS
+PROBE gather_world done pass=6 fail=0
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
+=== _world_team_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] _ensure_detail_host (res://Assets/Scripts/UI/buff_bar.gd:222)
+       [1] _build_detail (res://Assets/Scripts/UI/buff_bar.gd:214)
+       [2] _ready (res://Assets/Scripts/UI/buff_bar.gd:48)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:522)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:683)
+       [5] _ready (res://tests/_world_team_probe.gd:26)
+       [6] boot (res://Assets/Scripts/Autoload/kernel.gd:242)
+WORLD SEED 1921744754
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (460,505)
+GROUP_OBJ prop watchtower group=grp_test_npc (117,297)
+GROUP_OBJ prop inn group=grp_test_npc (121,306)
+GROUP_OBJ prop cottage group=grp_test_npc (119,297)
+GROUP_OBJ prop paifang group=grp_test_npc (123,302)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (118,300)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (123,307)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (120,298)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (142,304)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (143,309)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (145,304)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+[CHECK] FAIL 世界名单 = 队长 + 分离队员（["hero_sword"]）
+[CHECK] OK  默认控制 1 号队长
+[CHECK] FAIL 分离队员生成 2 个实际角色
+[CHECK] FAIL 跟随件对应 B 队成员
+[CHECK] FAIL 跟随件已挂到物件层
+[CHECK] FAIL 三人各占自己的格子（(21, 25)/(-1, -1)/(-1, -1)）
+SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
+   at: _ready (res://tests/_world_team_probe.gd:55)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://tests/_world_team_probe.gd:55)

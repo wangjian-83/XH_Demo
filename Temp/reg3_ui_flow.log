@@ -1,0 +1,28 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 战旗界面已压栈
+  PASS 战旗界面节点存在
+  PASS 战场棋子已生成（5 个 / 单位 4）
+  PASS 待命按钮存在
+  PASS 结算层存在
+  PASS 当前单位有可走格子（30）
+  PASS 棋子位置随移动变化
+  PASS 棋子落在目标格（偏差 0.0）
+  PASS AI 接管开关存在
+  PASS AI 接管默认关闭
+[CRAFT_TEST] 已发放附魔图纸 4 张 + 附魔尘 30
+  PASS 战斗在 120 秒内结算
+  PASS 收到 BATTLE_FINISHED 事件
+  PASS 结果含 victory 字段（战败）
+  PASS 结果含战后队伍快照
+  PASS 战后 UI 栈已清空
+
+RESULT: 16 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

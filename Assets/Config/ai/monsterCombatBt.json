@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "monsterCombatBt",
+  "name": "怪物共用战斗",
+  "desc": "野怪与精英共用的战斗段：仇恨/关注两圈、警戒、追踪、交战、回家。日常线由各自父树提供；父树需提供 guard/patrol/return/alert/chase/engage 这些状态名。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "战斗总控：先判仇恨/关注两圈，再按当前战斗状态走警戒/追踪/交战/回家；不在战斗状态就失败，交给父树的日常线。"
+      },
+      "children": [
+        {
+          "id": "trToChase",
+          "type": "sequence",
+          "props": {
+            "note": "过渡：待机/闲逛/回家/警戒，目标进仇恨圈 6 格 → 追踪。"
+          },
+          "children": [
+            {
+              "id": "trTcFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "guard"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "patrol"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "return"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "alert"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "work"
+                  }
+                ],
+                "note": "当前阶段 = 待机 / 闲逛 / 回家 / 警戒（空 = 还没跑过）"
+              }
+            },
+            {
+              "id": "trTcNear",
+              "type": "actorNear",
+              "props": {
+                "value": 6,
+                "note": "目标 ≤ 6 格（仇恨圈）"
+              }
+            },
+            {
+              "id": "trTcAct",
+              "type": "action",
+              "props": {
+                "action": "chase",
+                "speed": 130,
+                "repath": 0.5,
+                "stop": 1.6,
+                "stateName": "chase",
+                "note": "切到追踪"
+              }
+            }
+          ]
+        },
+        {
+          "id": "trToAlert",
+          "type": "sequence",
+          "props": {
+            "note": "过渡：待机/闲逛/回家，目标进关注圈 10 格但还没进仇恨圈 → 警戒等待。"
+          },
+          "children": [
+            {
+              "id": "trTaFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "guard"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "patrol"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "return"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "work"
+                  }
+                ],
+                "note": "当前阶段 = 待机/闲逛/回家（空 = 还没跑过）"
+              }
+            },
+            {
+              "id": "trTaNear",
+              "type": "actorNear",
+              "props": {
+                "value": 10,
+                "note": "目标 ≤ 10 格（关注圈）"
+              }
+            },
+            {
+              "id": "trTaAct",
+              "type": "action",
+              "props": {
+                "action": "face",
+                "stateName": "alert",
+                "note": "切到警戒：停步盯住目标"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lineAlert",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：警戒 —— 目标离开关注圈 10 格回待机"
+          },
+          "children": [
+            {
+              "id": "lineAlertFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "alert",
+                "note": "当前状态 = 警戒"
+              }
+            },
+            {
+              "id": "lineAlertBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trAlertGuard",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：目标离开关注圈 → 回待机（站 2 秒后重新闲逛）。"
+                  },
+                  "children": [
+                    {
+                      "id": "trAgFar",
+                      "type": "actorFar",
+                      "props": {
+                        "value": 10,
+                        "note": "目标 > 10 格"
+                      }
+                    },
+                    {
+                      "id": "trAgAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wait",
+                        "stateName": "guard",
+                        "note": "切到待机"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyAlert",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：警戒中继续盯住目标。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyAlertAct",
+                      "type": "action",
+                      "props": {
+                        "action": "face",
+                        "stateName": "alert",
+                        "note": "停步盯住目标"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineChase",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：追踪 —— 贴到 2 格开战 / 目标离追逐起点超过 14 格回家"
+          },
+          "children": [
+            {
+              "id": "lineChaseFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "chase",
+                "note": "当前状态 = 追踪"
+              }
+            },
+            {
+              "id": "lineChaseBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trChaseEngage",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：追踪中目标贴到 2 格 → 交战。"
+                  },
+                  "children": [
+                    {
+                      "id": "trCeNear",
+                      "type": "actorNear",
+                      "props": {
+                        "value": 2,
+                        "note": "目标 ≤ 2 格"
+                      }
+                    },
+                    {
+                      "id": "trCeAct",
+                      "type": "action",
+                      "props": {
+                        "action": "engage",
+                        "speed": 130,
+                        "stateName": "engage",
+                        "note": "切到交战"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trChaseReturn",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：目标离追逐起点超过 14 格 → 回家。"
+                  },
+                  "children": [
+                    {
+                      "id": "trCrFar",
+                      "type": "chaseFar",
+                      "props": {
+                        "value": 14,
+                        "note": "目标离本次追逐起点 > 14 格"
+                      }
+                    },
+                    {
+                      "id": "trCrAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 110,
+                        "stateName": "return",
+                        "note": "切到回家"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyChase",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：追踪中（无过渡命中）继续追。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyChaseAct",
+                      "type": "action",
+                      "props": {
+                        "action": "chase",
+                        "speed": 130,
+                        "repath": 0.5,
+                        "stop": 1.6,
+                        "stateName": "chase",
+                        "note": "朝目标贴身一圈里最近的可站格走"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineEngage",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：交战 —— 目标退开 2 格继续追"
+          },
+          "children": [
+            {
+              "id": "lineEngageFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "engage",
+                "note": "当前状态 = 交战"
+              }
+            },
+            {
+              "id": "lineEngageBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trEngageChase",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：交战中目标超过 2 格 → 追踪。"
+                  },
+                  "children": [
+                    {
+                      "id": "trEcFar",
+                      "type": "actorFar",
+                      "props": {
+                        "value": 2,
+                        "note": "目标 > 2 格"
+                      }
+                    },
+                    {
+                      "id": "trEcAct",
+                      "type": "action",
+                      "props": {
+                        "action": "chase",
+                        "speed": 130,
+                        "repath": 0.5,
+                        "stop": 1.6,
+                        "stateName": "chase",
+                        "note": "切到追踪"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyEngage",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：交战中（无过渡命中）继续顶上去。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyEngageAct",
+                      "type": "action",
+                      "props": {
+                        "action": "engage",
+                        "speed": 130,
+                        "stateName": "engage",
+                        "note": "顶上去开战"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineReturn",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：回家 —— 到家门口 1 格内转闲逛"
+          },
+          "children": [
+            {
+              "id": "lineReturnFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "return",
+                "note": "当前状态 = 回家"
+              }
+            },
+            {
+              "id": "lineReturnBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trReturnPatrol",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：回家到家门口 1 格内 → 闲逛。"
+                  },
+                  "children": [
+                    {
+                      "id": "trRpHome",
+                      "type": "homeNear",
+                      "props": {
+                        "value": 1,
+                        "note": "到家门口 1 格内"
+                      }
+                    },
+                    {
+                      "id": "trRpAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 3,
+                        "pause": [
+                          1.2,
+                          3.2
+                        ],
+                        "speed": 90,
+                        "stateName": "patrol",
+                        "note": "切到闲逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyReturn",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：回家中（无过渡命中）继续走。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyReturnAct",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 110,
+                        "stateName": "return",
+                        "note": "走回出生格"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}

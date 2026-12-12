@@ -1,0 +1,52 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 数据编辑器 数据层自测 ===
+  PASS  全部 14 张表读取成功（失败：{  }）
+  FAIL  schema 表数量为 14
+  FAIL  内存表数量为 14
+-- schema 覆盖
+  PASS  所有顶层字段都能在 schema 中找到（缺：）
+-- 真实数据校验
+  校验汇总：0 错误，0 警告
+  PASS  真实数据 0 错误
+-- JSON 往返
+  PASS  14 张表序列化往返一致（失败：）
+-- 新建行默认值
+  PASS  所有列表表的新建行键完整（缺：）
+-- 唯一 ID
+  PASS  unique_id 填第一个空位
+  PASS  unique_id 无冲突时保持原名
+-- 负例校验
+  PASS  负例至少产生 3 个错误（实际 3）
+  PASS  抓到重复 ID
+  PASS  抓到技能引用缺失
+  PASS  抓到掉落物品引用缺失
+-- 字段类型定义存储
+  PASS  类型文件缺失时按空定义加载
+  PASS  类型定义保存成功（）
+  PASS  类型文件已生成
+  PASS  类型定义二次保存成功
+  PASS  类型文件生成 .bak
+  PASS  重读后 atk 类型为 int
+  PASS  重读后 crit 类型为 float
+  PASS  重读后 enum 选项保留
+-- 类型感知校验
+  PASS  按 string 定义时字符串值不报错
+  PASS  数值字段定义成 string 时给出运行时警告
+  PASS  enum 值不在选项内报错
+  PASS  int 定义拒绝小数
+  PASS  float 定义接受小数
+-- 保存与备份
+  PASS  创建临时目录
+  PASS  临时目录读取成功
+  PASS  保存 statuses（）
+  PASS  .bak 已生成
+  PASS  .bak 里是保存前的旧内容
+  PASS  保存后的文件可解析
+  PASS  保存后的内容是新值
+  PASS  重新读取后仍是新值
+  PASS  14 张表保存后结构与数值不变（失败：）
+
+RESULT: FAIL (2 failed / 35 checks)
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

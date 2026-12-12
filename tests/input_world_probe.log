@@ -1,0 +1,25 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+  PASS Kernel.boot
+  PASS input 服务存在
+WORLD SEED 50181112
+INTERACT_DATA buildings=2026-11-05T04:46:27 temple_passage=8 temple_blocked=1 temple_art=auto
+  PASS WorldInput 已挂在世界场景
+  PASS WorldInput 已注册到 InputService
+  PASS M 打开大地图
+  PASS Esc 关闭大地图
+  PASS B 打开角色面板
+  PASS B 再按关闭角色面板
+  PASS A 打开移动范围
+  PASS A 再按收起移动范围
+  PASS 移动轮询读 InputMap：向左
+  PASS 改键后 Z 驱动向左
+  PASS 松开 Z 后方向归零
+  PASS 聊天弹窗已打开（输入框聚焦）
+  PASS Esc 关闭聊天（输入框聚焦）
+  PASS Esc 关闭聊天（无焦点走 HudInput）
+
+RESULT: 16 passed, 0 failed

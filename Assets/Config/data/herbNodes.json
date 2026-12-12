@@ -1,0 +1,39 @@
+{
+  "id": "herb",
+  "name": "草药",
+  "sprite": "art/world/props/bushClump.webp",
+  "desc": "草药采集几率池：每次采集逐条按各自几率判定，所有产出都可能出现。",
+  "mode": "random",
+  "outputs": [
+    {
+      "item": "宁神花",
+      "chance": 1.0,
+      "quantityMode": "random",
+      "min": 1.0,
+      "max": 3.0
+    },
+    {
+      "item": "银叶草",
+      "chance": 0.25,
+      "quantityMode": "fixed",
+      "min": 1.0,
+      "max": 1.0
+    },
+    {
+      "item": "梦境之尘",
+      "chance": 1.0,
+      "quantityMode": "random",
+      "min": 1.0,
+      "max": 2.0
+    },
+    {
+      "item": "魔皇草",
+      "chance": 0.2,
+      "quantityMode": "random",
+      "min": 1.0,
+      "max": 2.0
+    }
+  ],
+  "artWidth": 120.0,
+  "artHeight": 90.0
+}

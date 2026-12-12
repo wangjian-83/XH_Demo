@@ -1,0 +1,148 @@
+TOTAL 143
+  dot            28
+  func           10
+  string         80
+  token          25
+B11ShotProbe.gd:52 [token] begins_with | 			if _rawT != null and str(_rawT.get_meta("poolKey", "")).begins_with("tree:"):
+B11ShotProbe.gd:52 [dot] begins_with | 			if _rawT != null and str(_rawT.get_meta("poolKey", "")).begins_with("tree:"):
+BattleItemsVisualProbe.gd:21 [string] real_save_dev | res://Temp/real_save_dev.json
+BattleItemsVisualProbe.gd:80 [string] battle_items_visual_probe |   screenshot -> user://battle_items_visual_probe.png
+BattleItemsVisualProbe.gd:100 [string] battle_items_visual_probe_battle_tab |   screenshot -> user://battle_items_visual_probe_battle_tab.png
+BattlePreview.gd:19 [dot] BATTLE_REQUESTED | 	Kernel.Events.Dispatch(Topics.BATTLE_REQUESTED, {
+BattlePreview.gd:17 [string] swordsman_male | art/units/battle/swordsman_male.webp
+BattlePreview.gd:18 [string] token_texture | PREVIEW token_texture=
+BigMapShotProbe.gd:63 [string] revealed_pulse | INFO revealed_pulse=%d
+BirdShotProbe.gd:47 [string] CAMERA_ZOOM | CAMERA_ZOOM
+BirdShotProbe.gd:48 [string] view_px | PROBE view_px=%s zoom=%.2f
+BirdShotProbe.gd:88 [string] ground_screen | PROBE f=%d ground_screen=%s pos_screen=%s in_view=%s visible=%s alpha=%.2f scale=%s z=%d path=%d idx=%d fog_on=%s
+BirdShotProbe.gd:88 [string] pos_screen | PROBE f=%d ground_screen=%s pos_screen=%s in_view=%s visible=%s alpha=%.2f scale=%s z=%d path=%d idx=%d fog_on=%s
+BirdShotProbe.gd:88 [string] in_view | PROBE f=%d ground_screen=%s pos_screen=%s in_view=%s visible=%s alpha=%.2f scale=%s z=%d path=%d idx=%d fog_on=%s
+BirdShotProbe.gd:88 [string] fog_on | PROBE f=%d ground_screen=%s pos_screen=%s in_view=%s visible=%s alpha=%.2f scale=%s z=%d path=%d idx=%d fog_on=%s
+CleanupGenCount20261203.gd:9 [func] _initialize | func _initialize() -> void:
+CleanupGenCount20261203.gd:22 [string] gen_count | REMOVED gen_count:
+CleanupGenCount20261203.gd:29 [string] synth_recipes | SAVE synth_recipes
+CleanupOldSynth20261203.gd:27 [func] _initialize | func _initialize() -> void:
+CleanupOldSynth20261203.gd:54 [token] remove_at | 			_recipes.remove_at(_i)
+CleanupOldSynth20261203.gd:71 [token] remove_at | 					_items.remove_at(_i)
+CleanupOldSynth20261203.gd:75 [token] remove_at | 				_items.remove_at(_i)
+CleanupOldSynth20261203.gd:96 [token] remove_at | 				_goods.remove_at(_i)
+CleanupOldSynth20261203.gd:54 [dot] remove_at | 			_recipes.remove_at(_i)
+CleanupOldSynth20261203.gd:71 [dot] remove_at | 					_items.remove_at(_i)
+CleanupOldSynth20261203.gd:75 [dot] remove_at | 				_items.remove_at(_i)
+CleanupOldSynth20261203.gd:96 [dot] remove_at | 				_goods.remove_at(_i)
+CleanupOldSynth20261203.gd:132 [string] synth_recipes | SAVE synth_recipes
+CleanupOldSynth20261203.gd:134 [string] npc_shops | SAVE npc_shops
+CleanupOldSynth20261203.gd:135 [string] npc_teach | SAVE npc_teach
+CleanupSynthBlueprints20261203.gd:19 [func] _initialize | func _initialize() -> void:
+CleanupSynthBlueprints20261203.gd:40 [token] remove_at | 			_items.remove_at(_i)
+CleanupSynthBlueprints20261203.gd:40 [dot] remove_at | 			_items.remove_at(_i)
+CleanupSynthBlueprints20261203.gd:29 [string] synth_recipes | LOAD FAIL items/synth_recipes
+CleanupSynthBlueprints20261203.gd:58 [string] synth_recipes | SAVE synth_recipes
+DigSeedProbe.gd:21 [string] load_remote | SEED load_remote ok=%s err=%s
+DigSeedProbe.gd:31 [string] dig_reveal_seed_v2 | dig_reveal_seed_v2 已落盘
+FogWalkShot.gd:68 [string] fog_walk | _fog_walk_%d
+FogWalkShot.gd:110 [string] HERO_SIZE | HERO_SIZE
+InnDoorShotProbe.gd:99 [dot] ROOM_ENTER_REQUESTED | 	Kernel.Events.Subscribe(TOPICS_SCRIPT.ROOM_ENTER_REQUESTED, CountRoomRequest, 0, false, self)
+InnDoorShotProbe.gd:25 [string] INN_DOOR_PROBE | INN_DOOR_PROBE boot fail
+InnDoorShotProbe.gd:38 [string] INN_DOOR_PROBE | INN_DOOR_PROBE timeout
+InnDoorShotProbe.gd:52 [string] INN_DOOR_PROBE | INN_DOOR_PROBE no inn
+InnDoorShotProbe.gd:79 [string] INN_DOOR_PROBE | INN_DOOR_PROBE anchor=%s door=%s stand=%s rel=%s stand_is_door=%s stand_front=%s walk_ok=%s trigger_at_stand=%s
+InnDoorShotProbe.gd:79 [string] stand_is_door | INN_DOOR_PROBE anchor=%s door=%s stand=%s rel=%s stand_is_door=%s stand_front=%s walk_ok=%s trigger_at_stand=%s
+InnDoorShotProbe.gd:79 [string] stand_front | INN_DOOR_PROBE anchor=%s door=%s stand=%s rel=%s stand_is_door=%s stand_front=%s walk_ok=%s trigger_at_stand=%s
+InnDoorShotProbe.gd:79 [string] walk_ok | INN_DOOR_PROBE anchor=%s door=%s stand=%s rel=%s stand_is_door=%s stand_front=%s walk_ok=%s trigger_at_stand=%s
+InnDoorShotProbe.gd:79 [string] trigger_at_stand | INN_DOOR_PROBE anchor=%s door=%s stand=%s rel=%s stand_is_door=%s stand_front=%s walk_ok=%s trigger_at_stand=%s
+InnDoorShotProbe.gd:86 [string] INN_DOOR_PROBE | INN_DOOR_PROBE contact_fired=%s (confirm 模式应为 false：门不直接触发)
+InnDoorShotProbe.gd:86 [string] contact_fired | INN_DOOR_PROBE contact_fired=%s (confirm 模式应为 false：门不直接触发)
+InnDoorShotProbe.gd:96 [string] INN_DOOR_PROBE | INN_DOOR_PROBE auto_mode fired=%s cleared=%s refired=%s
+InnDoorShotProbe.gd:96 [string] auto_mode | INN_DOOR_PROBE auto_mode fired=%s cleared=%s refired=%s
+InnDoorShotProbe.gd:112 [string] INN_DOOR_PROBE | INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d
+InnDoorShotProbe.gd:112 [string] walk_to_door | INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d
+InnDoorShotProbe.gd:112 [string] pending_cleared | INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d
+InnDoorShotProbe.gd:112 [string] no_auto_on_arrive | INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d
+InnDoorShotProbe.gd:112 [string] click_at_door_triggers | INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d
+InnDoorShotProbe.gd:118 [string] INN_DOOR_PROBE | INN_DOOR_PROBE done
+PathWindowShot.gd:7 [string] ai_graph | res://Addons/AiGraph/PathPresetWindow.gd
+PathWindowShot.gd:28 [string] SHOT_FAILED | SHOT_FAILED
+SeedEliteDrop.gd:9 [func] _initialize | func _initialize() -> void:
+SeedEliteTable.gd:9 [func] _initialize | func _initialize() -> void:
+SeedEnchantContent.gd:12 [func] _initialize | func _initialize() -> void:
+SeedEnchantContent.gd:47 [token] trim_suffix | 		_row["desc"] = "双击学习：%s。" % str(_blueprints[_tag]).trim_suffix("·图纸")
+SeedEnchantContent.gd:47 [dot] trim_suffix | 		_row["desc"] = "双击学习：%s。" % str(_blueprints[_tag]).trim_suffix("·图纸")
+SeedEnchantContent.gd:88 [string] ENCHANT_RECIPES | ENCHANT_RECIPES
+SeedGeneratedOutput20261203.gd:32 [func] _initialize | func _initialize() -> void:
+SeedGeneratedOutput20261203.gd:42 [string] synth_recipes | LOAD FAIL affixes/synth_recipes
+SeedGeneratedOutput20261203.gd:90 [string] synth_recipes | SAVE synth_recipes
+SeedResourceRewards20261203.gd:45 [func] _initialize | func _initialize() -> void:
+SeedRuneCube20261203.gd:92 [func] _initialize | func _initialize() -> void:
+SeedRuneCube20261203.gd:118 [token] strip_edges | 		var _name := str(_row.get("name", "")).strip_edges()
+SeedRuneCube20261203.gd:212 [token] strip_edges | 	var _slot := str(_grant.get("slot", "")).strip_edges()
+SeedRuneCube20261203.gd:118 [dot] strip_edges | 		var _name := str(_row.get("name", "")).strip_edges()
+SeedRuneCube20261203.gd:212 [dot] strip_edges | 	var _slot := str(_grant.get("slot", "")).strip_edges()
+SeedRuneCube20261203.gd:103 [string] synth_recipes | LOAD FAIL items/synth_recipes missing
+SeedRuneCube20261203.gd:205 [string] synth_recipes | SAVE synth_recipes
+SeedTalismanBuff.gd:9 [func] _initialize | func _initialize() -> void:
+TeamBarShot.gd:72 [token] begins_with | 		if str(_child.name).begins_with("PoolCell"):
+TeamBarShot.gd:139 [token] distance_to | 	Check(_frame.get_global_rect().position.distance_to(_frameBefore) > 20.0,
+TeamBarShot.gd:181 [token] distance_to | 		Check(_settingsPanel.get_global_rect().position.distance_to(_settingsBefore) > 20.0,
+TeamBarShot.gd:72 [dot] begins_with | 		if str(_child.name).begins_with("PoolCell"):
+TeamBarShot.gd:139 [dot] distance_to | 	Check(_frame.get_global_rect().position.distance_to(_frameBefore) > 20.0,
+TeamBarShot.gd:181 [dot] distance_to | 		Check(_settingsPanel.get_global_rect().position.distance_to(_settingsBefore) > 20.0,
+TyphoonShot.gd:96 [string] alt_min | PROBE alt_min=%d alt_med=%d alt_max=%d air_shadows=%d
+TyphoonShot.gd:96 [string] alt_med | PROBE alt_min=%d alt_med=%d alt_max=%d air_shadows=%d
+TyphoonShot.gd:96 [string] alt_max | PROBE alt_min=%d alt_med=%d alt_max=%d air_shadows=%d
+TyphoonShot.gd:96 [string] air_shadows | PROBE alt_min=%d alt_med=%d alt_max=%d air_shadows=%d
+TyphoonShot.gd:118 [string] debris_cells | PROBE debris_cells=%d debris_tokens=%d debris_shadows=%d debris_wind=%d disasters=%d
+TyphoonShot.gd:118 [string] debris_tokens | PROBE debris_cells=%d debris_tokens=%d debris_shadows=%d debris_wind=%d disasters=%d
+TyphoonShot.gd:118 [string] debris_shadows | PROBE debris_cells=%d debris_tokens=%d debris_shadows=%d debris_wind=%d disasters=%d
+TyphoonShot.gd:118 [string] debris_wind | PROBE debris_cells=%d debris_tokens=%d debris_shadows=%d debris_wind=%d disasters=%d
+WebpAllProbe.gd:151 [token] path_join | 		var _keys := Walk(TEX_ROOT.path_join("world").path_join(_dirName), ".webp")
+WebpAllProbe.gd:151 [token] path_join | 		var _keys := Walk(TEX_ROOT.path_join("world").path_join(_dirName), ".webp")
+WebpAllProbe.gd:178 [token] ends_with | 		if not str(_k).ends_with(".webp"):
+WebpAllProbe.gd:215 [token] begins_with | 		if not _item.begins_with("."):
+WebpAllProbe.gd:217 [token] append_array | 				_out.append_array(Walk(root.path_join(_item), ext))
+WebpAllProbe.gd:217 [token] path_join | 				_out.append_array(Walk(root.path_join(_item), ext))
+WebpAllProbe.gd:218 [token] to_lower | 			elif _item.to_lower().ends_with(ext):
+WebpAllProbe.gd:218 [token] ends_with | 			elif _item.to_lower().ends_with(ext):
+WebpAllProbe.gd:219 [token] path_join | 				_out.append(root.path_join(_item))
+WebpAllProbe.gd:151 [dot] path_join | 		var _keys := Walk(TEX_ROOT.path_join("world").path_join(_dirName), ".webp")
+WebpAllProbe.gd:151 [dot] path_join | 		var _keys := Walk(TEX_ROOT.path_join("world").path_join(_dirName), ".webp")
+WebpAllProbe.gd:178 [dot] ends_with | 		if not str(_k).ends_with(".webp"):
+WebpAllProbe.gd:215 [dot] begins_with | 		if not _item.begins_with("."):
+WebpAllProbe.gd:217 [dot] append_array | 				_out.append_array(Walk(root.path_join(_item), ext))
+WebpAllProbe.gd:217 [dot] path_join | 				_out.append_array(Walk(root.path_join(_item), ext))
+WebpAllProbe.gd:218 [dot] to_lower | 			elif _item.to_lower().ends_with(ext):
+WebpAllProbe.gd:218 [dot] ends_with | 			elif _item.to_lower().ends_with(ext):
+WebpAllProbe.gd:219 [dot] path_join | 				_out.append(root.path_join(_item))
+WebpAllProbe.gd:143 [string] swordsman_male | swordsman_male
+WebpAllProbe.gd:148 [string] swordsman_male | art/units/rig/swordsman_male%s.webp
+WorldTexList.gd:40 [token] to_lower | 		var _ext := _path.get_extension().to_lower()
+WorldTexList.gd:40 [dot] to_lower | 		var _ext := _path.get_extension().to_lower()
+WorldTexList.gd:44 [string] non_webp | TEXLIST non_webp=%d
+HeroGlowShot.gd:19 [string] HERO_GLOW | HERO_GLOW boot failed
+HeroGlowShot.gd:36 [string] HERO_GLOW_SAVE | HERO_GLOW_SAVE
+HeroWalkShot.gd:20 [string] HERO_WALK | HERO_WALK boot failed
+HeroWalkShot.gd:33 [string] HERO_WALK | HERO_WALK world not loaded
+HeroWalkShot.gd:47 [string] HERO_WALK | HERO_WALK from
+HeroWalkShot.gd:55 [string] HERO_WALK | HERO_WALK t=%.3f phase=%.3f expect=%.3f angle=%.2f
+HeroWalkShot.gd:61 [string] HERO_WALK_SAVE | HERO_WALK_SAVE
+HeroWalkShot.gd:64 [string] HERO_WALK_ANGLE_END | HERO_WALK_ANGLE_END %.3f
+NpcSizePreview.gd:17 [string] swordsman_male | art/units/swordsman_male.webp
+NpcSizePreview.gd:31 [string] NPCPREVIEW_SAVE | NPCPREVIEW_SAVE
+StatusBattleShot.gd:22 [dot] BATTLE_REQUESTED | 	Kernel.Events.Dispatch(Topics.BATTLE_REQUESTED, {
+StatusBattleShot.gd:19 [string] STATUS_BATTLE | STATUS_BATTLE boot failed
+StatusBattleShot.gd:36 [string] STATUS_BATTLE | STATUS_BATTLE runtime missing
+StatusBattleShot.gd:41 [string] STATUS_BATTLE | STATUS_BATTLE board missing
+StatusBattleShot.gd:63 [string] STATUS_BATTLE_SAVE | STATUS_BATTLE_SAVE
+StatusVisual.gd:64 [token] _body_material | 		var _body: int = int(_token._body_material.get_shader_parameter("bodyMode"))
+StatusVisual.gd:65 [token] _body_material | 		var _fx: int = int(_token._body_material.get_shader_parameter("fxMask"))
+StatusVisual.gd:69 [token] _aura_material | 		var _auraFx: int = int(_token._aura_material.get_shader_parameter("fxMask"))
+StatusVisual.gd:64 [dot] _body_material | 		var _body: int = int(_token._body_material.get_shader_parameter("bodyMode"))
+StatusVisual.gd:65 [dot] _body_material | 		var _fx: int = int(_token._body_material.get_shader_parameter("fxMask"))
+StatusVisual.gd:69 [dot] _aura_material | 		var _auraFx: int = int(_token._aura_material.get_shader_parameter("fxMask"))
+StatusVisual.gd:77 [string] STATUS_VISUAL_SAVE | STATUS_VISUAL_SAVE
+StoneBlendProbe.gd:42 [string] STONE_SEED | STONE_SEED
+StoneBlendProbe.gd:50 [string] STONE_BLEND_SAVE | STONE_BLEND_SAVE
+StoneRegionShot.gd:19 [string] STONE_REGION | STONE_REGION boot failed
+StoneRegionShot.gd:33 [string] STONE_SEED | STONE_SEED
+StoneRegionShot.gd:36 [string] STONE_REGION | STONE_REGION hero=
+StoneRegionShot.gd:44 [string] STONE_REGION_SAVE | STONE_REGION_SAVE ok seed=

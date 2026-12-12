@@ -1,0 +1,30 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+PROBE missing BirdSeparator
+PROBE missing BirdTitle
+PROBE controls_present FAIL: 缺 2 个控件
+PROBE default chase=flee gap_max=0.0 gap_min=0.0 max_active=3 night_spawn=false rain_spawn=true rest_max=60 rest_min=15 shapes=["straight", "long_arc", "short_arc", "s_curve", "double_bend", "swoop", "hop", "loop_small", "loop_big", "spiral"] speed=1.0 wave_max=3 wave_min=1 
+PROBE default_wave PASS
+PROBE default_active PASS
+PROBE default_rest PASS
+PROBE default_speed PASS
+PROBE default_night PASS
+PROBE default_rain PASS
+PROBE default_shapes PASS
+PROBE default_chase PASS
+PROBE edited chase=vanish gap_max=1.4 gap_min=0.7 max_active=6 night_spawn=true rain_spawn=false rest_max=90 rest_min=20 shapes=["straight", "long_arc", "short_arc", "s_curve", "double_bend", "swoop", "loop_small", "loop_big"] speed=1.35 wave_max=5 wave_min=2 
+PROBE range_swapped PASS
+PROBE gap_saved PASS
+PROBE gates_saved PASS
+PROBE chase_saved PASS
+PROBE shapes_saved PASS
+PROBE bird_in_world_events PASS
+PROBE bird_speed_left_tuning PASS
+PROBE round_trip PASS
+PROBE widgets_reflected PASS
+PROBE empty_keeps_widgets PASS
+PROBE first_fail: controls_present: 缺 2 个控件
+RESULT: 18 passed, 1 failed

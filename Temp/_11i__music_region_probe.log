@@ -1,0 +1,31 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Failed to open 'E:/GodotProject/WebGameGD/XunHuanGD/Assets/Resources/Audio/bgm_daoshu.mp3'.
+   at: copy (core/io/dir_access.cpp:420)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_music_region_probe.gd:31)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+ERROR: Failed to open 'E:/GodotProject/WebGameGD/XunHuanGD/Assets/Resources/Audio/bgm_daoshu.mp3'.
+   at: copy (core/io/dir_access.cpp:420)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_music_region_probe.gd:32)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+PASS 区域外 → 默认曲（bgmDaoshu）
+PASS 默认曲已实际开播
+FAIL 进甲区 → 换甲曲（bgmDaoshu）
+FAIL 甲曲已实际开播
+FAIL 同区域内 tick 不重播
+FAIL 出界 1 格（迟滞内）不切曲
+PASS 出界 3 格（超迟滞）回默认曲
+FAIL 进乙区 → 换乙曲（bgmDaoshu）
+FAIL 重叠区域 → 取高优先级那片
+FAIL 走出内圈 → 落到外圈那片
+PASS 走出外圈 → 回默认曲
+MUSIC_REGION_PROBE done pass=4 fail=7
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

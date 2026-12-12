@@ -1,0 +1,8 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SNAPSHOT WRITE 1024x1024 seed=11 ...
+  wall=26777ms objects=3112 zones=57 roads=8855
+SNAPSHOT BASELINE WRITTEN: res://tests/map_gen_snapshot_baseline_1024_2026-11-30.json (1 cases)
+EXIT=0

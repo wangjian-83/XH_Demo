@@ -1,0 +1,548 @@
+[
+  {
+    "id": 1,
+    "name": "剑客",
+    "title": "裂风",
+    "desc": "以剑意催动烈焰的近战角色。",
+    "icon": "knight-banner",
+    "sprite": "art/units/swordsmanMale.webp",
+    "size_w": 1.0,
+    "size_h": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 3.0,
+    "stats": {
+      "atk": 22.0,
+      "max_hp": 300.0,
+      "def": 12.0,
+      "speed": 18.0,
+      "crit": 0.08,
+      "dodge": 0.03,
+      "crit_damage": 1.5,
+      "max_mp": 60.0
+    },
+    "skills": [
+      2,
+      10,
+      11,
+      12,
+      1
+    ],
+    "tag": "hero_sword",
+    "ai": "",
+    "role": "warrior",
+    "strength_multiplier": 1.25
+  },
+  {
+    "id": 2,
+    "name": "蚌精",
+    "title": "逐月",
+    "desc": "寄居巨蚌的水灵，以寒潮与珠光远程压制敌人。",
+    "icon": "crystal-ball",
+    "sprite": "art/units/clamSpirit.webp",
+    "size_w": 2.0,
+    "size_h": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 3.0,
+    "stats": {
+      "atk": 20.0,
+      "max_hp": 240.0,
+      "def": 8.0,
+      "speed": 22.0,
+      "crit": 0.12,
+      "dodge": 0.06,
+      "crit_damage": 1.6,
+      "max_mp": 60.0
+    },
+    "skills": [
+      3,
+      13,
+      16,
+      1
+    ],
+    "tag": "hero_archer",
+    "ai": "",
+    "role": "tank",
+    "strength_multiplier": 1.25
+  },
+  {
+    "id": 3,
+    "name": "狐灵",
+    "title": "观星",
+    "desc": "修行千年的白狐，以狐火与雷法扰乱战局。",
+    "icon": "crystal-ball",
+    "sprite": "art/units/foxSpirit.webp",
+    "size_w": 2.0,
+    "size_h": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "rarity": 4.0,
+    "stats": {
+      "atk": 27.0,
+      "max_hp": 220.0,
+      "def": 6.0,
+      "speed": 15.0,
+      "crit": 0.1,
+      "dodge": 0.02,
+      "crit_damage": 1.7,
+      "max_mp": 90.0
+    },
+    "skills": [
+      5,
+      4,
+      14,
+      15,
+      1
+    ],
+    "tag": "hero_mage",
+    "ai": "",
+    "role": "healer",
+    "strength_multiplier": 1.25
+  },
+  {
+    "id": 4,
+    "tag": "enemy_wolf",
+    "name": "白泽",
+    "title": "",
+    "desc": "游荡山野的白色灵兽，群起时极难对付。",
+    "icon": "skull-mask",
+    "sprite": "art/units/baize.webp",
+    "size_w": 2.0,
+    "size_h": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 1,
+    "is_boss": false,
+    "stats": {
+      "atk": 13.0,
+      "max_hp": 170.0,
+      "def": 4.0,
+      "speed": 15.0,
+      "crit": 0.05,
+      "dodge": 0.02,
+      "crit_damage": 1.4
+    },
+    "skills": [
+      1.0,
+      6.0
+    ],
+    "ai": "enemy_melee",
+    "loot": [
+      {
+        "id": "hero_sword_1",
+        "weight": 28.0
+      },
+      {
+        "id": "hero_archer_1",
+        "weight": 22.0
+      },
+      {
+        "id": "equip_sword_1",
+        "weight": 20.0
+      },
+      {
+        "id": "equip_armor_1",
+        "weight": 18.0
+      },
+      {
+        "id": "equip_boots_1",
+        "weight": 18.0
+      },
+      {
+        "id": "skill_flame_1",
+        "weight": 14.0
+      },
+      {
+        "id": "skill_ice_1",
+        "weight": 12.0
+      },
+      {
+        "id": "talent_power_1",
+        "weight": 10.0
+      },
+      {
+        "id": "mat_meat",
+        "weight": 30.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  },
+  {
+    "id": 5,
+    "tag": "enemy_bandit",
+    "name": "山魈",
+    "title": "",
+    "desc": "盘踞山道的山魈，挥杖驱赶过路人。",
+    "icon": "skull-mask",
+    "sprite": "art/units/shanxiao.webp",
+    "size_w": 2.0,
+    "size_h": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 2,
+    "is_boss": false,
+    "stats": {
+      "atk": 17.0,
+      "max_hp": 230.0,
+      "def": 7.0,
+      "speed": 13.0,
+      "crit": 0.08,
+      "dodge": 0.03,
+      "crit_damage": 1.5,
+      "max_mp": 40.0
+    },
+    "skills": [
+      1.0,
+      7.0
+    ],
+    "ai": "enemy_melee",
+    "loot": [
+      {
+        "id": "hero_sword_1",
+        "weight": 28.0
+      },
+      {
+        "id": "hero_archer_1",
+        "weight": 22.0
+      },
+      {
+        "id": "equip_sword_1",
+        "weight": 20.0
+      },
+      {
+        "id": "equip_armor_1",
+        "weight": 18.0
+      },
+      {
+        "id": "equip_boots_1",
+        "weight": 18.0
+      },
+      {
+        "id": "skill_flame_1",
+        "weight": 14.0
+      },
+      {
+        "id": "skill_ice_1",
+        "weight": 12.0
+      },
+      {
+        "id": "talent_power_1",
+        "weight": 10.0
+      },
+      {
+        "id": "mat_meat",
+        "weight": 30.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  },
+  {
+    "id": 6,
+    "tag": "enemy_archer",
+    "name": "麒麟",
+    "title": "",
+    "desc": "被深渊气息侵蚀的麒麟，以寒灵气远击。",
+    "icon": "skull-mask",
+    "sprite": "art/units/qilin.webp",
+    "size_w": 3.0,
+    "size_h": 1.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 3,
+    "is_boss": false,
+    "stats": {
+      "atk": 20.0,
+      "max_hp": 200.0,
+      "def": 5.0,
+      "speed": 21.0,
+      "crit": 0.12,
+      "dodge": 0.05,
+      "crit_damage": 1.6,
+      "max_mp": 40.0
+    },
+    "skills": [
+      1.0,
+      3.0
+    ],
+    "ai": "enemy_ranged",
+    "loot": [
+      {
+        "id": "hero_sword_2",
+        "weight": 20.0
+      },
+      {
+        "id": "hero_archer_2",
+        "weight": 16.0
+      },
+      {
+        "id": "equip_sword_2",
+        "weight": 18.0
+      },
+      {
+        "id": "equip_armor_2",
+        "weight": 16.0
+      },
+      {
+        "id": "skill_flame_2",
+        "weight": 14.0
+      },
+      {
+        "id": "heart_flame_1",
+        "weight": 10.0
+      },
+      {
+        "id": "heart_iron_1",
+        "weight": 10.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  },
+  {
+    "id": 7,
+    "tag": "boss_stone",
+    "name": "妖蛮",
+    "title": "",
+    "desc": "盘踞深渊入口的蛇尾妖蛮。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguaiBrute.webp",
+    "size_w": 2.0,
+    "size_h": 3.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 5,
+    "is_boss": true,
+    "stats": {
+      "atk": 28.0,
+      "max_hp": 620.0,
+      "def": 18.0,
+      "speed": 10.0,
+      "crit": 0.06,
+      "dodge": 0.0,
+      "crit_damage": 1.5
+    },
+    "skills": [
+      8.0,
+      1.0
+    ],
+    "ai": "boss_control_bt",
+    "loot": [
+      {
+        "id": "hero_sword_3",
+        "weight": 16.0
+      },
+      {
+        "id": "hero_archer_3",
+        "weight": 14.0
+      },
+      {
+        "id": "hero_mage_2",
+        "weight": 10.0
+      },
+      {
+        "id": "equip_sword_3",
+        "weight": 15.0
+      },
+      {
+        "id": "equip_armor_3",
+        "weight": 15.0
+      },
+      {
+        "id": "skill_flame_3",
+        "weight": 12.0
+      },
+      {
+        "id": "artifact_orb_2",
+        "weight": 10.0
+      },
+      {
+        "id": "heart_flame_2",
+        "weight": 8.0
+      },
+      {
+        "id": "talent_power_2",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  },
+  {
+    "id": 8,
+    "tag": "boss_warlock",
+    "name": "妖姬",
+    "title": "",
+    "desc": "以魂火滋养深渊的妖姬。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguaiEnchantress.webp",
+    "size_w": 1.0,
+    "size_h": 3.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 6,
+    "is_boss": true,
+    "stats": {
+      "atk": 34.0,
+      "max_hp": 520.0,
+      "def": 10.0,
+      "speed": 16.0,
+      "crit": 0.1,
+      "dodge": 0.03,
+      "crit_damage": 1.7,
+      "max_mp": 90.0
+    },
+    "skills": [
+      9.0,
+      7.0
+    ],
+    "ai": "boss_control_bt",
+    "loot": [
+      {
+        "id": "hero_sword_3",
+        "weight": 16.0
+      },
+      {
+        "id": "hero_archer_3",
+        "weight": 14.0
+      },
+      {
+        "id": "hero_mage_2",
+        "weight": 10.0
+      },
+      {
+        "id": "equip_sword_3",
+        "weight": 15.0
+      },
+      {
+        "id": "equip_armor_3",
+        "weight": 15.0
+      },
+      {
+        "id": "skill_flame_3",
+        "weight": 12.0
+      },
+      {
+        "id": "artifact_orb_2",
+        "weight": 10.0
+      },
+      {
+        "id": "heart_flame_2",
+        "weight": 8.0
+      },
+      {
+        "id": "talent_power_2",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  },
+  {
+    "id": 9,
+    "tag": "boss_blade",
+    "name": "无面剑主",
+    "title": "",
+    "desc": "没有面孔的剑客，每一击都像在试炼。",
+    "icon": "skull-mask",
+    "sprite": "art/units/swordswomanFemale.webp",
+    "size_w": 1.0,
+    "size_h": 2.0,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 7,
+    "is_boss": true,
+    "stats": {
+      "atk": 40.0,
+      "max_hp": 480.0,
+      "def": 12.0,
+      "speed": 24.0,
+      "crit": 0.15,
+      "dodge": 0.08,
+      "crit_damage": 1.8
+    },
+    "skills": [
+      8.0,
+      1.0
+    ],
+    "ai": "boss_aggressive",
+    "loot": [
+      {
+        "id": "hero_sword_3",
+        "weight": 16.0
+      },
+      {
+        "id": "hero_archer_3",
+        "weight": 14.0
+      },
+      {
+        "id": "hero_mage_2",
+        "weight": 10.0
+      },
+      {
+        "id": "equip_sword_3",
+        "weight": 15.0
+      },
+      {
+        "id": "equip_armor_3",
+        "weight": 15.0
+      },
+      {
+        "id": "skill_flame_3",
+        "weight": 12.0
+      },
+      {
+        "id": "artifact_orb_2",
+        "weight": 10.0
+      },
+      {
+        "id": "heart_flame_2",
+        "weight": 8.0
+      },
+      {
+        "id": "talent_power_2",
+        "weight": 8.0
+      }
+    ],
+    "rarity": 1,
+    "strength_multiplier": 1.0
+  }
+]

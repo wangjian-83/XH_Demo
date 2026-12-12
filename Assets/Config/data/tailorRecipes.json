@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "亚麻腰带",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "亚麻腰带": 1
+    },
+    "materials": {
+      "亚麻布卷": 1,
+      "粗线": 1
+    },
+    "blueprint": "亚麻腰带·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "name": "碧蓝丝绸兜帽",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "碧蓝丝绸兜帽": 1
+    },
+    "materials": {
+      "丝绸": 2,
+      "细线": 1
+    },
+    "blueprint": "碧蓝丝绸兜帽·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "name": "丝绸头带",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "丝绸头带": 1
+    },
+    "materials": {
+      "丝绸": 3,
+      "细线": 2
+    },
+    "blueprint": "丝绸头带·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "name": "深红丝绸背心",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "深红丝绸背心": 1
+    },
+    "materials": {
+      "丝绸": 4,
+      "细线": 2
+    },
+    "blueprint": "深红丝绸背心·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "name": "双线毛料护肩",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "双线毛料护肩·左": 1,
+      "双线毛料护肩·右": 1
+    },
+    "materials": {
+      "亚麻布卷": 3,
+      "细线": 2
+    },
+    "blueprint": "双线毛料护肩·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  }
+]

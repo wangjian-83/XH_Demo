@@ -1,0 +1,40 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] InstallUIScenes (res://Assets/Scripts/Adventure/WorldHudBridge.gd:449)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _ready (res://tests/_audio_rain_probe.gd:21)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 671276887
+INTERACT_DATA buildings=2026-12-08T06:10:17 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+SCRIPT ERROR: Invalid assignment of property or key 'pitchScale' with value of type 'float' on a base object of type 'AudioStreamPlayer'.
+   at: AudioService.PlayMusic (res://Assets/Scripts/Audio/AudioService.gd:608)
+   GDScript backtrace (most recent call first):
+       [0] PlayMusic (res://Assets/Scripts/Audio/AudioService.gd:608)
+       [1] PlayMusic (res://Assets/Scripts/Audio/AudioMgr.gd:143)
+       [2] Play (res://Assets/Scripts/Adventure/MusicRegionLayer.gd:113)
+       [3] SwitchTo (res://Assets/Scripts/Adventure/MusicRegionLayer.gd:104)
+       [4] Start (res://Assets/Scripts/Adventure/MusicRegionLayer.gd:55)
+       [5] StartMusic (res://Assets/Scripts/Adventure/WorldEnvBridge.gd:132)
+       [6] _ready (res://Assets/Scripts/Adventure/WorldView.gd:290)
+       [7] LoadingEnd (res://Assets/Scripts/Adventure/WorldHudBridge.gd:620)
+SCRIPT ERROR: Invalid assignment of property or key 'pitchScale' with value of type 'float' on a base object of type 'AudioStreamPlayer'.
+   at: AudioService.PlaySfx (res://Assets/Scripts/Audio/AudioService.gd:248)
+   GDScript backtrace (most recent call first):
+       [0] PlaySfx (res://Assets/Scripts/Audio/AudioService.gd:248)
+       [1] PlaySfx (res://Assets/Scripts/Audio/AudioMgr.gd:52)
+       [2] OnRainStateChanged (res://Assets/Scripts/Adventure/WorldEnvBridge.gd:387)
+       [3] ApplyWeatherEffects (res://Assets/Scripts/Adventure/WeatherLayer.gd:1112)
+       [4] UpdateVisual (res://Assets/Scripts/Adventure/WeatherLayer.gd:507)
+       [5] RenderVisual (res://Assets/Scripts/Adventure/WorldEnvBridge.gd:185)
+       [6] _process (res://Assets/Scripts/Adventure/WorldView.gd:309)

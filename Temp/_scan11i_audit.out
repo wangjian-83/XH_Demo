@@ -1,0 +1,152 @@
+=== TOKEN SNAKE (non-uppercase; engine API listed for eyeball) ===
+count: 54
+### add_child (1)
+    DigGlowLayer.gd:108 add_child(_node)
+### begins_with (1)
+    DisasterLayer.gd:788 return _variant.begins_with("tree") or WIND_LIFT_PROPS.has(_variant)
+### child_entered_tree (2)
+    WeatherLayer.gd:266 if not ObjectsLayer.child_entered_tree.is_connected(MarkPropScanDirty):
+    WeatherLayer.gd:267 ObjectsLayer.child_entered_tree.connect(MarkPropScanDirty)
+### child_exiting_tree (2)
+    WeatherLayer.gd:268 if not ObjectsLayer.child_exiting_tree.is_connected(MarkPropScanDirty):
+    WeatherLayer.gd:269 ObjectsLayer.child_exiting_tree.connect(MarkPropScanDirty)
+### create_from_image (1)
+    WeatherLayer.gd:369 rainMaskTexture = ImageTexture.create_from_image(rainMaskImage)
+### create_tween (3)
+    DisasterLayer.gd:694 var _tween := _control.create_tween()
+    DisasterLayer.gd:758 var _drop := _control.create_tween()
+### distance_to (3)
+    WeatherLayer.gd:765 var _dist := _heroPx.distance_to(_center)
+    WeatherLayer.gd:1130 if WORLD_LOGIC.CellCenter(_cell, MapH, tile).distance_to(_center) > _radius:
+### fill_rect (1)
+    WeatherLayer.gd:1247 rainMaskImage.fill_rect(_maskRect, Color.WHITE)
+### get_children (1)
+    WeatherLayer.gd:1282 else (ObjectsLayer.get_children() if ObjectsLayer != null else [])
+### get_global_transform (2)
+    WeatherLayer.gd:1237 var _xform := _token.get_global_transform()
+    WeatherLayer.gd:1262 var _xform := _token.get_global_transform()
+### get_height (2)
+    WeatherLayer.gd:1228 if _alpha != null and _alpha.get_width() > 0 and _alpha.get_height() > 0:
+    WeatherLayer.gd:1230 var _alphaSize := Vector2(_alpha.get_width(), _alpha.get_height())
+### get_instance_id (3)
+    WeatherLayer.gd:1267 _texId = int(_tex.get_instance_id())
+    WeatherLayer.gd:1269 + _token.get_instance_id() \
+### get_meta (4)
+    WeatherLayer.gd:1223 var _drawn: Rect2 = _token.get_meta("drawnRect")
+    WeatherLayer.gd:1224 var _texture: Texture2D = _token.get_meta("tex")
+### get_node_or_null (2)
+    DisasterLayer.gd:655 var _shadow := _token.get_node_or_null("Shadow") as TextureRect
+    DisasterLayer.gd:659 var _flyingSprite := _token.get_node_or_null("Sprite") as TextureRect
+### get_rotation (1)
+    WeatherLayer.gd:1272 + int(_xform.get_rotation() * 4096.0) \
+### get_scale (2)
+    WeatherLayer.gd:1273 + int(_xform.get_scale().x * 4096.0) \
+    WeatherLayer.gd:1274 + int(_xform.get_scale().y * 4096.0) * 131 \
+### get_shader_parameter (3)
+    WeatherLayer.gd:381 var _on: Variant = _material.get_shader_parameter("area_on")
+    WeatherLayer.gd:384 var _radiusRaw: Variant = _material.get_shader_parameter("area_radius")
+### get_ticks_usec (4)
+    DisasterLayer.gd:527 var _started := Time.get_ticks_usec()
+    DisasterLayer.gd:536 var _cost := Time.get_ticks_usec() - _started
+### get_used_rect (1)
+    WeatherLayer.gd:1301 var _used := alpha.get_used_rect()
+### get_width (2)
+    WeatherLayer.gd:1228 if _alpha != null and _alpha.get_width() > 0 and _alpha.get_height() > 0:
+    WeatherLayer.gd:1230 var _alphaSize := Vector2(_alpha.get_width(), _alpha.get_height())
+### has_meta (4)
+    WeatherLayer.gd:1221 if not _token.visible or not _token.has_meta("drawnRect") or not _token.has_meta("tex"):
+    WeatherLayer.gd:1221 if not _token.visible or not _token.has_meta("drawnRect") or not _token.has_meta("tex"):
+### has_method (5)
+    WeatherLayer.gd:788 if worldEvents == null or not worldEvents.has_method("RainAllowsLightning"):
+    WeatherLayer.gd:804 var _thunder: bool = worldEvents.has_method("RainAllowsThunder") \
+### has_point (1)
+    DisasterLayer.gd:622 var _inView := viewRect.has_point(_screen)
+### hex_to_int (3)
+    DigGlowLayer.gd:131 float(("0x" + _value.substr(0, 2)).hex_to_int()) / 255.0,
+    DigGlowLayer.gd:132 float(("0x" + _value.substr(2, 2)).hex_to_int()) / 255.0,
+### is_connected (4)
+    WeatherLayer.gd:266 if not ObjectsLayer.child_entered_tree.is_connected(MarkPropScanDirty):
+    WeatherLayer.gd:268 if not ObjectsLayer.child_exiting_tree.is_connected(MarkPropScanDirty):
+### is_empty (42)
+    WeatherLayer.gd:533 if WeatherCloud == null or not WeatherCloud.visible or cloudSlots.is_empty():
+    WeatherLayer.gd:568 if cloudLingering and _activeCount == 0 and cloudPending.is_empty():
+### is_equal_approx (2)
+    WeatherLayer.gd:1183 if fogOriginApplied == MapRoot.position and is_equal_approx(fogZoomApplied, CameraZoom):
+    WeatherLayer.gd:1396 and is_equal_approx(fogDensityBase, fogBaseApplied):
+### is_instance_valid (11)
+    WeatherLayer.gd:1219 if not is_instance_valid(_token):
+    WeatherLayer.gd:1260 if not is_instance_valid(_token) or not _token.visible:
+### is_point_solid (1)
+    DisasterLayer.gd:885 if not WORLD_LOGIC.InBounds(_outside, MapW, MapH) or grid.is_point_solid(_outside):
+### is_valid (3)
+    WeatherLayer.gd:1281 var _flat: Array = orderChildrenCb.call() if orderChildrenCb.is_valid() \
+    DisasterLayer.gd:705 if _tween is Tween and _tween.is_valid():
+### mouse_filter (1)
+    DigGlowLayer.gd:100 _node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+### move_toward (7)
+    WeatherLayer.gd:740 _entry["strength"] = move_toward(float(weatherEffects[_kind]["strength"]),
+    WeatherLayer.gd:748 var _strength := move_toward(float(_fading["strength"]), 0.0, WEATHER_STRENGTH_RATE * delta)
+### pivot_offset (2)
+    DisasterLayer.gd:663 _token.pivot_offset = _token.size * 0.5
+    DisasterLayer.gd:812 _token.pivot_offset = _token.size * 0.5
+### play_music (1)
+    MusicRegionLayer.gd:113 return AudioMgr.play_music(track, {
+### pop_back (1)
+    DisasterLayer.gd:251 var _here: Vector2i = _frontier.pop_back()
+### queue_free (2)
+    DisasterLayer.gd:720 _control.queue_free()
+    DigGlowLayer.gd:116 _node.queue_free()
+### randf_range (27)
+    WeatherLayer.gd:578 cloudSpawnTimer = randf_range(3.0, 9.0) if not cloudArea.is_empty() 				else randf_range(10.0, 30.0)
+    WeatherLayer.gd:578 cloudSpawnTimer = randf_range(3.0, 9.0) if not cloudArea.is_empty() 				else randf_range(10.0, 30.0)
+### randi_range (9)
+    WeatherLayer.gd:405 rng.randi_range(0, maxi(MapW - 1, 0)),
+    WeatherLayer.gd:406 rng.randi_range(0, maxi(MapH - 1, 0)))
+### remove_at (1)
+    DisasterLayer.gd:551 disasters.remove_at(_i)
+### remove_meta (1)
+    DisasterLayer.gd:715 _control.remove_meta("tornado")
+### set_ease (4)
+    DisasterLayer.gd:697 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+    DisasterLayer.gd:761 randf_range(0.45, 0.8)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+### set_meta (1)
+    DisasterLayer.gd:664 _token.set_meta("tornado", true)
+### set_parallel (3)
+    DisasterLayer.gd:695 _tween.set_parallel(true)
+    DisasterLayer.gd:759 _drop.set_parallel(true)
+### set_pixel (1)
+    DisasterLayer.gd:843 typeImage.set_pixel(_cell.x, _cell.y, _pixel)
+### set_point_solid (5)
+    DisasterLayer.gd:317 grid.set_point_solid(_rawCell, true)
+    DisasterLayer.gd:348 grid.set_point_solid(_cell, false)
+### set_shader_parameter (68)
+    WeatherLayer.gd:286 _flashMaterial.set_shader_parameter("strike_time", -1.0)
+    WeatherLayer.gd:287 _flashMaterial.set_shader_parameter("bolt_x", -1.0)
+### set_trans (4)
+    DisasterLayer.gd:697 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+    DisasterLayer.gd:761 randf_range(0.45, 0.8)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+### sort_custom (1)
+    DigGlowLayer.gd:85 _cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+### strip_edges (2)
+    MusicRegionLayer.gd:37 var _track := str(_entry.get("music", "")).strip_edges()
+    DigGlowLayer.gd:127 var _value := text.strip_edges().trim_prefix("#")
+### trim_prefix (1)
+    DigGlowLayer.gd:127 var _value := text.strip_edges().trim_prefix("#")
+### tween_callback (1)
+    DisasterLayer.gd:766 _drop.chain().tween_callback(ObjectStream.SettleDebris.bind(_control, _item["landCell"]))
+### tween_property (8)
+    DisasterLayer.gd:696 _tween.tween_property(_control, "position", _target - _control.size * 0.5, 0.55) \
+    DisasterLayer.gd:698 _tween.tween_property(_control, "scale", Vector2(_startScale, _startScale), 0.55)
+### warning_ignore (2)
+    DisasterLayer.gd:5 @warning_ignore("shadowed_global_identifier")
+    DisasterLayer.gd:8 @warning_ignore("shadowed_global_identifier")
+### z_index (1)
+    DisasterLayer.gd:639 _control.z_index = 2000 + int(_depth * 200.0)
+
+=== UPPER CONSTS: 52 ===
+ADVENTURE_MODEL_DEFINE AUDIO_ZONE_WORLD CELL_DIAGONAL CLOUD_SLOTS CLOUD_TEXTURES CLOUD_VARIANTS DISASTER_TEST_RADIUS EASE_IN EASE_OUT EXIT_MARGIN_CELLS FLASH_EVENT_SECONDS FLASH_STRENGTH FOG_BLOW_RATE FOG_CYCLE_WAIT_MAX_GAME_MINUTES FOG_CYCLE_WAIT_MIN_GAME_MINUTES FOG_DENSITY_FALLBACK FOG_GATHER_RATE FOG_WIND_ON_THRESHOLD FORMAT_RGBA8 GLOW_INTENSITY GLOW_SHADER GLOW_SIZE LIGHTNING_PERIOD MOUSE_FILTER_IGNORE QUAKE_FALL_PROPS RAIN_MASK_H RAIN_MASK_PERIOD RAIN_MASK_W RAIN_PRESETS RENDER_TICK_FRAMES SCORCHED_TINT TERRAIN_NAMES THUNDER_CHANCE_FALLBACK TRACK_FADE_IN TRANS_BOUNCE TRANS_QUAD TRANS_SINE TYPHOON_COLUMN_HEIGHT TYPHOON_DURATION_HOURS WAIT_BLOW WAIT_GATHER WEATHER_STRENGTH_RATE WEATHER_WIND WIND_DIR WIND_KINDS WIND_KIND_MODERATE WIND_LIFT_PROPS WIND_LIGHT_MAX WIND_LIGHT_MIN WIND_MODERATE_MAX WIND_MODERATE_MIN WORLD_LOGIC
+
+=== FUNC/PARAM ISSUES: 1 ===
+    ('WeatherLayer.gd', 1252, 'param_used_with__', '_node')
+
+=== DECL ISSUES: 0 ===

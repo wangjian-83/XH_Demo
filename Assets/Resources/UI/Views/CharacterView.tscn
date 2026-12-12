@@ -1,0 +1,589 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjkd5e7kbfnoe"]
+
+[ext_resource type="Script" uid="uid://rk0q75buyfqi" path="res://Assets/Scripts/UI/views/CharacterView.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16, 0.15, 0.21, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.47, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1, 0.1, 0.14, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.28, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.22, 0.19, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_cell"]
+Button/styles/hover = SubResource("StyleBoxFlat_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_cell")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_doll"]
+bg_color = Color(0.07, 0.07, 0.1, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.26, 0.24, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_select"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CharacterView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Board" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 520.0
+offset_bottom = 700.0
+theme = SubResource("Theme_cell")
+
+[node name="Title" type="Label" parent="Board"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 84.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 22
+text = "背包"
+
+[node name="HeroName" type="Label" parent="Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 74.0
+offset_top = 10.0
+offset_right = 430.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 17
+text = "—"
+clip_text = true
+
+[node name="CloseButton" type="Button" parent="Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 446.0
+offset_top = 7.0
+offset_right = 508.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 16
+text = "关闭"
+
+[node name="AttrList" type="Control" parent="Board"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="AttrRow" type="Label" parent="Board/AttrList"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 166.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+text = "生命上限：100"
+
+[node name="DollPanel" type="Panel" parent="Board"]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 44.0
+offset_right = 405.0
+offset_bottom = 308.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_doll")
+
+[node name="DollGrid" type="Control" parent="Board/DollPanel"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 154.0
+offset_bottom = 264.0
+mouse_filter = 2
+
+[node name="Slot_helmet" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 10.0
+offset_right = 96.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 11
+text = "头盔"
+expand_icon = true
+
+[node name="Slot_shoulder_l" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 52.0
+offset_right = 52.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 11
+text = "左肩甲"
+expand_icon = true
+
+[node name="Slot_armor" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 52.0
+offset_right = 96.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 11
+text = "胸甲"
+expand_icon = true
+
+[node name="Slot_shoulder_r" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 52.0
+offset_right = 140.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 11
+text = "右肩甲"
+expand_icon = true
+
+[node name="Slot_glove_l" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 94.0
+offset_right = 52.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 11
+text = "左手套"
+expand_icon = true
+
+[node name="Slot_belt" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 94.0
+offset_right = 96.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 11
+text = "腰带"
+expand_icon = true
+
+[node name="Slot_glove_r" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 94.0
+offset_right = 140.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 11
+text = "右手套"
+expand_icon = true
+
+[node name="Slot_legs" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 136.0
+offset_right = 96.0
+offset_bottom = 174.0
+theme_override_font_sizes/font_size = 11
+text = "裤子"
+expand_icon = true
+
+[node name="Slot_weapon" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 178.0
+offset_right = 52.0
+offset_bottom = 216.0
+theme_override_font_sizes/font_size = 11
+text = "主手"
+expand_icon = true
+
+[node name="Slot_boots" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 178.0
+offset_right = 96.0
+offset_bottom = 216.0
+theme_override_font_sizes/font_size = 11
+text = "靴子"
+expand_icon = true
+
+[node name="Slot_weapon_off" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 178.0
+offset_right = 140.0
+offset_bottom = 216.0
+theme_override_font_sizes/font_size = 11
+text = "副手"
+expand_icon = true
+
+[node name="Slot_necklace" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 220.0
+offset_right = 52.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 11
+text = "项链"
+expand_icon = true
+
+[node name="Slot_ring" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 220.0
+offset_right = 96.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 11
+text = "戒指"
+expand_icon = true
+
+[node name="Slot_bracelet" type="Button" parent="Board/DollPanel/DollGrid"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 220.0
+offset_right = 140.0
+offset_bottom = 258.0
+theme_override_font_sizes/font_size = 11
+text = "手镯"
+expand_icon = true
+
+[node name="GoldIcon" type="TextureRect" parent="Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 330.0
+offset_right = 34.0
+offset_bottom = 348.0
+expand_mode = 1
+
+[node name="GoldLabel" type="Label" parent="Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 326.0
+offset_right = 200.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "0"
+
+[node name="BagTabs" type="Control" parent="Board"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="Tab1" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 354.0
+offset_right = 50.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "1"
+
+[node name="Tab2" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 354.0
+offset_right = 88.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "2"
+
+[node name="Tab3" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 354.0
+offset_right = 126.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "3"
+
+[node name="Tab4" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 354.0
+offset_right = 164.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "4"
+
+[node name="Tab5" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 354.0
+offset_right = 202.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "5"
+
+[node name="Tab6" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 354.0
+offset_right = 240.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "6"
+
+[node name="Tab7" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 354.0
+offset_right = 278.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "7"
+
+[node name="Tab8" type="Button" parent="Board/BagTabs"]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 354.0
+offset_right = 316.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 16
+toggle_mode = true
+text = "8"
+
+[node name="BagSort" type="Button" parent="Board/BagTabs"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 320.0
+offset_top = 354.0
+offset_right = 380.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 13
+text = "整理背包"
+
+[node name="BagGrid" type="Control" parent="Board"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="BagCell" type="Button" parent="Board/BagGrid"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 386.0
+offset_right = 54.0
+offset_bottom = 424.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+expand_icon = true
+
+[node name="Category" type="Label" parent="Board/BagGrid/BagCell"]
+visible = false
+layout_mode = 0
+offset_left = 2.0
+offset_right = 34.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.78, 0.76, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+
+[node name="Qty" type="Label" parent="Board/BagGrid/BagCell"]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 36.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.97, 0.86, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Select" type="Panel" parent="Board/BagGrid/BagCell"]
+visible = false
+layout_mode = 0
+offset_right = 38.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_select")
+
+[node name="CategoryList" type="Control" parent="Board"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="CategoryButton" type="Button" parent="Board/CategoryList"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 390.0
+offset_top = 386.0
+offset_right = 430.0
+offset_bottom = 410.0
+theme_override_font_sizes/font_size = 10
+toggle_mode = true
+
+[node name="HeroScroll" type="ScrollContainer" parent="Board"]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 44.0
+offset_right = 508.0
+offset_bottom = 684.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="HeroList" type="Control" parent="Board/HeroScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HeroRow" type="Button" parent="Board/HeroScroll/HeroList"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 76.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 14
+toggle_mode = true
+
+[node name="Box" type="Control" parent="Board/HeroScroll/HeroList/HeroRow"]
+anchors_preset = 0
+offset_right = 76.0
+offset_bottom = 88.0
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Board/HeroScroll/HeroList/HeroRow/Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 68.0
+offset_bottom = 64.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Board/HeroScroll/HeroList/HeroRow/Box"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 66.0
+offset_right = 74.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.9, 0.85, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "英雄"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="HintScroll" type="ScrollContainer" parent="Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 596.0
+offset_right = 380.0
+offset_bottom = 694.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Hint" type="Label" parent="Board/HintScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(348, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+
+[node name="DragLayer" type="Control" parent="Board"]
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="DragTop" type="Control" parent="Board/DragLayer"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 520.0
+offset_bottom = 12.0
+
+[node name="DragBottom" type="Control" parent="Board/DragLayer"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 688.0
+offset_right = 520.0
+offset_bottom = 700.0
+
+[node name="DragLeft" type="Control" parent="Board/DragLayer"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 12.0
+offset_bottom = 700.0
+
+[node name="DragRight" type="Control" parent="Board/DragLayer"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 508.0
+offset_right = 520.0
+offset_bottom = 700.0

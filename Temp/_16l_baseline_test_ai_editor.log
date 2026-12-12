@@ -1,0 +1,352 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== AI 行为图编辑器 冒烟 ===
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+-- 新建 BT 默认模型
+  PASS  默认是行为树
+  PASS  默认 1 个根节点
+  PASS  根节点 id = root
+  PASS  默认模型校验通过
+-- BT 加节点 / 连线 / 保存 / 读回
+  FAIL  新条件节点 id = condition_1
+  FAIL  新动作节点 id = action_1
+  PASS  root -> condition 连线
+  PASS  condition -> action 连线
+  PASS  内存里 2 条连线
+  PASS  校验通过（）
+  PASS  导出 type=behaviorTree
+  PASS  导出根是 sequence
+  PASS  导出根有 1 个子节点
+  FAIL  保存到临时目录
+  FAIL  保存的 JSON 可解析
+  FAIL  输出以 { 换行开始
+  FAIL  输出是 2 空格缩进
+  FAIL  保存 id 取文件名 smoke_bt
+  PASS  读回 3 个节点
+  PASS  读回 2 条连线
+  PASS  读回后校验通过
+-- BT 条件 / 动作结构化下拉（参数表生成的控件）
+  PASS  选中 BT 条件节点显示「检查条件」下拉
+  PASS  业务条件「靠近家」是独立节点类型
+  PASS  业务条件节点存盘类型就是 homeNear
+  PASS  homeNear 预填默认数值 1
+  FAIL  业务条件参数用 SpinBox 呈现
+  FAIL  业务条件数值带单位「格」
+  PASS  选中 BT 动作节点显示「动作」下拉
+  PASS  BT 动作白名单包含 wander
+  PASS  BT 动作存盘仍是 wander
+  PASS  wander 预填默认参数
+  FAIL  wander 的半径 / 停留区间用可视控件呈现
+  PASS  BT 动作摘要显示「闲逛」
+  PASS  没选黑板变量时不给自由输入（先去黑板登记/选择）
+  FAIL  set 动作的变量名是下拉（不用手写键）
+  FAIL  set 动作的变量值是数值控件
+  FAIL  黑板变量名写进 props
+  FAIL  黑板变量值写进 props
+  PASS  子树节点显示「引用图」下拉
+  FAIL  引用图下拉列出了现有图
+-- 第一批生活动作 / 条件
+  PASS  BT 动作白名单包含 goto/follow
+  PASS  BT 动作 goto 显示「走到指定点」
+  PASS  BT 动作存盘 goto
+  PASS  goto 规范参数写入 props（x/y=0 arrive=1 speed=110）
+  PASS  BT 动作存盘 follow
+  PASS  follow 规范参数写入 props（stop=2.0 repath=0.5 speed=130）
+  PASS  follow 摘要显示「跟随」
+  PASS  业务条件「靠近点位/白天/夜晚」是独立节点类型
+  PASS  条件词表包含算子 大于/小于
+  PASS  pointNear 预填默认数值 1
+  PASS  BT 条件存盘是算子 gt（不是 hour_gt）
+  PASS  左值可切到「当前小时」
+  FAIL  gt + 小时 有比较值控件
+  PASS  isDay 没有参数，不生成数值控件
+-- 第二批条件
+  PASS  dialogueActive 标签「对话中」
+  PASS  算子 lt 标签「小于」
+  PASS  算子 gt 标签「大于」
+  PASS  enemyTypeBoss 标签「敌方有首领」
+  PASS  棋战条件词表包含算子 小于/大于
+  PASS  敌方有首领是独立节点类型
+  PASS  算子 lt 显示「小于」
+  PASS  算子 gt 显示「大于」
+  PASS  BT 条件存盘是算子 lt
+  PASS  左值可切到「自己法力比例」
+  FAIL  算子比较值框可编辑
+  PASS  BT 条件存盘是 大于 + 自己状态条数
+  PASS  敌方有首领存盘为独立节点类型
+  PASS  enemyTypeBoss 没有参数，不生成数值控件
+  PASS  对话中存盘为独立节点类型
+  PASS  dialogueActive 没有参数，不生成数值控件
+-- 全量词表 / 结构节点
+  PASS  动作词表包含 patrolRoute
+  PASS  动作词表包含 guardPoint
+  PASS  动作词表包含 face
+  PASS  动作词表包含 sit
+  PASS  动作词表包含 sleep
+  PASS  动作词表包含 work
+  PASS  动作词表包含 eat
+  PASS  动作词表包含 useObject
+  PASS  动作词表包含 talk
+  PASS  动作词表包含 defend
+  PASS  动作词表包含 retreat
+  PASS  动作词表包含 useItem
+  PASS  动作词表包含 provoke
+  PASS  动作词表包含 soothe
+  PASS  动作词表包含 vandalize
+  PASS  动作词表包含 hide
+  PASS  patrolRoute 标签「多点巡逻」
+  PASS  provoke 标签「挑衅」
+  PASS  hide 标签「躲藏」
+  PASS  框架条件词表包含 gt
+  PASS  框架条件词表包含 lt
+  PASS  框架条件词表包含 eq
+  PASS  框架条件词表包含 exists
+  PASS  框架条件词表包含 always
+  PASS  业务条件节点包含 randomChance
+  PASS  业务条件节点包含 enemyTypeRanged
+  PASS  业务条件节点包含 enemyTypeHealer
+  PASS  业务条件节点包含 npcNear
+  PASS  业务条件节点包含 npcAngryNear
+  PASS  业务条件节点包含 propNear
+  PASS  旧的条件名（has_status/bb_gt）已从词表移除
+  PASS  npcAngryNear 标签「附近有发怒的 NPC」
+  PASS  结构类型包含 sequence
+  PASS  结构类型包含 selector
+  PASS  结构类型包含 prioritySelector
+  PASS  结构类型包含 parallel
+  PASS  结构类型包含 randomSelector
+  PASS  结构类型包含 cooldown
+  PASS  结构类型包含 forceSuccess
+  PASS  结构类型包含 forceFail
+  PASS  随机概率是独立节点类型
+  PASS  随机概率存盘为独立节点类型
+  FAIL  左值=物品数量 时出现道具下拉
+  FAIL  左值=自身有状态 时出现状态下拉（中文名）
+  FAIL  左值=自身有状态 时状态 ID 写进 key
+  PASS  动作下拉可选 useItem
+  FAIL  useItem 显示道具下拉（中文名）
+  FAIL  useItem 的 ID 写进 item
+  PASS  可添加结构节点 sequence
+  PASS  可添加结构节点 selector
+  PASS  可添加结构节点 prioritySelector
+  PASS  可添加结构节点 parallel
+  PASS  可添加结构节点 randomSelector
+  PASS  可添加结构节点 cooldown
+  PASS  cooldown 默认带 key/seconds
+  PASS  可添加结构节点 forceSuccess
+  PASS  可添加结构节点 forceFail
+-- 优先级选择（Priority Selector）
+  PASS  结构类型包含 prioritySelector
+  PASS  prioritySelector 显示「优先级选择」
+  PASS  添加节点下拉有「基础逻辑」分组
+  PASS  分组顺序：基础逻辑在装饰器前
+  PASS  添加节点下拉有「优先级选择」
+  PASS  可添加优先级选择节点
+  PASS  root -> 优先级选择
+  PASS  优先级选择 -> 低优先级动作
+  PASS  优先级选择 -> 高优先级动作
+  PASS  优先级选择节点自身没有优先级字段
+  FAIL  优先级选择的子节点出现「优先级」数字
+  FAIL  第二个子节点也有「优先级」数字
+  FAIL  低优先级写回节点
+  FAIL  高优先级写回节点
+  PASS  导出根下是优先级选择
+  PASS  导出优先级选择有 2 个子节点
+  FAIL  导出保留子节点优先级 9
+-- 状态机已整套移除（2026-11-17 定案：运行时与编辑器都只做行为树）
+  PASS  不再有「新建状态机」入口
+  PASS  不再有「切换为状态机」入口
+  PASS  节点类型不含状态/过渡
+  PASS  节点类型仍含动作/条件/子树
+-- 节点说明（侧栏可改 + 画布显示）
+  PASS  新节点自动带一句说明（放一个技能。可以指定技能 ID，也可）
+  FAIL  侧栏有「说明」多行输入框
+  FAIL  说明写回节点属性
+  FAIL  画布卡片上显示节点说明
+  FAIL  找到动作节点的 GraphNode
+  PASS  清空说明后不残留空键
+-- 中文字段 / 轨迹编辑面板
+  PASS  动作下拉项数一致
+  PASS  land 下拉显示「降落」
+  PASS  动作词表含「轨迹」path
+  PASS  条件下拉项数一致
+  PASS  存盘类型是 enemyNear
+  PASS  enemyNear 预填默认数值 14
+  PASS  选「降落」存盘仍是 land
+  PASS  动作选成「轨迹」后轨迹编辑窗口自动打开
+  PASS  窗口路线写回动作节点属性
+  PASS  写回后动作仍是 path
+  PASS  选中切走后轨迹编辑窗口自动收起
+ERROR: Window 0 spawned at invalid position: (50, -30).
+   at: popup (scene/main/window.cpp:2045)
+   GDScript backtrace (most recent call first):
+       [0] OpenFor (res://Addons/AiGraph/PathPresetWindow.gd:77)
+       [1] _open_path_editor_for (res://Addons/AiGraph/ai_graph_panel.gd:4769)
+       [2] _on_open_path_preset (res://Addons/AiGraph/ai_graph_panel.gd:4729)
+       [3] _test_chinese_fields_and_path_editor (res://tests/test_ai_editor.gd:644)
+       [4] _initialize (res://tests/test_ai_editor.gd:54)
+  PASS  侧栏按钮可重新打开轨迹编辑面板
+  PASS  重开窗口读回已画路线（1 条）
+-- 可视化参数 / 中文显示 / 黑板页签
+  FAIL  图名称按 JSON 的 name 显示中文
+  PASS  侧栏有「图名称（中文）」并可编辑
+  FAIL  画布节点标题带中文类型名（）
+  PASS  组合条件不生成单一条件下拉（原样保留）
+  PASS  组合条件摘要显示中文说明（名称：组合条件）
+  FAIL  npcNear 的「指定 NPC」是下拉
+  FAIL  NPC 下拉显示中文名（）
+  FAIL  条件摘要中文：条件名 + 目标 NPC（子节点：0）
+  PASS  面板不再有「属性 JSON」输入框
+  PASS  面板不再保留属性 JSON 文本框
+  PASS  老图默认没有黑板变量声明
+  PASS  「从图中收集」不把系统键登记成用户变量
+  PASS  黑板页签列出了系统键/使用处
+  FAIL  带黑板的图能保存
+-- 下拉式编辑 / 界面不再出现英文 ID
+  PASS  界面不再有手填图 ID / 节点 ID 的标签（[]）
+  PASS  节点类型标签全中文（[]）
+  PASS  节点下拉按中文显示名列出（["顺序"]）
+SCRIPT ERROR: Invalid call. Nonexistent function 'debugAddNode (via call)' in base 'VBoxContainer (ai_graph_panel.gd)'.
+   at: _test_dropdown_only_editing (res://tests/test_ai_editor.gd:788)
+   GDScript backtrace (most recent call first):
+       [0] _test_dropdown_only_editing (res://tests/test_ai_editor.gd:788)
+       [1] _initialize (res://tests/test_ai_editor.gd:56)
+-- 框架消费端 / 条件组 / 引用
+  PASS  日常词表含 wander/follow
+  PASS  日常词表同时含飞鸟/怪的动作（cruise/chase）
+  PASS  日常词表不含棋战动作
+  PASS  日常节点含 npcNear/dialogueActive
+  PASS  日常图的添加菜单不列棋战专用业务节点
+  PASS  日常左值不含棋战数值（["bb", "stateTime", "enemyCount", "gold", "hour", "item", "quest"]）
+  PASS  棋战词表含 cast/useItem
+  PASS  棋战图条件含算子、添加菜单不含日常业务节点
+  PASS  飞鸟词表含 cruise/path
+  PASS  飞鸟节点含 inRain/perched
+  PASS  怪物词表含 chase/flee
+  PASS  怪物节点含 actorNear/homeNear
+  PASS  切回日常用途后，棋战动作在校验里报不支持
+  FAIL  引用图下拉列出同用途行为树 城镇日常Bt
+  PASS  引用图下拉不列棋战图
+  PASS  条件模式可转成全部满足（all）
+  PASS  条件组可加子条件
+  PASS  条件组叶子可改检查（算子）
+  PASS  条件组校验通过
+  PASS  条件可转成组合（all）
+  PASS  面板显示使用此图的人物（使用此图的单位：日常 · 人物：狐妖·小翠
+对白覆盖：狐妖·小翠（无对白表））
+  PASS  状态属性不显示只读英文对白键（对白交给内容数据）
+-- 行为树树形布局
+  PASS  根节点五个直接子节点（5）
+  PASS  直接子节点从左到右排开（[203.0, 695.0, 1187.0, 1679.0, 2048.0]）
+  PASS  根节点居中于首尾子节点（根 1229 / 中点 1229）
+  PASS  子节点层距 = 根卡片高度 + 30（evGreet 210 / 期望 210）
+  PASS  子节点层距 = 根卡片高度 + 30（evDefault 210 / 期望 210）
+  PASS  子节点层距 = 根卡片高度 + 30（talkBranch 210 / 期望 210）
+  PASS  子节点层距 = 根卡片高度 + 30（nightBranch 210 / 期望 210）
+  PASS  子节点层距 = 根卡片高度 + 30（leafWander 210 / 期望 210）
+  PASS  卡片按真实高度排开、互不重叠（无）
+  FAIL  找到根节点的 GraphNode
+  PASS  整理布局重新排位（(1126.0, 80.0)）
+  PASS  整理布局恢复自动模式
+  PASS  自带左右曲线层已隐藏（改画直角树线）
+  PASS  行为树连接数据完整（13 条）
+-- 折叠子树 / 拖动时子孙跟随
+  PASS  画布存在
+  PASS  根 / 子 / 孙节点都已生成
+  PASS  卡片标题只显示节点类型（顺序 / 条件 / 动作）
+  PASS  条件正文以「名称：」显示具体条件（名称：总是）
+  PASS  顺序节点摘要写明「按顺序执行下面 1 步」（按顺序执行下面 1 步：每步成功才继续）
+  PASS  侧栏显示节点类型说明（顺序：从左到右逐个执行…）
+  FAIL  有子节点的节点带整支折叠按钮（-）
+  FAIL  叶子节点没有整支折叠，但有卡片折叠（▾）
+  FAIL  折叠后子、孙节点隐藏
+  PASS  整支折叠只隐藏子孙，卡片正文仍在
+  FAIL  折叠状态写进模型
+  FAIL  折叠状态随 editor.collapsed 保存
+  PASS  运行时树数据不带折叠字段
+  PASS  展开后子孙恢复显示
+  PASS  展开后模型移除折叠标记
+  PASS  拖动父节点：子节点同位移
+  PASS  拖动父节点：孙节点同位移
+  PASS  拖动后保留手动布局
+  PASS  拖动结束把新位置写回模型
+  PASS  折叠后拖动：隐藏的子孙仍同步位移
+  PASS  再展开：子孙在移动后的位置恢复显示
+  PASS  卡片折叠只留标题、正文隐藏
+  PASS  卡片折叠不影响子节点显示
+  FAIL  卡片折叠随 editor.card_collapsed 保存
+  PASS  再点 ▸ 展开卡片正文
+-- 小地图节点白边
+SCRIPT ERROR: Invalid call. Nonexistent function 'debugMinimapNodeStyle (via call)' in base 'GraphEdit (TreeGraph.gd)'.
+   at: _test_minimap_node_border (res://tests/test_ai_editor.gd:1230)
+   GDScript backtrace (most recent call first):
+       [0] _test_minimap_node_border (res://tests/test_ai_editor.gd:1230)
+       [1] _initialize (res://tests/test_ai_editor.gd:60)
+       [2] _test_bt_layout (res://tests/test_ai_editor.gd:1085)
+-- 现有 content/ai 只读打开
+  PASS  enemyMelee 校验通过（）
+  PASS  enemyMelee 读出了节点
+  PASS  enemyMelee 导入无问题
+  PASS  enemyRanged 校验通过（）
+  PASS  enemyRanged 读出了节点
+  PASS  enemyRanged 导入无问题
+  PASS  bossAggressive 校验通过（）
+  PASS  bossAggressive 读出了节点
+  PASS  bossAggressive 导入无问题
+  FAIL  城镇日常Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  城镇日常Bt 读出了节点
+  PASS  城镇日常Bt 导入无问题
+  PASS  roleWarrior 校验通过（）
+  PASS  roleWarrior 读出了节点
+  PASS  roleWarrior 导入无问题
+  PASS  roleTank 校验通过（）
+  PASS  roleTank 读出了节点
+  PASS  roleTank 导入无问题
+  PASS  roleHealer 校验通过（）
+  PASS  roleHealer 读出了节点
+  PASS  roleHealer 导入无问题
+  FAIL  泼皮选目标Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  泼皮选目标Bt 读出了节点
+  PASS  泼皮选目标Bt 导入无问题
+  FAIL  贤妻平静Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  贤妻平静Bt 读出了节点
+  PASS  贤妻平静Bt 导入无问题
+  FAIL  贤妻生气Bt 校验通过（「未知类型」的类型不受支持。）
+  PASS  贤妻生气Bt 读出了节点
+  PASS  贤妻生气Bt 导入无问题
+  PASS  monsterGuardBt 校验通过（）
+  PASS  monsterGuardBt 读出了节点
+  PASS  monsterGuardBt 导入无问题
+  PASS  monsterGuardBt 闲逛摘要显示「闲逛」
+  FAIL  monsterGuardBt 追踪摘要显示「追踪」
+  FAIL  birdFlightBt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  birdFlightBt 读出了节点
+  PASS  birdFlightBt 导入无问题
+  PASS  bossControlBt 校验通过（）
+  PASS  bossControlBt 读出了节点
+  PASS  bossControlBt 导入无问题
+  PASS  小翠Bt 校验通过（）
+  PASS  小翠Bt 读出了节点
+  PASS  小翠Bt 导入无问题
+  PASS  贤妻Bt 校验通过（）
+  PASS  贤妻Bt 读出了节点
+  PASS  贤妻Bt 导入无问题
+  FAIL  泼皮Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  泼皮Bt 读出了节点
+  PASS  泼皮Bt 导入无问题
+  FAIL  商贩Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+  PASS  商贩Bt 读出了节点
+  PASS  商贩Bt 导入无问题
+-- 图列表选中即打开（不用“打开”按钮）
+  FAIL  行为树图列表列出 smoke_bt
+  PASS  图列表不列子流程（贤妻平静/生气、泼皮选目标）：[]
+  FAIL  图列表仍列出主 AI（贤妻/泼皮/小翠）
+  FAIL  引用图下拉能选到子流程
+  FAIL  引用图下拉把子流程标出来（不冒充独立 AI）
+-- 画布 / 属性栏可自由分配宽度
+  PASS  默认画布宽于属性栏（502 / 246）
+  PASS  分割线可往右拖（518）
+  PASS  分割线可往左拖（302）
+
+RESULT: FAIL (57 failed / 306 checks)

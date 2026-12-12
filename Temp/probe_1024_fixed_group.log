@@ -1,0 +1,13 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+FIXED_GROUP_1024 ok=true box=(14, 14) objects=8
+FIXED_GROUP_1024 obj=prop cottage pos=136,299
+FIXED_GROUP_1024 obj=prop lantern pos=142,301
+FIXED_GROUP_1024 obj=npc npc_ai_wife pos=138,298
+FIXED_GROUP_1024 obj=npc npc_ai_rogue pos=140,300
+FIXED_GROUP_1024 obj=npc npc_ai_vendor pos=146,305
+FIXED_GROUP_1024 obj=npc npc_medicine_merchant pos=135,305
+FIXED_GROUP_1024 obj=npc npc_herb_master pos=136,306
+FIXED_GROUP_1024 obj=npc npc_scholar pos=141,308
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

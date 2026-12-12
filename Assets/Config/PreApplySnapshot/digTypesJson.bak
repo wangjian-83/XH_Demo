@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "宝藏",
+    "tag": "treasure",
+    "icon": "chest",
+    "glow_color": "ffd27a",
+    "desc": "埋在地下的宝箱，挖开有重礼。"
+  },
+  {
+    "id": 2,
+    "name": "遗珍",
+    "tag": "relic",
+    "icon": "orb",
+    "glow_color": "9fd8b0",
+    "desc": "前人遗落的珍稀之物，散落成堆。"
+  }
+]

@@ -1,0 +1,21 @@
+{
+"zone_land_cells": "zoneLandCells",
+"count_min": "countMin",
+"count_max": "countMax",
+"by_type": "byType",
+"cluster_expected": "clusterExpected",
+"group_anchor": "groupAnchor",
+"npc_x": "npcX",
+"npc_y": "npcY",
+"attach_local": "attachLocal",
+"battle_count_min": "battleCountMin",
+"battle_count_max": "battleCountMax",
+"build_cell": "buildCell",
+"build_key": "buildKey",
+"last_valid": "lastValid",
+"chest_id": "chestId",
+"ridge_merge_gap": "ridgeMergeGap",
+"mine_per_chain": "minePerChain",
+"dig_start_%d": "digStart_%d",
+"glow_color": "glowColor"
+}

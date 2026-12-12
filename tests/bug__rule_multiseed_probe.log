@@ -1,0 +1,109 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE rule_multiseed start template=res://Assets/Resources/MapData/world.json players=1 water=0.27 rock=0.08 forest=0.21 sea=0.05 zone_land_cells=10000.0
+PROBE cases=12
+CASE 256x512 seed=614417 ...
+  FAIL 256x512 seed=614417 wall=2591ms objects=1444 mines=50 mountains=725 rocks=181 front_bare=35 issues=17
+  FAIL first: (b) mine mine_1137@(42, 356) front has bare ROCK: (42, 357)
+  FAIL more: (b) mine mine_1138@(26, 362) front has bare ROCK: (26, 364)
+  FAIL more: (b) mine mine_1139@(109, 11) front has bare ROCK: (109, 13), (110, 12)
+  FAIL more: (b) mine mine_1140@(149, 21) front has bare ROCK: (150, 21), (151, 21)
+  FAIL more: (b) mine mine_1141@(113, 10) front has bare ROCK: (113, 11), (114, 11)
+  FAIL suppressed=12
+CASE 512x512 seed=614417 ...
+  FAIL 512x512 seed=614417 wall=5302ms objects=2021 mines=105 mountains=1018 rocks=193 front_bare=53 issues=23
+  FAIL first: (b) mine mine_1681@(227, 463) front has bare ROCK: (227, 464), (227, 465)
+  FAIL more: (b) mine mine_1682@(237, 455) front has bare ROCK: (237, 456), (237, 457)
+  FAIL more: (b) mine mine_1682@(225, 464) front has bare ROCK: (226, 464), (225, 465), (227, 464), (226, 465)
+  FAIL more: (b) mine mine_1690@(91, 211) front has bare ROCK: (93, 211)
+  FAIL more: (b) mine mine_1693@(100, 92) front has bare ROCK: (100, 94)
+  FAIL suppressed=18
+SEED 614417: FAIL (pass=0 fail=2)
+CASE 256x512 seed=11 ...
+  FAIL 256x512 seed=11 wall=3060ms objects=1394 mines=50 mountains=661 rocks=184 front_bare=11 issues=5
+  FAIL first: (b) mine mine_1078@(90, 244) front has bare ROCK: (91, 244), (90, 245), (92, 244), (91, 245)
+  FAIL more: (b) mine mine_1080@(209, 429) front has bare ROCK: (209, 430), (209, 431), (210, 430)
+  FAIL more: (b) mine mine_1085@(73, 29) front has bare ROCK: (73, 30)
+  FAIL more: (b) mine mine_1085@(72, 30) front has bare ROCK: (73, 30)
+  FAIL more: (b) mine mine_1090@(223, 106) front has bare ROCK: (224, 106), (225, 106)
+CASE 512x512 seed=11 ...
+  FAIL 512x512 seed=11 wall=5225ms objects=1920 mines=105 mountains=930 rocks=187 front_bare=19 issues=12
+  FAIL first: (b) mine mine_1574@(187, 481) front has bare ROCK: (187, 482)
+  FAIL more: (b) mine mine_1582@(88, 61) front has bare ROCK: (88, 63)
+  FAIL more: (b) mine mine_1589@(223, 61) front has bare ROCK: (223, 63)
+  FAIL more: (b) mine mine_1594@(414, 214) front has bare ROCK: (414, 215), (414, 216)
+  FAIL more: (b) mine mine_1597@(501, 138) front has bare ROCK: (501, 140)
+  FAIL suppressed=7
+SEED 11: FAIL (pass=0 fail=2)
+CASE 256x512 seed=22 ...
+  FAIL 256x512 seed=22 wall=2555ms objects=1649 mines=50 mountains=917 rocks=194 front_bare=22 issues=9
+  FAIL first: (b) mine mine_1338@(40, 315) front has bare ROCK: (41, 315), (42, 315), (41, 316)
+  FAIL more: (b) mine mine_1342@(202, 221) front has bare ROCK: (202, 222)
+  FAIL more: (b) mine mine_1343@(83, 148) front has bare ROCK: (83, 149), (83, 150)
+  FAIL more: (b) mine mine_1344@(241, 383) front has bare ROCK: (243, 383)
+  FAIL more: (b) mine mine_1345@(237, 395) front has bare ROCK: (237, 396), (238, 396)
+  FAIL suppressed=4
+CASE 512x512 seed=22 ...
+  FAIL 512x512 seed=22 wall=5536ms objects=2038 mines=105 mountains=1046 rocks=182 front_bare=30 issues=18
+  FAIL first: (b) mine mine_1712@(320, 474) front has bare ROCK: (321, 474), (320, 475), (320, 476)
+  FAIL more: (b) mine mine_1719@(134, 247) front has bare ROCK: (135, 247), (136, 247)
+  FAIL more: (b) mine mine_1720@(94, 369) front has bare ROCK: (95, 369), (96, 369), (95, 370)
+  FAIL more: (b) mine mine_1722@(142, 275) front has bare ROCK: (144, 275)
+  FAIL more: (b) mine mine_1723@(135, 245) front has bare ROCK: (135, 246), (135, 247)
+  FAIL suppressed=13
+SEED 22: FAIL (pass=0 fail=2)
+CASE 256x512 seed=33 ...
+  FAIL 256x512 seed=33 wall=2348ms objects=1615 mines=50 mountains=886 rocks=180 front_bare=14 issues=7
+  FAIL first: (b) mine mine_1310@(31, 413) front has bare ROCK: (32, 413), (31, 414), (33, 413)
+  FAIL more: (b) mine mine_1312@(184, 320) front has bare ROCK: (186, 320)
+  FAIL more: (b) mine mine_1313@(42, 180) front has bare ROCK: (43, 180), (42, 181), (42, 182), (43, 181)
+  FAIL more: (b) mine mine_1313@(84, 199) front has bare ROCK: (86, 199)
+  FAIL more: (b) mine mine_1316@(38, 476) front has bare ROCK: (39, 476)
+  FAIL suppressed=2
+CASE 512x512 seed=33 ...
+  FAIL 512x512 seed=33 wall=5504ms objects=2060 mines=105 mountains=1065 rocks=188 front_bare=44 issues=21
+  FAIL first: (b) mine mine_1729@(172, 451) front has bare ROCK: (173, 451)
+  FAIL more: (b) mine mine_1732@(358, 482) front has bare ROCK: (358, 483)
+  FAIL more: (b) mine mine_1732@(357, 484) front has bare ROCK: (357, 485), (357, 486), (358, 485)
+  FAIL more: (b) mine mine_1735@(356, 485) front has bare ROCK: (357, 485), (358, 485), (357, 486)
+  FAIL more: (b) mine mine_1737@(212, 71) front has bare ROCK: (213, 71), (212, 72), (214, 71), (213, 72)
+  FAIL suppressed=16
+SEED 33: FAIL (pass=0 fail=2)
+CASE 256x512 seed=44 ...
+  FAIL 256x512 seed=44 wall=3015ms objects=1429 mines=50 mountains=710 rocks=187 front_bare=15 issues=9
+  FAIL first: (b) mine mine_1122@(37, 279) front has bare ROCK: (37, 280), (37, 281), (38, 280)
+  FAIL more: (b) mine mine_1122@(38, 278) front has bare ROCK: (38, 280)
+  FAIL more: (b) mine mine_1124@(86, 483) front has bare ROCK: (88, 483)
+  FAIL more: (b) mine mine_1126@(191, 323) front has bare ROCK: (191, 324)
+  FAIL more: (b) mine mine_1127@(197, 318) front has bare ROCK: (199, 318)
+  FAIL suppressed=4
+CASE 512x512 seed=44 ...
+  FAIL 512x512 seed=44 wall=4949ms objects=2082 mines=105 mountains=1097 rocks=187 front_bare=9 issues=8
+  FAIL first: (b) mine mine_1757@(475, 64) front has bare ROCK: (476, 64), (477, 64)
+  FAIL more: (b) mine mine_1759@(471, 77) front has bare ROCK: (471, 79)
+  FAIL more: (b) mine mine_1760@(507, 68) front has bare ROCK: (509, 68)
+  FAIL more: (b) mine mine_1767@(330, 216) front has bare ROCK: (331, 216)
+  FAIL more: (b) mine mine_1772@(199, 282) front has bare ROCK: (199, 283)
+  FAIL suppressed=3
+SEED 44: FAIL (pass=0 fail=2)
+CASE 256x512 seed=55 ...
+  FAIL 256x512 seed=55 wall=2338ms objects=1569 mines=50 mountains=852 rocks=176 front_bare=13 issues=6
+  FAIL first: (b) mine mine_1267@(128, 148) front has bare ROCK: (129, 148), (130, 148), (129, 149)
+  FAIL more: (b) mine mine_1273@(200, 303) front has bare ROCK: (200, 305)
+  FAIL more: (b) mine mine_1274@(192, 303) front has bare ROCK: (192, 304), (192, 305)
+  FAIL more: (b) mine mine_1274@(160, 329) front has bare ROCK: (160, 331)
+  FAIL more: (b) mine mine_1279@(130, 146) front has bare ROCK: (130, 147), (130, 148)
+  FAIL suppressed=1
+CASE 512x512 seed=55 ...
+  FAIL 512x512 seed=55 wall=6161ms objects=2227 mines=105 mountains=1253 rocks=179 front_bare=25 issues=11
+  FAIL first: (b) mine mine_1887@(219, 384) front has bare ROCK: (220, 384)
+  FAIL more: (b) mine mine_1888@(219, 399) front has bare ROCK: (220, 399), (219, 400), (219, 401)
+  FAIL more: (b) mine mine_1894@(478, 144) front has bare ROCK: (479, 144), (480, 144)
+  FAIL more: (b) mine mine_1894@(478, 455) front has bare ROCK: (479, 455)
+  FAIL more: (b) mine mine_1895@(487, 439) front has bare ROCK: (488, 439), (489, 439), (488, 440)
+  FAIL suppressed=6
+SEED 55: FAIL (pass=0 fail=2)
+
+TOTALS mines_checked=930 front_bare_rock_cells=290 mountain_rock_suspects=0
+RESULT: 0 passed, 12 failed

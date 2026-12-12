@@ -1,0 +1,206 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started 项目初始化 (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | 正在扫描文件结构……[39m[0m
+WARNING: Detected another project.godot at res://Temp/font_woff2_probe. The folder will be ignored.
+   at: _should_skip_directory (editor/file_system/editor_file_system.cpp:3459)
+[  16% ] [90m[1mfirst_scan_filesystem[22m | 正在加载全局类名……[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | 正在校验 GDExtension……[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | 正在创建自动加载脚本……[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | 正在初始化插件……[39m[0m
+SCRIPT ERROR: Parse Error: Class "AdventureModelDefine" hides a global script class.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/AdventureModelDefine.gd:1)
+   GDScript backtrace (most recent call first):
+       [0] _load_page_script (res://Addons/data_editor/plugin.gd:77)
+       [1] _mount_page (res://Addons/data_editor/plugin.gd:27)
+       [2] _enter_tree (res://Addons/data_editor/plugin.gd:15)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/interact_shapes.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _load_page_script (res://Addons/data_editor/plugin.gd:77)
+       [1] _mount_page (res://Addons/data_editor/plugin.gd:27)
+       [2] _enter_tree (res://Addons/data_editor/plugin.gd:15)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Addons/data_editor/data_editor_page.gd:0)
+   GDScript backtrace (most recent call first):
+       [0] _load_page_script (res://Addons/data_editor/plugin.gd:77)
+       [1] _mount_page (res://Addons/data_editor/plugin.gd:27)
+       [2] _enter_tree (res://Addons/data_editor/plugin.gd:15)
+ERROR: Failed to load script "res://Addons/data_editor/data_editor_page.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] _load_page_script (res://Addons/data_editor/plugin.gd:77)
+       [1] _mount_page (res://Addons/data_editor/plugin.gd:27)
+       [2] _enter_tree (res://Addons/data_editor/plugin.gd:15)
+SCRIPT ERROR: Parse Error: Preload file "res://Assets/Scripts/Adventure/map_generator.gd" does not exist.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:7)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "Gen" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:7)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Preload file "res://Assets/Scripts/Adventure/adventure_model_define.gd" does not exist.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:8)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "AdventureModelDefine" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:8)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stats" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:485)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "stats" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:696)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "box" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Addons/RandomMapEditor/map_editor_panel.gd:3350)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+ERROR: Failed to load script "res://Addons/RandomMapEditor/map_editor_panel.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+   GDScript backtrace (most recent call first):
+       [0] _mount_panel (res://Addons/RandomMapEditor/plugin.gd:24)
+       [1] _enter_tree (res://Addons/RandomMapEditor/plugin.gd:12)
+[  83% ] [90m[1mfirst_scan_filesystem[22m | 正在启动文件扫描……[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started 正在注册全局类…… (7 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | AdventureMgr[39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | AdventureModelDefine[39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | AdventureService[39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | AdventureMapGenerator[39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | AdventureMapJob[39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | NullAdventureService[39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | WorldLogic[39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started 正在加载编辑器 (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | 正在加载编辑器布局……[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | 正在加载停靠面板……[39m[0m
+ERROR: Cannot navigate to 'res://Assets/Scripts/Adventure/adventure_mgr.gd' as it has not been found in the file system!
+   at: _navigate_to_path (editor/docks/filesystem_dock.cpp:739)
+[  33% ] [90m[1mloading_editor_layout[22m | 正在重新打开场景……[39m[0m
+SCRIPT ERROR: Parse Error: Static function "snapshot()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:412)
+SCRIPT ERROR: Parse Error: Static function "env_bridge()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:418)
+SCRIPT ERROR: Parse Error: Static function "team()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:425)
+SCRIPT ERROR: Parse Error: Static function "hero()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:432)
+SCRIPT ERROR: Parse Error: Static function "objects()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:444)
+SCRIPT ERROR: Parse Error: Static function "dig()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:450)
+SCRIPT ERROR: Parse Error: Static function "input()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:457)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:457)
+SCRIPT ERROR: Parse Error: Static function "npc()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:465)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:465)
+SCRIPT ERROR: Parse Error: Static function "monster()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:473)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:473)
+SCRIPT ERROR: Parse Error: Static function "battle()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:481)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:481)
+SCRIPT ERROR: Parse Error: Static function "hud()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:489)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:489)
+SCRIPT ERROR: Parse Error: Static function "loader()" not found in base "res://Assets/Scripts/Adventure/WorldHosts.gd".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:497)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "_host" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:497)
+SCRIPT ERROR: Parse Error: Static function "is_live()" not found in base "AdventureMgr".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:511)
+SCRIPT ERROR: Parse Error: Static function "cell_center()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:647)
+SCRIPT ERROR: Parse Error: Static function "fit_texture()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:766)
+SCRIPT ERROR: Parse Error: Static function "hero_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:769)
+SCRIPT ERROR: Parse Error: Static function "cell_center()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/WorldView.gd:774)
+ERROR: Failed to load script "res://Assets/Scripts/Adventure/WorldView.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+SCRIPT ERROR: Parse Error: Static function "cell_center()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/dig_glow_layer.gd:114)
+ERROR: Failed to load script "res://Assets/Scripts/Adventure/dig_glow_layer.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+SCRIPT ERROR: Parse Error: Static function "save_map()" not found in base "AdventureMapGenerator".
+   at: GDScript::reload (res://Assets/Scripts/UI/CharacterSelectView.gd:307)
+ERROR: Failed to load script "res://Assets/Scripts/UI/CharacterSelectView.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+[  50% ] [90m[1mloading_editor_layout[22m | 正在加载中央编辑器布局……[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | 正在加载插件窗口布局……[39m[0m
+SCRIPT ERROR: Parse Error: Static function "is_live()" not found in base "AdventureMgr".
+   at: GDScript::reload (res://Assets/Scripts/Craft/LandingCapability.gd:10)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Craft/CraftService.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://Assets/Scripts/Data/module.gd:0)
+ERROR: Failed to load script "res://Assets/Scripts/Data/module.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+SCRIPT ERROR: Parse Error: Static function "cell_center()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:330)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pos" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:330)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "dist" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:338)
+SCRIPT ERROR: Parse Error: Static function "forest_tree_hash()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:484)
+SCRIPT ERROR: Parse Error: Static function "object_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:490)
+SCRIPT ERROR: Parse Error: Static function "in_bounds()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:510)
+SCRIPT ERROR: Parse Error: Static function "in_bounds()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:545)
+SCRIPT ERROR: Parse Error: Static function "object_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:673)
+SCRIPT ERROR: Parse Error: Static function "in_bounds()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:743)
+SCRIPT ERROR: Parse Error: Static function "in_bounds()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:766)
+SCRIPT ERROR: Parse Error: Static function "object_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1117)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pos" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1117)
+SCRIPT ERROR: Parse Error: Static function "object_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1133)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pos" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1133)
+SCRIPT ERROR: Parse Error: Static function "visible_cell_rect()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1490)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "rect" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1490)
+SCRIPT ERROR: Parse Error: Static function "object_pos()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1725)
+SCRIPT ERROR: Parse Error: Static function "cell_center()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:1747)
+SCRIPT ERROR: Parse Error: Static function "smooth_curve()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:2069)
+SCRIPT ERROR: Parse Error: Static function "smooth_curve()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:2070)
+SCRIPT ERROR: Parse Error: Static function "smooth_curve()" not found in base "WorldLogic".
+   at: GDScript::reload (res://Assets/Scripts/Adventure/object_stream_layer.gd:2071)
+ERROR: Failed to load script "res://Assets/Scripts/Adventure/object_stream_layer.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+[  83% ] [90m[1mloading_editor_layout[22m | 编辑器布局就绪。[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

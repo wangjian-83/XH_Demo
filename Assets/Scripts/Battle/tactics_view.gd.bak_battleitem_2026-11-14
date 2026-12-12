@@ -1,0 +1,932 @@
+extends UIView
+
+## 战旗主界面：等距方格战场 + 点选走位 + 技能面板 + 行动条 + 战报。
+## 玩家回合：点蓝格移动，点技能按钮后点红格里的敌人释放，或点「待命」。敌方由 GridBattle.ai_plan 驱动。
+
+@onready var scene_center: Control = %SceneCenter
+@onready var other_center: Control = %OtherCenter
+@onready var ui_center: Control = %UIViewCenter
+@onready var board_holder: Control = %BoardHolder
+@onready var bg_texture: TextureRect = %BgTexture
+@onready var title_label: Label = %Title
+@onready var round_label: Label = %Round
+@onready var turn_bar: HBoxContainer = %TurnBar
+@onready var board: BattleGridBoard = %Board
+@onready var selected_name: Label = %SelectedName
+@onready var selected_sub: Label = %SelectedSub
+@onready var hp_bar: ProgressBar = %HpBar
+@onready var hp_text: Label = %HpText
+@onready var mp_bar: ProgressBar = %MpBar
+@onready var mp_text: Label = %MpText
+@onready var status_label: Label = %StatusLabel
+@onready var skills_scroll: ScrollContainer = %SkillsScroll
+@onready var skills_box: VBoxContainer = %SkillsBox
+@onready var buff_scroll: ScrollContainer = %BuffScroll
+@onready var buff_grid: GridContainer = %BuffGrid
+@onready var skill_desc: Label = %SkillDesc
+@onready var skills_title: Label = %SkillsTitle
+@onready var cancel_button: Button = %CancelButton
+@onready var wait_button: Button = %WaitButton
+@onready var ai_toggle: CheckButton = %AiToggle
+@onready var confirm_toggle: CheckButton = %SkillConfirmToggle
+@onready var log_label: RichTextLabel = %Log
+@onready var result_overlay: Control = %ResultOverlay
+@onready var result_title: Label = %ResultTitle
+@onready var result_summary: Label = %ResultSummary
+@onready var rewards_label: Label = %Rewards
+@onready var result_button: Button = %ResultButton
+
+## 预载同名逻辑类：不依赖编辑器的 global class 缓存。
+@warning_ignore("shadowed_global_identifier")
+const BattleViewLogic := preload("res://Assets/Scripts/Battle/battle_view_logic.gd")
+const BattleInput := preload("res://Assets/Scripts/Battle/battle_input.gd")
+
+var _service: BattleService
+var _runtime: GridBattle
+var _busy := true
+var _phase := "idle"
+var _target_skill := ""
+var _pending_cast: Dictionary = {}
+var _panel_unit_uid := ""
+var _pinned_desc := ""
+var _log_lines: Array = []
+var _finished := false
+var _ai_takeover := false
+
+
+## 场景层棋盘按 UI 层留出的空位摆：BoardHolder 只当尺寸标尺，棋盘本体不受容器裁切。
+## UI 层在棋盘上方，容器全部鼠标穿透；棋盘尺寸一变棋子自己会重新落位。
+func _ready() -> void:
+	if board_holder != null:
+		board_holder.resized.connect(_sync_board_rect)
+	resized.connect(_sync_board_rect)
+
+
+func _sync_board_rect() -> void:
+	if board == null or board_holder == null or scene_center == null:
+		return
+	board.position = board_holder.global_position - scene_center.global_position
+	board.size = board_holder.size
+
+
+func _on_open() -> void:
+	_service = args.get("service") as BattleService
+	if _service == null:
+		close()
+		return
+	_runtime = _service.get_runtime() as GridBattle
+	if _runtime == null:
+		close()
+		return
+	title_label.text = _service.get_title()
+	_load_background()
+	_style_bars()
+	_style_skill_scroll()
+	board.cell_clicked.connect(_on_cell_clicked)
+	board.cell_right_clicked.connect(_on_cell_right_clicked)
+	cancel_button.pressed.connect(_cancel_targeting)
+	wait_button.pressed.connect(_on_wait_pressed)
+	ai_toggle.button_pressed = false
+	ai_toggle.toggled.connect(_on_ai_toggle)
+	confirm_toggle.set_pressed_no_signal(bool(Kernel.saves.get_value("settings/skill_confirm", true)))
+	confirm_toggle.toggled.connect(_on_confirm_toggle)
+	result_button.pressed.connect(_on_result_close)
+	cancel_button.hide()
+	var input_unit := BattleInput.new()
+	input_unit.name = "BattleInput"
+	other_center.add_child(input_unit)
+	_append_log("战斗开始")
+	await get_tree().process_frame
+	_sync_board_rect()
+	board.build_tokens(_runtime.get_state().get("units", []))
+	_refresh_state()
+	await _begin()
+
+
+func _begin() -> void:
+	_busy = true
+	await _play_events(_runtime.start())
+	await _after_turn()
+
+
+func _after_turn() -> void:
+	if _runtime.is_finished():
+		_show_result()
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty():
+		_show_result()
+		return
+	_refresh_state()
+	if str(unit.get("side", "")) == "blue":
+		if _ai_takeover:
+			_phase = "ai"
+			_busy = true
+			board.set_move_cells({})
+			board.set_target_cells({})
+			board.set_target_footprints([])
+			board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+			cancel_button.hide()
+			_update_panel(unit)
+			await get_tree().create_timer(0.25).timeout
+			await _auto_turn(unit)
+			return
+		_phase = "move"
+		_busy = false
+		board.set_move_cells(_move_cells(unit))
+		board.set_target_cells({})
+		board.set_target_footprints([])
+		board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+		_update_panel(unit)
+	else:
+		_phase = "enemy"
+		_busy = true
+		board.set_move_cells({})
+		board.set_target_cells({})
+		board.set_target_footprints([])
+		board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+		_update_panel(unit)
+		await get_tree().create_timer(0.45).timeout
+		await _auto_turn(unit)
+
+
+## 当前回合交给 AI：选了模板走模板，留空走通用默认 AI。
+func _on_ai_toggle(pressed: bool) -> void:
+	_ai_takeover = pressed
+	if not pressed or _busy or _finished or _runtime.is_finished():
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty() or str(unit.get("side", "")) != "blue":
+		return
+	if _phase == "target":
+		_cancel_targeting()
+	_phase = "ai"
+	_busy = true
+	board.clear_highlights()
+	board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+	_update_panel(unit)
+	await _auto_turn(unit)
+
+
+func _auto_turn(unit: Dictionary) -> void:
+	_busy = true
+	var plan := _runtime.ai_plan(unit)
+	match str(plan.get("action", "wait")):
+		"skill":
+			await _play_events(_runtime.use_skill(str(plan.get("skill_id", "")),
+				str(plan.get("target_uid", "")), plan.get("target_cell", Vector2i(-1, -1))))
+		"move_then_skill":
+			await _play_events(_runtime.move_current(plan.get("cell", Vector2i(-1, -1))))
+			if not _runtime.is_finished():
+				await _play_events(_runtime.use_skill(str(plan.get("skill_id", "")),
+					str(plan.get("target_uid", "")), plan.get("target_cell", Vector2i(-1, -1))))
+		"move":
+			await _play_events(_runtime.move_current(plan.get("cell", Vector2i(-1, -1))))
+		_:
+			await get_tree().create_timer(0.2).timeout
+	if _runtime.is_finished():
+		_show_result()
+		return
+	await get_tree().create_timer(0.15).timeout
+	await _play_events(_runtime.end_turn())
+	await _after_turn()
+
+
+func _on_cell_clicked(cell: Vector2i) -> void:
+	if _busy or _finished or _runtime.is_finished():
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty() or str(unit.get("side", "")) != "blue":
+		return
+	if _phase == "target":
+		if not board.target_cells.has(cell):
+			return
+		if confirm_toggle.button_pressed:
+			_begin_target_confirm(cell)
+			return
+		var target := _runtime.unit_at(cell)
+		await _cast(_target_skill, str(target.get("uid", "")), cell)
+		return
+	if _phase == "move":
+		var move_current := _runtime.current_unit()
+		var move_uid := str(move_current.get("uid", ""))
+		if board.move_cells.has(cell):
+			# 面板选中的不是当前行动单位时不能移动；这一下只切回自己。
+			if move_uid.is_empty() or _panel_unit_uid != move_uid:
+				if not move_current.is_empty():
+					_update_panel(move_current)
+				return
+			_busy = true
+			board.clear_highlights()
+			await _play_events(_runtime.move_current(cell))
+			_phase = "act"
+			_busy = false
+			_refresh_state()
+			return
+		var other := _runtime.unit_at(cell)
+		if not other.is_empty():
+			_update_panel(other)
+		else:
+			_update_panel(_runtime.current_unit())
+
+
+func _on_cell_right_clicked(_cell: Vector2i) -> void:
+	if _phase == "target":
+		_cancel_targeting()
+
+
+func _on_skill_pressed(skill_id: String) -> void:
+	if _busy or _finished or _runtime.is_finished():
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty() or str(unit.get("side", "")) != "blue":
+		return
+	if str(unit.get("uid", "")) != _panel_unit_uid:
+		return
+	if not _runtime.can_use_skill(unit, skill_id):
+		return
+	_pinned_desc = str(_runtime.skill_by_id(skill_id).get("desc", ""))
+	_show_skill_desc(_pinned_desc)
+	var skill := _runtime.skill_by_id(skill_id)
+	var shape := str(skill.get("shape", "point"))
+	if shape == "all" or shape == "random":
+		await _cast(skill_id, "")
+		return
+	if _phase == "target" and _target_skill == skill_id:
+		# 再次点同一个技能：原地释放
+		_release_in_place()
+		return
+	_start_targeting(skill_id)
+
+
+## 原地释放：以自己脚下那一格为基点。
+func _release_in_place() -> void:
+	if _busy or _finished or _phase != "target" or _target_skill.is_empty():
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty() or str(unit.get("side", "")) != "blue":
+		return
+	var origin: Vector2i = unit.get("pos", Vector2i(-1, -1))
+	if origin.x < 0:
+		return
+	if confirm_toggle.button_pressed:
+		_begin_target_confirm(origin)
+	else:
+		await _cast(_target_skill, "", origin)
+
+
+## 统一输入层（GUI 之前）：Esc 取消选点/刷新面板；不可操作时不收，往下让。
+func input_cancel() -> bool:
+	if _busy or _finished or not is_visible_in_tree():
+		return false
+	if _phase == "target":
+		_cancel_targeting()
+	else:
+		var current := _runtime.current_unit()
+		if not current.is_empty():
+			_update_panel(current)
+	return true
+
+
+## 统一输入层（GUI 之前）：空格原地放技能。
+func input_cast_in_place() -> bool:
+	if _phase != "target" or _busy or _finished or not is_visible_in_tree():
+		return false
+	_release_in_place()
+	return true
+
+
+func _start_targeting(skill_id: String) -> void:
+	var unit := _runtime.current_unit()
+	if unit.is_empty():
+		return
+	var skill := _runtime.skill_by_id(skill_id)
+	_target_skill = skill_id
+	_phase = "target"
+	board.set_move_cells({})
+	board.set_current_cells(_runtime.unit_cells(unit), BattleGridBoard.COLOR_CURRENT)
+	board.set_target_cells(_cells_to_dict(_runtime.skill_range_cells(unit, skill)))
+	board.set_target_footprints(_target_footprints_for(unit, skill))
+	board.set_hover_preview(confirm_toggle.button_pressed)
+	cancel_button.show()
+	_update_panel(unit)
+
+
+## 开关打开时：点中的攻击点先标紫，再弹确定框；确定才释放，取消回到选点。
+## 空格也能放：技能按自己的形状结算，形状里有敌人就照样命中。
+func _begin_target_confirm(cell: Vector2i) -> void:
+	_busy = true
+	board.set_selected_cells([cell])
+	var target := _runtime.unit_at(cell)
+	var target_uid := str(target.get("uid", ""))
+	var valid := not target.is_empty() and _runtime.is_valid_target(_target_skill, target_uid)
+	var skill := _runtime.skill_by_id(_target_skill)
+	_pending_cast = {
+		"skill_id": _target_skill,
+		"target_uid": target_uid if valid else "",
+		"cell": cell,
+	}
+	var body := ""
+	if valid:
+		body = "对「%s」释放「%s」？\n点「确定」释放，点「取消」重新选点。" % [
+			str(target.get("name", "")), str(skill.get("name", _target_skill))]
+	else:
+		body = "在 (%d, %d) 释放「%s」？\n点「确定」释放，点「取消」重新选点。" % [
+			cell.x + 1, cell.y + 1, str(skill.get("name", _target_skill))]
+	ui.confirm("确定攻击点", body, _on_cast_confirmed, _on_cast_cancelled, "确定", "取消", "right", 0.35)
+
+
+func _on_cast_confirmed() -> void:
+	if _pending_cast.is_empty():
+		return
+	var pending := _pending_cast
+	_pending_cast = {}
+	board.set_selected_cells([])
+	await _cast(str(pending.get("skill_id", "")), str(pending.get("target_uid", "")),
+		pending.get("cell", Vector2i(-1, -1)))
+
+
+func _on_cast_cancelled() -> void:
+	_pending_cast = {}
+	board.set_selected_cells([])
+	_busy = false
+	update_action_buttons()
+
+
+func _on_confirm_toggle(pressed: bool) -> void:
+	Kernel.saves.set_value("settings/skill_confirm", pressed)
+	board.set_selected_cells([])
+	board.set_hover_preview(pressed and not board.target_cells.is_empty())
+
+
+func _cast(skill_id: String, target_uid: String, target_cell: Vector2i = Vector2i(-1, -1)) -> void:
+	_busy = true
+	_phase = "act"
+	board.clear_highlights()
+	cancel_button.hide()
+	var events: Array = _runtime.use_skill(skill_id, target_uid, target_cell)
+	if events.is_empty():
+		# 空放：不扣行动，提示后回到原来的状态
+		_busy = false
+		ui.toast("没有命中目标")
+		var shape := str(_runtime.skill_by_id(skill_id).get("shape", "point"))
+		if shape == "all" or shape == "random":
+			_cancel_targeting()
+		else:
+			_start_targeting(skill_id)
+		return
+	await _play_events(events)
+	_refresh_state()
+	if _runtime.is_finished():
+		_show_result()
+		return
+	await get_tree().create_timer(0.15).timeout
+	await _play_events(_runtime.end_turn())
+	await _after_turn()
+
+
+func _on_wait_pressed() -> void:
+	if _busy or _finished or _runtime.is_finished():
+		return
+	var unit := _runtime.current_unit()
+	if unit.is_empty() or str(unit.get("side", "")) != "blue":
+		return
+	_busy = true
+	board.clear_highlights()
+	cancel_button.hide()
+	await _play_events(_runtime.end_turn())
+	await _after_turn()
+
+
+func _cancel_targeting() -> void:
+	_target_skill = ""
+	_pending_cast = {}
+	board.set_target_cells({})
+	board.set_target_footprints([])
+	board.set_selected_cells([])
+	cancel_button.hide()
+	var unit := _runtime.current_unit()
+	if unit.is_empty():
+		return
+	if _runtime.has_moved(unit):
+		_phase = "act"
+	else:
+		_phase = "move"
+		board.set_move_cells(_move_cells(unit))
+	board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+	_update_panel(unit)
+
+
+# ------------------------------------------------------------------ 事件播放
+
+func _play_events(events: Array) -> void:
+	for raw in events:
+		if not (raw is Dictionary):
+			continue
+		var event: Dictionary = raw
+		match str(event.get("type", "")):
+			"log":
+				_append_log(str(event.get("text", "")))
+			"round":
+				round_label.text = "第 %d 回合" % int(event.get("round", 1))
+			"turn":
+				_refresh_turn_bar()
+				var turn_unit := _runtime.unit_by_uid(str(event.get("uid", "")))
+				board.set_current_cells(_runtime.unit_cells(turn_unit), _frame_color_for(turn_unit))
+			"move":
+				var path: Array = event.get("path", [])
+				await board.animate_move(str(event.get("uid", "")), path)
+			"skill":
+				var caster := str(event.get("uid", ""))
+				var skill := _runtime.skill_by_id(str(event.get("skill_id", "")))
+				var caster_pos := _pos_of(caster)
+				var target_uids: Array = event.get("target_uids", [])
+				if target_uids.is_empty():
+					var origin: Vector2i = event.get("origin_cell", Vector2i(-1, -1))
+					if origin.x >= 0:
+						board.spawn_float_at(origin, "落空", Color("9c9483"))
+				elif _runtime.skill_range(skill) <= 1 and caster_pos.x >= 0:
+					var target_pos := _pos_of(str(target_uids[0]))
+					if target_pos.x >= 0:
+						board.lunge(caster, caster_pos, target_pos)
+			"damage":
+				await _play_damage(event)
+			"heal":
+				board.spawn_float(str(event.get("target_uid", "")), "+%d" % int(event.get("amount", 0)), Color("6cc38d"))
+			"death":
+				board.kill_token(str(event.get("uid", "")))
+			"status":
+				pass
+			_:
+				pass
+	_sync_tokens()
+
+
+func _play_damage(event: Dictionary) -> void:
+	var target_uid := str(event.get("target_uid", ""))
+	if bool(event.get("missed", false)):
+		var text := "闪避" if bool(event.get("dodged", false)) else "未命中"
+		board.spawn_float(target_uid, text, Color("9c9483"))
+		await get_tree().create_timer(0.1).timeout
+		return
+	var amount := int(event.get("amount", 0))
+	var prefix := "反击 " if bool(event.get("counter", false)) else ""
+	var color := Color("e06158")
+	if bool(event.get("blocked", false)):
+		color = Color("e0b958")
+	if bool(event.get("status_tick", false)):
+		color = Color("e08a4a")
+	board.spawn_float(target_uid, prefix + "-%d" % amount, color, bool(event.get("crit", false)))
+	board.flash_token(target_uid)
+	await get_tree().create_timer(0.12).timeout
+
+
+# ------------------------------------------------------------------ 刷新
+
+func _refresh_state() -> void:
+	var state := _runtime.get_state()
+	round_label.text = "第 %d 回合" % int(state.get("round", 1))
+	_sync_tokens()
+	_refresh_turn_bar()
+	var unit := _runtime.current_unit()
+	if not unit.is_empty():
+		board.set_current_cells(_runtime.unit_cells(unit), _frame_color_for(unit))
+	_update_panel(_runtime.current_unit())
+
+
+func _sync_tokens() -> void:
+	board.update_tokens(_runtime.get_state().get("units", []))
+
+
+func _refresh_turn_bar() -> void:
+	for child in turn_bar.get_children():
+		child.queue_free()
+	var state := _runtime.get_state()
+	for entry in BattleViewLogic.turn_bar_entries(state):
+		var row: Dictionary = entry
+		var is_current := bool(row.get("is_current", false))
+		var chip := PanelContainer.new()
+		chip.custom_minimum_size = Vector2(76, 34)
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.16, 0.14, 0.09, 0.95) if is_current else Color(0.08, 0.1, 0.14, 0.92)
+		style.border_color = Color("6f9fd8") if str(row.get("side", "")) == "blue" else Color("c86a5c")
+		style.set_border_width_all(2 if is_current else 1)
+		style.set_corner_radius_all(8)
+		chip.add_theme_stylebox_override("panel", style)
+		if bool(row.get("has_acted", false)) and not is_current:
+			chip.modulate = Color(1, 1, 1, 0.45)
+		var label := Label.new()
+		label.text = str(row.get("name", ""))
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_color_override("font_color", Color("e8c77a") if is_current else Color("ede6d6"))
+		chip.add_child(label)
+		turn_bar.add_child(chip)
+
+
+func _update_panel(unit: Dictionary) -> void:
+	if unit.is_empty():
+		return
+	var current := _runtime.current_unit()
+	var is_current := not current.is_empty() and str(current.get("uid", "")) == str(unit.get("uid", ""))
+	selected_name.text = str(unit.get("name", ""))
+	var prefix := ""
+	if not is_current:
+		prefix = "查看中 · %s · " % ("敌方" if str(unit.get("side", "")) == "red" else "友方")
+	selected_sub.text = prefix + "Lv.%d · 攻 %d · 防 %d · 速 %d · 移 %d" % [
+		int(unit.get("level", 1)),
+		int(round(float(unit.get("atk", 0.0)))),
+		int(round(float(unit.get("def", 0.0)))),
+		int(round(float(unit.get("speed", 0.0)))),
+		int(unit.get("move", 0)),
+	]
+	var max_hp := maxf(1.0, float(unit.get("max_hp", 1.0)))
+	var hp := clampf(float(unit.get("hp", 0.0)), 0.0, max_hp)
+	hp_bar.max_value = max_hp
+	hp_bar.value = hp
+	hp_text.text = "生命 %d / %d" % [int(ceil(hp)), int(ceil(max_hp))]
+	var max_mp := float(unit.get("max_mp", 0.0))
+	mp_bar.visible = max_mp > 0.0
+	mp_text.visible = max_mp > 0.0
+	if max_mp > 0.0:
+		var mp := clampf(float(unit.get("mp", 0.0)), 0.0, max_mp)
+		mp_bar.max_value = max_mp
+		mp_bar.value = mp
+		mp_text.text = "法力 %d / %d" % [int(ceil(mp)), int(ceil(max_mp))]
+	var status_parts: Array = []
+	var statuses: Dictionary = unit.get("statuses", {})
+	for status_id in statuses.keys():
+		var entry: Dictionary = statuses[status_id]
+		status_parts.append("%s×%d(%d)" % [
+			_runtime.status_name(str(status_id)),
+			int(entry.get("stacks", 1)),
+			int(entry.get("duration", 0)),
+		])
+	status_label.text = BattleViewLogic.status_line_text(status_parts)
+	_build_skill_buttons(unit)
+	if is_current:
+		_build_buff_grid({})
+	else:
+		_build_buff_grid(unit)
+		skill_desc.text = "点状态查看描述"
+	_set_action_visibility(is_current)
+	update_action_buttons(unit)
+
+
+## 查看非当前单位时，技能区换成状态方块区，操作全部收起。
+func _set_action_visibility(is_current: bool) -> void:
+	skills_title.visible = true
+	skills_title.text = "技能" if is_current else "状态"
+	skills_scroll.visible = is_current
+	buff_scroll.visible = not is_current
+	skill_desc.visible = true
+	wait_button.visible = is_current
+	ai_toggle.visible = is_current
+	confirm_toggle.visible = is_current
+	cancel_button.visible = is_current and _phase == "target"
+
+
+## 状态方块：一行 4 个、60×60，排满上下滑；点方块在下面描述栏看详情。
+func _build_buff_grid(unit: Dictionary) -> void:
+	for child in buff_grid.get_children():
+		child.queue_free()
+	if unit.is_empty():
+		return
+	var statuses: Dictionary = unit.get("statuses", {})
+	if statuses.is_empty():
+		var empty := Label.new()
+		empty.text = "无状态"
+		empty.add_theme_font_size_override("font_size", 14)
+		empty.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
+		buff_grid.add_child(empty)
+		return
+	for raw_id in statuses.keys():
+		var status_id := str(raw_id)
+		var entry: Dictionary = statuses[raw_id]
+		var def := _runtime.status_def(status_id)
+		var status_name_text := str(def.get("name", status_id))
+		var stacks := int(entry.get("stacks", 1))
+		var duration := int(entry.get("duration", 0))
+		var harmful := bool(def.get("harmful", true))
+		var detail := BattleViewLogic.buff_detail_text(status_name_text, str(def.get("desc", "")), stacks, duration)
+		var tile := Button.new()
+		tile.custom_minimum_size = Vector2(60, 60)
+		tile.pressed.connect(_show_skill_desc.bind(detail))
+		_style_buff_tile(tile, harmful)
+		var margin := MarginContainer.new()
+		margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		margin.add_theme_constant_override("margin_left", 2)
+		margin.add_theme_constant_override("margin_top", 4)
+		margin.add_theme_constant_override("margin_right", 2)
+		margin.add_theme_constant_override("margin_bottom", 4)
+		var box := VBoxContainer.new()
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_theme_constant_override("separation", 0)
+		margin.add_child(box)
+		var name_label := Label.new()
+		name_label.text = status_name_text
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.add_theme_font_size_override("font_size", 14)
+		name_label.add_theme_color_override("font_color", Color("f0b0a4") if harmful else Color("9fe0b0"))
+		name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(name_label)
+		var count_label := Label.new()
+		count_label.text = BattleViewLogic.buff_count_text(stacks, duration)
+		count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		count_label.add_theme_font_size_override("font_size", 10)
+		count_label.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
+		count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(count_label)
+		tile.add_child(margin)
+		buff_grid.add_child(tile)
+
+
+func _style_buff_tile(tile: Button, harmful: bool) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.16, 0.10, 0.12, 0.95) if harmful else Color(0.09, 0.15, 0.13, 0.95)
+	normal.border_color = Color("c86a5c") if harmful else Color("6cc38d")
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(8)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(0.24, 0.15, 0.17, 0.98) if harmful else Color(0.13, 0.22, 0.18, 0.98)
+	hover.border_width_top = 2
+	hover.border_width_bottom = 2
+	hover.border_width_left = 2
+	hover.border_width_right = 2
+	tile.add_theme_stylebox_override("normal", normal)
+	tile.add_theme_stylebox_override("hover", hover)
+	tile.add_theme_stylebox_override("pressed", hover)
+
+
+func _build_skill_buttons(unit: Dictionary) -> void:
+	for child in skills_box.get_children():
+		child.queue_free()
+	var unit_uid := str(unit.get("uid", ""))
+	if unit_uid != _panel_unit_uid:
+		_panel_unit_uid = unit_uid
+		_pinned_desc = ""
+	var raw_skills: Array = unit.get("skills", [])
+	if raw_skills.is_empty():
+		var empty := Label.new()
+		empty.text = "无技能"
+		empty.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
+		skills_box.add_child(empty)
+		_show_skill_desc(_idle_desc_text())
+		return
+	var current := _runtime.current_unit()
+	var is_current := not current.is_empty() and str(current.get("uid", "")) == str(unit.get("uid", ""))
+	var player_turn := _is_player_turn() and is_current
+	for entry in raw_skills:
+		var skill_id := str(entry.get("id", ""))
+		var skill := _runtime.skill_by_id(skill_id)
+		if skill.is_empty():
+			continue
+		var desc_text := str(skill.get("desc", ""))
+		var row := Button.new()
+		row.custom_minimum_size = Vector2(0, 48)
+		row.disabled = _busy or not player_turn or _runtime.has_acted(unit) or not _runtime.can_use_skill(unit, skill_id)
+		if row.disabled:
+			row.modulate = Color(1, 1, 1, 0.55)
+		row.pressed.connect(_on_skill_pressed.bind(skill_id))
+		row.mouse_entered.connect(_on_skill_hover.bind(desc_text))
+		row.mouse_exited.connect(_on_skill_unhover)
+		row.add_child(_skill_row(unit, skill_id, skill, entry))
+		skills_box.add_child(row)
+	_show_skill_desc(_idle_desc_text())
+
+
+func _on_skill_hover(desc: String) -> void:
+	_show_skill_desc(desc)
+
+
+func _on_skill_unhover() -> void:
+	_show_skill_desc(_idle_desc_text())
+
+
+func _idle_desc_text() -> String:
+	return _pinned_desc if not _pinned_desc.is_empty() else "点技能查看描述"
+
+
+func _show_skill_desc(text: String) -> void:
+	if skill_desc != null:
+		skill_desc.text = text
+
+
+## 紧凑行：名字+等级一行，伤害/消耗/范围/形状一行；描述放 tooltip，鼠标进入才显示。
+func _skill_row(unit: Dictionary, skill_id: String, skill: Dictionary, entry: Dictionary) -> Control:
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_top", 3)
+	margin.add_theme_constant_override("margin_right", 8)
+	margin.add_theme_constant_override("margin_bottom", 3)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", 0)
+	margin.add_child(box)
+	var title := HBoxContainer.new()
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name_label := Label.new()
+	name_label.text = str(skill.get("name", skill_id))
+	name_label.size_flags_horizontal = 3
+	name_label.add_theme_font_size_override("font_size", 18)
+	name_label.add_theme_color_override("font_color", ConstDefine.COLOR_GOLD)
+	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.add_child(name_label)
+	var level_label := Label.new()
+	level_label.text = "Lv.%d" % int(entry.get("level", 1))
+	level_label.add_theme_font_size_override("font_size", 12)
+	level_label.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
+	level_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.add_child(level_label)
+	box.add_child(title)
+	var shape_text := BattleViewLogic.shape_text_with_aoe(str(skill.get("shape", "point")), int(skill.get("aoe_radius", 0)))
+	var info := Label.new()
+	info.text = "伤害 %s · %s · 范围%d · %s" % [
+		_skill_damage_text(skill),
+		_skill_cost_text(unit, skill_id, skill),
+		_runtime.skill_range(skill),
+		shape_text,
+	]
+	info.add_theme_font_size_override("font_size", 12)
+	info.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
+	info.clip_text = true
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(info)
+	return margin
+
+
+func _skill_damage_text(skill: Dictionary) -> String:
+	return BattleViewLogic.skill_damage_text(skill)
+
+
+func _skill_cost_text(unit: Dictionary, skill_id: String, skill: Dictionary) -> String:
+	return BattleViewLogic.skill_cost_text(skill.get("costs", []), _runtime.cooldown_left(unit, skill_id))
+
+
+func update_action_buttons(unit: Dictionary = {}) -> void:
+	if unit.is_empty():
+		unit = _runtime.current_unit()
+	var current := _runtime.current_unit()
+	var is_current := not unit.is_empty() and not current.is_empty() \
+		and str(unit.get("uid", "")) == str(current.get("uid", ""))
+	var can_act := _is_player_turn() and is_current and not _busy and not _runtime.has_acted(current)
+	wait_button.disabled = not can_act
+	cancel_button.visible = is_current and _phase == "target"
+
+
+func _is_player_turn() -> bool:
+	if _runtime.is_finished():
+		return false
+	var unit := _runtime.current_unit()
+	return not unit.is_empty() and str(unit.get("side", "")) == "blue"
+
+
+# ------------------------------------------------------------------ 结算 / 工具
+
+func _show_result() -> void:
+	if _finished:
+		return
+	_finished = true
+	_busy = true
+	_phase = "done"
+	board.clear_highlights()
+	cancel_button.hide()
+	var result := _service.prepare_result()
+	# 统一结局三值（2026-11-14 定案）：胜利 / 超时 / 败北——超时不算胜利。
+	var outcome := str(result.get("outcome", ""))
+	var victory := outcome == "victory"
+	match outcome:
+		"victory":
+			result_title.text = "胜利"
+		"timeout":
+			result_title.text = "超时"
+		_:
+			result_title.text = "败北"
+	result_title.add_theme_color_override("font_color", Color("e8c77a") if victory else Color("d95c52"))
+	var alive := BattleViewLogic.alive_count(_runtime.get_state().get("units", []), "blue")
+	result_summary.text = "回合 %d  /  %d 人存活" % [int(result.get("rounds", 0)), alive]
+	rewards_label.text = _format_rewards(result)
+	result_overlay.show()
+
+
+func _format_rewards(result: Dictionary) -> String:
+	if not bool(result.get("victory", false)):
+		return "没有获得战利品。"
+	var parts: Array = []
+	var data_service = DataMgr.Instance
+	for entry in result.get("rewards", []):
+		var def: Dictionary = data_service.item(str(entry.get("id", "")))
+		parts.append("%s ×%d" % [str(def.get("name", entry.get("id", ""))), int(entry.get("qty", 1))])
+	var currency: Dictionary = result.get("currency_rewards", {})
+	if int(currency.get("gold", 0)) > 0:
+		parts.append("金币 ×%d" % int(currency["gold"]))
+	if int(currency.get("enchant_dust", 0)) > 0:
+		parts.append("附魔尘 ×%d" % int(currency["enchant_dust"]))
+	return "  /  ".join(parts) if not parts.is_empty() else "战利品已放入背包。"
+
+
+func _on_result_close() -> void:
+	if not _finished:
+		return
+	close()
+	_service.complete_battle()
+
+
+func on_back() -> bool:
+	if _finished:
+		_on_result_close()
+	return true
+
+
+func _load_background() -> void:
+	var texture := Kernel.assets.load_texture("art/bg/battle.webp")
+	if texture != null:
+		bg_texture.texture = texture
+		bg_texture.show()
+	else:
+		bg_texture.hide()
+
+
+func _style_bars() -> void:
+	var hp_fill := StyleBoxFlat.new()
+	hp_fill.bg_color = Color("6cc38d")
+	hp_fill.set_corner_radius_all(5)
+	hp_bar.add_theme_stylebox_override("fill", hp_fill)
+	var mp_fill := StyleBoxFlat.new()
+	mp_fill.bg_color = Color("5f8ec4")
+	mp_fill.set_corner_radius_all(5)
+	mp_bar.add_theme_stylebox_override("fill", mp_fill)
+
+
+## 技能列表 / 状态方块区：加宽滚动条，并给触摸滑动留 12px 死区。
+func _style_skill_scroll() -> void:
+	_style_scroll(skills_scroll)
+	_style_scroll(buff_scroll)
+
+
+func _style_scroll(scroll: ScrollContainer) -> void:
+	if scroll == null:
+		return
+	scroll.scroll_deadzone = 12
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	bar.custom_minimum_size = Vector2(12, 0)
+	bar.add_theme_stylebox_override("scroll", _scroll_style(Color(0.06, 0.08, 0.11, 0.7)))
+	bar.add_theme_stylebox_override("grabber", _scroll_style(Color(0.55, 0.58, 0.66, 0.9)))
+	bar.add_theme_stylebox_override("grabber_highlight", _scroll_style(Color(0.78, 0.82, 0.90, 0.95)))
+	bar.add_theme_stylebox_override("grabber_pressed", _scroll_style(Color(0.85, 0.88, 0.95, 1.0)))
+
+
+func _scroll_style(color: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.set_corner_radius_all(6)
+	return style
+
+
+func _cells_to_dict(cells: Array) -> Dictionary:
+	return BattleViewLogic.cells_to_dict(cells)
+
+
+func _frame_color_for(unit: Dictionary) -> Color:
+	if BattleViewLogic.is_move_frame(_phase, str(unit.get("side", "")), _runtime.has_moved(unit)):
+		return BattleGridBoard.COLOR_CURRENT_MOVE
+	return BattleGridBoard.COLOR_CURRENT
+
+
+func _target_footprints_for(caster: Dictionary, skill: Dictionary) -> Array:
+	var result: Array = []
+	for target in _runtime.targets_for(caster, skill):
+		var pos: Vector2i = target.get("pos", Vector2i(-1, -1))
+		if pos.x < 0:
+			continue
+		result.append({"anchor": pos, "size": _runtime.unit_size(target), "uid": str(target.get("uid", ""))})
+	return result
+
+
+func _move_cells(unit: Dictionary) -> Dictionary:
+	var result: Dictionary = {}
+	var size: Vector2i = unit.get("size", Vector2i(1, 1))
+	for raw in _runtime.reachable_cells(unit):
+		var anchor: Vector2i = raw
+		for cell in _runtime.block_cells(anchor, size):
+			result[cell] = true
+	return result
+
+
+func _pos_of(uid: String) -> Vector2i:
+	var unit := _runtime.unit_by_uid(uid)
+	return unit.get("pos", Vector2i(-1, -1))
+
+
+func _append_log(text: String) -> void:
+	if text.is_empty():
+		return
+	_log_lines.append(text)
+	while _log_lines.size() > 60:
+		_log_lines.pop_front()
+	log_label.text = "\n".join(_log_lines)
+	log_label.scroll_to_line(maxi(0, _log_lines.size() - 1))

@@ -1,0 +1,309 @@
+
+### Addons/ttsdk.editor\export_config.gd  (19)
+      7 [member_snake              ] app_id                       | var app_id: String = ""
+      9 [member_snake              ] brotli_on                    | var brotli_on: bool = false
+     10 [member_snake              ] brotli_policy                | var brotli_policy: ExportHelper.BROTLI_POLICY = 0 # 0: Auto, 1: Fast, 2: Size
+     11 [member_snake              ] canvas_resize_policy         | var canvas_resize_policy: int = 0
+     12 [member_snake              ] subpackage_on                | var subpackage_on: bool = false
+     13 [member_snake              ] subpackage_info              | var subpackage_info := {
+     17 [member_snake              ] ide_exe                      | var ide_exe: String = ""
+     18 [member_snake              ] custom_game_js               | var custom_game_js: bool = false
+     19 [member_snake              ] embed_godot_plugin           | var embed_godot_plugin: bool = false
+     20 [member_snake              ] enable_ios_hpp               | var enable_ios_hpp: bool = false
+     21 [member_snake              ] export_template              | var export_template : String = ""
+     23 [member_snake              ] settings_debug_id            | var settings_debug_id = ""
+     24 [member_snake              ] device_orientation           | var device_orientation = 0 # 0: portrait, 1: landscape
+     25 [member_snake              ] debug_on                     | var debug_on: bool = true
+     26 [member_snake              ] remote_debugger_on           | var remote_debugger_on: bool = false
+     27 [member_snake              ] remote_debugger_url          | var remote_debugger_url: String = ""
+     29 [member_snake              ] force_tt_audio_context       | var force_tt_audio_context: bool = true
+     31 [member_snake              ] godot_plugin_info            | var godot_plugin_info: GodotPluginInfo = GodotPluginInfo.new(GODOT_PLUGIN_ID, GODOT_PLUGIN_VERSION)
+     34 [member_snake              ] provider_id                  | var provider_id: String
+
+### Addons/ttsdk.editor\export_files.gd  (52)
+      6 [method                    ] is_ignore_exist              | func is_ignore_exist() -> bool;
+      9 [method                    ] get_file_name                | func get_file_name() -> String;
+     11 [method                    ] get_exist_file_error         | func get_exist_file_error() -> String:
+     14 [method                    ] read_exist                   | func read_exist(fa: FileAccess) -> Error:
+     18 [method                    ] write                        | func write(fa: FileAccess, config: ExportConfig, report: ExportReport) -> void;
+     22 [method                    ] is_ignore_exist              | func is_ignore_exist()->bool:
+     24 [method                    ] read_exist                   | func read_exist(fa: FileAccess) -> Error:
+     25 [local_noprefix            ] text                         | var text := fa.get_as_text()
+     26 [local_noprefix            ] json                         | var json := JSON.new()
+     27 [local_noprefix            ] err                          | var err := json.parse(text)
+     33 [local_noprefix            ] dict                         | var dict : Dictionary = json.data
+     34 [for_noprefix              ] key                          | for key in dict.keys():
+     38 [method                    ] write                        | func write(fa: FileAccess, config: ExportConfig, report: ExportReport) -> void:
+     42 [local_snake_noprefix      ] pack_options                 | var pack_options = data.get_or_add("", {})
+     43 [local_snake_noprefix      ] pack_options_include         | var pack_options_include = pack_options.get_or_add("", [])
+     44 [local_snake_noprefix      ] pack_options_ignore          | var pack_options_ignore = pack_options.get_or_add("", [])
+     46 [local_snake_noprefix      ] add_pack_option_if_missing   | var add_pack_option_if_missing = func(arr: Array, type: String, value: String):
+     47 [for_noprefix              ] x                            | for x in arr:
+     54 [local_noprefix            ] setting                      | var setting = data.get_or_add("", {})
+     57 [local_snake_noprefix      ] engine_info                  | var engine_info = data.get_or_add("", [])
+     58 [local_snake_noprefix      ] add_engine_info_if_missing   | var add_engine_info_if_missing = func(arr: Array, name: String, version: String):
+     59 [for_noprefix              ] x                            | for x in arr:
+     64 [local_noprefix            ] vi                           | var vi = Engine.get_version_info()
+     68 [method                    ] get_file_name                | func get_file_name() -> String:
+     73 [method                    ] is_ignore_exist              | func is_ignore_exist() -> bool:
+     76 [method                    ] read_exist                   | func read_exist(fa: FileAccess) -> Error:
+     77 [local_noprefix            ] text                         | var text := fa.get_as_text()
+     78 [local_noprefix            ] json                         | var json := JSON.new()
+     79 [local_noprefix            ] err                          | var err := json.parse(text)
+     89 [for_noprefix              ] x                            | for x in json.data[""]:
+     93 [method                    ] add_subpackage_if_missing    | func add_subpackage_if_missing(name: String, root: String) -> void:
+     97 [for_noprefix              ] x                            | for x in subpackages:
+    101 [method                    ] remove_subpackage_if_exists  | func remove_subpackage_if_exists(name: String, root: String) -> void:
+    104 [for_noprefix              ] i                            | for i in subpackages.size():
+    108 [method                    ] write                        | func write(fa: FileAccess, config: ExportConfig, report: ExportReport) -> void:
+    113 [local_noprefix            ] dict                         | var dict = {
+    129 [method                    ] get_file_name                | func get_file_name() -> String:
+    134 [method                    ] is_ignore_exist              | func is_ignore_exist() -> bool:
+    136 [method                    ] write                        | func write(fa: FileAccess, config: ExportConfig, report: ExportReport) -> void:
+    139 [const                     ] systemInfo                   | const systemInfo = tt.getSystemInfoSync();
+    140 [const                     ] canvas                       | const canvas = tt.createCanvas();
+    147 [const                     ] systemInfo                   | const systemInfo = tt.getSystemInfoSync();
+    158 [const                     ] launcher                     | const launcher = loadLauncher();
+    174 [method                    ] get_file_name                | func get_file_name() -> String:
+    178 [method                    ] is_ignore_exist              | func is_ignore_exist() -> bool:
+    180 [method                    ] write                        | func write(fa: FileAccess, config: ExportConfig, report: ExportReport) -> void:
+    206 [method                    ] get_file_name                | func get_file_name() -> String:
+    208 [method                    ] _get_subpackages_str         | func _get_subpackages_str(config: ExportConfig) -> String:
+    210 [method                    ] _get_engine_version_str      | func _get_engine_version_str() -> String:
+    211 [local_snake_noprefix      ] version_info                 | var version_info = Engine.get_version_info()
+    213 [method                    ] _get_args_str                | func _get_args_str(config: ExportConfig) -> String:
+    214 [local_noprefix            ] ret                          | var ret = ""
+
+### Addons/ttsdk.editor\export_helper.gd  (43)
+      4 [enum_name                 ] BROTLI_POLICY                | enum BROTLI_POLICY {
+     10 [method                    ] export_pack                  | static func export_pack(platform: EditorExportPlatform, preset: EditorExportPreset, debug: bool, export_pck_pa
+     10 [param_snake               ] export_pck_path              | static func export_pack(platform: EditorExportPlatform, preset: EditorExportPreset, debug: bool, export_pck_pa
+     10 [param_snake               ] brotli_on                    | static func export_pack(platform: EditorExportPlatform, preset: EditorExportPreset, debug: bool, export_pck_pa
+     10 [param_snake               ] brotli_policy                | static func export_pack(platform: EditorExportPlatform, preset: EditorExportPreset, debug: bool, export_pck_pa
+     11 [local_noprefix            ] res                          | var res = platform.save_pack(preset, debug, export_pck_path);
+     14 [for_noprefix              ] so                           | for so in res.so_files:
+     17 [local_snake_noprefix      ] file_name                    | var file_name = export_pck_path.get_file()
+     19 [local_snake_noprefix      ] pack_bytes                   | var pack_bytes = FileAccess.get_file_as_bytes(export_pck_path)
+     20 [local_snake_noprefix      ] export_bin_path              | var export_bin_path = export_pck_path.substr(0, export_pck_path.length() - 4) + ""
+     21 [local_snake_noprefix      ] file_access_pack_bin         | var file_access_pack_bin = FileAccess.open(export_bin_path, FileAccess.WRITE)
+     27 [local_snake_noprefix      ] export_br_path               | var export_br_path = export_pck_path.substr(0, export_pck_path.length() - 4) + ""
+     45 [method                    ] download_file_text           | static func download_file_text(url: String, save_file_path: String) -> Error:
+     45 [param_snake               ] save_file_path               | static func download_file_text(url: String, save_file_path: String) -> Error:
+     46 [local_noprefix            ] parsed                       | var parsed = _parse_url(url)
+     47 [local_noprefix            ] recv                         | var recv = PackedByteArray()
+     48 [local_noprefix            ] err                          | var err = tls_get_sync(parsed.host, parsed.path, {}, recv)
+     52 [local_noprefix            ] text                         | var text = recv.get_string_from_utf8()
+     55 [local_noprefix            ] fa                           | var fa = FileAccess.open(save_file_path, FileAccess.WRITE)
+     60 [method                    ] download_file                | static func download_file(url: String, save_file_path: String) -> Error:
+     60 [param_snake               ] save_file_path               | static func download_file(url: String, save_file_path: String) -> Error:
+     61 [local_noprefix            ] parsed                       | var parsed = _parse_url(url)
+     62 [local_noprefix            ] recv                         | var recv := PackedByteArray()
+     63 [local_noprefix            ] err                          | var err = tls_get_sync(parsed.host, parsed.path, {}, recv)
+     69 [local_noprefix            ] fa                           | var fa = FileAccess.open(save_file_path, FileAccess.WRITE)
+     75 [member_underscore         ] _http_error                  | static var _http_error: String;
+     77 [method                    ] get_http_error               | static func get_http_error()-> String:
+     80 [method                    ] tls_get_sync                 | static func tls_get_sync(host: String, path: String, query: Dictionary, recv: PackedByteArray) -> Error:
+     82 [local_noprefix            ] http                         | var http = HTTPClient.new()
+     83 [local_noprefix            ] err                          | var err = http.connect_to_host(host, 443, TLSOptions.client())
+     88 [local_noprefix            ] start                        | var start = Time.get_ticks_msec()
+    114 [local_noprefix            ] rb                           | var rb = PackedByteArray()
+    121 [local_noprefix            ] chunk                        | var chunk = http.read_response_body_chunk()
+    135 [method                    ] _parse_url                   | static func _parse_url(url: String) -> Dictionary:
+    136 [local_noprefix            ] result                       | var result := {
+    145 [local_noprefix            ] work                         | var work := url.strip_edges()
+    148 [local_snake_noprefix      ] scheme_split                 | var scheme_split := work.split("", false, 1)
+    156 [local_snake_noprefix      ] frag_idx                     | var frag_idx := work.find("")
+    162 [local_snake_noprefix      ] query_idx                    | var query_idx := work.find("")
+    169 [local_snake_noprefix      ] slash_idx                    | var slash_idx := work.find("")
+    170 [local_snake_noprefix      ] host_port                    | var host_port := ""
+    179 [local_snake_noprefix      ] colon_idx                    | var colon_idx := host_port.find("")
+    182 [local_snake_noprefix      ] port_str                     | var port_str := host_port.substr(colon_idx + 1)
+
+### Addons/ttsdk.editor\export_platform.gd  (61)
+     27 [method                    ] _get_name                    | func _get_name() -> String:
+     30 [method                    ] _get_logo                    | func _get_logo() -> Texture2D:
+     33 [method                    ] _get_binary_extensions       | func _get_binary_extensions(preset: EditorExportPreset) -> PackedStringArray:
+     36 [method                    ] _has_valid_export_configuration | func _has_valid_export_configuration(preset: EditorExportPreset, debug: bool) -> bool:
+     42 [method                    ] _has_valid_project_configuration | func _has_valid_project_configuration(preset: EditorExportPreset) -> bool:
+     48 [method                    ] _get_export_option_visibility | func _get_export_option_visibility(preset: EditorExportPreset, option: String) -> bool:
+     49 [local_snake_noprefix      ] advance_options_enabled      | var advance_options_enabled = preset.are_advanced_options_enabled()
+     50 [local_snake_noprefix      ] advance_options              | var advance_options := [
+     57 [local_noprefix            ] unavailable                  | var unavailable := [OPTIONS_DEVELOPER_TOOL, OPTIONS_EXTENSIONS_SUPPORT]
+     62 [method                    ] _get_platform_features       | func _get_platform_features() -> PackedStringArray:
+     65 [method                    ] _get_preset_features         | func _get_preset_features(preset: EditorExportPreset) -> PackedStringArray:
+     66 [local_noprefix            ] features                     | var features = ["", "", "", ""]
+     73 [method                    ] _get_debug_protocol          | func _get_debug_protocol() -> String:
+     76 [method                    ] _get_export_options          | func _get_export_options() -> Array[Dictionary]:
+    103 [method                    ] _make_export_option          | func _make_export_option(name: String, type: Variant.Type, default_value: Variant, hint: PropertyHint = Proper
+    103 [param_snake               ] default_value                | func _make_export_option(name: String, type: Variant.Type, default_value: Variant, hint: PropertyHint = Proper
+    103 [param_snake               ] hint_string                  | func _make_export_option(name: String, type: Variant.Type, default_value: Variant, hint: PropertyHint = Proper
+    104 [local_noprefix            ] dict                         | var dict = {
+    115 [method                    ] _get_debugger_url            | func _get_debugger_url() -> String:
+    116 [local_snake_noprefix      ] editor_settings              | var editor_settings = EditorInterface.get_editor_settings()
+    117 [local_noprefix            ] host                         | var host = editor_settings.get_setting("")
+    118 [local_noprefix            ] port                         | var port = editor_settings.get_setting("")
+    121 [method                    ] _extract_config_from_preset  | func _extract_config_from_preset(preset: EditorExportPreset, debug: bool)-> ExportConfig:
+    122 [local_noprefix            ] config                       | var config := ExportConfig.new();
+    130 [local_snake_noprefix      ] export_template              | var export_template = preset.get_or_env(OPTIONS_OPTIMIZE_EXPORT_TEMPLATE, "")
+    145 [local_snake_noprefix      ] settings_debug_id            | var settings_debug_id = preset.get_or_env(OPTIONS_DEBUG_SETTINGS_DEBUG_ID, "")
+    150 [method                    ] _export_pack_patch           | func _export_pack_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, fla
+    152 [method                    ] _export_zip_patch            | func _export_zip_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flag
+    154 [method                    ] _export_zip                  | func _export_zip(preset: EditorExportPreset, debug: bool, path: String, flags: int) -> Error:
+    156 [method                    ] _export_pack                 | func _export_pack(preset: EditorExportPreset, debug: bool, path: String, flags: int) -> Error:
+    161 [local_snake_noprefix      ] base_dir                     | var base_dir = path.get_base_dir()
+    162 [local_snake_noprefix      ] base_dir_access              | var base_dir_access = DirAccess.open(base_dir)
+    164 [local_noprefix            ] res                          | var res = save_pack(preset, debug, path);
+    165 [for_noprefix              ] so                           | for so in res.so_files:
+    175 [method                    ] _get_export_dir_safe         | func _get_export_dir_safe(path: String) -> String:
+    176 [local_snake_noprefix      ] export_dir                   | var export_dir = ProjectSettings.globalize_path(path).get_base_dir().simplify_path()
+    184 [method                    ] _export_project              | func _export_project(preset: EditorExportPreset, debug: bool, path: String, flags: int) -> Error:
+    185 [local_snake_noprefix      ] base_dir                     | var base_dir = _get_export_dir_safe(path)
+    188 [local_snake_noprefix      ] base_dir_access              | var base_dir_access = DirAccess.open(base_dir)
+    192 [local_noprefix            ] config                       | var config := _extract_config_from_preset(preset, debug);
+    193 [local_noprefix            ] report                       | var report := ExportReport.new()
+    196 [local_noprefix            ] err                          | var err = ExportSettings.fetch_remote_config(config.settings_debug_id)
+    200 [local_snake_noprefix      ] remote_config                | var remote_config = ExportSettings.get_remote_config()
+    214 [for_noprefix              ] template                     | for template in remote_config.get_engine_template_names():
+    215 [local_snake_noprefix      ] template_config              | var template_config = remote_config.get_template_config(template)
+    216 [local_snake_noprefix      ] release_variant              | var release_variant = ExportTemplates.TemplateVariant.make_remote(template_config.release.url, template_config
+    217 [local_snake_noprefix      ] debug_variant                | var debug_variant = ExportTemplates.TemplateVariant.make_remote(template_config.debug.url, template_config.deb
+    225 [local_snake_noprefix      ] template_file_path           | var template_file_path = _get_template_file_path(preset, debug, config.export_template)
+    230 [local_snake_noprefix      ] zip_reader                   | var zip_reader = ZIPReader.new()
+    232 [for_snake_noprefix        ] file_name                    | for file_name in ["", ""]:
+    236 [local_noprefix            ] fa                           | var fa = FileAccess.open(base_dir.path_join("").path_join(file_name), FileAccess.WRITE)
+    250 [local_noprefix            ] files                        | var files :Array[ExportFile]= [
+    256 [for_noprefix              ] file                         | for file in files:
+    257 [local_snake_noprefix      ] file_path                    | var file_path = base_dir.path_join(file.get_file_name());
+    259 [local_snake_noprefix      ] file_access_read             | var file_access_read = FileAccess.open(file_path, FileAccess.READ)
+    265 [local_snake_noprefix      ] file_access_write            | var file_access_write = FileAccess.open(file_path, FileAccess.WRITE)
+    273 [method                    ] _get_template_file_path      | func _get_template_file_path(preset: EditorExportPreset, debug: bool, template_name: String) -> String:
+    273 [param_snake               ] template_name                | func _get_template_file_path(preset: EditorExportPreset, debug: bool, template_name: String) -> String:
+    274 [local_noprefix            ] templates                    | var templates := ExportTemplates.get_instance()
+    276 [local_snake_noprefix      ] custom_file_path             | var custom_file_path = preset.get_or_env(OPTIONS_CUSTOM_TEMPLATE_DEBUG, "") if debug else preset.get_or_env(OP
+    279 [local_snake_noprefix      ] file_path                    | var file_path = ""
+
+### Addons/ttsdk.editor\export_platform_subpackage.gd  (41)
+      4 [method                    ] _get_name                    | func _get_name() -> String:
+      7 [method                    ] _get_logo                    | func _get_logo() -> Texture2D:
+      9 [method                    ] _get_platform_features       | func _get_platform_features() -> PackedStringArray:
+     11 [method                    ] _get_binary_extensions       | func _get_binary_extensions(preset: EditorExportPreset) -> PackedStringArray:
+     13 [method                    ] _is_executable               | func _is_executable(path: String) -> bool:
+     15 [method                    ] _get_export_options          | func _get_export_options() -> Array[Dictionary]:
+     22 [method                    ] _has_valid_export_configuration | func _has_valid_export_configuration(preset: EditorExportPreset, debug: bool) -> bool:
+     23 [local_snake_noprefix      ] project_config_file          | var project_config_file = preset.get_or_env("", "")
+     32 [method                    ] _has_valid_project_configuration | func _has_valid_project_configuration(preset: EditorExportPreset) -> bool:
+     36 [method                    ] _export_pack_patch           | func _export_pack_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, fla
+     39 [method                    ] _export_zip_patch            | func _export_zip_patch(preset: EditorExportPreset, debug: bool, path: String, patches: PackedStringArray, flag
+     42 [method                    ] _export_zip                  | func _export_zip(preset: EditorExportPreset, debug: bool, path: String, flags: int) -> Error:
+     45 [method                    ] _export_project              | func _export_project(preset: EditorExportPreset, debug: bool, path: String, flags: int) -> Error:
+     49 [method                    ] _export_pack                 | func _export_pack(preset: EditorExportPreset, debug: bool, export_pck_path: String, flags: int) -> Error:
+     49 [param_snake               ] export_pck_path              | func _export_pack(preset: EditorExportPreset, debug: bool, export_pck_path: String, flags: int) -> Error:
+     54 [local_snake_noprefix      ] project_config_file          | var project_config_file :String= preset.get_or_env("", "")
+     58 [local_snake_noprefix      ] game_json_file               | var game_json_file :String= project_config_file.get_base_dir().path_join("")
+     63 [local_snake_noprefix      ] project_dir                  | var project_dir = ProjectSettings.globalize_path(project_config_file.get_base_dir()).simplify_path()
+     64 [local_snake_noprefix      ] export_dir                   | var export_dir = ProjectSettings.globalize_path(export_pck_path.get_base_dir()).simplify_path()
+     69 [local_snake_noprefix      ] export_dir_access            | var export_dir_access = DirAccess.open(export_dir)
+     71 [local_noprefix            ] res                          | var res = save_pack(preset, debug, export_pck_path);
+     72 [for_noprefix              ] so                           | for so in res.so_files:
+     77 [local_snake_noprefix      ] file_name                    | var file_name = export_pck_path.get_file()
+     79 [local_snake_noprefix      ] brotli_on                    | var brotli_on = preset.get_or_env("", "")
+     80 [local_snake_noprefix      ] brotli_policy                | var brotli_policy = preset.get_or_env("", "")
+     83 [local_snake_noprefix      ] subpackage_root              | var subpackage_root = _resolve_subpackage_root(project_config_file, export_pck_path)
+     84 [local_noprefix            ] err                          | var err = _write_game_json(game_json_file, preset.get_or_env("", ""), subpackage_root)
+     87 [local_noprefix            ] fa                           | var fa = FileAccess.open(export_dir.path_join(""), FileAccess.WRITE)
+     92 [method                    ] _resolve_subpackage_root     | func _resolve_subpackage_root(project_config_file: String, export_pack_path: String)-> String:
+     92 [param_snake               ] project_config_file          | func _resolve_subpackage_root(project_config_file: String, export_pack_path: String)-> String:
+     92 [param_snake               ] export_pack_path             | func _resolve_subpackage_root(project_config_file: String, export_pack_path: String)-> String:
+     93 [local_snake_noprefix      ] project_dir                  | var project_dir = ProjectSettings.globalize_path(project_config_file.get_base_dir()).simplify_path()
+     94 [local_snake_noprefix      ] package_dir                  | var package_dir = ProjectSettings.globalize_path(export_pack_path.get_base_dir()).simplify_path()
+     97 [method                    ] _write_game_json             | func _write_game_json(file_path: String, name: String, root: String) -> Error:
+     97 [param_snake               ] file_path                    | func _write_game_json(file_path: String, name: String, root: String) -> Error:
+     98 [local_noprefix            ] json                         | var json = JSON.new()
+     99 [local_noprefix            ] err                          | var err = json.parse(FileAccess.get_file_as_string(file_path))
+    102 [local_noprefix            ] data                         | var data = json.data
+    106 [local_noprefix            ] subpackages                  | var subpackages = data.get_or_add("", [])
+    107 [for_noprefix              ] x                            | for x in subpackages:
+    111 [local_noprefix            ] fa                           | var fa = FileAccess.open(file_path, FileAccess.WRITE)
+
+### Addons/ttsdk.editor\export_report.gd  (5)
+      4 [member_snake              ] wasm_file                    | var wasm_file: String
+      5 [member_snake              ] pack_file                    | var pack_file: String
+      6 [member_snake              ] project_dir                  | var project_dir: String
+      8 [member_snake              ] pack_file_relative           | var pack_file_relative: String:
+     13 [member_snake              ] wasm_file_relative           | var wasm_file_relative: String:
+
+### Addons/ttsdk.editor\export_settings.gd  (31)
+      4 [member_snake              ] plugin_download_enabled      | var plugin_download_enabled := false
+      5 [member_snake              ] plugin_download_url          | var plugin_download_url := ""
+      6 [member_snake              ] plugin_version               | var plugin_version := ""
+      7 [member_snake              ] engine_templates             | var engine_templates := {}
+      9 [method                    ] get_engine_template_names    | func get_engine_template_names() -> Array[String]:
+     10 [local_noprefix            ] arr                          | var arr : Array[String] = []
+     11 [for_noprefix              ] key                          | for key in engine_templates.keys():
+     20 [method                    ] get_template_config          | func get_template_config(name: String) -> Dictionary:
+     21 [local_noprefix            ] item                         | var item = engine_templates.get(name)
+     22 [local_noprefix            ] ret                          | var ret = {
+     35 [member_underscore         ] _remote_config               | static var _remote_config: RemoteConfig
+     37 [method                    ] get_remote_config            | static func get_remote_config() -> RemoteConfig:
+     41 [method                    ] try_get_config_from_environment | static func try_get_config_from_environment() -> RemoteConfig:
+     42 [local_snake_noprefix      ] local_settings_file          | var local_settings_file = OS.get_environment("")
+     45 [local_noprefix            ] f                            | var f := FileAccess.open(local_settings_file,FileAccess.READ);
+     49 [local_noprefix            ] json                         | var json := f.get_as_text();
+     50 [local_noprefix            ] data                         | var data = JSON.parse_string(json) as Dictionary;
+     54 [method                    ] fetch_remote_config          | static func fetch_remote_config(debug_id: String) -> Error:
+     54 [param_snake               ] debug_id                     | static func fetch_remote_config(debug_id: String) -> Error:
+     55 [local_snake_noprefix      ] config_from_env              | var config_from_env = try_get_config_from_environment()
+     59 [local_noprefix            ] recv                         | var recv = PackedByteArray()
+     60 [local_noprefix            ] err                          | var err = ExportHelper.tls_get_sync("", "", {
+     69 [local_noprefix            ] text                         | var text = recv.get_string_from_utf8()
+     70 [local_noprefix            ] json                         | var json = JSON.new()
+     76 [local_noprefix            ] dict                         | var dict = json.data as Dictionary
+     80 [local_snake_noprefix      ] godot_sdk_config             | var godot_sdk_config = dict[""][""][""] as Dictionary
+     85 [method                    ] _parse_remote_config         | static func _parse_remote_config(settings: Dictionary) -> RemoteConfig:
+     86 [local_snake_noprefix      ] remote_config                | var remote_config = RemoteConfig.new()
+     91 [local_snake_noprefix      ] version_info                 | var version_info = Engine.get_version_info()
+     92 [local_noprefix            ] version2                     | var version2 = "" % [version_info.major, version_info.minor]
+     95 [local_snake_noprefix      ] engine_templates             | var engine_templates = settings.get("").get(version2)
+
+### Addons/ttsdk.editor\export_templates.gd  (40)
+      4 [member_underscore         ] _instance                    | static var _instance: ExportTemplates;
+      7 [member_snake              ] download_url                 | var download_url: String;
+      8 [member_snake              ] local_path                   | var local_path: String;
+     10 [method                    ] make_remote                  | static func make_remote(url: String, md5: String) -> TemplateVariant:
+     11 [local_noprefix            ] item                         | var item = new()
+     20 [member_snake              ] local_only                   | var local_only: bool = false
+     21 [method                    ] make_local                   | static func make_local(name: String, release_local_path: String, debug_local_path: String) -> TemplateInfo:
+     21 [param_snake               ] release_local_path           | static func make_local(name: String, release_local_path: String, debug_local_path: String) -> TemplateInfo:
+     21 [param_snake               ] debug_local_path             | static func make_local(name: String, release_local_path: String, debug_local_path: String) -> TemplateInfo:
+     22 [local_noprefix            ] info                         | var info = new()
+     29 [method                    ] make                         | static func make(name: String, release: TemplateVariant, debug: TemplateVariant) -> TemplateInfo:
+     30 [local_noprefix            ] info                         | var info = new()
+     37 [member_underscore         ] _templates                   | var _templates: Dictionary
+     38 [member_underscore         ] _download_dir                | var _download_dir: String
+     49 [method                    ] get_default_template         | func get_default_template() -> String:
+     52 [method                    ] resolve_template_local_path  | func resolve_template_local_path(name: String, debug: bool) -> String:
+     53 [local_noprefix            ] info                         | var info = _templates.get(name)
+     56 [local_noprefix            ] variant                      | var variant :TemplateVariant = info.debug if debug else info.release
+     58 [local_snake_noprefix      ] local_path                   | var local_path := variant.local_path
+     69 [local_snake_noprefix      ] is_validated                 | var is_validated = false
+     72 [local_noprefix            ] md5                          | var md5: String = FileAccess.get_md5(local_path)
+     86 [method                    ] _get_download_path           | func _get_download_path(name: String, debug: bool) -> String:
+     89 [method                    ] add_template                 | func add_template(name: String, release: TemplateVariant, debug: TemplateVariant):
+     91 [local_noprefix            ] info                         | var info = _templates.get(name)
+     95 [local_noprefix            ] info                         | var info = TemplateInfo.make(name, release, debug)
+     98 [method                    ] get_available_templates      | func get_available_templates() -> Array[String]:
+    103 [method                    ] download_template            | func download_template(name: String, debug: bool) -> Error:
+    108 [local_snake_noprefix      ] resolved_local_path          | var resolved_local_path = resolve_template_local_path(name, debug);
+    112 [local_noprefix            ] info                         | var info: TemplateInfo = _templates.get(name)
+    113 [local_noprefix            ] variant                      | var variant : TemplateVariant = info.debug if debug else info.release
+    119 [local_snake_noprefix      ] local_path                   | var local_path = _get_download_path(name, debug)
+    121 [local_snake_noprefix      ] download_path                | var download_path = local_path + ""
+    125 [local_noprefix            ] url                          | var url = variant.download_url
+    128 [local_noprefix            ] err                          | var err := ExportHelper.download_file(url, download_path);
+    140 [method                    ] _get_download_dir            | func _get_download_dir() -> String:
+    142 [local_snake_noprefix      ] version_info                 | var version_info := Engine.get_version_info()
+    143 [local_snake_noprefix      ] cache_dir                    | var cache_dir := EditorInterface.get_editor_paths().get_cache_dir()
+    150 [method                    ] _get_sdk_dir                 | func _get_sdk_dir() -> String:
+    153 [method                    ] get_instance                 | static func get_instance()-> ExportTemplates:
+    158 [method                    ] delete_instance              | static func delete_instance():
+{"total": 292, "files": 8, "kinds": {"member_snake": 31, "method": 84, "local_noprefix": 73, "for_noprefix": 13, "local_snake_noprefix": 65, "const": 4, "enum_name": 1, "param_snake": 15, "member_underscore": 5, "for_snake_noprefix": 1}}

@@ -1,0 +1,541 @@
+extends SceneTree
+
+## AI 行为图编辑器冒烟：
+##   - 新建 BT：加节点、连线、校验、保存到临时目录、重新打开读回
+##   - 新建 FSM：加状态与过渡、校验、保存、读回
+##   - 现有 content/ai 四份图只读打开后校验通过
+## 只在 user:// 临时目录写盘，不碰真实内容。
+## 运行：godot --headless --path <项目> --script res://tests/test_ai_editor.gd
+
+const PageScript := preload("res://Addons/AiGraph/ai_graph_panel.gd")
+
+const TEMP_DIR := "user://ai_editor_smoke"
+const TEMP_BT := TEMP_DIR + "/smoke_bt.json"
+const TEMP_FSM := TEMP_DIR + "/smoke_fsm.json"
+const REAL_DIR := "res://Assets/Config/ai"
+const REAL_FILES := ["enemy_melee", "enemy_ranged", "boss_aggressive", "boss_control", "monster_guard",
+	"npc_daily_life", "npc_mood", "npc_emotion_angry", "npc_emotion_moved",
+	"role_warrior", "role_tank", "role_healer",
+	# 社交示例（2026-11-15）：泼皮 / 贤妻（含两张子图）/ 商贩，编辑器要能打开并校验
+	"npc_rogue", "npc_rogue_target", "npc_wife", "npc_wife_calm", "npc_wife_angry", "npc_vendor"]
+
+var _pass_count := 0
+var _fail_count := 0
+var page: Control = null
+
+
+func _initialize() -> void:
+	print("=== AI 行为图编辑器 冒烟 ===")
+	_remove_dir(TEMP_DIR)
+	if DirAccess.make_dir_recursive_absolute(TEMP_DIR) != OK:
+		_check(false, "创建临时目录")
+		_finish()
+		return
+	page = PageScript.new() as Control
+	if page == null:
+		_check(false, "页面脚本可实例化")
+		_finish()
+		return
+	page.set("ai_dir", TEMP_DIR)
+	get_root().add_child(page)
+	await process_frame
+
+	_test_new_bt_default()
+	_test_bt_roundtrip()
+	_test_bt_structured_controls()
+	_test_first_batch_lifestyle()
+	_test_second_batch_conditions()
+	_test_full_vocabulary()
+	_test_fsm_roundtrip()
+	_test_chinese_fields_and_path_editor()
+	_test_real_content()
+	await _test_split_layout()
+
+	_finish()
+
+
+func _test_new_bt_default() -> void:
+	print("-- 新建 BT 默认模型")
+	var state: Dictionary = page.debug_state()
+	_check(str(state.get("kind", "")) == "behavior_tree", "默认是行为树")
+	_check(int(state.get("nodes", 0)) == 1, "默认 1 个根节点")
+	_check(page.debug_node_ids().has("root"), "根节点 id = root")
+	_check(page.debug_validate().is_empty(), "默认模型校验通过")
+
+
+func _test_bt_roundtrip() -> void:
+	print("-- BT 加节点 / 连线 / 保存 / 读回")
+	page.call("_on_new_bt")
+	page.set("ai_dir", TEMP_DIR)
+	var cond_id: String = str(page.debug_add_node("condition"))
+	_check(cond_id == "condition_1", "新条件节点 id = condition_1")
+	var act_id: String = str(page.debug_add_node("action"))
+	_check(act_id == "action_1", "新动作节点 id = action_1")
+	_check(page.debug_connect("root", cond_id), "root -> condition 连线")
+	_check(page.debug_connect(cond_id, act_id), "condition -> action 连线")
+	_check(page.debug_edges().size() == 2, "内存里 2 条连线")
+	var errors: Array = page.debug_validate()
+	_check(errors.is_empty(), "校验通过（%s）" % " / ".join(errors))
+	var data: Dictionary = page.debug_export()
+	_check(str(data.get("type", "")) == "behavior_tree", "导出 type=behavior_tree")
+	var root: Dictionary = (data.get("tree", {}) as Dictionary).get("root", {})
+	_check(str(root.get("type", "")) == "sequence", "导出根是 sequence")
+	_check((root.get("children", []) as Array).size() == 1, "导出根有 1 个子节点")
+	page.call("_write_file", TEMP_BT)
+	_check(FileAccess.file_exists(TEMP_BT), "保存到临时目录")
+	var parser := JSON.new()
+	var parse_ok := parser.parse(FileAccess.get_file_as_string(TEMP_BT)) == OK
+	_check(parse_ok, "保存的 JSON 可解析")
+	var text := FileAccess.get_file_as_string(TEMP_BT)
+	_check(text.begins_with("{\n"), "输出以 { 换行开始")
+	_check(text.contains("\n  \"version\": 1"), "输出是 2 空格缩进")
+	var saved: Dictionary = parser.data if parser.data is Dictionary else {}
+	_check(str(saved.get("id", "")) == "smoke_bt", "保存 id 取文件名 smoke_bt")
+	page.call("_open_path", TEMP_BT)
+	var state: Dictionary = page.debug_state()
+	_check(int(state.get("nodes", 0)) == 3, "读回 3 个节点")
+	_check(int(state.get("edges", 0)) == 2, "读回 2 条连线")
+	_check(page.debug_validate().is_empty(), "读回后校验通过")
+
+
+## BT 结构化：条件节点「检查条件 + 数值」、动作节点「动作」下拉，存盘仍是英文值。
+func _test_bt_structured_controls() -> void:
+	print("-- BT 条件 / 动作结构化下拉")
+	page.call("_on_new_bt")
+	var cond_id: String = str(page.debug_add_node("condition"))
+	page.set("_selected_id", cond_id)
+	page.call("_load_node_into_sidebar", cond_id)
+	var when_picker := page.get("_when_picker") as OptionButton
+	_check(when_picker != null and when_picker.visible, "选中 BT 条件节点显示「检查条件」下拉")
+	var home_index: int = PageScript.CONDITION_CHECKS.find("home_near")
+	page.call("_on_when_changed", home_index)
+	var nodes: Dictionary = page.get("_nodes")
+	var cond_props: Dictionary = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("check", "")) == "home_near", "BT 条件存盘仍是 home_near")
+	_check(int(cond_props.get("value", -1)) == 1, "home_near 预填默认数值 1")
+	var act_id: String = str(page.debug_add_node("action"))
+	page.set("_selected_id", act_id)
+	page.call("_load_node_into_sidebar", act_id)
+	var bt_picker := page.get("_bt_action_picker") as OptionButton
+	_check(bt_picker != null and bt_picker.visible, "选中 BT 动作节点显示「动作」下拉")
+	var wander_index: int = PageScript.ACTION_KINDS.find("wander")
+	_check(wander_index >= 0, "BT 动作白名单包含 wander")
+	page.call("_on_bt_action_changed", wander_index)
+	nodes = page.get("_nodes")
+	var act_props: Dictionary = (nodes[act_id] as Dictionary).get("props", {})
+	_check(str(act_props.get("action", "")) == "wander", "BT 动作存盘仍是 wander")
+	_check(act_props.has("radius") and act_props.has("pause"), "wander 预填默认参数")
+	var summary := str(page.call("_node_summary", act_id, nodes[act_id]))
+	_check(summary.contains("闲逛"), "BT 动作摘要显示「闲逛」")
+	# 黑板动作：set 显示变量名/变量值，写进 props
+	var set_index: int = PageScript.ACTION_KINDS.find("set")
+	page.call("_on_bt_action_changed", set_index)
+	var bb_key := page.get("_bb_key_edit") as LineEdit
+	var bb_value := page.get("_bb_value_edit") as SpinBox
+	_check(bb_key != null and bb_key.visible, "set 动作显示「变量名」")
+	_check(bb_value != null and bb_value.visible, "set 动作显示「变量值」")
+	page.call("_on_bb_key_changed", "anger")
+	page.call("_on_bb_value_changed", 7.0)
+	nodes = page.get("_nodes")
+	act_props = (nodes[act_id] as Dictionary).get("props", {})
+	_check(str(act_props.get("key", "")) == "anger", "黑板变量名写进 props")
+	_check(int(act_props.get("value", 0)) == 7, "黑板变量值写进 props")
+	# 子树节点：引用图下拉能列出当前目录的图
+	var sub_id: String = str(page.debug_add_node("subtree"))
+	page.set("_selected_id", sub_id)
+	page.call("_load_node_into_sidebar", sub_id)
+	var graph_picker := page.get("_graph_picker") as OptionButton
+	_check(graph_picker != null and graph_picker.visible, "子树节点显示「引用图」下拉")
+	_check(graph_picker != null and graph_picker.item_count >= 2, "引用图下拉列出了现有图")
+	if graph_picker != null and graph_picker.item_count >= 2:
+		graph_picker.select(1)
+		page.call("_on_graph_changed", 1)
+		nodes = page.get("_nodes")
+		var picked_tree := str((nodes[sub_id] as Dictionary).get("props", {}).get("tree", ""))
+		_check(not picked_tree.is_empty(), "选中引用图后存进子树节点（%s）" % picked_tree)
+
+
+## 第一批生活动作/条件（AI节点总表 §二）：
+##   - goto/follow 进 BT 动作白名单与 FSM 状态动作下拉，中文标签 + 规范参数写进 props；
+##   - point_near/is_day/is_night/hour_gt/hour_lt 进条件词表，中文标签 + 默认数值口径；
+##   - is_day/is_night 不带数值，条件数值框自动置灰。
+func _test_first_batch_lifestyle() -> void:
+	print("-- 第一批生活动作 / 条件")
+	# BT 动作下拉：goto/follow 在白名单里，规范参数写入 props
+	page.call("_on_new_bt")
+	var act_id: String = str(page.debug_add_node("action"))
+	page.set("_selected_id", act_id)
+	page.call("_load_node_into_sidebar", act_id)
+	var bt_picker := page.get("_bt_action_picker") as OptionButton
+	var goto_index: int = PageScript.ACTION_KINDS.find("goto")
+	var follow_index: int = PageScript.ACTION_KINDS.find("follow")
+	_check(goto_index >= 0 and follow_index >= 0, "BT 动作白名单包含 goto/follow")
+	if goto_index >= 0 and bt_picker != null:
+		_check(bt_picker.get_item_text(goto_index) == "走到指定点", "BT 动作 goto 显示「走到指定点」")
+	page.call("_on_bt_action_changed", goto_index)
+	var nodes: Dictionary = page.get("_nodes")
+	var act_props: Dictionary = (nodes[act_id] as Dictionary).get("props", {})
+	_check(str(act_props.get("action", "")) == "goto", "BT 动作存盘 goto")
+	_check(int(act_props.get("x", -1)) == 0 and int(act_props.get("y", -1)) == 0
+			and int(act_props.get("arrive", -1)) == 1 and int(act_props.get("speed", -1)) == 110,
+			"goto 规范参数写入 props（x/y=0 arrive=1 speed=110）")
+	page.call("_on_bt_action_changed", follow_index)
+	nodes = page.get("_nodes")
+	act_props = (nodes[act_id] as Dictionary).get("props", {})
+	_check(str(act_props.get("action", "")) == "follow", "BT 动作存盘 follow")
+	_check(str(act_props.get("target", "")) == "actor"
+			and float(act_props.get("stop", 0.0)) == 2.0
+			and float(act_props.get("repath", 0.0)) == 0.5
+			and int(act_props.get("speed", -1)) == 130,
+			"follow 规范参数写入 props（target=actor stop=2.0 repath=0.5 speed=130）")
+	var follow_summary := str(page.call("_node_summary", act_id, nodes[act_id]))
+	_check(follow_summary.contains("跟随"), "follow 摘要显示「跟随」")
+	# 条件下拉：point_near/is_day 等在词表里，中文标签 + 默认数值口径
+	var when_picker := page.get("_when_picker") as OptionButton
+	var when_value := page.get("_when_value_edit") as SpinBox
+	var point_index: int = PageScript.CONDITION_CHECKS.find("point_near")
+	var day_index: int = PageScript.CONDITION_CHECKS.find("is_day")
+	var night_index: int = PageScript.CONDITION_CHECKS.find("is_night")
+	var hour_gt_index: int = PageScript.CONDITION_CHECKS.find("hour_gt")
+	var hour_lt_index: int = PageScript.CONDITION_CHECKS.find("hour_lt")
+	_check(point_index >= 0 and day_index >= 0 and night_index >= 0
+			and hour_gt_index >= 0 and hour_lt_index >= 0,
+			"条件词表包含 point_near/is_day/is_night/hour_gt/hour_lt")
+	if point_index >= 0 and when_picker != null:
+		_check(when_picker.get_item_text(point_index) == "靠近点位", "point_near 显示「靠近点位」")
+	if day_index >= 0 and when_picker != null:
+		_check(when_picker.get_item_text(day_index) == "白天", "is_day 显示「白天」")
+	var cond_id: String = str(page.debug_add_node("condition"))
+	page.set("_selected_id", cond_id)
+	page.call("_load_node_into_sidebar", cond_id)
+	page.call("_on_when_changed", point_index)
+	nodes = page.get("_nodes")
+	var cond_props: Dictionary = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("check", "")) == "point_near", "BT 条件存盘仍是 point_near")
+	_check(int(cond_props.get("value", -1)) == 1, "point_near 预填默认数值 1")
+	page.call("_on_when_changed", hour_gt_index)
+	nodes = page.get("_nodes")
+	cond_props = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(int(cond_props.get("value", -1)) == 12, "hour_gt 预填默认数值 12")
+	page.call("_on_when_changed", hour_lt_index)
+	nodes = page.get("_nodes")
+	cond_props = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(int(cond_props.get("value", -1)) == 18, "hour_lt 预填默认数值 18")
+	page.call("_on_when_changed", day_index)
+	_check(when_value != null and not when_value.editable, "is_day 不带数值，条件数值框置灰")
+	# FSM 状态动作下拉：goto/follow 也在
+	page.call("_on_new_fsm")
+	var state_id: String = str(page.debug_add_node("state"))
+	page.set("_selected_id", state_id)
+	page.call("_load_node_into_sidebar", state_id)
+	var state_picker := page.get("_state_action_picker") as OptionButton
+	var fsm_goto_index: int = PageScript.STATE_ACTION_KINDS.find("goto")
+	var fsm_follow_index: int = PageScript.STATE_ACTION_KINDS.find("follow")
+	_check(fsm_goto_index >= 0 and fsm_follow_index >= 0, "状态动作下拉包含 goto/follow")
+	if fsm_goto_index >= 0 and state_picker != null:
+		_check(state_picker.get_item_text(fsm_goto_index) == "走到指定点", "状态动作 goto 显示「走到指定点」")
+	if fsm_follow_index >= 0 and state_picker != null:
+		_check(state_picker.get_item_text(fsm_follow_index) == "跟随", "状态动作 follow 显示「跟随」")
+	page.call("_on_state_action_changed", fsm_goto_index)
+	nodes = page.get("_nodes")
+	var state_actions: Array = (nodes[state_id] as Dictionary).get("props", {}).get("actions", [])
+	_check(not state_actions.is_empty()
+			and str((state_actions[0] as Dictionary).get("action", "")) == "goto",
+			"状态动作选 goto 存盘仍是 goto")
+	_check(not state_actions.is_empty()
+			and int((state_actions[0] as Dictionary).get("speed", -1)) == 110
+			and int((state_actions[0] as Dictionary).get("arrive", -1)) == 1,
+			"状态动作 goto 规范参数写入 props")
+	page.call("_on_state_action_changed", fsm_follow_index)
+	nodes = page.get("_nodes")
+	state_actions = (nodes[state_id] as Dictionary).get("props", {}).get("actions", [])
+	_check(not state_actions.is_empty()
+			and str((state_actions[0] as Dictionary).get("action", "")) == "follow",
+			"状态动作选 follow 存盘仍是 follow")
+	_check(not state_actions.is_empty()
+			and str((state_actions[0] as Dictionary).get("target", "")) == "actor"
+			and float((state_actions[0] as Dictionary).get("stop", 0.0)) == 2.0,
+			"状态动作 follow 规范参数写入 props")
+
+
+## 第二批条件（AI节点总表 §二对话 + §三战斗条件，面板先行）：
+##   - dialogue_active/mp_below/status_count_gt/enemy_type_boss 进条件词表，中文标签；
+##   - mp_below 预填 30、status_count_gt 预填 0；
+##   - dialogue_active/enemy_type_boss 不带数值，条件数值框自动置灰。
+func _test_second_batch_conditions() -> void:
+	print("-- 第二批条件")
+	page.call("_on_new_bt")
+	var when_picker := page.get("_when_picker") as OptionButton
+	var when_value := page.get("_when_value_edit") as SpinBox
+	var dialogue_index: int = PageScript.CONDITION_CHECKS.find("dialogue_active")
+	var mp_index: int = PageScript.CONDITION_CHECKS.find("mp_below")
+	var status_index: int = PageScript.CONDITION_CHECKS.find("status_count_gt")
+	var boss_index: int = PageScript.CONDITION_CHECKS.find("enemy_type_boss")
+	_check(dialogue_index >= 0 and mp_index >= 0 and status_index >= 0 and boss_index >= 0,
+			"条件词表包含 dialogue_active/mp_below/status_count_gt/enemy_type_boss")
+	if when_picker != null:
+		_check(when_picker.get_item_text(dialogue_index) == "对话中", "dialogue_active 显示「对话中」")
+		_check(when_picker.get_item_text(mp_index) == "蓝量低于", "mp_below 显示「蓝量低于」")
+		_check(when_picker.get_item_text(status_index) == "状态数大于", "status_count_gt 显示「状态数大于」")
+		_check(when_picker.get_item_text(boss_index) == "敌方有首领", "enemy_type_boss 显示「敌方有首领」")
+	var cond_id: String = str(page.debug_add_node("condition"))
+	page.set("_selected_id", cond_id)
+	page.call("_load_node_into_sidebar", cond_id)
+	page.call("_on_when_changed", mp_index)
+	var nodes: Dictionary = page.get("_nodes")
+	var cond_props: Dictionary = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("check", "")) == "mp_below", "BT 条件存盘仍是 mp_below")
+	_check(int(cond_props.get("value", -1)) == 30, "mp_below 预填默认数值 30")
+	_check(when_value != null and when_value.editable, "mp_below 数值框可编辑")
+	page.call("_on_when_changed", status_index)
+	nodes = page.get("_nodes")
+	cond_props = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("check", "")) == "status_count_gt", "BT 条件存盘仍是 status_count_gt")
+	_check(int(cond_props.get("value", -1)) == 0, "status_count_gt 预填默认数值 0")
+	page.call("_on_when_changed", dialogue_index)
+	_check(when_value != null and not when_value.editable, "dialogue_active 不带数值，条件数值框置灰")
+	page.call("_on_when_changed", boss_index)
+	nodes = page.get("_nodes")
+	cond_props = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("check", "")) == "enemy_type_boss", "BT 条件存盘仍是 enemy_type_boss")
+	_check(when_value != null and not when_value.editable, "enemy_type_boss 不带数值，条件数值框置灰")
+
+
+func _test_full_vocabulary() -> void:
+	print("-- 全量词表 / 结构节点")
+	for kind in ["patrol_route", "guard_point", "face", "sit", "sleep", "work", "eat",
+			"use_object", "talk", "defend", "retreat", "use_item",
+			"provoke", "soothe", "vandalize", "hide"]:
+		_check(PageScript.ACTION_KINDS.has(kind), "动作词表包含 " + kind)
+	_check(str(PageScript.KIND_LABELS.get("patrol_route", "")) == "多点巡逻",
+		"patrol_route 标签「多点巡逻」")
+	_check(str(PageScript.KIND_LABELS.get("provoke", "")) == "挑衅", "provoke 标签「挑衅」")
+	_check(str(PageScript.KIND_LABELS.get("hide", "")) == "躲藏", "hide 标签「躲藏」")
+	for check in ["random_chance", "has_status", "target_has_status", "skill_ready",
+			"enemy_type_ranged", "enemy_type_healer", "gold_gt", "has_item", "quest_state",
+			"npc_near", "npc_angry_near", "prop_near"]:
+		_check(PageScript.CONDITION_CHECKS.has(check), "条件词表包含 " + check)
+	_check(str(PageScript.CHECK_LABELS.get("npc_angry_near", "")) == "附近有发怒的 NPC",
+		"npc_angry_near 标签「附近有发怒的 NPC」")
+	var when_picker := page.get("_when_picker") as OptionButton
+	var random_index: int = PageScript.CONDITION_CHECKS.find("random_chance")
+	_check(when_picker != null and when_picker.get_item_text(random_index) == "随机概率",
+		"random_chance 显示「随机概率」")
+	var item_index: int = PageScript.CONDITION_CHECKS.find("has_item")
+	_check(when_picker != null and when_picker.get_item_text(item_index) == "持有物品",
+		"has_item 显示「持有物品」")
+	for node_type in ["parallel", "random_selector", "cooldown", "force_success", "force_fail"]:
+		_check(PageScript.BT_TYPES.has(node_type), "结构类型包含 " + node_type)
+	page.call("_on_new_bt")
+	var cond_id: String = str(page.debug_add_node("condition"))
+	page.set("_selected_id", cond_id)
+	page.call("_load_node_into_sidebar", cond_id)
+	page.call("_on_when_changed", PageScript.CONDITION_CHECKS.find("has_status"))
+	var id_edit := page.get("_id_edit") as LineEdit
+	_check(id_edit != null and id_edit.visible, "has_status 显示参数名输入框")
+	page.call("_on_id_changed", "poison")
+	var nodes: Dictionary = page.get("_nodes")
+	var cond_props: Dictionary = (nodes[cond_id] as Dictionary).get("props", {})
+	_check(str(cond_props.get("key", "")) == "poison", "has_status 的 ID 写进 key")
+	var action_id: String = str(page.debug_add_node("action"))
+	page.set("_selected_id", action_id)
+	page.call("_load_node_into_sidebar", action_id)
+	page.call("_on_bt_action_changed", PageScript.ACTION_KINDS.find("use_item"))
+	nodes = page.get("_nodes")
+	var action_props: Dictionary = (nodes[action_id] as Dictionary).get("props", {})
+	_check(str(action_props.get("action", "")) == "use_item", "动作下拉可选 use_item")
+	_check(id_edit != null and id_edit.visible, "use_item 显示参数名输入框")
+	page.call("_on_id_changed", "potion")
+	nodes = page.get("_nodes")
+	action_props = (nodes[action_id] as Dictionary).get("props", {})
+	_check(str(action_props.get("item", "")) == "potion", "use_item 的 ID 写进 item")
+	for node_type in ["parallel", "random_selector", "cooldown", "force_success", "force_fail"]:
+		var new_id: String = str(page.debug_add_node(node_type))
+		_check(not new_id.is_empty(), "可添加结构节点 " + node_type)
+		if node_type == "cooldown":
+			nodes = page.get("_nodes")
+			var cd_props: Dictionary = (nodes[new_id] as Dictionary).get("props", {})
+			_check(cd_props.has("key") and cd_props.has("seconds"),
+				"cooldown 默认带 key/seconds")
+
+
+func _test_fsm_roundtrip() -> void:
+	print("-- FSM 加状态 / 过渡 / 保存 / 读回")
+	page.call("_on_new_fsm")
+	page.set("ai_dir", TEMP_DIR)
+	_check(str(page.debug_state().get("kind", "")) == "fsm", "新建后是状态机")
+	var state_id: String = str(page.debug_add_node("state"))
+	_check(state_id == "state_1", "新状态 id = state_1")
+	var trans_id: String = str(page.debug_add_node("transition"))
+	_check(trans_id == "transition_1", "新过渡 id = transition_1")
+	_check(page.debug_connect("idle", trans_id), "idle -> transition 连线")
+	_check(page.debug_connect(trans_id, state_id), "transition -> state 连线")
+	var errors: Array = page.debug_validate()
+	_check(errors.is_empty(), "校验通过（%s）" % " / ".join(errors))
+	var data: Dictionary = page.debug_export()
+	_check(str(data.get("type", "")) == "fsm", "导出 type=fsm")
+	var fsm: Dictionary = data.get("fsm", {})
+	_check(str(fsm.get("initial", "")) == "idle", "初始状态 idle")
+	_check((fsm.get("states", []) as Array).size() == 2, "导出 2 个状态")
+	var transitions: Array = fsm.get("transitions", [])
+	_check(transitions.size() == 1, "导出 1 条过渡")
+	if transitions.size() == 1:
+		var transition: Dictionary = transitions[0]
+		_check(str(transition.get("from", "")) == "idle", "过渡来源 idle")
+		_check(str(transition.get("to", "")) == "state_1", "过渡目标 state_1")
+		_check(str((transition.get("when", {}) as Dictionary).get("check", "")) == "always", "过渡条件默认 always")
+	page.call("_write_file", TEMP_FSM)
+	_check(FileAccess.file_exists(TEMP_FSM), "FSM 保存到临时目录")
+	page.call("_open_path", TEMP_FSM)
+	var state: Dictionary = page.debug_state()
+	_check(str(state.get("kind", "")) == "fsm", "读回是状态机")
+	_check(int(state.get("nodes", 0)) == 3, "读回 3 个节点")
+	_check(int(state.get("edges", 0)) == 2, "读回 2 条连线")
+	_check(str(state.get("initial", "")) == "idle", "读回初始状态 idle")
+	_check(page.debug_validate().is_empty(), "读回后校验通过")
+
+
+## 中文化下拉 + 轨迹编辑面板自动打开：
+##   - 下拉显示中文，存盘仍是英文值（运行时口径）；
+##   - 图上摘要用中文；
+##   - 节点变成 Path 后轨迹编辑窗口自动弹出，选中切走自动收起，路线写回不丢。
+func _test_chinese_fields_and_path_editor() -> void:
+	print("-- 中文字段 / 轨迹编辑面板自动打开")
+	page.call("_on_new_fsm")
+	page.set("ai_dir", TEMP_DIR)
+	var state_picker := page.get("_state_action_picker") as OptionButton
+	var when_picker := page.get("_when_picker") as OptionButton
+	var kinds: Array = PageScript.STATE_ACTION_KINDS
+	var checks: Array = PageScript.CONDITION_CHECKS
+	_check(state_picker != null and state_picker.item_count == kinds.size(), "状态动作下拉项数一致")
+	_check(when_picker != null and when_picker.item_count == checks.size(), "过渡条件下拉项数一致")
+	var land_index: int = kinds.find("land")
+	var near_index: int = checks.find("enemy_near")
+	_check(land_index >= 0 and state_picker.get_item_text(land_index) == "降落", "land 下拉显示「降落」")
+	_check(near_index >= 0 and when_picker.get_item_text(near_index) == "靠近敌人", "enemy_near 下拉显示「靠近敌人」")
+	# 过渡节点：摘要中文，条件换 enemy_near 后存盘仍是英文值并预填默认数值
+	var trans_id: String = str(page.debug_add_node("transition"))
+	var nodes: Dictionary = page.get("_nodes")
+	var trans_summary := str(page.call("_node_summary", trans_id, nodes[trans_id]))
+	_check(trans_summary.contains("总是"), "过渡摘要默认显示「总是」")
+	page.call("_on_when_changed", near_index)
+	nodes = page.get("_nodes")
+	trans_summary = str(page.call("_node_summary", trans_id, nodes[trans_id]))
+	_check(trans_summary.contains("靠近敌人"), "过渡摘要显示「靠近敌人」")
+	var trans_when: Dictionary = (nodes[trans_id] as Dictionary).get("props", {}).get("when", {})
+	_check(str(trans_when.get("check", "")) == "enemy_near", "存盘仍是 enemy_near")
+	_check(int(trans_when.get("value", -1)) == 14, "enemy_near 预填默认数值 14")
+	# State 节点：状态动作选「降落」，存盘 land；再切成 Path，轨迹编辑窗口自动打开
+	var state_id: String = str(page.debug_add_node("state"))
+	page.call("_on_state_action_changed", land_index)
+	nodes = page.get("_nodes")
+	var state_actions: Array = (nodes[state_id] as Dictionary).get("props", {}).get("actions", [])
+	_check(not state_actions.is_empty() and str((state_actions[0] as Dictionary).get("action", "")) == "land",
+			"选「降落」存盘仍是 land")
+	page.call("_on_node_type_changed", PageScript.FSM_TYPES.find("path"))
+	var path_window := page.get("_path_window") as Window
+	_check(path_window != null and path_window.visible, "切成 Path 节点后轨迹编辑窗口自动打开")
+	# 窗口写回一条路线 → 选中切走收起窗口 → 按钮重开，路线从节点属性读回
+	var route := {"anchor": "view", "smooth": 0.0, "points": [[0.0, 0.0], [3.0, 2.0]], "bends": [0.0]}
+	page.call("_on_path_preset_applied", {
+		"records": [{
+			"name": "记录 1", "view": [1920.0, 1080.0], "zoom": 0.5, "margin": 2.0,
+			"pick": "random", "routes": [route],
+		}],
+		"active": 0,
+	})
+	nodes = page.get("_nodes")
+	var path_actions: Array = (nodes[state_id] as Dictionary).get("props", {}).get("actions", [])
+	var path_routes: Array = []
+	if not path_actions.is_empty():
+		path_routes = (path_actions[0] as Dictionary).get("routes", [])
+	_check(path_routes.size() == 1, "窗口路线写回节点属性")
+	page.set("_selected_id", trans_id)
+	page.call("_load_node_into_sidebar", trans_id)
+	_check(path_window != null and not path_window.visible, "选中切走后轨迹编辑窗口自动收起")
+	page.set("_selected_id", state_id)
+	page.call("_load_node_into_sidebar", state_id)
+	page.call("_on_open_path_preset")
+	_check(path_window != null and path_window.visible, "侧栏按钮可重新打开轨迹编辑面板")
+	var window_routes: Array = path_window.get("_routes") if path_window != null else []
+	_check(window_routes.size() == 1, "重开窗口读回已画路线（%d 条）" % window_routes.size())
+	# BT 动作节点摘要也用中文
+	page.call("_on_new_bt")
+	var act_id: String = str(page.debug_add_node("action"))
+	nodes = page.get("_nodes")
+	var act_summary := str(page.call("_node_summary", act_id, nodes[act_id]))
+	_check(act_summary.begins_with("动作：施法"), "BT 动作摘要显示「施法」")
+
+
+func _test_real_content() -> void:
+	print("-- 现有 content/ai 只读打开")
+	page.set("ai_dir", REAL_DIR)
+	for tree_id in REAL_FILES:
+		var path := REAL_DIR + "/" + str(tree_id) + ".json"
+		if not FileAccess.file_exists(path):
+			_check(false, "文件存在 " + path)
+			continue
+		page.call("_open_path", path)
+		var errors: Array = page.debug_validate()
+		_check(errors.is_empty(), "%s 校验通过（%s）" % [str(tree_id), " / ".join(errors)])
+		_check(not page.debug_node_ids().is_empty(), "%s 读出了节点" % str(tree_id))
+		_check(page.debug_issues().is_empty(), "%s 导入无问题" % str(tree_id))
+		if str(tree_id) == "monster_guard":
+			# 地面怪词表：图上摘要直接写中文动作，不显示数字条数。
+			var nodes: Dictionary = page.get("_nodes")
+			var summary := str(page.call("_node_summary", "patrol", nodes.get("patrol", {})))
+			_check(summary.contains("闲逛"), "monster_guard 状态摘要显示「闲逛」")
+			var chase_summary := str(page.call("_node_summary", "chase", nodes.get("chase", {})))
+			_check(chase_summary.contains("追踪"), "monster_guard 状态摘要显示「追踪」")
+
+
+func _test_split_layout() -> void:
+	print("-- 画布 / 属性栏可自由分配宽度")
+	page.size = Vector2(760, 540)
+	await process_frame
+	var split := page.get("_split") as HSplitContainer
+	var graph := page.get("_graph") as Control
+	if split == null or graph == null or split.get_child_count() < 2:
+		_check(false, "分割容器与两侧子节点都存在")
+		return
+	var side := split.get_child(1) as Control
+	var start_graph := graph.size.x
+	_check(start_graph > side.size.x, "默认画布宽于属性栏（%.0f / %.0f）" % [start_graph, side.size.x])
+	split.split_offset += 200
+	await process_frame
+	_check(graph.size.x > start_graph, "分割线可往右拖（%.0f）" % graph.size.x)
+	split.split_offset -= 400
+	await process_frame
+	_check(graph.size.x < start_graph, "分割线可往左拖（%.0f）" % graph.size.x)
+
+
+func _remove_dir(path: String) -> void:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return
+	for child in dir.get_directories():
+		_remove_dir(path.path_join(child))
+	for file_name in dir.get_files():
+		DirAccess.remove_absolute(path.path_join(file_name))
+	DirAccess.remove_absolute(path)
+
+
+func _finish() -> void:
+	_remove_dir(TEMP_DIR)
+	print("")
+	var total := _pass_count + _fail_count
+	if _fail_count == 0:
+		print("RESULT: ALL PASS (%d/%d)" % [_pass_count, total])
+		quit(0)
+	else:
+		print("RESULT: FAIL (%d failed / %d checks)" % [_fail_count, total])
+		quit(1)
+
+
+func _check(condition: bool, label: String) -> void:
+	if condition:
+		_pass_count += 1
+		print("  PASS  " + label)
+	else:
+		_fail_count += 1
+		print("  FAIL  " + label)

@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "monster",
+  "id": "monster_guard_bt",
+  "name": "地面守卫（行为树版）",
+  "desc": "与 monster_guard 同一套行为，改用纯行为树表达。结构两层：①「阶段推进」选择器按原图过渡顺序逐条判断，命中就写黑板 guard.mode（写完即成功，本拍不再判别的过渡）；②「阶段体」按新的 guard.mode 产出这一拍的动作。对外状态名仍是 guard/patrol/chase/engage/return，执行器、对白与 state_time 计时口径不变；树里没有任何状态机语义。",
+  "blackboard": {
+    "vars": [
+      {
+        "key": "guard.mode",
+        "name": "守卫阶段",
+        "type": "string",
+        "default": "guard"
+      }
+    ]
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "地面怪的警觉环：待机 2 秒没事就出去闲逛；主角进 6 格开始追，贴到 2 格开战；追丢到 8 格外就回家，回到家门口 1 格内继续闲逛。"
+      },
+      "children": [
+        {
+          "id": "advance_then_body",
+          "type": "sequence",
+          "props": {
+            "note": "先跑一次阶段推进（可能改阶段），再按最新阶段产出这一拍的动作。"
+          },
+          "children": [
+            {
+              "id": "advance",
+              "type": "force_success",
+              "props": {
+                "note": "警觉切换规则：从「待机/闲逛」到「追踪」到「交战」再「回家」，按顺序判断，命中一条就换。"
+              },
+              "children": [
+                {
+                  "id": "transitions",
+                  "type": "selector",
+                  "props": {
+                    "note": "这 8 条就是全部警觉规则（待机/闲逛→追踪→交战→回家）。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_chase_engage",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「追踪」时：如果主角在 2 格内 → 切到「交战」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_ce_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "门：阶段必须是「追踪」"
+                          }
+                        },
+                        {
+                          "id": "tr_ce_near",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_near",
+                            "value": 2,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_ce_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "engage",
+                            "note": "切到「交战」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_engage_chase",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「交战」时：如果主角超过 2 格 → 切到「追踪」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_ec_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "engage",
+                            "note": "门：阶段必须是「交战」"
+                          }
+                        },
+                        {
+                          "id": "tr_ec_far",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_far",
+                            "value": 2,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_ec_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "切到「追踪」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_chase_return",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「追踪」时：如果主角超过 8 格 → 切到「回家」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_cr_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "门：阶段必须是「追踪」"
+                          }
+                        },
+                        {
+                          "id": "tr_cr_far",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_far",
+                            "value": 8,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_cr_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "return",
+                            "note": "切到「回家」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_guard_chase",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「待机」时：如果主角在 6 格内 → 切到「追踪」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_gc_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "guard",
+                            "note": "门：阶段必须是「待机」"
+                          }
+                        },
+                        {
+                          "id": "tr_gc_near",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_near",
+                            "value": 6,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_gc_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "切到「追踪」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_patrol_chase",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「闲逛」时：如果主角在 6 格内 → 切到「追踪」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_pc_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "patrol",
+                            "note": "门：阶段必须是「闲逛」"
+                          }
+                        },
+                        {
+                          "id": "tr_pc_near",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_near",
+                            "value": 6,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_pc_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "切到「追踪」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_return_chase",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「回家」时：如果主角在 6 格内 → 切到「追踪」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_rc_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "return",
+                            "note": "门：阶段必须是「回家」"
+                          }
+                        },
+                        {
+                          "id": "tr_rc_near",
+                          "type": "condition",
+                          "props": {
+                            "check": "actor_near",
+                            "value": 6,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_rc_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "chase",
+                            "note": "切到「追踪」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_guard_patrol",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「待机」时：如果已持续 2 秒 → 切到「闲逛」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_gp_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "guard",
+                            "note": "门：阶段必须是「待机」"
+                          }
+                        },
+                        {
+                          "id": "tr_gp_time",
+                          "type": "condition",
+                          "props": {
+                            "check": "state_time_gt",
+                            "value": 2,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_gp_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "patrol",
+                            "note": "切到「闲逛」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_return_patrol",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「回家」时：如果到家 1 格内 → 切到「闲逛」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_rp_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "guard.mode",
+                            "value": "return",
+                            "note": "门：阶段必须是「回家」"
+                          }
+                        },
+                        {
+                          "id": "tr_rp_home",
+                          "type": "condition",
+                          "props": {
+                            "check": "home_near",
+                            "value": 1,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_rp_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "guard.mode",
+                            "value": "patrol",
+                            "note": "切到「闲逛」"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bodies",
+              "type": "selector",
+              "props": {
+                "note": "按当前状态出招：待机=站住、闲逛=附近走、追踪=追主角、交战=贴上去、回家=走回去。"
+              },
+              "children": [
+                {
+                  "id": "body_guard",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「待机」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_guard_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "guard.mode",
+                        "value": "guard",
+                        "note": "门：阶段必须是「待机」"
+                      }
+                    },
+                    {
+                      "id": "body_guard_act",
+                      "type": "action",
+                      "props": {
+                        "action": "wait",
+                        "state_name": "guard",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_patrol",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「闲逛」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_patrol_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "guard.mode",
+                        "value": "patrol",
+                        "note": "门：阶段必须是「闲逛」"
+                      }
+                    },
+                    {
+                      "id": "body_patrol_act",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 3,
+                        "pause": [
+                          1.2,
+                          3.2
+                        ],
+                        "speed": 90,
+                        "state_name": "patrol",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_chase",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「追踪」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_chase_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "guard.mode",
+                        "value": "chase",
+                        "note": "门：阶段必须是「追踪」"
+                      }
+                    },
+                    {
+                      "id": "body_chase_act",
+                      "type": "action",
+                      "props": {
+                        "action": "chase",
+                        "speed": 130,
+                        "repath": 0.5,
+                        "stop": 1.6,
+                        "leash": 14,
+                        "state_name": "chase",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_engage",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「交战」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_engage_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "guard.mode",
+                        "value": "engage",
+                        "note": "门：阶段必须是「交战」"
+                      }
+                    },
+                    {
+                      "id": "body_engage_act",
+                      "type": "action",
+                      "props": {
+                        "action": "engage",
+                        "speed": 130,
+                        "state_name": "engage",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_return",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「回家」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_return_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "guard.mode",
+                        "value": "return",
+                        "note": "门：阶段必须是「回家」"
+                      }
+                    },
+                    {
+                      "id": "body_return_act",
+                      "type": "action",
+                      "props": {
+                        "action": "home",
+                        "speed": 110,
+                        "state_name": "return",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallback_unknown_mode",
+          "type": "sequence",
+          "props": {
+            "note": "阶段名不在表里（旧存档 / 手改黑板）：复位到待机，别让怪站死"
+          },
+          "children": [
+            {
+              "id": "fallback_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "guard.mode",
+                "value": "guard",
+                "note": "切到「待机」"
+              }
+            },
+            {
+              "id": "fallback_act",
+              "type": "action",
+              "props": {
+                "action": "wait",
+                "state_name": "guard",
+                "note": "原地站着不动（待机）。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layout_manual": false
+  }
+}

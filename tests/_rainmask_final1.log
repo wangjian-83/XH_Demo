@@ -1,0 +1,15 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 181149005
+  PASS 静止场景指纹稳定 (1340281987)
+  PASS 互换位置后指纹改变
+  PASS 换回原位后指纹复原
+  PASS 换贴图后指纹改变
+  PASS 隐藏一只后指纹改变
+  PASS 改尺寸后指纹改变
+  PASS 全部复原后指纹回到原值
+RESULT: 7 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

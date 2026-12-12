@@ -1,0 +1,91 @@
+shader_type canvas_item;
+render_mode blend_mul;
+
+// 云影：铺在地图上的世界空间一层，位置由脚本维护（脚本让新云从玩家屏幕右侧生出来）。
+// cloudN = (x, y, 横向半长, 浓度)，x/y 是地图像素坐标；半长为 0 表示空位。
+// 形状做中国云的轮廓：几个圆鼓的云头连成一团、两个卷涡、一条向左收细的云尾；不是圆块也不是细条。
+// 注意：这个渲染器里 canvas_item 的 uniform 数组传不进 GPU，所以八朵云用八个独立 vec4。
+uniform vec2 map_size = vec2(1.0);
+uniform vec4 cloud0 = vec4(0.0);
+uniform vec4 cloud1 = vec4(0.0);
+uniform vec4 cloud2 = vec4(0.0);
+uniform vec4 cloud3 = vec4(0.0);
+uniform vec4 cloud4 = vec4(0.0);
+uniform vec4 cloud5 = vec4(0.0);
+uniform vec4 cloud6 = vec4(0.0);
+uniform vec4 cloud7 = vec4(0.0);
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(127.1, 311.7));
+	p += dot(p, p + 34.23);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float blob(vec2 p, vec2 c, float r) {
+	return length(p - c) - r;
+}
+
+mat2 rot(float a) {
+	float c = cos(a);
+	float s = sin(a);
+	return mat2(vec2(c, -s), vec2(s, c));
+}
+
+// 组合式云：大小不一的云头叠成一团，旁边再带一小团断开的云絮。
+// 只出阴影轮廓，不画云尾、不画卷涡/纹路（云影本来就是无形的）。
+float cloud_mass(vec2 d) {
+	float s = blob(d, vec2(0.10, 0.02), 0.34);
+	s = min(s, blob(d, vec2(-0.30, -0.02), 0.26));
+	s = min(s, blob(d, vec2(0.46, 0.05), 0.24));
+	s = min(s, blob(d, vec2(-0.02, -0.22), 0.20));
+	s = min(s, blob(d, vec2(0.35, -0.20), 0.16));
+	s = min(s, blob(d, vec2(0.22, 0.24), 0.18));
+	s = min(s, blob(d, vec2(-0.30, 0.20), 0.15));
+	// 旁边一小团断开的云絮（自己也是几团小云），读起来是几朵拼在一起，不是一个圆块。
+	s = min(s, blob(d, vec2(-0.82, 0.12), 0.13));
+	s = min(s, blob(d, vec2(-0.94, 0.04), 0.08));
+	s = min(s, blob(d, vec2(-0.70, 0.04), 0.07));
+	return s;
+}
+
+float cloud_shade(vec2 world, vec4 cloud, float seed) {
+	if (cloud.z <= 0.0) {
+		return 0.0;
+	}
+	// z 是横向半长；纵向范围约 ±0.5，整朵是扁圆的一团中国云。
+	vec2 d = (world - cloud.xy) / cloud.z;
+	if (abs(d.x) > 1.10 || abs(d.y) > 0.56) {
+		return 0.0;
+	}
+	// 左右镜像 + 整体微微上挑，避免每朵一模一样。
+	d.x *= (mod(seed, 2.0) < 1.0) ? 1.0 : -1.0;
+	d = rot(-0.10) * d;
+	float s = cloud_mass(d);
+	s += (vnoise(d * 5.0 + seed * 3.0) - 0.5) * 0.03;
+	// 边缘放得很软：云影是虚的，不要硬边、不要描线。
+	return smoothstep(0.13, -0.09, s) * cloud.w;
+}
+
+void fragment() {
+	vec2 world = UV * map_size;
+	float shade = cloud_shade(world, cloud0, 0.0);
+	shade = max(shade, cloud_shade(world, cloud1, 7.0));
+	shade = max(shade, cloud_shade(world, cloud2, 14.0));
+	shade = max(shade, cloud_shade(world, cloud3, 21.0));
+	shade = max(shade, cloud_shade(world, cloud4, 28.0));
+	shade = max(shade, cloud_shade(world, cloud5, 35.0));
+	shade = max(shade, cloud_shade(world, cloud6, 42.0));
+	shade = max(shade, cloud_shade(world, cloud7, 49.0));
+	COLOR = vec4(vec3(1.0 - shade), 1.0);
+}

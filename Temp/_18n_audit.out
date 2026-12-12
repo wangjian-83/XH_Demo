@@ -1,0 +1,136 @@
+TOTAL 129
+  dot            46
+  dup-func       1
+  func           5
+  member         2
+  string         37
+  token          38
+ChestWiringProbe.gd:12 [string] CHEST_ROWS | CHEST_ROWS=%d
+ChestWiringProbe.gd:38 [string] TEMPLATE_MAP | TEMPLATE_MAP chests=%d
+ChestWiringProbe.gd:41 [string] TEMPLATE_CHEST |   TEMPLATE_CHEST name=%s chest_id=%s has_rewards=%s
+ChestWiringProbe.gd:41 [string] chest_id |   TEMPLATE_CHEST name=%s chest_id=%s has_rewards=%s
+ChestWiringProbe.gd:41 [string] has_rewards |   TEMPLATE_CHEST name=%s chest_id=%s has_rewards=%s
+ChestWiringProbe.gd:46 [string] DEFAULT_MAP | DEFAULT_MAP chests=%d
+ChestWiringProbe.gd:49 [string] DEFAULT_CHEST |   DEFAULT_CHEST name=%s chest_id=%s
+ChestWiringProbe.gd:49 [string] chest_id |   DEFAULT_CHEST name=%s chest_id=%s
+DigEditorProbe.gd:12 [func] _initialize | func _initialize() -> void:
+DigEditorProbe.gd:54 [token] path_join | 	var _target := _dir.path_join("digLevels.json")
+DigEditorProbe.gd:54 [dot] path_join | 	var _target := _dir.path_join("digLevels.json")
+DigEditorProbe.gd:90 [string] DIG_EDITOR_PROBE | DIG_EDITOR_PROBE checks=%d failed=%d
+DigGlowRefreshProbe.gd:73 [token] length_squared | 		var _distance := Vector2(_candidate - _hero).length_squared()
+DigGlowRefreshProbe.gd:73 [dot] length_squared | 		var _distance := Vector2(_candidate - _hero).length_squared()
+InnInteractDebugProbe.gd:64 [string] on_ground | DBG doorCell abs=%s walkable=%s on_ground=%s cell_world_y=%.1f art_bottom=%.1f line=%.1f
+InnInteractDebugProbe.gd:64 [string] cell_world_y | DBG doorCell abs=%s walkable=%s on_ground=%s cell_world_y=%.1f art_bottom=%.1f line=%.1f
+InnInteractDebugProbe.gd:64 [string] art_bottom | DBG doorCell abs=%s walkable=%s on_ground=%s cell_world_y=%.1f art_bottom=%.1f line=%.1f
+InnInteractDebugProbe.gd:73 [string] nearest_walkable | DBG nearest_walkable(from %s) = %s (rel %s)
+InnInteractDebugProbe.gd:78 [string] in_touch_range | DBG in_touch_range(%s) = %s  in_trigger_zone = %s
+InnInteractDebugProbe.gd:78 [string] in_trigger_zone | DBG in_touch_range(%s) = %s  in_trigger_zone = %s
+InnTunnelProbe.gd:22 [string] inn_tunnel | PROBE inn_tunnel boot
+InteractionProviderProbe.gd:30 [member] store_ref | 	var store_ref := FakeStore.new()
+InteractionProviderProbe.gd:31 [member] events_ref | 	var events_ref := FakeEvents.new()
+InteractionProviderProbe.gd:30 [token] store_ref | 	var store_ref := FakeStore.new()
+InteractionProviderProbe.gd:31 [token] events_ref | 	var events_ref := FakeEvents.new()
+InteractionProviderProbe.gd:37 [token] store_ref | 		return store_ref
+InteractionProviderProbe.gd:45 [token] events_ref | 		return events_ref
+InteractionProviderProbe.gd:104 [dot] MODE_QUEUED | 	_gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED)
+InteractionProviderProbe.gd:108 [dot] MODE_QUEUED | 	Check(_calls.size() == 2 and _gateway.Mode() == INTERACTION_GATEWAY.MODE_QUEUED, "poll 后解析一次")
+InteractionProviderProbe.gd:91 [string] GROUND_DUG | 挖掘广播 GROUND_DUG
+InteractionProviderProbe.gd:111 [string] request_id | 重复 request_id 不重复执行
+InteractionProviderProbe.gd:112 [string] interaction_provider | PROBE interaction_provider done pass=%d fail=%d
+LiftablesProbe.gd:89 [token] begins_with | 	return _variant.begins_with("tree_") or _variant in ["bushClump", "bushCluster", "shrubs"]
+LiftablesProbe.gd:89 [dot] begins_with | 	return _variant.begins_with("tree_") or _variant in ["bushClump", "bushCluster", "shrubs"]
+LiftablesProbe.gd:70 [string] runtime_fire | PROBE runtime_fire disasters=%d items=%d
+MountainDigProbe.gd:89 [string] grp_mountain | grp_mountain
+MountainDigProbe.gd:141 [string] near_mountain | PROBE hero=%s near_mountain(±%d)=%d
+MountainDigProbe.gd:150 [string] near_goods | PROBE hero=%s near_goods(±30)=%d
+PathTaskProbe.gd:39 [token] distance_to | 		Check(_pts[0].distance_to(_a) < 0.01, "cBetweenStartAtA",
+PathTaskProbe.gd:40 [token] distance_to | 			"起点偏离 A %.2f" % _pts[0].distance_to(_a))
+PathTaskProbe.gd:41 [token] distance_to | 		Check(_pts[_pts.size() - 1].distance_to(_b) < 0.01, "dBetweenEndAtB",
+PathTaskProbe.gd:42 [token] distance_to | 			"终点偏离 B %.2f" % _pts[_pts.size() - 1].distance_to(_b))
+PathTaskProbe.gd:61 [token] distance_to | 		Check(_task.points[0].distance_to(_start) < 0.01, "iLegStartsHere",
+PathTaskProbe.gd:62 [token] distance_to | 			"起点偏离 %.2f" % _task.points[0].distance_to(_start))
+PathTaskProbe.gd:76 [token] distance_to | 	Check(_smoothPts[0].distance_to(_raw[0]) < 0.01, "mSmoothKeepsStart",
+PathTaskProbe.gd:77 [token] distance_to | 		"起点被移动了 %.2f" % _smoothPts[0].distance_to(_raw[0]))
+PathTaskProbe.gd:78 [token] distance_to | 	Check(_smoothPts[_smoothPts.size() - 1].distance_to(_raw[2]) < 0.01,
+PathTaskProbe.gd:79 [token] distance_to | 		"nSmoothKeepsEnd", "终点被移动了 %.2f" % _smoothPts[_smoothPts.size() - 1].distance_to(_raw[2]))
+PathTaskProbe.gd:109 [token] distance_to | 		Check(_task.points[0].distance_to(_first) < 0.01, "uPresetStart",
+PathTaskProbe.gd:110 [token] distance_to | 			"起点偏离 %.2f" % _task.points[0].distance_to(_first))
+PathTaskProbe.gd:111 [token] distance_to | 		Check(_task.points[_task.points.size() - 1].distance_to(_last) < 0.01,
+PathTaskProbe.gd:112 [token] distance_to | 			"vPresetEnd", "终点偏离 %.2f" % _task.points[_task.points.size() - 1].distance_to(_last))
+PathTaskProbe.gd:131 [token] angle_to | 			_worst = maxf(_worst, rad_to_deg(absf(_prevDir.angle_to(_dir))))
+PathTaskProbe.gd:135 [token] distance_to | 	var _span: float = _pos.distance_to(Vector2(2200.0, 1000.0))
+PathTaskProbe.gd:162 [token] angle_to | 		_worst = maxf(_worst, rad_to_deg(absf(_a.angle_to(_b))))
+PathTaskProbe.gd:173 [token] distance_to | 		var _d := pts[_i].distance_to(pts[_i + 1])
+PathTaskProbe.gd:34 [dot] KIND_S_CURVE | 	var _ok: bool = _task.BuildBetween(SHAPES.KIND_S_CURVE, _a, _b, 300.0)
+PathTaskProbe.gd:39 [dot] distance_to | 		Check(_pts[0].distance_to(_a) < 0.01, "cBetweenStartAtA",
+PathTaskProbe.gd:40 [dot] distance_to | 			"起点偏离 A %.2f" % _pts[0].distance_to(_a))
+PathTaskProbe.gd:41 [dot] distance_to | 		Check(_pts[_pts.size() - 1].distance_to(_b) < 0.01, "dBetweenEndAtB",
+PathTaskProbe.gd:42 [dot] distance_to | 			"终点偏离 B %.2f" % _pts[_pts.size() - 1].distance_to(_b))
+PathTaskProbe.gd:57 [dot] CRUISE_KINDS | 	var _ok: bool = _task.BuildLeg(SHAPES.CRUISE_KINDS, _start, Vector2.RIGHT, 1200.0)
+PathTaskProbe.gd:61 [dot] distance_to | 		Check(_task.points[0].distance_to(_start) < 0.01, "iLegStartsHere",
+PathTaskProbe.gd:62 [dot] distance_to | 			"起点偏离 %.2f" % _task.points[0].distance_to(_start))
+PathTaskProbe.gd:63 [dot] SOURCE_RUNTIME | 	Check(_task.source == PATH_TASK.SOURCE_RUNTIME, "jLegSourceRuntime", str(_task.source))
+PathTaskProbe.gd:76 [dot] distance_to | 	Check(_smoothPts[0].distance_to(_raw[0]) < 0.01, "mSmoothKeepsStart",
+PathTaskProbe.gd:77 [dot] distance_to | 		"起点被移动了 %.2f" % _smoothPts[0].distance_to(_raw[0]))
+PathTaskProbe.gd:78 [dot] distance_to | 	Check(_smoothPts[_smoothPts.size() - 1].distance_to(_raw[2]) < 0.01,
+PathTaskProbe.gd:79 [dot] distance_to | 		"nSmoothKeepsEnd", "终点被移动了 %.2f" % _smoothPts[_smoothPts.size() - 1].distance_to(_raw[2]))
+PathTaskProbe.gd:100 [dot] SOURCE_PRESET | 	Check(str(_spec["source"]) == PATH_TASK.SOURCE_PRESET, "rSpecDetectsPreset",
+PathTaskProbe.gd:105 [dot] SOURCE_PRESET | 	Check(_task.source == PATH_TASK.SOURCE_PRESET, "tPresetSource", _task.source)
+PathTaskProbe.gd:109 [dot] distance_to | 		Check(_task.points[0].distance_to(_first) < 0.01, "uPresetStart",
+PathTaskProbe.gd:110 [dot] distance_to | 			"起点偏离 %.2f" % _task.points[0].distance_to(_first))
+PathTaskProbe.gd:111 [dot] distance_to | 		Check(_task.points[_task.points.size() - 1].distance_to(_last) < 0.01,
+PathTaskProbe.gd:112 [dot] distance_to | 			"vPresetEnd", "终点偏离 %.2f" % _task.points[_task.points.size() - 1].distance_to(_last))
+PathTaskProbe.gd:118 [dot] KIND_LONG_ARC | 	_task.BuildBetween(SHAPES.KIND_LONG_ARC,
+PathTaskProbe.gd:131 [dot] angle_to | 			_worst = maxf(_worst, rad_to_deg(absf(_prevDir.angle_to(_dir))))
+PathTaskProbe.gd:135 [dot] distance_to | 	var _span: float = _pos.distance_to(Vector2(2200.0, 1000.0))
+PathTaskProbe.gd:144 [dot] KIND_SWOOP | 	Check((_named["shape"] as Array) == [SHAPES.KIND_SWOOP], "zShapeByName",
+PathTaskProbe.gd:150 [dot] CRUISE_KINDS | 	Check((_junk["shape"] as Array).size() == SHAPES.CRUISE_KINDS.size(),
+PathTaskProbe.gd:162 [dot] angle_to | 		_worst = maxf(_worst, rad_to_deg(absf(_a.angle_to(_b))))
+PathTaskProbe.gd:173 [dot] distance_to | 		var _d := pts[_i].distance_to(pts[_i + 1])
+PathTaskProbe.gd:24 [string] first_fail | PROBE first_fail:
+PathTaskProbe.gd:35 [string] build_between | build_between returned false
+PathTaskProbe.gd:50 [string] f_between_within_maxBow | f_between_within_maxBow
+PathTaskProbe.gd:58 [string] build_leg | build_leg returned false
+PathTaskProbe.gd:104 [string] build_preset | build_preset returned false
+TeleportProbe.gd:86 [token] distance_to | 	var _posOk := _token is Control and (_token as Control).position.distance_to(_expected) < 1.0
+TeleportProbe.gd:86 [dot] distance_to | 	var _posOk := _token is Control and (_token as Control).position.distance_to(_expected) < 1.0
+TeleportProbe.gd:44 [string] en_comma | PROBE en_comma hero=%s
+TeleportProbe.gd:50 [string] teleport_shot | PROBE saved res://tests/_teleport_shot.png
+TeleportProbe.gd:55 [string] cn_comma | PROBE cn_comma hero=%s
+TeleportProbe.gd:87 [string] pos_ok | PROBE midmove hero=%s moving=%s pos_ok=%s
+InteractFootprintProbe.gd:41 [token] _object_footprint | 	var _auto: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:47 [token] _object_footprint | 	var _manual: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:54 [token] _object_footprint | 	var _pointOnly: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:60 [token] _object_footprint | 	var _none: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:66 [token] _object_footprint | 	var _treeAuto: Array = layer._object_footprint(_treeObj, _tree)
+InteractFootprintProbe.gd:71 [token] _object_footprint | 	var _treeManual: Array = layer._object_footprint(_treeObj, _tree)
+InteractFootprintProbe.gd:77 [token] _object_footprint | 	var _mineAuto: Array = layer._object_footprint(_mineObj, _mine)
+InteractFootprintProbe.gd:85 [token] _object_footprint | 	var _mineManual: Array = layer._object_footprint(_mineObj, _mine)
+InteractFootprintProbe.gd:41 [dot] _object_footprint | 	var _auto: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:47 [dot] _object_footprint | 	var _manual: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:54 [dot] _object_footprint | 	var _pointOnly: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:60 [dot] _object_footprint | 	var _none: Array = layer._object_footprint(_innObj, _inn)
+InteractFootprintProbe.gd:66 [dot] _object_footprint | 	var _treeAuto: Array = layer._object_footprint(_treeObj, _tree)
+InteractFootprintProbe.gd:71 [dot] _object_footprint | 	var _treeManual: Array = layer._object_footprint(_treeObj, _tree)
+InteractFootprintProbe.gd:77 [dot] _object_footprint | 	var _mineAuto: Array = layer._object_footprint(_mineObj, _mine)
+InteractFootprintProbe.gd:85 [dot] _object_footprint | 	var _mineManual: Array = layer._object_footprint(_mineObj, _mine)
+InteractFootprintProbe.gd:81 [string] mine_auto |   INFO mine_auto=[%s]
+InteractShapesProbe.gd:47 [token] ends_with | 	Check(SHAPES.DefaultArt("town").ends_with("townGold.webp"), "默认城堡图")
+InteractShapesProbe.gd:48 [token] ends_with | 	Check(SHAPES.DefaultArt("prop:treePine").ends_with("tree_pine.webp"), "默认树图")
+InteractShapesProbe.gd:83 [token] remove_at | 	_rows.remove_at(4)  # 删掉原 ID 5
+InteractShapesProbe.gd:47 [dot] ends_with | 	Check(SHAPES.DefaultArt("town").ends_with("townGold.webp"), "默认城堡图")
+InteractShapesProbe.gd:48 [dot] ends_with | 	Check(SHAPES.DefaultArt("prop:treePine").ends_with("tree_pine.webp"), "默认树图")
+InteractShapesProbe.gd:83 [dot] remove_at | 	_rows.remove_at(4)  # 删掉原 ID 5
+InteractShapesProbe.gd:84 [dot] KIND_LIST | 	SCHEMA.RenumberIds({"kind": SCHEMA.KIND_LIST, "idKey": "id"}, _rows)
+InteractShapesProbe.gd:8 [string] interact_probe_buildings | user://interact_probe_buildings.json
+InteractShapesProbe.gd:9 [string] interact_probe_resources | user://interact_probe_resources.json
+InteractShapesProbe.gd:34 [string] tree_pine | 资源 tree -> prop:tree_pine
+InteractShapesProbe.gd:48 [string] tree_pine | tree_pine.webp
+TestDigGeneration.gd:12 [func] _initialize | func _initialize() -> void:
+TestDigGlow.gd:13 [func] _initialize | func _initialize() -> void:
+TestDigLedger.gd:13 [func] _initialize | func _initialize() -> void:
+TestDigTable.gd:15 [func] _initialize | func _initialize() -> void:
+TestDigTable.gd:26 [token] strip_edges | 				var _tag := str((_raw as Dictionary).get("tag", "")).strip_edges()
+TestDigTable.gd:26 [dot] strip_edges | 				var _tag := str((_raw as Dictionary).get("tag", "")).strip_edges()
+TestDigTable.gd:53 [dot] LEVEL_ERROR | 		if str(_finding.get("level", "")) == VALIDATOR.LEVEL_ERROR:
+InteractionProviderProbe.gd:39 [dup-func] Events | [39, 44]

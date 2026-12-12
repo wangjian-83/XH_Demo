@@ -1,0 +1,21 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 内核继承 RefCounted（脱离场景树）
+  PASS 能读到内核源码
+  PASS 内核不调用 get_tree()
+  PASS 内核不调用 get_node(
+  PASS 内核不引用 Kernel 全局
+  PASS AI 行为树不含未固定种子的随机选敌
+  PASS 同 seed 能跑完整场（14 步收敛）
+  PASS 同 seed 两次复跑逐字节一致（可复现）
+  PASS 不同 seed 结果不同（seed 真的驱动随机）
+  PASS 外部可逐步下指令驱动内核（服务端复算可行）
+DIGEST_A=d948f51d5a6ba86b
+DIGEST_B=689e47b1181adf68
+REPLAY_FAILED=0 REPLAY_PASSED=10
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

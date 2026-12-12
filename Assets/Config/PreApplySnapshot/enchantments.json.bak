@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "name": "烈焰附魔",
+    "icon": "fire",
+    "desc": "每次攻击后追加 12 点真实伤害（无技能等级）。",
+    "trigger": {
+      "type": "on_attack_true_damage",
+      "value": 12.0
+    },
+    "tag": "enchant_flame",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "霜寒附魔",
+    "icon": "crystal-ball",
+    "desc": "攻击有 25% 概率使目标迟缓。",
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.25,
+      "duration": 2.0
+    },
+    "tag": "enchant_frost",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "汲血附魔",
+    "icon": "heart-key",
+    "desc": "造成伤害后回复伤害的 8%。",
+    "trigger": {
+      "type": "on_damage_lifesteal",
+      "value": 0.08
+    },
+    "tag": "enchant_vampire",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "雷罚附魔",
+    "icon": "lightning-arc",
+    "desc": "每第三次攻击追加 25 点真实伤害。",
+    "trigger": {
+      "type": "on_third_attack_true_damage",
+      "value": 25.0
+    },
+    "tag": "enchant_thunder",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "附魔武器·敏捷",
+    "icon": "feather",
+    "desc": "测试附魔：攻击后追加 8 点真实伤害。",
+    "trigger": {
+      "type": "on_attack_true_damage",
+      "value": 8.0
+    },
+    "tag": "enchant_test_agility",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "附魔武器·吸血",
+    "icon": "heart-key",
+    "desc": "测试附魔：造成伤害后回复 10%。",
+    "trigger": {
+      "type": "on_damage_lifesteal",
+      "value": 0.1
+    },
+    "tag": "enchant_test_lifesteal",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "附魔武器·冰霜",
+    "icon": "crystal-ball",
+    "desc": "测试附魔：30% 概率迟缓 2 回合。",
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.3,
+      "duration": 2.0
+    },
+    "tag": "enchant_test_frost",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "附魔武器·雷霆",
+    "icon": "lightning-arc",
+    "desc": "测试附魔：每第三次攻击追加 30 点真实伤害。",
+    "trigger": {
+      "type": "on_third_attack_true_damage",
+      "value": 30.0
+    },
+    "tag": "enchant_test_thunder",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slots": [
+      "weapon"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "烈焰附魔·属性",
+    "type": "attribute",
+    "slots": [
+      "weapon"
+    ],
+    "icon": "fire",
+    "desc": "每次攻击后追加 12 点真实伤害（无技能等级）。（纯属性附魔）",
+    "mods": {
+      "atk": 4
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_flame_attribute"
+  },
+  {
+    "id": 10,
+    "name": "霜寒附魔·属性",
+    "type": "attribute",
+    "slots": [
+      "weapon"
+    ],
+    "icon": "crystal-ball",
+    "desc": "攻击有 25% 概率使目标迟缓。（纯属性附魔）",
+    "mods": {
+      "crit": 0.02
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_frost_attribute"
+  },
+  {
+    "id": 11,
+    "name": "汲血附魔·属性",
+    "type": "attribute",
+    "slots": [
+      "weapon"
+    ],
+    "icon": "heart-key",
+    "desc": "造成伤害后回复伤害的 8%。（纯属性附魔）",
+    "mods": {
+      "max_hp": 20
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_vampire_attribute"
+  },
+  {
+    "id": 12,
+    "name": "雷罚附魔·属性",
+    "type": "attribute",
+    "slots": [
+      "weapon"
+    ],
+    "icon": "lightning-arc",
+    "desc": "每第三次攻击追加 25 点真实伤害。（纯属性附魔）",
+    "mods": {
+      "atk": 3
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_thunder_attribute"
+  }
+]

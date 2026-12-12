@@ -1,0 +1,23 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+CHECK bootOk=true
+CHECK MODELOCAL=true
+CHECK flagKey=true
+CHECK grant10=true
+CHECK spend3=true
+CHECK balance7=true
+CHECK spendOverFalse=true
+CHECK balanceKept=true
+CHECK itemAdded=true
+CHECK itemUid=false
+CHECK itemRemove=false
+CHECK itemRemoveOverFalse=true
+CHECK remoteMode=true
+CHECK remoteSpendFalse=true
+CHECK remoteGrantStub=true
+CHECK changeSinkFired=true
+CHECK changeSinkCleared=true
+[DATA_AUTHORITY] RESULT pass=15 fail=2

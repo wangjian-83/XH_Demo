@@ -1,0 +1,16 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 世界视图提供冻结开关
+  PASS 玩家进战后世界逻辑冻结
+  PASS 地图与天气层停止处理
+  PASS 战斗界面所在根节点不冻结
+  PASS 战斗结束后世界恢复处理
+  PASS 无头战斗提供队伍锁
+  PASS 首支队伍可以锁住战斗
+  PASS 同一队伍不能同时开另一场无头战斗
+  PASS 守方队伍也不能重复开战
+  PASS 无关队伍可以并行
+  PASS 战斗结束后释放队伍锁
+RESULT: 11 passed, 0 failed

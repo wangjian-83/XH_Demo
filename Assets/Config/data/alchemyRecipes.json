@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "name": "四君子汤",
+    "door": "alchemy",
+    "desc": "人参、白术、茯苓、甘草。益气健脾。",
+    "output": {
+      "四君子汤": 1
+    },
+    "materials": {
+      "人参": 3,
+      "白术": 3,
+      "茯苓": 3,
+      "甘草": 2
+    },
+    "blueprint": "四君子汤·图纸",
+    "durationSeconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "name": "四物汤",
+    "door": "alchemy",
+    "desc": "熟地黄、当归、白芍、川芎。补血调血。",
+    "output": {
+      "四物汤": 1
+    },
+    "materials": {
+      "熟地黄": 4,
+      "当归": 3,
+      "白芍": 3,
+      "川芎": 2
+    },
+    "blueprint": "四物汤·图纸",
+    "durationSeconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "name": "六味地黄丸",
+    "door": "alchemy",
+    "desc": "熟地黄、山茱萸、山药、泽泻、牡丹皮、茯苓。三补三泻，滋阴补肾。",
+    "output": {
+      "六味地黄丸": 1
+    },
+    "materials": {
+      "熟地黄": 4,
+      "山茱萸": 2,
+      "山药": 2,
+      "泽泻": 2,
+      "牡丹皮": 2,
+      "茯苓": 2
+    },
+    "blueprint": "六味地黄丸·图纸",
+    "durationSeconds": 4.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "name": "桂枝汤",
+    "door": "alchemy",
+    "desc": "桂枝、白芍、生姜、大枣、甘草。解肌发表，调和营卫。",
+    "output": {
+      "桂枝汤": 1
+    },
+    "materials": {
+      "桂枝": 3,
+      "白芍": 3,
+      "生姜": 3,
+      "大枣": 2,
+      "甘草": 2
+    },
+    "blueprint": "桂枝汤·图纸",
+    "durationSeconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "name": "小柴胡汤",
+    "door": "alchemy",
+    "desc": "柴胡、黄芩、人参、半夏、甘草、生姜、大枣。和解少阳。",
+    "output": {
+      "小柴胡汤": 1
+    },
+    "materials": {
+      "柴胡": 4,
+      "黄芩": 2,
+      "人参": 2,
+      "半夏": 2,
+      "甘草": 1,
+      "生姜": 2,
+      "大枣": 2
+    },
+    "blueprint": "小柴胡汤·图纸",
+    "durationSeconds": 4.0,
+    "workbench": "none"
+  },
+  {
+    "id": 6,
+    "name": "初级治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "初级治疗药水": 1
+    },
+    "materials": {
+      "宁神花": 1,
+      "银叶草": 1,
+      "空瓶": 1
+    },
+    "blueprint": "初级治疗药水·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 7,
+    "name": "次级治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "次级治疗药水": 1
+    },
+    "materials": {
+      "初级治疗药水": 1,
+      "野刺草": 1
+    },
+    "blueprint": "次级治疗药水·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 8,
+    "name": "治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "治疗药水": 1
+    },
+    "materials": {
+      "野刺草": 2,
+      "魔皇草": 1
+    },
+    "blueprint": "治疗药水·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 9,
+    "name": "次级法力药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "次级法力药水": 1
+    },
+    "materials": {
+      "魔皇草": 1,
+      "荆棘藻": 1,
+      "空瓶": 1
+    },
+    "blueprint": "次级法力药水·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 10,
+    "name": "强效法力药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potionGreaterMana": 1
+    },
+    "materials": {
+      "魔皇草": 2,
+      "荆棘藻": 2
+    },
+    "blueprint": "bpAlchemyGreaterMana",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  }
+]

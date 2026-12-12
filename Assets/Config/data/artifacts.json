@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "聚灵珠",
+    "icon": "gem-pendant",
+    "desc": "每回合开始为全队提供护盾。",
+    "effect": {
+      "type": "roundStartShield",
+      "value": 0.12
+    },
+    "rarity": 3
+  },
+  {
+    "id": 2,
+    "name": "镇魂铃",
+    "icon": "medal",
+    "desc": "每回合开始对随机敌人造成真实伤害。",
+    "effect": {
+      "type": "roundStartDamage",
+      "value": 12
+    },
+    "rarity": 3
+  },
+  {
+    "id": 3,
+    "name": "天机盘",
+    "icon": "compass",
+    "desc": "全队技能伤害提高。",
+    "effect": {
+      "type": "skillDamage",
+      "value": 0.1
+    },
+    "rarity": 4
+  }
+]

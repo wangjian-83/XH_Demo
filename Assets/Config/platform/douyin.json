@@ -1,0 +1,12 @@
+{
+  "backend": "douyin",
+  "mockLogin": true,
+  "forceMockLogin": true,
+  "appId": "",
+  "rewardAdUnitId": "90001",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": false,
+  "adForceMock": false,
+  "cdnBaseUrl": ""
+}

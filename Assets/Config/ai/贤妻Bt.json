@@ -1,0 +1,445 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "贤妻Bt",
+  "name": "贤妻",
+  "desc": "四条状态线（平静 / 生气 / 躲藏 / 探头）：每条线 = 当前是不是我 + 要不要转走 + 不转就做自己的事。阈值与时长判断都在各自状态内部，顶层只有四种状态一眼可数。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "贤妻总控：先按 ID 回应，再按当前状态走四条状态线之一。每条线自己判断要不要转状态，不转就做本状态的事。"
+      },
+      "children": [
+        {
+          "id": "evGreet",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件支线：被招呼就回一句招呼（不期待回应）。"
+          },
+          "children": [
+            {
+              "id": "evGreetGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "greet",
+                "note": "收到招呼 ID。"
+              }
+            },
+            {
+              "id": "evGreetSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "stateName": "reply",
+                "note": "按 ID 说招呼，不期待回应。",
+                "line": "npc.greet"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evDefault",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件兜底：有事件但不认识这个 ID，说一句默认反应。"
+          },
+          "children": [
+            {
+              "id": "evDefaultGuard",
+              "type": "condition",
+              "props": {
+                "check": "exists",
+                "left": "bb",
+                "key": "event.id",
+                "note": "还有没处理的事件就成立（前面支线都没命中时才到这）。"
+              }
+            },
+            {
+              "id": "evDefaultSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "stateName": "reply",
+                "note": "未知事件 ID 的默认回应。",
+                "line": "npc.default"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lineCalm",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：平静"
+          },
+          "children": [
+            {
+              "id": "lineCalmFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "calm"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  }
+                ],
+                "note": "当前状态 = 平静（空 = 刚进图还没跑过）"
+              }
+            },
+            {
+              "id": "lineCalmBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "calmToAngry",
+                  "type": "sequence",
+                  "props": {
+                    "note": "平静中怒气 > 59 → 生气"
+                  },
+                  "children": [
+                    {
+                      "id": "calmAngryGt",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "bb",
+                        "key": "emotion.angry",
+                        "value": 59,
+                        "note": "怒气超过 59"
+                      }
+                    },
+                    {
+                      "id": "calmAngryAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "贤妻生气Bt",
+                        "stateName": "angry",
+                        "note": "切到生气"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "calmBodyAct",
+                  "type": "subtree",
+                  "props": {
+                    "tree": "贤妻平静Bt",
+                    "stateName": "calm",
+                    "note": "否则继续平静：对话站住、夜里回家、门口小逛"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineAngry",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：生气"
+          },
+          "children": [
+            {
+              "id": "lineAngryFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "angry",
+                "note": "当前状态 = 生气"
+              }
+            },
+            {
+              "id": "lineAngryBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "angryToHiding",
+                  "type": "sequence",
+                  "props": {
+                    "note": "生气中怒气 > 79 → 躲藏"
+                  },
+                  "children": [
+                    {
+                      "id": "angryHidingGt",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "bb",
+                        "key": "emotion.angry",
+                        "value": 79,
+                        "note": "怒气超过 79"
+                      }
+                    },
+                    {
+                      "id": "angryHidingAct",
+                      "type": "action",
+                      "props": {
+                        "action": "hide",
+                        "stateName": "hiding",
+                        "note": "切到躲藏"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "angryToCalm",
+                  "type": "sequence",
+                  "props": {
+                    "note": "生气中怒气 < 40 → 平静"
+                  },
+                  "children": [
+                    {
+                      "id": "angryCalmLt",
+                      "type": "condition",
+                      "props": {
+                        "check": "lt",
+                        "left": "bb",
+                        "key": "emotion.angry",
+                        "value": 40,
+                        "note": "怒气低于 40"
+                      }
+                    },
+                    {
+                      "id": "angryCalmAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "贤妻平静Bt",
+                        "stateName": "calm",
+                        "note": "切到平静"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "angryBodyAct",
+                  "type": "subtree",
+                  "props": {
+                    "tree": "贤妻生气Bt",
+                    "stateName": "angry",
+                    "note": "否则在门口踱步"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineHiding",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：躲藏"
+          },
+          "children": [
+            {
+              "id": "lineHidingFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "hiding",
+                "note": "当前状态 = 躲藏"
+              }
+            },
+            {
+              "id": "lineHidingBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "hidingToCalm",
+                  "type": "sequence",
+                  "props": {
+                    "note": "躲藏中怒气 < 40 → 平静"
+                  },
+                  "children": [
+                    {
+                      "id": "hidingCalmLt",
+                      "type": "condition",
+                      "props": {
+                        "check": "lt",
+                        "left": "bb",
+                        "key": "emotion.angry",
+                        "value": 40,
+                        "note": "怒气低于 40"
+                      }
+                    },
+                    {
+                      "id": "hidingCalmAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "贤妻平静Bt",
+                        "stateName": "calm",
+                        "note": "切到平静"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "hidingToPeek",
+                  "type": "sequence",
+                  "props": {
+                    "note": "躲藏满 30 秒 → 探头"
+                  },
+                  "children": [
+                    {
+                      "id": "hidingPeekTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 30,
+                        "note": "躲藏已满 30 秒"
+                      }
+                    },
+                    {
+                      "id": "hidingPeekAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wait",
+                        "stateName": "peek",
+                        "note": "切到探头"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "hidingBodyAct",
+                  "type": "action",
+                  "props": {
+                    "action": "hide",
+                    "stateName": "hiding",
+                    "note": "否则继续藏着"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linePeek",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：探头"
+          },
+          "children": [
+            {
+              "id": "linePeekFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "peek",
+                "note": "当前状态 = 探头"
+              }
+            },
+            {
+              "id": "linePeekBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "peekToCalm",
+                  "type": "sequence",
+                  "props": {
+                    "note": "探头中怒气 < 40 → 平静"
+                  },
+                  "children": [
+                    {
+                      "id": "peekCalmLt",
+                      "type": "condition",
+                      "props": {
+                        "check": "lt",
+                        "left": "bb",
+                        "key": "emotion.angry",
+                        "value": 40,
+                        "note": "怒气低于 40"
+                      }
+                    },
+                    {
+                      "id": "peekCalmAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "贤妻平静Bt",
+                        "stateName": "calm",
+                        "note": "切到平静"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "peekToAngry",
+                  "type": "sequence",
+                  "props": {
+                    "note": "探头满 3 秒 → 生气"
+                  },
+                  "children": [
+                    {
+                      "id": "peekAngryTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 3,
+                        "note": "探头已满 3 秒"
+                      }
+                    },
+                    {
+                      "id": "peekAngryAct",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "贤妻生气Bt",
+                        "stateName": "angry",
+                        "note": "切到生气"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "peekBodyAct",
+                  "type": "action",
+                  "props": {
+                    "action": "wait",
+                    "stateName": "peek",
+                    "note": "否则站着看一眼"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallbackCalmAct",
+          "type": "subtree",
+          "props": {
+            "tree": "贤妻平静Bt",
+            "stateName": "calm",
+            "note": "兜底：状态名不认识时按平静处理"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}

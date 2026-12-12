@@ -1,0 +1,62 @@
+class_name Topics
+extends RefCounted
+
+const BOOT_PROGRESS := &"boot.progress"
+const BOOT_FINISHED := &"boot.finished"
+const MODULE_READY := &"module.ready"
+const MODULE_FAILED := &"module.failed"
+
+const PLAYER_LOADED := &"player.loaded"
+const CURRENCY_CHANGED := &"player.currency_changed"
+const INVENTORY_CHANGED := &"player.inventory_changed"
+const PROFILE_CHANGED := &"player.profile_changed"
+const SAVE_WRITTEN := &"save.written"
+const GAME_SAVE_REQUEST := &"save.request"
+
+const UI_VIEW_OPENED := &"ui.view_opened"
+const UI_VIEW_CLOSED := &"ui.view_closed"
+const UI_TOAST := &"ui.toast"
+const UI_BACK := &"ui.back"
+
+const MERGE_COMPLETED := &"merge.completed"
+const ITEM_OBTAINED := &"item.obtained"
+const ITEM_SELECTED := &"item.selected"
+
+const BATTLE_REQUESTED := &"battle.requested"
+const BATTLE_STARTED := &"battle.started"
+const BATTLE_TURN := &"battle.turn"
+const BATTLE_LOG := &"battle.log"
+const BATTLE_FINISHED := &"battle.finished"
+
+const MAP_STARTED := &"map.started"
+const MAP_SCANNED := &"map.scanned"
+const MAP_MOVED := &"map.moved"
+const MAP_FINISHED := &"map.finished"
+const MAP_NODE_TRIGGERED := &"map.node_triggered"
+const MAP_OPEN_REQUESTED := &"map.open_requested"
+const CAMP_OPEN_REQUESTED := &"camp.open_requested"
+const ROOM_ENTER_REQUESTED := &"room.enter_requested"
+const ROOM_EXIT_REQUESTED := &"room.exit_requested"
+const CHARACTER_OPEN_REQUESTED := &"character.open_requested"
+const SETTINGS_OPEN_REQUESTED := &"settings.open_requested"
+## 设置面板里切了移动方式：payload 是 ConstDefine.MOVE_MODE_*。
+const MOVE_MODE_CHANGED := &"settings.move_mode_changed"
+
+const INTERACT_RANGE_ENTERED := &"interact.range_entered"
+const INTERACT_RANGE_EXITED := &"interact.range_exited"
+const RESOURCE_GATHERED := &"interact.resource_gathered"
+const GROUND_DUG := &"interact.ground_dug"
+const INTERACTION_DONE := &"interact.done"
+
+const DIALOGUE_STARTED := &"dialogue.started"
+const DIALOGUE_ENDED := &"dialogue.ended"
+const DIALOGUE_EFFECT := &"dialogue.effect"
+## NPC 交谈请求：payload 是 {npc_id, dialogue, name, portrait, object}。
+## 只负责"点到了谁、要开哪段对话"；对话树推进/触发由后续逻辑层接。
+const NPC_TALK_REQUESTED := &"npc.talk_requested"
+
+const NETWORK_STATE := &"network.state"
+const NETWORK_ERROR := &"network.error"
+
+const CLOCK_DAY_CHANGED := &"clock.day_changed"
+const CLOCK_RUNNING_CHANGED := &"clock.running_changed"

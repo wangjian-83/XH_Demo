@@ -1,0 +1,12 @@
+{
+  "backend": "desktop",
+  "mockLogin": true,
+  "forceMockLogin": false,
+  "appId": "",
+  "rewardAdUnitId": "",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": true,
+  "adForceMock": false,
+  "cdnBaseUrl": ""
+}

@@ -1,0 +1,23 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE click_window boot
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 356582111
+PROBE map=256x512 hero=(27, 362)
+  PASS 点击不阻塞 | call=0.27ms
+  PASS 窗口寻路起步 | pending=false
+  PASS 走到可走目标 | end=(25, 360) target=(25, 360)
+  INFO A frame_max=7.01ms
+  PASS 红格点击不阻塞 | call=4.07ms
+  PASS 红格落到可走格 | solid=(29, 359) end=(28, 358)
+  PASS 红格方向正确 | end=(28, 358) click=(29, 359) from=(27, 362)
+  INFO B frame_max=7.00ms
+  PASS 连点最后一击不阻塞 | call=0.26ms
+  PASS 连点只走最后一次 | end=(25, 361) last=(25, 361)
+  INFO C frame_max=7.15ms
+  PASS 改网格后点击不阻塞 | call=4.07ms
+  PASS 改网格后任务仍完成 | end=(28, 358)
+  INFO D frame_max=6.97ms
+RESULT: 10 passed, 0 failed

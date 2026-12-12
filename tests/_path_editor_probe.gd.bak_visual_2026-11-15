@@ -1,0 +1,589 @@
+extends Node
+
+## 轨迹预设编辑器的数据层验收：格坐标、默认起终点（视野外 N 格）、每段弯曲、平滑、
+## 以及运行时把一条手画路线换回世界坐标。窗口本身是 UI，headless 只验脚本能不能加载。
+##
+## 用法：Godot --headless --path . res://tests/_path_editor_probe.tscn
+
+const PATH_TASK := preload("res://Assets/Scripts/Adventure/path_task.gd")
+const PATH_ROUTE := preload("res://Addons/AiGraph/path_route.gd")
+const PATH_WINDOW := preload("res://Addons/AiGraph/path_preset_window.gd")
+
+## 与 ai_graph_panel.gd 的 STATE_ACTION_KINDS 保持一致（下拉索引即下标）。
+const STATE_ACTION_KINDS := ["cast", "wait", "skip", "pass", "none",
+	"cruise", "circle", "land", "perch", "takeoff", "flee", "path"]
+
+var _pass := 0
+var _fail := 0
+var _first_fail := ""
+
+
+func _ready() -> void:
+	_check_scripts_load()
+	_check_cell_roundtrip()
+	_check_default_route()
+	_check_bends()
+	_check_smooth_keeps_ends()
+	_check_spec_routes()
+	_check_runtime_anchor()
+	_check_window_builds()
+	_check_record_layer()
+	_check_panel_wiring()
+	_check_path_node_gating()
+	_check_structured_editing()
+	_check_full_flow()
+	_check_mode_toggle()
+	if not _first_fail.is_empty():
+		print("PROBE first_fail: " + _first_fail)
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	get_tree().quit(0 if _fail == 0 else 1)
+
+
+## 三个脚本都要能被加载/解析（窗口脚本只在编辑器里跑，但语法错了这里就能抓到）。
+func _check_scripts_load() -> void:
+	_check(PATH_TASK != null, "a_task_script", "path_task.gd 加载失败")
+	_check(PATH_ROUTE != null, "b_route_script", "path_route.gd 加载失败")
+	_check(PATH_WINDOW != null, "c_window_script", "path_preset_window.gd 加载失败")
+
+
+## 格 <-> 世界 来回换必须回到原值；(1,0) 一格正好是 (88,44)。
+func _check_cell_roundtrip() -> void:
+	var one := PATH_TASK.cell_to_world(Vector2(1, 0))
+	_check(one.distance_to(Vector2(88, 44)) < 0.01, "d_one_cell_step",
+		"一格 = %s（应为 (88,44)）" % str(one))
+	var probe := Vector2(3.25, -1.75)
+	var back := PATH_TASK.world_to_cell(PATH_TASK.cell_to_world(probe))
+	_check(back.distance_to(probe) < 0.0001, "e_cell_roundtrip",
+		"%s -> %s" % [str(probe), str(back)])
+
+
+## 默认起终点：视野左右两侧之外 margin 格，y 在中线。
+func _check_default_route() -> void:
+	var view := Vector2(1920, 1080)
+	var zoom := 0.5
+	var margin := 2.0
+	var route: Dictionary = PATH_ROUTE.default_route(view, zoom, margin)
+	var points: Array = route["points"]
+	_check(points.size() == 2, "f_default_two_points", str(points.size()))
+	var a: Vector2 = PATH_TASK.cell_to_world(Vector2(points[0][0], points[0][1]))
+	var b: Vector2 = PATH_TASK.cell_to_world(Vector2(points[1][0], points[1][1]))
+	var world_w := view.x / zoom
+	var want := world_w * 0.5 + margin * PATH_TASK.CELL_STEP
+	_check(absf(-a.x - want) < 1.0, "g_default_left_margin",
+		"左端 %.1f（应 %.1f）" % [-a.x, want])
+	_check(absf(b.x - want) < 1.0, "h_default_right_margin",
+		"右端 %.1f（应 %.1f）" % [b.x, want])
+	_check(absf(a.y) < 0.5 and absf(b.y) < 0.5, "i_default_center_line",
+		"y = %.1f / %.1f" % [a.y, b.y])
+	_check(str(route["anchor"]) == "view", "j_default_anchor", str(route["anchor"]))
+
+
+## 每段弯曲：bend 0 不出弧，bend 1 真的鼓出去，且点列首尾不动。
+func _check_bends() -> void:
+	var raw := PackedVector2Array([Vector2(0, 0), Vector2(1000, 0), Vector2(2000, 0)])
+	var flat: PackedVector2Array = PATH_TASK.apply_bends(raw, [0.0, 0.0])
+	var bulged: PackedVector2Array = PATH_TASK.apply_bends(raw, [1.0, -1.0])
+	_check(flat.size() == 3, "k_bends_flat_points", str(flat.size()))
+	_check(flat[1].distance_to(raw[1]) < 0.01, "l_bends_flat_unchanged", str(flat[1]))
+	var max_off := 0.0
+	for pt in bulged:
+		max_off = maxf(max_off, absf(pt.y))
+	_check(max_off > 200.0, "m_bends_bulge", "最大横向 %.1f" % max_off)
+	_check(bulged[0].distance_to(raw[0]) < 0.01, "n_bends_keeps_start", str(bulged[0]))
+	_check(bulged[bulged.size() - 1].distance_to(raw[2]) < 0.01, "o_bends_keeps_end",
+		str(bulged[bulged.size() - 1]))
+
+
+## 平滑：端点必须保留，点列比控制点多。
+func _check_smooth_keeps_ends() -> void:
+	var points := [[-10.0, 0.0], [0.0, -2.0], [10.0, 0.0]]
+	var pts: PackedVector2Array = PATH_TASK.route_points(points, [0.5, -0.5], 0.8)
+	_check(pts.size() > 20, "p_smooth_dense", str(pts.size()))
+	var first := PATH_TASK.cell_to_world(Vector2(-10, 0))
+	var last := PATH_TASK.cell_to_world(Vector2(10, 0))
+	_check(pts[0].distance_to(first) < 0.01, "q_smooth_keeps_start",
+		"起点偏 %.2f" % pts[0].distance_to(first))
+	_check(pts[pts.size() - 1].distance_to(last) < 0.01, "r_smooth_keeps_end",
+		"终点偏 %.2f" % pts[pts.size() - 1].distance_to(last))
+
+
+## 动作里带 routes 时，parse_spec 必须认出手画路线，并能从多条里抽一条。
+func _check_spec_routes() -> void:
+	var spec: Dictionary = PATH_TASK.parse_spec({
+		"action": "path", "pick": "random",
+		"routes": [
+			{"anchor": "view", "smooth": 0.6, "points": [[-10, 0], [0, -2], [10, 0]],
+				"bends": [0.4, -0.4]},
+			{"anchor": "view", "smooth": 0.2, "points": [[-8, 1], [8, 1]], "bends": [0.0]},
+		],
+	})
+	_check(str(spec["source"]) == PATH_TASK.SOURCE_PRESET, "s_spec_preset", str(spec["source"]))
+	_check(str(spec.get("anchor", "")) == "view", "t_spec_anchor", str(spec.get("anchor", "")))
+	_check((spec.get("points", []) as Array).size() >= 2, "u_spec_points",
+		str((spec.get("points", []) as Array).size()))
+	var picked_ok := true
+	for i in range(20):
+		var again: Dictionary = PATH_TASK.parse_spec({
+			"action": "path",
+			"routes": [
+				{"anchor": "view", "points": [[-10, 0], [10, 0]], "bends": [0.0]},
+				{"anchor": "view", "points": [[-8, 1], [8, 1]], "bends": [0.0]},
+			],
+		})
+		if (again.get("points", []) as Array).is_empty():
+			picked_ok = false
+	_check(picked_ok, "v_spec_random_pick_always_valid", "抽到空路线")
+
+
+## 运行时锚定：把同一份路线放到不同的视野中心，世界坐标要整体平移同样的量。
+func _check_runtime_anchor() -> void:
+	var route := {"points": [[-10.0, 0.0], [10.0, 0.0]], "bends": [0.3]}
+	var c1 := Vector2(5000, 3000)
+	var c2 := Vector2(5300, 3200)
+	var p1: PackedVector2Array = PATH_TASK.route_points(route["points"], route["bends"], 0.0, c1)
+	var p2: PackedVector2Array = PATH_TASK.route_points(route["points"], route["bends"], 0.0, c2)
+	_check(p1.size() >= 2 and p2.size() == p1.size(), "w_anchor_same_shape",
+		"%d vs %d" % [p1.size(), p2.size()])
+	var shift := c2 - c1
+	var worst := 0.0
+	for i in range(mini(p1.size(), p2.size())):
+		worst = maxf(worst, (p2[i] - p1[i]).distance_to(shift))
+	_check(worst < 0.01, "x_anchor_translates", "最大偏差 %.3f" % worst)
+	# 编辑器画布传的是 Vector2，运行时传的是 [x,y]；两种都要认。
+	var vec_pts: PackedVector2Array = PATH_TASK.route_points(
+		[Vector2(-10, 0), Vector2(10, 0)], [], 0.0, c1)
+	_check(vec_pts.size() >= 2, "x2_vector_points_accepted", str(vec_pts.size()))
+	# 起点在视野左边界外两格：-视图半宽 - 2 格
+	var view_half := (1920.0 / 0.5) * 0.5
+	var edge := PATH_TASK.world_to_cell(Vector2(-view_half, 0.0))
+	var first := PATH_TASK.cell_to_world(edge)
+	_check(absf(first.x + view_half) < 0.5, "y_anchor_edge_x", "%.1f" % first.x)
+
+
+## 窗口本身冒烟：能建起来、画布能吃进一条路线、默认两点。
+## 真正点鼠标只能在编辑器里做，这里保证脚本一打开不会炸。
+func _check_window_builds() -> void:
+	var window = PATH_WINDOW.new()
+	add_child(window)
+	var canvas = window.get("_canvas")
+	_check(canvas != null, "z_window_canvas", "窗口没建出画布")
+	if canvas != null:
+		var route: Dictionary = PATH_ROUTE.default_route(Vector2(1920, 1080), 0.5, 2.0)
+		canvas.call("load_route", route, Vector2(1920, 1080), 0.5)
+		_check((canvas.get("points") as Array).size() == 2, "aa_window_route_loaded",
+			"画布点数 %d" % (canvas.get("points") as Array).size())
+		_check(int(canvas.get("selected_point")) == -1, "ab_window_no_stale_selection",
+			str(canvas.get("selected_point")))
+		# 画布的增点 / 选中 / 删除 / 平滑：直接调交互函数，等价于右键、点选、按钮。
+		canvas.size = Vector2(800, 600)
+		window.set("_routes", [route])
+		canvas.call("_add_point_at", Vector2(400.0, 200.0))
+		var grown: Array = canvas.get("points")
+		_check(grown.size() == 3, "ab2_canvas_add_point", str(grown.size()))
+		_check(int(canvas.get("selected_point")) >= 0, "ab3_canvas_selects_new",
+			str(canvas.get("selected_point")))
+		canvas.call("delete_selected_point")
+		_check((canvas.get("points") as Array).size() == 2, "ab4_canvas_delete_point",
+			str((canvas.get("points") as Array).size()))
+		window.call("_on_smooth_pressed")
+		_check(absf(float(canvas.get("smooth")) - 0.8) < 0.01, "ab5_canvas_smooth",
+			str(canvas.get("smooth")))
+		# 保存路径：产出的 records 里 points 必须是 [x, y] 数组（JSON 化之后运行时才读得懂）。
+		var box := {"data": {}}
+		window.connect("applied", func(data: Dictionary) -> void:
+			box["data"] = data)
+		window.set("_routes", [route])
+		window.set("_records", [{"name": "记录 1", "view": Vector2(1920, 1080),
+			"zoom": 0.5, "margin": 2.0, "pick": "random", "routes": [route]}])
+		window.call("_on_apply")
+		var data: Dictionary = box["data"]
+		var recs: Array = data.get("records", [])
+		var ok: bool = recs.size() == 1 and int(data.get("active", -1)) == 0
+		if ok:
+			var rec: Dictionary = recs[0]
+			var pts: Array = (rec["routes"] as Array)[0]["points"]
+			ok = pts.size() == 2 and pts[0] is Array and (pts[0] as Array).size() == 2
+		_check(ok, "ac_window_serializes_points", str(data))
+	window.queue_free()
+
+
+## 记录层（用户 11-03：原来只能做一条）：老数据合成一条、新建 N 条、
+## 下拉浏览切换、删除下限、写回载荷带 records + active。
+func _check_record_layer() -> void:
+	var window = PATH_WINDOW.new()
+	add_child(window)
+	# 老数据（顶层 routes，没有 records）：打开时自动合成一条记录，路线不丢。
+	# props 形状和 BT Action 节点一致：props 本身就是 action == "path" 的动作。
+	window.call("open_for", {
+		"action": "path",
+		"view": [1600, 900], "zoom": 0.4, "margin": 1.0,
+		"routes": [{"anchor": "view", "smooth": 0.0,
+			"points": [[-5.0, 0.0], [5.0, 0.0]], "bends": [0.0]}],
+	})
+	_check((window.get("_records") as Array).size() == 1, "ca_old_data_one_record",
+		str((window.get("_records") as Array).size()))
+	_check((window.get("_routes") as Array).size() == 1, "cb_old_data_routes_loaded", "")
+	# 新建两条：共 3 条，当前在第 3 条，名字自动编号，默认路线两点，沿用当前视野参数。
+	window.call("_on_add_record")
+	window.call("_on_add_record")
+	_check((window.get("_records") as Array).size() == 3, "cc_add_record", "")
+	_check(int(window.get("_record")) == 2, "cd_add_record_selects_new",
+		str(window.get("_record")))
+	var cur: Dictionary = (window.get("_records") as Array)[2]
+	_check(str(cur.get("name", "")) == "记录 3", "ce_record_name_numbered",
+		str(cur.get("name", "")))
+	var new_route: Dictionary = (cur.get("routes", []) as Array)[0]
+	_check((new_route.get("points", []) as Array).size() == 2, "cf_new_record_default_route",
+		str(new_route))
+	_check(_vec_close(cur.get("view", Vector2.ZERO), Vector2(1600, 900)),
+		"cg_record_inherits_view", str(cur.get("view", "")))
+	# 切回第 1 条（浏览以往记录）：路线、视野参数跟着整套装载。
+	window.call("_on_record_selected", 0)
+	_check(int(window.get("_record")) == 0, "ch_switch_record", str(window.get("_record")))
+	_check((window.get("_routes") as Array).size() == 1, "ci_switch_loads_routes", "")
+	var view_w: SpinBox = window.get("_view_w")
+	_check(view_w != null and absf(view_w.value - 1600.0) < 0.01, "cj_switch_loads_view",
+		str(view_w.value if view_w != null else -1.0))
+	# 删除：一直删到只剩一条就拒绝（下限保护）。
+	window.call("_on_remove_record")
+	window.call("_on_remove_record")
+	window.call("_on_remove_record")
+	_check((window.get("_records") as Array).size() == 1, "ck_remove_record_floor",
+		str((window.get("_records") as Array).size()))
+	# 保存：载荷带全部记录 + 生效下标；记录字段齐全，points 是 [x, y]。
+	var box := {"data": {}}
+	window.connect("applied", func(data: Dictionary) -> void:
+		box["data"] = data)
+	window.call("_on_apply")
+	var data: Dictionary = box["data"]
+	var recs: Array = data.get("records", [])
+	_check(recs.size() == 1 and int(data.get("active", -1)) == 0, "cl_apply_payload_shape",
+		str(data))
+	if not recs.is_empty():
+		var rec0: Dictionary = recs[0]
+		_check(rec0.has("name") and rec0.get("view") is Array and rec0.has("routes"),
+			"cm_apply_record_fields", str(rec0.keys()))
+	window.queue_free()
+
+
+func _vec_close(value: Variant, want: Vector2) -> bool:
+	if value is Vector2:
+		return (value as Vector2).distance_to(want) < 0.01
+	if value is Array and (value as Array).size() >= 2:
+		var pair: Array = value
+		return Vector2(float(pair[0]), float(pair[1])).distance_to(want) < 0.01
+	return false
+
+
+## 面板接线冒烟：ai_graph 面板要能建起来，并且“轨迹预设…”按钮只在侧栏、默认隐藏。
+## 轨迹预设不是公共功能：顶栏没有这个按钮，它只属于 Path（轨迹预设）节点。
+func _check_panel_wiring() -> void:
+	var script: Script = load("res://Addons/AiGraph/ai_graph_panel.gd")
+	var panel = script.new() if script != null else null
+	_check(panel != null, "ad_panel_builds", "ai_graph_panel.gd 加载失败")
+	if panel == null:
+		return
+	add_child(panel)
+	var found := 0
+	var visible_count := 0
+	for node in panel.find_children("*", "Button", true, false):
+		var button := node as Button
+		if str(button.text) == "轨迹编辑面板…":
+			found += 1
+			if button.visible:
+				visible_count += 1
+	_check(found == 1, "ae_panel_has_path_button",
+		"轨迹编辑面板按钮出现 %d 次（应只在侧栏一次，顶栏公共按钮已删）" % found)
+	_check(visible_count == 0, "ae2_path_button_hidden_by_default",
+		"没选中 Path 节点时按钮应隐藏，出现 %d 个可见的" % visible_count)
+	var title_ok := false
+	for node in panel.find_children("*", "Label", true, false):
+		if str((node as Label).text).contains("含轨迹预设"):
+			title_ok = true
+	_check(title_ok, "af_panel_title_marker", "标题里没有版本标记，说明还是旧面板脚本")
+	panel.queue_free()
+
+
+## 轨迹预设是 FSM 的 Path（轨迹预设）节点专属：类型下拉里有 Path，
+## 加一个 Path 节点按钮就出现，换普通 State 就消失；Path 节点当状态用。
+func _check_path_node_gating() -> void:
+	var script: Script = load("res://Addons/AiGraph/ai_graph_panel.gd")
+	if script == null:
+		return
+	var panel = script.new()
+	add_child(panel)
+	panel.call("_on_new_fsm")
+	var add_picker: OptionButton = panel.get("_add_type_picker")
+	_check(add_picker != null and add_picker.item_count == 3, "ba_fsm_types_three",
+		"FSM 类型下拉应有 3 项（State/Transition/Path）")
+	var nodes: Dictionary = panel.get("_nodes")
+	_check(str((nodes["idle"] as Dictionary).get("type", "")) == "state", "bb_idle_is_state",
+		str((nodes["idle"] as Dictionary).get("type", "")))
+	var path_button: Button = panel.get("_path_button")
+	# 加一个普通 State：按钮不出现。
+	add_picker.select(0)
+	panel.call("_on_add_node")
+	_check(path_button != null and not path_button.visible, "bc_state_no_path_button",
+		"普通 State 上不应出现轨迹预设按钮")
+	# 加一个 Path（轨迹预设）：按钮出现，默认属性就是一条 path 动作。
+	add_picker.select(2)
+	panel.call("_on_add_node")
+	_check(path_button != null and path_button.visible, "bd_path_node_shows_button",
+		"选中 Path（轨迹预设）节点时侧栏应有轨迹预设按钮")
+	nodes = panel.get("_nodes")
+	var path_id := ""
+	for node_id in nodes.keys():
+		if str((nodes[node_id] as Dictionary).get("type", "")) == "path":
+			path_id = str(node_id)
+			break
+	_check(not path_id.is_empty(), "be_path_node_added", "没有加出 Path 节点")
+	if not path_id.is_empty():
+		var actions: Array = (nodes[path_id]["props"] as Dictionary).get("actions", [])
+		var is_path := actions.size() == 1 and actions[0] is Dictionary \
+			and str((actions[0] as Dictionary).get("action", "")) == "path"
+		_check(is_path, "bf_path_node_default_props", str(nodes[path_id]["props"]))
+		# Path 节点运行时就是一个状态：_is_state 认它，能当初始状态。
+		_check(bool(panel.call("_is_state", path_id)), "bg_path_node_is_state",
+			"Path 节点应被当成状态")
+		panel.set("_selected_id", path_id)
+		panel.call("_on_set_initial")
+		_check(str(panel.get("_initial")) == path_id, "bh_path_node_can_be_initial",
+			str(panel.get("_initial")))
+	panel.queue_free()
+
+
+## 类型下拉即时转换 + FSM 属性下拉直选：
+## 切类型属性立刻跟着变（画过的路线不丢）；状态动作/过渡条件用下拉换，不手写 JSON 对接。
+func _check_structured_editing() -> void:
+	var script: Script = load("res://Addons/AiGraph/ai_graph_panel.gd")
+	if script == null:
+		return
+	var panel = script.new()
+	add_child(panel)
+	panel.call("_on_new_fsm")
+	var type_picker: OptionButton = panel.get("_node_type_picker")
+	var state_picker: OptionButton = panel.get("_state_action_picker")
+	var when_picker: OptionButton = panel.get("_when_picker")
+	var when_value: SpinBox = panel.get("_when_value_edit")
+	var props_box: TextEdit = panel.get("_node_props_edit")
+	var path_button: Button = panel.get("_path_button")
+	_check(state_picker != null and when_picker != null and when_value != null,
+		"aq_structured_controls_exist", "侧栏结构化控件没建出来")
+	# 选中 idle（State）时：状态动作下拉可见且选中 cast，过渡条件下拉隐藏。
+	_check(state_picker != null and state_picker.visible, "ar_state_picker_visible_on_state", "")
+	_check(state_picker == null or state_picker.selected == STATE_ACTION_KINDS.find("cast"),
+		"ar2_state_picker_defaults_cast", str(state_picker.selected if state_picker != null else -1))
+	_check(when_picker != null and not when_picker.visible, "as_when_picker_hidden_on_state", "")
+	# —— 类型下拉即时转换：State → Path ——
+	type_picker.select(2)
+	panel.call("_on_node_type_changed", 2)
+	var nodes: Dictionary = panel.get("_nodes")
+	_check(str((nodes["idle"] as Dictionary).get("type", "")) == "path", "at_type_switch_to_path",
+		str((nodes["idle"] as Dictionary).get("type", "")))
+	var actions: Array = (nodes["idle"]["props"] as Dictionary).get("actions", [])
+	_check(actions.size() == 1 and str((actions[0] as Dictionary).get("action", "")) == "path",
+		"au_type_switch_resets_props", str(nodes["idle"]["props"]))
+	_check(path_button != null and path_button.visible, "av_type_switch_shows_button",
+		"切到 Path 后轨迹预设按钮应跟着出现")
+	_check(props_box.text.contains("path"), "aw_type_switch_refreshes_json", props_box.text)
+	var graph: GraphEdit = panel.get("_graph")
+	var title := ""
+	for child in graph.get_children():
+		if child is GraphNode and str(child.get_meta("ai_id", "")) == "idle":
+			title = (child as GraphNode).title
+	_check(title.begins_with("Path（轨迹预设）"), "ax_type_switch_refreshes_canvas", title)
+	# 画条路线，然后 Path → State → Path 来回切：路线不能丢。
+	panel.call("_on_path_preset_applied", {
+		"records": [{"name": "记录 1", "view": [1920.0, 1080.0], "zoom": 0.5,
+			"margin": 2.0, "pick": "random",
+			"routes": [{"anchor": "view", "smooth": 0.0,
+				"points": [[-10.0, 0.0], [10.0, 0.0]], "bends": [0.0]}]}],
+		"active": 0})
+	type_picker.select(0)
+	panel.call("_on_node_type_changed", 0)
+	_check(str((panel.get("_nodes")["idle"] as Dictionary).get("type", "")) == "state",
+		"ay_type_switch_back_to_state", "")
+	type_picker.select(2)
+	panel.call("_on_node_type_changed", 2)
+	nodes = panel.get("_nodes")
+	actions = (nodes["idle"]["props"] as Dictionary).get("actions", [])
+	var routes: Array = []
+	if actions.size() >= 1 and actions[0] is Dictionary and (actions[0] as Dictionary).has("routes"):
+		routes = (actions[0] as Dictionary)["routes"]
+	_check(routes.size() == 1, "az_routes_survive_type_switch", str(nodes["idle"]["props"]))
+	# 记录库也随动作一起写回，类型来回切不丢。
+	var action0: Dictionary = actions[0] if actions.size() >= 1 and actions[0] is Dictionary else {}
+	_check((action0.get("records", []) as Array).size() == 1 \
+			and int(action0.get("record", -1)) == 0,
+		"az2_records_survive_type_switch", str(action0.keys()))
+	# —— 状态动作下拉：换主动作不用写 JSON ——
+	_check(state_picker != null and state_picker.visible
+		and state_picker.selected == STATE_ACTION_KINDS.find("path"),
+		"ba2_path_kind_selected_on_path_node",
+		str(state_picker.selected if state_picker != null else -1))
+	state_picker.select(STATE_ACTION_KINDS.find("land"))
+	panel.call("_on_state_action_changed", STATE_ACTION_KINDS.find("land"))
+	nodes = panel.get("_nodes")
+	_check(str((nodes["idle"] as Dictionary).get("type", "")) == "state", "bb2_action_kind_to_state",
+		str((nodes["idle"] as Dictionary).get("type", "")))
+	actions = (nodes["idle"]["props"] as Dictionary).get("actions", [])
+	_check(actions.size() >= 1 and str((actions[0] as Dictionary).get("action", "")) == "land" \
+		and (actions[0] as Dictionary).has("kinds"), "bc2_land_action_generated", str(actions))
+	state_picker.select(STATE_ACTION_KINDS.find("path"))
+	panel.call("_on_state_action_changed", STATE_ACTION_KINDS.find("path"))
+	nodes = panel.get("_nodes")
+	_check(str((nodes["idle"] as Dictionary).get("type", "")) == "path", "bd2_action_kind_to_path",
+		str((nodes["idle"] as Dictionary).get("type", "")))
+	_check(path_button != null and path_button.visible, "be2_button_follows_action_kind", "")
+	# 未点"应用修改"的属性框内容是基准：同动作重复选择不能抹掉调好的参数。
+	var add_picker: OptionButton = panel.get("_add_type_picker")
+	add_picker.select(0)
+	panel.call("_on_add_node")
+	var state_id := str(panel.get("_selected_id"))
+	props_box.text = "{\"actions\": [{\"action\": \"cruise\", \"to\": \"random_leg\"}]}"
+	state_picker.select(STATE_ACTION_KINDS.find("cruise"))
+	panel.call("_on_state_action_changed", STATE_ACTION_KINDS.find("cruise"))
+	actions = (panel.get("_nodes")[state_id]["props"] as Dictionary).get("actions", [])
+	_check(str((actions[0] as Dictionary).get("to", "")) == "random_leg",
+		"bg2_unapplied_json_is_base", str(actions))
+	# —— 过渡条件下拉：换 when.check 不写 JSON，带数值的条件预填默认值 ——
+	var trans_id := str(panel.debug_add_node("transition"))
+	_check(when_picker.visible, "bh2_when_picker_visible_on_transition", "")
+	when_picker.select(0)
+	panel.call("_on_when_changed", 0)
+	nodes = panel.get("_nodes")
+	var when: Dictionary = (nodes[trans_id]["props"] as Dictionary).get("when", {})
+	_check(str(when.get("check", "")) == "always" and not when.has("value"),
+		"bi2_always_has_no_value", str(when))
+	_check(not when_value.editable, "bj2_value_disabled_for_always", "")
+	when_picker.select(8)
+	panel.call("_on_when_changed", 8)
+	when = (panel.get("_nodes")[trans_id]["props"] as Dictionary).get("when", {})
+	_check(str(when.get("check", "")) == "enemy_near" and int(when.get("value", -1)) == 14,
+		"bi3_when_default_value", str(when))
+	_check(when_value.editable, "bj3_value_editable", "")
+	when_value.value = 20.0
+	panel.call("_on_when_value_changed", 20.0)
+	when = (panel.get("_nodes")[trans_id]["props"] as Dictionary).get("when", {})
+	_check(int(when.get("value", -1)) == 20, "bk2_when_value_written", str(when))
+	var summary := ""
+	for child in (panel.get("_graph") as GraphEdit).get_children():
+		if child is GraphNode and str(child.get_meta("ai_id", "")) == trans_id:
+			summary = ((child as GraphNode).get_child(0) as Label).text
+	# 图上摘要走中文标签（下拉字段中文化口径）：enemy_near 显示为"靠近敌人"。
+	_check(summary.contains("靠近敌人"), "bl2_canvas_summary_follows", summary)
+	# BT 模式不出现 FSM 结构化控件。
+	panel.call("_on_new_bt")
+	_check(state_picker != null and not state_picker.visible, "bm2_bt_hides_state_picker", "")
+	_check(when_picker != null and not when_picker.visible, "bn2_bt_hides_when_picker", "")
+	panel.queue_free()
+
+
+## 走一遍用户的真实路径：打开 bird_flight → 选中 cruise → 点按钮 → 保存回节点。
+func _check_full_flow() -> void:
+	var script: Script = load("res://Addons/AiGraph/ai_graph_panel.gd")
+	if script == null:
+		return
+	var panel = script.new()
+	add_child(panel)
+	panel.call("_open_path", "res://Assets/Config/ai/bird_flight.json")
+	_check(str(panel.get("_kind")) == "fsm", "ag_flow_loads_fsm", str(panel.get("_kind")))
+	var nodes: Dictionary = panel.get("_nodes")
+	_check(nodes.has("cruise"), "ah_flow_has_cruise_node", str(nodes.keys()))
+	# 老数据兼容：只有一条 path 动作的状态，打开时自动认成 Path（轨迹预设）节点。
+	_check(str((nodes["cruise"] as Dictionary).get("type", "")) == "path", "ah2_cruise_is_path_node",
+		str((nodes["cruise"] as Dictionary).get("type", "")))
+	_check(str((nodes["land"] as Dictionary).get("type", "")) == "state", "ah3_land_stays_state",
+		str((nodes["land"] as Dictionary).get("type", "")))
+	panel.set("_selected_id", "cruise")
+	panel.call("_load_node_into_sidebar", "cruise")
+	var path_button: Button = panel.get("_path_button")
+	_check(path_button != null and path_button.visible, "ai0_flow_button_visible_on_path",
+		"选中 Path（轨迹预设）节点后侧栏应出现轨迹预设按钮")
+	panel.call("_on_open_path_preset")
+	var window = panel.get("_path_window")
+	_check(window != null, "ai_flow_window_created", "窗口没建出来")
+	if window != null:
+		_check(int((window.get("_routes") as Array).size()) >= 1, "aj_flow_window_has_route",
+			str((window.get("_routes") as Array).size()))
+	panel.call("_on_path_preset_applied", {
+		"records": [{"name": "记录 1", "view": [1920.0, 1080.0], "zoom": 0.5,
+			"margin": 2.0, "pick": "random",
+			"routes": [{"anchor": "view", "smooth": 0.0,
+				"points": [[-10.0, 0.0], [10.0, 0.0]], "bends": [0.0]}]}],
+		"active": 0})
+	nodes = panel.get("_nodes")
+	var actions: Array = (nodes["cruise"]["props"] as Dictionary).get("actions", [])
+	var routes: Array = []
+	for entry in actions:
+		if entry is Dictionary and str((entry as Dictionary).get("action", "")) == "path" \
+				and (entry as Dictionary).has("routes"):
+			routes = (entry as Dictionary)["routes"]
+	_check(routes.size() == 1, "ak_flow_routes_written", str(routes.size()))
+	# 顶层字段 = 当前生效记录；records/record 一并落进动作，供下次打开时浏览。
+	for entry in actions:
+		if entry is Dictionary and str((entry as Dictionary).get("action", "")) == "path":
+			var path_action: Dictionary = entry
+			_check((path_action.get("records", []) as Array).size() == 1 \
+					and int(path_action.get("record", -1)) == 0,
+				"ak4_records_written", str(path_action.keys()))
+			_check(_vec_close(path_action.get("view", []), Vector2(1920, 1080))
+					and absf(float(path_action.get("zoom", 0.0)) - 0.5) < 0.001,
+				"ak5_toplevel_matches_active_record", str(path_action.get("view", [])))
+	# 导出：Path 节点就是一个带 path 动作的 state（运行时无差别），带 node:path 标记给下次导入认；
+	# 普通 State 不带标记。
+	var exported: Dictionary = panel.call("_export_fsm")
+	var fsm_data: Dictionary = exported.get("fsm", {})
+	var states: Array = fsm_data.get("states", [])
+	var cruise_entry := {}
+	var land_entry := {}
+	for entry in states:
+		if entry is Dictionary:
+			if str((entry as Dictionary).get("id", "")) == "cruise":
+				cruise_entry = entry
+			elif str((entry as Dictionary).get("id", "")) == "land":
+				land_entry = entry
+	_check(str(cruise_entry.get("node", "")) == "path", "ak2_export_marks_path_node",
+		str(cruise_entry.get("node", "")))
+	_check(not land_entry.is_empty() and not land_entry.has("node"), "ak3_export_state_no_marker",
+		str(land_entry))
+	panel.queue_free()
+
+
+## 一键切换：空图直接切、按钮文字跟着变、有内容时只弹确认不切。
+func _check_mode_toggle() -> void:
+	var script: Script = load("res://Addons/AiGraph/ai_graph_panel.gd")
+	if script == null:
+		return
+	var panel = script.new()
+	add_child(panel)
+	_check(str(panel.get("_kind")) == "behavior_tree", "al_toggle_starts_bt",
+		str(panel.get("_kind")))
+	panel.call("_on_toggle_mode")
+	_check(str(panel.get("_kind")) == "fsm", "am_toggle_to_fsm", str(panel.get("_kind")))
+	var button: Button = panel.get("_mode_toggle")
+	_check(button != null and button.text == "切换为 BT", "an_toggle_button_text",
+		str(button.text) if button != null else "null")
+	panel.call("_on_toggle_mode")
+	_check(str(panel.get("_kind")) == "behavior_tree", "ao_toggle_back_to_bt",
+		str(panel.get("_kind")))
+	# 图里有两个节点时，切换必须停在确认框上，不能直接清空。
+	panel.call("_on_new_fsm")
+	var nodes: Dictionary = panel.get("_nodes")
+	nodes["extra"] = {"type": "state", "props": {}, "pos": Vector2.ZERO}
+	panel.set("_nodes", nodes)
+	panel.call("_on_toggle_mode")
+	_check(str(panel.get("_kind")) == "fsm", "ap_toggle_needs_confirm",
+		str(panel.get("_kind")))
+	panel.queue_free()
+
+
+func _check(condition: bool, label: String, detail: String = "") -> void:
+	if condition:
+		_pass += 1
+		print("PROBE %s PASS" % label)
+	else:
+		_fail += 1
+		if _first_fail.is_empty():
+			_first_fail = "%s: %s" % [label, detail]
+		print("PROBE %s FAIL%s" % [label, "" if detail.is_empty() else ": " + detail])

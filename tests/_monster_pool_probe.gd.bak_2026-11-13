@@ -1,0 +1,259 @@
+extends Node
+
+## 随机怪密度与允许怪清单自测。
+## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/_monster_pool_probe.tscn
+
+const AdventureModelDefine := preload("res://Assets/Scripts/Adventure/adventure_model_define.gd")
+const Gen := preload("res://Assets/Scripts/Adventure/map_generator.gd")
+
+var _pass := 0
+var _fail := 0
+
+
+func _ready() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var base := {
+		"width": 64, "height": 64, "players": 1,
+		"water": 0.12, "rock": 0.08, "forest": 0.16, "sea": 0.0,
+		"zone_land_cells": Gen.ZONE_LAND_CELLS_DEFAULT,
+		"seed": 20261121,
+	}
+
+	var normal: Dictionary = Gen.generate(base)
+	var none_options := base.duplicate()
+	none_options["monster_density"] = 0.0
+	var none_map: Dictionary = Gen.generate(none_options)
+	var double_options := base.duplicate()
+	double_options["monster_density"] = 2.0
+	var double_map: Dictionary = Gen.generate(double_options)
+
+	var normal_monsters := _monsters(normal)
+	var none_monsters := _monsters(none_map)
+	var double_monsters := _monsters(double_map)
+	_check(normal_monsters.size() > 0, "默认密度有随机怪（%d）" % normal_monsters.size())
+	_check(none_monsters.is_empty(), "密度 0 不出随机怪（%d）" % none_monsters.size())
+	_check(double_monsters.size() > normal_monsters.size(),
+		"密度 2.0 怪更多（%d > %d）" % [double_monsters.size(), normal_monsters.size()])
+	_check(_same_tiles(normal, none_map), "密度 0 地形不变")
+	_check(_non_monster_same(normal, none_map), "密度 0 只影响怪，建筑/资源/宝箱不变")
+
+	# 空允许清单 = 敌人数据库全部行都可能：公式怪必须带表里的 enemy_id 和等级。
+	var enemy_tags := _enemy_tags()
+	var formula_ids_ok := not enemy_tags.is_empty()
+	for raw in normal_monsters:
+		var obj: Dictionary = raw
+		if not enemy_tags.has(str(obj.get("enemy_id", ""))):
+			formula_ids_ok = false
+		if int(obj.get("level", 0)) < 1:
+			formula_ids_ok = false
+	_check(formula_ids_ok, "空允许清单 → 随机怪的种类/等级取自敌人数据库（%d 只）" % normal_monsters.size())
+
+	# 密度 0 + 必刷清单：partial 档只留清单，数量不受密度影响。
+	var partial_base := base.duplicate()
+	partial_base["content_mode"] = "partial"
+	partial_base["fixed_monsters"] = [
+		{"enemy_id": "enemy_wolf", "level_min": 4, "level_max": 4,
+			"count_min": 2, "count_max": 2},
+	]
+	partial_base["monster_density"] = 0.0
+	var partial_map: Dictionary = Gen.generate(partial_base)
+	var partial_monsters := _monsters(partial_map)
+	var fixed_only := _count_fixed(partial_monsters)
+	_check(partial_monsters.size() == 2 and fixed_only == 2,
+		"密度 0 的 partial 档只剩清单 2 只（共 %d，清单 %d）" % [partial_monsters.size(), fixed_only])
+
+	# 允许怪清单：只有部分随机/固定档用得上；每条自己带数量区间，
+	# 总数 = 各条摇出来的数量之和 × 密度，不再叠公式。
+	var pool_options := base.duplicate()
+	pool_options["content_mode"] = "partial"
+	pool_options["monster_roster"] = [
+		{"enemy_id": "enemy_archer", "level_min": 5, "level_max": 5,
+			"count_min": 2, "count_max": 2},
+		{"enemy_id": "boss_stone", "level_min": 6, "level_max": 8,
+			"count_min": 1, "count_max": 1},
+	]
+	var pool_map: Dictionary = Gen.generate(pool_options)
+	var pool_monsters := _monsters(pool_map)
+	_check(pool_monsters.size() == 3, "允许怪清单按条目数量刷（%d 只）" % pool_monsters.size())
+	_check(_all_from_pool(pool_monsters, {
+		"enemy_archer": Vector2i(5, 5),
+		"boss_stone": Vector2i(6, 8),
+	}), "随机怪全部来自允许清单且等级在区间内")
+	_check(_same_tiles(normal, pool_map), "允许怪清单不改地形")
+
+	# 随机档不看清单：填了也和没填一样，逐物件一致。
+	var random_with_pool := base.duplicate()
+	random_with_pool["monster_roster"] = pool_options["monster_roster"]
+	_check(_same_objects(normal, Gen.generate(random_with_pool)), "随机档忽略允许清单")
+
+	# 密度乘在清单数量上（部分随机档）：0% 一只不出，200% 翻倍。
+	var pool_none := pool_options.duplicate()
+	pool_none["monster_density"] = 0.0
+	_check(_monsters(Gen.generate(pool_none)).is_empty(), "清单档密度 0 不出怪")
+	var pool_double := pool_options.duplicate()
+	pool_double["monster_density"] = 2.0
+	var pool_double_count := _monsters(Gen.generate(pool_double)).size()
+	_check(pool_double_count > pool_monsters.size(),
+		"清单档密度 2.0 数量翻倍（%d > %d）" % [pool_double_count, pool_monsters.size()])
+
+	# 固定档的允许清单不吃密度：密度 0 与密度 2 的怪数一致。
+	var fixed_pool_a := pool_options.duplicate()
+	fixed_pool_a["content_mode"] = "fixed"
+	fixed_pool_a["monster_density"] = 0.0
+	var fixed_pool_b := fixed_pool_a.duplicate()
+	fixed_pool_b["monster_density"] = 2.0
+	_check(_monsters(Gen.generate(fixed_pool_a)).size() == _monsters(Gen.generate(fixed_pool_b)).size(),
+		"固定档允许清单不吃密度")
+
+	# 必刷怪等级/数量区间：三只白泽的等级都落在 2~4。
+	var fixed_range_options := base.duplicate()
+	fixed_range_options["content_mode"] = "fixed"
+	fixed_range_options["fixed_monsters"] = [
+		{"enemy_id": "enemy_wolf", "level_min": 2, "level_max": 4,
+			"count_min": 3, "count_max": 3},
+	]
+	var fixed_range := _monsters(Gen.generate(fixed_range_options))
+	var range_ok := fixed_range.size() == 3
+	for raw in fixed_range:
+		var level := int((raw as Dictionary).get("level", 0))
+		if level < 2 or level > 4:
+			range_ok = false
+	_check(range_ok, "必刷怪等级落在 min~max 区间（%d 只）" % fixed_range.size())
+
+	# 清单里全是非法项 = 等于没填：部分随机档退回按公式补怪，与随机档逐物件一致。
+	var junk_options := base.duplicate()
+	junk_options["content_mode"] = "partial"
+	junk_options["monster_roster"] = [
+		{"enemy_id": ""},
+		{"level": 3},
+		"enemy_wolf",
+		{"enemy_id": "  "},
+	]
+	var junk_map: Dictionary = Gen.generate(junk_options)
+	_check(_same_objects(normal, junk_map), "非法允许清单按没填处理，结果与公式一致")
+
+	# 固定档不吃密度：密度 0 与密度 2 的固定档怪数一致。
+	var fixed_a := base.duplicate()
+	fixed_a["content_mode"] = "fixed"
+	fixed_a["fixed_monsters"] = [{"enemy_id": "enemy_wolf", "level": 1, "count": 3}]
+	fixed_a["monster_density"] = 0.0
+	var fixed_b := fixed_a.duplicate()
+	fixed_b["monster_density"] = 2.0
+	_check(_monsters(Gen.generate(fixed_a)).size() == _monsters(Gen.generate(fixed_b)).size(),
+		"固定档不受密度影响")
+
+	# 密度上限 4.0 防手滑：写 99 也只是 4 倍。
+	var over_options := base.duplicate()
+	over_options["monster_density"] = 99.0
+	var over_map: Dictionary = Gen.generate(over_options)
+	_check(_monsters(over_map).size() >= _monsters(double_map).size(),
+		"超范围密度按 4.0 截断（%d）" % _monsters(over_map).size())
+
+	_finish()
+
+
+## 随机怪 = 不带 guard_of 的怪。矿场守卫也是 type=monster，但它是矿场的附属物，
+## 跟密度和允许清单无关，混进计数会让「密度 0 不出随机怪」这类断言假失败。
+func _monsters(map: Dictionary) -> Array:
+	var result: Array = []
+	for raw in map.get("objects", []):
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) != "monster":
+			continue
+		if obj.has("guard_of"):
+			continue
+		result.append(obj)
+	return result
+
+
+func _count_fixed(list: Array) -> int:
+	var count := 0
+	for raw in list:
+		if bool((raw as Dictionary).get("fixed", false)):
+			count += 1
+	return count
+
+
+## 敌人表里所有可用的 tag（随机池的合法 id）。
+func _enemy_tags() -> Dictionary:
+	var tags: Dictionary = {}
+	var parsed: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string("res://Assets/Config/data/enemies.json"))
+	if not (parsed is Array):
+		return tags
+	for raw in parsed:
+		if raw is Dictionary:
+			var id := str((raw as Dictionary).get("tag", (raw as Dictionary).get("id", ""))).strip_edges()
+			if not id.is_empty():
+				tags[id] = true
+	return tags
+
+
+func _all_from_pool(list: Array, pool: Dictionary) -> bool:
+	for raw in list:
+		var obj: Dictionary = raw
+		var enemy_id := str(obj.get("enemy_id", ""))
+		if not pool.has(enemy_id):
+			return false
+		var range: Vector2i = pool[enemy_id]
+		var level := int(obj.get("level", 0))
+		if level < range.x or level > range.y:
+			return false
+	return true
+
+
+## 非怪物件逐项比对，忽略 id：id 是按所在数组下标递增的，随机怪少几只就会让
+## 后面的 mountain/prop 编号整体前移，那是编号错位，不是建筑本身变了。
+func _non_monster_same(a: Dictionary, b: Dictionary) -> bool:
+	var left := _non_monsters(a)
+	var right := _non_monsters(b)
+	if left.size() != right.size():
+		return false
+	for i in range(left.size()):
+		var x: Dictionary = (left[i] as Dictionary).duplicate()
+		var y: Dictionary = (right[i] as Dictionary).duplicate()
+		x.erase("id")
+		y.erase("id")
+		if JSON.stringify(x) != JSON.stringify(y):
+			return false
+	return true
+
+
+func _non_monsters(map: Dictionary) -> Array:
+	var result: Array = []
+	for raw in map.get("objects", []):
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) != "monster":
+			result.append(obj)
+		elif obj.has("guard_of"):
+			result.append(obj)
+	return result
+
+
+func _same_objects(a: Dictionary, b: Dictionary) -> bool:
+	return JSON.stringify(a.get("objects", [])) == JSON.stringify(b.get("objects", []))
+
+
+func _same_tiles(a: Dictionary, b: Dictionary) -> bool:
+	return JSON.stringify(a.get("tiles", [])) == JSON.stringify(b.get("tiles", []))
+
+
+func _check(ok: bool, label: String) -> void:
+	if ok:
+		_pass += 1
+		print("  PASS " + label)
+	else:
+		_fail += 1
+		print("  FAIL " + label)
+
+
+func _finish() -> void:
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	get_tree().quit(0 if _fail == 0 else 1)

@@ -1,0 +1,25 @@
+{
+  "id": "wood",
+  "name": "木材",
+  "sprite": "art/world/props/treePine.webp",
+  "desc": "伐木采集几率池：每次采集逐条按各自几率判定，所有产出都可能出现。",
+  "mode": "random",
+  "outputs": [
+    {
+      "item": "木材",
+      "chance": 1.0,
+      "quantityMode": "random",
+      "min": 2.0,
+      "max": 5.0
+    },
+    {
+      "item": "通用零件",
+      "chance": 0.2,
+      "quantityMode": "fixed",
+      "min": 1.0,
+      "max": 1.0
+    }
+  ],
+  "artWidth": 220.0,
+  "artHeight": 240.0
+}

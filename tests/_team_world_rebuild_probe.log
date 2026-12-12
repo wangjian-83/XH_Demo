@@ -1,0 +1,27 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 1582990809
+PASSAGE 整块占地清掉 1 件物件
+INTERACT_DATA buildings=2026-11-05T04:46:27 temple_passage=8 temple_blocked=1 temple_art=auto
+[CHECK] OK  A1 换人后世界主角 id 跟随
+[CHECK] OK  A1 换人后世界主角姓名跟随
+[CHECK] OK  新主角 token 已挂回物件层
+[CHECK] OK  狐灵 立绘图层正确
+[CHECK] OK  第二次换人立绘再次重建
+[CHECK] OK  换人后 token 不是旧实例
+[CHECK] OK  第二次 token 已挂回物件层
+[CHECK] OK  剑客 立绘图层正确
+[CHECK] OK  放大档位生效
+[CHECK] OK  地图缩放与档位一致
+[CHECK] OK  流式件收到新缩放
+[CHECK] OK  天气件收到新缩放
+[CHECK] OK  鸟件收到新缩放
+[CHECK] OK  鱼件收到新缩放
+[CHECK] OK  缩回原档
+[CHECK] FAIL 鼠标滚轮放大
+[REBUILD_PROBE] checks=16 failed=1
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

@@ -1,0 +1,21 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+PROBE kernel_boot PASS
+PROBE world_scene PASS
+WORLD SEED 595935726
+PROBE world_loaded PASS
+PROBE fish_layer PASS
+PROBE layers_ready PASS
+PROBE fish_job_ran PASS
+PROBE fish_job_idle PASS
+PROBE fish state: sea=6571 waters=7414 spots=0 candidates=0 rect=[P: (0, 222), S: (38, 49)] cells=[]
+PROBE a_fish_spots SKIP: 当前视野没有 已探索+开阔水+离岸3..6+屏幕内 的候选（spots=0）
+PROBE b_spot_cell SKIP: 没有鱼窝可检查
+PROBE c_fish_per_spot SKIP: 没有鱼窝可检查
+PROBE d_spot_spacing SKIP: 没有鱼窝可检查
+PROBE e_stability_3s PASS
+PROBE note: 引擎 SCRIPT ERROR 无法在进程内捕获，e 项以 436 帧状态稳定代替（3 秒窗口）
+PROBE skipped: 4
+RESULT: 8 passed, 0 failed

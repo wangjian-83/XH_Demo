@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "sub": true,
+  "id": "贤妻平静Bt",
+  "name": "贤妻·平静",
+  "desc": "平静时守着自家屋门：对话中站住；夜里回家；白天在门口小范围走动。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "talkBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condDialogue",
+              "type": "dialogueActive",
+              "props": {}
+            },
+            {
+              "id": "leafWaitTalk",
+              "type": "action",
+              "props": {
+                "action": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nightBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condNight",
+              "type": "isNight",
+              "props": {}
+            },
+            {
+              "id": "leafHome",
+              "type": "action",
+              "props": {
+                "action": "home",
+                "speed": 95
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWander",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 2,
+            "pause": [
+              1.5,
+              3.5
+            ],
+            "speed": 85
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "talkBranch": [
+        340,
+        80
+      ],
+      "condDialogue": [
+        620,
+        80
+      ],
+      "leafWaitTalk": [
+        900,
+        80
+      ],
+      "nightBranch": [
+        340,
+        240
+      ],
+      "condNight": [
+        620,
+        240
+      ],
+      "leafHome": [
+        900,
+        240
+      ],
+      "leafWander": [
+        340,
+        420
+      ]
+    }
+  }
+}

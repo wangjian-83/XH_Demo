@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "npc",
+  "id": "npc_mood_bt",
+  "name": "NPC 情绪机（行为树版）",
+  "desc": "与 npc_mood 同一套情绪调度，改用纯行为树表达：阶段名存黑板 mood.mode，「阶段推进」按原图 12 条过渡的顺序判断，命中就换阶段；「阶段体」用子树跑对应情绪的行为树。情绪值仍由情绪层唯一写，这里只读。对外状态名仍是 calm/angry/moved/happy，对白与 state_time 计时口径不变；行为树之间不互相跳。",
+  "blackboard": {
+    "vars": [
+      {
+        "key": "mood.mode",
+        "name": "当前情绪阶段",
+        "type": "string",
+        "default": "calm"
+      }
+    ]
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "小翠的情绪总控：每拍先看情绪值，超过阈值就换情绪（下面那 12 条「当…时：如果…→切到…」），然后按当前情绪跑对应的行为树。情绪值由事件推高、随时间衰减，这里只读不写。"
+      },
+      "children": [
+        {
+          "id": "advance_then_body",
+          "type": "sequence",
+          "props": {
+            "note": "先跑一次阶段推进（可能改阶段），再按最新阶段产出这一拍的动作。"
+          },
+          "children": [
+            {
+              "id": "advance",
+              "type": "force_success",
+              "props": {
+                "note": "情绪切换规则：12 条按顺序试，命中一条就换情绪，本拍不再看后面的。"
+              },
+              "children": [
+                {
+                  "id": "transitions",
+                  "type": "selector",
+                  "props": {
+                    "note": "这 12 条就是全部情绪规则，按顺序试，命中一条就换情绪。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_calm_angry",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「平静」时：如果怒气 > 60 → 切到「生气」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_calm_angry_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "门：情绪必须是「平静」"
+                          }
+                        },
+                        {
+                          "id": "tr_ca_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.angry",
+                            "value": 60,
+                            "note": "怒气 > 60"
+                          }
+                        },
+                        {
+                          "id": "tr_calm_angry_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "切到「生气」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_calm_moved",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「平静」时：如果感动 > 50 → 切到「感动」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_calm_moved_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "门：情绪必须是「平静」"
+                          }
+                        },
+                        {
+                          "id": "tr_cm_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.moved",
+                            "value": 50,
+                            "note": "感动 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_calm_moved_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "切到「感动」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_angry_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「生气」时：如果怒气 < 40 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_angry_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "门：情绪必须是「生气」"
+                          }
+                        },
+                        {
+                          "id": "tr_ac_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.angry",
+                            "value": 40,
+                            "note": "怒气 < 40"
+                          }
+                        },
+                        {
+                          "id": "tr_angry_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_angry_moved",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「生气」时：如果感动 > 50 → 切到「感动」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_angry_moved_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "门：情绪必须是「生气」"
+                          }
+                        },
+                        {
+                          "id": "tr_am_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.moved",
+                            "value": 50,
+                            "note": "感动 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_angry_moved_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "切到「感动」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_moved_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「感动」时：如果感动 < 30 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_moved_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "门：情绪必须是「感动」"
+                          }
+                        },
+                        {
+                          "id": "tr_mc_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.moved",
+                            "value": 30,
+                            "note": "感动 < 30"
+                          }
+                        },
+                        {
+                          "id": "tr_moved_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_moved_angry",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「感动」时：如果怒气 > 60 → 切到「生气」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_moved_angry_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "门：情绪必须是「感动」"
+                          }
+                        },
+                        {
+                          "id": "tr_ma_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.angry",
+                            "value": 60,
+                            "note": "怒气 > 60"
+                          }
+                        },
+                        {
+                          "id": "tr_moved_angry_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "切到「生气」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_calm_happy",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「平静」时：如果开心 > 50 → 切到「开心」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_calm_happy_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "门：情绪必须是「平静」"
+                          }
+                        },
+                        {
+                          "id": "tr_ch_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.happy",
+                            "value": 50,
+                            "note": "开心 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_calm_happy_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "切到「开心」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_angry_happy",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「生气」时：如果开心 > 50 → 切到「开心」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_angry_happy_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "门：情绪必须是「生气」"
+                          }
+                        },
+                        {
+                          "id": "tr_ah_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.happy",
+                            "value": 50,
+                            "note": "开心 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_angry_happy_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "切到「开心」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_moved_happy",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「感动」时：如果开心 > 50 → 切到「开心」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_moved_happy_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "门：情绪必须是「感动」"
+                          }
+                        },
+                        {
+                          "id": "tr_mh_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.happy",
+                            "value": 50,
+                            "note": "开心 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_moved_happy_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "切到「开心」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_happy_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「开心」时：如果开心 < 30 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_happy_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "门：情绪必须是「开心」"
+                          }
+                        },
+                        {
+                          "id": "tr_hc_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.happy",
+                            "value": 30,
+                            "note": "开心 < 30"
+                          }
+                        },
+                        {
+                          "id": "tr_happy_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_happy_angry",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「开心」时：如果怒气 > 60 → 切到「生气」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_happy_angry_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "门：情绪必须是「开心」"
+                          }
+                        },
+                        {
+                          "id": "tr_ha_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.angry",
+                            "value": 60,
+                            "note": "怒气 > 60"
+                          }
+                        },
+                        {
+                          "id": "tr_happy_angry_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "angry",
+                            "note": "切到「生气」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_happy_moved",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「开心」时：如果感动 > 50 → 切到「感动」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_happy_moved_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "mood.mode",
+                            "value": "happy",
+                            "note": "门：情绪必须是「开心」"
+                          }
+                        },
+                        {
+                          "id": "tr_hm_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.moved",
+                            "value": 50,
+                            "note": "感动 > 50"
+                          }
+                        },
+                        {
+                          "id": "tr_happy_moved_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "mood.mode",
+                            "value": "moved",
+                            "note": "切到「感动」"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bodies",
+              "type": "selector",
+              "props": {
+                "note": "按当前情绪跑对应的行为树：平静=日常、生气=愤怒踱步、感动=跟随、开心=雀跃。"
+              },
+              "children": [
+                {
+                  "id": "body_calm",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「平静」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_calm_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "mood.mode",
+                        "value": "calm",
+                        "note": "门：情绪必须是「平静」"
+                      }
+                    },
+                    {
+                      "id": "body_calm_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_daily_life",
+                        "state_name": "calm",
+                        "note": "跑「npc_daily_life」—— 日常：对话中站住、夜里回家、白天在门口小逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_angry",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「生气」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_angry_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "mood.mode",
+                        "value": "angry",
+                        "note": "门：情绪必须是「生气」"
+                      }
+                    },
+                    {
+                      "id": "body_angry_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_emotion_angry",
+                        "state_name": "angry",
+                        "note": "跑「npc_emotion_angry」—— 愤怒踱步：在小范围里快步走来走去"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_moved",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「感动」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_moved_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "mood.mode",
+                        "value": "moved",
+                        "note": "门：情绪必须是「感动」"
+                      }
+                    },
+                    {
+                      "id": "body_moved_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_emotion_moved",
+                        "state_name": "moved",
+                        "note": "跑「npc_emotion_moved」—— 感动跟随：跟着主角保持一点距离"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_happy",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「开心」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_happy_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "mood.mode",
+                        "value": "happy",
+                        "note": "门：情绪必须是「开心」"
+                      }
+                    },
+                    {
+                      "id": "body_happy_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_emotion_happy",
+                        "state_name": "happy",
+                        "note": "跑「npc_emotion_happy」—— 开心雀跃：在出生点附近快步转悠"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallback_unknown_mode",
+          "type": "sequence",
+          "props": {
+            "note": "阶段名不在表里：复位到平静"
+          },
+          "children": [
+            {
+              "id": "fallback_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "mood.mode",
+                "value": "calm",
+                "note": "切到「平静」"
+              }
+            },
+            {
+              "id": "fallback_act",
+              "type": "subtree",
+              "props": {
+                "tree": "npc_daily_life",
+                "state_name": "calm",
+                "note": "跑「npc_daily_life」—— 日常：对话中站住、夜里回家、白天在门口小逛"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layout_manual": false
+  }
+}

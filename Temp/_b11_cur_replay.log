@@ -1,0 +1,268 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-05 16-58-50.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:324)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _run (res://Temp/_b11_crashshot_probe.gd:26)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 770367130
+INTERACT_DATA buildings=2026-11-28T11:29:34 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+HITCH[明显] f=120 用时=196.4ms(平时16.7) 调度=0.4 物理=0.0 脚本=195.2 绘制=0.8 | 视图外其余=181.18;镜头与流式=7.50;流式收挂=6.00;走路=0.41 | 节点+687/-641 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@378;TextureRect@MapRoot/Objects/@Control@378;Control@SceneCenter/MapClip/MapRoot;TextureRect@MapClip/MapRoot/NpcXray;Control@MapClip/MapRoot/Objects
+HITCH 前后几帧(第120帧附近) f117=16.75[平:调0.09/物0.02/脚14.75/绘1.90] f118=16.57[平:调0.42/物0.04/脚14.65/绘1.45] f119=16.76[平:调0.38/物0.01/脚14.43/绘1.94] f120=196.39[明显:调0.35/物0.01/脚195.21/绘0.81]
+PROBE restored=true hero=(202, 920)
+HITCH[尖峰] f=121 用时=82.8ms(平时16.7) 调度=7.5 物理=0.0 脚本=72.0 绘制=3.3 | 视图外其余=38.58;走路=14.02;流式收挂=12.06;镜头与流式=6.07 | 节点+720/-398 Control@root/Kernel;TextureRect@root/Kernel/@Control@161;TextureRect@root/Kernel/@Control@161;Control@root/Kernel;TextureRect@root/Kernel/@Control@149;TextureRect@root/Kernel/@Control@149
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+HITCH[抖动] f=147 用时=43.3ms(平时16.7) 调度=0.1 物理=0.0 脚本=9.6 绘制=33.6 | 鱼=7.42;走路=1.61;物件重排=1.06;台风画面=0.29 | 节点+94/-0 Node2D@MapClip/MapRoot/Objects;ColorRect@MapRoot/Objects/FishJump;ColorRect@MapRoot/Objects/FishJump;ColorRect@MapRoot/Objects/FishJump;Sprite2D@MapRoot/Objects/FishJump;ColorRect@MapRoot/Objects/FishJump
+PROBE world_frozen=false battle=false hero=(202, 920)
+PROBE stream_rect=[P: (172, 890), S: (61, 61)] stream_cells=3721 cell_tokens=279
+PROBE pool={ "tree:tree_pine": { "idle": 5, "active": 25, "resident": 10 }, "tree:tree_autumn": { "idle": 4, "active": 14, "resident": 10 }, "tree:tree_green": { "idle": 6, "active": 21, "resident": 10 }, "tree:tree_yellow": { "idle": 1, "active": 35, "resident": 10 }, "tree:tree_pine_large": { "idle": 2, "active": 27, "resident": 10 }, "tree:tree_pine_small": { "idle": 1, "active": 26, "resident": 10 }, "tree:tree_pink": { "idle": 0, "active": 31, "resident": 10 }, "tree:tree_willow": { "idle": 0, "active": 30, "resident": 10 }, "monster:qilin": { "idle": 8, "active": 2, "resident": 10 }, "gather:wood": { "idle": 10, "active": 0, "resident": 10 }, "gather:herb": { "idle": 10, "active": 0, "resident": 10 }, "monster:yaoguai_brute": { "idle": 10, "active": 0, "resident": 10 }, "monster:shanxiao": { "idle": 10, "active": 0, "resident": 10 }, "badge:treasure-map": { "idle": 9, "active": 1, "resident": 10 }, "prop:pavilion:land": { "idle": 9, "active": 1, "resident": 10 }, "prop:lantern:land": { "idle": 8, "active": 2, "resident": 10 }, "prop:paifang:land": { "idle": 9, "active": 1, "resident": 10 }, "prop:cottage:land": { "idle": 9, "active": 1, "resident": 10 }, "prop:tower:land": { "idle": 9, "active": 1, "resident": 10 }, "town:blue": { "idle": 9, "active": 1, "resident": 10 }, "prop:watchtower:land": { "idle": 9, "active": 1, "resident": 10 }, "prop:temple:land": { "idle": 9, "active": 1, "resident": 10 }, "mountain:small": { "idle": 0, "active": 27, "resident": 10 }, "mountain:big": { "idle": 0, "active": 27, "resident": 10 }, "rock:one": { "idle": 9, "active": 1, "resident": 10 }, "monster:yaoguai_enchantress": { "idle": 9, "active": 1, "resident": 10 }, "monster:swordswoman_female": { "idle": 9, "active": 1, "resident": 10 }, "mine:coins": { "idle": 9, "active": 1, "resident": 10 }, "monster:baize": { "idle": 9, "active": 1, "resident": 10 } }
+PROBE obj town @(201, 914) spec=true tokens=["town:blue vis=true sprite_vis=true tex=true"]
+PROBE obj prop paifang@(199, 919) spec=true tokens=["prop:paifang:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop lantern@(200, 920) spec=true tokens=["prop:lantern:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop lantern@(200, 918) spec=true tokens=["prop:lantern:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop pavilion@(204, 919) spec=true tokens=["prop:pavilion:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop temple@(194, 916) spec=true tokens=["prop:temple:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop watchtower@(194, 921) spec=true tokens=["prop:watchtower:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop tower@(209, 917) spec=true tokens=["prop:tower:land vis=true sprite_vis=true tex=true"]
+PROBE obj prop cottage@(209, 922) spec=true tokens=["prop:cottage:land vis=true sprite_vis=true tex=true"]
+PROBE obj chest @(196, 912) spec=true tokens=["badge:treasure-map vis=true sprite_vis=false tex=false"]
+PROBE obj mountain hill@(190, 911) spec=true tokens=["mountain:small vis=true sprite_vis=true tex=true"]
+PROBE obj mountain big@(191, 911) spec=true tokens=["mountain:big vis=true sprite_vis=true tex=true"]
+PROBE obj mountain big@(192, 911) spec=true tokens=["mountain:big vis=true sprite_vis=true tex=true"]
+PROBE obj mountain hill@(193, 911) spec=true tokens=["mountain:small vis=true sprite_vis=true tex=true"]
+PROBE inst_sprites wind=209 fish=0 other=0
+PROBE shot saved
+HITCH[明显] f=260 用时=252.7ms(平时16.7) 调度=246.2 物理=0.0 脚本=5.6 绘制=0.8 | 走路=2.65;鱼=2.37;镜头与流式=0.43;天气闸=0.05 | 节点+0/-0 
+HITCH 前后几帧(第260帧附近) f257=16.58[平:调0.13/物0.02/脚3.15/绘13.28] f258=16.65[平:调0.12/物0.13/脚2.99/绘13.42] f259=16.63[平:调0.13/物0.02/脚11.26/绘5.22] f260=252.68[明显:调246.21/物0.01/脚5.63/绘0.84]
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+PERF 统计 帧=261 平时=16.67ms 窗口最差=252.68ms 尖峰=3 抖动=1 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-05 16-58-50.csv
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 12 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 48: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 49: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 50: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 51: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 52: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 53: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 54: leaked 2796202 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 55: leaked 524288 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 56: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 57: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 122: leaked 174762 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 123: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

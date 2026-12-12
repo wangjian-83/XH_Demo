@@ -1,0 +1,113 @@
+TOTAL 108
+  dot            32
+  func           1
+  string         59
+  token          16
+CharacterProbe.gd:81 [token] begins_with | 			if str(_child.name).begins_with("Slot_"):
+CharacterProbe.gd:96 [token] begins_with | 			if str(_child.name).begins_with("Tab"):
+CharacterProbe.gd:235 [token] distance_to | 	Check(_delta.distance_to(Vector2(-200, 0)) < 2.0, "拖顶边面板左移 %.0f px（期望 200）" % _delta.x)
+CharacterProbe.gd:22 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+CharacterProbe.gd:24 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+CharacterProbe.gd:26 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+CharacterProbe.gd:27 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+CharacterProbe.gd:81 [dot] begins_with | 			if str(_child.name).begins_with("Slot_"):
+CharacterProbe.gd:91 [dot] BAG_SIZE | 		Check(_cells == DataModelDefine.BAG_SIZE, "当前包摆了 %d 格（应为 %d）" % [_cells, DataModelDefine.BAG_SIZE])
+CharacterProbe.gd:91 [dot] BAG_SIZE | 		Check(_cells == DataModelDefine.BAG_SIZE, "当前包摆了 %d 格（应为 %d）" % [_cells, DataModelDefine.BAG_SIZE])
+CharacterProbe.gd:96 [dot] begins_with | 			if str(_child.name).begins_with("Tab"):
+CharacterProbe.gd:98 [dot] BAG_COUNT | 	Check(_tabs != null and _tabCount == DataModelDefine.BAG_COUNT, "8 个背包标签（实测 %d）" % _tabCount)
+CharacterProbe.gd:235 [dot] distance_to | 	Check(_delta.distance_to(Vector2(-200, 0)) < 2.0, "拖顶边面板左移 %.0f px（期望 200）" % _delta.x)
+ChatEnterProbe.gd:69 [string] chat_enter | PROBE chat_enter done pass=%d fail=%d
+ChatProbe.gd:39 [string] popup_visible | PROBE popup_visible=%s scroll_mode=%d event_mode=%d event_filter=%d
+ChatProbe.gd:39 [string] scroll_mode | PROBE popup_visible=%s scroll_mode=%d event_mode=%d event_filter=%d
+ChatProbe.gd:39 [string] event_mode | PROBE popup_visible=%s scroll_mode=%d event_mode=%d event_filter=%d
+ChatProbe.gd:39 [string] event_filter | PROBE popup_visible=%s scroll_mode=%d event_mode=%d event_filter=%d
+ChatProbe.gd:47 [string] last_bottom_over | PROBE closed lines=%d last_bottom_over=%+.1f scroll_h=%.1f
+ChatProbe.gd:47 [string] scroll_h | PROBE closed lines=%d last_bottom_over=%+.1f scroll_h=%.1f
+ChatProbe.gd:54 [string] chat_closed | PROBE saved res://tests/_chat_closed.png
+ChatProbe.gd:63 [string] chat_open | PROBE saved res://tests/_chat_open.png
+HudBtnHitProbe.gd:85 [token] get_center | 	var _sc := _shop.get_global_rect().get_center()
+HudBtnHitProbe.gd:85 [dot] get_center | 	var _sc := _shop.get_global_rect().get_center()
+HudBtnHitProbe.gd:88 [string] shop_hits | PROBE click shop %s -> shop_hits=%d dig_hits=%d hovered=%s
+HudBtnHitProbe.gd:88 [string] dig_hits | PROBE click shop %s -> shop_hits=%d dig_hits=%d hovered=%s
+SettingsSceneCheck.gd:4 [func] _initialize | func _initialize() -> void:
+SettingsSceneCheck.gd:16 [token] ends_with | 	_ok = _ok and _script != null and _script.resource_path.ends_with("SettingsView.gd")
+SettingsSceneCheck.gd:16 [dot] ends_with | 	_ok = _ok and _script != null and _script.resource_path.ends_with("SettingsView.gd")
+SettingsSceneCheck.gd:8 [string] SETTINGS_CHECK | [SETTINGS_CHECK] FAIL: 场景加载失败
+SettingsSceneCheck.gd:18 [string] SETTINGS_CHECK | [SETTINGS_CHECK] %s
+ShopButtonProbe.gd:67 [token] get_center | 					and absf(_shop.get_global_rect().get_center().y - _dig.get_global_rect().get_center().y) <= 2.0,
+ShopButtonProbe.gd:67 [token] get_center | 					and absf(_shop.get_global_rect().get_center().y - _dig.get_global_rect().get_center().y) <= 2.0,
+ShopButtonProbe.gd:40 [dot] SCENE_WORLD | 	var _world: Node = (load(ConstDefine.SCENE_WORLD) as PackedScene).instantiate()
+ShopButtonProbe.gd:67 [dot] get_center | 					and absf(_shop.get_global_rect().get_center().y - _dig.get_global_rect().get_center().y) <= 2.0,
+ShopButtonProbe.gd:67 [dot] get_center | 					and absf(_shop.get_global_rect().get_center().y - _dig.get_global_rect().get_center().y) <= 2.0,
+ShopBuyProbe.gd:26 [dot] UI_TOAST | 	toastHandle = Kernel.Events.Subscribe(Topics.UI_TOAST, OnToast, 0, false, self)
+ShopBuyProbe.gd:101 [dot] UI_TOAST | 		Kernel.Events.Unsubscribe(Topics.UI_TOAST, toastHandle)
+ShopBuyProbe.gd:103 [string] SHOP_BUY | [SHOP_BUY] RESULT pass=%d fail=%d
+TuningProbe.gd:12 [string] random_map_editor | res://Addons/RandomMapEditor/MapEditorPanel.tscn
+TuningProbe.gd:121 [string] wind_light | PROBE runtime hero=%.0f reveal=%d bird=%.2f wind_light=%.2f wind_moderate=%.2f
+TuningProbe.gd:121 [string] wind_moderate | PROBE runtime hero=%.0f reveal=%d bird=%.2f wind_light=%.2f wind_moderate=%.2f
+TuningProbe.gd:147 [string] reveal_cells | PROBE runtime reveal_cells=%d max_extent=%.0fpx
+TuningProbe.gd:147 [string] max_extent | PROBE runtime reveal_cells=%d max_extent=%.0fpx
+TuningProbe.gd:176 [string] first_fail | PROBE first_fail:
+UiPauseProbe.gd:65 [token] distance_to | 	Check((_world.get("heroView").get("_heroToken") as Control).position.distance_to(_mapBefore) > 1.0, "大地图开着角色能走")
+UiPauseProbe.gd:83 [token] distance_to | 	Check(_before.distance_to(_after) < 0.5, "暂停期间角色不动")
+UiPauseProbe.gd:98 [token] get_center | 		var _pos := _closeButton.get_global_rect().get_center()
+UiPauseProbe.gd:133 [token] distance_to | 			if _token.position.distance_to(_start) > 1.0:
+UiPauseProbe.gd:18 [dot] SCENE_WORLD | 	var _world: Node = (load(ConstDefine.SCENE_WORLD) as PackedScene).instantiate()
+UiPauseProbe.gd:65 [dot] distance_to | 	Check((_world.get("heroView").get("_heroToken") as Control).position.distance_to(_mapBefore) > 1.0, "大地图开着角色能走")
+UiPauseProbe.gd:83 [dot] distance_to | 	Check(_before.distance_to(_after) < 0.5, "暂停期间角色不动")
+UiPauseProbe.gd:98 [dot] get_center | 		var _pos := _closeButton.get_global_rect().get_center()
+UiPauseProbe.gd:133 [dot] distance_to | 			if _token.position.distance_to(_start) > 1.0:
+UiPauseProbe.gd:168 [string] PAUSE_PROBE | [PAUSE_PROBE] checks=%d failed=%d
+UiSplitLoadProbe.gd:30 [string] UI_SPLIT_LOAD | UI_SPLIT_LOAD %d/%d%s
+UiSplitLoadProbe.gd:44 [string] mini_texture | HUD 句柄 mini_texture
+UiSplitLoadProbe.gd:45 [string] mini_markers | HUD 句柄 mini_markers
+UiSplitLoadProbe.gd:46 [string] mini_hero | HUD 句柄 mini_hero
+UiSplitLoadProbe.gd:48 [string] bottom_bar | HUD 句柄 bottom_bar
+UiSplitLoadProbe.gd:49 [string] chat_popup | HUD 句柄 chat_popup
+UiSplitLoadProbe.gd:51 [string] team_toggle | HUD 句柄 team_toggle
+UiSplitLoadProbe.gd:52 [string] team_slot_bar | HUD 句柄 team_slot_bar
+UiSplitLoadProbe.gd:53 [string] team_edit_panel | HUD 句柄 team_edit_panel
+UiSplitLoadProbe.gd:54 [string] ai_panel | HUD 句柄 ai_panel
+UiSplitLoadProbe.gd:55 [string] virtual_joystick | HUD 句柄 virtual_joystick
+UiSplitLoadProbe.gd:56 [string] big_map | HUD 句柄 big_map
+UiSplitLoadProbe.gd:57 [string] role_badge | HUD 句柄 role_badge
+UiSplitLoadProbe.gd:58 [string] map_button | HUD 句柄 map_button
+UiSplitLoadProbe.gd:59 [string] back_button | HUD 句柄 back_button
+UiSplitLoadProbe.gd:60 [string] settings_button | HUD 句柄 settings_button
+UiSplitLoadProbe.gd:61 [string] ai_button | HUD 句柄 ai_button
+UiSplitLoadProbe.gd:62 [string] title_label | HUD 句柄 title_label
+UiSplitLoadProbe.gd:66 [string] loading_root | 读条句柄 loading_root
+UiSplitLoadProbe.gd:67 [string] loading_status | 读条句柄 loading_status
+UiSplitLoadProbe.gd:68 [string] loading_progress | 读条句柄 loading_progress
+UiSplitLoadProbe.gd:69 [string] loading_percent | 读条句柄 loading_percent
+WorldHudModuleProbe.gd:50 [dot] MOVE_MODE_DIRECT | 		"fnEffectiveMoveMode": func() -> Variant: return ConstDefine.MOVE_MODE_DIRECT,
+WorldHudModuleProbe.gd:52 [string] get__map_w | get__map_w
+WorldHudModuleProbe.gd:53 [string] set__map_w | set__map_w
+WorldHudModuleProbe.gd:54 [string] get__map_h | get__map_h
+WorldHudModuleProbe.gd:55 [string] set__map_h | set__map_h
+WorldHudModuleProbe.gd:56 [string] get__loaded | get__loaded
+WorldHudModuleProbe.gd:57 [string] set__loaded | set__loaded
+TestInteractionUi.gd:147 [dot] COLOR_GREEN | 	Check((_bar.get_node("%Result") as Label).get_theme_color("font_color") == ConstDefine.COLOR_GREEN, "成功结果绿色")
+TestInteractionUi.gd:153 [dot] COLOR_RED | 	Check((_bar.get_node("%Result") as Label).get_theme_color("font_color") == ConstDefine.COLOR_RED, "失败结果红色")
+TestInteractionUi.gd:81 [string] open_popup | open_popup 返回 UIView（根节点挂 UIView 脚本）
+TestInteractionUi.gd:93 [string] option_selected | 点选项发 option_selected 索引 1（实际 %d）
+TestInteractionUi.gd:109 [string] close_view | close_view 关闭对话
+TestInteractionUi.gd:150 [string] hide_result | hide_result 收起
+UiEnemyClick.gd:126 [token] begins_with | 	Check(_hpText.text.begins_with("生命"), "显示敌方生命")
+UiEnemyClick.gd:128 [token] begins_with | 	Check(_statusLabel.text.begins_with("状态："), "显示敌方状态栏")
+UiEnemyClick.gd:126 [dot] begins_with | 	Check(_hpText.text.begins_with("生命"), "显示敌方生命")
+UiEnemyClick.gd:128 [dot] begins_with | 	Check(_statusLabel.text.begins_with("状态："), "显示敌方状态栏")
+UiEnemyClick.gd:15 [string] ui_enemy_click_slot | user://saves/ui_enemy_click_slot.json
+UiFlow.gd:72 [token] distance_to | 			Check(_after.distance_to(_before) > 10.0, "棋子位置随移动变化")
+UiFlow.gd:73 [token] distance_to | 			Check(_after.distance_to(_expected) < 2.0, "棋子落在目标格（偏差 %.1f）" % _after.distance_to(_expected))
+UiFlow.gd:73 [token] distance_to | 			Check(_after.distance_to(_expected) < 2.0, "棋子落在目标格（偏差 %.1f）" % _after.distance_to(_expected))
+UiFlow.gd:25 [dot] BATTLE_FINISHED | 	Kernel.Events.Subscribe(Topics.BATTLE_FINISHED, OnBattleFinished, 0, false, self)
+UiFlow.gd:26 [dot] BATTLE_REQUESTED | 	Kernel.Events.Dispatch(Topics.BATTLE_REQUESTED, {
+UiFlow.gd:72 [dot] distance_to | 			Check(_after.distance_to(_before) > 10.0, "棋子位置随移动变化")
+UiFlow.gd:73 [dot] distance_to | 			Check(_after.distance_to(_expected) < 2.0, "棋子落在目标格（偏差 %.1f）" % _after.distance_to(_expected))
+UiFlow.gd:73 [dot] distance_to | 			Check(_after.distance_to(_expected) < 2.0, "棋子落在目标格（偏差 %.1f）" % _after.distance_to(_expected))
+UiFlow.gd:16 [string] ui_flow_slot | user://saves/ui_flow_slot.json
+UiFlow.gd:87 [string] BATTLE_FINISHED | 收到 BATTLE_FINISHED 事件
+UiShape.gd:15 [string] ui_shape_slot | user://saves/ui_shape_slot.json
+UiSkill.gd:16 [string] ui_skill_slot | user://saves/ui_skill_slot.json
+UiSkillOff.gd:15 [string] ui_skill_off_slot | user://saves/ui_skill_off_slot.json

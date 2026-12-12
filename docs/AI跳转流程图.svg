@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="#F8FAFC"/>
+
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+    <!-- 标题 -->
+    <text x="60" y="62" font-size="30" font-weight="700" fill="#0F172A">AI 跳转模型：换的是「情绪状态」，不是「行为图」</text>
+    <text x="60" y="96" font-size="16" fill="#475569">行为图（BT）之间没有任何连线；它只被调度器换绑 —— 当前这一步走完，下一拍才生效</text>
+
+    <!-- ① 世界 / 事件源 -->
+    <rect x="60" y="140" width="410" height="200" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+    <text x="84" y="176" font-size="18" font-weight="700" fill="#1E3A8A">① 世界 / 事件源</text>
+    <text x="84" y="210" font-size="14" fill="#334155">NPC B 靠近 A</text>
+    <text x="84" y="238" font-size="14" fill="#334155">查关系表：亲密 + 久别</text>
+    <text x="84" y="266" font-size="14" fill="#334155">派事件「久别重逢」</text>
+    <text x="84" y="306" font-size="12" fill="#64748B">事件只是输入：事件 ≠ 情绪</text>
+
+    <!-- ② 情绪计算层 -->
+    <rect x="550" y="120" width="420" height="350" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+    <text x="574" y="156" font-size="18" font-weight="700" fill="#92400E">② 情绪计算层（图外 · 唯一写情绪）</text>
+    <text x="574" y="182" font-size="12" fill="#A16207">常驻：每拍 + 每来一条事件都在算</text>
+
+    <text x="574" y="222" font-size="14" fill="#334155">愤怒</text>
+    <rect x="650" y="208" width="280" height="16" rx="8" fill="#FEE2E2"/>
+    <rect x="650" y="208" width="151" height="16" rx="8" fill="#EF4444"/>
+    <text x="946" y="222" font-size="13" text-anchor="end" fill="#B91C1C">72 → 54</text>
+
+    <text x="574" y="264" font-size="14" fill="#334155">感动</text>
+    <rect x="650" y="250" width="280" height="16" rx="8" fill="#FFEDD5"/>
+    <rect x="650" y="250" width="162" height="16" rx="8" fill="#F59E0B"/>
+    <text x="946" y="264" font-size="13" text-anchor="end" fill="#B45309">12 → 58</text>
+
+    <text x="574" y="318" font-size="13" fill="#334155">性格系数：暴躁 ×1.2 · 念旧 ×1.5（性格只调系数）</text>
+    <text x="574" y="346" font-size="13" fill="#334155">随时间衰减：每秒 −1（没事件时慢慢回平静）</text>
+    <text x="574" y="382" font-size="13" fill="#334155">事件来源：对话 / 受击 / 送礼 / 久别重逢…</text>
+    <text x="574" y="430" font-size="12" fill="#A16207">它只产出「当前情绪」，不指定下一步演什么</text>
+
+    <!-- ③ 调度器 -->
+    <rect x="1050" y="120" width="490" height="350" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="1074" y="156" font-size="18" font-weight="700" fill="#5B21B6">③ 调度器（情绪状态机 FSM）</text>
+    <text x="1074" y="186" font-size="14" fill="#334155">只做三件事：读情绪 / 切状态 / 绑图</text>
+    <text x="1074" y="212" font-size="14" fill="#334155">每个状态的动作 = 跑某张图（图引用）</text>
+    <text x="1074" y="252" font-size="12.5" font-weight="600" fill="#6D28D9">真正的跳转只在这里：情绪状态 愤怒 → 感动</text>
+
+    <rect x="1080" y="290" width="140" height="56" rx="28" fill="#FEE2E2" stroke="#EF4444" stroke-width="2"/>
+    <text x="1150" y="316" font-size="16" font-weight="700" text-anchor="middle" fill="#991B1B">愤怒</text>
+    <text x="1150" y="335" font-size="11" text-anchor="middle" fill="#B91C1C">当前</text>
+
+    <line x1="1222" y1="318" x2="1294" y2="318" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arOrange)"/>
+    <text x="1258" y="305" font-size="11" text-anchor="middle" fill="#C2410C">感动 &gt; 阈值</text>
+
+    <rect x="1300" y="290" width="140" height="56" rx="28" fill="#FFEDD5" stroke="#F97316" stroke-width="2"/>
+    <text x="1370" y="316" font-size="16" font-weight="700" text-anchor="middle" fill="#9A3412">感动</text>
+    <text x="1370" y="335" font-size="11" text-anchor="middle" fill="#C2410C">阈值后</text>
+
+    <!-- 愤怒图 / 感动图 -->
+    <rect x="1050" y="560" width="210" height="200" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="1070" y="594" font-size="15" font-weight="700" fill="#065F46">npc_angry（愤怒图）</text>
+    <text x="1070" y="626" font-size="13" fill="#334155">摔东西 / 骂人 / 拒卖</text>
+    <text x="1070" y="652" font-size="13" fill="#334155">只读情绪，只干活</text>
+    <rect x="1182" y="718" width="62" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="1213" y="733" font-size="11" text-anchor="middle" fill="#92400E">当前</text>
+
+    <rect x="1330" y="560" width="210" height="200" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="1350" y="594" font-size="15" font-weight="700" fill="#065F46">npc_moved（感动图）</text>
+    <text x="1350" y="626" font-size="13" fill="#334155">跑向 B / 说话 / 拥抱</text>
+    <text x="1350" y="652" font-size="13" fill="#334155">被换上来才执行</text>
+    <rect x="1462" y="718" width="62" height="22" rx="11" fill="#E0E7FF" stroke="#818CF8"/>
+    <text x="1493" y="733" font-size="11" text-anchor="middle" fill="#3730A3">换图后</text>
+
+    <!-- 禁止直跳 -->
+    <line x1="1264" y1="650" x2="1326" y2="650" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="1287" y1="642" x2="1303" y2="658" stroke="#DC2626" stroke-width="3"/>
+    <line x1="1303" y1="642" x2="1287" y2="658" stroke="#DC2626" stroke-width="3"/>
+    <text x="1295" y="682" font-size="11" text-anchor="middle" fill="#DC2626">禁止直跳</text>
+
+    <!-- 执行器 -->
+    <rect x="1050" y="840" width="490" height="170" rx="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="1074" y="876" font-size="18" font-weight="700" fill="#334155">④ 执行器（地面执行器）</text>
+    <text x="1074" y="908" font-size="13" fill="#334155">每拍执行 BT 给的 1 个动作：走格 / 停 / 播动作</text>
+    <text x="1074" y="936" font-size="13" fill="#334155">走完一步 / 干够时间 → 回执</text>
+    <text x="1074" y="964" font-size="13" fill="#334155">回执只喂回 BT 的 ctx，不改情绪</text>
+
+    <!-- 箭头：A → B -->
+    <line x1="470" y1="240" x2="542" y2="240" stroke="#2563EB" stroke-width="2" marker-end="url(#arBlue)"/>
+    <text x="506" y="230" font-size="12" text-anchor="middle" fill="#1D4ED8">事件</text>
+
+    <!-- 箭头：B → C -->
+    <line x1="970" y1="290" x2="1042" y2="290" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="1006" y="272" font-size="11" text-anchor="middle" fill="#92400E">读情绪</text>
+
+    <!-- 箭头：调度器 → 当前图 / 下一张图 -->
+    <line x1="1150" y1="346" x2="1150" y2="552" stroke="#7C3AED" stroke-width="2" marker-end="url(#arPurple)"/>
+    <text x="1164" y="440" font-size="12" fill="#6D28D9">跑 npc_angry</text>
+    <path d="M1370,346 L1370,500 L1430,500 L1430,552" fill="none" stroke="#EA580C" stroke-width="2.2" marker-end="url(#arOrange)"/>
+    <text x="1378" y="490" font-size="12" fill="#C2410C">换图（下一拍）</text>
+
+    <!-- 箭头：BT → 执行器（每拍动作） -->
+    <line x1="1150" y1="760" x2="1150" y2="832" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="1164" y="822" font-size="11" fill="#475569">本拍动作</text>
+    <line x1="1430" y1="760" x2="1430" y2="832" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- 执行器 → BT：完成回执（虚线） -->
+    <line x1="1085" y1="838" x2="1085" y2="768" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arDash)"/>
+    <text x="1074" y="826" font-size="11" text-anchor="end" fill="#64748B">完成回执</text>
+
+    <!-- 行为图 → 情绪计算层：旁路事件（虚线，不在循环里） -->
+    <path d="M1070,560 L1070,516 L940,516 L940,474" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2 4" marker-end="url(#arDash)"/>
+    <text x="1005" y="506" font-size="11" text-anchor="middle" fill="#64748B">旁路 · 发事件（可选，不回传）</text>
+
+    <!-- 每拍序号 -->
+    <circle cx="1010" cy="290" r="11" fill="#334155"/>
+    <text x="1010" y="294" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+    <circle cx="1150" cy="408" r="11" fill="#5B21B6"/>
+    <text x="1150" y="412" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+    <circle cx="1150" cy="798" r="11" fill="#334155"/>
+    <text x="1150" y="802" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+    <circle cx="1085" cy="800" r="11" fill="#64748B"/>
+    <text x="1085" y="804" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">4</text>
+
+    <!-- 每拍循环说明 -->
+    <rect x="550" y="560" width="420" height="285" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="574" y="596" font-size="17" font-weight="700" fill="#0F172A">↻ 每拍循环（一直转，不依赖事件）</text>
+    <text x="574" y="632" font-size="13" fill="#334155">① 调度器读当前情绪（情绪层在旁边自己算）</text>
+    <text x="574" y="660" font-size="13" fill="#334155">② 情绪变了 → 换当前图；没变 → 继续用这张</text>
+    <text x="574" y="688" font-size="13" fill="#334155">③ 图从根跑一遍 → 选出这一刻 1 个动作</text>
+    <text x="574" y="716" font-size="13" fill="#334155">④ 执行器把动作推一帧；完成一格/一段 →</text>
+    <text x="590" y="740" font-size="13" fill="#334155">回执只回图（让序列进下一个节点）</text>
+    <text x="574" y="778" font-size="12" fill="#64748B">行为节点不是每个都回情绪层；只有图主动</text>
+    <text x="574" y="800" font-size="12" fill="#64748B">「发事件」才进情绪层（旁路，不回传）。</text>
+
+    <!-- 换图全过程 -->
+    <rect x="60" y="380" width="410" height="300" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="84" y="416" font-size="18" font-weight="700" fill="#0F172A">换图全过程（你的例子）</text>
+    <text x="84" y="454" font-size="13" fill="#334155">① B 靠近 A（世界侧发现）</text>
+    <text x="84" y="482" font-size="13" fill="#334155">② 关系表：亲密 + 久别 → 派事件</text>
+    <text x="84" y="510" font-size="13" fill="#334155">③ 计算：愤怒 72→54，感动 12→58</text>
+    <text x="84" y="538" font-size="13" fill="#334155">④ 情绪：愤怒 → 感动（真正的跳转）</text>
+    <text x="84" y="566" font-size="13" fill="#334155">⑤ 调度器换图：angry → moved</text>
+    <text x="84" y="594" font-size="13" fill="#334155">⑥ 执行器：这一步走完，下一拍跑 moved</text>
+    <text x="84" y="636" font-size="12" fill="#64748B">行为图之间没有任何连线。</text>
+
+    <!-- 三条红线 -->
+    <rect x="60" y="720" width="410" height="250" rx="14" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="84" y="756" font-size="18" font-weight="700" fill="#991B1B">三条红线</text>
+    <text x="84" y="792" font-size="13" fill="#7F1D1D">✕ 行为节点不许直连 / 直跳另一张图</text>
+    <text x="84" y="824" font-size="13" fill="#7F1D1D">✕ 行为节点不许直接改情绪分</text>
+    <text x="84" y="856" font-size="13" fill="#7F1D1D">✕ 计算层只出情绪，不指定「下一步演什么」</text>
+    <text x="84" y="904" font-size="12" fill="#64748B">要换行为：改情绪 → 调度器 → 换图。</text>
+
+    <!-- 图例 -->
+    <rect x="550" y="1000" width="420" height="178" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="574" y="1034" font-size="16" font-weight="700" fill="#0F172A">图例</text>
+    <line x1="574" y1="1062" x2="624" y2="1062" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="636" y="1067" font-size="12" fill="#334155">读 / 调度 / 执行</text>
+    <line x1="574" y1="1092" x2="624" y2="1092" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arDash)"/>
+    <text x="636" y="1097" font-size="12" fill="#334155">完成回执（只回图，不是跳转）</text>
+    <line x1="574" y1="1122" x2="624" y2="1122" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="2 4" marker-end="url(#arDash)"/>
+    <text x="636" y="1127" font-size="12" fill="#334155">旁路 · 发事件（可选，不进循环）</text>
+    <line x1="574" y1="1152" x2="624" y2="1152" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="592" y1="1144" x2="606" y2="1160" stroke="#DC2626" stroke-width="3"/>
+    <line x1="606" y1="1144" x2="592" y2="1160" stroke="#DC2626" stroke-width="3"/>
+    <text x="636" y="1157" font-size="12" fill="#334155">禁止的直跳（图与图 / 直接改情绪）</text>
+  </g>
+</svg>

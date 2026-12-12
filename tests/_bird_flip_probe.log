@@ -1,0 +1,27 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE sprite_ready PASS
+PROBE process_hook PASS
+PROBE g1_single_art_layer PASS
+PROBE g2_art_size PASS
+PROBE g3_flip_axis_centered PASS
+PROBE g4_art_centered PASS
+PROBE prep_deadzone_input PASS
+PROBE prep_chatter_input PASS
+PROBE prep_long_wobble_input PASS
+PROBE a_vertical_no_flip PASS
+PROBE b_deadzone_no_flip PASS
+PROBE c_long_leg_no_flip PASS
+PROBE d1_chatter_still_flips PASS
+PROBE d2_chatter_rate PASS
+PROBE d3_chatter_gap PASS
+PROBE e1_circle_flips PASS
+PROBE e2_circle_no_double_flip PASS
+PROBE e3_circle_final_heading PASS
+PROBE f1_reverse_not_wedged PASS
+PROBE f2_reverse_heading PASS
+PROBE g_straight_no_flip PASS
+PROBE h_heading_is_pm_one PASS
+PROBE i_flip_matches_heading PASS
+RESULT: 23 passed, 0 failed

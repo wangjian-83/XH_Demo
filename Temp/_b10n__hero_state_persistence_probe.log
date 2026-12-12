@@ -1,0 +1,34 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 角色服务提供当前法力
+  PASS 新英雄当前法力等于上限
+  PASS 下一场按保存生命开场
+  PASS 下一场按保存法力开场
+  PASS 0 血英雄不参战
+  PASS 全队 0 血时没有可上场队伍
+  PASS 法力药品可日常使用
+  PASS 日常使用实际恢复法力
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _run (res://tests/_hero_state_persistence_probe.gd:94)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL 战后结算探针战斗胜利
+  FAIL 胜利后写回当前生命（含战后 1% 恢复）
+  FAIL 胜利后写回当前法力
+  PASS 重复结算不重复写状态
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _run (res://tests/_hero_state_persistence_probe.gd:105)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL 失败后保留剩余生命
+  FAIL 失败后保留剩余法力
+RESULT: 9 passed, 5 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

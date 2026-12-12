@@ -1,0 +1,8 @@
+TOTAL: 7
+('AudioMgr.gd', 23, 'match_bind_bad', 'Instance')
+('AudioService.gd', 812, 'param_used_with_underscore', '_onFinished')
+('AudioService.gd', 849, 'param_used_with_underscore', '_path')
+('AudioService.gd', 1018, 'param_used_with_underscore', '_path')
+('AudioService.gd', 1105, 'param_used_with_underscore', '_zone')
+('AudioService.gd', 1126, 'param_used_with_underscore', '_zone')
+('AudioService.gd', 1148, 'param_used_with_underscore', '_zone')

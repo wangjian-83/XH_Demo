@@ -1,0 +1,190 @@
+[
+  {
+    "id": 1,
+    "tag": "alchemy_fang_sijunzi",
+    "name": "四君子汤",
+    "door": "alchemy",
+    "desc": "人参、白术、茯苓、甘草。益气健脾。",
+    "output": {
+      "fang_sijunzi": 1
+    },
+    "materials": {
+      "herb_renshen": 3,
+      "herb_baizhu": 3,
+      "herb_fuling": 3,
+      "herb_gancao": 2
+    },
+    "blueprint": "bp_fang_sijunzi",
+    "duration_seconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "tag": "alchemy_fang_siwu",
+    "name": "四物汤",
+    "door": "alchemy",
+    "desc": "熟地黄、当归、白芍、川芎。补血调血。",
+    "output": {
+      "fang_siwu": 1
+    },
+    "materials": {
+      "herb_shudihuang": 4,
+      "herb_danggui": 3,
+      "herb_baishao": 3,
+      "herb_chuanxiong": 2
+    },
+    "blueprint": "bp_fang_siwu",
+    "duration_seconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "tag": "alchemy_fang_liuwei",
+    "name": "六味地黄丸",
+    "door": "alchemy",
+    "desc": "熟地黄、山茱萸、山药、泽泻、牡丹皮、茯苓。三补三泻，滋阴补肾。",
+    "output": {
+      "fang_liuwei": 1
+    },
+    "materials": {
+      "herb_shudihuang": 4,
+      "herb_shanzhuyu": 2,
+      "herb_shanyao": 2,
+      "herb_zexie": 2,
+      "herb_mudanpi": 2,
+      "herb_fuling": 2
+    },
+    "blueprint": "bp_fang_liuwei",
+    "duration_seconds": 4.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "tag": "alchemy_fang_guizhi",
+    "name": "桂枝汤",
+    "door": "alchemy",
+    "desc": "桂枝、白芍、生姜、大枣、甘草。解肌发表，调和营卫。",
+    "output": {
+      "fang_guizhi": 1
+    },
+    "materials": {
+      "herb_guizhi": 3,
+      "herb_baishao": 3,
+      "herb_shengjiang": 3,
+      "herb_dazao": 2,
+      "herb_gancao": 2
+    },
+    "blueprint": "bp_fang_guizhi",
+    "duration_seconds": 3.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "tag": "alchemy_fang_xiaochaihu",
+    "name": "小柴胡汤",
+    "door": "alchemy",
+    "desc": "柴胡、黄芩、人参、半夏、甘草、生姜、大枣。和解少阳。",
+    "output": {
+      "fang_xiaochaihu": 1
+    },
+    "materials": {
+      "herb_chaihu": 4,
+      "herb_huangqin": 2,
+      "herb_renshen": 2,
+      "herb_banxia": 2,
+      "herb_gancao": 1,
+      "herb_shengjiang": 2,
+      "herb_dazao": 2
+    },
+    "blueprint": "bp_fang_xiaochaihu",
+    "duration_seconds": 4.0,
+    "workbench": "none"
+  },
+  {
+    "id": 6,
+    "tag": "alchemy_minor_healing",
+    "name": "初级治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potion_minor_healing": 1
+    },
+    "materials": {
+      "mat_peacebloom": 1,
+      "mat_silverleaf": 1,
+      "mat_empty_vial": 1
+    },
+    "blueprint": "bp_alchemy_minor_healing",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 7,
+    "tag": "alchemy_lesser_healing",
+    "name": "次级治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potion_lesser_healing": 1
+    },
+    "materials": {
+      "potion_minor_healing": 1,
+      "mat_briarthorn": 1
+    },
+    "blueprint": "bp_alchemy_lesser_healing",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 8,
+    "tag": "alchemy_healing",
+    "name": "治疗药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potion_healing": 1
+    },
+    "materials": {
+      "mat_briarthorn": 2,
+      "mat_mageroyal": 1
+    },
+    "blueprint": "bp_alchemy_healing",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 9,
+    "tag": "alchemy_lesser_mana",
+    "name": "次级法力药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potion_lesser_mana": 1
+    },
+    "materials": {
+      "mat_mageroyal": 1,
+      "mat_stranglekelp": 1,
+      "mat_empty_vial": 1
+    },
+    "blueprint": "bp_alchemy_lesser_mana",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 10,
+    "tag": "alchemy_greater_mana",
+    "name": "强效法力药水",
+    "door": "alchemy",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "potion_greater_mana": 1
+    },
+    "materials": {
+      "mat_mageroyal": 2,
+      "mat_stranglekelp": 2
+    },
+    "blueprint": "bp_alchemy_greater_mana",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  }
+]

@@ -1,0 +1,364 @@
+[
+  {
+    "id": 1,
+    "name": "矿洞",
+    "kind": "mine",
+    "variant": "",
+    "sprite": "art/world/towns/mine.webp",
+    "desc": "嵌在山脚的矿洞。",
+    "interact": {
+      "point": [
+        -1.321,
+        -1.587
+      ],
+      "clickPoint": [
+        -1.351,
+        -1.597
+      ],
+      "passage": [],
+      "blocked": [
+        [
+          -2.0,
+          -1.0
+        ],
+        [
+          -3.0,
+          -1.0
+        ],
+        [
+          -3.0,
+          -2.0
+        ],
+        [
+          -3.0,
+          -3.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          -2.0,
+          -3.0
+        ],
+        [
+          -1.0,
+          -3.0
+        ],
+        [
+          -1.0,
+          -2.0
+        ]
+      ]
+    },
+    "trigger": "mouse",
+    "interactRange": 4.6,
+    "clickRange": 1.8,
+    "outputs": [
+      {
+        "item": "石料",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 4.0,
+        "max": 4.0,
+        "mode": "fixed"
+      }
+    ],
+    "mode": "fixed"
+  },
+  {
+    "id": 2,
+    "name": "古松",
+    "kind": "prop",
+    "variant": "treePineLarge",
+    "sprite": "art/world/props/treePineLarge.webp",
+    "desc": "高大的古松。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "passage": [],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interactRange": 3.8,
+    "clickRange": 2.0
+  },
+  {
+    "id": 3,
+    "name": "松树",
+    "kind": "prop",
+    "variant": "treePine",
+    "sprite": "art/world/props/treePine.webp",
+    "desc": "常见的松树。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 2.0
+  },
+  {
+    "id": 4,
+    "name": "小松",
+    "kind": "prop",
+    "variant": "treePineSmall",
+    "sprite": "art/world/props/treePineSmall.webp",
+    "desc": "低矮的小松。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 2.0
+  },
+  {
+    "id": 5,
+    "name": "垂柳",
+    "kind": "prop",
+    "variant": "treeWillow",
+    "sprite": "art/world/props/treeWillow.webp",
+    "desc": "河边的垂柳。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 2.0
+  },
+  {
+    "id": 6,
+    "name": "绿树",
+    "kind": "prop",
+    "variant": "treeGreen",
+    "sprite": "art/world/props/treeGreen.webp",
+    "desc": "枝叶茂密的绿树。",
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 2.0,
+    "interact": {
+      "point": [
+        -0.635,
+        -0.77
+      ],
+      "clickPoint": [
+        -0.675,
+        -0.81
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "花树",
+    "kind": "prop",
+    "variant": "treePink",
+    "sprite": "art/world/props/treePink.webp",
+    "desc": "开粉花的花树。",
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 1.6,
+    "interact": {
+      "point": [
+        -0.699,
+        -0.854
+      ],
+      "clickPoint": [
+        -0.699,
+        -0.957
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "黄叶树",
+    "kind": "prop",
+    "variant": "treeYellow",
+    "sprite": "art/world/props/treeYellow.webp",
+    "desc": "黄叶的树。",
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 1.8,
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "clickPoint": [
+        -1.013,
+        -1.04
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "秋树",
+    "kind": "prop",
+    "variant": "treeAutumn",
+    "sprite": "art/world/props/treeAutumn.webp",
+    "desc": "秋天的树。",
+    "trigger": "mouse",
+    "interactRange": 3.0,
+    "clickRange": 1.6,
+    "interact": {
+      "point": [
+        -1.153,
+        -1.153
+      ],
+      "clickPoint": [
+        -1.266,
+        -1.406
+      ]
+    }
+  },
+  {
+    "name": "矿洞·金币",
+    "kind": "mine",
+    "resource": "gold",
+    "mode": "fixed",
+    "outputs": [
+      {
+        "item": "gold",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 50,
+        "max": 50
+      }
+    ],
+    "id": 10,
+    "sprite": "art/world/towns/mine.webp",
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "矿洞·木材",
+    "kind": "mine",
+    "resource": "sawmill",
+    "mode": "fixed",
+    "outputs": [
+      {
+        "item": "木材",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "random",
+        "min": 2,
+        "max": 5
+      },
+      {
+        "item": "通用零件",
+        "mode": "random",
+        "chance": 0.2,
+        "quantityMode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "id": 11,
+    "sprite": "art/world/towns/mine.webp",
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "资源点·金币",
+    "kind": "resource",
+    "resource": "gold",
+    "mode": "fixed",
+    "sprite": "",
+    "outputs": [
+      {
+        "item": "gold",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 30,
+        "max": 30
+      }
+    ],
+    "id": 12,
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "资源点·矿石",
+    "kind": "resource",
+    "resource": "ore",
+    "mode": "fixed",
+    "sprite": "",
+    "outputs": [
+      {
+        "item": "石料",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "id": 13,
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "山石·石料",
+    "kind": "rock",
+    "mode": "fixed",
+    "sprite": "",
+    "outputs": [
+      {
+        "item": "石料",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "id": 14,
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "山脉·石料",
+    "kind": "mountain",
+    "mode": "fixed",
+    "sprite": "",
+    "outputs": [
+      {
+        "item": "石料",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "id": 15,
+    "desc": "资源产出配置行。"
+  },
+  {
+    "name": "山石景物·石料",
+    "kind": "prop",
+    "mode": "fixed",
+    "sprite": "",
+    "outputs": [
+      {
+        "item": "石料",
+        "mode": "fixed",
+        "chance": 1.0,
+        "quantityMode": "fixed",
+        "min": 2,
+        "max": 2
+      }
+    ],
+    "id": 16,
+    "desc": "资源产出配置行。"
+  }
+]

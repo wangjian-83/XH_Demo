@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+PROBE 战斗服务提供无头结算入口 PASS
+PROBE 无头结算返回成功 PASS
+PROBE 攻方归属方获胜 PASS
+PROBE 结果保留归属队伍 PASS
+PROBE 生成归属奖励计划 PASS
+PROBE 无头结算不写玩家数据 PASS
+PROBE 只判实际阵亡成员死亡（2） PASS
+PROBE 死亡事件按世界成员 id 精确发送 PASS
+PROBE 守方获胜时归属方未获胜 PASS
+PROBE 归属方失败不发奖励 PASS
+PROBE 失败无头结算仍不写玩家数据 PASS
+RESULT: 11 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

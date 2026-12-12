@@ -1,0 +1,45 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE 采集认资源点/矿洞 PASS
+PROBE 采集认石头/山脉 PASS
+PROBE 采集认石阵景物/树景物 PASS
+PROBE 建筑不归采集 PASS
+SCRIPT ERROR: Invalid call. Nonexistent function 'Store' in base 'RefCounted (FakeService)'.
+   at: MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+       [1] _run (res://tests/_interaction_provider_probe.gd:81)
+PROBE 草地可挖 FAIL
+SCRIPT ERROR: Invalid call. Nonexistent function 'Store' in base 'RefCounted (FakeService)'.
+   at: MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+       [1] _run (res://tests/_interaction_provider_probe.gd:83)
+PROBE 水面不可挖 PASS
+SCRIPT ERROR: Invalid call. Nonexistent function 'Store' in base 'RefCounted (FakeService)'.
+   at: MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+   GDScript backtrace (most recent call first):
+       [0] MatchesGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:31)
+       [1] _run (res://tests/_interaction_provider_probe.gd:86)
+PROBE 有物件的格不可挖 PASS
+SCRIPT ERROR: Invalid call. Nonexistent function 'DigLedger' in base 'RefCounted (FakeService)'.
+   at: InteractGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:39)
+   GDScript backtrace (most recent call first):
+       [0] InteractGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:39)
+       [1] _run (res://tests/_interaction_provider_probe.gd:87)
+PROBE 挖草地返回成功 FAIL
+PROBE 挖掘发了一次奖励 FAIL
+PROBE 挖掘广播 GROUND_DUG FAIL
+SCRIPT ERROR: Invalid call. Nonexistent function 'DigLedger' in base 'RefCounted (FakeService)'.
+   at: InteractGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:39)
+   GDScript backtrace (most recent call first):
+       [0] InteractGround (res://Assets/Scripts/Adventure/interactions/DigProvider.gd:39)
+       [1] _run (res://tests/_interaction_provider_probe.gd:93)
+PROBE 冷却中再挖不发奖只提示 FAIL
+PROBE local 模式同步解析 PASS
+PROBE queued 模式只入队 FAIL
+PROBE poll 后解析一次 FAIL
+PROBE 重复 request_id 不重复执行 PASS
+PROBE interaction_provider done pass=8 fail=7

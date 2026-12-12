@@ -1,0 +1,224 @@
+[
+  {
+    "id": 1,
+    "name": "矿洞",
+    "kind": "mine",
+    "variant": "",
+    "sprite": "art/world/towns/mine.webp",
+    "desc": "嵌在山脚的矿洞。",
+    "interact": {
+      "point": [
+        -1.321,
+        -1.587
+      ],
+      "click_point": [
+        -1.351,
+        -1.597
+      ],
+      "passage": [],
+      "blocked": [
+        [
+          -2,
+          -1
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          -1,
+          -2
+        ]
+      ]
+    },
+    "trigger": "mouse",
+    "interact_range": 4.6,
+    "click_range": 1.8,
+    "tag": "mine"
+  },
+  {
+    "id": 2,
+    "name": "古松",
+    "kind": "prop",
+    "variant": "tree_pine_large",
+    "sprite": "art/world/props/tree_pine_large.webp",
+    "desc": "高大的古松。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "passage": [],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interact_range": 3.8,
+    "click_range": 2.0,
+    "tag": "tree_pine_large"
+  },
+  {
+    "id": 3,
+    "name": "松树",
+    "kind": "prop",
+    "variant": "tree_pine",
+    "sprite": "art/world/props/tree_pine.webp",
+    "desc": "常见的松树。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 2.0,
+    "tag": "tree_pine"
+  },
+  {
+    "id": 4,
+    "name": "小松",
+    "kind": "prop",
+    "variant": "tree_pine_small",
+    "sprite": "art/world/props/tree_pine_small.webp",
+    "desc": "低矮的小松。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 2.0,
+    "tag": "tree_pine_small"
+  },
+  {
+    "id": 5,
+    "name": "垂柳",
+    "kind": "prop",
+    "variant": "tree_willow",
+    "sprite": "art/world/props/tree_willow.webp",
+    "desc": "河边的垂柳。",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "blocked": []
+    },
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 2.0,
+    "tag": "tree_willow"
+  },
+  {
+    "id": 6,
+    "name": "绿树",
+    "kind": "prop",
+    "variant": "tree_green",
+    "sprite": "art/world/props/tree_green.webp",
+    "desc": "枝叶茂密的绿树。",
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 2.0,
+    "tag": "tree_green",
+    "interact": {
+      "point": [
+        -0.635,
+        -0.77
+      ],
+      "click_point": [
+        -0.675,
+        -0.81
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "花树",
+    "kind": "prop",
+    "variant": "tree_pink",
+    "sprite": "art/world/props/tree_pink.webp",
+    "desc": "开粉花的花树。",
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 1.6,
+    "tag": "tree_pink",
+    "interact": {
+      "point": [
+        -0.699,
+        -0.854
+      ],
+      "click_point": [
+        -0.699,
+        -0.957
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "黄叶树",
+    "kind": "prop",
+    "variant": "tree_yellow",
+    "sprite": "art/world/props/tree_yellow.webp",
+    "desc": "黄叶的树。",
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 1.8,
+    "tag": "tree_yellow",
+    "interact": {
+      "point": [
+        -1.0,
+        -1.0
+      ],
+      "click_point": [
+        -1.013,
+        -1.04
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "秋树",
+    "kind": "prop",
+    "variant": "tree_autumn",
+    "sprite": "art/world/props/tree_autumn.webp",
+    "desc": "秋天的树。",
+    "trigger": "mouse",
+    "interact_range": 3.0,
+    "click_range": 1.6,
+    "tag": "tree_autumn",
+    "interact": {
+      "point": [
+        -1.153,
+        -1.153
+      ],
+      "click_point": [
+        -1.266,
+        -1.406
+      ]
+    }
+  }
+]

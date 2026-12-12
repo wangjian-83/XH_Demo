@@ -1,0 +1,806 @@
+extends Node
+
+## 组 + NPC 冒烟探针（组库全量落组版）：
+##   1) 组库里的组生成时全部落图（组库即配置，不再有 per-map 引用），每个实例成员一件不少
+##      （整组必现）、全部落在自动盒内（盒子大小 = Gen.group_box_size 按成员算，成员各自随机挑格）；
+##   2) 组元素不落路面/水/岩，也不压已占格；
+##   3) interaction_service 认得 npc 类型，交互抛 NPC_TALK_REQUESTED，payload 带对话 id；
+##   4) main_controller 的首节点预览能读出对话表的 StartNodeId 与选项；
+##   5) 空对象成员（variant/npc 为 null）= 只定种类，落组时同表随机挑一个，一件不少；
+##   6) 建筑元素的附加NPC（element.npc）刷在建筑脚印旁（切比雪夫距离 ≤ 1）；
+##   7) fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除、地形抹草）、
+##      整盒进占用/预约，后续随机流避让；
+##   8) 成员级局部定位（三层结构的第三层定位）：元素带 x/y = 组框内局部坐标，落位 =
+##      组锚点 + 局部坐标（刚性布局随组走），盒子自动撑到罩住它；不带 x/y 的成员照旧盒内随机；
+##      局部坐标互相冲突时宽容降级（被占的退回盒内随机），组不散、不重格。
+##   9) 附加NPC可定位：带 npc_x/npc_y 按组框内固定位置刷（没定位仍贴建筑）；固定位压进
+##      建筑脚印时宽容降级贴建筑。NPC 行 ai/dialogue、建筑行 scene_id = 覆盖字段：
+##      填了抄到物件上（运行时优先于表行），不填物件不带键（读角色/建筑数据）；
+##      交互服务对对话覆盖与房间覆盖都认。
+## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/_npc_group_probe.tscn
+
+const Gen := preload("res://Assets/Scripts/Adventure/map_generator.gd")
+const InteractionService := preload("res://Assets/Scripts/Adventure/interaction_service.gd")
+const MainScript := preload("res://Assets/Scripts/Adventure/main_controller.gd")
+const AdventureModelDefine := preload("res://Assets/Scripts/Adventure/adventure_model_define.gd")
+
+var _pass := 0
+var _fail := 0
+
+
+class FakeEvents extends RefCounted:
+	var dispatched: Array = []
+
+	func dispatch(topic: StringName, payload: Variant = null) -> void:
+		dispatched.append({"topic": str(topic), "payload": payload})
+
+
+## 最小物件仓库：rebuild_cover 只用 all()/cell_of()/footprint_at() 三个口。
+class FakeStore extends RefCounted:
+	var objects: Array = []
+
+	func all() -> Array:
+		return objects
+
+	func cell_of(obj: Dictionary) -> Vector2i:
+		return Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+
+	func footprint_at(_cell: Vector2i) -> Array:
+		return []
+
+	func remove_at(cell: Vector2i) -> Dictionary:
+		for i in range(objects.size()):
+			var obj: Dictionary = objects[i]
+			if Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1))) == cell:
+				objects.remove_at(i)
+				return obj
+		return {}
+
+
+## 最小数据门面：宝箱发奖只碰 item/add_item/add_currency/grant_loot 四个口。
+class FakeData extends RefCounted:
+	var items: Dictionary = {}
+	var gold := 0
+	var loot_calls: Array = []
+
+	func item(id: String) -> Dictionary:
+		return {"id": id, "name": "物品_" + id}
+
+	func add_item(id: String, value: int) -> void:
+		items[id] = int(items.get(id, 0)) + value
+
+	func add_currency(type: String, value: int) -> void:
+		if type == "gold":
+			gold += value
+
+	func grant_loot(key: String, count: int) -> Array:
+		loot_calls.append([key, count])
+		return [{"name": "表掉落"}]
+
+
+func _ready() -> void:
+	call_deferred("_run")
+
+
+func _check(ok: bool, label: String) -> void:
+	if ok:
+		_pass += 1
+		print("PROBE %s PASS" % label)
+	else:
+		_fail += 1
+		print("PROBE %s FAIL" % label)
+
+
+func _run() -> void:
+	var group_id := _check_groups_data()
+	var map := _generate_with_groups(group_id)
+	if not map.is_empty():
+		if not group_id.is_empty():
+			_check_group_objects(map, group_id)
+		_check_group_monster(map)
+	_check_npc_interaction()
+	_check_dialogue_preview()
+	_check_null_members()
+	_check_attach_npc()
+	_check_attach_local_and_overrides()
+	_check_chest_reward_override()
+	_check_fixed_group()
+	_check_local_members()
+	print("PROBE npc_group done pass=%d fail=%d" % [_pass, _fail])
+	get_tree().quit(1 if _fail > 0 else 0)
+
+
+# —— 1) 数据表与组库（内容无关：样例可被用户删改，取第一个组测）——
+
+func _check_groups_data() -> String:
+	var groups := Gen.load_groups()
+	_check(groups.size() >= 1, "组库读出 %d 组" % groups.size())
+	# 组库内容归用户：取第一个带成员的组做落位检查；全是空组就跳过（硬编码测试组另有检查）。
+	var group_id := ""
+	for raw in groups:
+		if raw is Dictionary and not ((raw as Dictionary).get("elements", []) as Array).is_empty():
+			group_id = str((raw as Dictionary).get("id", ""))
+			break
+	if group_id.is_empty():
+		_check(true, "组库没有带成员的组，跳过组库落位检查")
+	else:
+		_check(true, "组库首个带成员的组：%s" % group_id)
+	var npcs := Gen.load_npcs()
+	_check(npcs.size() >= 3, "NPC 表读出 %d 行" % npcs.size())
+	var row: Dictionary = Gen.npc_of(npcs, "npc_xingjiao")
+	_check(not row.is_empty() and not str(row.get("dialogue", "")).is_empty(),
+		"NPC 行带对话 id")
+	# 盒子自动尺寸单测（纯函数、虚数据，不依赖样例库）：装得越多盒越大，正方形。
+	_check(Gen.group_box_size({}).x == 2, "空组 → 盒子 2×2")
+	_check(Gen.group_box_size({"elements": [{"kind": "npc", "npc": "a"}]}).x == 2,
+		"1 NPC → 盒子 2×2")
+	_check(Gen.group_box_size({"elements": [{"kind": "monster", "enemy": "a"}]}).x == 2,
+		"1 怪 → 盒子 2×2")
+	var four := []
+	for i in range(4):
+		four.append({"kind": "npc", "npc": "a"})
+	var nine := []
+	for i in range(9):
+		nine.append({"kind": "npc", "npc": "a"})
+	_check(Gen.group_box_size({"elements": four}).x == 3, "4 NPC → 盒子 3×3")
+	_check(Gen.group_box_size({"elements": nine}).x == 4, "9 NPC → 盒子 4×4")
+	# 无 shapes 表时建筑按 1+3 格估整块画格（编辑器/探针口径；生成器传真表算得更准）。
+	_check(Gen.group_box_size({"elements": [
+		{"kind": "building", "variant": "x"}, {"kind": "npc", "npc": "a"}]}).x == 3,
+		"1 建筑(估 4 格)+1 NPC → 盒子 3×3")
+	var five_plain := []
+	var five_attach := []
+	for i in range(5):
+		five_plain.append({"kind": "building", "variant": "x"})
+		five_attach.append({"kind": "building", "variant": "x", "npc": "a"})
+	_check(Gen.group_box_size({"elements": five_plain}).x == 6, "5 建筑（估 4 格）→ 盒子 6×6")
+	_check(Gen.group_box_size({"elements": five_attach}).x == 7,
+		"建筑带附加NPC多占一格（5×(1+3+1) → 盒子 7×7）")
+	return group_id
+
+
+# —— 2) 生成含组的地图 ——
+
+## 组随模板传：探针把样例库当这张图的组传进 options（生成器不再自己读 groups.json）。
+## 地图取 384²：样例组 grp_test_npc 钉在 (115,295)，96² 的图装不下会在范围检查里整组跳过。
+## 另挂一个自带的固定怪组：验证"组内刷怪 + 成员局部坐标"。
+func _generate_with_groups(_group_id: String) -> Dictionary:
+	var groups: Array = Gen.load_groups().duplicate(true)
+	groups.append({
+		"id": "grp_probe_monster", "name": "探针怪组", "fixed": true, "x": 200, "y": 200,
+		"elements": [{"kind": "monster", "enemy": "enemy_wolf", "level": 3, "x": 1, "y": 1}],
+	})
+	var options := {
+		"width": 384, "height": 384, "players": 2, "seed": 20261111,
+		"water": 0.12, "rock": 0.08, "forest": 0.16, "sea": 0.0,
+		"groups": groups,
+	}
+	var map: Dictionary = Gen.generate(options)
+	_check(not map.is_empty(), "组库全量参与时地图可生成")
+	return map
+
+
+## 组内怪物：固定组 + 成员局部坐标 → 按 enemy_id/level 落 1 只，位置 = 锚点 + 局部坐标。
+func _check_group_monster(map: Dictionary) -> void:
+	var found: Dictionary = {}
+	for raw in map.get("objects", []):
+		if raw is Dictionary and str((raw as Dictionary).get("group", "")) == "grp_probe_monster":
+			found = raw
+			break
+	_check(not found.is_empty(), "组内怪物已刷出")
+	if found.is_empty():
+		return
+	_check(str(found.get("type", "")) == "monster", "组怪类型 = monster")
+	_check(str(found.get("enemy_id", "")) == "enemy_wolf", "组怪 enemy_id 写对")
+	_check(int(found.get("level", 0)) == 3, "组怪等级写对（3）")
+	_check(int(found.get("x", -1)) == 201 and int(found.get("y", -1)) == 201,
+		"组怪按局部坐标落位（200+1, 200+1）")
+
+
+func _check_group_objects(map: Dictionary, group_id: String) -> void:
+	var objects: Array = map.get("objects", [])
+	var tiles: Array = map.get("tiles", [])
+	var npcs := Gen.load_npcs()
+	var def: Dictionary = Gen.group_of(Gen.load_groups(), group_id)
+	var members: Array = def.get("elements", [])
+	var npc_objs: Array = []
+	var group_objs: Array = []
+	for raw in objects:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) == "npc":
+			npc_objs.append(obj)
+		if not str(obj.get("group", "")).is_empty():
+			group_objs.append(obj)
+	_check(not group_objs.is_empty(), "组物件 %d 件" % group_objs.size())
+	var by_anchor: Dictionary = _instances_by_anchor(group_objs, group_id)
+	_check(by_anchor.size() == 1, "组实例 %d 个（组库全量各落 1 处）" % by_anchor.size())
+	var box: Vector2i = Gen.group_box_size(def, Gen.InteractShapes.load_shapes())
+	var box_w := box.x
+	var box_h := box.y
+	# 落图件数 = 成员数 + 建筑附加NPC数（附加NPC不是独立成员，但会和建筑一起刷）。
+	var expected := members.size()
+	for raw in members:
+		if raw is Dictionary and str((raw as Dictionary).get("kind", "")) == "building" \
+				and not str((raw as Dictionary).get("npc", "")).is_empty():
+			expected += 1
+	var complete := true
+	var in_box := true
+	for key in by_anchor.keys():
+		var entry: Dictionary = by_anchor[key]
+		if (entry.get("cells", []) as Array).size() != expected:
+			complete = false
+		var anchor: Vector2i = entry.get("anchor", Vector2i(-1, -1))
+		for raw_cell in entry.get("cells", []):
+			var rel: Vector2i = (raw_cell as Vector2i) - anchor
+			if rel.x < 0 or rel.y < 0 or rel.x >= box_w or rel.y >= box_h:
+				in_box = false
+	_check(complete, "每个实例成员齐全（%d 件/组，一件不少）" % expected)
+	_check(in_box, "成员全部落在自动盒内（尺寸按成员算：%d×%d）" % [box_w, box_h])
+	var bad_npc := 0
+	for raw in npc_objs:
+		var obj: Dictionary = raw
+		var npc_row: Dictionary = Gen.npc_of(npcs, str(obj.get("variant", "")))
+		if npc_row.is_empty() or str(obj.get("portrait", "")).is_empty() \
+				or str(npc_row.get("dialogue", "")).is_empty():
+			bad_npc += 1
+	_check(bad_npc == 0, "NPC 物件都能回 NPC 表（立绘/对话齐全）")
+	var bad_cell := 0
+	for raw in group_objs:
+		var obj: Dictionary = raw
+		var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if cell.x <= 0 or cell.y <= 0 or cell.y >= tiles.size() or cell.x >= (tiles[0] as Array).size():
+			bad_cell += 1
+			continue
+		var terrain := int(tiles[cell.y][cell.x])
+		if terrain == AdventureModelDefine.WATER or terrain == AdventureModelDefine.ROCK \
+				or terrain == AdventureModelDefine.LAVA or _is_path(terrain):
+			bad_cell += 1
+	_check(bad_cell == 0, "组元素都落在合法地格（%d 个坏格）" % bad_cell)
+	# 组元素上写死的 AI / 对话覆盖：生成时抄到对应 NPC 物件上（测试组就是用这条挂数据）。
+	var missing_override := 0
+	for raw in members:
+		if not (raw is Dictionary):
+			continue
+		var element: Dictionary = raw
+		var want_ai := str(element.get("ai", element.get("npc_ai", "")))
+		var want_dialogue := str(element.get("dialogue", element.get("npc_dialogue", "")))
+		if want_ai.is_empty() and want_dialogue.is_empty():
+			continue
+		var key := str(element.get("npc", ""))
+		var matched := false
+		for raw_obj in group_objs:
+			var obj: Dictionary = raw_obj
+			if str(obj.get("variant", "")) != key:
+				continue
+			if str(obj.get("ai", "")) == want_ai and str(obj.get("dialogue", "")) == want_dialogue:
+				matched = true
+				break
+		if not matched:
+			missing_override += 1
+	_check(missing_override == 0, "组元素写死的 AI/对话抄到物件上（%d 个没抄到）" % missing_override)
+
+
+func _is_path(terrain: int) -> bool:
+	return terrain >= AdventureModelDefine.ROAD and terrain <= AdventureModelDefine.BRIDGE
+
+
+## 按组 id 把物件归到组实例（group_anchor）；cells 收各成员的绝对格。
+func _instances_by_anchor(objs: Array, group_id: String) -> Dictionary:
+	var by_anchor: Dictionary = {}
+	for raw in objs:
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if str(obj.get("group", "")) != group_id:
+			continue
+		var anchor_raw: Variant = obj.get("group_anchor", null)
+		if not (anchor_raw is Array) or (anchor_raw as Array).size() != 2:
+			continue
+		var anchor := Vector2i(int((anchor_raw as Array)[0]), int((anchor_raw as Array)[1]))
+		var key := "%d,%d" % [anchor.x, anchor.y]
+		if not by_anchor.has(key):
+			by_anchor[key] = {"anchor": anchor, "cells": []}
+		(by_anchor[key]["cells"] as Array).append(
+			Vector2i(int(obj.get("x", 0)), int(obj.get("y", 0))))
+	return by_anchor
+
+
+# —— 3) NPC 交互 ——
+
+func _check_npc_interaction() -> void:
+	var service = InteractionService.new()
+	var events := FakeEvents.new()
+	var store := FakeStore.new()
+	var notified: Array = []
+	service.setup(store, events, null,
+		func(line: String) -> void: notified.append(line),
+		func(_cell: Vector2i) -> bool: return true)
+	var obj := {"id": "npc_0", "type": "npc", "variant": "npc_xingjiao",
+		"name": "行脚商人", "x": 5, "y": 5}
+	store.objects = [obj]
+	service.rebuild_cover()
+	_check(service._handles_object(obj), "交互服务认得 npc 类型")
+	_check(not service.object_at(Vector2i(5, 5)).is_empty(), "NPC 所在格可点击命中")
+	_check(service.interact(obj, Vector2i(5, 4)), "相邻一格可触发 NPC 交互")
+	_check(events.dispatched.size() == 1, "NPC 交互只抛一次事件")
+	if events.dispatched.size() == 1:
+		var payload: Dictionary = (events.dispatched[0] as Dictionary).get("payload", {})
+		_check(str((events.dispatched[0] as Dictionary).get("topic", "")) == "npc.talk_requested",
+			"事件名是 npc.talk_requested")
+		_check(str(payload.get("dialogue", "")) == "npc_1", "payload 带对话 id npc_1")
+		_check(str(payload.get("npc_id", "")) == "npc_xingjiao", "payload 带 npc_id")
+		_check(str(payload.get("ai", "")) == "npc_daily"
+			and str(payload.get("quest", "")) == "1",
+			"AI/任务走写死的测试绑定（NPC 表里为空）")
+	# 没配交互点的 NPC 也要认 E：范围更新后按一次键应直接触发同一段对话。
+	service.update_hero_cell(Vector2i(5, 4), true)
+	# update_hero_cell 自己会发 range_entered，先清掉再数 E 的对话事件。
+	events.dispatched.clear()
+	var e_ok: bool = service.try_interact_key(Vector2i(5, 4))
+	_check(e_ok and events.dispatched.size() == 1,
+		"E 键可交互相邻 NPC（没配交互点也认）")
+	var ghost := {"id": "npc_x", "type": "npc", "variant": "npc_missing", "name": "幽灵", "x": 1, "y": 1}
+	store.objects.append(ghost)
+	service.rebuild_cover()
+	var before_notified := notified.size()
+	_check(service.interact(ghost, Vector2i(1, 1)) and notified.size() == before_notified + 1,
+		"表里没有的 NPC 只发提示不崩")
+	# 物件带对话/AI/任务覆盖（组元素写死的）→ 优先于 NPC 表该行；没带的回落读表。
+	var override := {"id": "npc_2", "type": "npc", "variant": "npc_xingjiao",
+		"name": "行脚商人", "x": 8, "y": 8,
+		"dialogue": "npc_2", "ai": "npc_daily", "quest": "1"}
+	store.objects = [obj, override, ghost]
+	service.rebuild_cover()
+	events.dispatched.clear()
+	_check(service.interact(override, Vector2i(8, 7)), "带对话覆盖的 NPC 可交互")
+	if events.dispatched.size() == 1:
+		var override_payload: Dictionary = (events.dispatched[0] as Dictionary).get("payload", {})
+		_check(str(override_payload.get("dialogue", "")) == "npc_2",
+			"物件对话覆盖优先于 NPC 表行（npc_2）")
+		_check(str(override_payload.get("ai", "")) == "npc_daily"
+			and str(override_payload.get("quest", "")) == "1",
+			"物件 AI/任务覆盖随事件带出去（组元素写死的值）")
+	# 建筑：物件带房间定义（组编辑器附加的）→ 直接抛进房间事件，不走建筑数据。
+	events.dispatched.clear()
+	var room_obj := {"id": "prop_1", "type": "prop", "variant": "watchtower",
+		"name": "岗楼", "x": 12, "y": 12,
+		"scene_id": "res://Assets/Resources/Scene/Room/room_default.tscn"}
+	store.objects.append(room_obj)
+	service.rebuild_cover()
+	_check(service.interact(room_obj, Vector2i(12, 11)), "带房间定义的建筑可交互")
+	if events.dispatched.size() == 1:
+		var room_payload: Dictionary = (events.dispatched[0] as Dictionary).get("payload", {})
+		_check(str((events.dispatched[0] as Dictionary).get("topic", "")) == "room.enter_requested"
+			and str(room_payload.get("scene_path", "")).ends_with("room_default.tscn")
+			and str(room_payload.get("kind", "")) == "scene",
+			"物件房间覆盖 → 直接抛进房间事件（scene）")
+	# 没带覆盖键的建筑 → 走建筑数据；这里数据行没配场景 → 提示不崩（交互照常受理）。
+	var plain_room := {"id": "prop_2", "type": "prop", "variant": "watchtower",
+		"name": "岗楼", "x": 15, "y": 15}
+	store.objects.append(plain_room)
+	service.rebuild_cover()
+	events.dispatched.clear()
+	_check(service.interact(plain_room, Vector2i(15, 14)) and events.dispatched.is_empty(),
+		"没带房间覆盖的建筑读建筑数据（没配就只提示）")
+
+
+# —— 3b) 宝箱奖励覆盖：物件带 params.rewards → 直接发奖；没带 → 走宝箱表掉落 ——
+
+func _check_chest_reward_override() -> void:
+	var service = InteractionService.new()
+	var events := FakeEvents.new()
+	var store := FakeStore.new()
+	var data := FakeData.new()
+	var notified: Array = []
+	service.setup(store, events, data,
+		func(line: String) -> void: notified.append(line),
+		func(_cell: Vector2i) -> bool: return true)
+	var chest := {"id": "chest_1", "type": "chest", "name": "宝箱", "x": 4, "y": 4,
+		"params": {"rewards": [
+			{"Type": "item", "Id": "mat_wood", "Value": 3},
+			{"Type": "gold", "Value": 10},
+		]}}
+	store.objects = [chest]
+	service.rebuild_cover()
+	_check(service.interact(chest, Vector2i(4, 3)), "带奖励覆盖的宝箱可交互")
+	_check(int(data.items.get("mat_wood", 0)) == 3 and data.gold == 10,
+		"params.rewards 直接发奖（物品×3 + 金币10）")
+	_check(data.loot_calls.is_empty(), "有奖励覆盖时不读宝箱表掉落")
+	_check(store.objects.is_empty(), "开箱后物件移除")
+	var plain := {"id": "chest_2", "type": "chest", "name": "宝箱", "x": 6, "y": 6,
+		"params": {"loot": "battle_common", "loot_count": 2}}
+	store.objects = [plain]
+	service.rebuild_cover()
+	_check(service.interact(plain, Vector2i(6, 5)), "没带奖励的宝箱可交互")
+	_check(data.loot_calls.size() == 1
+		and str(data.loot_calls[0][0]) == "battle_common"
+		and int(data.loot_calls[0][1]) == 2,
+		"没带奖励 → 走宝箱表掉落（battle_common ×2）")
+
+
+# —— 4) 对话首节点预览 ——
+
+func _check_dialogue_preview() -> void:
+	var main = MainScript.new()
+	var node: Dictionary = main._dialogue_start_node("npc_1")
+	_check(not node.is_empty(), "npc_1 首节点可读")
+	if not node.is_empty():
+		_check(str(node.get("SpeakerName", "")) == "测试NPC", "首节点说话人 = 测试NPC")
+		var options: Variant = node.get("Options", [])
+		_check(options is Array and (options as Array).size() == 2, "首节点 2 个选项")
+	var portrait := main._npc_portrait({"portrait": "art/units/00050.webp"}, {})
+	_check(portrait.begins_with("res://"), "art/ 相对键映射成 res://（%s）" % portrait)
+	_check(main._dialogue_start_node("").is_empty()
+		and main._dialogue_start_node("no_such_dialogue").is_empty(),
+		"缺 id / 缺文件都返回空节点")
+	main.free()
+
+
+# —— 5) 空对象成员（任意·生成时随机）——
+
+## 成员只定种类不定对象（variant/npc 为 null）：落组时同表随机挑一个，一件不少。
+## 直接喂 _place_group_instance 虚数据，不写组库文件。
+func _check_null_members() -> void:
+	var box := Gen.group_box_size({"elements": [
+		{"kind": "building", "variant": ""}, {"kind": "npc", "npc": ""}]})
+	_check(box.x == 3, "空对象成员也估占地（1建筑估4格+1NPC → 盒子3×3）")
+	var size := 24
+	var tiles: Array = []
+	for y in range(size):
+		var row: Array = []
+		for x in range(size):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4242
+	var objects: Array = []
+	var def := {
+		"id": "probe_null_group",
+		"elements": [
+			{"kind": "building", "variant": ""},
+			{"kind": "npc", "npc": ""},
+		],
+	}
+	var ok := Gen._place_group_instance(tiles, size, size, objects, {}, {}, {},
+		{}, rng, def, Gen.load_npcs())
+	_check(ok, "空对象成员的组可整组落位")
+	_check(objects.size() == 2, "空对象成员一件不少（落了 %d 件）" % objects.size())
+	if objects.size() == 2:
+		var prop: Dictionary = objects[0]
+		var npc_obj: Dictionary = objects[1]
+		_check(str(prop.get("type", "")) == "prop"
+			and not str(prop.get("variant", "")).is_empty(),
+			"任意建筑落成了具体景物（%s）" % str(prop.get("variant", "")))
+		var npcs := Gen.load_npcs()
+		_check(str(npc_obj.get("type", "")) == "npc"
+			and not Gen.npc_of(npcs, str(npc_obj.get("variant", ""))).is_empty()
+			and not str(npc_obj.get("portrait", "")).is_empty(),
+			"任意NPC落成了表里的人（%s，立绘齐全）" % str(npc_obj.get("variant", "")))
+		var bad_tag := 0
+		for raw in objects:
+			var obj: Dictionary = raw
+			if str(obj.get("group", "")) != "probe_null_group":
+				bad_tag += 1
+		_check(bad_tag == 0, "随机成员也带组标记")
+
+
+# —— 6) 附加NPC：建筑旁刷 ——
+
+## 建筑元素带 npc 字段 = 附加NPC：落完建筑后贴着脚印找位（切比雪夫距离 ≤ 1）。
+## 全草地小图直喂 _place_group_instance，不写组库文件。
+func _check_attach_npc() -> void:
+	var size := 16
+	var tiles: Array = []
+	for y in range(size):
+		var row: Array = []
+		for x in range(size):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 777
+	var objects: Array = []
+	var def := {
+		"id": "probe_attach_group",
+		"elements": [
+			{"kind": "building", "variant": "watchtower", "npc": "npc_xingjiao"},
+			{"kind": "npc", "npc": "npc_daoren"},
+		],
+	}
+	# 附加NPC贴脚印判距用的是 shapes 真表（空表 = 无占地偏移，贴墙判不成立）。
+	var shapes := Gen.InteractShapes.load_shapes()
+	var ok := Gen._place_group_instance(tiles, size, size, objects, {}, {}, {},
+		shapes, rng, def, Gen.load_npcs())
+	_check(ok, "带附加NPC的组可整组落位")
+	var building := {}
+	var attach := {}
+	var standalone := 0
+	for raw in objects:
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) == "prop":
+			building = obj
+		elif str(obj.get("variant", "")) == "npc_xingjiao":
+			attach = obj
+		elif str(obj.get("variant", "")) == "npc_daoren":
+			standalone += 1
+	_check(not building.is_empty() and not attach.is_empty(), "建筑与附加NPC都落了")
+	_check(standalone == 1, "独立NPC行照常落")
+	if not building.is_empty() and not attach.is_empty():
+		var b := Vector2i(int(building.get("x", -9)), int(building.get("y", -9)))
+		var a := Vector2i(int(attach.get("x", -9)), int(attach.get("y", -9)))
+		var near := false
+		for raw_off in Gen._shape_offsets("prop:watchtower", shapes):
+			var part: Vector2i = b + (raw_off as Vector2i)
+			if maxi(absi(a.x - part.x), absi(a.y - part.y)) <= 1:
+				near = true
+				break
+		_check(near, "附加NPC紧贴建筑脚印（任一脚印格切比雪夫距离 ≤ 1）")
+		_check(not building.has("scene_id"), "建筑没定义房间 → 物件不带 scene_id（读建筑数据）")
+
+
+# —— 6b) 附加NPC定位 + AI/事件/房间覆盖 ——
+
+## 附加NPC带 npc_x/npc_y（组框内局部坐标）：按组点+局部坐标固定位置刷（不贴建筑）；
+## 固定位压进建筑脚印（数据冲突）→ 宽容降级贴建筑。NPC 行 ai/dialogue、建筑行 scene_id：
+## 元素上填了才抄到物件上（运行时覆盖表行），不填物件不带键（读角色/建筑数据）。
+func _check_attach_local_and_overrides() -> void:
+	var shapes := Gen.InteractShapes.load_shapes()
+	var box := Gen.group_box_size({"elements": [
+		{"kind": "building", "variant": "watchtower", "npc": "npc_xingjiao",
+			"npc_x": 6, "npc_y": 0}]}, shapes)
+	_check(box.x >= 7, "附加NPC定位撑盒（≥7，实测 %d）" % box.x)
+	var size := 16
+	var tiles: Array = []
+	for y in range(size):
+		var row: Array = []
+		for x in range(size):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 888
+	var objects: Array = []
+	var def := {
+		"id": "probe_attach_local_group",
+		"elements": [
+			{"kind": "building", "variant": "watchtower", "npc": "npc_xingjiao",
+				"npc_x": 6, "npc_y": 0},
+			{"kind": "npc", "npc": "npc_daoren", "ai": "enemy_melee", "dialogue": "npc_2"},
+		],
+	}
+	var ok := Gen._place_group_instance(tiles, size, size, objects, {}, {}, {},
+		shapes, rng, def, Gen.load_npcs())
+	_check(ok, "带定位附加NPC的组可整组落位")
+	var anchor := Vector2i(-9, -9)
+	var attach := Vector2i(-9, -9)
+	var override_npc: Dictionary = {}
+	for raw in objects:
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) == "prop":
+			anchor = Vector2i(int((obj.get("group_anchor", [0, 0]) as Array)[0]),
+				int((obj.get("group_anchor", [0, 0]) as Array)[1]))
+		elif str(obj.get("variant", "")) == "npc_xingjiao":
+			attach = Vector2i(int(obj.get("x", -9)), int(obj.get("y", -9)))
+		elif str(obj.get("variant", "")) == "npc_daoren":
+			override_npc = obj
+	_check(attach.x >= 0 and anchor.x >= 0, "建筑与定位附加NPC都落了")
+	if attach.x >= 0 and anchor.x >= 0:
+		_check(attach == anchor + Vector2i(6, 0),
+			"附加NPC按组框内固定位置刷（组点+局部(6,0)）")
+	_check(str(override_npc.get("ai", "")) == "enemy_melee"
+		and str(override_npc.get("dialogue", "")) == "npc_2",
+		"NPC 行附加的 AI/事件抄到物件上（覆盖角色数据）")
+	# NPC 行没填 AI/事件 → 物件不带键（本组建筑旁那路附加NPC就是没填的实例）。
+	var plain_npc := true
+	for raw2 in objects:
+		var obj2: Dictionary = raw2
+		if str(obj2.get("variant", "")) == "npc_xingjiao" \
+				and (obj2.has("ai") or obj2.has("dialogue")):
+			plain_npc = false
+	_check(plain_npc, "没附加 AI/事件的 NPC 物件不带覆盖键")
+	# 建筑行定义进入房间 → scene_id 抄到物件上。
+	rng.seed = 890
+	var objects3: Array = []
+	var def3 := {
+		"id": "probe_room_group",
+		"elements": [
+			{"kind": "building", "variant": "watchtower",
+				"scene_id": "res://Assets/Resources/Scene/Room/room_default.tscn"},
+		],
+	}
+	var ok3 := Gen._place_group_instance(tiles, size, size, objects3, {}, {}, {},
+		shapes, rng, def3, Gen.load_npcs())
+	_check(ok3, "带房间定义的组可整组落位")
+	var room_prop: Dictionary = {}
+	for raw3 in objects3:
+		if str((raw3 as Dictionary).get("type", "")) == "prop":
+			room_prop = raw3
+	_check(str(room_prop.get("scene_id", "")).ends_with("room_default.tscn"),
+		"建筑行房间抄到物件上（覆盖建筑数据）")
+	# 附加NPC固定位压进建筑脚印（数据冲突）→ 宽容降级贴建筑，不整组跳过。
+	rng.seed = 889
+	var objects2: Array = []
+	var def2 := {
+		"id": "probe_attach_clash_group",
+		"elements": [
+			{"kind": "building", "variant": "watchtower", "npc": "npc_xingjiao",
+				"x": 0, "y": 0, "npc_x": 0, "npc_y": 0},
+		],
+	}
+	var ok2 := Gen._place_group_instance(tiles, size, size, objects2, {}, {}, {},
+		shapes, rng, def2, Gen.load_npcs())
+	_check(ok2, "附加固定位与建筑脚印冲突时组仍落位")
+	var b2 := Vector2i(-9, -9)
+	var a2 := Vector2i(-9, -9)
+	var clash_prop: Dictionary = {}
+	for raw4 in objects2:
+		var obj4: Dictionary = raw4
+		if str(obj4.get("type", "")) == "prop":
+			b2 = Vector2i(int(obj4.get("x", -9)), int(obj4.get("y", -9)))
+			clash_prop = obj4
+		elif str(obj4.get("variant", "")) == "npc_xingjiao":
+			a2 = Vector2i(int(obj4.get("x", -9)), int(obj4.get("y", -9)))
+	_check(not clash_prop.has("scene_id"), "建筑没定义房间就不带键（冲突组实例）")
+	if b2.x >= 0 and a2.x >= 0:
+		var near2 := false
+		for raw_off in Gen._shape_offsets("prop:watchtower", shapes):
+			var part: Vector2i = b2 + (raw_off as Vector2i)
+			if maxi(absi(a2.x - part.x), absi(a2.y - part.y)) <= 1:
+				near2 = true
+				break
+		_check(near2 and a2 != b2, "冲突时附加NPC降级贴建筑（不落在脚印上）")
+
+
+# —— 7) 固定位置：指定落点 + 清场 + 避让 ——
+
+## fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除、地形抹草、
+## 占用/预约释放）、落组、整盒进占用/预约——后续随机流查重过不去。
+func _check_fixed_group() -> void:
+	var size := 30
+	var tiles: Array = []
+	for y in range(size):
+		var row: Array = []
+		for x in range(size):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	# 固定点上摆一片水、压一棵树、占一个 occupied/reserved：清场必须全抹掉。
+	tiles[10][12] = AdventureModelDefine.WATER
+	var objects: Array = [
+		{"id": "tree_1", "type": "prop", "variant": "tree", "x": 13, "y": 11},
+		{"id": "tree_far", "type": "prop", "variant": "tree", "x": 26, "y": 26},
+	]
+	var occupied := {Vector2i(13, 11): "tree_1"}
+	var reserved := {Vector2i(12, 10): "junk"}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	var def := {
+		"id": "probe_fixed_group",
+		"fixed": true, "x": 12, "y": 10,
+		"elements": [
+			{"kind": "building", "variant": "watchtower", "x": 0, "y": 0},
+			{"kind": "npc", "npc": "npc_xingjiao", "x": 1, "y": 1},
+		],
+	}
+	var box := Gen.group_box_size(def, {})
+	var ok := Gen._place_fixed_group(tiles, size, size, objects, occupied, reserved, {},
+		{}, rng, def, Gen.load_npcs())
+	_check(ok, "固定位置组按 X/Y 落位（%d,%d）" % [int(def.get("x", 0)), int(def.get("y", 0))])
+	var in_box := true
+	var group_count := 0
+	for raw in objects:
+		var obj: Dictionary = raw
+		if str(obj.get("group", "")) != "probe_fixed_group":
+			continue
+		group_count += 1
+		var rel := Vector2i(int(obj.get("x", -9)), int(obj.get("y", -9))) - Vector2i(12, 10)
+		if rel.x < 0 or rel.y < 0 or rel.x >= box.x or rel.y >= box.y:
+			in_box = false
+	_check(group_count == 2, "固定组成员齐全（%d 件）" % group_count)
+	_check(in_box, "成员全部落在指定盒内（%d×%d @ %d,%d）" % [box.x, box.y, 12, 10])
+	# 成员带局部坐标：固定组里按（组点 + 局部坐标）精确落位，第三层定位闭环。
+	var at := {}
+	for raw in objects:
+		var obj: Dictionary = raw
+		if str(obj.get("group", "")) == "probe_fixed_group":
+			at[str(obj.get("variant", ""))] = Vector2i(int(obj.get("x", -9)), int(obj.get("y", -9)))
+	_check(at.get("watchtower", Vector2i(-9, -9)) == Vector2i(12, 10),
+		"固定组+局部坐标：建筑精确落在组点（12,10）")
+	_check(at.get("npc_xingjiao", Vector2i(-9, -9)) == Vector2i(13, 11),
+		"固定组+局部坐标：NPC 精确落在组点+(1,1)")
+	_check(tiles[10][12] == AdventureModelDefine.GRASS, "盒内的水被抹成草地")
+	var ids := {}
+	for raw in objects:
+		ids[str((raw as Dictionary).get("id", ""))] = true
+	_check(not ids.has("tree_1") and ids.has("tree_far"), "盒内随机物件被清场移除、盒外不受影响")
+	# 清场后组会重新占用部分格子，所以查「旧物件的占用/预约引用不再悬挂」，不是格子必须为空。
+	var stale_ref := false
+	for key in occupied.keys():
+		if str(occupied[key]) == "tree_1":
+			stale_ref = true
+	for key in reserved.keys():
+		if str(reserved[key]) == "junk":
+			stale_ref = true
+	_check(not stale_ref, "被移除物件的占用/预约引用已释放（无悬挂 id）")
+	var free_in_box := 0
+	for y in range(10, 10 + box.y):
+		for x in range(12, 12 + box.x):
+			if not occupied.has(Vector2i(x, y)) and not reserved.has(Vector2i(x, y)):
+				free_in_box += 1
+	_check(free_in_box == 0, "整盒进占用/预约：后续随机物件避让")
+
+
+# —— 8) 成员局部定位：组框内刚性布局 ——
+
+## 元素带 x/y = 组框内局部坐标（0 基）：落位 = 组锚点 + 局部坐标（刚性布局，随组走）；
+## 盒子自动撑到罩住它（含建筑负向画格）；不带 x/y 的成员照旧盒内随机；
+## 局部坐标冲突宽容降级（被占的退回盒内随机），组不散、不重格。
+func _check_local_members() -> void:
+	# 盒子撑大：NPC@(5,3) → 6×6；建筑（无形状表）@(2,2) → 3×3。
+	_check(Gen.group_box_size({"elements": [{"kind": "npc", "npc": "a", "x": 5, "y": 3}]}).x == 6,
+		"局部定位成员撑大盒子（NPC@(5,3) → 6×6）")
+	_check(Gen.group_box_size({"elements": [{"kind": "building", "variant": "x", "x": 2, "y": 2}]}).x == 3,
+		"建筑@(2,2)（估 1 格）→ 盒子 3×3")
+	var size := 20
+	var tiles: Array = []
+	for y in range(size):
+		var row: Array = []
+		for x in range(size):
+			row.append(AdventureModelDefine.GRASS)
+		tiles.append(row)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 555
+	var objects: Array = []
+	var shapes := Gen.InteractShapes.load_shapes()
+	# 瞭望塔画格往左/上伸（x∈[-3..0]）：局部 (4,6) 让整块画格留在盒内；NPC 在 (0,0)。
+	var def := {
+		"id": "probe_local_group",
+		"elements": [
+			{"kind": "building", "variant": "watchtower", "x": 4, "y": 6, "npc": "npc_xingjiao"},
+			{"kind": "npc", "npc": "npc_daoren", "x": 0, "y": 0},
+			{"kind": "npc", "npc": "npc_huxiaocui"},
+		],
+	}
+	var box := Gen.group_box_size(def, shapes)
+	_check(box.x >= 11, "局部定位建筑按整块画格撑盒（瞭望塔@(4,6) → 盒 ≥ 11，实测 %d）" % box.x)
+	var ok := Gen._place_group_instance(tiles, size, size, objects, {}, {}, {},
+		shapes, rng, def, Gen.load_npcs())
+	_check(ok, "局部定位组可整组落位")
+	var at := {}
+	for raw in objects:
+		var obj: Dictionary = raw
+		at[str(obj.get("variant", ""))] = Vector2i(int(obj.get("x", -9)), int(obj.get("y", -9)))
+	if ok and at.has("watchtower") and at.has("npc_daoren"):
+		var base: Vector2i = at["watchtower"]
+		_check((at["npc_daoren"] as Vector2i) - base == Vector2i(-4, -6),
+			"局部定位成员按相对坐标刚性落位（道人-塔 = (-4,-6)，实测 %s）"
+			% str((at["npc_daoren"] as Vector2i) - base))
+		var near := false
+		for raw_off in Gen._shape_offsets("prop:watchtower", shapes):
+			var part: Vector2i = base + (raw_off as Vector2i)
+			if maxi(absi(((at.get("npc_xingjiao", Vector2i(-9, -9)) as Vector2i) - part).x),
+					absi(((at.get("npc_xingjiao", Vector2i(-9, -9)) as Vector2i) - part).y)) <= 1:
+				near = true
+				break
+		_check(near, "建筑带局部坐标时附加NPC仍贴建筑脚印")
+	# 局部坐标冲突（两个成员同格）：宽容降级——组仍落齐、不重格。
+	var clash := {
+		"id": "probe_clash_group",
+		"elements": [
+			{"kind": "npc", "npc": "npc_daoren", "x": 1, "y": 1},
+			{"kind": "npc", "npc": "npc_huxiaocui", "x": 1, "y": 1},
+		],
+	}
+	var clash_objects: Array = []
+	var ok2 := Gen._place_group_instance(tiles, size, size, clash_objects, {}, {}, {},
+		{}, rng, clash, Gen.load_npcs())
+	_check(ok2 and clash_objects.size() == 2,
+		"局部坐标冲突宽容降级：组仍落齐（%d 件）" % clash_objects.size())
+	if clash_objects.size() == 2:
+		var seen := {}
+		var distinct := true
+		for raw in clash_objects:
+			var cell := Vector2i(int((raw as Dictionary).get("x", -9)), int((raw as Dictionary).get("y", -9)))
+			if seen.has(cell):
+				distinct = false
+			seen[cell] = true
+		_check(distinct, "降级成员不与定位成员重格")

@@ -1,0 +1,22 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PROBE fog_mountain boot
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 1297336881
+PROBE saved id=map_614417 size=256x512 seed=614417 objects=1720
+PROBE registry objects=1720 footprints=1299
+PROBE scan mountains=1031 multi_footprint_eligible=649
+PROBE mode=real_map
+PROBE CASE anchor=(46, 141) hero=(42, 138) cover=(43, 138) cheb_hero_anchor=4 reveal_radius=3
+PROBE OBJECT mountain_1/mountain:big variant=big size=(360.0, 285.0)
+PROBE GRID footprint=[(0, 0), (-3, -3), (-2, -3), (-3, -2), (-2, -2), (-1, -2), (-2, -1), (-1, -1), (0, -1)] cells=9 solid=9/9 solid_before_reveal=true
+PROBE FOG anchor_explored=false(before=false) hero_explored=true explored_footprint=7/9 [(43, 138), (44, 138), (43, 139), (44, 139), (45, 139), (44, 140), (45, 140)]
+PROBE STREAM anchor_in_rect=true cover_in_rect=true spec_at_anchor=true spec_at_cover=false
+PROBE TOKEN cell_tokens_at_anchor=1 visible=true visible_layer_mountain_at_anchor=1 visible_layer_total=7
+PROBE RESTREAM after_stream_cell_tokens=1 after_stream_visible=true after_stream_layer=1
+PROBE RANGE move_range_cells=262 red_edge_cells=17 red_edge_footprint=5
+PROBE OK mountain token visible at anchor=(46, 141)
+PROBE RESULT PASS fails=0 skipped=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

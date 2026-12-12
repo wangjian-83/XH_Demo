@@ -1,0 +1,106 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 面板脚本可解析
+  PASS 面板场景可解析
+  PASS 三档下拉存在
+  PASS 必刷怪区块存在
+  PASS 必刷怪清单容器存在
+  PASS 必刷怪添加按钮存在
+  PASS 允许怪清单容器存在
+  PASS 允许怪添加按钮存在
+  PASS 允许怪区块存在
+  PASS 档位下拉有有效取值（partial）
+  PASS 随机档隐藏允许怪清单
+  PASS 随机档隐藏必刷怪清单
+  PASS 部分随机档显示允许怪清单
+  PASS 部分随机档显示必刷怪清单
+  PASS 固定档显示允许怪清单
+  PASS 切回随机档又收起允许怪清单
+  PASS 下拉选部分随机 → 两份清单出现
+  PASS 下拉选固定 → 两份清单仍在
+  PASS 下拉选随机 → 清单收起
+  PASS 怪物生成排在面板最下面（飞鸟之后）
+  PASS 大地图按钮已撤
+  PASS X/Y 尺寸下拉含 1024 档
+  PASS 三档共 3 项
+  PASS 第一档 random
+  PASS 第二档 partial
+  PASS 第三档 fixed
+  PASS 必刷怪按钮加一行
+  PASS 必刷怪下拉从怪物数据表拿数据（15 项 / 表 14 行）
+  PASS 必刷怪可加多条
+  PASS 必刷清单加一行
+  PASS 必刷清单收集一行
+  PASS 必刷敌人 id 写回
+  PASS 必刷等级下限写回
+  PASS 必刷等级上限写回
+  PASS 必刷数量下限写回
+  PASS 必刷数量上限写回
+  PASS 旧 level/count 字段按 min=max 读回
+  PASS 固定档显示必刷清单
+  PASS 写盘字段 content_mode
+  PASS 写盘字段 fixed_monsters
+  PASS 写盘字段 fixed_monsters 带等级区间
+  PASS 写盘字段 fixed_monsters 带数量区间
+  PASS 随机档隐藏必刷清单
+  PASS 空清单 = 不限
+  PASS 允许怪清单加两行
+  PASS 允许怪清单收集两行
+  PASS 允许怪 id 写回
+  PASS 允许怪等级下限写回
+  PASS 允许怪等级上限写回
+  PASS 允许怪数量下限写回
+  PASS 允许怪数量上限写回
+  PASS 写盘字段 monster_roster
+  PASS 写盘字段 monster_roster 带等级区间
+  PASS 写盘字段 monster_roster 带数量区间
+  PASS 密度滑条存在
+  PASS 随机档仍能看到密度滑条
+  PASS 密度标签跟随滑条
+  PASS 写盘字段 monster_density
+  PASS 每区矿数控件存在
+  PASS 矿洞间距控件存在
+  PASS 每区矿数默认 1（实测 1）
+  PASS 矿洞间距默认 4（实测 4）
+  PASS 每区矿数允许 0 = 不出矿
+  PASS 矿洞间距允许 0 = 不限制
+  PASS 写盘字段 mine_per_zone
+  PASS 写盘字段 mine_spacing
+  PASS 缺键归一化按默认每区矿数
+  PASS 缺键归一化按默认矿洞间距
+  PASS 负数一律按 0（不出矿 / 不限制）
+  PASS 建筑自带一条进入场景
+  PASS 进入场景可加多条（实测 2）
+  PASS 每条场景带模式/场景/锁
+  PASS 随机场景档的场景下拉有地图可选
+  PASS 收集 scenes 数组（两条）
+  PASS 第二条写了 mode=random 且 locked=true
+  PASS 兼容旧字段 scene_mode 取第一条
+  PASS 宝箱按钮加一行
+  PASS 宝箱默认不带奖励（读宝箱表）
+  PASS 宝箱下拉从宝箱数据表拿数据（2 项 / 表 2 行）
+  PASS 奖励空着 → 采集不写 rewards（不覆盖宝箱表）
+  PASS 奖励区带「+ 奖励」按钮
+  PASS 点「+ 奖励」加一条
+  PASS 奖励物品下拉从物品表拿数据（206 项 / 表 206 行）
+  PASS 奖励按 Type/Id/Value 采集（数量 3）
+  PASS 删光奖励 → 采集又回到不写 rewards
+  PASS 带奖励的宝箱行可回填（木材 ×5）
+  PASS 组怪物下拉从敌人表拿数据（15 项 / 表 14 行）
+  PASS 敌人身份出现在组怪物下拉（白泽）
+  PASS 数据编辑器有精英表
+  PASS 精英表有测试行
+  PASS 组编辑器有精英队勾选与精英选择器
+  PASS 模板里有敌方英雄测试组
+  PASS 已有精英组自动识别为精英队
+  PASS 精英选择器读回 敌方英雄测试队（敌方英雄测试队）
+  PASS 按精英数据展开 4 名成员（4）
+  PASS 只有一名队长（1）
+  PASS 成员写入精英/队伍/交战字段
+  PASS 精英组的怪物成员行不显示（0）
+  PASS 关掉精英队清掉 elite_id
+  PASS 关掉精英队清掉怪物成员
+  PASS 重新勾上按精英数据展开（4 人 / 队长 1）
+RESULT: 101 passed, 0 failed

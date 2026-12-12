@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "type": "fsm",
+  "id": "boss_control",
+  "name": "首领控场",
+  "desc": "先试探，随后进入控场状态，优先释放带控制效果的首领技能；后期转为收尾攻击。",
+  "fsm": {
+    "initial": "probe",
+    "states": [
+      {
+        "id": "probe",
+        "actions": [
+          {
+            "action": "cast",
+            "tag": "attack"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "actions": [
+          {
+            "action": "cast",
+            "skill_id": "skill_boss_curse"
+          },
+          {
+            "action": "cast",
+            "skill_id": "skill_boss_smash"
+          },
+          {
+            "action": "cast",
+            "tag": "attack"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "actions": [
+          {
+            "action": "cast",
+            "tag": "attack"
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "from": "probe",
+        "to": "control",
+        "when": {
+          "check": "round_gt",
+          "value": 1
+        }
+      },
+      {
+        "from": "control",
+        "to": "finish",
+        "when": {
+          "check": "round_gt",
+          "value": 6
+        }
+      }
+    ]
+  }
+}

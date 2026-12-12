@@ -1,0 +1,41 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+GEN_1024_INPUT groups=4 size=1024,1024
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (122,301)
+GROUP_OBJ prop watchtower group=grp_test_npc (121,305)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (123,301)
+GROUP_OBJ prop inn group=grp_test_npc (123,305)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (122,308)
+GROUP_OBJ prop cottage group=grp_test_npc (126,307)
+GROUP_OBJ prop paifang group=grp_test_npc (118,308)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (144,306)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (141,303)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (139,308)
+GEN_1024_RESULT steps=6619 objects=5626
+GEN_1024_GROUP obj=monster  group=grp_enemy_hero_01 pos=462,504
+GEN_1024_GROUP obj=monster  group=grp_enemy_hero_01 pos=455,504
+GEN_1024_GROUP obj=npc npc_daoren group=grp_test_npc pos=122,301
+GEN_1024_GROUP obj=prop watchtower group=grp_test_npc pos=121,305
+GEN_1024_GROUP obj=npc npc_xingjiao group=grp_test_npc pos=123,301
+GEN_1024_GROUP obj=prop inn group=grp_test_npc pos=123,305
+GEN_1024_GROUP obj=npc npc_huxiaocui group=grp_test_npc pos=122,308
+GEN_1024_GROUP obj=prop cottage group=grp_test_npc pos=126,307
+GEN_1024_GROUP obj=prop paifang group=grp_test_npc pos=118,308
+GEN_1024_GROUP obj=prop cottage group=grp_ai_test3 pos=136,299
+GEN_1024_GROUP obj=prop lantern group=grp_ai_test3 pos=142,301
+GEN_1024_GROUP obj=npc npc_ai_wife group=grp_ai_test3 pos=138,298
+GEN_1024_GROUP obj=npc npc_ai_rogue group=grp_ai_test3 pos=140,300
+GEN_1024_GROUP obj=npc npc_ai_vendor group=grp_ai_test3 pos=146,305
+GEN_1024_GROUP obj=npc npc_medicine_merchant group=grp_ai_test3 pos=144,306
+GEN_1024_GROUP obj=npc npc_herb_master group=grp_ai_test3 pos=141,303
+GEN_1024_GROUP obj=npc npc_scholar group=grp_ai_test3 pos=139,308
+GEN_1024_COUNTS grouped=17 npcs=9
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

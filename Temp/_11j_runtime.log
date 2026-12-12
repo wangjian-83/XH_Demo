@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 11J runtime probe ===
+PASS badCommand code
+PASS outOfRange code
+PASS battleBusy code
+PASS notImplemented code
+PASS heroStep cmd
+PASS queryPath cmd
+PASS heroMoved event
+PASS outOfRange err
+PASS heroStep known
+PASS craftCapability known
+PASS old cmd rejected
+RESULT 11 passed 0 failed
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

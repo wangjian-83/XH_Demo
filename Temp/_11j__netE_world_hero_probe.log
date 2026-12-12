@@ -1,0 +1,4 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+ERROR: Can't load the script "res://tests/sim/_netE_world_hero_probe.gd" as it doesn't inherit from SceneTree or MainLoop.
+   at: start (main/main.cpp:4181)

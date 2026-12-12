@@ -1,0 +1,43 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest"]
+WORLD SEED 1678441524
+GROUP_OBJ npc npc_daoren group=grp_test_npc (317,257)
+GROUP_OBJ prop watchtower group=grp_test_npc (321,259)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (320,262)
+GROUP_OBJ prop inn group=grp_test_npc (318,263)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (311,262)
+GROUP_OBJ prop cottage group=grp_test_npc (312,261)
+GROUP_OBJ prop paifang group=grp_test_npc (318,266)
+PASSAGE 整块占地清掉 2 件物件
+INTERACT_DATA buildings=2026-11-12T16:07:28 temple_passage=12 temple_blocked=3 temple_art=auto
+PROBE 世界里能找到 prop 树（TREE_PROPS） PASS
+PROBE 树旁边有可站格 PASS
+PROBE 树 prop_1549 variant=tree_pine_large cell=(423, 232) stand=(424, 232)
+PROBE 树进了交互范围（in_range） PASS
+PROBE 树由采集 provider 认领（gather_provider.gd） PASS
+PROBE 点树格命中这棵树（prop_1549） PASS
+PROBE 树交互点 info={ "anchor": (423, 232), "outer_world": (61864.0, 28776.0), "inner_world": (61864.0, 28776.0), "door_cell": <null>, "door_world": <null>, "inner_ground": (61864.0, 28864.0), "outer_ground": (61864.0, 28864.0), "trigger": "mouse", "outer": 3.8, "inner": 2.0, "outer_px": 167.2, "inner_px": 88.0, "obj": { "id": "prop_1549", "type": "prop", "x": 423, "y": 232, "variant": "tree_pine_large", "name": "古松", "block": true } }
+PROBE 树旁按 E 受理 PASS
+PROBE E 采集给木材（152 → 154） PASS
+PROBE 点树先走位（(13, 218)） PASS
+PROBE 点击采集后树被移除（2159 → 2158） PASS
+PROBE 点击采集给木材（154 → 156） PASS
+PROBE 世界里能找到森林树格（旁边 3 格无物件） PASS
+PROBE 森林树进交互范围（8 棵） PASS
+PROBE 森林树旁按 E 受理 PASS
+PROBE 按 E 采掉了森林树（立绘移除 1 棵） PASS
+PROBE 森林树给木材（156 → 158） PASS
+PROBE 采掉的森林树退出交互范围 PASS
+PROBE 点森林树格命中这棵树 PASS
+PROBE 点树冠格回找到树干 PASS
+PROBE 点森林树受理采集 PASS
+PROBE 点击后森林树被采掉 PASS
+PROBE 点击森林树给木材（158 → 160） PASS
+PROBE 能找到 5~8 格外的森林树 PASS
+PROBE 点远处森林树先走位（(27, 233)） PASS
+PROBE 走到位后森林树自动被采 PASS
+PROBE 连续指令给木材（160 → 162） PASS
+PROBE tree_interact done pass=25 fail=0

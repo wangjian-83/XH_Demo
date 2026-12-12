@@ -1,0 +1,312 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/views/SettingsView.gd" id="1_script"]
+
+[node name="SettingsView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(620, 660)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 36
+text = "设置与说明"
+horizontal_alignment = 1
+
+[node name="Info" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 22
+text = "版本"
+
+[node name="Modules" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 20
+text = "模块"
+autowrap_mode = 3
+
+[node name="Line" type="ColorRect" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.35)
+
+[node name="MoveTitle" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 26
+text = "操作方式"
+
+[node name="MoveHint" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 19
+text = "摇杆 / 键盘：电脑用 WASD 或方向键；触屏在画面上任意位置按住即出摇杆，拖向哪边往哪边走。\n点击移动：点地图上的格子寻路，适合鼠标和触屏点按。"
+autowrap_mode = 3
+
+[node name="MoveButtons" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MoveDirectButton" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/MoveButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "摇杆 / 键盘"
+
+[node name="MoveClickButton" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/MoveButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "点击移动"
+
+[node name="MoveDevice" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 18
+text = "当前设备"
+autowrap_mode = 3
+
+[node name="KeybindButton" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "按键设置"
+
+[node name="DoorTitle" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 26
+text = "交互触发"
+
+[node name="DoorHint" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 19
+text = "门直接触发：寻路走到门口那一格就开门。\n确定触发：走到门口后，还要按 E 或左键点一下才开门。"
+autowrap_mode = 3
+
+[node name="DoorButtons" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="DoorAutoButton" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/DoorButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "门直接触发"
+
+[node name="DoorConfirmButton" type="Button" parent="Center/Panel/Margin/VBox/Scroll/Content/DoorButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "确定触发"
+
+[node name="AudioTitle" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 26
+text = "声音"
+
+[node name="AudioHint" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 19
+text = "背景音乐与音效分开调节；音效包括雨声等天气音效。拖动即生效，并记进存档。"
+autowrap_mode = 3
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicLabel" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/MusicRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "背景音乐"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Scroll/Content/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 0.25
+
+[node name="MusicValue" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 19
+text = "25%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SfxLabel" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/SfxRow"]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "音效"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Scroll/Content/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SfxValue" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 19
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Line2" type="ColorRect" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.35)
+
+[node name="CreditsTitle" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+text = "素材与许可"
+
+[node name="Credits" type="Label" parent="Center/Panel/Margin/VBox/Scroll/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.74, 0.67, 1)
+theme_override_font_sizes/font_size = 19
+text = "图标：Game Icons（CC BY 3.0），经 Iconify 获取，作者见 game-icons.net。\n字体：ZCOOL QingKe HuangYou（SIL Open Font License 1.1）。\n角色与背景图：复制自用户自有参考工程，仅用于本项目。\n\n本工程为单机优先的抖音小游戏原型，后续可接入房间 PVP。"
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResetButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "重置存档"
+
+[node name="CloseButton" type="Button" parent="Center/Panel/Margin/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "关闭"
+
+[node name="DragLayer" type="Control" parent="Center/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DragTop" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+
+[node name="DragBottom" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -12.0
+grow_horizontal = 2
+
+[node name="DragLeft" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_bottom = 1.0
+offset_right = 12.0
+grow_vertical = 2
+
+[node name="DragRight" type="Control" parent="Center/Panel/DragLayer"]
+unique_name_in_owner = true
+mouse_filter = 0
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+grow_vertical = 2

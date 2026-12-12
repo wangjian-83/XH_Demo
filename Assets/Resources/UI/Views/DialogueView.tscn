@@ -1,0 +1,242 @@
+[gd_scene load_steps=9 format=3 uid="uid://clxhhi4ryxiq6"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/views/DialogueView.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://be3firf5qw3fb" path="res://Assets/Resources/Texture/units/battle/swordsmanMale.webp" id="2_portrait"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plate"]
+bg_color = Color(0.078, 0.086, 0.12, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.91, 0.78, 0.48, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0.043, 0.051, 0.078, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_optionHover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.149, 0.196, 0.275, 0.6)
+border_width_left = 2
+border_color = Color(0.91, 0.78, 0.48, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_optionNormal"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_optionPressed"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.91, 0.78, 0.48, 0.18)
+border_width_left = 2
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_option"]
+Button/colors/font_color = Color(0.424, 0.765, 0.553, 1)
+Button/colors/font_hover_color = Color(0.91, 0.78, 0.48, 1)
+Button/colors/font_pressed_color = Color(0.91, 0.78, 0.48, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_optionHover")
+Button/styles/normal = SubResource("StyleBoxFlat_optionNormal")
+Button/styles/pressed = SubResource("StyleBoxFlat_optionPressed")
+
+[node name="DialogueView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="PortraitLeft" type="Control" parent="."]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -537.0
+offset_right = -126.0
+offset_bottom = -262.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PortraitLeftImage" type="TextureRect" parent="PortraitLeft"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_right = 294.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="PortraitRight" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 126.0
+offset_top = -537.0
+offset_right = 420.0
+offset_bottom = -262.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="PortraitRightImage" type="TextureRect" parent="PortraitRight"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+offset_right = 294.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NamePlate" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -384.0
+offset_top = -288.0
+offset_right = -224.0
+offset_bottom = -256.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_plate")
+
+[node name="PlateMargin" type="MarginContainer" parent="NamePlate"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="SpeakerName" type="Label" parent="NamePlate/PlateMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+text = "说话人"
+horizontal_alignment = 1
+
+[node name="Box" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -262.0
+offset_right = 400.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Margin" type="MarginContainer" parent="Box"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Column" type="VBoxContainer" parent="Box/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DialogueText" type="RichTextLabel" parent="Box/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/normal_font_size = 22
+text = "吾奉天命，在此负责通天塔之传送事宜。唯有领悟此星君通道之精妙，方有资格进阶至更高的塔层。"
+fit_content = true
+scroll_active = false
+
+[node name="OptionsScroll" type="ScrollContainer" parent="Box/Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 132)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Options" type="VBoxContainer" parent="Box/Margin/Column/OptionsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_option")
+theme_override_constants/separation = 4
+
+[node name="ContinueHint" type="Label" parent="Box/Margin/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "点击继续"
+horizontal_alignment = 1
+
+[node name="OptionTemplate" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_right = 756.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_option")
+text = "选项文字"
+alignment = 0

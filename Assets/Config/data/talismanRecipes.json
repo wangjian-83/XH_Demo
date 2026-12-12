@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "战斗治疗符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "战斗治疗符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "宁神花": 1
+    },
+    "blueprint": "战斗治疗符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "name": "战斗法力符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "战斗法力符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "奥术之尘": 1
+    },
+    "blueprint": "战斗法力符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "name": "霜寒符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "霜寒符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "隐秘水晶": 1
+    },
+    "blueprint": "霜寒符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "name": "眩晕符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "眩晕符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "奥术之尘": 2
+    },
+    "blueprint": "眩晕符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "name": "透视符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "透视符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "隐秘水晶": 1
+    },
+    "blueprint": "透视符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 6,
+    "name": "神行符",
+    "door": "talisman",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "神行符": 1
+    },
+    "materials": {
+      "通用零件": 1,
+      "奥术之尘": 1
+    },
+    "blueprint": "神行符·图纸",
+    "durationSeconds": 2.0,
+    "workbench": "none"
+  }
+]

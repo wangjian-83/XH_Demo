@@ -1,0 +1,150 @@
+[
+  {
+    "id": 1,
+    "tag": "herb_master_teach",
+    "name": "百草堂 · 传授",
+    "currency": "gold",
+    "offers": [
+      {
+        "recipe": "alchemy_fang_sijunzi",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_fang_siwu",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_fang_liuwei",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_fang_guizhi",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_fang_xiaochaihu",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_minor_healing",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_lesser_healing",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_healing",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_lesser_mana",
+        "price": 1.0
+      },
+      {
+        "recipe": "alchemy_greater_mana",
+        "price": 1.0
+      },
+      {
+        "recipe": "forge_apprentice_axe",
+        "price": 1.0
+      },
+      {
+        "recipe": "forge_apprentice_boots",
+        "price": 1.0
+      },
+      {
+        "recipe": "forge_leather_doublet",
+        "price": 1.0
+      },
+      {
+        "recipe": "forge_splint_cuirass",
+        "price": 1.0
+      },
+      {
+        "recipe": "forge_sacred_targe",
+        "price": 1.0
+      },
+      {
+        "recipe": "tailor_linen_belt",
+        "price": 1.0
+      },
+      {
+        "recipe": "tailor_azure_hood",
+        "price": 1.0
+      },
+      {
+        "recipe": "tailor_silk_headband",
+        "price": 1.0
+      },
+      {
+        "recipe": "tailor_crimson_vest",
+        "price": 1.0
+      },
+      {
+        "recipe": "tailor_wool_shoulders",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_healing",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_mana",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_frost",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_stun",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_reveal",
+        "price": 1.0
+      },
+      {
+        "recipe": "talisman_swift",
+        "price": 1.0
+      },
+      {
+        "recipe": "synth_greater_healing",
+        "price": 1.0
+      },
+      {
+        "recipe": "synth_greater_mana",
+        "price": 1.0
+      },
+      {
+        "recipe": "synth_royal_ruby",
+        "price": 1.0
+      },
+      {
+        "recipe": "synth_heart_flame",
+        "price": 1.0
+      },
+      {
+        "recipe": "synth_artifact_orb",
+        "price": 1.0
+      },
+      {
+        "recipe": "recipe_test_agility",
+        "price": 1
+      },
+      {
+        "recipe": "recipe_test_lifesteal",
+        "price": 1
+      },
+      {
+        "recipe": "recipe_test_frost",
+        "price": 1
+      },
+      {
+        "recipe": "recipe_test_thunder",
+        "price": 1
+      }
+    ]
+  }
+]

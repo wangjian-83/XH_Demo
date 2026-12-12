@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "sub": true,
+  "id": "泼皮选目标Bt",
+  "name": "泼皮·选目标",
+  "desc": "挑逗谁由这张 BT 判断：先找贤妻（按 NPC 表 id），没有贤妻再找商贩，最后才挑最近的其他 NPC。选中的 NPC id 写入黑板 target.npc，provoke 动作从黑板取目标，执行器走到这个人面前再触发。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "branchWife",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condWifeNear",
+              "type": "npcNear",
+              "props": {
+                "key": "npcAiWife",
+                "value": 7
+              }
+            },
+            {
+              "id": "setTargetWife",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "target.npc",
+                "value": "npcAiWife"
+              }
+            },
+            {
+              "id": "leafProvokeWife",
+              "type": "action",
+              "props": {
+                "action": "provoke",
+                "dist": 7,
+                "reach": 3.5,
+                "hold": 4,
+                "focus": 4.5
+              }
+            }
+          ]
+        },
+        {
+          "id": "branchVendor",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condVendorNear",
+              "type": "npcNear",
+              "props": {
+                "key": "npcAiVendor",
+                "value": 7
+              }
+            },
+            {
+              "id": "setTargetVendor",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "target.npc",
+                "value": "npcAiVendor"
+              }
+            },
+            {
+              "id": "leafProvokeVendor",
+              "type": "action",
+              "props": {
+                "action": "provoke",
+                "dist": 7,
+                "reach": 3.5,
+                "hold": 4,
+                "focus": 4.5,
+                "line": "rogue.taunt",
+                "note": "挑衅商贩时按 ID 喊一句 rogue.taunt，并把这句 ID 发给商贩，触发他的 ID 回应支线。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "branchAny",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condAnyNear",
+              "type": "npcNear",
+              "props": {
+                "value": 7
+              }
+            },
+            {
+              "id": "setTargetAny",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "target.npc",
+                "value": ""
+              }
+            },
+            {
+              "id": "leafProvokeAny",
+              "type": "action",
+              "props": {
+                "action": "provoke",
+                "dist": 7,
+                "reach": 3.5,
+                "hold": 4,
+                "focus": 4.5
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWait",
+          "type": "action",
+          "props": {
+            "action": "wait"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        120
+      ],
+      "branchWife": [
+        340,
+        60
+      ],
+      "condWifeNear": [
+        620,
+        60
+      ],
+      "setTargetWife": [
+        900,
+        60
+      ],
+      "leafProvokeWife": [
+        1180,
+        60
+      ],
+      "branchVendor": [
+        340,
+        240
+      ],
+      "condVendorNear": [
+        620,
+        240
+      ],
+      "setTargetVendor": [
+        900,
+        240
+      ],
+      "leafProvokeVendor": [
+        1180,
+        240
+      ],
+      "branchAny": [
+        340,
+        420
+      ],
+      "condAnyNear": [
+        620,
+        420
+      ],
+      "setTargetAny": [
+        900,
+        420
+      ],
+      "leafProvokeAny": [
+        1180,
+        420
+      ],
+      "leafWait": [
+        340,
+        600
+      ]
+    }
+  }
+}

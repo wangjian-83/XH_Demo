@@ -1,0 +1,25 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS boot 旧版本走请更新文案
+  PASS boot 其余错误走通用文案
+  PASS boot 空错误兜底
+  PASS account 透传 upgrade_required
+  PASS upgrade_required 不重试（net.login 只一次）
+  PASS upgrade_required 不重新 tt.login
+  PASS upgrade_required 不 clear_auth
+  PASS upgrade_required 后未登录
+  PASS net 426 归一为 upgrade_required
+  PASS net 保留 426 状态码
+  PASS 426 后未鉴权
+  PASS POST 不重试（只一次）
+  PASS 登录体带 client_version/api_version
+  PASS 正常登录仍成功（闸门未破坏）
+  PASS 正常登录后已鉴权
+  PASS 成功后 token 注入 transport
+[NETA_VERSION_GATE] RESULT pass=16 fail=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

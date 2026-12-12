@@ -1,0 +1,169 @@
+[
+  {
+    "id": 1,
+    "name": "灼烧",
+    "desc": "每回合损失最大生命的一定比例。",
+    "tick": 0.04,
+    "maxStacks": 3,
+    "stackable": true,
+    "harmful": true,
+    "visualBody": "burn",
+    "visualFx": [
+      "flame",
+      "ember"
+    ],
+    "visualTint": "#ff6a2a"
+  },
+  {
+    "id": 2,
+    "name": "中毒",
+    "desc": "每回合损失最大生命的一定比例，可叠加。",
+    "tick": 0.03,
+    "maxStacks": 5,
+    "stackable": true,
+    "harmful": true,
+    "visualBody": "poison",
+    "visualFx": [
+      "bubble"
+    ],
+    "visualTint": "#5fd36a"
+  },
+  {
+    "id": 3,
+    "name": "眩晕",
+    "desc": "跳过下一次行动。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 4,
+    "name": "迟缓",
+    "desc": "速度降低。",
+    "tick": 0.0,
+    "maxStacks": 2,
+    "speedDown": 0.2,
+    "stackable": true,
+    "harmful": true
+  },
+  {
+    "id": 5,
+    "name": "沉默",
+    "desc": "无法施放法术技能。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 6,
+    "name": "麻痹",
+    "desc": "禁止物理攻击，仍可释放法术。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true,
+    "visualBody": "paralyze",
+    "visualFx": [
+      "arc",
+      "flash",
+      "jitter"
+    ],
+    "visualTint": "#b9c8ff"
+  },
+  {
+    "id": 7,
+    "name": "定身",
+    "desc": "无法使用基础攻击。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 8,
+    "name": "恐惧",
+    "desc": "造成的伤害降低。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 9,
+    "name": "冰冻",
+    "desc": "速度降低。",
+    "tick": 0.0,
+    "maxStacks": 2,
+    "stackable": true,
+    "harmful": true,
+    "speedDown": 0.2,
+    "visualBody": "freeze",
+    "visualFx": [],
+    "visualTint": "#8fd8ff"
+  },
+  {
+    "id": 10,
+    "name": "冻结",
+    "desc": "跳过行动，期间好坏效果都不生效；身上已有的持续伤害和持续恢复照常结算。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true,
+    "visualBody": "frozen",
+    "visualFx": [
+      "shard"
+    ],
+    "visualTint": "#2f63c8",
+    "immuneAll": true
+  },
+  {
+    "id": 11,
+    "name": "石化",
+    "desc": "无法行动，不能攻击，也不能接受治疗；伤害和负面效果照常生效。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true,
+    "visualBody": "petrify",
+    "visualFx": [],
+    "visualTint": "#8f969b"
+  },
+  {
+    "id": 12,
+    "name": "混乱",
+    "desc": "单体技能可能误击其他单位。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 13,
+    "name": "封印",
+    "desc": "无法释放终结技。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 14,
+    "name": "昏迷",
+    "desc": "跳过下一次行动。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": true
+  },
+  {
+    "id": 15,
+    "name": "无敌",
+    "desc": "免疫伤害和负面效果。",
+    "tick": 0.0,
+    "maxStacks": 1,
+    "stackable": false,
+    "harmful": false
+  }
+]

@@ -1,0 +1,58 @@
+{
+	"baseline": {
+		"buffer_mb": 10.1713027954102,
+		"label": "baseline",
+		"nodes": 40,
+		"objects": 1581,
+		"orphans": 0,
+		"resources": 82,
+		"rss_mb": 172.6875,
+		"static_mb": 35.0674409866333,
+		"tex_mb": 7.05790996551514,
+		"video_mb": 17.2292127609253
+	},
+	"boot_ok": true,
+	"delta": {
+		"buffer_mb": 14.5585479736328,
+		"nodes": 1547,
+		"resources": 201,
+		"rss_mb": 178.9765625,
+		"static_mb": 119.012372970581,
+		"tex_mb": 49.5793981552124
+	},
+	"load_ms": 1077,
+	"map": {
+		"grid_cells": 4096,
+		"height": 64,
+		"objects": 186,
+		"specs_cells": 618,
+		"specs_count": 632,
+		"tokens": 67,
+		"width": 64,
+		"zones": 2
+	},
+	"peak_static_mb": 153.543551445007,
+	"peak_tex_mb": 55.5956420898438,
+	"seed": 20261112,
+	"settled": {
+		"buffer_mb": 24.729850769043,
+		"label": "settled",
+		"nodes": 1587,
+		"objects": 5397,
+		"orphans": 0,
+		"resources": 283,
+		"rss_mb": 351.6640625,
+		"static_mb": 154.079813957214,
+		"tex_mb": 56.6373081207275,
+		"video_mb": 81.3671588897705
+	},
+	"size": 64,
+	"static_max_at_settled_mb": 167.130415916443,
+	"theoretical_pixels_mb": {
+		"fog_rgba8": 0.015625,
+		"ground_rgba8": 0.015625,
+		"minimap_base_rgba8": 0.015625,
+		"range_rgba8": 0.015625
+	},
+	"total_ms": 5225
+}

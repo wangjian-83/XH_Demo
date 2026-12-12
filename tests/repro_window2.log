@@ -1,0 +1,18 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 18-44-30.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 2013553341
+HITCH[明显] f=196 用时=535.0ms(平时16.7) 调度=523.1 物理=0.0 脚本=8.1 绘制=3.8 | 帧间:队列前=521.79;帧间:队列后=1.35;天气运行时=0.03;天气闸=0.00 | 节点+106/-0 Control@root/Main/WorldHolder;ColorRect@Main/WorldHolder/World;Control@Main/WorldHolder/World;Node2D@WorldHolder/World/MapClip;ColorRect@World/MapClip/MapRoot;ColorRect@World/MapClip/MapRoot
+HITCH 事件 map.open_requested<-Main._on_map_open=521.12
+HITCH 前后几帧(第196帧附近) f193=16.68[平:调3.22/物0.17/脚0.09/绘13.20] f194=16.63[平:调0.14/物0.02/脚0.03/绘16.43] f195=16.71[平:调0.18/物0.01/脚0.02/绘16.50] f196=535.03[明显:调523.14/物0.01/脚8.08/绘3.80]
+HITCH[明显] f=450 用时=178.5ms(平时16.7) 调度=0.1 物理=0.0 脚本=177.8 绘制=0.7 | 视图外其余=177.73;世界逻辑拍=0.02;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第450帧附近) f447=16.61[平:调0.06/物0.01/脚13.61/绘2.93] f448=16.70[平:调0.05/物0.01/脚8.38/绘8.26] f449=16.65[平:调0.06/物0.01/脚13.34/绘3.24] f450=178.51[明显:调0.06/物0.01/脚177.75/绘0.68]
+HITCH[尖峰] f=455 用时=110.2ms(平时16.7) 调度=0.1 物理=0.0 脚本=109.0 绘制=1.1 | 视图外其余=108.94;世界逻辑拍=0.04;天气画面=0.02;天气闸=0.00 | 节点+816/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;Panel@root/Kernel/@Control@46;TextureRect@Kernel/@Control@46/Badge
+HITCH[抖动] f=469 用时=25.3ms(平时16.7) 调度=0.1 物理=0.0 脚本=24.7 绘制=0.5 | 视图外其余=24.61;天气画面=0.03;世界逻辑拍=0.01;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=487 用时=49.8ms(平时16.7) 调度=0.2 物理=0.0 脚本=46.7 绘制=2.9 | 视图外其余=46.52;台风画面=0.07;天气画面=0.03;时钟拍=0.03 | 节点+1314/-348 Control@root/Kernel;TextureRect@root/Kernel/@Control@100;TextureRect@root/Kernel/@Control@100;TextureRect@root/Kernel/@Control@100;Panel@root/Kernel/@Control@100;TextureRect@Kernel/@Control@100/Badge
+HITCH[抖动] f=3246 用时=32.9ms(平时16.7) 调度=15.5 物理=0.0 脚本=0.1 绘制=17.2 | 镜头与流式=0.05;鸟=0.02;走路=0.01;时钟拍=0.01 | 节点+0/-0 
+HITCH[明显] f=3247 用时=392.8ms(平时16.7) 调度=390.4 物理=0.0 脚本=0.6 绘制=1.8 | 帧间:队列前=390.37;台风画面=0.33;时钟拍=0.07;天气画面=0.07 | 节点+0/-0 
+HITCH 前后几帧(第3247帧附近) f3244=16.47[平:调15.35/物0.03/脚0.12/绘0.98] f3245=16.67[平:调15.54/物0.02/脚0.14/绘0.98] f3246=32.88[抖动:调15.54/物0.02/脚0.12/绘17.19] f3247=392.81[明显:调390.41/物0.01/脚0.61/绘1.78]

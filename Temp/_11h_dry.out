@@ -1,0 +1,19 @@
+=== OWN ===
+   6 Assets/Scripts/Adventure/BirdBrain.gd {'entry_circle': 2, 'entry_exit': 3, 'bird_fly': 1}
+   6 Assets/Scripts/Adventure/BirdLayer.gd {'bird_fly': 2, 'loop_rx': 1, 'loop_ry': 1, 'loop_type': 1, 'style_id': 1}
+   2 Assets/Scripts/Adventure/BirdPath.gd {'screen_len': 2}
+   3 Assets/Scripts/Adventure/BirdFlyFx.gd {'bird_flap_up': 1, 'bird_flap_spread': 1, 'bird_flap_down': 1}
+   5 Assets/Scripts/Adventure/FishLayer.gd {'hold_cd': 5}
+   2 Assets/Scripts/Adventure/FishJumpFx.gd {'fish_leap_bend': 1, 'fish_leap_straight': 1}
+=== FOG GATE (product field renamed in 11B) ===
+   2 Assets/Scripts/Adventure/BirdLayer.gd fog_on->FogOn
+=== PROBES (forced sync) ===
+   2 tests/_bird_cfg_probe.gd {'style_id': 2}
+   2 tests/_fish_hold_probe.gd {'hold_cd': 2}
+=== TEXTURES ===
+RENAME Assets/Resources/Texture/world/props/bird_flap_up.webp -> Assets/Resources/Texture/world/props/birdFlapUp.webp
+RENAME Assets/Resources/Texture/world/props/bird_flap_spread.webp -> Assets/Resources/Texture/world/props/birdFlapSpread.webp
+RENAME Assets/Resources/Texture/world/props/bird_flap_down.webp -> Assets/Resources/Texture/world/props/birdFlapDown.webp
+RENAME Assets/Resources/Texture/world/props/fish_leap_bend.webp -> Assets/Resources/Texture/world/props/fishLeapBend.webp
+RENAME Assets/Resources/Texture/world/props/fish_leap_straight.webp -> Assets/Resources/Texture/world/props/fishLeapStraight.webp
+TOTAL replacements: 35 DRY

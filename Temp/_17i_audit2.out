@@ -1,0 +1,182 @@
+TOTAL 178
+  dot            113
+  string         25
+  token          40
+InteractionService.gd:121 [token] trim_suffix | 		notify.call("正在%s，别急。" % title.trim_suffix("中"))
+InteractionService.gd:506 [token] distance_to | 		return HeroWorld(heroCell).distance_to(_info["outerWorld"]) <= float(_info["outerPx"]) + 0.5
+InteractionService.gd:524 [token] distance_to | 	return HeroWorld(heroCell).distance_to(_info["innerWorld"]) <= float(_info["innerPx"]) + 0.5
+InteractionService.gd:539 [token] distance_to | 		if _heroWorld.distance_to(_info["innerWorld"]) <= float(_info["innerPx"]) + 0.5:
+InteractionService.gd:633 [token] distance_to | 			if CellWorld(_cell).distance_to(center) <= _limit:
+InteractionService.gd:653 [token] distance_to | 			_dist = HeroWorld(heroCell).distance_to(_info["outerWorld"])
+InteractionService.gd:714 [token] distance_to | 				var _candWorld := CellWorld(_cand).distance_to(_world)
+InteractionService.gd:1007 [token] to_lower | 	var _type := str(row.get("Type", row.get("type", ""))).to_lower()
+InteractionService.gd:1033 [token] remove_at | 	return not store.remove_at(_cell).is_empty()
+InteractionService.gd:121 [dot] trim_suffix | 		notify.call("正在%s，别急。" % title.trim_suffix("中"))
+InteractionService.gd:139 [dot] MODE_QUEUED | 	gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+InteractionService.gd:139 [dot] MODE_LOCAL | 	gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+InteractionService.gd:264 [dot] TRIGGER_DEFAULT | 		var _trigger := str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+InteractionService.gd:308 [dot] INTERACT_RANGE_EXITED | 			DispatchRange(Topics.INTERACT_RANGE_EXITED, inRange[_id])
+InteractionService.gd:312 [dot] INTERACT_RANGE_ENTERED | 			DispatchRange(Topics.INTERACT_RANGE_ENTERED, _now[_id])
+InteractionService.gd:378 [dot] TRIGGER_DEFAULT | 			else str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+InteractionService.gd:504 [dot] TRIGGER_DEFAULT | 		if str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT)) == "enter":
+InteractionService.gd:506 [dot] distance_to | 		return HeroWorld(heroCell).distance_to(_info["outerWorld"]) <= float(_info["outerPx"]) + 0.5
+InteractionService.gd:524 [dot] distance_to | 	return HeroWorld(heroCell).distance_to(_info["innerWorld"]) <= float(_info["innerPx"]) + 0.5
+InteractionService.gd:539 [dot] distance_to | 		if _heroWorld.distance_to(_info["innerWorld"]) <= float(_info["innerPx"]) + 0.5:
+InteractionService.gd:633 [dot] distance_to | 			if CellWorld(_cell).distance_to(center) <= _limit:
+InteractionService.gd:652 [dot] TRIGGER_DEFAULT | 			_trigger = str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+InteractionService.gd:653 [dot] distance_to | 			_dist = HeroWorld(heroCell).distance_to(_info["outerWorld"])
+InteractionService.gd:678 [dot] TRIGGER_DEFAULT | 			else str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+InteractionService.gd:714 [dot] distance_to | 				var _candWorld := CellWorld(_cand).distance_to(_world)
+InteractionService.gd:788 [dot] NPC_TALK_REQUESTED | 	events.Dispatch(Topics.NPC_TALK_REQUESTED, {
+InteractionService.gd:878 [dot] ROOM_ENTER_REQUESTED | 		events.Dispatch(Topics.ROOM_ENTER_REQUESTED, {
+InteractionService.gd:896 [dot] ROOM_ENTER_REQUESTED | 	events.Dispatch(Topics.ROOM_ENTER_REQUESTED, {
+InteractionService.gd:1007 [dot] to_lower | 	var _type := str(row.get("Type", row.get("type", ""))).to_lower()
+InteractionService.gd:1033 [dot] remove_at | 	return not store.remove_at(_cell).is_empty()
+InteractionService.gd:217 [string] INTERACTION_MISSING | INTERACTION_MISSING object_id=%s cell=%s
+InteractionService.gd:225 [string] INTERACTION_MISSING | INTERACTION_MISSING ground=%s
+NpcTalkProvider.gd:49 [dot] NPC_TALK_REQUESTED | 	_events.Dispatch(Topics.NPC_TALK_REQUESTED, {
+NullQuestService.gd:1 [token] class_name | class_name NullQuestService
+QuestMgr.gd:1 [token] class_name | class_name QuestMgr
+QuestService.gd:1 [token] class_name | class_name QuestService
+WorldView.gd:11 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+WorldView.gd:15 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+WorldView.gd:412 [token] begins_with | 		if not _arg.begins_with("--tp="):
+WorldView.gd:416 [token] is_valid_int | 		if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:416 [token] is_valid_int | 		if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:644 [token] strip_edges | 		var _rowName := str(interactNames.get(_nameKey, "")).strip_edges()
+WorldView.gd:780 [token] begins_with | 		if _arg.begins_with("--seed="):
+WorldView.gd:906 [token] distance_to | 		var _freeMoved := _freePos.distance_to(walkLastPos)
+WorldView.gd:915 [token] distance_to | 		_cellLen = HeroPos(_seg["from"]).distance_to(HeroPos(_seg["to"]))
+WorldView.gd:917 [token] distance_to | 		walkPhase = fmod(walkPhase + PI * _posNow.distance_to(walkLastPos) / _cellLen, TAU)
+WorldView.gd:973 [token] to_byte_array | 		_words.to_byte_array())
+WorldView.gd:1402 [token] distance_to | 			_cellLen = HeroPos(_seg["from"]).distance_to(HeroPos(_seg["to"]))
+WorldView.gd:1405 [token] distance_to | 			_phase = fmod(_phase + PI * _pos.distance_to(unit.get("walkLastPos", _pos)) / _cellLen, TAU)
+WorldView.gd:1620 [token] trim_prefix | 		var _n := int(str(_cell.name).trim_prefix("Slot"))
+WorldView.gd:1660 [token] trim_prefix | 		var _n := int(str(_cell.name).trim_prefix("Slot"))
+WorldView.gd:1728 [token] get_basename | 	var _base := spritePath.get_file().get_basename()
+WorldView.gd:2544 [token] sort_custom | 	_entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+WorldView.gd:2611 [token] begins_with | 	if _poolKey.begins_with("tree:") or _poolKey.begins_with("prop:tree_"):
+WorldView.gd:2611 [token] begins_with | 	if _poolKey.begins_with("tree:") or _poolKey.begins_with("prop:tree_"):
+WorldView.gd:2613 [token] begins_with | 	if _poolKey.begins_with("mountain:") or _poolKey.begins_with("rock:") \
+WorldView.gd:2613 [token] begins_with | 	if _poolKey.begins_with("mountain:") or _poolKey.begins_with("rock:") \
+WorldView.gd:2614 [token] begins_with | 			or _poolKey.begins_with("mine"):
+WorldView.gd:3033 [token] distance_to | 	if heroToken.position.distance_to(_target) < 0.5:
+WorldView.gd:3511 [token] affine_inverse | 	var _local := mapRoot.get_global_transform_with_canvas().affine_inverse() * viewportPos
+WorldView.gd:3929 [token] to_lower | 	if line.substr(0, 2).to_lower() != "/m":
+WorldView.gd:3931 [token] strip_edges | 	var _body := line.substr(2).strip_edges()
+WorldView.gd:3934 [token] is_valid_int | 	if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:3934 [token] is_valid_int | 	if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:53 [dot] MAP_INDEX_PATH | const MAP_INDEX := ConstDefine.MAP_INDEX_PATH
+WorldView.gd:92 [dot] PROP_HEIGHTS | const PROP_HEIGHTS := ADVENTURE_MODEL_DEFINE.PROP_HEIGHTS
+WorldView.gd:268 [dot] MOVE_MODE_CLICK | var moveMode := ConstDefine.MOVE_MODE_CLICK
+WorldView.gd:349 [dot] BATTLE_STARTED | 	Kernel.Events.Subscribe(Topics.BATTLE_STARTED, OnBattleStarted, 0, false, self)
+WorldView.gd:350 [dot] BATTLE_FINISHED | 	Kernel.Events.Subscribe(Topics.BATTLE_FINISHED, OnBattleFinished, 0, false, self)
+WorldView.gd:365 [dot] MOVE_MODE_CHANGED | 	Kernel.Events.Subscribe(Topics.MOVE_MODE_CHANGED, OnMoveModeChanged, 0, false, self)
+WorldView.gd:366 [dot] PROFILE_CHANGED | 	Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, OnProfileChanged, 0, false, self)
+WorldView.gd:412 [dot] begins_with | 		if not _arg.begins_with("--tp="):
+WorldView.gd:416 [dot] is_valid_int | 		if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:416 [dot] is_valid_int | 		if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:625 [dot] BUILDINGS_PATH | 			FileAccess.get_modified_time(INTERACT_SHAPES.BUILDINGS_PATH)),
+WorldView.gd:644 [dot] strip_edges | 		var _rowName := str(interactNames.get(_nameKey, "")).strip_edges()
+WorldView.gd:688 [dot] FIELD_DAY_MINUTES | 		clock.SetDayNight(float(mapClock.get(ConstDefine.FIELD_DAY_MINUTES, ClockModelDefine.DEFAULT_DAY_MINUTES)),
+WorldView.gd:688 [dot] DEFAULT_DAY_MINUTES | 		clock.SetDayNight(float(mapClock.get(ConstDefine.FIELD_DAY_MINUTES, ClockModelDefine.DEFAULT_DAY_MINUTES)),
+WorldView.gd:689 [dot] FIELD_NIGHT_MINUTES | 			float(mapClock.get(ConstDefine.FIELD_NIGHT_MINUTES, ClockModelDefine.DEFAULT_NIGHT_MINUTES)))
+WorldView.gd:689 [dot] DEFAULT_NIGHT_MINUTES | 			float(mapClock.get(ConstDefine.FIELD_NIGHT_MINUTES, ClockModelDefine.DEFAULT_NIGHT_MINUTES)))
+WorldView.gd:690 [dot] CLOCK_DAY_CHANGED | 		Kernel.Events.Subscribe(Topics.CLOCK_DAY_CHANGED, OnClockDayChanged, 0, false, self)
+WorldView.gd:780 [dot] begins_with | 		if _arg.begins_with("--seed="):
+WorldView.gd:878 [dot] MOVE_MODE_DIRECT | 		if heroController != null and heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:903 [dot] MOVE_MODE_DIRECT | 	if heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:906 [dot] distance_to | 		var _freeMoved := _freePos.distance_to(walkLastPos)
+WorldView.gd:915 [dot] distance_to | 		_cellLen = HeroPos(_seg["from"]).distance_to(HeroPos(_seg["to"]))
+WorldView.gd:917 [dot] distance_to | 		walkPhase = fmod(walkPhase + PI * _posNow.distance_to(walkLastPos) / _cellLen, TAU)
+WorldView.gd:973 [dot] to_byte_array | 		_words.to_byte_array())
+WorldView.gd:992 [dot] FIELD_HERO_SPEED | 	heroSpeedPx = maxf(float(mapTuning.get(ConstDefine.FIELD_HERO_SPEED, 0.0)), 0.0)
+WorldView.gd:993 [dot] FIELD_REVEAL_RADIUS | 	var _radius := float(mapTuning.get(ConstDefine.FIELD_REVEAL_RADIUS, 0.0))
+WorldView.gd:999 [dot] FIELD_WIND_SPEED_LIGHT | 			float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_LIGHT, 1.5)),
+WorldView.gd:1000 [dot] FIELD_WIND_SPEED_MODERATE | 			float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_MODERATE, 3.0)))
+WorldView.gd:1002 [dot] FIELD_REVEAL_STEP | 		int(round(float(mapTuning.get(ConstDefine.FIELD_REVEAL_STEP, DEFAULT_REVEAL_STEP)))), 1)
+WorldView.gd:1024 [dot] SCORCHED_TINT | 		PROP_HEIGHTS, DISASTER_LAYER.SCORCHED_TINT, HERO_SIZE, HERO_ART_SCALE,
+WorldView.gd:1402 [dot] distance_to | 			_cellLen = HeroPos(_seg["from"]).distance_to(HeroPos(_seg["to"]))
+WorldView.gd:1405 [dot] distance_to | 			_phase = fmod(_phase + PI * _pos.distance_to(unit.get("walkLastPos", _pos)) / _cellLen, TAU)
+WorldView.gd:1620 [dot] trim_prefix | 		var _n := int(str(_cell.name).trim_prefix("Slot"))
+WorldView.gd:1660 [dot] trim_prefix | 		var _n := int(str(_cell.name).trim_prefix("Slot"))
+WorldView.gd:1728 [dot] get_basename | 	var _base := spritePath.get_file().get_basename()
+WorldView.gd:1980 [dot] GATE_PASSABLE_PROPS | 		if ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(str(obj.get("variant", ""))) \
+WorldView.gd:2390 [dot] BUILDING_PROPS | 				and ADVENTURE_MODEL_DEFINE.BUILDING_PROPS.has(str(_solidObj.get("variant", ""))))
+WorldView.gd:2417 [dot] GATE_PASSABLE_PROPS | 		if not _isTowerGate and not ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(_gateVariant):
+WorldView.gd:2427 [dot] WATCHTOWER_PASSAGE | 			if _isTowerGate and _gatePassage.has(ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE):
+WorldView.gd:2428 [dot] WATCHTOWER_PASSAGE | 				var _towerDoor := _gateCell + ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE
+WorldView.gd:2435 [dot] WATCHTOWER_PASSAGE | 			var _passageCell := _gateCell + ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE
+WorldView.gd:2441 [dot] WATCHTOWER_PASSAGE | 		ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE)
+WorldView.gd:2544 [dot] sort_custom | 	_entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+WorldView.gd:2611 [dot] begins_with | 	if _poolKey.begins_with("tree:") or _poolKey.begins_with("prop:tree_"):
+WorldView.gd:2611 [dot] begins_with | 	if _poolKey.begins_with("tree:") or _poolKey.begins_with("prop:tree_"):
+WorldView.gd:2613 [dot] begins_with | 	if _poolKey.begins_with("mountain:") or _poolKey.begins_with("rock:") \
+WorldView.gd:2613 [dot] begins_with | 	if _poolKey.begins_with("mountain:") or _poolKey.begins_with("rock:") \
+WorldView.gd:2614 [dot] begins_with | 			or _poolKey.begins_with("mine"):
+WorldView.gd:2737 [dot] MOVE_MODE_DIRECT | 				var _direct := EffectiveMoveMode() == ConstDefine.MOVE_MODE_DIRECT
+WorldView.gd:2767 [dot] MOVE_MODE_CLICK | 			and heroController.ActiveKind() == ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:2933 [dot] MOVE_MODE_CLICK | 			or heroController.ActiveKind() != ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:2962 [dot] MOVE_MODE_DIRECT | 	if heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3033 [dot] distance_to | 	if heroToken.position.distance_to(_target) < 0.5:
+WorldView.gd:3038 [dot] MOVE_MODE_CLICK | 			or heroController.ActiveKind() != ConstDefine.MOVE_MODE_CLICK \
+WorldView.gd:3053 [dot] MOVE_MODE_DIRECT | 			and heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3147 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+WorldView.gd:3181 [dot] MOVE_MODE_CLICK | 	if EffectiveMoveMode() != ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:3208 [dot] MOVE_MODE_CLICK | 	if EffectiveMoveMode() != ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:3297 [dot] MOVE_MODE_DIRECT | 	if EffectiveMoveMode() != ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3346 [dot] ACTION_MOVE_LEFT | 		INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_LEFT),
+WorldView.gd:3347 [dot] ACTION_MOVE_RIGHT | 		INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_RIGHT),
+WorldView.gd:3348 [dot] ACTION_MOVE_UP | 		INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_UP),
+WorldView.gd:3349 [dot] ACTION_MOVE_DOWN | 		INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_DOWN))
+WorldView.gd:3354 [dot] MOVE_MODE_DIRECT | 	if EffectiveMoveMode() != ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3373 [dot] MOVE_MODE_DIRECT | 	if heroController == null or heroController.ActiveKind() != ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3395 [dot] MOVE_MODE_DIRECT | 	if EffectiveMoveMode() != ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3511 [dot] affine_inverse | 	var _local := mapRoot.get_global_transform_with_canvas().affine_inverse() * viewportPos
+WorldView.gd:3522 [dot] MOVE_MODE_CLICK | 		return ConstDefine.MOVE_MODE_CLICK
+WorldView.gd:3524 [dot] FIELD_MOVE_MODE | 		ConstDefine.FIELD_MOVE_MODE, ConstDefine.MOVE_MODE_CLICK))
+WorldView.gd:3524 [dot] MOVE_MODE_CLICK | 		ConstDefine.FIELD_MOVE_MODE, ConstDefine.MOVE_MODE_CLICK))
+WorldView.gd:3525 [dot] MOVE_MODE_DIRECT | 	return _mode if _mode == ConstDefine.MOVE_MODE_DIRECT else ConstDefine.MOVE_MODE_CLICK
+WorldView.gd:3525 [dot] MOVE_MODE_CLICK | 	return _mode if _mode == ConstDefine.MOVE_MODE_DIRECT else ConstDefine.MOVE_MODE_CLICK
+WorldView.gd:3530 [dot] MOVE_MODE_CLICK | 	return ConstDefine.MOVE_MODE_CLICK if roomMode else moveMode
+WorldView.gd:3534 [dot] MOVE_MODE_DIRECT | 	if EffectiveMoveMode() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3542 [dot] MOVE_MODE_DIRECT | 	if _mode != ConstDefine.MOVE_MODE_DIRECT and _mode != ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:3542 [dot] MOVE_MODE_CLICK | 	if _mode != ConstDefine.MOVE_MODE_DIRECT and _mode != ConstDefine.MOVE_MODE_CLICK:
+WorldView.gd:3558 [dot] MOVE_MODE_CLICK | 		var _canSettle := EffectiveMoveMode() == ConstDefine.MOVE_MODE_CLICK \
+WorldView.gd:3572 [dot] MOVE_MODE_DIRECT | 	var _direct := EffectiveMoveMode() == ConstDefine.MOVE_MODE_DIRECT
+WorldView.gd:3583 [dot] SETTINGS_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.SETTINGS_OPEN_REQUESTED)
+WorldView.gd:3699 [dot] MOVE_MODE_DIRECT | 	if heroController != null and heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:3929 [dot] to_lower | 	if line.substr(0, 2).to_lower() != "/m":
+WorldView.gd:3931 [dot] strip_edges | 	var _body := line.substr(2).strip_edges()
+WorldView.gd:3934 [dot] is_valid_int | 	if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:3934 [dot] is_valid_int | 	if _parts.size() != 2 or not _parts[0].is_valid_int() or not _parts[1].is_valid_int():
+WorldView.gd:4011 [dot] DISASTER_TEST_RADIUS | 	TriggerDisasterAt(kind, heroCell, disasterLayer.DISASTER_TEST_RADIUS)
+WorldView.gd:4082 [dot] SCORCHED_TINT | 		heroToken.modulate = Color(DISASTER_LAYER.SCORCHED_TINT.r,
+WorldView.gd:4083 [dot] SCORCHED_TINT | 			DISASTER_LAYER.SCORCHED_TINT.g, DISASTER_LAYER.SCORCHED_TINT.b, heroStunTint.a)
+WorldView.gd:4083 [dot] SCORCHED_TINT | 			DISASTER_LAYER.SCORCHED_TINT.g, DISASTER_LAYER.SCORCHED_TINT.b, heroStunTint.a)
+WorldView.gd:4085 [dot] MOVE_MODE_DIRECT | 		if heroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
+WorldView.gd:4224 [dot] DISASTER_TEST_RADIUS | 	TriggerDisasterAt(&"typhoon", heroCell, disasterLayer.DISASTER_TEST_RADIUS)
+WorldView.gd:4257 [dot] ROOM_EXIT_REQUESTED | 		Kernel.Events.Dispatch(Topics.ROOM_EXIT_REQUESTED)
+WorldView.gd:11 [string] shadowed_global_identifier | shadowed_global_identifier
+WorldView.gd:15 [string] shadowed_global_identifier | shadowed_global_identifier
+WorldView.gd:623 [string] INTERACT_DATA | INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s
+WorldView.gd:623 [string] temple_passage | INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s
+WorldView.gd:623 [string] temple_blocked | INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s
+WorldView.gd:623 [string] temple_art | INTERACT_DATA buildings=%s temple_passage=%d temple_blocked=%d temple_art=%s
+WorldView.gd:976 [string] type_map | type_map
+WorldView.gd:977 [string] map_size | map_size
+WorldView.gd:978 [string] rect_size | rect_size
+WorldView.gd:980 [string] half_w | half_w
+WorldView.gd:981 [string] half_h | half_h
+WorldView.gd:982 [string] region_seed | region_seed
+WorldView.gd:1016 [string] explored_map | explored_map
+WorldView.gd:1049 [string] range_map | range_map
+WorldView.gd:1052 [string] range_map | range_map
+WorldView.gd:1053 [string] block_only | block_only
+WorldView.gd:1067 [string] map_size | map_size
+WorldView.gd:1068 [string] rect_size | rect_size
+WorldView.gd:1070 [string] half_w | half_w
+WorldView.gd:1071 [string] half_h | half_h
+WorldView.gd:1816 [string] step_uv | step_uv
+WorldView.gd:2731 [string] CLICK_IGNORED_STUN | CLICK_IGNORED_STUN remain=%d now=%d until=%d
+WorldView.gd:4078 [string] HERO_STUN | HERO_STUN until=%d now=%d cell=%s

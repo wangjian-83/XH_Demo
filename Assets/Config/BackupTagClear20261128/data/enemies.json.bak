@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "tag": "team_wolf",
+    "name": "白泽",
+    "desc": "",
+    "leader": "enemy_wolf",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  },
+  {
+    "id": 2,
+    "tag": "team_bandit",
+    "name": "山魈",
+    "desc": "",
+    "leader": "enemy_bandit",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  },
+  {
+    "id": 3,
+    "tag": "team_archer",
+    "name": "麒麟",
+    "desc": "",
+    "leader": "enemy_archer",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  },
+  {
+    "id": 4,
+    "tag": "team_stone",
+    "name": "妖蛮",
+    "desc": "",
+    "leader": "boss_stone",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  },
+  {
+    "id": 5,
+    "tag": "team_warlock",
+    "name": "妖姬",
+    "desc": "",
+    "leader": "boss_warlock",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  },
+  {
+    "id": 6,
+    "tag": "team_blade",
+    "name": "无面剑主",
+    "desc": "",
+    "leader": "boss_blade",
+    "members": [],
+    "member_mode": "fixed",
+    "member_min": 1,
+    "member_max": 1,
+    "waves": []
+  }
+]

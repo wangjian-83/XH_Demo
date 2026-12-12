@@ -1,0 +1,2356 @@
+[
+ {
+  "file": "Assets/Resources/UI/Battle/battle_defeat.gd",
+  "kind": "func",
+  "name": "set_busy",
+  "hits": [
+   "Assets/Scripts/Adventure/world_loader.gd:1493: node.set_busy(false)",
+   "tests/_defeat_ui_lock_probe.gd:63: var has_method: bool = node.has_method(\"set_busy\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Resources/UI/Battle/battle_defeat.gd",
+  "kind": "func",
+  "name": "set_revive_cost",
+  "hits": [
+   "Assets/Scripts/Adventure/world_loader.gd:1506: node.set_revive_cost(cost, _feather_count())"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Resources/UI/Battle/battle_defeat.gd",
+  "kind": "signal",
+  "name": "revive_pressed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_loader.gd:1495: node.revive_pressed.connect(func() -> void: _pending_defeat_revive(node))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Resources/UI/Battle/battle_defeat.gd",
+  "kind": "signal",
+  "name": "back_pressed",
+  "hits": [
+   "Assets/Scripts/Adventure/world_loader.gd:1496: node.back_pressed.connect(func() -> void: _pending_defeat_back(node))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_board_logic.gd",
+  "kind": "func",
+  "name": "cell_center",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_layer.gd:559: var pos := WorldLogic.cell_center(cell, _map_h, _tile)",
+   "Assets/Scripts/Adventure/dig_glow_layer.gd:114: return WorldLogic.cell_center(cell, _map_h, _tile)",
+   "Assets/Scripts/Adventure/disaster_layer.gd:422: var orbit_center := WorldLogic.cell_center(center, _map_h, _tile)",
+   "Assets/Scripts/Adventure/fish_layer.gd:75: ##   tile               = TILE（cell_center 算水线像素位）",
+   "Assets/Scripts/Adventure/interaction_service.gd:106: art_rect: Callable = Callable(), cell_center: Callable = Callable(),"
+  ],
+  "n": 30
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_board_logic.gd",
+  "kind": "func",
+  "name": "token_position",
+  "hits": [
+   "tests/ui_flow.gd:66: var before: Vector2 = board.call(\"token_position\", uid)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_board_logic.gd",
+  "kind": "func",
+  "name": "cell_at",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_layer.gd:463: var cell := WorldLogic.cell_at(ground, _map_w, _map_h, _tile)",
+   "Assets/Scripts/Adventure/fish_layer.gd:431: return WorldLogic.cell_at(px, _map_w, _map_h, _tile)",
+   "Assets/Scripts/Adventure/interaction_service.gd:107: cell_at: Callable = Callable(), tile: Vector2 = Vector2(176.0, 88.0)) -> void:",
+   "Assets/Scripts/Adventure/world_env_bridge.gd:389: var live := WorldLogic.cell_at(_call(\"hero_ground_point\", Vector2.ZERO),",
+   "Assets/Scripts/Adventure/world_input_view.gd:496: var cell: Vector2i = WorldLogic.cell_at(map_root.get_local_mouse_position(), _map_w, _map_h, _tile)"
+  ],
+  "n": 16
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_board_logic.gd",
+  "kind": "func",
+  "name": "unit_size",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:365: \"unit_size\": 1.0,               # 中心满音量",
+   "Assets/Scripts/Audio/audio_mgr.gd:56: ## options 额外支持：unit_size（多近开始衰减，默认 300px）/ max_distance（多远听不到，默认 2000px）/",
+   "Assets/Scripts/Audio/audio_service.gd:104: ## 带位置的平面音效：句柄 -> {pos, base_db, unit_size, max_distance}。",
+   "tests/grid.gd:726: var size := battle.unit_size(unit)",
+   "tests/ui_flow.gd:70: var size: Vector2i = runtime.unit_size(unit)"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_board_logic.gd",
+  "kind": "func",
+  "name": "direction",
+  "hits": [
+   "Assets/Scripts/Adventure/npc_world.gd:64: ## (unit: Dictionary, direction: int) -> void 世界侧转向（翻贴图 + 同步黄环）。",
+   "Assets/Scripts/Adventure/world_hero_view.gd:809: func _set_hero_facing(direction: int) -> void:",
+   "Assets/Scripts/Adventure/world_hosts.gd:414: \"fn_stick_direction\": func(direction: Vector2) -> void: view._input_view._on_stick_direction(direction),",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:379: func(direction: Vector2) -> void: _call_arg(\"fn_stick_direction\", direction))",
+   "Assets/Scripts/Adventure/world_input_view.gd:1371: func _on_stick_direction(direction: Vector2) -> void:"
+  ],
+  "n": 11
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_headless_runner.gd",
+  "kind": "func",
+  "name": "run",
+  "hits": [
+   "Addons/data_editor/data_schema.gd:190: \"options\": [[\"walk\", \"走\"], [\"run\", \"跑\"], [\"sneak\", \"潜行\"], [\"swim\", \"游\"], [\"fly\", \"飞\"], [\"burrow\", \"钻地\"]]},",
+   "Addons/GitUpload/git_runner.gd:13: func run(project_root: String, message: String) -> Dictionary:",
+   "Addons/GitUpload/git_upload_dialog.gd:127: _thread_result = _runner.run(_project_root, message)",
+   "Assets/Scripts/Adventure/object_stream_layer.gd:1212: # 逐列落地线：ground = 最底不透明像素的 y，run = 它往上连续多厚（缩略图坐标）。",
+   "Assets/Scripts/Adventure/sim/world_sim.gd:33: ## 流名 → RandomNumberGenerator；seed 来自 run seed，state 随 checkpoint 往返。"
+  ],
+  "n": 22
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_input.gd",
+  "kind": "func",
+  "name": "InputStage",
+  "hits": [
+   "Assets/Scripts/Input/InputBase.gd:12: func InputStage() -> int:",
+   "Assets/Scripts/Input/InputService.gd:127: if _unit.has_method(\"InputStage\") and int(_unit.call(\"InputStage\")) != stage:",
+   "Assets/Scripts/UI/KeybindInput.gd:25: func InputStage() -> int:",
+   "tests/_input_fake_unit.gd:13: func InputStage() -> int:"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_input.gd",
+  "kind": "func",
+  "name": "InputActive",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:29: func InputActive() -> bool:",
+   "Assets/Scripts/Input/InputBase.gd:22: func InputActive() -> bool:",
+   "Assets/Scripts/Input/InputService.gd:129: if _unit.has_method(\"InputActive\") and not bool(_unit.call(\"InputActive\")):",
+   "Assets/Scripts/UI/KeybindInput.gd:35: func InputActive() -> bool:",
+   "tests/_input_fake_unit.gd:21: func InputActive() -> bool:"
+  ],
+  "n": 6
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_input.gd",
+  "kind": "func",
+  "name": "OnCancel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:70: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/Input/InputBase.gd:43: return OnCancel(event)",
+   "Assets/Scripts/UI/HudInput.gd:40: func OnCancel(_event: InputEvent) -> bool:",
+   "Assets/Scripts/UI/UIInput.gd:30: func OnCancel(_event: InputEvent) -> bool:"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_input.gd",
+  "kind": "func",
+  "name": "OnConfirm",
+  "hits": [
+   "Assets/Scripts/Input/InputBase.gd:57: return OnConfirm(event)",
+   "Assets/Scripts/UI/views/SplitItemView.gd:55: confirmButton.pressed.connect(OnConfirm)"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_input.gd",
+  "kind": "var",
+  "name": "_view",
+  "hits": [
+   "Assets/Scripts/Adventure/disaster_layer.gd:61: ## _game_hours  = 视图 _game_hours（时钟归视图；探针仍按 _view.call(\"_game_hours\") 调）",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:50: view.connect(&\"Closed\", func(_view, _result: Dictionary) -> void:",
+   "Assets/Scripts/Adventure/world_input.gd:9: var _view: Node = null",
+   "Assets/Scripts/UI/NullUIService.gd:40: func NotifyViewClosing(_view: Variant, _result: Dictionary) -> void:",
+   "Assets/Scripts/UI/UIService.gd:141: var _view := Instantiate(view_id)"
+  ],
+  "n": 98
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()",
+   "Assets/Scripts/UI/FishingPanel.gd:67: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/CharacterView.gd:193: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/ChoicesView.gd:19: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/ConfirmView.gd:16: func OnOpen() -> void:"
+  ],
+  "n": 14
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "func",
+  "name": "select_category",
+  "hits": [
+   "tests/_battle_items_visual_probe.gd:82: panel.call(\"select_category\", \"battle\")",
+   "tests/_battle_item_panel_integration_probe.gd:71: panel.call(\"select_category\", \"battle\")",
+   "tests/_battle_item_panel_probe.gd:31: _check(panel.has_method(\"select_category\"), \"面板提供分类切换\")"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "func",
+  "name": "item_count",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:850: _unit_picker.set_item_metadata(_unit_picker.item_count - 1, str(entry.get(\"id\", \"\")))",
+   "Addons/AiGraph/emotion_tuning_panel.gd:350: _event_picker.set_item_metadata(_event_picker.item_count - 1, str(event_id))",
+   "Addons/AiGraph/path_preset_window.gd:319: if _route_picker.item_count > 0:",
+   "Addons/data_editor/data_editor_page.gd:341: var header_index := _table_option.item_count",
+   "Addons/data_editor/quest_entries_editor.gd:197: picker.set_item_metadata(picker.item_count - 1, current)"
+  ],
+  "n": 22
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "func",
+  "name": "choose_item",
+  "hits": [
+   "tests/_battle_item_panel_probe.gd:37: panel.call(\"choose_item\", \"rune\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "var",
+  "name": "_items",
+  "hits": [
+   "Addons/RandomMapEditor/map_editor_panel.gd:290: var _items: Array = []",
+   "Assets/Scripts/Adventure/big_map_markers.gd:21: var _items: Array = []",
+   "Assets/Scripts/Adventure/mini_map_markers.gd:18: var _items: Array = []",
+   "Assets/Scripts/AI/nodes/LeftValue.gd:50: var _items: Variant = ctx.get(\"items\", null)",
+   "tests/_big_map_markers_wire_probe.gd:4: ## 真世界装载后开大地图，读 %BigMapMarkers 的 _items："
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "var",
+  "name": "_category",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:220: var _category := str(definition.get(\"category\", \"\"))",
+   "Assets/Scripts/Craft/LandingBag.gd:80: var _category := str(recipe.get(\"gen_category\", \"equipment\"))",
+   "Assets/Scripts/Data/NullDataService.gd:111: func ItemsInCategory(_category: String) -> Array:",
+   "Assets/Scripts/Meta/MetaService.gd:289: var _category := str(spec.get(\"category\", \"equipment\")).strip_edges()",
+   "Assets/Scripts/UI/TeamEditPanel.gd:232: var _category := str(_def.get(\"category\", \"\"))"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "var",
+  "name": "_board",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:148: var _board := BlackboardOf(ctx)",
+   "Assets/Scripts/AI/AIService.gd:181: var _board := Blackboard(target_actor)",
+   "Assets/Scripts/AI/EmotionModel.gd:40: var _board := Values(actor_key)",
+   "Assets/Scripts/AI/nodes/LeftValue.gd:23: var _board := AILogic.BlackboardOf(ctx)",
+   "tests/_battle_items_visual_probe.gd:75: print(\"  Board 子节点=\", panel.get(\"_board\").get_child_count())"
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "var",
+  "name": "_list",
+  "hits": [
+   "Addons/data_editor/quest_target_picker.gd:17: var _list: ItemList",
+   "tests/_battle_items_visual_probe.gd:63: for child in panel.get(\"_list\").get_children():",
+   "tests/_battle_item_panel_integration_probe.gd:64: for row in panel.get(\"_list\").get_children():",
+   "tests/_battle_item_panel_probe.gd:35: var first_row = panel.get(\"_list\").get_child(0)"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_panel.gd",
+  "kind": "var",
+  "name": "_tabs",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:166: var _tabs: TabContainer = null",
+   "Assets/Scripts/UI/views/CraftView.gd:231: var _tabs := HBoxContainer.new()"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "type_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:849: _sub_type = str(DataModelDefine.BATTLE_ITEM_TYPE_NAMES.get(BattleItemRules.type_of(def), \"\"))",
+   "tests/_battle_item_rules_probe.gd:16: _check(Rules.type_of(legacy_potion) == \"medicine\", \"旧药品推断为 medicine\")",
+   "tests/_battle_weapon_throw_probe.gd:31: _check(Rules.type_of(data.Item(id)) == \"weapon\", \"真实武器行按武器槽判定为投掷道具：\" + id)"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "range_of",
+  "hits": [
+   "tests/_battle_item_rules_probe.gd:20: _check(Rules.range_of(legacy_sword) == 4, \"旧投掷距离兼容\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "shape_of",
+  "hits": [
+   "Assets/Scripts/Adventure/interaction_service.gd:530: var shape := InteractShapes.shape_of(_shapes, InteractShapes.key_of(obj))",
+   "Assets/Scripts/Adventure/interact_shapes.gd:319: static func shape_of(shapes: Dictionary, key: String) -> Dictionary:",
+   "Assets/Scripts/Adventure/map_generator.gd:90: var shape := InteractShapes.shape_of(shapes, str(key))",
+   "Assets/Scripts/Adventure/map_gen_job.gd:3729: return InteractShapes.shape_of(source, InteractShapes.key_of(obj))",
+   "Assets/Scripts/Adventure/object_stream_layer.gd:1152: var shape := InteractShapes.shape_of(_interact_shapes, key)"
+  ],
+  "n": 19
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "radius_of",
+  "hits": [
+   "tests/_battle_item_rules_probe.gd:39: _check(Rules.radius_of(structured) == 2, \"结构化半径优先\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "damage_ratio_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:918: var _ratio := BattleItemRules.damage_ratio_of(def)",
+   "tests/_battle_item_rules_probe.gd:40: _check(Rules.damage_ratio_of(structured) == 2.0, \"结构化伤害倍率优先\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "damage_flat_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:917: var _flat := BattleItemRules.damage_flat_of(def)",
+   "tests/_battle_item_rules_probe.gd:23: _check(Rules.damage_flat_of(legacy_rune) == 5, \"旧符文固定伤害兼容\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "heal_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:911: var _heal := BattleItemRules.heal_of(def)",
+   "tests/_battle_item_rules_probe.gd:17: _check(Rules.heal_of(legacy_potion) == 60, \"旧药品治疗值兼容\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "mp_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:914: var _mp := BattleItemRules.mp_of(def)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "status_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:923: var _status := BattleItemRules.status_of(def)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "status_rounds_of",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:925: _lines.append(\"附加「%s」%d 回合\" % [_status, BattleItemRules.status_rounds_of(def)])",
+   "tests/_battle_item_rules_probe.gd:26: _check(Rules.status_rounds_of(legacy_status_rune) == 2, \"旧 duration 兼容为状态回合\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_item_rules.gd",
+  "kind": "func",
+  "name": "is_battle_item",
+  "hits": [
+   "Assets/Scripts/UI/views/CharacterView.gd:880: if BattleItemRules.is_battle_item(def):",
+   "tests/_battle_weapon_throw_probe.gd:33: _check(not Rules.is_battle_item(data.Item(id)), \"非武器装备不算战斗道具：\" + id)"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_mgr.gd",
+  "kind": "func",
+  "name": "bind",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:2563: note_toggle.pressed.connect(_on_toggle_note_fold.bind(str(node_id)))",
+   "Addons/AiGraph/ai_settings_panel.gd:199: check.toggled.connect(_on_bool_toggled.bind(target, key))",
+   "Addons/AiGraph/emotion_tuning_panel.gd:488: spin.value_changed.connect(_on_field_value_changed.bind(target, key, is_int))",
+   "Addons/data_editor/craft_components_editor.gd:158: remove.pressed.connect(remove_component.bind(index))",
+   "Addons/data_editor/data_editor_page.gd:1740: level_spin.value_changed.connect(_on_config_level_changed.bind(map, entry_key))"
+  ],
+  "n": 46
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_mgr.gd",
+  "kind": "func",
+  "name": "unbind",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:22: static func unbind(service) -> void:",
+   "Assets/Scripts/Adventure/module.gd:26: AdventureMgr.unbind(adventure)",
+   "Assets/Scripts/AI/MemoryMgr.gd:6: # 记忆是 AI 之上的独立分支：拔掉（不装 / unbind）后 bias 恒 1.0、remember 空转、",
+   "Assets/Scripts/Audio/audio_mgr.gd:37: static func unbind(service) -> void:",
+   "Assets/Scripts/Audio/module.gd:38: AudioMgrScript.unbind(audio)"
+  ],
+  "n": 9
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_mgr.gd",
+  "kind": "func",
+  "name": "is_live",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:28: static func is_live() -> bool:",
+   "Assets/Scripts/Adventure/world_loader.gd:154: if AdventureMgr.is_live():",
+   "Assets/Scripts/Adventure/world_view.gd:272: if AudioMgr.is_live():",
+   "Assets/Scripts/Audio/audio_mgr.gd:43: static func is_live() -> bool:",
+   "Assets/Scripts/Craft/LandingCapability.gd:10: if not AdventureMgr.is_live():"
+  ],
+  "n": 15
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_mgr.gd",
+  "kind": "var",
+  "name": "Instance",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:5: ## 模块没装载时挂的是空执行块：Instance 永不为 null，调用点拿到的永远是同方法集的对象。",
+   "Assets/Scripts/Adventure/adventure_service.gd:4: ## 冒险模块服务：跑局快照与下一张地图的中转收在这里，调用点只认 AdventureMgr.Instance。",
+   "Assets/Scripts/Adventure/bird_brain.gd:479: var service = AIMgr.Instance",
+   "Assets/Scripts/Adventure/bird_layer.gd:87: ## PoolMgr 实例：鸟池注册与取还（原 world_view._pool() -> PoolMgr.Instance）。",
+   "Assets/Scripts/Adventure/disaster_layer.gd:116: ##   pool_manager_node  = PoolMgr.Instance"
+  ],
+  "n": 130
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_mgr.gd",
+  "kind": "var",
+  "name": "_live",
+  "hits": [
+   "Assets/Scripts/Adventure/adventure_mgr.gd:10: static var _live := false",
+   "Assets/Scripts/Audio/audio_mgr.gd:24: static var _live := false",
+   "Assets/Scripts/Quest/quest_mgr.gd:11: static var _live := false"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_overlay.gd",
+  "kind": "var",
+  "name": "board",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:304: var board: Dictionary = _model.Values(ACTOR_KEY)",
+   "Assets/Scripts/Core/save/SaveStore.gd:19: const UPLOAD_KEYS := [\"profile\", \"inventory\", \"board\", \"cube\", \"meta\", \"flags\", \"statistics\", \"settings\", \"version\"]",
+   "Assets/Scripts/Data/DataService.gd:458: # ------------------------------------------------------------------ board",
+   "Assets/Scripts/Data/NullDataService.gd:120: # ------------------------------------------------------------------ board",
+   "Assets/Scripts/Net/social_service.gd:75: func rank_submit(score: int, board: String) -> Dictionary:"
+  ],
+  "n": 33
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:"
+  ],
+  "n": 178
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "is_active",
+  "hits": [
+   "Assets/Scripts/Adventure/world_event_runtime.gd:115: func is_active() -> bool:",
+   "Assets/Scripts/Adventure/world_input_view.gd:792: and not _hero_controller.is_active() \\",
+   "Assets/Scripts/Adventure/world_team_view.gd:451: if not control.is_active() and float(unit[\"cooldown\"]) <= 0.0:",
+   "Assets/Scripts/Adventure/sim/world_sim.gd:526: if _runtime != null and _runtime.is_active():",
+   "Assets/Scripts/Locomotion/hero_controller.gd:148: func is_active() -> bool:"
+  ],
+  "n": 10
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "get_runtime",
+  "hits": [
+   "tests/status_battle_shot.gd:34: var runtime: Variant = battle.get_runtime() if battle != null else null",
+   "tests/ui_enemy_click.gd:61: var runtime: Variant = battle.get_runtime()",
+   "tests/ui_flow.gd:46: var runtime: Variant = battle_service.get_runtime()",
+   "tests/ui_shape.gd:70: var runtime: Variant = battle.get_runtime()",
+   "tests/ui_skill.gd:62: var runtime: Variant = battle.get_runtime()"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "lock_headless_teams",
+  "hits": [
+   "tests/_world_battle_guard_probe.gd:40: _check(battle_script.has_method(\"lock_headless_teams\"), \"无头战斗提供队伍锁\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "unlock_headless_teams",
+  "hits": [
+   "tests/_world_battle_guard_probe.gd:42: battle_script.call(\"unlock_headless_teams\", \"team_a\", \"team_b\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "has_headless_battle",
+  "hits": [
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:332: if not headless and BattleService.has_headless_battle():"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "count_enemy_roster",
+  "hits": [
+   "tests/_quest_kill_victory_probe.gd:28: _check(battle_script.has_method(\"count_enemy_roster\"), \"战斗服务提供敌方阵容计数\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "resolve_request_teams",
+  "hits": [
+   "tests/_battle_party_roster_probe.gd:32: var resolved: Dictionary = battle_service.resolve_request_teams({\"enemies\": [\"1\"], \"level\": 1}, meta)",
+   "tests/_battle_request_probe.gd:69: _check(service.has_method(\"resolve_request_teams\"), \"战斗服务提供显式双方解析\")",
+   "tests/_dialogue_party_defeat_probe.gd:30: var resolved: Dictionary = service.resolve_request_teams({"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "start_battle",
+  "hits": [
+   "Assets/Scripts/Core/authority/LocalBattleAuthority.gd:16: if service == null or not service.has_method(\"start_battle\"):",
+   "tests/null_block_probe.gd:18: var battle_result: Dictionary = BattleMgr.Instance.start_battle({})",
+   "tests/ui_enemy_click.gd:45: battle.start_battle({",
+   "tests/ui_shape.gd:54: battle.start_battle({",
+   "tests/ui_skill.gd:46: battle.start_battle({"
+  ],
+  "n": 8
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "start_headless_battle",
+  "hits": [
+   "tests/_headless_battle_probe.gd:24: _check(service.has_method(\"start_headless_battle\"), \"战斗服务提供独立无头入口\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "prepare_headless_result",
+  "hits": [
+   "tests/_headless_rewards_probe.gd:69: var result: Dictionary = _make_service().prepare_headless_result(request, _runtime())",
+   "tests/_headless_settlement_probe.gd:56: _check(service.has_method(\"prepare_headless_result\"), \"战斗服务提供无头结算入口\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "_create_battle_runtime",
+  "hits": [
+   "tests/_battle_items_real_save_probe.gd:36: var built: Dictionary = battle.call(\"_create_battle_runtime\", {",
+   "tests/_battle_items_visual_probe.gd:30: var built: Dictionary = battle.call(\"_create_battle_runtime\", {",
+   "tests/_battle_item_panel_integration_probe.gd:31: var built: Dictionary = battle.call(\"_create_battle_runtime\", {",
+   "tests/_battle_weapon_throw_probe.gd:35: var built: Dictionary = battle.call(\"_create_battle_runtime\", {"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "prepare_result",
+  "hits": [
+   "tests/_battle_defender_reward_probe.gd:101: var result: Dictionary = service.prepare_result()",
+   "tests/_battle_settlement_probe.gd:3: ## 战斗结算世界怪探针（刷怪定案第 9 步闭环）：直接驱动真实 BattleService.prepare_result",
+   "tests/_elite_drop_probe.gd:206: return service.prepare_result()",
+   "tests/_enemy_loot_probe.gd:100: var result: Dictionary = service.prepare_result()",
+   "tests/_hero_exp_probe.gd:111: var result: Dictionary = service.prepare_result()"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "func",
+  "name": "get_state",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim.gd:299: ## 探索表脏标记：揭雾只记脏，get_state/snapshot 时才把位图编进状态文档。",
+   "tests/grid.gd:98: var state: Dictionary = battle.get_state()",
+   "tests/status_battle_shot.gd:57: board.call(\"update_tokens\", runtime.get_state().get(\"units\", []))",
+   "tests/ui_flow.gd:47: var expected_units: int = (runtime.get_state().get(\"units\", []) as Array).size()",
+   "tests/ui_shape.gd:88: board.update_tokens(runtime.get_state().get(\"units\", []))"
+  ],
+  "n": 22
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_module",
+  "hits": [
+   "Assets/Scripts/Autoload/Kernel.gd:239: var _module: Variant = _module_script.new()",
+   "Assets/Scripts/Quest/quest_service.gd:18: var _module: Node = null",
+   "tests/_battle_defender_reward_probe.gd:84: service.set(\"_module\", StubModule.new())",
+   "tests/_battle_settlement_probe.gd:119: service.set(\"_module\", StubModule.new())",
+   "tests/_elite_drop_probe.gd:184: service.set(\"_module\", StubModule.new())"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}"
+  ],
+  "n": 31
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_meta",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:363: var _meta := AsDict(definition.get(\"blackboard\", {}))",
+   "Assets/Scripts/Data/DataService.gd:392: var _meta: Dictionary = Saves.Data.get(\"meta\", {})",
+   "tests/_battle_defender_reward_probe.gd:86: service.set(\"_meta\", null)",
+   "tests/_elite_drop_probe.gd:186: service.set(\"_meta\", meta)",
+   "tests/_enemy_loot_probe.gd:139: service.set(\"_meta\", Kernel.GetService(\"meta\"))"
+  ],
+  "n": 9
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_skills",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:864: var _skills: Variant = actor.get(\"skills\", [])",
+   "Assets/Scripts/Meta/MetaLogic.gd:352: var _skills: Array = []",
+   "Assets/Scripts/Meta/MetaService.gd:942: var _skills: Array = []",
+   "tests/grid.gd:19: var _skills: Dictionary = {}"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "runtime",
+  "hits": [
+   "Assets/Scripts/Adventure/path_task.gd:19: const SOURCE_RUNTIME := \"runtime\"",
+   "Assets/Scripts/Adventure/world_loader.gd:622: map[\"id\"] = \"runtime\"",
+   "Assets/Scripts/UI/DebugWeatherPanel.gd:4: # 触发逻辑在 Adventure 侧, 面板不碰 runtime .",
+   "tests/battle_locomotion_unit.gd:13: var runtime = GridScript.new()",
+   "tests/map_gen_timing_probe.gd:76: {\"label\": \"runtime-template\", \"w\": 256, \"h\": 512, \"seeds\": [11]},"
+  ],
+  "n": 37
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_request",
+  "hits": [
+   "Assets/Scripts/Core/authority/BattleAuthority.gd:16: func Start(_request: Dictionary) -> Dictionary:",
+   "Assets/Scripts/Net/transport.gd:18: var _request: Callable = Callable()",
+   "tests/_battle_defender_reward_probe.gd:88: service.set(\"_request\", {",
+   "tests/_battle_items_visual_probe.gd:46: battle._request = {\"title\": \"视觉探针战斗\"}",
+   "tests/_battle_item_panel_integration_probe.gd:46: battle._request = {}"
+  ],
+  "n": 15
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_active",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_fly_fx.gd:77: var _active := false",
+   "Assets/Scripts/Adventure/dig_glow_layer.gd:19: var _active := false",
+   "Assets/Scripts/Adventure/world_battle_bridge.gd:316: ## 战斗服务自带 _active 互斥：战斗中重复到达不会开第二场。",
+   "Assets/Scripts/Meta/MetaService.gd:741: var _active: Array = Meta().get(\"active_talents\", [])",
+   "tests/_battle_items_visual_probe.gd:47: battle._active = true"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_prepared",
+  "hits": [
+   "Assets/Scripts/Craft/LandingBag.gd:25: var _prepared: Dictionary = {}",
+   "tests/_defeat_ui_lock_probe.gd:83: service._prepared = true"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_completed",
+  "hits": [
+   "tests/test_interaction_ui.gd:17: var _completed := 0"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "var",
+  "name": "_result",
+  "hits": [
+   "Addons/ttsdk/base/async.gd:8: var _result: Array[Variant];",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:50: view.connect(&\"Closed\", func(_view, _result: Dictionary) -> void:",
+   "Assets/Scripts/AI/AILogic.gd:72: var _result := false",
+   "Assets/Scripts/AI/AIService.gd:97: var _result: Array = _found.keys()",
+   "Assets/Scripts/Boot/Login.gd:123: var _result: Dictionary = await Kernel.Account.LoginWithPassword(_username, _password)"
+  ],
+  "n": 30
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_service.gd",
+  "kind": "signal",
+  "name": "battle_finished",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim_model_define.gd:32: const WCMD_BATTLE_FINISHED := \"battle_finished\""
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_view_logic.gd",
+  "kind": "func",
+  "name": "hp_ratio",
+  "hits": [
+   "Assets/Scripts/AI/nodes/LeftValue.gd:33: \"hp_ratio\":",
+   "tests/_battle_item_probe.gd:39: {\"id\": \"cond_hp\", \"type\": \"condition\", \"props\": {\"check\": \"lt\", \"left\": \"hp_ratio\", \"value\": 0.5}},"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/battle_view_logic.gd",
+  "kind": "func",
+  "name": "alive_count",
+  "hits": [
+   "Assets/Scripts/Adventure/world_monster_ledger.gd:211: func alive_count() -> int:",
+   "tests/_monster_death_entry_probe.gd:77: _check(ledger.total() == 3 and ledger.alive_count() == 2 and ledger.dead_count() == 1,",
+   "tests/_monster_ledger_probe.gd:54: _check(ledger.alive_count() == 3, \"初始全部存活\")",
+   "tests/_monster_respawn_daily_probe.gd:92: _check(ledger.alive_count() == 1 and ledger.dead_count() == 2, \"仍 2 条死槽\")"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/formula.gd",
+  "kind": "func",
+  "name": "damage",
+  "hits": [
+   "Addons/data_editor/data_schema.gd:294: {\"key\": \"type\", \"label\": \"类型\", \"type\": \"enum\", \"default\": \"damage\",",
+   "Addons/data_editor/data_validator.gd:14: \"damage\", \"true_damage\", \"heal\", \"status\", \"restore_resource\",",
+   "Assets/Scripts/AI/AILogic.gd:201: if _effect is Dictionary and str((_effect as Dictionary).get(\"type\", \"\")).to_lower() == \"damage\":",
+   "tests/grid.gd:229: if str(event.get(\"type\", \"\")) == \"damage\":",
+   "tests/_battle_ctx_probe.gd:119: \"tags\": [\"attack\"], \"effects\": [{\"type\": \"damage\", \"ratio\": 1.0, \"flat\": 0}],"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/formula.gd",
+  "kind": "func",
+  "name": "heal",
+  "hits": [
+   "Addons/data_editor/data_schema.gd:295: \"options\": [[\"damage\", \"伤害\"], [\"true_damage\", \"真实伤害\"], [\"heal\", \"治疗\"], [\"status\", \"附加状态\"]]},",
+   "Addons/data_editor/data_validator.gd:14: \"damage\", \"true_damage\", \"heal\", \"status\", \"restore_resource\",",
+   "Assets/Scripts/AI/AILogic.gd:187: if TagsContain(definition, \"heal\"):",
+   "Assets/Scripts/Meta/MetaService.gd:1144: var _heal := int(_use.get(\"heal\", 0))",
+   "Assets/Scripts/UI/views/CharacterView.gd:1114: return int(_use.get(\"heal\", 0)) > 0 or int(_use.get(\"mp\", 0)) > 0"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/formula.gd",
+  "kind": "func",
+  "name": "lifesteal",
+  "hits": [
+   "tests/_enchant_slot_type_probe.gd:88: var lifesteal: Dictionary = data.Enchantment(\"胸甲·触发效果\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/formula.gd",
+  "kind": "func",
+  "name": "_roll",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:532: var _roll := 0.0",
+   "Assets/Scripts/Data/DataLogic.gd:193: var _roll := rng.randi_range(1, _total)"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "set_ai_service",
+  "hits": [
+   "tests/grid.gd:655: battle.set_ai_service(fake)",
+   "tests/_battle_ctx_probe.gd:137: battle.set_ai_service(captor)",
+   "tests/_battle_item_probe.gd:178: ## 真图 AI：AIService + 假资产（树定义在内存），set_ai_service 直接挂 AIService 本体。"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:"
+  ],
+  "n": 178
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "set_max_rounds",
+  "hits": [
+   "tests/_battle_rounds_probe.gd:6: ##  3) set_max_rounds(1)：打满 1 回合即超时，结算回合数记 1（不是 2）；"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "battle_items_of",
+  "hits": [
+   "tests/_battle_items_real_save_probe.gd:48: var pool: Dictionary = runtime.battle_items_of(\"blue\")",
+   "tests/_battle_item_panel_integration_probe.gd:42: _check(runtime.battle_items_of(\"blue\").size() == 3, \"真实战斗池包含三种药品\")",
+   "tests/_battle_item_probe.gd:200: var snap := battle.battle_items_of(\"blue\")",
+   "tests/_battle_rune_probe.gd:30: var pool: Dictionary = battle.battle_items_of(\"blue\")",
+   "tests/_battle_throw_rune_probe.gd:43: _check(int(battle.battle_items_of(\"blue\").get(\"throw_sword\", 0)) == 0, \"投掷消耗一件背包武器\")"
+  ],
+  "n": 6
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "item_def",
+  "hits": [
+   "Assets/Scripts/UI/HeroPortrait.gd:16: static func ItemTexture(assets, data, item_def: Dictionary) -> Texture2D:",
+   "Assets/Scripts/UI/ItemGrade.gd:14: static func TierColor(item_def: Dictionary) -> Color:",
+   "tests/_battle_items_real_save_probe.gd:54: var def: Dictionary = runtime.item_def(id)",
+   "tests/_battle_item_ui_probe.gd:25: _check(battle.has_method(\"item_def\"), \"战斗核心提供物品定义查询\")"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "item_target_cells",
+  "hits": [
+   "tests/_battle_item_ui_probe.gd:26: _check(battle.has_method(\"item_target_cells\"), \"战斗核心提供物品合法目标格\")",
+   "tests/_battle_weapon_throw_probe.gd:85: var cells: Dictionary = runtime.item_target_cells(b1, \"短斧\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "items_used",
+  "hits": [
+   "tests/_battle_defender_reward_probe.gd:68: func items_used() -> Dictionary:",
+   "tests/_battle_item_probe.gd:204: var used := battle.items_used()",
+   "tests/_battle_rune_probe.gd:63: # 战后扣账：battle_service 按 items_used 从背包扣。",
+   "tests/_battle_settlement_probe.gd:27: func items_used() -> Dictionary:",
+   "tests/_battle_throw_rune_probe.gd:44: _check(int(battle.items_used().get(\"throw_sword\", 0)) == 1, \"投掷进入战后扣账\")"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "start",
+  "hits": [
+   "Addons/AiGraph/tree_graph.gd:103: var start := Vector2(from_rect.position.x + from_rect.size.x * 0.5, from_rect.end.y)",
+   "Addons/data_editor/data_schema.gd:1370: {\"key\": \"start\", \"label\": \"起点格\", \"type\": \"int_list\", \"default\": [0, 6], \"hint\": \"格子索引，逗号分隔，如 0, 6\"},",
+   "Addons/data_editor/data_validator.gd:1018: var start: Variant = map_data.get(\"start\", [])",
+   "Addons/EventEditor/event_editor_panel.gd:881: var start := str(_data.get(\"StartNodeId\", \"\"))",
+   "Addons/EventEditor/event_graph_store.gd:472: var start := str(graph.get(\"StartNodeId\", \"\")).strip_edges()"
+  ],
+  "n": 81
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "is_finished",
+  "hits": [
+   "tests/grid.gd:706: while not lineup.is_finished() and steps < 4000:",
+   "tests/_battle_rounds_probe.gd:29: _check(not walk_battle.is_finished(), \"走位回合（没掉血）不判死局\")",
+   "tests/_net_replay_probe.gd:98: while not battle.is_finished() and guard < 400:"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "get_result",
+  "hits": [
+   "tests/grid.gd:766: var result: Dictionary = battle.get_result()",
+   "tests/_battle_defender_reward_probe.gd:54: func get_result() -> Dictionary:",
+   "tests/_battle_rounds_probe.gd:37: var stale_result: Dictionary = walk_battle.get_result()",
+   "tests/_battle_settlement_probe.gd:22: func get_result() -> Dictionary:",
+   "tests/_elite_drop_probe.gd:51: func get_result() -> Dictionary:"
+  ],
+  "n": 11
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "current_unit",
+  "hits": [
+   "tests/grid.gd:123: var unit: Dictionary = battle.current_unit()",
+   "tests/ui_enemy_click.gd:62: var hero: Dictionary = runtime.current_unit()",
+   "tests/ui_flow.gd:59: var unit: Dictionary = runtime.current_unit()",
+   "tests/ui_skill.gd:63: var unit: Dictionary = runtime.current_unit()",
+   "tests/_battle_rounds_probe.gd:68: var unit: Dictionary = duel.current_unit()"
+  ],
+  "n": 6
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "skill_by_id",
+  "hits": [
+   "tests/grid.gd:376: var targets: Array = duel.targets_for(caster, duel.skill_by_id(\"1\"))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "unit_at",
+  "hits": [
+   "tests/grid.gd:218: var red_before: Dictionary = battle.unit_at(Vector2i(10, 4))",
+   "tests/ui_shape.gd:111: _check(runtime.unit_at(Vector2i(8, 4)).is_empty(), \"选一块没有敌人的空地作为施法点\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "unit_size",
+  "hits": [
+   "Assets/Scripts/Adventure/world_env_bridge.gd:365: \"unit_size\": 1.0,               # 中心满音量",
+   "Assets/Scripts/Audio/audio_mgr.gd:56: ## options 额外支持：unit_size（多近开始衰减，默认 300px）/ max_distance（多远听不到，默认 2000px）/",
+   "Assets/Scripts/Audio/audio_service.gd:104: ## 带位置的平面音效：句柄 -> {pos, base_db, unit_size, max_distance}。",
+   "tests/grid.gd:726: var size := battle.unit_size(unit)",
+   "tests/ui_flow.gd:70: var size: Vector2i = runtime.unit_size(unit)"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "unit_cells",
+  "hits": [
+   "tests/grid.gd:392: var before_cells: Array = mover.unit_cells(unit).duplicate()",
+   "tests/ui_skill.gd:113: var wolf_cells: Array = runtime.unit_cells(wolf)"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "block_cells",
+  "hits": [
+   "tests/grid.gd:396: var landed_block: Array = mover.block_cells(landed, Vector2i(2, 2))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "get_state",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim.gd:299: ## 探索表脏标记：揭雾只记脏，get_state/snapshot 时才把位图编进状态文档。",
+   "tests/grid.gd:98: var state: Dictionary = battle.get_state()",
+   "tests/status_battle_shot.gd:57: board.call(\"update_tokens\", runtime.get_state().get(\"units\", []))",
+   "tests/ui_flow.gd:47: var expected_units: int = (runtime.get_state().get(\"units\", []) as Array).size()",
+   "tests/ui_shape.gd:88: board.update_tokens(runtime.get_state().get(\"units\", []))"
+  ],
+  "n": 22
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "reachable_cells",
+  "hits": [
+   "tests/battle_locomotion_unit.gd:31: _check(runtime.reachable_cells(g).size() > 0, \"地面单位照常可达\")",
+   "tests/grid.gd:125: var reach: Array = battle.reachable_cells(unit)",
+   "tests/ui_flow.gd:61: var cells: Array = runtime.reachable_cells(unit)",
+   "tests/_battle_rounds_probe.gd:111: for cell in battle.reachable_cells(unit):",
+   "tests/_net_replay_probe.gd:162: for cell in battle.reachable_cells(unit):"
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "path_to",
+  "hits": [
+   "tests/battle_locomotion_unit.gd:33: _check(runtime.path_to(a, a.get(\"pos\", Vector2i.ZERO) + Vector2i(1, 0)).is_empty(), \"空中单位没有路径\")",
+   "tests/grid.gd:128: var path: Array = battle.path_to(unit, Vector2i(5, 4))"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "unit_by_uid",
+  "hits": [
+   "tests/ui_skill.gd:99: _check(runtime.unit_by_uid(\"hero:trial\").get(\"pos\") == Vector2i(9, 4), \"走到敌人旁边\")",
+   "tests/_battle_rounds_probe.gd:104: var unit: Dictionary = battle.unit_by_uid(uid)",
+   "tests/_net_replay_probe.gd:156: var foe: Dictionary = battle.unit_by_uid(foe_uid)"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "has_acted",
+  "hits": [
+   "tests/grid.gd:239: _check(bool(battle.get_state()[\"units\"].filter(func(u: Dictionary) -> bool: return str(u[\"uid\"]) == \"b1\")[0][\"has_acted\"",
+   "tests/_battle_item_probe.gd:296: _check(bool(battle.has_acted(battle.by_uid[\"b1\"])), \"use_item 算行动（has_acted）\")",
+   "tests/_battle_throw_rune_probe.gd:45: _check(battle.has_acted(battle.by_uid[\"b1\"]), \"投掷消耗一次行动\")"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "can_use_skill",
+  "hits": [
+   "tests/grid.gd:215: _check(not battle.can_use_skill(battle.current_unit(), \"6\"), \"没学的技能不能使用\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_has_skill",
+  "hits": [
+   "tests/_enemy_equip_probe.gd:115: _check(_has_skill(armed_unit, \"3\"), \"战斗单位：附带技能进技能列表\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "usable_skills",
+  "hits": [
+   "tests/grid.gd:222: print(\"DEBUG usable=\", battle.usable_skills(battle.current_unit()))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "skill_range",
+  "hits": [
+   "tests/_battle_rounds_probe.gd:86: func _make_battle(rules: Dictionary, skill_range: int):"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "targets_for",
+  "hits": [
+   "tests/grid.gd:224: print(\"DEBUG targets=\", battle.targets_for(battle.current_unit(), _skills.get(\"1\", {})))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "shape_cells",
+  "hits": [
+   "tests/grid.gd:589: if not battle.has_method(\"shape_cells\"):"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "is_valid_target",
+  "hits": [
+   "tests/grid.gd:534: _check(not point_battle.is_valid_target(\"t_point4\", \"diag\"), \"超距敌人无法选定为目标\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "move_current",
+  "hits": [
+   "tests/battle_locomotion_unit.gd:34: _check(runtime.move_current(a.get(\"pos\", Vector2i.ZERO) + Vector2i(1, 0)).is_empty(), \"空中单位移动结算为空\")",
+   "tests/grid.gd:134: battle.move_current(Vector2i(5, 4))",
+   "tests/_battle_rounds_probe.gd:25: walk_battle.move_current(_step_toward(walk_battle, \"blue1\", \"red1\"))",
+   "tests/_net_replay_probe.gd:129: var moved: Array = battle.move_current(cell)"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "skill_range_cells",
+  "hits": [
+   "tests/grid.gd:535: var range_cells: Array = point_battle.skill_range_cells(point_battle.current_unit(),"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "use_skill",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim_model_define.gd:16: ## move / interact / use_skill / tick 用 E1 的 Protocol.CMD_*，这里不重定义。",
+   "Assets/Scripts/Core/authority/AuthorityModel.gd:15: const CMD_USE_SKILL := \"use_skill\"",
+   "tests/grid.gd:225: var skill_events: Array = battle.use_skill(\"1\", \"r1\")",
+   "tests/_battle_rounds_probe.gd:72: duel.use_skill(\"1\", foe)",
+   "tests/_netE_authority_probe.gd:48: _check(AuthorityModelScript.CMD_MOVE == \"move\" and AuthorityModelScript.CMD_INTERACT == \"interact\" and AuthorityModelScr"
+  ],
+  "n": 6
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "end_turn",
+  "hits": [
+   "tests/grid.gd:794: battle.end_turn()",
+   "tests/_battle_rounds_probe.gd:26: walk_battle.end_turn()",
+   "tests/_net_replay_probe.gd:105: battle.end_turn()"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "use_item",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1709: for kind in [\"cast\", \"defend\", \"retreat\", \"use_item\"]:",
+   "Assets/Scripts/AI/AIService.gd:41: const BATTLE_ACTIONS := [\"defend\", \"retreat\", \"use_item\"]",
+   "tests/test_ai_editor.gd:328: \"use_object\", \"talk\", \"defend\", \"retreat\", \"use_item\",",
+   "tests/_ai_param_probe.gd:53: \"use_item\": [\"item\"],",
+   "tests/_battle_item_aoe_probe.gd:31: var events: Array = battle.use_item(\"rune\", \"\", Vector2i(6, 4))"
+  ],
+  "n": 10
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_tree_ai_plan",
+  "hits": [
+   "tests/_battle_ctx_probe.gd:12: ## 假 AI 服务：只记录收到的 ctx，并回一个合法出招让 _tree_ai_plan 一次走通。"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "ai_plan",
+  "hits": [
+   "tests/grid.gd:514: var plan := ai_battle.ai_plan(ai_battle.current_unit())",
+   "tests/_battle_ctx_probe.gd:147: var plan: Dictionary = battle.ai_plan(actor)",
+   "tests/_battle_item_probe.gd:219: var plan: Dictionary = battle.ai_plan(b1)"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_advance",
+  "hits": [
+   "Assets/PlateauLab/plateau_lab.gd:450: _advance()"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_apply_enchant_triggers",
+  "hits": [
+   "tests/_enchant_probe.gd:168: core.call(\"_apply_enchant_triggers\", core.by_uid[\"hero:c\"], core.by_uid[\"enemy:t\"], events)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_add_unit",
+  "hits": [
+   "tests/grid.gd:580: both_battle._add_unit(_unit(\"ally\", \"blue\", {\"speed\": 1, \"atk\": 1, \"max_hp\": 500}, [\"1\"], 0), \"blue\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_occupy",
+  "hits": [
+   "tests/grid.gd:153: battle._occupy(blue)",
+   "tests/ui_shape.gd:82: runtime._occupy(hero)",
+   "tests/_battle_ctx_probe.gd:141: battle._occupy(actor)",
+   "tests/_battle_item_aoe_probe.gd:29: battle._occupy(u)",
+   "tests/_battle_item_probe.gd:168: battle._occupy(b1)"
+  ],
+  "n": 9
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_bfs",
+  "hits": [
+   "Assets/PlateauLab/plateau_lab.gd:445: var path := _bfs(_token_cell, target)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_apply_damage",
+  "hits": [
+   "tests/_hero_exp_probe.gd:92: core.call(\"_apply_damage\", target, 7, \"hero:hero_sword\", [])"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_finish",
+  "hits": [
+   "Addons/GitUpload/git_upload_dialog.gd:136: _finish(_thread_result)",
+   "tests/grid.gd:51: _finish()",
+   "tests/input_keybind_probe.gd:112: _finish()",
+   "tests/input_router.gd:40: _finish()",
+   "tests/input_world_probe.gd:103: _finish()"
+  ],
+  "n": 213
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_living_side",
+  "hits": [
+   "tests/_battle_weapon_throw_probe.gd:77: var foe: Dictionary = runtime._living_side(\"red\")[0]"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_alive",
+  "hits": [
+   "Assets/Scripts/UI/BuffBar.gd:98: var _alive: Dictionary = {}"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_distance",
+  "hits": [
+   "Assets/Scripts/Adventure/music_region_layer.gd:125: if _distance(cell, current) <= float(current[\"radius\"]) + EXIT_MARGIN_CELLS:",
+   "Assets/Scripts/UI/VirtualJoystick.gd:46: var _distance := _offset.length()"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_nearest",
+  "hits": [
+   "Addons/RandomMapEditor/bird_track_window.gd:227: _drag_index = _nearest(mouse.position)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "func",
+  "name": "_emit",
+  "hits": [
+   "Addons/data_editor/craft_components_editor.gd:47: _emit()"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "units",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:301: \"units\": node.get(\"units\", []),",
+   "Assets/Resources/UI/Views/character_select_view.tscn:4: [ext_resource type=\"Texture2D\" uid=\"uid://34jocjhydp8w\" path=\"res://Assets/Resources/Texture/units/swordsmanMale.webp\" ",
+   "Assets/Resources/UI/Views/dialogue_view.tscn:4: [ext_resource type=\"Texture2D\" uid=\"uid://be3firf5qw3fb\" path=\"res://Assets/Resources/Texture/units/battle/swordsman_mal",
+   "Assets/Scripts/Adventure/npc_speech.gd:20: func setup(units: Dictionary, data: Dictionary, say: Callable) -> void:",
+   "Assets/Scripts/Adventure/object_stream_layer.gd:930: unit_path = \"art/units/baize.webp\" if h % 2 == 0 else \"art/units/shanxiao.webp\""
+  ],
+  "n": 64
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "by_uid",
+  "hits": [
+   "tests/battle_locomotion_unit.gd:28: var g: Dictionary = runtime.by_uid.get(\"g1\", {})",
+   "tests/grid.gd:147: var blue: Dictionary = battle.by_uid[\"b1\"]",
+   "tests/ui_shape.gd:71: var hero: Dictionary = runtime.by_uid[\"hero:trial\"]",
+   "tests/_battle_ctx_probe.gd:139: var actor: Dictionary = battle.by_uid[\"b1\"]",
+   "tests/_battle_item_probe.gd:166: var b1: Dictionary = battle.by_uid[\"b1\"]"
+  ],
+  "n": 11
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "occupied",
+  "hits": [
+   "Assets/Scripts/Adventure/map_generator.gd:66: ## 不许压在这些格上——山石是运行时按立绘算 footprint，锚点之外不进 occupied，",
+   "Assets/Scripts/Adventure/npc_brain.gd:400: if _world == null or not _world.path.is_valid() or not _world.occupied.is_valid():",
+   "Assets/Scripts/Adventure/npc_world.gd:28: var occupied: Callable = Callable()",
+   "Assets/Scripts/Adventure/world_npc_view.gd:414: world.occupied = func(cell: Vector2i) -> bool:",
+   "tests/grid.gd:151: battle.occupied.clear()"
+  ],
+  "n": 18
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "round",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1154: return int(round((control as SpinBox).value))",
+   "Addons/AiGraph/ai_settings_panel.gd:250: target[key] = int(round(new_value)) if is_int else new_value",
+   "Addons/AiGraph/emotion_tuning_panel.gd:494: target[key] = int(round(new_value)) if is_int else new_value",
+   "Addons/data_editor/data_editor_page.gd:1967: map[current_key] = int(round(float(number)))",
+   "Addons/data_editor/gather_outputs_editor.gd:156: set_output_value(index, key, int(round(new_value)) if key in [\"min\", \"max\"] else new_value)"
+  ],
+  "n": 52
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "order",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:2293: var order: Array = []",
+   "Addons/data_editor/data_editor_page.gd:3470: var order: Array = []",
+   "Addons/data_editor/data_schema.gd:929: {\"key\": \"order\", \"label\": \"排序\", \"type\": \"int\", \"default\": 0,",
+   "Assets/Scripts/Adventure/map_generator.gd:1918: ## 从 a 到 b 的 L 形折线格（含终点 b）：order 0 先横后竖，order 1 先竖后横。",
+   "Assets/Scripts/Autoload/Kernel.gd:284: func VisitModule(id: String, enabled: Dictionary, state: Dictionary, order: Array, stack: Array) -> bool:"
+  ],
+  "n": 10
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "current_uid",
+  "hits": [
+   "tests/_battle_item_aoe_probe.gd:30: battle.current_uid = \"b1\"",
+   "tests/_battle_item_panel_integration_probe.gd:44: runtime.current_uid = \"b1\"",
+   "tests/_battle_item_probe.gd:278: battle.current_uid = \"b1\"",
+   "tests/_battle_item_ui_probe.gd:77: battle.current_uid = \"b1\"",
+   "tests/_battle_rune_probe.gd:29: battle.current_uid = \"b1\""
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "winner",
+  "hits": [
+   "tests/grid.gd:767: _check(str(result.get(\"winner\", \"none\")) in [\"blue\", \"red\", \"draw\"], \"胜者合法: \" + str(result.get(\"winner\", \"\")))",
+   "tests/_battle_defender_reward_probe.gd:55: return {\"winner\": \"blue\", \"rounds\": 2, \"reason\": \"red_dead\", \"log\": []}",
+   "tests/_battle_rounds_probe.gd:75: _check(str(duel_result.get(\"winner\", \"draw\")) != \"draw\",",
+   "tests/_battle_settlement_probe.gd:20: var winner := \"blue\"",
+   "tests/_elite_drop_probe.gd:52: return {\"winner\": \"blue\", \"rounds\": 1, \"reason\": \"red_dead\", \"log\": []}"
+  ],
+  "n": 14
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_finished",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:52: view.set(\"_finished\", false)",
+   "tests/_battle_item_ui_probe.gd:37: view.set(\"_finished\", false)",
+   "tests/_battle_weapon_throw_probe.gd:66: view.set(\"_finished\", false)",
+   "tests/_bird_boundary_probe.gd:16: var _finished := false",
+   "tests/_bird_button_probe.gd:22: var _finished := false"
+  ],
+  "n": 25
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_result",
+  "hits": [
+   "Addons/ttsdk/base/async.gd:8: var _result: Array[Variant];",
+   "Assets/Scripts/Adventure/npc_dialogue_host.gd:50: view.connect(&\"Closed\", func(_view, _result: Dictionary) -> void:",
+   "Assets/Scripts/AI/AILogic.gd:72: var _result := false",
+   "Assets/Scripts/AI/AIService.gd:97: var _result: Array = _found.keys()",
+   "Assets/Scripts/Boot/Login.gd:123: var _result: Dictionary = await Kernel.Account.LoginWithPassword(_username, _password)"
+  ],
+  "n": 30
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_skills",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:864: var _skills: Variant = actor.get(\"skills\", [])",
+   "Assets/Scripts/Meta/MetaLogic.gd:352: var _skills: Array = []",
+   "Assets/Scripts/Meta/MetaService.gd:942: var _skills: Array = []",
+   "tests/grid.gd:19: var _skills: Dictionary = {}"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_statuses",
+  "hits": [
+   "tests/grid.gd:20: var _statuses: Dictionary = {}",
+   "tests/status_battle_shot.gd:44: var statuses: Dictionary = runtime.get(\"_statuses\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_rules",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:61: var _rules: Dictionary = {}",
+   "Assets/Scripts/AI/AIService.gd:81: var _rules: Variant = _assets.LoadJson(\"data/emotions.json\", {})",
+   "tests/grid.gd:21: var _rules: Dictionary = {}"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_rng",
+  "hits": [
+   "Assets/Scripts/Adventure/interaction_service.gd:81: var _rng := RandomNumberGenerator.new()",
+   "Assets/Scripts/Adventure/map_gen_job.gd:176: var _rng := RandomNumberGenerator.new()",
+   "Assets/Scripts/Adventure/monster_brain.gd:90: var _rng := RandomNumberGenerator.new()",
+   "Assets/Scripts/Adventure/npc_speech.gd:17: var _rng := RandomNumberGenerator.new()",
+   "Assets/Scripts/Adventure/world_enemy_growth.gd:15: var _rng := RandomNumberGenerator.new()"
+  ],
+  "n": 19
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_moved",
+  "hits": [
+   "tests/_hotupdate_probe.gd:24: var _moved: Array = []"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_acted",
+  "hits": [
+   "tests/_battle_item_probe.gd:302: battle._acted.clear()",
+   "tests/_battle_rune_probe.gd:44: battle._acted.clear()"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_cooldowns",
+  "hits": [
+   "Assets/Scripts/AI/AILogic.gd:170: var _cooldowns: Variant = actor.get(\"cooldowns\", {})"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_ai_service",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim.gd:79: var _ai_service = null"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_item_defs",
+  "hits": [
+   "tests/_battle_items_real_save_probe.gd:50: var defs_keys: Array = (runtime.get(\"_item_defs\") as Dictionary).keys()"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_side_items",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:116: var sides: Dictionary = runtime.get(\"_side_items\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_items_used",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:152: runtime.set(\"_items_used\", {\"小血瓶\": 1})"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "var",
+  "name": "_action_damage",
+  "hits": [
+   "tests/_enchant_probe.gd:166: core.set(\"_action_damage\", 100)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/grid_battle.gd",
+  "kind": "signal",
+  "name": "changed",
+  "hits": [
+   "Addons/AiGraph/path_preset_window.gd:233: _canvas.changed.connect(_on_canvas_changed)",
+   "Addons/data_editor/craft_components_editor.gd:8: signal changed(components: Array)",
+   "Addons/data_editor/data_editor_page.gd:512: var changed := false",
+   "Addons/data_editor/gather_outputs_editor.gd:6: signal changed(outputs: Array)",
+   "Addons/data_editor/interact_shape_canvas.gd:120: var changed := false"
+  ],
+  "n": 16
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "apply",
+  "hits": [
+   "Addons/data_editor/data_editor_page.gd:951: var apply := func() -> void:",
+   "Assets/Scripts/Adventure/world_loader.gd:785: fog_restored = _snapshot.apply(snap)",
+   "Assets/Scripts/Adventure/world_snapshot.gd:78: func apply(snap: Dictionary) -> bool:",
+   "Assets/Scripts/Adventure/world_view.gd:273: AudioPrefs.apply()",
+   "Assets/Scripts/Audio/audio_prefs.gd:10: ##   AudioPrefs.apply()                 # 进世界、音乐开播前"
+  ],
+  "n": 10
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "tick_round",
+  "hits": [
+   "tests/grid.gd:280: for entry in StatusScript.tick_round(frozen, _statuses):"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "has_status",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1713: \"mp_below\", \"status_count_gt\", \"enemy_type_boss\", \"has_status\", \"target_has_status\",",
+   "tests/grid.gd:322: _check(not StatusScript.has_status(target, \"freeze\"), \"施法前目标没有冰冻\")",
+   "tests/test_ai_editor.gd:336: # 2026-11-17 定案：比较类条件收成算子（大于/小于/等于/存在），不再有 bb_gt、has_status 这类名字。"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "remove",
+  "hits": [
+   "Addons/data_editor/craft_components_editor.gd:156: var remove := Button.new()",
+   "Addons/data_editor/data_editor_page.gd:1742: var remove := Button.new()",
+   "Addons/data_editor/gather_outputs_editor.gd:74: var remove := Button.new()",
+   "Addons/data_editor/quest_entries_editor.gd:171: var remove := Button.new()",
+   "Addons/data_editor/struct_editor.gd:72: var remove := Button.new()"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "clear",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:705: _tree_meta.clear()",
+   "Addons/AiGraph/ai_settings_panel.gd:178: _bool_checks.clear()",
+   "Addons/AiGraph/emotion_tuning_panel.gd:259: _channel_names.clear()",
+   "Addons/AiGraph/path_preset_window.gd:316: _route_picker.clear()",
+   "Addons/data_editor/data_editor_page.gd:304: _dirty.clear()"
+  ],
+  "n": 134
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "can_receive_effect",
+  "hits": [
+   "tests/grid.gd:263: _check(not StatusScript.can_receive_effect(petrified, {\"type\": \"heal\"}, _statuses), \"石化不能接受治疗\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "blocks_action",
+  "hits": [
+   "tests/grid.gd:262: _check(StatusScript.blocks_action(petrified), \"石化封锁行动\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "blocks_skill",
+  "hits": [
+   "tests/grid.gd:288: _check(StatusScript.blocks_skill(numb, _skills[\"1\"]), \"麻痹禁止普攻\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/core/status_service.gd",
+  "kind": "func",
+  "name": "speed_multiplier",
+  "hits": [
+   "tests/grid.gd:271: _check(absf(StatusScript.speed_multiplier(chilled, _statuses, _rules) - 0.8) < 0.001, \"冰冻降速 20%\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/float_text.gd",
+  "kind": "func",
+  "name": "play",
+  "hits": [
+   "Addons/ttsdk/mock/video_playback.gd:48: func play() -> void:",
+   "Addons/ttsdk/video/tt_video_stream_player.gd:121: func play() -> void:",
+   "Assets/Scripts/Adventure/fish_jump_fx.gd:10: ## 用法：节点摆在水面线上（原点就是鱼出水的那一点），调 play(±1)。播完发 finished。",
+   "Assets/Scripts/Adventure/fish_layer.gd:307: fx.play(1.0 if randf() < 0.5 else -1.0)",
+   "Assets/Scripts/Audio/audio_service.gd:16: ## 所有 play 都返回句柄（3D 音效也是），可 stop / pause / resume。"
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/float_text.gd",
+  "kind": "signal",
+  "name": "finished",
+  "hits": [
+   "Assets/PlateauLab/plateau_lab.gd:466: await tween.finished",
+   "Assets/Scripts/Adventure/bird_fly_fx.gd:12: ## 因此没有 finished 信号：一趟飞行的结束由外面的执行器说了算。",
+   "Assets/Scripts/Adventure/bird_layer.gd:597: # 飞多久不再由自己定时长决定：走完由 bird_brain 报告，所以没有 finished 信号。",
+   "Assets/Scripts/Adventure/fish_jump_fx.gd:10: ## 用法：节点摆在水面线上（原点就是鱼出水的那一点），调 play(±1)。播完发 finished。",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:489: await tween.finished"
+  ],
+  "n": 16
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_on_resized",
+  "hits": [
+   "Addons/RandomMapEditor/map_preview.gd:42: resized.connect(_on_resized)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_refresh_target_outline",
+  "hits": [
+   "tests/ui_skill.gd:75: board.call(\"_refresh_target_outline\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_is_target_uid",
+  "hits": [
+   "tests/_battle_item_ui_probe.gd:49: _check(view.board._is_target_uid(\"r1\"), \"物品目标可按 uid 识别\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "cell_center",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_layer.gd:559: var pos := WorldLogic.cell_center(cell, _map_h, _tile)",
+   "Assets/Scripts/Adventure/dig_glow_layer.gd:114: return WorldLogic.cell_center(cell, _map_h, _tile)",
+   "Assets/Scripts/Adventure/disaster_layer.gd:422: var orbit_center := WorldLogic.cell_center(center, _map_h, _tile)",
+   "Assets/Scripts/Adventure/fish_layer.gd:75: ##   tile               = TILE（cell_center 算水线像素位）",
+   "Assets/Scripts/Adventure/interaction_service.gd:106: art_rect: Callable = Callable(), cell_center: Callable = Callable(),"
+  ],
+  "n": 30
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "update_tokens",
+  "hits": [
+   "tests/status_battle_shot.gd:57: board.call(\"update_tokens\", runtime.get_state().get(\"units\", []))",
+   "tests/ui_shape.gd:88: board.update_tokens(runtime.get_state().get(\"units\", []))"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "token_position",
+  "hits": [
+   "tests/ui_flow.gd:66: var before: Vector2 = board.call(\"token_position\", uid)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_block_center",
+  "hits": [
+   "tests/ui_flow.gd:71: var expected: Vector2 = board.call(\"_block_center\", cell, size) - Vector2(44, 82)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_origin",
+  "hits": [
+   "Addons/RandomMapEditor/map_preview.gd:29: var _origin := Vector2.ZERO",
+   "Assets/Scripts/UI/BuffBar.gd:319: var _origin := _slot.get_global_rect().position - _host.get_global_rect().position"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "func",
+  "name": "_cell_at",
+  "hits": [
+   "Addons/data_editor/interact_shape_canvas.gd:612: func _cell_at(pos: Vector2) -> Vector2i:",
+   "Addons/RandomMapEditor/map_preview.gd:132: func _cell_at(local: Vector2) -> Vector2i:",
+   "Assets/Scripts/Adventure/big_map_pan.gd:85: cell_picked.emit(_cell_at(button.position))",
+   "Assets/Scripts/Adventure/interaction_service.gd:45: var _cell_at: Callable",
+   "tests/interact_point_probe.gd:183: Callable(self, \"_cell_at\"), Vector2(176.0, 88.0))"
+  ],
+  "n": 6
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "move_cells",
+  "hits": [
+   "tests/ui_enemy_click.gd:169: for raw_cell in (board.get(\"move_cells\") as Dictionary).keys():"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "target_cells",
+  "hits": [
+   "tests/ui_enemy_click.gd:132: _check((board.get(\"target_cells\") as Dictionary).is_empty(), \"按敌方技能不会进入选点\")",
+   "tests/ui_shape.gd:109: var targets: Dictionary = board.get(\"target_cells\")",
+   "tests/ui_skill.gd:90: var start_range: Dictionary = board.get(\"target_cells\")",
+   "tests/ui_skill_off.gd:90: _check((board.get(\"target_cells\") as Dictionary).has(Vector2i(10, 4)), \"目标格已点亮\")",
+   "tests/_battle_item_ui_probe.gd:45: _check(view.board.target_cells.has(Vector2i(6, 4)), \"物品选目标点亮敌方格\")"
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "selected_cells",
+  "hits": [
+   "tests/ui_skill.gd:134: _check((board.get(\"selected_cells\") as Dictionary).has(Vector2i(9, 4)), \"原地释放基点是自身格\")",
+   "tests/ui_skill_off.gd:95: _check((board.get(\"selected_cells\") as Dictionary).is_empty(), \"开关关闭时不标紫\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "target_red_cells",
+  "hits": [
+   "tests/ui_skill.gd:116: var red_cells: Dictionary = board.get(\"target_red_cells\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "target_footprints",
+  "hits": [
+   "tests/_battle_item_ui_probe.gd:46: var footprints: Array = view.board.target_footprints"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "hover_cell",
+  "hits": [
+   "Addons/data_editor/interact_shape_canvas.gd:234: func hover_cell() -> Vector2i:",
+   "Addons/RandomMapEditor/map_preview.gd:23: var hover_cell := Vector2i(-1, -1)",
+   "tests/ui_skill.gd:74: board.set(\"hover_cell\", wolf.get(\"pos\", Vector2i(-1, -1)))"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "_tokens",
+  "hits": [
+   "tests/ui_enemy_click.gd:73: var hero_token: Control = (board.get(\"_tokens\") as Dictionary).get(str(hero.get(\"uid\", \"\")))",
+   "tests/ui_skill.gd:71: var wolf_token: Control = (board.get(\"_tokens\") as Dictionary).get(str(wolf.get(\"uid\", \"\")))"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "var",
+  "name": "_overlay",
+  "hits": [
+   "Addons/RandomMapEditor/map_preview.gd:33: @onready var _overlay: Control = $Overlay",
+   "Assets/Scripts/Core/data/ConfigDB.gd:33: var _overlay: Variant = LoadJson(\"res://Assets/Config/platform/%s.json\" % _platform_id, {})"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/grid_board.gd",
+  "kind": "signal",
+  "name": "cell_clicked",
+  "hits": [
+   "tests/ui_enemy_click.gd:79: board.emit_signal(\"cell_clicked\", wolf.get(\"pos\", Vector2i(-1, -1)))",
+   "tests/ui_flow.gd:67: board.emit_signal(\"cell_clicked\", cell)",
+   "tests/ui_shape.gd:112: board.emit_signal(\"cell_clicked\", Vector2i(8, 4))",
+   "tests/ui_skill_off.gd:70: board.emit_signal(\"cell_clicked\", Vector2i(9, 4))"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "func",
+  "name": "Setup",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:8: func Setup() -> bool:",
+   "Assets/Scripts/AI/AIService.gd:65: func Setup(module: Variant) -> bool:",
+   "Assets/Scripts/AI/EmotionModel.gd:20: func Setup(rules: Dictionary) -> void:",
+   "Assets/Scripts/AI/MemoryService.gd:14: func Setup(module: Variant) -> bool:",
+   "Assets/Scripts/AI/Module.gd:21: func Setup() -> bool:"
+  ],
+  "n": 61
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "func",
+  "name": "Activate",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:15: func Activate() -> bool:",
+   "Assets/Scripts/Autoload/Kernel.gd:256: if _node.has_method(\"Activate\"):",
+   "Assets/Scripts/Clock/Module.gd:49: func Activate() -> bool:",
+   "Assets/Scripts/Core/module/GameModule.gd:28: func Activate() -> bool:",
+   "Assets/Scripts/Data/Module.gd:33: func Activate() -> bool:"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "func",
+  "name": "_on_battle_requested",
+  "hits": [
+   "tests/_dialogue_party_defeat_probe.gd:27: Kernel.Events.Subscribe(Topics.BATTLE_REQUESTED, _on_battle_requested, 0, false, self)"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "func",
+  "name": "Teardown",
+  "hits": [
+   "Assets/Scripts/Adventure/module.gd:25: func Teardown() -> void:",
+   "Assets/Scripts/AI/Module.gd:39: func Teardown() -> void:",
+   "Assets/Scripts/Audio/module.gd:37: func Teardown() -> void:",
+   "Assets/Scripts/Autoload/Kernel.gd:260: if _node.has_method(\"Teardown\"):",
+   "Assets/Scripts/Clock/Module.gd:81: func Teardown() -> void:"
+  ],
+  "n": 15
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "var",
+  "name": "skills",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:110: ## 技能标签的中文名（参数表里 cast.tag 的 options 作为显示标签表，选项本身来自 skills.json）。",
+   "Addons/data_editor/data_editor_page.gd:2592: for table_id in [\"enemies\", \"items\", \"heroes\", \"skills\", \"heart_methods\", \"talents\"]:",
+   "Addons/data_editor/data_schema.gd:212: {\"key\": \"skills\", \"label\": \"技能列表\", \"type\": \"ref_list\", \"ref\": \"skills\"},",
+   "Addons/data_editor/data_validator.gd:49: \"skill_id\": \"skills\",",
+   "Addons/data_editor/quest_entries_editor.gd:23: {\"value\": \"skill\", \"label\": \"学会技能\", \"ref\": \"skills\"},"
+  ],
+  "n": 52
+ },
+ {
+  "file": "Assets/Scripts/Battle/module.gd",
+  "kind": "var",
+  "name": "battle",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:59: ## 这张图给谁用：npc / monster / bird / battle；决定面板只列哪些动作/条件。",
+   "Addons/data_editor/data_schema.gd:1388: {\"key\": \"node_weights\", \"label\": \"节点权重\", \"type\": \"num_map\", \"hint\": \"battle / elite / treasure / rest / buff / abyss\"},",
+   "Addons/EventEditor/event_editor_panel.gd:13: const ADD_TYPES := [\"dialogue\", \"battle\", \"reward\", \"teleport\", \"imprison\", \"quest\", \"panel\"]",
+   "Addons/EventEditor/event_graph_store.gd:8: const TRIGGER_TYPES := [\"battle\", \"reward\", \"teleport\", \"imprison\", \"quest\", \"panel\", \"root\"]",
+   "Assets/Resources/UI/Views/dialogue_view.tscn:4: [ext_resource type=\"Texture2D\" uid=\"uid://be3firf5qw3fb\" path=\"res://Assets/Resources/Texture/units/battle/swordsman_mal"
+  ],
+  "n": 61
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "func",
+  "name": "start_battle",
+  "hits": [
+   "Assets/Scripts/Core/authority/LocalBattleAuthority.gd:16: if service == null or not service.has_method(\"start_battle\"):",
+   "tests/null_block_probe.gd:18: var battle_result: Dictionary = BattleMgr.Instance.start_battle({})",
+   "tests/ui_enemy_click.gd:45: battle.start_battle({",
+   "tests/ui_shape.gd:54: battle.start_battle({",
+   "tests/ui_skill.gd:46: battle.start_battle({"
+  ],
+  "n": 8
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "func",
+  "name": "is_active",
+  "hits": [
+   "Assets/Scripts/Adventure/world_event_runtime.gd:115: func is_active() -> bool:",
+   "Assets/Scripts/Adventure/world_input_view.gd:792: and not _hero_controller.is_active() \\",
+   "Assets/Scripts/Adventure/world_team_view.gd:451: if not control.is_active() and float(unit[\"cooldown\"]) <= 0.0:",
+   "Assets/Scripts/Adventure/sim/world_sim.gd:526: if _runtime != null and _runtime.is_active():",
+   "Assets/Scripts/Locomotion/hero_controller.gd:148: func is_active() -> bool:"
+  ],
+  "n": 10
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "func",
+  "name": "get_runtime",
+  "hits": [
+   "tests/status_battle_shot.gd:34: var runtime: Variant = battle.get_runtime() if battle != null else null",
+   "tests/ui_enemy_click.gd:61: var runtime: Variant = battle.get_runtime()",
+   "tests/ui_flow.gd:46: var runtime: Variant = battle_service.get_runtime()",
+   "tests/ui_shape.gd:70: var runtime: Variant = battle.get_runtime()",
+   "tests/ui_skill.gd:62: var runtime: Variant = battle.get_runtime()"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "func",
+  "name": "prepare_result",
+  "hits": [
+   "tests/_battle_defender_reward_probe.gd:101: var result: Dictionary = service.prepare_result()",
+   "tests/_battle_settlement_probe.gd:3: ## 战斗结算世界怪探针（刷怪定案第 9 步闭环）：直接驱动真实 BattleService.prepare_result",
+   "tests/_elite_drop_probe.gd:206: return service.prepare_result()",
+   "tests/_enemy_loot_probe.gd:100: var result: Dictionary = service.prepare_result()",
+   "tests/_hero_exp_probe.gd:111: var result: Dictionary = service.prepare_result()"
+  ],
+  "n": 7
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "func",
+  "name": "get_state",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim.gd:299: ## 探索表脏标记：揭雾只记脏，get_state/snapshot 时才把位图编进状态文档。",
+   "tests/grid.gd:98: var state: Dictionary = battle.get_state()",
+   "tests/status_battle_shot.gd:57: board.call(\"update_tokens\", runtime.get_state().get(\"units\", []))",
+   "tests/ui_flow.gd:47: var expected_units: int = (runtime.get_state().get(\"units\", []) as Array).size()",
+   "tests/ui_shape.gd:88: board.update_tokens(runtime.get_state().get(\"units\", []))"
+  ],
+  "n": 22
+ },
+ {
+  "file": "Assets/Scripts/Battle/null_battle_service.gd",
+  "kind": "signal",
+  "name": "battle_finished",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim_model_define.gd:32: const WCMD_BATTLE_FINISHED := \"battle_finished\""
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/skill_service.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:"
+  ],
+  "n": 178
+ },
+ {
+  "file": "Assets/Scripts/Battle/skill_service.gd",
+  "kind": "func",
+  "name": "all",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:1328: ## 组合条件里也把 bb_* 键找出来（all / any / not 递归），黑板页签才看得到全貌。",
+   "Addons/data_editor/data_schema.gd:244: {\"key\": \"target\", \"label\": \"目标\", \"type\": \"enum\", \"options\": [[\"enemy\", \"敌方\"], [\"ally\", \"友方\"], [\"self\", \"自身\"], [\"all\", \"全",
+   "Assets/Scripts/Adventure/interaction_service.gd:297: for raw in _store.all():",
+   "Assets/Scripts/Adventure/object_stream_layer.gd:573: var objects: Array = _store.all() if _store != null else _map.get(\"objects\", [])",
+   "Assets/Scripts/Adventure/world_hud_bridge.gd:640: _fog_layer.set_map_objects(_object_store.all())"
+  ],
+  "n": 43
+ },
+ {
+  "file": "Assets/Scripts/Battle/skill_service.gd",
+  "kind": "var",
+  "name": "_data",
+  "hits": [
+   "Addons/AiGraph/ai_settings_panel.gd:44: var _data: Dictionary = {}",
+   "Addons/data_editor/data_validator.gd:611: static func _unknown_keys(_table: Dictionary, _data: Variant, _findings: Array) -> void:",
+   "Addons/EventEditor/event_editor_panel.gd:28: var _data: Dictionary = {}",
+   "Assets/Scripts/Adventure/interaction_service.gd:38: var _data = null",
+   "Assets/Scripts/Adventure/npc_speech.gd:15: var _data: Dictionary = {}"
+  ],
+  "n": 31
+ },
+ {
+  "file": "Assets/Scripts/Battle/skill_service.gd",
+  "kind": "var",
+  "name": "_skills",
+  "hits": [
+   "Assets/Scripts/AI/AIService.gd:864: var _skills: Variant = actor.get(\"skills\", [])",
+   "Assets/Scripts/Meta/MetaLogic.gd:352: var _skills: Array = []",
+   "Assets/Scripts/Meta/MetaService.gd:942: var _skills: Array = []",
+   "tests/grid.gd:19: var _skills: Dictionary = {}"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "OnOpen",
+  "hits": [
+   "Assets/Scripts/Core/ui/UIView.gd:21: OnOpen()",
+   "Assets/Scripts/UI/FishingPanel.gd:67: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/CharacterView.gd:193: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/ChoicesView.gd:19: func OnOpen() -> void:",
+   "Assets/Scripts/UI/views/ConfirmView.gd:16: func OnOpen() -> void:"
+  ],
+  "n": 14
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_on_item_button_pressed",
+  "hits": [
+   "tests/_battle_items_visual_probe.gd:56: view.call(\"_on_item_button_pressed\")",
+   "tests/_battle_item_panel_integration_probe.gd:56: view.call(\"_on_item_button_pressed\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_battle_item_entries",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:54: var entries: Array = view.call(\"_battle_item_entries\")",
+   "tests/_battle_item_ui_probe.gd:39: _check(view.has_method(\"_battle_item_entries\"), \"战斗界面提供独立面板物品数据\")",
+   "tests/_battle_weapon_throw_probe.gd:68: var entries: Array = view.call(\"_battle_item_entries\")"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_start_item_targeting",
+  "hits": [
+   "tests/_battle_item_ui_probe.gd:41: _check(view.has_method(\"_start_item_targeting\"), \"战斗侧栏提供物品选目标\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "input_cancel",
+  "hits": [
+   "Assets/Scripts/Adventure/world_input.gd:71: return _view != null and bool(_view.call(\"input_cancel\"))",
+   "Assets/Scripts/Adventure/world_input_view.gd:1218: func input_cancel() -> bool:",
+   "Assets/Scripts/Adventure/world_view.gd:614: func input_cancel() -> bool:",
+   "tests/ui_enemy_click.gd:135: view.call(\"input_cancel\")"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "input_cast_in_place",
+  "hits": [
+   "tests/ui_skill.gd:139: view.call(\"input_cast_in_place\")"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "format_result_rewards",
+  "hits": [
+   "tests/_battle_defender_reward_probe.gd:107: var text := str(TacticsViewScript.format_result_rewards(result, data))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_feather_count",
+  "hits": [
+   "Assets/Scripts/Adventure/world_loader.gd:1499: func _feather_count() -> int:"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_on_defeat_revive",
+  "hits": [
+   "tests/_defeat_ui_lock_probe.gd:102: tactics._on_defeat_revive()"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "_on_feather_ad_confirmed",
+  "hits": [
+   "tests/_netC_ad_probe.gd:212: await tactics._on_feather_ad_confirmed()"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "func",
+  "name": "OnBack",
+  "hits": [
+   "Assets/Scripts/Core/ui/UIView.gd:40: func OnBack() -> bool:",
+   "Assets/Scripts/UI/UIService.gd:211: return _view.OnBack()",
+   "Assets/Scripts/UI/views/CharacterView.gd:237: func OnBack() -> bool:",
+   "Assets/Scripts/UI/views/ChoicesView.gd:73: func OnBack() -> bool:",
+   "Assets/Scripts/UI/views/ConfirmView.gd:61: func OnBack() -> bool:"
+  ],
+  "n": 11
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_service",
+  "hits": [
+   "Assets/Scripts/Adventure/monster_brain.gd:80: var _service = null",
+   "Assets/Scripts/Adventure/interactions/interaction_provider.gd:16: func interact(_service, _obj: Dictionary, _hero_cell: Vector2i) -> bool:",
+   "Assets/Scripts/Core/save/RemoteBackend.gd:40: var _service: Variant = _registry.Require(ConstDefine.SERVICE_NET)",
+   "Assets/Scripts/UI/views/CraftView.gd:129: var _service = Service()",
+   "tests/input_keybind_probe.gd:10: var _service = null"
+  ],
+  "n": 12
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_runtime",
+  "hits": [
+   "Assets/Scripts/Adventure/sim/world_sim.gd:290: var _runtime = null",
+   "tests/_battle_item_panel_integration_probe.gd:50: view.set(\"_runtime\", runtime)",
+   "tests/_battle_item_ui_probe.gd:35: view.set(\"_runtime\", battle)",
+   "tests/_battle_weapon_throw_probe.gd:64: view.set(\"_runtime\", runtime)",
+   "tests/_headless_rewards_probe.gd:69: var result: Dictionary = _make_service().prepare_headless_result(request, _runtime())"
+  ],
+  "n": 5
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_busy",
+  "hits": [
+   "tests/_battle_items_visual_probe.gd:55: _check(not view.get(\"_busy\"), \"轮到我方行动\")",
+   "tests/_battle_item_panel_integration_probe.gd:51: view.set(\"_busy\", false)",
+   "tests/_battle_item_ui_probe.gd:36: view.set(\"_busy\", false)",
+   "tests/_battle_weapon_throw_probe.gd:65: view.set(\"_busy\", false)"
+  ],
+  "n": 4
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_phase",
+  "hits": [
+   "Assets/Scripts/Adventure/fish_spot_marker.gd:29: var _phase := 0.0",
+   "Assets/Scripts/Adventure/map_gen_job.gd:198: var _phase := P_TERRAIN",
+   "tests/map_gen_timing_probe.gd:5: ##    用 job._phase（只读）标注该步属于哪个阶段，按阶段聚合 总耗时/步数/最大单步。",
+   "tests/_battle_item_ui_probe.gd:44: _check(str(view.get(\"_phase\")) == \"item_target\", \"点击投掷进入物品选目标\")",
+   "tests/_gen_1024_lowwater_probe.gd:45: var phase := int(job._phase)"
+  ],
+  "n": 11
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_panel_unit_uid",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:53: view.set(\"_panel_unit_uid\", \"b1\")",
+   "tests/_battle_item_ui_probe.gd:38: view.set(\"_panel_unit_uid\", \"b1\")",
+   "tests/_battle_weapon_throw_probe.gd:67: view.set(\"_panel_unit_uid\", \"b1\")"
+  ],
+  "n": 3
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_finished",
+  "hits": [
+   "tests/_battle_item_panel_integration_probe.gd:52: view.set(\"_finished\", false)",
+   "tests/_battle_item_ui_probe.gd:37: view.set(\"_finished\", false)",
+   "tests/_battle_weapon_throw_probe.gd:66: view.set(\"_finished\", false)",
+   "tests/_bird_boundary_probe.gd:16: var _finished := false",
+   "tests/_bird_button_probe.gd:22: var _finished := false"
+  ],
+  "n": 25
+ },
+ {
+  "file": "Assets/Scripts/Battle/tactics_view.gd",
+  "kind": "var",
+  "name": "_defeat_overlay",
+  "hits": [
+   "tests/_defeat_ui_lock_probe.gd:80: tactics._defeat_overlay = overlay"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "func",
+  "name": "setup",
+  "hits": [
+   "Addons/AiGraph/emotion_tuning_panel.gd:270: # 不走 setup()：它会 duplicate 一份规则并清空情绪值，调参字段的修改就传不进模拟了。",
+   "Addons/data_editor/craft_components_editor.gd:31: func setup(row: Dictionary, category_options: Array, subtype_options: Dictionary) -> void:",
+   "Addons/data_editor/data_editor_page.gd:1455: picker.setup(candidates, current)",
+   "Addons/data_editor/gather_outputs_editor.gd:19: func setup(row: Dictionary, item_ids: Array, item_labels: Array, options: Dictionary = {}) -> void:",
+   "Addons/data_editor/quest_entries_editor.gd:51: func setup(row: Dictionary, mode: String, candidates: Dictionary, options: Dictionary = {}) -> void:"
+  ],
+  "n": 178
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "uid",
+  "hits": [
+   "Assets/Resources/UI/Team/team_edit_panel.tscn:1: [gd_scene load_steps=10 format=3 uid=\"uid://bcjrv3td4cm6c\"]",
+   "Assets/Resources/UI/Team/team_item_cell.tscn:1: [gd_scene load_steps=5 format=3 uid=\"uid://dudmvg800ngi7\"]",
+   "Assets/Resources/UI/Views/character_select_view.tscn:1: [gd_scene load_steps=14 format=3 uid=\"uid://b5wa4r00dp546\"]",
+   "Assets/Resources/UI/Views/character_view.tscn:1: [gd_scene load_steps=8 format=3 uid=\"uid://bjkd5e7kbfnoe\"]",
+   "Assets/Resources/UI/Views/dialogue_view.tscn:1: [gd_scene load_steps=9 format=3 uid=\"uid://clxhhi4ryxiq6\"]"
+  ],
+  "n": 118
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "side",
+  "hits": [
+   "Addons/AiGraph/ai_graph_panel.gd:834: var side := VBoxContainer.new()",
+   "Addons/AiGraph/path_preset_window.gd:167: for side in [\"left\", \"right\", \"top\", \"bottom\"]:",
+   "Addons/data_editor/quest_target_picker.gd:65: for side in [\"left\", \"top\", \"right\", \"bottom\"]:",
+   "Assets/Scripts/Adventure/bird_brain.gd:460: \"side\": \"\",",
+   "Assets/Scripts/Adventure/bird_path.gd:96: ##   side      : 0 = 随机转向；+1/-1 强制往哪边弯（贴边掉头用）"
+  ],
+  "n": 64
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "outline_mode",
+  "hits": [
+   "tests/ui_enemy_click.gd:74: _check(hero_token != null and str(hero_token.get(\"outline_mode\")) == \"gold\", \"当前行动角色金色描边\")",
+   "tests/ui_skill.gd:73: _check(hero_token != null and str(hero_token.get(\"outline_mode\")) == \"gold\", \"当前行动角色金色描边\")"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "_sprite",
+  "hits": [
+   "Assets/Scripts/Adventure/bird_fly_fx.gd:104: var _sprite: Sprite2D",
+   "tests/_bird_flip_probe.gd:72: var spr: Sprite2D = fx.get(\"_sprite\") as Sprite2D"
+  ],
+  "n": 2
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "_body_material",
+  "hits": [
+   "tests/status_visual.gd:64: var body: int = int(token._body_material.get_shader_parameter(\"body_mode\"))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "_aura_material",
+  "hits": [
+   "tests/status_visual.gd:69: var aura_fx: int = int(token._aura_material.get_shader_parameter(\"fx_mask\"))"
+  ],
+  "n": 1
+ },
+ {
+  "file": "Assets/Scripts/Battle/unit_token.gd",
+  "kind": "var",
+  "name": "_name_label",
+  "hits": [
+   "Assets/Scripts/UI/views/LearnListView.gd:159: var _name_label := Label.new()",
+   "Assets/Scripts/UI/views/NpcShopView.gd:173: var _name_label := Label.new()",
+   "Assets/Scripts/UI/views/ShopView.gd:90: var _name_label := _card.get_node_or_null(\"%Name\") as Label"
+  ],
+  "n": 3
+ }
+]

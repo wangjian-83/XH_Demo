@@ -1,0 +1,150 @@
+=== npc_xingjiao : 27 refs / 10 files
+     18 tests\_npc_group_probe.gd
+      1 Assets\Config\data\npcs.json
+      1 Assets\Config\_backup_tag_clear_20261128\data\npcs.json
+      1 Assets\Config\_backup_tag_clear_20261128\MapData\groups.json
+      1 Assets\Config\_backup_tag_clear_20261128\MapData\world.json
+      1 Assets\Config\_pre_apply_snapshot\npcs.json
+      1 Assets\Resources\MapData\groups.json
+      1 Assets\Resources\MapData\world.json
+      1 Assets\Scripts\Adventure\InteractionService.gd
+      1 tests\_npc_request_probe.gd
+=== npc_daoren : 18 refs / 10 files
+      9 tests\_npc_group_probe.gd
+      1 Assets\Config\data\npcs.json
+      1 Assets\Config\_backup_tag_clear_20261128\data\npcs.json
+      1 Assets\Config\_backup_tag_clear_20261128\MapData\groups.json
+      1 Assets\Config\_backup_tag_clear_20261128\MapData\world.json
+      1 Assets\Config\_pre_apply_snapshot\npcs.json
+      1 Assets\Resources\MapData\groups.json
+      1 Assets\Resources\MapData\world.json
+      1 Assets\Scripts\Adventure\InteractionService.gd
+      1 tests\_npc_request_probe.gd
+=== actor_cell : 3 refs / 1 files
+      3 Assets\Scripts\Adventure\InteractionService.gd
+=== object_id : 7 refs / 3 files
+      5 Assets\Scripts\Adventure\InteractionService.gd
+      1 Assets\Scripts\Adventure\interactions\ForestTreeProvider.gd
+      1 Assets\Scripts\Adventure\interactions\GatherProvider.gd
+=== target_cell : 48 refs / 11 files
+     10 tests\_dig_glow_refresh_probe.gd
+      9 tests\_camera_edges_probe.gd
+      9 tests\_visible_probe.gd
+      6 Assets\Scripts\Adventure\InteractionService.gd
+      6 tests\ui_skill.gd
+      2 tests\_hero_target_probe.gd
+      2 tests\_item_ui_probe.gd
+      1 Assets\Scripts\Battle\core\GridBattle.gd
+      1 tests\ui_enemy_click.gd
+      1 tests\ui_shape.gd
+      1 tests\ui_skill_off.gd
+=== request_id : 52 refs / 6 files
+     10 Assets\Scripts\Adventure\interactions\InteractionGateway.gd
+     10 tests\_revive_ad_stub.gd
+      9 Assets\Scripts\Adventure\InteractionService.gd
+      8 Assets\Scripts\Core\platform\AdService.gd
+      8 tests\_netC_ad_probe.gd
+      7 tests\_interaction_provider_probe.gd
+=== no_provider : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\InteractionService.gd
+=== no_ground_provider : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\InteractionService.gd
+=== ground_out_of_range : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\InteractionService.gd
+=== out_of_range : 13 refs / 4 files
+      4 Assets\Scripts\Adventure\InteractionService.gd
+      4 tests\sim\_netE_world_sim_probe.gd
+      3 tests\sim\_netE_world_hero_probe.gd
+      2 Assets\Scripts\Adventure\sim\WorldSimModelDefine.gd
+=== no_resolver : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\interactions\InteractionGateway.gd
+=== outer_world : 10 refs / 3 files
+      7 tests\_point_chain_probe.gd
+      2 Assets\Scripts\Adventure\InteractionService.gd
+      1 tests\_shrine_walk_probe.gd
+=== inner_world : 9 refs / 4 files
+      4 tests\_point_chain_probe.gd
+      2 Assets\Scripts\Adventure\InteractionService.gd
+      2 tests\_inn_interact_debug_probe.gd
+      1 tests\_shrine_walk_probe.gd
+=== door_world : 8 refs / 3 files
+      4 Assets\Scripts\Adventure\InteractionService.gd
+      3 tests\_inn_interact_debug_probe.gd
+      1 tests\_shrine_walk_probe.gd
+=== inner_ground : 9 refs / 2 files
+      7 Assets\Scripts\Adventure\InteractionService.gd
+      2 tests\_inn_interact_debug_probe.gd
+=== outer_ground : 7 refs / 2 files
+      5 Assets\Scripts\Adventure\InteractionService.gd
+      2 tests\_inn_interact_debug_probe.gd
+=== outer_px : 6 refs / 1 files
+      6 Assets\Scripts\Adventure\InteractionService.gd
+=== inner_px : 10 refs / 2 files
+      8 Assets\Scripts\Adventure\InteractionService.gd
+      2 tests\_inn_interact_debug_probe.gd
+=== door_cell : 32 refs / 4 files
+     10 tests\_inn_door_shot_probe.gd
+      8 Assets\Scripts\Adventure\InteractionService.gd
+      7 tests\_inn_interact_debug_probe.gd
+      7 tests\_shrine_walk_probe.gd
+=== scene_path : 4 refs / 3 files
+      2 Assets\Scripts\Adventure\interactions\EnterProvider.gd
+      1 tests\_npc_group_probe.gd
+      1 tests\_world_interaction_probe.gd
+=== world_map : 3 refs / 3 files
+      1 Assets\Scripts\Adventure\interactions\EnterProvider.gd
+      1 tests\sim\_netE_world_fogclock_probe.gd
+      1 tests\sim\_netE_world_ownership_probe.gd
+=== hits_done : 14 refs / 3 files
+      9 Assets\Scripts\Adventure\WorldDigLedger.gd
+      3 tests\_visible_probe.gd
+      2 tests\_dig_world_probe.gd
+=== empty_day : 9 refs / 1 files
+      9 Assets\Scripts\Adventure\WorldDigLedger.gd
+=== max_bow : 6 refs / 4 files
+      2 Assets\Scripts\Adventure\PathTask.gd
+      2 tests\_path_task_probe.gd
+      1 Assets\Scripts\Adventure\BirdBrain.gd
+      1 Assets\Scripts\Adventure\BirdPath.gd
+=== random_leg : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\PathTask.gd
+=== turn_back : 1 refs / 1 files
+      1 Assets\Scripts\Adventure\PathTask.gd
+=== hero_cell : 217 refs / 70 files
+     12 Assets\Scripts\Adventure\WorldHosts.gd
+     10 tests\_big_map_markers_wire_probe.gd
+      9 tests\interact_point_probe.gd
+      9 tests\_npc_marker_probe.gd
+      9 tests\sim\_netE_walk_determinism_probe.gd
+      9 tests\sim\_netE_world_ownership_probe.gd
+      8 tests\_ai_lod_probe.gd
+      7 tests\sim\_netE_world_hero_probe.gd
+      6 tests\_click_unlimited_probe.gd
+      6 tests\_click_window_path_probe.gd
+      6 tests\_fog_click_repro_probe.gd
+      6 tests\_fog_wind_probe.gd
+      6 tests\_spawn_probe.gd
+      6 tests\_teleport_probe.gd
+      5 tests\_hero_move_probe.gd
+      5 tests\_minimap_live_probe.gd
+      4 tests\_dig_world_probe.gd
+      4 tests\_fog_mountain_probe.gd
+      4 tests\_hero_target_probe.gd
+      4 tests\_tree_interact_probe.gd
+      4 tests\_walk_cost_probe.gd
+      3 Assets\Scripts\Adventure\DisasterLayer.gd
+      3 Assets\Scripts\Adventure\InteractionService.gd
+      3 tests\adventure_map.gd
+      3 tests\_ai_world_window_probe.gd
+   ... 45 more
+=== gather_id : 2 refs / 2 files
+      1 Assets\Scripts\Adventure\GatherNodeStore.gd
+      1 tests\_gather_provider_config_probe.gd
+=== loot_count : 58 refs / 3 files
+     28 Assets\Config\_backup_tag_clear_20261128\data\dig_levels.json
+     28 Assets\Config\_pre_apply_snapshot\dig_levels.json
+      2 Assets\Scripts\Adventure\WorldDigLedger.gd
+=== refresh_due : 4 refs / 3 files
+      2 tests\test_dig_ledger.gd
+      1 Assets\Scripts\Adventure\WorldDigLedger.gd
+      1 tests\_dig_world_probe.gd

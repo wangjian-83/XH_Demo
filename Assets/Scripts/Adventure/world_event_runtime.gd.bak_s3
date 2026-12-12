@@ -1,0 +1,522 @@
+class_name WorldEventRuntime
+extends Node
+
+## 世界事件运行时（第 1 步：天灾排班）。
+## 固定模式照地图里排好的时间轴；随机/完全随机按每种天灾自己的间隔循环。
+## 一轮排完从最后一个时刻重新起算；完全随机在每轮结束时重摇参数。
+
+const Gen := preload("res://Assets/Scripts/Adventure/map_generator.gd")
+const INDEX_PATH := ConstDefine.MAP_INDEX_PATH
+## 世界事件触发时对外喊一声，界面拿去显示在左下角的事件框里。
+signal world_event(text: String)
+
+const KIND_NAMES := {
+	"quake": "地震", "volcano": "火山", "typhoon": "台风", "thunder": "雷击",
+	"light_rain": "小雨", "moderate_rain": "中雨", "heavy_rain": "大雨",
+	"light_wind": "微风", "moderate_wind": "中风", "cloud": "云", "fog": "雾", "snow": "雪",
+}
+const DEFAULT_RADIUS := {"quake": 3, "volcano": 3, "typhoon": 3, "thunder": 2}
+## 雷击不是独立天气：它只是雨的附属，排班/随机池里一律剔除这个种类。
+## 编辑器里的 thunder 配置只作为数据留着，运行时永远不进 active_weather。
+const THUNDER_KIND := "thunder"
+## 三档雨：三者的 lightning/thunder 勾选各自独立（见 _config.rain）。
+const RAIN_KINDS := ["light_rain", "moderate_rain", "heavy_rain"]
+## 雾：每片雾落地时按 _config.fog 的 density_min~density_max 摇一个浓度，挂在自己身上。
+## 面板没这一段（改动之前存的图）用下面这组默认，与面板自带的两格显示值一致。
+const FOG_KIND := "fog"
+const FOG_DENSITY_MIN_DEFAULT := 0.5
+const FOG_DENSITY_MAX_DEFAULT := 0.8
+## 台风默认持续 2 游戏小时（默认昼夜下约现实 30 秒）；地图配置里的 duration_hours 可以覆盖。
+const TYPHOON_HOURS_DEFAULT := 2.0
+## 进世界后第一场事件不要等满随机间隔，固定落在 2 游戏小时（默认昼夜下约现实 30 秒）后。
+const FIRST_EVENT_HOURS := 2.0
+const MIN_INTERVAL := 5
+## 面板上的频率用现实分钟表示；换算成游戏小时要跟着当前昼夜设定走，所以每次现取时钟，不留副本。
+func _seconds_per_game_hour() -> float:
+	return float(ClockMgr.Instance.hour_seconds())
+
+
+func _minutes_to_hours(minutes: int) -> float:
+	return float(minutes) * 60.0 / _seconds_per_game_hour()
+
+var _pick_weather: Callable
+var _pick_disaster: Callable
+var _trigger_disaster: Callable
+var _config: Dictionary = {}
+var _mode := "fixed"
+var _now_hour := 0.0
+var _rng := RandomNumberGenerator.new()
+var _timeline: Array = []
+var _timeline_index := 0
+var _cycle_base := 0
+var _periods: Array = []
+var _round_end := 0.0
+## 天气：生效中的事件 + 排班（随机模式按每种天气的间隔，固定模式按天气集合）。
+var _weather: Array = []
+var _weather_periods: Array = []
+var _weather_sets: Array = []
+## 排班第一次 tick 时对齐到当前游戏时间；否则开局会把 0 点以来该发生的事件一次性补放。
+var _rebase_hour := -1.0
+
+
+## 世界事件跟着地图走：读 current.json 指向的那张图里的 world_events。
+static func load_config() -> Dictionary:
+	if not FileAccess.file_exists(INDEX_PATH):
+		return {}
+	var index: Dictionary = Gen.load_map(INDEX_PATH)
+	var path := str(index.get("path", ""))
+	if not path.begins_with("res://") or not FileAccess.file_exists(path):
+		return {}
+	var full: Dictionary = Gen.load_map(path)
+	return full.get(ConstDefine.FIELD_WORLD_EVENTS, {})
+
+
+## 落点与落地成灾由世界在 setup 时显式给 Callable（10.3 断回叫）：
+## 本件不再持有视图、不再用方法名字符串回叫；Callable 失效即视为排班停摆。
+func setup(config: Dictionary, pick_weather: Callable,
+		pick_disaster: Callable, trigger_disaster: Callable) -> void:
+	_config = config
+	_pick_weather = pick_weather
+	_pick_disaster = pick_disaster
+	_trigger_disaster = trigger_disaster
+	_mode = str(config.get("mode", "fixed"))
+	_rng.seed = int(config.get("seed", 12345))
+	_build()
+
+
+func is_active() -> bool:
+	return not _config.is_empty() and _pick_disaster.is_valid()
+
+
+func _build() -> void:
+	_timeline.clear()
+	_periods.clear()
+	_weather.clear()
+	_weather_periods.clear()
+	_weather_sets.clear()
+	_timeline_index = 0
+	_cycle_base = 0
+	_round_end = 0.0
+	_rebase_hour = -1.0
+	if _mode == "fixed":
+		var disaster: Dictionary = _config.get("disaster", {})
+		for raw in disaster.get("timeline", []):
+			if raw is Dictionary:
+				_timeline.append({
+					"day": int((raw as Dictionary).get("day", 1)),
+					"kinds": (raw as Dictionary).get("kinds", []),
+				})
+		_timeline.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return int(a["day"]) < int(b["day"]))
+		_build_weather_sets()
+		return
+	_roll_periods(0)
+
+
+## 随机模式：每种天灾一条自己的间隔（游戏小时），第一次落在 1~interval 小时之间。
+func _roll_periods(base_hour: float) -> void:
+	_periods.clear()
+	var params: Dictionary = _config.get("random_params", {})
+	var pool: Array = params.get("disaster_pool", [])
+	var detail: Dictionary = params.get("disaster", {})
+	var longest := float(MIN_INTERVAL)
+	for raw_kind in pool:
+		var kind := str(raw_kind)
+		# 雷击不排班：它由天气件在雨的闪电事件里按落点上报（见 weather_layer）。
+		if kind == THUNDER_KIND:
+			continue
+		var entry: Dictionary = detail.get(kind, {})
+		# 存档里只留锁死的值；没锁的这里按种子当场摇，保证同一个种子摇出同一套。
+		# 频率统一以「现实分钟」存，运行时换算成游戏小时。
+		var interval_hours := float(entry.get("interval_hours", 0.0))
+		var minutes := int(entry.get("interval_minutes", 0))
+		if minutes > 0:
+			interval_hours = _minutes_to_hours(minutes)
+		elif interval_hours <= 0.0:
+			interval_hours = float(entry.get("interval_days", 0)) * 24.0
+		if interval_hours <= 0.0:
+			interval_hours = _minutes_to_hours(_rng.randi_range(5, 30))
+		interval_hours = maxf(interval_hours, float(MIN_INTERVAL))
+		var radius := int(entry.get("radius", 0))
+		if radius <= 0:
+			radius = _rng.randi_range(1, 6)
+		longest = maxf(longest, interval_hours)
+		var first := minf(_minutes_to_hours(_rng.randi_range(5, 30)), interval_hours)
+		_periods.append({
+			"kind": kind,
+			"interval_hours": interval_hours,
+			"radius": radius,
+			"next_hour": base_hour + first,
+		})
+	_round_end = base_hour + maxf(longest, _roll_weather_periods(base_hour))
+
+
+## 随机模式：每种天气一条自己的间隔（现实分钟），落下后按持续时间演一段。
+func _roll_weather_periods(base_hour: float) -> float:
+	_weather_periods.clear()
+	var params: Dictionary = _config.get("random_params", {})
+	var pool: Array = params.get("weather_pool", [])
+	var detail: Dictionary = params.get("weather", {})
+	var longest := float(MIN_INTERVAL)
+	for raw_kind in pool:
+		var kind := str(raw_kind)
+		# 独立雷击天气不再参与随机排班：有雨的档位自己决定闪与劈。
+		if kind == THUNDER_KIND:
+			continue
+		var entry: Dictionary = detail.get(kind, {})
+		var minutes := int(entry.get("interval_minutes", 0))
+		var interval_hours := _minutes_to_hours(minutes) if minutes > 0 \
+			else _minutes_to_hours(_rng.randi_range(5, 30))
+		interval_hours = maxf(interval_hours, 5.0)
+		# 这个数值的含义分两种：除雾以外都是游戏小时；雾这一档读的是现实分钟，
+		# 折成到期用的等效小时在 _spawn_weather 里做。键名沿用 duration_hours 没换。
+		var duration := float(entry.get("duration_hours", 0))
+		if duration <= 0.0:
+			duration = float(_rng.randi_range(1, 24))
+		var radius := int(entry.get("radius", 0))
+		if radius <= 0:
+			radius = _rng.randi_range(41, 100)
+		longest = maxf(longest, interval_hours)
+		var first := minf(_minutes_to_hours(_rng.randi_range(5, 30)), interval_hours)
+		_weather_periods.append({
+			"kind": kind,
+			"interval_hours": interval_hours,
+			"duration_hours": duration,
+			"radius": radius,
+			"next_hour": base_hour + first,
+		})
+	return longest
+
+
+## 固定模式：每个天气集合按自己的时间轴（游戏天）或"每 N 天"循环。
+func _build_weather_sets() -> void:
+	_weather_sets.clear()
+	for raw in _config.get("weather_sets", []):
+		if not (raw is Dictionary):
+			continue
+		var cfg: Dictionary = raw
+		# members 里混着 thunder 也只保留天气本体的种类：雷击跟着雨走，不单独出场。
+		var members: Array = []
+		for raw_kind in cfg.get("members", []):
+			var kind := str(raw_kind)
+			if kind == THUNDER_KIND or kind.is_empty() or members.has(kind):
+				continue
+			members.append(kind)
+		if members.is_empty():
+			continue
+		var set_mode := str(cfg.get("mode", "timeline"))
+		var days: Array = (cfg.get("timeline", []) as Array).duplicate()
+		days.sort()
+		var entry := {
+			"members": members,
+			"mode": set_mode,
+			"timeline": days,
+			"repeat_days": maxi(1, int(cfg.get("repeat_days", 7))),
+			"duration_hours": float(cfg.get("duration_hours", 6)),
+			"radius": int(cfg.get("radius", 30)),
+			"index": 0,
+			"base_day": 0,
+			"next_hour": 0.0,
+		}
+		if set_mode == "timeline" and not days.is_empty():
+			entry["next_hour"] = float(int(days[0])) * 24.0
+		elif set_mode == "timeline":
+			continue
+		else:
+			entry["next_hour"] = float(entry["repeat_days"]) * 24.0
+		_weather_sets.append(entry)
+
+
+func _tick_weather(hour: float) -> void:
+	for i in range(_weather.size() - 1, -1, -1):
+		if hour >= float(_weather[i]["until"]):
+			_weather.remove_at(i)
+	if _mode == "fixed":
+		_tick_weather_sets(hour)
+	else:
+		_tick_weather_periods(hour)
+
+
+func _tick_weather_sets(hour: float) -> void:
+	var guard := 0
+	while guard < 32:
+		guard += 1
+		var fired := false
+		for raw in _weather_sets:
+			var entry: Dictionary = raw
+			if hour < float(entry["next_hour"]):
+				continue
+			_spawn_set(entry, hour)
+			fired = true
+			if str(entry["mode"]) == "timeline":
+				var days: Array = entry["timeline"]
+				entry["index"] = int(entry["index"]) + 1
+				if int(entry["index"]) >= days.size():
+					entry["index"] = 0
+					entry["base_day"] = int(days[days.size() - 1])
+				entry["next_hour"] = float(int(entry["base_day"])
+					+ int(days[int(entry["index"])])) * 24.0
+			else:
+				entry["next_hour"] = float(entry["next_hour"]) \
+					+ float(entry["repeat_days"]) * 24.0
+		if not fired:
+			break
+
+
+func _spawn_set(entry: Dictionary, hour: float) -> void:
+	var cell: Vector2i = _pick_weather.call(_rng)
+	if cell.x < 0:
+		return
+	for raw_kind in entry["members"]:
+		_spawn_weather(str(raw_kind), cell, int(entry["radius"]),
+			float(entry["duration_hours"]), hour)
+
+
+func _tick_weather_periods(hour: float) -> void:
+	var guard := 0
+	while guard < 32:
+		guard += 1
+		var fired := false
+		for raw in _weather_periods:
+			var entry: Dictionary = raw
+			# 排班列表理论上已经剔过；这里再挡一次，thunder 永远不落地成天气。
+			if str(entry["kind"]) == THUNDER_KIND:
+				continue
+			if hour < float(entry["next_hour"]):
+				continue
+			var cell: Vector2i = _pick_weather.call(_rng)
+			if cell.x >= 0:
+				var duration := float(entry["duration_hours"])
+				# 风是独立通道：吹的时间最多占间隔的一半，保证两阵风之间一定有停的时候。
+				if ConstDefine.WIND_KINDS.has(str(entry["kind"])):
+					duration = minf(duration, float(entry["interval_hours"]) * 0.5)
+				_spawn_weather(str(entry["kind"]), cell, int(entry["radius"]),
+					duration, hour)
+			entry["next_hour"] = float(entry["next_hour"]) + float(entry["interval_hours"])
+			fired = true
+		if not fired:
+			break
+
+
+func _spawn_weather(kind: String, cell: Vector2i, radius: int,
+		duration_hours: float, hour: float) -> void:
+	# 最后一道闸：无论配置从哪条路把 thunder 送进来，都不让它成为 active weather。
+	if kind == THUNDER_KIND:
+		return
+	for i in range(_weather.size() - 1, -1, -1):
+		if str(_weather[i]["kind"]) == kind:
+			_weather.remove_at(i)
+	# 雾这一档的"持续"按现实分钟读（11-04 用户口径：雾的时间不跟昼夜长短挂钩）。
+	# 到期判定走的是游戏钟，所以这里把现实分钟折成当前时钟下的等效小时数：
+	# 默认白天 4 分 / 夜晚 2 分（1 游戏小时 = 15 现实秒）时，14 现实分钟 = 56 游戏小时。
+	var hours := duration_hours
+	if kind == FOG_KIND:
+		var hour_seconds := float(ClockMgr.Instance.hour_seconds())
+		if hour_seconds > 0.0:
+			hours = duration_hours * 60.0 / hour_seconds
+	var patch := {
+		"kind": kind, "cell": cell, "radius": radius,
+		"until": hour + hours,
+	}
+	# 浓度是每片雾自己的一份：同屏两片雾可以一浓一淡。摇值用排班这把骰子，
+	# 同一个种子重开这张图，这片雾还是原来那个浓淡。
+	if kind == FOG_KIND:
+		patch["density"] = _roll_fog_density()
+	_weather.append(patch)
+	world_event.emit("第 %d 天 · %s落在 (%d, %d)" % [
+		int(hour / 24.0) + 1, str(KIND_NAMES.get(kind, kind)), cell.x + 1, cell.y + 1])
+
+
+## 一片雾的浓度（0~1）：在 Editor 的 fog 段填的最小~最大之间摇一个落点，摇完不回写面板。
+## 两个数填反了这里自己对调；缺段用与面板默认一致的那组，超过 0~1 的读数一律钳掉。
+func _roll_fog_density() -> float:
+	var section: Dictionary = _config.get(ConstDefine.FIELD_FOG, {})
+	var lo := float(section.get(ConstDefine.FIELD_FOG_DENSITY_MIN, FOG_DENSITY_MIN_DEFAULT))
+	var hi := float(section.get(ConstDefine.FIELD_FOG_DENSITY_MAX, FOG_DENSITY_MAX_DEFAULT))
+	if hi < lo:
+		var swap := lo
+		lo = hi
+		hi = swap
+	return clampf(_rng.randf_range(lo, hi), 0.0, 1.0)
+
+
+func active_weather() -> Array:
+	return _weather
+
+
+## 测试面板：把一种天气立刻钉在指定格。默认替换现有全部天气（测试要的是确定性，不做叠加）；
+## 风例外（微风/中风两档同此）：风是独立通道，点风只换风，别把正在下的雪/雨一起清掉（11-02 用户报“风一出来雪就没了”）。
+## 两档风之间是覆盖关系：点中风就把正在吹的微风撤掉、点微风就把中风撤掉，同一时刻只吹一档。
+## 不看排班是否激活：地图没配 world_events 时也照样能钉，方便空图测画面。
+## thunder 不进天气——雷是雨的附属，测试直接走 weather_layer.debug_strike_lightning。
+func debug_set_weather(kind: String, cell: Vector2i, radius: int = 60,
+		duration_hours: float = 6.0) -> void:
+	if kind == THUNDER_KIND:
+		return
+	if not ConstDefine.WIND_KINDS.has(kind):
+		_weather.clear()
+	else:
+		for i in range(_weather.size() - 1, -1, -1):
+			if ConstDefine.WIND_KINDS.has(str(_weather[i]["kind"])):
+				_weather.remove_at(i)
+	_spawn_weather(kind, cell, maxi(radius, 1), maxf(duration_hours, 0.5), _now_hour)
+
+
+## 某一档雨在 Editor 里的勾选：{"lightning": bool, "thunder": bool}。没配给空字典。
+## 雷击不是独立天气：运行时只认玩家当前淋的那一档雨。
+func rain_flags(kind: String) -> Dictionary:
+	var rain: Dictionary = _config.get("rain", {})
+	var entry: Variant = rain.get(kind, {})
+	if entry is Dictionary:
+		return entry
+	return {}
+
+
+## 这档雨允不允许画闪电。
+func rain_allows_lightning(kind: String) -> bool:
+	return bool(rain_flags(kind).get("lightning", false))
+
+
+## 这档雨允不允许真的劈下去。
+func rain_allows_thunder(kind: String) -> bool:
+	return bool(rain_flags(kind).get("thunder", false))
+
+
+## Editor 的雷击触发几率（0..1）：每起一次闪电摇一次骰，摇中才真的劈下来。
+## 雷击是低概率天灾，没配时按 8%。
+func thunder_chance() -> float:
+	var params: Dictionary = _config.get("random_params", {})
+	var entry: Dictionary = params.get("thunder", {})
+	if not entry.has("chance"):
+		return 0.08
+	return clampf(float(entry.get("chance", 0.08)), 0.0, 1.0)
+
+
+## 落雷命中后写一条天灾事件；闪电-only/未命中不走这里，也不写任何世界事件。
+func report_disaster(kind: String, cell: Vector2i, _radius: int = 0) -> void:
+	world_event.emit("第 %d 天 · %s在 (%d, %d) 爆发" % [
+		int(_now_hour / 24.0) + 1, str(KIND_NAMES.get(kind, kind)),
+		cell.x + 1, cell.y + 1])
+
+
+func tick(hour: float) -> void:
+	if not is_active():
+		return
+	# 随机/完全随机：第一次 tick 把排班整体挪到当前游戏时间，
+	# 事件从"进世界之后"开始，而不是把 0 点以来该发生的事件一次补放。
+	if _mode != "fixed" and _rebase_hour < 0.0:
+		_rebase_hour = hour
+		for raw in _periods:
+			var entry: Dictionary = raw
+			entry["next_hour"] = float(entry["next_hour"]) + hour
+		for raw in _weather_periods:
+			var entry: Dictionary = raw
+			entry["next_hour"] = float(entry["next_hour"]) + hour
+		_round_end += hour
+		# 首场别让玩家干等 5~30 分钟：把最早的一条拉到 2 游戏小时（约 30 秒）后，
+		# 其余排班跟着整体前移同样的量，之后仍按各自间隔走。
+		var earliest := INF
+		for raw in _periods:
+			earliest = minf(earliest, float((raw as Dictionary)["next_hour"]))
+		for raw in _weather_periods:
+			earliest = minf(earliest, float((raw as Dictionary)["next_hour"]))
+		if is_finite(earliest):
+			var pull := earliest - hour - FIRST_EVENT_HOURS
+			if pull > 0.0:
+				for raw in _periods:
+					var entry: Dictionary = raw
+					entry["next_hour"] = float(entry["next_hour"]) - pull
+				for raw in _weather_periods:
+					var entry: Dictionary = raw
+					entry["next_hour"] = float(entry["next_hour"]) - pull
+				_round_end -= pull
+	_now_hour = hour
+	_tick_weather(hour)
+	if _mode == "fixed":
+		_tick_timeline(hour)
+	else:
+		_tick_periods(hour)
+
+
+func _tick_timeline(hour: float) -> void:
+	if _timeline.is_empty():
+		return
+	var guard := 0
+	while guard < 64:
+		guard += 1
+		var entry: Dictionary = _timeline[_timeline_index]
+		var due := float(_cycle_base + int(entry["day"])) * 24.0
+		if hour < due:
+			return
+		_fire_entry(entry)
+		_timeline_index += 1
+		if _timeline_index >= _timeline.size():
+			_timeline_index = 0
+			_cycle_base += int(_timeline[_timeline.size() - 1]["day"])
+
+
+func _tick_periods(hour: float) -> void:
+	var guard := 0
+	while guard < 64:
+		guard += 1
+		var fired := false
+		for raw in _periods:
+			var entry: Dictionary = raw
+			if hour >= float(entry["next_hour"]):
+				_dispatch_fire(str(entry["kind"]), int(entry["radius"]))
+				entry["next_hour"] = float(entry["next_hour"]) + float(entry["interval_hours"])
+				fired = true
+		if not fired:
+			break
+	if _mode == "full_random" and hour >= _round_end:
+		_roll_periods(hour)
+
+
+func _fire_entry(entry: Dictionary) -> void:
+	var kinds: Array = entry.get("kinds", [])
+	if kinds.is_empty():
+		var pool: Array = (_config.get("disaster", {}) as Dictionary).get("pool", [])
+		if pool.is_empty():
+			return
+		kinds = [pool[_rng.randi_range(0, pool.size() - 1)]]
+	for raw_kind in kinds:
+		var kind := str(raw_kind)
+		_dispatch_fire(kind, int(DEFAULT_RADIUS.get(kind, 3)))
+
+
+## 到点的天灾先问分帧预算：这一帧还有量就当场爆，跑不下就排到下一帧。
+## 天气链不走这里——雷是雨的附属，见 _fire 顶部注释。
+func _dispatch_fire(kind: String, radius: int) -> void:
+	var budget: Variant = Kernel.jobs
+	if budget != null and is_instance_valid(budget):
+		budget.call("try_run", "天灾:" + kind, _fire.bind(kind, radius))
+		return
+	_fire(kind, radius)
+
+
+func _fire(kind: String, radius: int) -> void:
+	# 雷击不走天灾排班：它只由天气件起——玩家正淋着、且该档勾了"闪电"的雨才闪；
+	# 闪的那一刻按 Editor 的触发几率摇一次，摇中就在玩家这片雨的圈内落一格，
+	# 再经 lightning_strike_requested 上报（视图落成灾害）。这条直发路径不许抢在天气链前面排雷。
+	if kind == THUNDER_KIND:
+		return
+	if not is_active():
+		return
+	var cell: Vector2i = _pick_disaster.call(_rng, kind)
+	if cell.x < 0:
+		return
+	_trigger_disaster.call(StringName(kind), cell, radius,
+		_disaster_duration(kind))
+	world_event.emit("第 %d 天 · %s在 (%d, %d) 爆发" % [
+		int(_now_hour / 24.0) + 1, str(KIND_NAMES.get(kind, kind)), cell.x + 1, cell.y + 1])
+
+
+## 只有台风有持续期：配置里锁了 duration_hours 就用它，否则用默认值。
+func _disaster_duration(kind: String) -> float:
+	if kind != "typhoon":
+		return 0.0
+	var params: Dictionary = _config.get("random_params", {})
+	var detail: Dictionary = params.get("disaster", {})
+	var entry: Dictionary = detail.get(kind, {})
+	var hours := float(entry.get("duration_hours", 0.0))
+	return hours if hours > 0.0 else TYPHOON_HOURS_DEFAULT

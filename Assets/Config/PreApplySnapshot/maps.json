@@ -1,0 +1,163 @@
+[
+  {
+    "id": 1,
+    "name": "荒村外野",
+    "mode": "scan",
+    "width": 6,
+    "height": 7,
+    "start": [
+      0,
+      6
+    ],
+    "scan_radius": 1,
+    "max_energy": 10,
+    "level": 1,
+    "enemy_pool": [
+      "team_wolf",
+      "team_bandit"
+    ],
+    "elite_pool": [
+      "team_bandit",
+      "team_archer"
+    ],
+    "boss_pool": [
+      "team_stone"
+    ],
+    "node_weights": {
+      "battle": 55,
+      "elite": 12,
+      "treasure": 15,
+      "rest": 10,
+      "buff": 8
+    },
+    "loot": "battle_common",
+    "bg": "art/bg/map.webp",
+    "desc": "荒村外的薄雾里，潜伏着最低阶的深渊气息。",
+    "tag": "map_1"
+  },
+  {
+    "id": 2,
+    "name": "枯骨古道",
+    "mode": "scan",
+    "width": 6,
+    "height": 7,
+    "start": [
+      0,
+      6
+    ],
+    "scan_radius": 1,
+    "max_energy": 12,
+    "level": 3,
+    "enemy_pool": [
+      "team_bandit",
+      "team_archer"
+    ],
+    "elite_pool": [
+      "team_archer"
+    ],
+    "boss_pool": [
+      "team_warlock",
+      "team_blade"
+    ],
+    "node_weights": {
+      "battle": 50,
+      "elite": 18,
+      "treasure": 12,
+      "rest": 8,
+      "buff": 8,
+      "abyss": 4
+    },
+    "loot": "battle_elite",
+    "bg": "art/bg/map.webp",
+    "desc": "古道两侧的枯骨，指向更深的深渊。",
+    "tag": "map_2"
+  },
+  {
+    "id": 3,
+    "name": "沉渊 / 第一层",
+    "mode": "route",
+    "level": 5,
+    "roster": [
+      "team_stone",
+      "team_warlock",
+      "team_blade"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "type": "start",
+        "x": 1,
+        "y": 6,
+        "next": [
+          "n1",
+          "n2"
+        ]
+      },
+      {
+        "id": "n1",
+        "type": "boss",
+        "x": 0,
+        "y": 5,
+        "next": [
+          "n3"
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "rest",
+        "x": 2,
+        "y": 5,
+        "next": [
+          "n3"
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "elite",
+        "x": 1,
+        "y": 4,
+        "next": [
+          "n4",
+          "n5"
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "treasure",
+        "x": 0,
+        "y": 3,
+        "next": [
+          "n6"
+        ]
+      },
+      {
+        "id": "n5",
+        "type": "boss",
+        "x": 2,
+        "y": 3,
+        "next": [
+          "n6"
+        ]
+      },
+      {
+        "id": "n6",
+        "type": "boss",
+        "x": 1,
+        "y": 2,
+        "next": [
+          "n7"
+        ]
+      },
+      {
+        "id": "n7",
+        "type": "end",
+        "x": 1,
+        "y": 1,
+        "next": []
+      }
+    ],
+    "bg": "art/bg/map.webp",
+    "desc": "沉渊的每一道岔路，都通向不同的代价。",
+    "tag": "abyss_1"
+  }
+]

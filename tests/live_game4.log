@@ -1,0 +1,16 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 19-36-01.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 607023096
+HITCH[明显] f=70 用时=543.4ms(平时16.7) 调度=530.5 物理=0.1 脚本=8.1 绘制=4.6 | 帧间:队列前=528.59;帧间:队列后=1.93;天气运行时=0.02;天气闸=0.00 | 节点+106/-0 Control@root/Main/WorldHolder;ColorRect@Main/WorldHolder/World;Control@Main/WorldHolder/World;Node2D@WorldHolder/World/MapClip;ColorRect@World/MapClip/MapRoot;ColorRect@World/MapClip/MapRoot
+HITCH 事件 map.open_requested<-Main._on_map_open=528.21
+HITCH 前后几帧(第70帧附近) f67=16.66[平:调0.07/物0.02/脚0.02/绘16.54] f68=16.70[平:调0.07/物0.02/脚0.02/绘16.60] f69=16.64[平:调0.06/物0.02/脚0.02/绘16.54] f70=543.35[明显:调530.52/物0.06/脚8.15/绘4.62]
+HITCH[明显] f=356 用时=220.9ms(平时16.7) 调度=0.1 物理=0.0 脚本=220.2 绘制=0.6 | 视图外其余=220.21;世界逻辑拍=0.02;天气闸=0.00;池清扫拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第356帧附近) f353=16.70[平:调0.08/物0.01/脚8.19/绘8.43] f354=18.30[平:调0.08/物0.01/脚17.58/绘0.64] f355=15.03[平:调0.06/物0.01/脚10.37/绘4.59] f356=220.93[明显:调0.06/物0.01/脚220.23/绘0.63]
+HITCH[尖峰] f=361 用时=104.9ms(平时16.7) 调度=0.1 物理=0.0 脚本=97.5 绘制=7.3 | 视图外其余=97.42;世界逻辑拍=0.03;天气画面=0.02;天气闸=0.00 | 节点+816/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;TextureRect@root/Kernel/@Control@46;Panel@root/Kernel/@Control@46;TextureRect@Kernel/@Control@46/Badge
+HITCH[抖动] f=392 用时=44.3ms(平时16.7) 调度=0.2 物理=0.0 脚本=35.4 绘制=8.6 | 视图外其余=35.32;镜头与流式=0.07;时钟拍=0.02;鸟=0.01 | 节点+804/-264 Control@root/Kernel;TextureRect@root/Kernel/@Control@100;TextureRect@root/Kernel/@Control@100;TextureRect@root/Kernel/@Control@100;Panel@root/Kernel/@Control@100;TextureRect@Kernel/@Control@100/Badge
+HITCH[尖峰] f=3671 用时=91.0ms(平时16.7) 调度=89.3 物理=0.0 脚本=0.4 绘制=1.2 | 镜头与流式=0.27;时钟拍=0.05;鱼=0.03;鸟=0.02 | 节点+0/-0 
+PERF 统计 帧=3672 平时=16.67ms 窗口最差=90.96ms 尖峰=4 抖动=1 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-04 19-36-01.csv

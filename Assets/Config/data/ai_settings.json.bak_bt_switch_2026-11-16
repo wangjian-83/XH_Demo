@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "near_decision_interval": 0.0,
+  "far_decision_interval": 1.0,
+  "view_hysteresis_cells": 2,
+  "perceive_radius_cells": 8,
+  "monster_think_budget_ms": 2.0,
+  "monster_path_node_budget": 400,
+  "modulation": {
+    "anger_speed_bonus": 0.5,
+    "fear_speed_bonus": -0.2,
+    "anger_wander_radius_bonus": 1.0
+  },
+  "npc_walk_speed_scale": 0.35,
+  "npc_social_scan_radius": 12.0,
+  "npc_pause_on_dialogue": true,
+  "npc_dialogue_resume_buffer": 5.0,
+  "npc_default_ai": "npc_daily_life"
+}

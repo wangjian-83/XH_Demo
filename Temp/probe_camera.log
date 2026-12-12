@@ -1,0 +1,98 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+WORLD SEED 561432917
+[CRAFT_TEST] 已发放附魔图纸 4 张 + 附魔尘 30
+[CRAFT_TEST] 已发放合成测试内容 6 项
+[CRAFT_TEST] 已发放符箓测试内容 5 项
+GROUP_OBJ monster  group=grp_enemy_hero_01 (462,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (128,300)
+GROUP_OBJ prop inn group=grp_test_npc (121,305)
+GROUP_OBJ prop cottage group=grp_test_npc (127,308)
+GROUP_OBJ prop paifang group=grp_test_npc (116,299)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (124,299)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (118,301)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (122,307)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (133,301)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (145,304)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (143,308)
+INTERACT_DATA buildings=2026-11-13T04:57:18 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+CE head map=1024x1024 map_size=(180224.0, 90112.0) clip=(1280.0, 720.0) zoom=0.50
+CE site_x0_mid target=(0, 512) cell=(0, 512) offset=(0, 0) x=follow y=follow target=(-21888.0, -10926.0)
+CE idle_x0_mid PASS frames=431 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_x0_mid PASS frames=435 moving=143 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.55 max_dy=0.78 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_x0_mid arrived=true start=(5, 512) hero=(0, 512) oob_click_delta=(0, 0)
+CE along_x0_mid PASS frames=435 moving=168 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.55 max_dy=0.78 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_x0_mid cells=7 end=(0, 506)
+CE site_xmax_mid target=(1023, 512) cell=(1023, 512) offset=(0, 0) x=follow y=follow target=(-66900.0, -33432.0)
+CE idle_xmax_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_xmax_mid PASS frames=435 moving=143 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.54 max_dy=0.77 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_xmax_mid arrived=true start=(1018, 512) hero=(1023, 512) oob_click_delta=(0, 0)
+CE along_xmax_mid PASS frames=435 moving=169 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.59 max_dy=0.80 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_xmax_mid cells=7 end=(1023, 506)
+CE site_y0_mid target=(512, 0) cell=(512, 0) offset=(0, 0) x=follow y=follow target=(-66944.0, -10926.0)
+CE idle_y0_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_y0_mid PASS frames=435 moving=181 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.73 max_dy=1.74 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_y0_mid arrived=true start=(512, 5) hero=(512, 0) oob_click_delta=(0, 0)
+CE along_y0_mid PASS frames=435 moving=168 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.55 max_dy=0.77 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_y0_mid cells=7 end=(506, 0)
+CE site_ymax_mid target=(512, 1023) cell=(512, 1023) offset=(0, 0) x=follow y=follow target=(-21932.0, -33432.0)
+CE idle_ymax_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_ymax_mid PASS frames=435 moving=143 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.54 max_dy=0.77 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_ymax_mid arrived=true start=(512, 1018) hero=(512, 1023) oob_click_delta=(0, 0)
+CE along_ymax_mid PASS frames=435 moving=168 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.55 max_dy=0.78 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_ymax_mid cells=7 end=(506, 1023)
+CE site_corner_n target=(0, 0) cell=(0, 0) offset=(0, 0) x=follow y=clamp target=(-44416.0, 338.0)
+CE idle_corner_n PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_n PASS frames=435 moving=191 flips_x=1 flips_y=0 max_flip_200ms=1 max_dx=1.55 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_n arrived=true start=(5, 5) hero=(0, 0) oob_click_delta=(0, 0)
+CE along_corner_n PASS frames=435 moving=394 flips_x=2 flips_y=0 max_flip_200ms=1 max_dx=1.72 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_corner_n cells=15 end=(7, 0)
+CE site_corner_e target=(1023, 0) cell=(991, 0) offset=(-32, 0) x=follow y=follow target=(-88020.0, -21464.0)
+CE idle_corner_e PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_e PASS frames=435 moving=257 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.73 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_e arrived=true start=(986, 5) hero=(991, 0) oob_click_delta=(0, 0)
+CE along_corner_e PASS frames=435 moving=134 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.73 max_dy=0.77 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_corner_e cells=5 end=(990, 4)
+CE site_corner_w target=(0, 1023) cell=(22, 1023) offset=(22, 0) x=follow y=follow target=(-372.0, -22652.0)
+CE idle_corner_w PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_w PASS frames=435 moving=257 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.72 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE outward_corner_w arrived=true start=(27, 1018) hero=(22, 1023) oob_click_delta=(0, 0)
+CE along_corner_w PASS frames=435 moving=168 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=1.54 max_dy=0.77 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_corner_w cells=7 end=(22, 1017)
+CE site_corner_s SKIP no_open_cell target=(1023, 1023)
+CE size_near_exact_east_land cell=(991, 0) x=center y=center target=(-88020.0, -21464.0)
+CE size_near_exact_east_land PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_near_eps_east_land cell=(991, 0) x=clamp y=clamp target=(-88020.0, -21464.0)
+CE size_near_eps_east_land PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_axis_y_small_east_land cell=(991, 0) x=follow y=center target=(-88020.0, -21464.0)
+CE size_axis_y_small_east_land PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_squeeze_both_east_land cell=(991, 0) x=clamp y=clamp target=(-88020.0, -21464.0)
+CE size_squeeze_both_east_land PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_near_exact_north_mid cell=(512, 0) x=center y=center target=(-66944.0, -10926.0)
+CE size_near_exact_north_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_near_eps_north_mid cell=(512, 0) x=clamp y=clamp target=(-66944.0, -10926.0)
+CE size_near_eps_north_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_axis_y_small_north_mid cell=(512, 0) x=follow y=center target=(-66944.0, -10926.0)
+CE size_axis_y_small_north_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE size_squeeze_both_north_mid cell=(512, 0) x=clamp y=clamp target=(-66944.0, -10926.0)
+CE size_squeeze_both_north_mid PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_squeeze_east PASS frames=435 moving=134 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=0.00 max_dy=0.00 jumps=0 over_frames=0 over_max=0.00 size_changes=0
+CE along_squeeze_east cells=5 end=(990, 4)
+CE resize_once PASS frames=435 moving=0 flips_x=0 flips_y=0 max_flip_200ms=0 max_dx=128.00 max_dy=40.00 jumps=1 over_frames=0 over_max=0.00 size_changes=1
+CE SUMMARY pass=31 fail=0 skip=1 elapsed=137.1s
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

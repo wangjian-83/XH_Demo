@@ -1,0 +1,13 @@
+{
+  "backend": "android",
+  "mockLogin": false,
+  "forceMockLogin": false,
+  "appId": "",
+  "rewardAdUnitId": "",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": false,
+  "adForceMock": false,
+  "ad_debug": false,
+  "cdnBaseUrl": ""
+}

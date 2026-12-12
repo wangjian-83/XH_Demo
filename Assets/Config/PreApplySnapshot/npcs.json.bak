@@ -1,0 +1,85 @@
+[
+  {
+    "id": "npc_xingjiao",
+    "name": "行脚商人",
+    "desc": "挑着担子走南闯北的货郎，见多识广。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npc_1",
+    "ai": "城镇日常_bt",
+    "personality": "kind"
+  },
+  {
+    "id": "npc_huxiaocui",
+    "name": "狐妖·小翠",
+    "desc": "守在山道旁的小狐妖，爱打听过路人的事。",
+    "portrait": "art/units/fox_spirit.webp",
+    "dialogue": "npc_2",
+    "ai": "小翠_bt",
+    "personality": "grumpy"
+  },
+  {
+    "id": "npc_daoren",
+    "name": "游方道人",
+    "desc": "背着拂尘云游四方的老道，说话总是留半句。",
+    "portrait": "art/units/dizang.webp",
+    "dialogue": "npc_test_triggers",
+    "ai": "城镇日常_bt",
+    "personality": "default"
+  },
+  {
+    "id": "npc_ai_rogue",
+    "name": "泼皮·癞三",
+    "desc": "游手好闲的街面泼皮，最爱挑事看人跳脚。",
+    "portrait": "art/units/battle/jinjiao.webp",
+    "dialogue": "npc_ai_rogue",
+    "ai": "泼皮_bt",
+    "personality": "rogue"
+  },
+  {
+    "id": "npc_ai_wife",
+    "name": "浣衣娘子·柳氏",
+    "desc": "守着自家屋门的贤妻，最见不得泼皮撒野。",
+    "portrait": "art/units/battle/chang_e.webp",
+    "dialogue": "npc_ai_wife",
+    "ai": "贤妻_bt",
+    "personality": "kind"
+  },
+  {
+    "id": "npc_ai_vendor",
+    "name": "货郎·王二",
+    "desc": "见人三分笑的走街货郎，嘴甜手快，谁也不得罪。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npc_ai_vendor",
+    "ai": "商贩_bt",
+    "personality": "shrewd"
+  },
+  {
+    "id": "npc_medicine_merchant",
+    "name": "药商·李掌柜",
+    "desc": "挑着药担的行脚药商，卖各门各派的药方图纸。",
+    "portrait": "art/units/00050.webp",
+    "dialogue": "npc_medicine_merchant",
+    "direct_trigger": "open_shop",
+    "ai": "城镇日常_bt",
+    "personality": "kind"
+  },
+  {
+    "id": "npc_herb_master",
+    "name": "百草堂·沈药师",
+    "desc": "坐堂授艺的老药师，收金币传方。",
+    "portrait": "art/units/mengpo.webp",
+    "dialogue": "npc_herb_master",
+    "direct_trigger": "open_teach",
+    "ai": "城镇日常_bt",
+    "personality": "kind"
+  },
+  {
+    "id": "npc_scholar",
+    "name": "游学书生·顾言",
+    "desc": "爱聊本草方剂的读书人，知道不少门路。",
+    "portrait": "art/units/tangseng.webp",
+    "dialogue": "npc_scholar",
+    "ai": "城镇日常_bt",
+    "personality": "kind"
+  }
+]

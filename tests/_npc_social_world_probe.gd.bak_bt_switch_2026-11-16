@@ -1,0 +1,212 @@
+extends Node
+
+## NPC 社交场景真世界探针（2026-11-15）：
+##   1) 固定组 grp_ai_test3 真落成：泼皮 / 贤妻 / 商贩 三个 NPC 物件在锚点 + 局部坐标上；
+##   2) 三个 NPC 单位真挂上 npc_rogue / npc_wife / npc_vendor 图；
+##   3) 真近邻快照：泼皮的 ctx 能扫到其他 NPC 与可破坏物；
+##   4) 真事件链路：taunt ×4 → 泼皮 angry → 商贩 FSM 切 soothe；
+##       insult ×4 → 贤妻 FSM 切 hiding → hide 动作把她藏起来（token 不可见），
+##       把状态时间顶到 31 秒 → 先探头并显形，再顶 4 秒 → 回 angry。
+## 只改探针内存（单位字典 / 情绪值），不写存档、不改地图文件。
+## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/_npc_social_world_probe.tscn
+
+const GROUP_ID := "grp_ai_test3"
+const ANCHOR := Vector2i(132, 295)
+## 与 world.json 组里的成员局部坐标一一对应（锚点 + local = 世界格）。
+const EXPECT := {
+	"npc_ai_wife": Vector2i(137, 297),
+	"npc_ai_rogue": Vector2i(139, 299),
+	"npc_ai_vendor": Vector2i(145, 304),
+}
+
+var _view: Node = null
+var _frames := 0
+var _started := false
+var _pass := 0
+var _fail := 0
+var _first_fail := ""
+
+
+func _ready() -> void:
+	if not await Kernel.boot():
+		push_error("Kernel 启动失败")
+		get_tree().quit(1)
+		return
+	var packed := load("res://Assets/Scene/World/world_view.tscn") as PackedScene
+	_view = packed.instantiate()
+	add_child(_view)
+
+
+func _process(_delta: float) -> void:
+	_frames += 1
+	if _view == null or _started:
+		return
+	if _view.get("_loaded") != true:
+		if _frames > 20000:
+			print("PROBE timeout")
+			get_tree().quit(1)
+		return
+	_started = true
+	_run()
+
+
+func _run() -> void:
+	await get_tree().create_timer(0.8).timeout
+	_pin_clock(10.0)
+	var units: Dictionary = _view.get("_npc_units")
+	if units.is_empty():
+		await get_tree().create_timer(2.0).timeout
+		units = _view.get("_npc_units")
+
+	# ---- 1) 固定组物件：位置 = 锚点 + 局部坐标
+	var group_objs: Array = []
+	var store = _view.get("_object_store")
+	if store != null:
+		for raw in store.all():
+			if raw is Dictionary and str((raw as Dictionary).get("group", "")) == GROUP_ID:
+				group_objs.append(raw)
+	_check(group_objs.size() >= 5, "固定组 %s 落成（物件 %d 个，期望 5）" % [GROUP_ID, group_objs.size()])
+	var npc_objs := {}
+	for raw in group_objs:
+		var obj: Dictionary = raw
+		if str(obj.get("type", "")) != "npc":
+			continue
+		npc_objs[str(obj.get("variant", ""))] = Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+	for npc_id in EXPECT.keys():
+		_check(npc_objs.get(npc_id, Vector2i(-1, -1)) == EXPECT[npc_id],
+			"%s 固定落点 %s（实测 %s）" % [str(npc_id), str(EXPECT[npc_id]),
+				str(npc_objs.get(npc_id, Vector2i(-1, -1)))])
+
+	# ---- 2) 三个单位真挂上对应图
+	var found := {}
+	for raw_key in units.keys():
+		var unit: Dictionary = units[raw_key]
+		var ai := str(unit.get("ai", ""))
+		if ai in ["npc_rogue", "npc_wife", "npc_vendor"] and not found.has(ai):
+			found[ai] = {"key": str(raw_key), "unit": unit}
+	var rogue: Dictionary = found.get("npc_rogue", {})
+	var wife: Dictionary = found.get("npc_wife", {})
+	var vendor: Dictionary = found.get("npc_vendor", {})
+	_check(not rogue.is_empty(), "泼皮单位存在并挂 npc_rogue")
+	_check(not wife.is_empty(), "贤妻单位存在并挂 npc_wife")
+	_check(not vendor.is_empty(), "商贩单位存在并挂 npc_vendor")
+	if rogue.is_empty() or wife.is_empty() or vendor.is_empty():
+		_finish()
+		return
+	var rogue_unit: Dictionary = rogue["unit"]
+	var wife_unit: Dictionary = wife["unit"]
+	var vendor_unit: Dictionary = vendor["unit"]
+
+	# ---- 3) 真近邻快照
+	var rogue_ctx: Dictionary = _view.call("_npc_ctx", rogue_unit)
+	_check(float(rogue_ctx.get("npc_dist", 9999.0)) < 9999.0,
+		"真近邻：泼皮扫到其他 NPC（npc_dist=%.1f）" % float(rogue_ctx.get("npc_dist", 9999.0)))
+	_check(float(rogue_ctx.get("prop_dist", 9999.0)) < 9999.0,
+		"真近邻：泼皮扫到可破坏物（prop_dist=%.1f）" % float(rogue_ctx.get("prop_dist", 9999.0)))
+
+	# ---- 4a) 商贩安抚：先把贤妻摘出世界拍，避免她成为最近的怒者；
+	#       对泼皮发 taunt ×4 → angry，等世界拍让商贩切 soothe。
+	units.erase(str(wife["key"]))
+	for i in range(4):
+		Kernel.events.dispatch(Topics.EMOTION_EVENT,
+			{"event": "taunt", "npc_id": str(rogue["key"])})
+	await get_tree().create_timer(0.4).timeout
+	_check(_emotion_of(rogue_unit, "angry") > 60.0,
+		"泼皮 taunt ×4 → angry %.1f" % _emotion_of(rogue_unit, "angry"))
+	# 远档决策一秒一拍：给 4 秒轮询，别用固定短等待赌节拍。
+	var smooth_state := await _wait_state(vendor_unit, "soothe", 4.0)
+	_check(smooth_state,
+		"商贩 FSM：附近有怒者 → ai_state == soothe（实测 %s）" % str(vendor_unit.get("ai_state", "")))
+
+	# ---- 4b) 贤妻躲藏：放回贤妻、摘掉商贩，insult ×4 → hiding → hide（token 不可见）。
+	units[str(wife["key"])] = wife_unit
+	units.erase(str(vendor["key"]))
+	for i in range(4):
+		Kernel.events.dispatch(Topics.EMOTION_EVENT,
+			{"event": "insult", "npc_id": str(wife["key"])})
+	wife_unit["ai_ask_acc"] = 999.0
+	# 从平静起跳要两拍（calm→angry→hiding）；远档 1 秒一拍，轮询 5 秒。
+	var hide_state := await _wait_state(wife_unit, "hiding", 5.0)
+	_check(hide_state,
+		"贤妻 FSM：insult ×4（怒 %.1f）→ ai_state == hiding（实测 %s）"
+			% [_emotion_of(wife_unit, "angry"), str(wife_unit.get("ai_state", ""))])
+	var hidden := await _wait_hidden(wife_unit, 10.0)
+	_check(hidden, "贤妻 hide：回到家 → hidden 标记")
+	var token := wife_unit.get("token") as Control
+	var layer := wife_unit.get("xray_layer") as Control
+	_check(token != null and not token.visible, "贤妻 hide：角色贴图不可见")
+	_check(layer == null or not layer.visible, "贤妻 hide：黄环层不可见")
+	# 把躲藏状态时间顶到 31 秒（过 30 秒阈值），强制本拍一问 → 先探头并显形。
+	wife_unit["ai_state_time"] = 31.0
+	wife_unit["ai_ask_acc"] = 999.0
+	await get_tree().create_timer(0.8).timeout
+	_check(str(wife_unit.get("ai_state", "")) == "peek",
+		"贤妻 FSM：躲 30 秒后先探头（实测 %s）" % str(wife_unit.get("ai_state", "")))
+	_check(not bool(wife_unit.get("hidden", false)) and (token == null or token.visible),
+		"贤妻探头 → 显形")
+	# 探头站 3 秒后回生气。
+	wife_unit["ai_state_time"] = 4.0
+	wife_unit["ai_ask_acc"] = 999.0
+	await get_tree().create_timer(0.8).timeout
+	_check(str(wife_unit.get("ai_state", "")) == "angry",
+		"贤妻探头 3 秒后回 angry（实测 %s）" % str(wife_unit.get("ai_state", "")))
+
+	_finish()
+
+
+func _wait_hidden(unit: Dictionary, seconds: float) -> bool:
+	var waited := 0.0
+	while waited < seconds:
+		if bool(unit.get("hidden", false)):
+			return true
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+	return bool(unit.get("hidden", false))
+
+
+func _wait_state(unit: Dictionary, wanted: String, seconds: float) -> bool:
+	var waited := 0.0
+	while waited < seconds:
+		if str(unit.get("ai_state", "")) == wanted:
+			return true
+		await get_tree().create_timer(0.2).timeout
+		waited += 0.2
+	return str(unit.get("ai_state", "")) == wanted
+
+
+func _emotion_of(unit: Dictionary, emotion: String) -> float:
+	if not AIMgr.is_live() or not AIMgr.Instance.has_method("emotion_values"):
+		return 0.0
+	var actor: Dictionary = _view.call("_npc_actor", unit)
+	var reply: Variant = AIMgr.Instance.emotion_values(actor)
+	var values: Dictionary = reply as Dictionary if reply is Dictionary else {}
+	return float(values.get(emotion, 0.0))
+
+
+func _pin_clock(hour: float) -> void:
+	# 探针不赌真实系统时间：固定到白天，避免晚上跑就切夜间状态。
+	var clock = _view.get("_clock") if _view != null else null
+	if clock == null:
+		return
+	if clock.has_method("hour_seconds"):
+		clock.set("_total_seconds", hour * float(clock.call("hour_seconds")))
+	clock.set("_initialized", true)
+	clock.set("_running", true)
+
+
+func _check(condition: bool, label: String) -> void:
+	if condition:
+		_pass += 1
+		print("PROBE %s PASS" % label)
+	else:
+		_fail += 1
+		if _first_fail.is_empty():
+			_first_fail = label
+		print("PROBE %s FAIL" % label)
+
+
+func _finish() -> void:
+	if not _first_fail.is_empty():
+		print("PROBE first_fail: " + _first_fail)
+	print("RESULT: %d passed, %d failed" % [_pass, _fail])
+	get_tree().quit(0 if _fail == 0 else 1)

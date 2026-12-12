@@ -1,0 +1,238 @@
+UNIQUE snake-ish identifiers: 73
+### ADVENTURE_MODEL_DEFINE 1
+    InteractionService.gd 6 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+### CALLABLE_PROVIDER 1
+    InteractionService.gd 12 const CALLABLE_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/CallableProvider.gd")
+### CELL_STEP 1
+    PathTask.gd 24 const CELL_STEP := 98.386991
+### CHEST_PROVIDER 2
+    InteractionService.gd 20 const CHEST_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/ChestProvider.gd")
+    InteractionService.gd 218 CHEST_PROVIDER.new(),
+### CIRCLE_KINDS 1
+    PathTask.gd 360 for _kind in SHAPES.CIRCLE_KINDS:
+### CITY_BUILDINGS 1
+    EnterProvider.gd 17 return MODEL_DEFINE.CITY_BUILDINGS.has(_variant) or _variant == "shrine"
+### CRUISE_KINDS 2
+    PathTask.gd 336 for _kind in SHAPES.CRUISE_KINDS:
+    PathTask.gd 364 _out = SHAPES.CRUISE_KINDS.duplicate()
+### DEFAULT_ARRIVE 3
+    PathTask.gd 20 const DEFAULT_ARRIVE := 16.0
+    PathTask.gd 58 func Busy(pos: Vector2, arrive := DEFAULT_ARRIVE) -> bool:
+    PathTask.gd 206 arrive := DEFAULT_ARRIVE) -> Dictionary:
+### DEFAULT_LOOKAHEAD 2
+    PathTask.gd 18 const DEFAULT_LOOKAHEAD := 26.0
+    PathTask.gd 205 func Step(pos: Vector2, lookahead := DEFAULT_LOOKAHEAD,
+### DIG_PROVIDER 2
+    InteractionService.gd 16 const DIG_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/DigProvider.gd")
+    InteractionService.gd 220 DIG_PROVIDER.new(),
+### DIG_REVEAL_RADIUS_DEFAULT 2
+    WorldDigView.gd 6 const DIG_REVEAL_RADIUS_DEFAULT := 6
+    WorldDigView.gd 79 return DIG_REVEAL_RADIUS_DEFAULT
+### DIG_SECONDS 2
+    DigProvider.gd 11 const DIG_SECONDS := 1.2
+    DigProvider.gd 43 return service.BeginTimed(DIG_SECONDS, "挖掘中", func() -> Variant:
+### ENTER_PROVIDER 2
+    InteractionService.gd 22 const ENTER_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/EnterProvider.gd")
+    InteractionService.gd 219 ENTER_PROVIDER.new(),
+### FOREST_TREE_PROVIDER 2
+    InteractionService.gd 26 const FOREST_TREE_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/ForestTreeProvider.gd")
+    InteractionService.gd 216 FOREST_TREE_PROVIDER.new(),
+### FOREST_TREE_RANGE 6
+    InteractionService.gd 43 const FOREST_TREE_RANGE := 2
+    InteractionService.gd 640 for _dy in range(-FOREST_TREE_RANGE, FOREST_TREE_RANGE + 1):
+    InteractionService.gd 640 for _dy in range(-FOREST_TREE_RANGE, FOREST_TREE_RANGE + 1):
+    InteractionService.gd 641 for _dx in range(-FOREST_TREE_RANGE, FOREST_TREE_RANGE + 1):
+### GATHER_NODE_STORE 7
+    InteractionService.gd 28 const GATHER_NODE_STORE := preload("res://Assets/Scripts/Adventure/GatherNodeStore.gd")
+    InteractionService.gd 144 gatherNodes = GATHER_NODE_STORE.new()
+    InteractionService.gd 1114 return GATHER_NODE_STORE.EvaluateOutputs(
+    ChestProvider.gd 6 const GATHER_NODE_STORE := preload("res://Assets/Scripts/Adventure/GatherNodeStore.gd")
+### GATHER_PROVIDER 2
+    InteractionService.gd 18 const GATHER_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/GatherProvider.gd")
+    InteractionService.gd 217 GATHER_PROVIDER.new(),
+### GATHER_SECONDS 4
+    ForestTreeProvider.gd 6 const GATHER_SECONDS := 1.2
+    ForestTreeProvider.gd 19 return service.BeginTimed(GATHER_SECONDS, "采集中", func() -> Variant:
+    GatherProvider.gd 8 const GATHER_SECONDS := 1.2
+    GatherProvider.gd 32 return service.BeginTimed(GATHER_SECONDS, _verb + "中", func() -> Variant:
+### GROUND_DUG 1
+    DigProvider.gd 67 _events.Dispatch(Topics.GROUND_DUG, {
+### HERB_PATH 3
+    GatherNodeStore.gd 6 const HERB_PATH := "res://Assets/Config/data/herbNodes.json"
+    GatherNodeStore.gd 21 func Setup(herbPath: String = HERB_PATH, woodPath: String = WOOD_PATH) -> void:
+    GatherNodeStore.gd 30 LoadKind("herb", herbPath if not herbPath.is_empty() else HERB_PATH)
+### INTERACTION_GATEWAY 4
+    InteractionService.gd 14 const INTERACTION_GATEWAY := preload("res://Assets/Scripts/Adventure/interactions/InteractionGateway.gd")
+    InteractionService.gd 142 gateway = INTERACTION_GATEWAY.new()
+    InteractionService.gd 204 gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+    InteractionService.gd 204 gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+### INTERACTION_PROVIDER 1
+    InteractionService.gd 10 const INTERACTION_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/InteractionProvider.gd")
+### INTERACT_RANGE 2
+    InteractionService.gd 39 const INTERACT_RANGE := 1
+    InteractionService.gd 743 var _reach := NPC_INTERACT_RANGE if str(obj.get("type", "")) == "npc" else INTERACT_RANGE
+### INTERACT_RANGE_ENTERED 1
+    InteractionService.gd 392 DispatchRange(Topics.INTERACT_RANGE_ENTERED, _now[_id])
+### INTERACT_RANGE_EXITED 2
+    InteractionService.gd 388 DispatchRange(Topics.INTERACT_RANGE_EXITED, inRange[_id])
+    InteractionService.gd 492 DispatchRange(Topics.INTERACT_RANGE_EXITED, _obj)
+### INTERACT_SHAPES 18
+    InteractionService.gd 8 const INTERACT_SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")
+    InteractionService.gd 340 and str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT)) == "enter":
+    InteractionService.gd 515 else str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+    InteractionService.gd 552 var _shape := INTERACT_SHAPES.ShapeOf(shapes, INTERACT_SHAPES.KeyOf(_obj))
+### KIND_DOUBLE_BEND 1
+    PathTask.gd 348 _out.append(SHAPES.KIND_DOUBLE_BEND)
+### KIND_HOP 1
+    PathTask.gd 352 _out.append(SHAPES.KIND_HOP)
+### KIND_LONG_ARC 1
+    PathTask.gd 342 _out.append(SHAPES.KIND_LONG_ARC)
+### KIND_ORBIT 1
+    PathTask.gd 354 _out.append(SHAPES.KIND_ORBIT)
+### KIND_SHORT_ARC 1
+    PathTask.gd 344 _out.append(SHAPES.KIND_SHORT_ARC)
+### KIND_SPIRAL 1
+    PathTask.gd 356 _out.append(SHAPES.KIND_SPIRAL)
+### KIND_STRAIGHT 1
+    PathTask.gd 340 _out.append(SHAPES.KIND_STRAIGHT)
+### KIND_SWOOP 1
+    PathTask.gd 350 _out.append(SHAPES.KIND_SWOOP)
+### KIND_S_CURVE 1
+    PathTask.gd 346 _out.append(SHAPES.KIND_S_CURVE)
+### KIND_TURN_BACK 1
+    PathTask.gd 358 _out.append(SHAPES.KIND_TURN_BACK)
+### MODEL_DEFINE 10
+    DigProvider.gd 6 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+    DigProvider.gd 24 return terrain >= 0 and terrain != MODEL_DEFINE.WATER and terrain != MODEL_DEFINE.ROCK
+    DigProvider.gd 24 return terrain >= 0 and terrain != MODEL_DEFINE.WATER and terrain != MODEL_DEFINE.ROCK
+    EnterProvider.gd 6 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+### MODE_LOCAL 5
+    InteractionService.gd 204 gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+    InteractionGateway.gd 9 const MODE_LOCAL := "local"
+    InteractionGateway.gd 14 var mode := MODE_LOCAL
+    InteractionGateway.gd 34 self.mode = self.mode if self.mode == MODE_QUEUED else MODE_LOCAL
+### MODE_QUEUED 4
+    InteractionService.gd 204 gateway.SetMode(INTERACTION_GATEWAY.MODE_QUEUED if enabled else INTERACTION_GATEWAY.MODE_LOCAL)
+    InteractionGateway.gd 11 const MODE_QUEUED := "queued"
+    InteractionGateway.gd 34 self.mode = self.mode if self.mode == MODE_QUEUED else MODE_LOCAL
+    InteractionGateway.gd 69 if mode != MODE_QUEUED or queue.is_empty():
+### NPCS_PATH 3
+    InteractionService.gd 31 const NPCS_PATH := "res://Assets/Config/data/npcs.json"
+    InteractionService.gd 1057 var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(NPCS_PATH)) \
+    InteractionService.gd 1058 if FileAccess.file_exists(NPCS_PATH) else null
+### NPC_INTERACT_RANGE 3
+    InteractionService.gd 41 const NPC_INTERACT_RANGE := 3
+    InteractionService.gd 625 var _scan := maxi(coverReach, NPC_INTERACT_RANGE)
+    InteractionService.gd 743 var _reach := NPC_INTERACT_RANGE if str(obj.get("type", "")) == "npc" else INTERACT_RANGE
+### NPC_TALK_PROVIDER 2
+    InteractionService.gd 24 const NPC_TALK_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/NpcTalkProvider.gd")
+    InteractionService.gd 215 NPC_TALK_PROVIDER.new(),
+### NPC_TALK_REQUESTED 1
+    NpcTalkProvider.gd 37 _events.Dispatch(Topics.NPC_TALK_REQUESTED, {
+### PRESET_STEP 3
+    PathTask.gd 16 const PRESET_STEP := SHAPES.STEP / sqrt(2.0)
+    PathTask.gd 115 func BuildPreset(raw: PackedVector2Array, smooth := 0.5, step := PRESET_STEP) -> bool:
+    PathTask.gd 132 step := PRESET_STEP) -> PackedVector2Array:
+### RESOURCE_GATHERED 2
+    ForestTreeProvider.gd 26 _events.Dispatch(Topics.RESOURCE_GATHERED, {
+    GatherProvider.gd 40 _events.Dispatch(Topics.RESOURCE_GATHERED, {
+### RETRY_SECONDS 1
+    WalkLogic.gd 7 const RETRY_SECONDS := 0.6
+### ROCK_FOOTPRINT_PROPS 2
+    GatherProvider.gd 20 or MODEL_DEFINE.ROCK_FOOTPRINT_PROPS.has(_variant)
+    GatherProvider.gd 64 if MODEL_DEFINE.ROCK_FOOTPRINT_PROPS.has(_variant):
+### ROOM_ENTER_REQUESTED 2
+    EnterProvider.gd 32 _events.Dispatch(Topics.ROOM_ENTER_REQUESTED, {
+    EnterProvider.gd 50 _events.Dispatch(Topics.ROOM_ENTER_REQUESTED, {
+### SMOOTH_SPLIT 3
+    PathTask.gd 14 const SMOOTH_SPLIT := 10
+    PathTask.gd 150 for _k in range(SMOOTH_SPLIT):
+    PathTask.gd 151 var _u := float(_k) / float(SMOOTH_SPLIT)
+### SOURCE_PRESET 4
+    PathTask.gd 11 const SOURCE_PRESET := "preset"
+    PathTask.gd 124 SOURCE_PRESET, -1)
+    PathTask.gd 309 _out["source"] = SOURCE_PRESET
+    PathTask.gd 319 _out["source"] = SOURCE_PRESET
+### SOURCE_RUNTIME 7
+    PathTask.gd 9 const SOURCE_RUNTIME := "runtime"
+    PathTask.gd 33 var Source := SOURCE_RUNTIME
+    PathTask.gd 43 Source = SOURCE_RUNTIME
+    PathTask.gd 65 func SetPoints(pts: PackedVector2Array, dir := Vector2.ZERO, fromSource := SOURCE_RUNTIME,
+### TEST_TALK_BINDINGS 3
+    InteractionService.gd 33 const TEST_TALK_BINDINGS := {
+    InteractionService.gd 1186 var _bindings: Dictionary = TEST_TALK_BINDINGS.get(_npcId, {})
+    InteractionService.gd 1199 var _bindings: Dictionary = TEST_TALK_BINDINGS.get(_npcId, {})
+### TREE_PROPS 2
+    GatherProvider.gd 19 return MODEL_DEFINE.TREE_PROPS.has(_variant) \
+    GatherProvider.gd 62 if MODEL_DEFINE.TREE_PROPS.has(_variant):
+### TRIGGER_DEFAULT 5
+    InteractionService.gd 340 and str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT)) == "enter":
+    InteractionService.gd 515 else str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT))
+    InteractionService.gd 692 if str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT)) != "mouse":
+    InteractionService.gd 706 if str(_info.get("trigger", INTERACT_SHAPES.TRIGGER_DEFAULT)) == "enter":
+### WANDER_ATTEMPTS 2
+    WalkLogic.gd 5 const WANDER_ATTEMPTS := 16
+    WalkLogic.gd 18 for _attempt in range(WANDER_ATTEMPTS):
+### WANDER_PAUSE_DEFAULT 1
+    WalkLogic.gd 11 const WANDER_PAUSE_DEFAULT := Vector2(1.2, 3.2)
+### WANDER_RADIUS_DEFAULT 1
+    WalkLogic.gd 9 const WANDER_RADIUS_DEFAULT := 3
+### WOOD_PATH 3
+    GatherNodeStore.gd 8 const WOOD_PATH := "res://Assets/Config/data/woodNodes.json"
+    GatherNodeStore.gd 21 func Setup(herbPath: String = HERB_PATH, woodPath: String = WOOD_PATH) -> void:
+    GatherNodeStore.gd 31 LoadKind("wood", woodPath if not woodPath.is_empty() else WOOD_PATH)
+### append_array 1
+    GatherNodeStore.gd 60 _result.append_array(EvaluateOutputs(
+### distance_to 17
+    InteractionService.gd 713 return HeroWorld(heroCell).distance_to(_info["innerGround"]) \
+    InteractionService.gd 738 return HeroWorld(heroCell).distance_to(_info["outerGround"]) \
+    InteractionService.gd 761 return HeroWorld(heroCell).distance_to(DoorCircleCenter(_info)) \
+    InteractionService.gd 763 return HeroWorld(heroCell).distance_to(_info["innerGround"]) \
+### file_exists 2
+    InteractionService.gd 1058 if FileAccess.file_exists(NPCS_PATH) else null
+    GatherNodeStore.gd 103 if not FileAccess.file_exists(path):
+### get_file_as_string 2
+    InteractionService.gd 1057 var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(NPCS_PATH)) \
+    GatherNodeStore.gd 105 var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+### has_method 11
+    InteractionService.gd 160 if DataMgr.IsLive() and DataMgr.Instance.has_method("TaskLootChance"):
+    InteractionService.gd 231 if provider != null and provider.has_method("Matches") and provider.has_method("Interact"):
+    InteractionService.gd 231 if provider != null and provider.has_method("Matches") and provider.has_method("Interact"):
+    InteractionService.gd 315 if _provider != null and _provider.has_method("MatchesGround") \
+### has_point 1
+    WorldDigLedger.gd 106 if not rect.has_point(_cell):
+### is_empty 74
+    InteractionService.gd 280 if _provider == null and not str(_obj.get("id", "")).is_empty():
+    InteractionService.gd 323 if id.is_empty() or store == null:
+    InteractionService.gd 334 if _obj.is_empty():
+    InteractionService.gd 395 if checkPending and not pendingId.is_empty():
+### is_valid 18
+    InteractionService.gd 187 if not timedStart.is_valid():
+    InteractionService.gd 197 if cancelAction.is_valid():
+    InteractionService.gd 371 if forestTreeHas.is_valid():
+    InteractionService.gd 486 if not forestTreeRemove.is_valid() or not bool(forestTreeRemove.call(cell)):
+### parse_string 2
+    InteractionService.gd 1057 var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(NPCS_PATH)) \
+    GatherNodeStore.gd 105 var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+### pop_front 1
+    InteractionGateway.gd 73 var _req: Dictionary = queue.pop_front()
+### randf_range 2
+    WalkLogic.gd 36 _value = rng.randf_range(float((_raw as Array)[0]), float((_raw as Array)[1]))
+    WalkLogic.gd 38 _value = rng.randf_range(fallback.x, fallback.y)
+### randi_range 4
+    ChestProvider.gd 65 return _rows[rng.randi_range(0, _rows.size() - 1)]
+    GatherNodeStore.gd 92 _qty = rng.randi_range(_minQty, _maxQty)
+    WalkLogic.gd 19 var _off := Vector2i(rng.randi_range(-_span, _span), rng.randi_range(-_span, _span))
+    WalkLogic.gd 19 var _off := Vector2i(rng.randi_range(-_span, _span), rng.randi_range(-_span, _span))
+### strip_edges 16
+    InteractionService.gd 1076 var _type := str(obj.get("type", "")).strip_edges()
+    InteractionService.gd 1082 var _objResource := str(obj.get("resource", "")).strip_edges()
+    InteractionService.gd 1083 var _objVariant := str(obj.get("variant", "")).strip_edges()
+    InteractionService.gd 1091 var _rowResource := str(_row.get("resource", "")).strip_edges()
+### to_lower 4
+    InteractionService.gd 1231 var _type := str(row.get("Type", row.get("type", ""))).to_lower()
+    GatherNodeStore.gd 84 if _entryMode.to_lower() == "random":
+    PathTask.gd 329 _names.append(str(_raw).to_lower().strip_edges())
+    PathTask.gd 331 _names.append(str(value).to_lower().strip_edges())
+### trim_suffix 1
+    InteractionService.gd 185 notify.call("正在%s，别急。" % title.trim_suffix("中"))

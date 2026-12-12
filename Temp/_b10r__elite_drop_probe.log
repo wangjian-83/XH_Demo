@@ -1,0 +1,26 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  战斗规则表带精英装备掉落率（0.3）
+  PASS  四名队员全部自动穿戴（武器+头盔，无背包）
+  PASS  战斗单位带出全部穿戴（8 件）
+  PASS  穿戴条目带完整实例字段（def_id/stats/affixes）
+  PASS  击败精英：穿戴按 100% 概率进入玩家装备库（0→8）
+  PASS  结算奖励列出全部掉落（8）
+  PASS  掉落实例可找到（def_id=青锋剑）
+  PASS  掉落实例属性/词条/技能原样保留
+  PASS  玩家侧 uid 重新编号
+  PASS  玩家实例不带敌方预解析 mods
+  PASS  掉落率 0：一件不掉
+  PASS  掉落率 0：没有可扣除的敌方实例
+  PASS  非精英队伍：不掉装备
+  PASS  结算回传掉走的敌方实例清单（8）
+  PASS  掉走的穿戴从敌方容器移除（剩 0 件）
+  PASS  补刷前的战斗单位不再带已掉落装备
+  PASS  敌方成长容器其他数据不受影响
+RESULT: 18 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

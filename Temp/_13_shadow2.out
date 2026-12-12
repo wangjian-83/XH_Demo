@@ -1,0 +1,41 @@
+=== Assets/Scripts/Audio\AudioService.gd
+   282  target           | if absf(player.volume_db - target) > 0.2:
+   283  target           | player.volume_db = target
+   488  onFinished       | var _onFinished: Variant = options.get("onFinished", null)
+   492  onFinished       | if onFinished is Callable:
+   493  onFinished       | player.connect("finished", onFinished as Callable, CONNECT_ONE_SHOT)
+   494  onFinished       | slotCallbacks[player] = onFinished
+   499  onFinished       | ## 它的 onFinished 会赖在播放器上，被下一条声音播完时误触发。
+   517  slots            | for _i in range(slots.size()):
+   522  slots            | for _i in range(slots.size()):
+   523  slots            | var handle := int(slots[i])
+   524  oldestHandle     | if oldestHandle == 0 or handle < oldestHandle:
+   524  oldestHandle     | if oldestHandle == 0 or handle < oldestHandle:
+   525  oldestHandle     | oldestHandle = handle
+   527  oldestHandle     | if oldestHandle != 0:
+   528  oldestHandle     | Stop(oldestHandle)
+   526  oldestSlot       | oldestSlot = i
+   529  oldestSlot       | return oldestSlot
+   540  slots            | for _i in range(slots.size()):
+   543  slots            | if slots[i] != 0:
+   544  slots            | ForgetHandle(slots[i])
+   545  slots            | slots[i] = 0
+   542  playerAt         | if playerAt == player:
+   592  fadeIn           | var _fadeIn := maxf(0.0, float(options.get("fadeIn", 0.4)))
+   601  fadeIn           | if fadeIn <= 0.0:
+   604  fadeIn           | FadePlayer(old, old.volume_db, SILENT_DB, fadeIn, true)
+   609  fadeIn           | next.volume_db = target_db if fadeIn <= 0.0 else SILENT_DB
+   611  fadeIn           | if fadeIn > 0.0:
+   612  fadeIn           | FadePlayer(next, SILENT_DB, target_db, fadeIn, false)
+   585  restart          | var _restart := bool(options.get("restart", false))
+   587  restart          | if not restart and key == musicId and (IsMusicPlaying() or IsMusicPaused()):
+   595  old              | var _next := musicB if old == musicA else musicA
+   600  old              | if old != null and musicActive:
+   602  old              | old.stop()
+   604  old              | FadePlayer(old, old.volume_db, SILENT_DB, fadeIn, true)
+   604  old              | FadePlayer(old, old.volume_db, SILENT_DB, fadeIn, true)
+   596  next             | if next == null:
+   599  next             | KillFade(next)
+   605  next             | next.stop()
+   606  next             | next.stream = stream
+   607  next             | next.bus = BUS_MUSIC

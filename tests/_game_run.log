@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-03 11-47-54.csv
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 1997032545
+HITCH[明显] f=2024 用时=838.7ms(平时16.7) 调度=337.2 物理=0.0 脚本=497.7 绘制=3.8 | 视图外其余=497.69 | 节点+104/-51 Control@root;ColorRect@WorldView;Control@WorldView;Node2D@MapClip;ColorRect@MapRoot;ColorRect@MapRoot
+HITCH 事件 map.open_requested<-Mod_adventure._on_open_requested=336.65
+HITCH 前后几帧(第2024帧附近) f2021=16.82[平:调0.08/物0.01/脚0.01/绘16.72] f2022=16.61[平:调0.36/物0.19/脚0.01/绘16.05] f2023=16.63[平:调0.09/物0.01/脚0.01/绘16.52] f2024=838.68[明显:调337.17/物0.01/脚497.69/绘3.81]
+HITCH[尖峰] f=2297 用时=99.6ms(平时16.7) 调度=0.1 物理=0.1 脚本=98.4 绘制=1.0 | 视图外其余=97.31;世界逻辑拍=1.09;天气闸=0.00 | 节点+816/-528 Control@Kernel;TextureRect@@Control@44;TextureRect@@Control@44;TextureRect@@Control@44;Panel@@Control@44;TextureRect@Badge
+HITCH[抖动] f=2308 用时=25.1ms(平时16.7) 调度=0.1 物理=0.0 脚本=24.4 绘制=0.6 | 视图外其余=23.76;世界逻辑拍=0.62;天气画面=0.03;天气闸=0.00 | 节点+0/-0 
+HITCH[抖动] f=2325 用时=36.9ms(平时16.7) 调度=0.1 物理=0.0 脚本=36.2 绘制=0.6 | 视图外其余=34.04;镜头与流式=2.10;鸟=0.02;鱼=0.01 | 节点+1/-0 Node@WorldView
+HITCH[抖动] f=2326 用时=35.7ms(平时16.7) 调度=0.6 物理=0.0 脚本=32.5 绘制=2.5 | 视图外其余=29.80;台风画面=2.60;天气画面=0.03;镜头与流式=0.02 | 节点+804/-294 Control@Objects;TextureRect@@Control@79;TextureRect@@Control@79;TextureRect@@Control@79;Panel@@Control@79;TextureRect@Badge
+HITCH[抖动] f=2430 用时=29.4ms(平时16.7) 调度=0.1 物理=0.0 脚本=28.5 绘制=0.8 | 鱼=28.40;台风画面=0.80;天气画面=0.03;鸟=0.02 | 节点+12/-0 Node2D@Objects;ColorRect@FishJump;ColorRect@FishJump;ColorRect@FishJump;Sprite2D@FishJump;ColorRect@FishJump
+HITCH[尖峰] f=6214 用时=76.8ms(平时16.7) 调度=75.7 物理=0.0 脚本=0.3 绘制=0.8 | 台风画面=0.94;鸟=0.05;天气画面=0.03;镜头与流式=0.02 | 节点+0/-0 
+PERF 统计 帧=6215 平时=16.66ms 窗口最差=76.79ms 尖峰=3 抖动=4 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-11-03 11-47-54.csv

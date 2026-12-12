@@ -1,0 +1,27 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+=== 13 runtime probe ===
+FAIL audio module live
+PASS AudioMgr.PlaySfx
+PASS AudioMgr.PlaySfx3d
+PASS AudioMgr.PlayMusic
+PASS AudioMgr.Stop
+PASS AudioMgr.Pause
+PASS AudioMgr.Resume
+PASS AudioMgr.SetVolume
+PASS AudioMgr.GetVolume
+PASS AudioMgr.EnterZone
+PASS AudioMgr.CurrentZone
+PASS AudioMgr.ResetZones
+PASS AudioMgr.PauseAll
+PASS AudioMgr.ResumeAll
+PASS AudioMgr.StopAllSfx
+PASS AudioMgr.MusicId
+PASS AudioMgr.IsMusicPlaying
+FAIL volume roundtrip
+PASS current zone global
+PASS null service PlaySfx
+PASS null service Setup
+RESULT 19 passed 2 failed
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopCard.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/icons/healing.svg" id="2_icon"]
+
+[node name="ShopGoods6" instance=ExtResource("1_base")]
+
+[node name="Icon" parent="Margin/VBox/IconFrame" index="0"]
+texture = ExtResource("2_icon")
+
+[node name="Price" parent="Margin/VBox/PriceRow" index="1"]
+text = "10"
+

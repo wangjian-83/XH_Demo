@@ -1,0 +1,41 @@
+TOTAL 36
+  dot            16
+  func           1
+  string         10
+  token          9
+BagAllCategoriesPageProbe.gd:25 [token] strip_edges | 			var _identity := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagAllCategoriesPageProbe.gd:27 [token] strip_edges | 				_identity = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagAllCategoriesPageProbe.gd:25 [dot] strip_edges | 			var _identity := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagAllCategoriesPageProbe.gd:27 [dot] strip_edges | 				_identity = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagCategoryLabelProbe.gd:6 [func] _initialize | func _initialize() -> void:
+BagCategoryLabelProbe.gd:52 [string] BAG_CATEGORY_LABEL_PROBE | BAG_CATEGORY_LABEL_PROBE
+BagCategoryPageProbe.gd:30 [token] strip_edges | 			var _ident := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagCategoryPageProbe.gd:32 [token] strip_edges | 				_ident = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagCategoryPageProbe.gd:30 [dot] strip_edges | 			var _ident := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagCategoryPageProbe.gd:32 [dot] strip_edges | 				_ident = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagEquipmentUxProbe.gd:31 [token] strip_edges | 			var _ident := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagEquipmentUxProbe.gd:33 [token] strip_edges | 				_ident = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagEquipmentUxProbe.gd:31 [dot] strip_edges | 			var _ident := str((_raw as Dictionary).get("tag", "")).strip_edges()
+BagEquipmentUxProbe.gd:33 [dot] strip_edges | 				_ident = str((_raw as Dictionary).get("name", "")).strip_edges()
+BagMigrationProbe.gd:27 [string] BAG_MIGRATION | [BAG_MIGRATION] version=%s bag1=%d bag7=%d
+BagMigrationProbe.gd:30 [string] BAG_MIGRATION | [BAG_MIGRATION] %s
+BagPanelBoundsProbe.gd:38 [dot] BAG_SIZE | 	Check(_bag != null and _cells.size() == DataModelDefine.BAG_SIZE, "背包 %d 格齐全" % DataModelDefine.BAG_SIZE)
+BagPanelBoundsProbe.gd:38 [dot] BAG_SIZE | 	Check(_bag != null and _cells.size() == DataModelDefine.BAG_SIZE, "背包 %d 格齐全" % DataModelDefine.BAG_SIZE)
+BagPanelBoundsProbe.gd:39 [dot] BAG_SIZE | 	if _bag != null and _cells.size() == DataModelDefine.BAG_SIZE:
+BagPanelBoundsProbe.gd:29 [string] board_size |  board_size=
+BagPanelBoundsProbe.gd:29 [string] board_pos |  board_pos=
+CraftNewItemHighlightProbe.gd:151 [token] strip_edges | 	var _blueprint := str(recipe.get("blueprint", "")).strip_edges()
+CraftNewItemHighlightProbe.gd:178 [token] strip_edges | 		if str(_recipe.get("blueprint", "")).strip_edges().is_empty():
+CraftNewItemHighlightProbe.gd:151 [dot] strip_edges | 	var _blueprint := str(recipe.get("blueprint", "")).strip_edges()
+CraftNewItemHighlightProbe.gd:178 [dot] strip_edges | 		if str(_recipe.get("blueprint", "")).strip_edges().is_empty():
+DataAuthorityProbe.gd:66 [string] DATA_AUTHORITY | [DATA_AUTHORITY] RESULT pass=%d fail=%d
+EquipmentWearProbe.gd:129 [string] not_final | 养成：拒绝原因是 not_final
+HudBagButtonProbe.gd:45 [token] begins_with | 	Check(_bag.text.begins_with("包裹"), "按钮文案为包裹（%s）" % _bag.text)
+HudBagButtonProbe.gd:45 [dot] begins_with | 	Check(_bag.text.begins_with("包裹"), "按钮文案为包裹（%s）" % _bag.text)
+HudBagButtonProbe.gd:86 [dot] CHARACTER_OPEN_REQUESTED | 	Kernel.Events.Subscribe(Topics.CHARACTER_OPEN_REQUESTED, _handler, 0, false, self)
+HudBagButtonProbe.gd:96 [dot] INPUT_ACTION_NAMES | 	for _ev in InputMap.action_get_events(INPUT_MODEL_SCRIPT.INPUT_ACTION_NAMES[INPUT_MODEL_SCRIPT.ACTION_CHARACTER]):
+HudBagButtonProbe.gd:96 [dot] ACTION_CHARACTER | 	for _ev in InputMap.action_get_events(INPUT_MODEL_SCRIPT.INPUT_ACTION_NAMES[INPUT_MODEL_SCRIPT.ACTION_CHARACTER]):
+HudBagButtonProbe.gd:120 [string] use_ok | BAG use_ok=%s remain=%.1f
+ItemUiProbe.gd:117 [dot] BAG_COUNT | 	Check(_sortButton != null and _sortButton.get_index() == DataModelDefine.BAG_COUNT, "整理背包按钮在 8 后面")
+ItemUiProbe.gd:205 [string] item_ui_probe | user://saves/_item_ui_probe.json
+ItemUiProbe.gd:206 [string] ITEM_UI_PROBE | [ITEM_UI_PROBE] checks=%d failed=%d

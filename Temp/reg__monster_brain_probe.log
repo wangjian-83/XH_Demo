@@ -1,0 +1,55 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+  PASS  wander: 20 秒内至少走 3 格（28 格）
+  PASS  wander: 每一步都在出生格半径 2 内
+  PASS  wander: 确实离开过出生格
+  PASS  chase: 停在英雄贴身圈（(19, 10)，切比雪夫 1）
+  PASS  chase: 没踩过英雄格
+  PASS  chase: ctx.home_dist 按格给
+  PASS  chase: ctx.actor_dist 跟着靠近变小
+  PASS  engage: 贴上开战恰好一次（1）
+  PASS  engage: 站着不动不重复请求
+  PASS  engage: 状态换出去再回来才开第二枪（2）
+  PASS  非玩家目标调用无头战斗插座
+  PASS  非玩家目标不误开玩家战斗
+  PASS  home: 走回出生格（(10, 10)）
+  PASS  home: 到家后不再乱走
+  PASS  chase_origin: 起点不在出生格（(14, 10)）
+  PASS  chase_origin: 记录本轮追逐起点（(14, 10)）
+  PASS  chase_origin: ctx.chase_dist 按起点到目标给
+  PASS  chase_origin: 追出去后离开起点（(21, 10)）
+  PASS  chase_origin: 回家先回本次起点（(14, 10)）
+  PASS  chase_origin: 第二轮追出去（(17, 10)）
+  PASS  chase_origin: 出圈回传回起点（(14, 10)）
+  PASS  chase_origin: 第三轮离开起点（(17, 10)）
+  PASS  chase_origin: 起点被占则就近空格（(15, 10)）
+  PASS  goto: 走到目标点附近（(15, 10)，距 0.00）
+  PASS  goto: 到点后站住
+  PASS  flee: 离主角更远（4.0 → 15.1）
+  PASS  flee: 没踩过主角格
+  PASS  follow: 保持贴身距离（(19, 10)，距 1.00）
+  PASS  follow: 不触发战斗
+  PASS  patrol_route: 两个巡逻点都走到（true / true）
+  PASS  guard_point: 走到驻点（(14, 10)）
+  PASS  guard_point: 到点后站住
+  PASS  sit: 原地站住计时不挪格
+  PASS  sleep: 原地站住计时不挪格
+  PASS  work: 原地站住计时不挪格
+  PASS  eat: 原地站住计时不挪格
+  PASS  use_object: 原地站住计时不挪格
+  PASS  工作先走到资源旁
+  PASS  工作计时结束消耗资源一次
+  PASS  工作状态显示头顶动作标记
+  PASS  工作状态驱动单图可见摆动
+  PASS  离开工作恢复贴图变换
+  PASS  离开工作清理动作标记
+  PASS  wait: 原地不动
+  PASS  战斗进行中: 不动
+  PASS  定身: 不动
+  PASS  闸门放开: 恢复追人
+  PASS  无落脚点: 不走（不往人堆里挤）
+  PASS  token: 迈步途中离开了格心（插值在走）
+
+RESULT: ALL PASS (49/49)
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

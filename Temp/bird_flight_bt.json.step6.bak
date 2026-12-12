@@ -1,0 +1,935 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "bird",
+  "id": "bird_flight_bt",
+  "name": "飞鸟漫游（行为树版）",
+  "desc": "与 bird_flight 同一套飞行行为，改用纯行为树表达：全局威胁/下雨最高优先，其次是当前阶段的后续判断，阶段名存黑板 bird.mode。对外状态名仍是 cruise/circle/land/perch/takeoff/flee/rain_escape，执行器与 state_time 计时口径不变。",
+  "blackboard": {
+    "vars": [
+      {
+        "key": "bird.mode",
+        "name": "飞行阶段",
+        "type": "string",
+        "default": "cruise"
+      }
+    ]
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "飞鸟的飞行总控：优先级从高到低是「有敌人→惊飞」「下雨→避雨飞离」，其余时间按阶段巡飞，附近有落点就降落栖息，歇够再起飞。"
+      },
+      "children": [
+        {
+          "id": "branch_threat",
+          "type": "sequence",
+          "props": {
+            "note": "「threat」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "threat_near",
+              "type": "condition",
+              "props": {
+                "check": "enemy_near",
+                "value": 14,
+                "note": "最近敌人距离在给定格数以内。"
+              }
+            },
+            {
+              "id": "threat_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "bird.mode",
+                "value": "flee",
+                "note": "切到「惊飞」"
+              }
+            },
+            {
+              "id": "threat_act",
+              "type": "action",
+              "props": {
+                "action": "flee",
+                "from": "threat",
+                "duration": [
+                  3,
+                  6
+                ],
+                "speed": [
+                  420,
+                  600
+                ],
+                "state_name": "flee",
+                "note": "高速逃离威胁或雨区一段时长，不触发战斗。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "branch_rain",
+          "type": "sequence",
+          "props": {
+            "note": "「rain」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "rain_now",
+              "type": "condition",
+              "props": {
+                "check": "in_rain",
+                "note": "所在位置正在下雨。"
+              }
+            },
+            {
+              "id": "rain_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "bird.mode",
+                "value": "rain_escape",
+                "note": "切到「避雨飞离」"
+              }
+            },
+            {
+              "id": "rain_act",
+              "type": "action",
+              "props": {
+                "action": "flee",
+                "from": "rain",
+                "duration": [
+                  4,
+                  8
+                ],
+                "speed": [
+                  420,
+                  600
+                ],
+                "state_name": "rain_escape",
+                "note": "高速逃离威胁或雨区一段时长，不触发战斗。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "branch_rain_escape",
+          "type": "sequence",
+          "props": {
+            "note": "「避雨飞离」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "re_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "rain_escape",
+                "note": "门：飞行阶段必须是「避雨飞离」"
+              }
+            },
+            {
+              "id": "re_body",
+              "type": "selector",
+              "props": {
+                "note": "避雨飞离阶段内的分支（每拍最多命中一条）。"
+              },
+              "children": [
+                {
+                  "id": "re_to_land",
+                  "type": "sequence",
+                  "props": {
+                    "note": "避雨飞离阶段内的分支（每拍最多命中一条）。"
+                  },
+                  "children": [
+                    {
+                      "id": "re_land_rain_far",
+                      "type": "condition",
+                      "props": {
+                        "check": "rain_far",
+                        "note": "所在位置不在下雨。"
+                      }
+                    },
+                    {
+                      "id": "re_land_perch",
+                      "type": "condition",
+                      "props": {
+                        "check": "perch_near",
+                        "value": 12,
+                        "note": "附近有可落点且在给定格数以内。"
+                      }
+                    },
+                    {
+                      "id": "re_land_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "land",
+                        "note": "切到「降落」"
+                      }
+                    },
+                    {
+                      "id": "re_land_act",
+                      "type": "action",
+                      "props": {
+                        "action": "land",
+                        "kinds": [
+                          "tree",
+                          "rock",
+                          "mountain",
+                          "ground"
+                        ],
+                        "max_dist": 12,
+                        "state_name": "land",
+                        "note": "朝最近的可落点下降，落到点上自动进入已栖息。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "re_to_cruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "避雨飞离阶段内的分支（每拍最多命中一条）。"
+                  },
+                  "children": [
+                    {
+                      "id": "re_cruise_rain_far",
+                      "type": "condition",
+                      "props": {
+                        "check": "rain_far",
+                        "note": "所在位置不在下雨。"
+                      }
+                    },
+                    {
+                      "id": "re_cruise_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "state_time_gt",
+                        "value": 6,
+                        "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                      }
+                    },
+                    {
+                      "id": "re_cruise_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "cruise",
+                        "note": "切到「巡飞」"
+                      }
+                    },
+                    {
+                      "id": "re_cruise_act",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "random_leg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "state_name": "cruise",
+                        "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "re_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "flee",
+                    "from": "rain",
+                    "duration": [
+                      4,
+                      8
+                    ],
+                    "speed": [
+                      420,
+                      600
+                    ],
+                    "state_name": "rain_escape",
+                    "note": "高速逃离威胁或雨区一段时长，不触发战斗。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_flee",
+          "type": "sequence",
+          "props": {
+            "note": "「惊飞」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "flee_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "flee",
+                "note": "门：飞行阶段必须是「惊飞」"
+              }
+            },
+            {
+              "id": "flee_body",
+              "type": "selector",
+              "props": {
+                "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+              },
+              "children": [
+                {
+                  "id": "flee_to_cruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "惊飞结束（威胁解除且飞满 3 秒）→ 回到自由巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "flee_clear",
+                      "type": "condition",
+                      "props": {
+                        "check": "actor_near",
+                        "value": 12,
+                        "invert": true,
+                        "note": "主角在给定格数以内。"
+                      }
+                    },
+                    {
+                      "id": "flee_clear_enemy",
+                      "type": "condition",
+                      "props": {
+                        "check": "enemy_near",
+                        "value": 16,
+                        "invert": true,
+                        "note": "最近敌人距离在给定格数以内。"
+                      }
+                    },
+                    {
+                      "id": "flee_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "state_time_gt",
+                        "value": 3,
+                        "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                      }
+                    },
+                    {
+                      "id": "flee_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "cruise",
+                        "note": "切到「巡飞」"
+                      }
+                    },
+                    {
+                      "id": "flee_act",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "random_leg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "state_name": "cruise",
+                        "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "flee_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "flee",
+                    "from": "threat",
+                    "duration": [
+                      3,
+                      6
+                    ],
+                    "speed": [
+                      420,
+                      600
+                    ],
+                    "state_name": "flee",
+                    "note": "高速逃离威胁或雨区一段时长，不触发战斗。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_circle",
+          "type": "sequence",
+          "props": {
+            "note": "「盘旋」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "circle_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "circle",
+                "note": "门：飞行阶段必须是「盘旋」"
+              }
+            },
+            {
+              "id": "circle_body",
+              "type": "selector",
+              "props": {
+                "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+              },
+              "children": [
+                {
+                  "id": "circle_to_land",
+                  "type": "sequence",
+                  "props": {
+                    "note": "盘旋够 5 秒且附近有落点 → 转入降落。"
+                  },
+                  "children": [
+                    {
+                      "id": "cl_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "state_time_gt",
+                        "value": 5,
+                        "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                      }
+                    },
+                    {
+                      "id": "cl_perch",
+                      "type": "condition",
+                      "props": {
+                        "check": "perch_near",
+                        "value": 12,
+                        "note": "附近有可落点且在给定格数以内。"
+                      }
+                    },
+                    {
+                      "id": "cl_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "land",
+                        "note": "切到「降落」"
+                      }
+                    },
+                    {
+                      "id": "cl_act",
+                      "type": "action",
+                      "props": {
+                        "action": "land",
+                        "kinds": [
+                          "tree",
+                          "rock",
+                          "mountain",
+                          "ground"
+                        ],
+                        "max_dist": 12,
+                        "state_name": "land",
+                        "note": "朝最近的可落点下降，落到点上自动进入已栖息。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "circle_to_cruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "盘旋满 12 秒 → 回到自由巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "cc_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "state_time_gt",
+                        "value": 12,
+                        "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                      }
+                    },
+                    {
+                      "id": "cc_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "cruise",
+                        "note": "切到「巡飞」"
+                      }
+                    },
+                    {
+                      "id": "cc_act",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "random_leg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "state_name": "cruise",
+                        "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "circle_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "path",
+                    "to": "random_leg",
+                    "shape": "circle",
+                    "length": [
+                      900,
+                      1800
+                    ],
+                    "speed": [
+                      90,
+                      130
+                    ],
+                    "alt": [
+                      120,
+                      190
+                    ],
+                    "state_name": "circle",
+                    "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_land",
+          "type": "sequence",
+          "props": {
+            "note": "「降落」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "land_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "land",
+                "note": "门：飞行阶段必须是「降落」"
+              }
+            },
+            {
+              "id": "land_body",
+              "type": "selector",
+              "props": {
+                "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+              },
+              "children": [
+                {
+                  "id": "land_to_perch",
+                  "type": "sequence",
+                  "props": {
+                    "note": "已经落到点上 → 转入栖息。"
+                  },
+                  "children": [
+                    {
+                      "id": "lp_perched",
+                      "type": "condition",
+                      "props": {
+                        "check": "perched",
+                        "note": "自己已经停在落点上。"
+                      }
+                    },
+                    {
+                      "id": "lp_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "perch",
+                        "note": "切到「栖息」"
+                      }
+                    },
+                    {
+                      "id": "lp_act",
+                      "type": "action",
+                      "props": {
+                        "action": "perch",
+                        "duration": [
+                          4,
+                          12
+                        ],
+                        "state_name": "perch",
+                        "note": "停在落点上歇一阵；在天上被要求栖息会先降落。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "land_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "land",
+                    "kinds": [
+                      "tree",
+                      "rock",
+                      "mountain",
+                      "ground"
+                    ],
+                    "max_dist": 12,
+                    "state_name": "land",
+                    "note": "朝最近的可落点下降，落到点上自动进入已栖息。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_perch",
+          "type": "sequence",
+          "props": {
+            "note": "「栖息」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "perch_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "perch",
+                "note": "门：飞行阶段必须是「栖息」"
+              }
+            },
+            {
+              "id": "perch_body",
+              "type": "selector",
+              "props": {
+                "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+              },
+              "children": [
+                {
+                  "id": "perch_to_takeoff",
+                  "type": "sequence",
+                  "props": {
+                    "note": "已经离地或歇满 14 秒 → 转入起飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "pt_body",
+                      "type": "selector",
+                      "props": {
+                        "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+                      },
+                      "children": [
+                        {
+                          "id": "pt_airborne",
+                          "type": "condition",
+                          "props": {
+                            "check": "airborne",
+                            "note": "自己在空中（未栖息）。"
+                          }
+                        },
+                        {
+                          "id": "pt_time",
+                          "type": "condition",
+                          "props": {
+                            "check": "state_time_gt",
+                            "value": 14,
+                            "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "pt_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "takeoff",
+                        "note": "切到「起飞」"
+                      }
+                    },
+                    {
+                      "id": "pt_act",
+                      "type": "action",
+                      "props": {
+                        "action": "takeoff",
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "state_name": "takeoff",
+                        "note": "从落点爬升回巡航高度。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "perch_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "perch",
+                    "duration": [
+                      4,
+                      12
+                    ],
+                    "state_name": "perch",
+                    "note": "停在落点上歇一阵；在天上被要求栖息会先降落。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_takeoff",
+          "type": "sequence",
+          "props": {
+            "note": "「起飞」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "takeoff_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "takeoff",
+                "note": "门：飞行阶段必须是「起飞」"
+              }
+            },
+            {
+              "id": "takeoff_body",
+              "type": "selector",
+              "props": {
+                "note": "该阶段的后续判断，按顺序尝试，命中一条即止。"
+              },
+              "children": [
+                {
+                  "id": "takeoff_to_cruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "爬升满 2 秒 → 回到自由巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "tc_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "state_time_gt",
+                        "value": 2,
+                        "note": "当前阶段已持续超过给定秒数（阶段名一变就重新计时）。"
+                      }
+                    },
+                    {
+                      "id": "tc_set",
+                      "type": "action",
+                      "props": {
+                        "action": "set",
+                        "key": "bird.mode",
+                        "value": "cruise",
+                        "note": "切到「巡飞」"
+                      }
+                    },
+                    {
+                      "id": "tc_act",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "random_leg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "state_name": "cruise",
+                        "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "takeoff_stay",
+                  "type": "action",
+                  "props": {
+                    "action": "takeoff",
+                    "alt": [
+                      120,
+                      190
+                    ],
+                    "state_name": "takeoff",
+                    "note": "从落点爬升回巡航高度。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "branch_cruise",
+          "type": "sequence",
+          "props": {
+            "note": "「巡飞」阶段的所有判断和动作都在这一支"
+          },
+          "children": [
+            {
+              "id": "cruise_mode",
+              "type": "condition",
+              "props": {
+                "check": "bb_str_eq",
+                "key": "bird.mode",
+                "value": "cruise",
+                "note": "门：飞行阶段必须是「巡飞」"
+              }
+            },
+            {
+              "id": "cruise_stay",
+              "type": "action",
+              "props": {
+                "action": "path",
+                "to": "random_leg",
+                "shape": "any",
+                "length": [
+                  900,
+                  1800
+                ],
+                "speed": [
+                  150,
+                  230
+                ],
+                "alt": [
+                  120,
+                  190
+                ],
+                "duration": [
+                  8,
+                  14
+                ],
+                "state_name": "cruise",
+                "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fallback_unknown_mode",
+          "type": "sequence",
+          "props": {
+            "note": "兜底：阶段名不在表里时复位，别让单位站死。"
+          },
+          "children": [
+            {
+              "id": "fo_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "bird.mode",
+                "value": "cruise",
+                "note": "切到「巡飞」"
+              }
+            },
+            {
+              "id": "fo_act",
+              "type": "action",
+              "props": {
+                "action": "path",
+                "to": "random_leg",
+                "shape": "any",
+                "length": [
+                  900,
+                  1800
+                ],
+                "speed": [
+                  150,
+                  230
+                ],
+                "alt": [
+                  120,
+                  190
+                ],
+                "duration": [
+                  8,
+                  14
+                ],
+                "state_name": "cruise",
+                "note": "按画好的路线或形状飞一条完整航段（点侧栏「轨迹编辑面板」可手画）。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layout_manual": false
+  }
+}

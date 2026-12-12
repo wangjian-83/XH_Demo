@@ -1,0 +1,7 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+GDEDITOR_STATUS 已保存（2 条警告未阻止保存）：内容 10 张表：items / enchantments / enchant_recipes / alchemy_recipes / forge_recipes / tailor_recipes / talisman_recipes / synth_recipes / npc_shops / npc_teach。旧文件已备份为 .bak；发布前记得递增 content_version 并运行 tools/build_content.py。
+GDEDITOR_TABLE_COUNTS items=184 alchemy=10 forge=5 tailor=5 talisman=6 synth=5 enchants=8
+SIDE_PROFESSION_DATA_FILL PASS added=0 updated=106

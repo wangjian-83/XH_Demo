@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopCard.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/icons/feather.svg" id="2_feather"]
+
+[sub_resource type="StyleBoxFlat" id="AdNormal"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.106, 0.133, 0.188, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ShopAdCard" instance=ExtResource("1_base")]
+theme_override_styles/normal = SubResource("AdNormal")
+
+[node name="Icon" parent="Margin/VBox/IconFrame" index="0"]
+texture = ExtResource("2_feather")
+
+[node name="Badge" parent="Margin/VBox/IconFrame" index="1"]
+visible = true
+
+[node name="Name" parent="Margin/VBox/NamePlate" index="0"]
+text = "羽毛"
+
+[node name="PriceRow" parent="Margin/VBox" index="2"]
+visible = true
+
+[node name="Price" parent="Margin/VBox/PriceRow" index="1"]
+visible = true
+text = "+1"
+
+[node name="Select" parent="." index="1"]
+visible = true

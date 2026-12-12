@@ -1,0 +1,10 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+FAST EQUIV 256x512 seed=11 ...
+  PASS 256x512 seed=11（fast 3036ms / slow 6246ms）
+FAST EQUIV 256x512 seed=22 ...
+  PASS 256x512 seed=22（fast 2533ms / slow 5572ms）
+FAST EQUIV 512x512 seed=11 ...
+  PASS 512x512 seed=11（fast 5194ms / slow 15736ms）
+FAST EQUIV RESULT: 3 passed, 0 failed

@@ -1,0 +1,473 @@
+TOTAL 468
+  dot            118
+  dup-func       2
+  string         309
+  token          39
+LoginProbe.gd:19 [string] LOAD_REMOTE | LOAD_REMOTE %s
+LoginTimingProbe.gd:47 [dot] PLAYER_LOADED | 	hitsHandle = Kernel.Events.Subscribe(Topics.PLAYER_LOADED, OnPlayerLoaded, 0, false, self)
+LoginTimingProbe.gd:49 [dot] ACTION_ORDER | 	var _action: StringName = INPUT_MODEL.ACTION_ORDER[0]
+LoginTimingProbe.gd:68 [dot] SERVICE_INPUT | 	var _inputSvc: Variant = Kernel.Services.Require(ConstDefine.SERVICE_INPUT)
+LoginTimingProbe.gd:74 [dot] PLAYER_LOADED | 	Kernel.Events.Dispatch(Topics.PLAYER_LOADED, {"created": false, "saveRev": 7})
+LoginTimingProbe.gd:96 [dot] PLAYER_LOADED | 		Kernel.Events.Unsubscribe(Topics.PLAYER_LOADED, hitsHandle)
+LoginTimingProbe.gd:98 [string] LOGIN_TIMING | [LOGIN_TIMING] RESULT pass=%d fail=%d
+NetAFlagsProbe.gd:36 [string] NETA_FLAGS | [NETA_FLAGS] RESULT pass=%d fail=%d
+NetAFlagsProbe.gd:48 [string] manifest_url | update.manifest_url 已清空
+NetAFlagsProbe.gd:49 [string] cdn_base_url | 顶层 cdn_base_url 已清空
+NetAFlagsProbe.gd:63 [string] base_url | network.base_url 未被本批改动
+NetAFlagsProbe.gd:68 [string] feature_flags | feature_flags.json 经 gateway 读到 Dictionary
+NetAFlagsProbe.gd:73 [string] feature_flags | feature_flags 含
+NetAFlagsProbe.gd:81 [string] game_config | game_config 空、真 Kernel → chat 关
+NetAFlagsProbe.gd:82 [string] game_config | game_config 空、真 Kernel → rank 关
+NetAFlagsProbe.gd:83 [string] game_config | game_config 空、真 Kernel → mail 关
+NetAFlagsProbe.gd:84 [string] game_config | game_config 空、真 Kernel → achievement_online 关
+NetAFlagsProbe.gd:84 [string] achievement_online | game_config 空、真 Kernel → achievement_online 关
+NetAFlagsProbe.gd:97 [string] game_config | gateway 有键时压过 game_config
+NetAFlagsProbe.gd:111 [string] game_config | gateway 无该键时退回 game_config
+NetAGenericRequestProbe.gd:42 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAGenericRequestProbe.gd:42 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAGenericRequestProbe.gd:78 [dot] NETWORK_ERROR | 	var _errors := EventsOn(_events, Topics.NETWORK_ERROR)
+NetAGenericRequestProbe.gd:105 [dot] NETWORK_ERROR | 	Check(EventsOn(_events, Topics.NETWORK_ERROR).is_empty(), "成功请求不派发 NETWORK_ERROR")
+NetAGenericRequestProbe.gd:151 [dot] NETWORK_ERROR | 	var _before := EventsOn(_events, Topics.NETWORK_ERROR).size()
+NetAGenericRequestProbe.gd:155 [dot] NETWORK_ERROR | 	Check(EventsOn(_events, Topics.NETWORK_ERROR).size() == _before, "通用口不派发 NETWORK_ERROR")
+NetAGenericRequestProbe.gd:213 [dot] NETWORK_STATE | 	for _payload in EventsOn(Events, Topics.NETWORK_STATE):
+NetAGenericRequestProbe.gd:61 [string] get_save | ---- login/get_save/put_save 回归 ----
+NetAGenericRequestProbe.gd:61 [string] put_save | ---- login/get_save/put_save 回归 ----
+NetAGenericRequestProbe.gd:63 [string] NETA_GENERIC_REQUEST | [NETA_GENERIC_REQUEST] RESULT pass=%d fail=%d
+NetAGenericRequestProbe.gd:74 [string] not_authed | 错误 not_authed
+NetAGenericRequestProbe.gd:76 [string] not_authed | not_authed 不发包
+NetAGenericRequestProbe.gd:79 [string] not_authed | not_authed 经 _not_authed 派发一次 NETWORK_ERROR(op=request)
+NetAGenericRequestProbe.gd:79 [string] not_authed | not_authed 经 _not_authed 派发一次 NETWORK_ERROR(op=request)
+NetAGenericRequestProbe.gd:79 [string] NETWORK_ERROR | not_authed 经 _not_authed 派发一次 NETWORK_ERROR(op=request)
+NetAGenericRequestProbe.gd:89 [string] is_authed | login 后 is_authed
+NetAGenericRequestProbe.gd:105 [string] NETWORK_ERROR | 成功请求不派发 NETWORK_ERROR
+NetAGenericRequestProbe.gd:155 [string] NETWORK_ERROR | 通用口不派发 NETWORK_ERROR
+NetAGenericRequestProbe.gd:167 [string] get_save | get_save 回归：save_rev=3
+NetAGenericRequestProbe.gd:167 [string] save_rev | get_save 回归：save_rev=3
+NetAGenericRequestProbe.gd:170 [string] put_save | put_save 回归：save_rev=4
+NetAGenericRequestProbe.gd:170 [string] save_rev | put_save 回归：save_rev=4
+NetAGenericRequestProbe.gd:174 [string] get_save | get_save GET /save
+NetAGenericRequestProbe.gd:175 [string] put_save | put_save PUT /save
+NetANotifierProbe.gd:39 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "offline"})
+NetANotifierProbe.gd:44 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "offline"})
+NetANotifierProbe.gd:46 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "online"})
+NetANotifierProbe.gd:51 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "authed"})
+NetANotifierProbe.gd:53 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "offline"})
+NetANotifierProbe.gd:55 [dot] NETWORK_STATE | 	_bus.Dispatch(Topics.NETWORK_STATE, {"state": "authed"})
+NetANotifierProbe.gd:66 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "get_save", "error": "timeout", "code": 0})
+NetANotifierProbe.gd:72 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "put_save", "error": "tooLarge", "code": 413})
+NetANotifierProbe.gd:74 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "get_save", "error": "noSave", "code": 404})
+NetANotifierProbe.gd:76 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "put_save", "error": "revConflict", "code": 409})
+NetANotifierProbe.gd:78 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "put_save", "error": "invalidToken", "code": 401})
+NetANotifierProbe.gd:80 [dot] NETWORK_ERROR | 	_bus.Dispatch(Topics.NETWORK_ERROR, {"op": "put_save", "error": "notAuthed", "code": 0})
+NetANotifierProbe.gd:94 [dot] UI_TOAST | 	_events.Subscribe(Topics.UI_TOAST, _sink.onToast)
+NetANotifierProbe.gd:31 [string] NETA_NOTIFIER | [NETA_NOTIFIER] RESULT pass=%d fail=%d
+NetANotifierProbe.gd:66 [string] get_save | get_save
+NetANotifierProbe.gd:72 [string] put_save | put_save
+NetANotifierProbe.gd:73 [string] too_large | too_large 跳过
+NetANotifierProbe.gd:74 [string] get_save | get_save
+NetANotifierProbe.gd:75 [string] no_save | no_save 跳过
+NetANotifierProbe.gd:76 [string] put_save | put_save
+NetANotifierProbe.gd:77 [string] rev_conflict | rev_conflict 跳过
+NetANotifierProbe.gd:78 [string] put_save | put_save
+NetANotifierProbe.gd:79 [string] invalid_token | invalid_token 跳过(存档侧管)
+NetANotifierProbe.gd:80 [string] put_save | put_save
+NetANotifierProbe.gd:81 [string] not_authed | not_authed 跳过
+NetASocialProbe.gd:75 [dot] CHANNEL_COUNT | 	Check(int(NET_MODEL.CHANNEL_COUNT) == 64, "CHANNEL_COUNT=64")
+NetASocialProbe.gd:51 [string] achievement_online | achievement_online 默认关
+NetASocialProbe.gd:57 [string] chat_send | chat_send → disabled
+NetASocialProbe.gd:59 [string] chat_history | chat_history → []
+NetASocialProbe.gd:61 [string] chat_subscribe | chat_subscribe disabled 不订阅
+NetASocialProbe.gd:63 [string] chat_unsubscribe | chat_unsubscribe disabled 无副作用
+NetASocialProbe.gd:65 [string] rank_submit | rank_submit → disabled
+NetASocialProbe.gd:67 [string] rank_top | rank_top → []
+NetASocialProbe.gd:69 [string] mail_list | mail_list → []
+NetASocialProbe.gd:71 [string] mail_claim | mail_claim → disabled
+NetASocialProbe.gd:75 [string] CHANNEL_COUNT | CHANNEL_COUNT=64
+NetASocialProbe.gd:77 [string] channel_id_for | channel_id_for 落在 0..63
+NetASocialProbe.gd:78 [string] channel_id_for | channel_id_for 同 uid 稳定
+NetASocialProbe.gd:86 [string] not_implemented | 开关开但无执行块 → not_implemented
+NetASocialProbe.gd:92 [string] rank_top | rank_top 占位 → []
+NetASocialProbe.gd:94 [string] mail_list | mail_list 占位 → []
+NetASocialProbe.gd:100 [string] chat_enabled | 顶层 chat_enabled 生效
+NetASocialProbe.gd:103 [string] PROBE_DONE | PROBE_DONE
+NetATransportProbe.gd:65 [token] to_lower | 		var _lower := str(_method.get("name", "")).to_lower()
+NetATransportProbe.gd:75 [token] pop_front | 	return scripted.pop_front()
+NetATransportProbe.gd:152 [token] begins_with | 		if str(_header).begins_with("Authorization:"):
+NetATransportProbe.gd:234 [token] begins_with | 	Check(int(_r.get("code", -1)) == 0 and str(_r.get("error")).begins_with("transport_"), "重试耗尽返回传输错误")
+NetATransportProbe.gd:65 [dot] to_lower | 		var _lower := str(_method.get("name", "")).to_lower()
+NetATransportProbe.gd:75 [dot] pop_front | 	return scripted.pop_front()
+NetATransportProbe.gd:100 [dot] NETWORK_STATE | 	_kernel.Events.Subscribe(Topics.NETWORK_STATE, func(payload: Variant) -> void: _states.append(payload))
+NetATransportProbe.gd:101 [dot] NETWORK_ERROR | 	_kernel.Events.Subscribe(Topics.NETWORK_ERROR, func(payload: Variant) -> void: _errors.append(payload))
+NetATransportProbe.gd:152 [dot] begins_with | 		if str(_header).begins_with("Authorization:"):
+NetATransportProbe.gd:234 [dot] begins_with | 	Check(int(_r.get("code", -1)) == 0 and str(_r.get("error")).begins_with("transport_"), "重试耗尽返回传输错误")
+NetATransportProbe.gd:104 [string] get_save | ---- 未登录调 get_save ----
+NetATransportProbe.gd:107 [string] get_save | 未登录 get_save → not_authed
+NetATransportProbe.gd:107 [string] not_authed | 未登录 get_save → not_authed
+NetATransportProbe.gd:108 [string] not_authed | not_authed 不发包
+NetATransportProbe.gd:109 [string] not_authed | not_authed 派发 NETWORK_ERROR
+NetATransportProbe.gd:109 [string] NETWORK_ERROR | not_authed 派发 NETWORK_ERROR
+NetATransportProbe.gd:110 [string] not_authed | not_authed 不改状态
+NetATransportProbe.gd:120 [string] save_rev | login save_rev 转 int
+NetATransportProbe.gd:121 [string] has_save | login has_save=false
+NetATransportProbe.gd:123 [string] base_url | base_url 去尾斜杠拼接
+NetATransportProbe.gd:131 [string] anonymous_code | login anonymous_code 逐字
+NetATransportProbe.gd:132 [string] client_version | login client_version 逐字
+NetATransportProbe.gd:133 [string] api_version | login api_version=1
+NetATransportProbe.gd:134 [string] is_authed | login 后 is_authed
+NetATransportProbe.gd:137 [string] NETWORK_STATE | NETWORK_STATE payload 只有 state
+NetATransportProbe.gd:138 [string] NETWORK_ERROR | login 成功不派发 NETWORK_ERROR
+NetATransportProbe.gd:140 [string] get_save | ---- get_save 成功 ----
+NetATransportProbe.gd:146 [string] get_save | get_save save_rev=3
+NetATransportProbe.gd:146 [string] save_rev | get_save save_rev=3
+NetATransportProbe.gd:147 [string] get_save | get_save data 透传
+NetATransportProbe.gd:148 [string] get_save | get_save 用 GET
+NetATransportProbe.gd:154 [string] tok_dev | Authorization: Bearer tok_dev
+NetATransportProbe.gd:157 [string] get_save | ---- get_save 404 no_save ----
+NetATransportProbe.gd:157 [string] no_save | ---- get_save 404 no_save ----
+NetATransportProbe.gd:162 [string] no_save | 404 → no_save
+NetATransportProbe.gd:164 [string] no_save | no_save 是正常分支，不派发 NETWORK_ERROR
+NetATransportProbe.gd:164 [string] NETWORK_ERROR | no_save 是正常分支，不派发 NETWORK_ERROR
+NetATransportProbe.gd:166 [string] get_save | ---- get_save 401 invalid_token ----
+NetATransportProbe.gd:166 [string] invalid_token | ---- get_save 401 invalid_token ----
+NetATransportProbe.gd:172 [string] invalid_token | 401 → invalid_token
+NetATransportProbe.gd:173 [string] NETWORK_ERROR | 401 派发 NETWORK_ERROR 一次
+NetATransportProbe.gd:174 [string] NETWORK_ERROR | NETWORK_ERROR payload 逐字
+NetATransportProbe.gd:175 [string] NETWORK_ERROR | NETWORK_ERROR payload 恰好 op/error/code
+NetATransportProbe.gd:178 [string] put_save | ---- put_save 成功 ----
+NetATransportProbe.gd:182 [string] put_save | put_save → save_rev=4
+NetATransportProbe.gd:182 [string] save_rev | put_save → save_rev=4
+NetATransportProbe.gd:183 [string] put_save | put_save 用 PUT
+NetATransportProbe.gd:187 [string] schema_version | put schema_version=1
+NetATransportProbe.gd:188 [string] save_rev | put save_rev=3
+NetATransportProbe.gd:191 [string] put_save | ---- put_save 409 rev_conflict ----
+NetATransportProbe.gd:191 [string] rev_conflict | ---- put_save 409 rev_conflict ----
+NetATransportProbe.gd:196 [string] rev_conflict | 409 → rev_conflict + 服务器 rev
+NetATransportProbe.gd:198 [string] rev_conflict | rev_conflict 不派发 NETWORK_ERROR
+NetATransportProbe.gd:198 [string] NETWORK_ERROR | rev_conflict 不派发 NETWORK_ERROR
+NetATransportProbe.gd:200 [string] put_save | ---- put_save 413（服务器壳） ----
+NetATransportProbe.gd:205 [string] too_large | 413 → too_large
+NetATransportProbe.gd:206 [string] NETWORK_ERROR | 413 派发 NETWORK_ERROR
+NetATransportProbe.gd:208 [string] put_save | ---- put_save 本地 256KB 护栏 ----
+NetATransportProbe.gd:213 [string] too_large | 本地护栏 → too_large
+NetATransportProbe.gd:215 [string] NETWORK_ERROR | 本地护栏派发 NETWORK_ERROR
+NetATransportProbe.gd:217 [string] put_save | ---- put_save 429 rate_limited ----
+NetATransportProbe.gd:217 [string] rate_limited | ---- put_save 429 rate_limited ----
+NetATransportProbe.gd:221 [string] rate_limited | 429 → rate_limited
+NetATransportProbe.gd:235 [string] NETWORK_ERROR | 重试只派发 NETWORK_ERROR 一次
+NetATransportProbe.gd:264 [string] transport_timeout | PUT 失败原样透传 transport_timeout
+NetATransportProbe.gd:267 [string] NETWORK_ERROR | PUT 失败派发 NETWORK_ERROR 一次
+NetATransportProbe.gd:285 [string] clear_auth | ---- clear_auth ----
+NetATransportProbe.gd:289 [string] clear_auth | clear_auth 清空身份
+NetATransportProbe.gd:290 [string] clear_auth | clear_auth 派发 online 一次
+NetATransportProbe.gd:292 [string] clear_auth | 重复 clear_auth 不再派发
+NetATransportProbe.gd:294 [string] base_url | ---- 无 base_url ----
+NetATransportProbe.gd:299 [string] base_url | 空 base_url → no_base_url
+NetATransportProbe.gd:299 [string] no_base_url | 空 base_url → no_base_url
+NetATransportProbe.gd:300 [string] base_url | 空 base_url 不发包
+NetATransportProbe.gd:301 [string] no_base_url | no_base_url 派发 offline
+NetATransportProbe.gd:304 [string] PROBE_DONE | PROBE_DONE
+NetAVersionGateProbe.gd:26 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:41 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:66 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:26 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:41 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:66 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetAVersionGateProbe.gd:96 [string] NETA_VERSION_GATE | [NETA_VERSION_GATE] RESULT pass=%d fail=%d
+NetAVersionGateProbe.gd:114 [string] upgrade_required | account 透传 upgrade_required
+NetAVersionGateProbe.gd:115 [string] upgrade_required | upgrade_required 不重试（net.login 只一次）
+NetAVersionGateProbe.gd:116 [string] upgrade_required | upgrade_required 不重新 tt.login
+NetAVersionGateProbe.gd:117 [string] upgrade_required | upgrade_required 不 clear_auth
+NetAVersionGateProbe.gd:117 [string] clear_auth | upgrade_required 不 clear_auth
+NetAVersionGateProbe.gd:118 [string] upgrade_required | upgrade_required 后未登录
+NetAVersionGateProbe.gd:129 [string] upgrade_required | net 426 归一为 upgrade_required
+NetAVersionGateProbe.gd:135 [string] client_version | 登录体带 client_version/api_version
+NetAVersionGateProbe.gd:135 [string] api_version | 登录体带 client_version/api_version
+NetAWsSocketProbe.gd:35 [string] NETA_WS_SOCKET | [NETA_WS_SOCKET] RESULT pass=%d fail=%d
+NetAWsSocketProbe.gd:44 [string] connect_socket | 基类 connect_socket not_implemented
+NetAWsSocketProbe.gd:44 [string] not_implemented | 基类 connect_socket not_implemented
+NetAWsSocketProbe.gd:46 [string] not_implemented | 基类 send not_implemented
+NetAWsSocketProbe.gd:56 [string] connect_socket | 空插座 connect_socket not_implemented
+NetAWsSocketProbe.gd:56 [string] not_implemented | 空插座 connect_socket not_implemented
+NetAWsSocketProbe.gd:58 [string] not_implemented | 空插座 send not_implemented
+NetAWsSocketProbe.gd:60 [string] ws_url | configure 存下 ws_url
+NetAWsSocketProbe.gd:63 [string] close_socket | close_socket 不报错且不改状态
+NetAWsSocketProbe.gd:73 [string] connect_socket | 假插座 connect_socket ok
+NetAWsSocketProbe.gd:75 [string] state_changed | 收到 state_changed(online)
+NetAWsSocketProbe.gd:79 [string] message_received | 收到一条 message_received
+NetAWsSocketProbe.gd:90 [string] close_socket | 假插座 close_socket 不报错且不发 closed
+NetBReloginProbe.gd:41 [token] pop_front | 		var _entry: Variant = uploadResponses.pop_front()
+NetBReloginProbe.gd:41 [dot] pop_front | 		var _entry: Variant = uploadResponses.pop_front()
+NetBReloginProbe.gd:68 [dot] UI_TOAST | 	toastHandle = Kernel.Events.Subscribe(Topics.UI_TOAST, OnToast, 0, false, self)
+NetBReloginProbe.gd:87 [dot] UI_TOAST | 		Kernel.Events.Unsubscribe(Topics.UI_TOAST, toastHandle)
+NetBReloginProbe.gd:117 [dot] REMOTE_PATH | 	Check("relogin_%s_written" % errorCode, written.has(SaveStore.REMOTE_PATH))
+NetBReloginProbe.gd:94 [string] NETB_RELOGIN | [NETB_RELOGIN] RESULT pass=%d fail=%d
+NetBReloginProbe.gd:108 [string] s_ok | relogin_%s_ok
+NetBReloginProbe.gd:109 [string] s_flag | relogin_%s_flag
+NetBReloginProbe.gd:110 [string] s_uploaded | relogin_%s_uploaded
+NetBReloginProbe.gd:111 [string] s_login_once | relogin_%s_login_once
+NetBReloginProbe.gd:112 [string] s_two_puts | relogin_%s_two_puts
+NetBReloginProbe.gd:113 [string] s_rev_reused | relogin_%s_rev_reused
+NetBReloginProbe.gd:114 [string] s_body_reused | relogin_%s_body_reused
+NetBReloginProbe.gd:115 [string] s_rev | relogin_%s_rev
+NetBReloginProbe.gd:116 [string] s_dirty_cleared | relogin_%s_dirty_cleared
+NetBReloginProbe.gd:117 [string] s_written | relogin_%s_written
+NetBReloginProbe.gd:123 [string] relogin_fail | flags/relogin_fail
+NetBRunSnapshotProbe.gd:142 [token] to_utf8_buffer | 		_file.store_buffer("B4 corrupt snapshot".to_utf8_buffer())
+NetBRunSnapshotProbe.gd:142 [dot] to_utf8_buffer | 		_file.store_buffer("B4 corrupt snapshot".to_utf8_buffer())
+NetBRunSnapshotProbe.gd:16 [string] world_cache | user://world_cache/world.bin
+NetBRunSnapshotProbe.gd:92 [string] is_explored | import 后 is_explored 命中
+NetBRunSnapshotProbe.gd:112 [string] time_hours | clock import 后 time_hours 对齐
+NetBRunSnapshotProbe.gd:113 [string] days_elapsed | clock import 后 days_elapsed=34
+NetBRunSnapshotProbe.gd:120 [string] start_run | start_run 不覆盖恢复时间
+NetBRunSnapshotProbe.gd:129 [string] time_hours | clock 二次实例往返 time_hours 一致
+NetBRunSnapshotProbe.gd:151 [string] RESULT_RUN_SNAPSHOT | RESULT_RUN_SNAPSHOT PASSED=%d FAILED=%d
+NetBSaveRemoteProbe.gd:40 [token] pop_front | 			var _scripted: Dictionary = putResponses.pop_front() as Dictionary
+NetBSaveRemoteProbe.gd:360 [token] ends_with | 		if str(_name).ends_with(".tmp"):
+NetBSaveRemoteProbe.gd:40 [dot] pop_front | 			var _scripted: Dictionary = putResponses.pop_front() as Dictionary
+NetBSaveRemoteProbe.gd:71 [dot] SCHEMA_VERSION | 	Check("schemaVersionConst", NET_MODEL.SCHEMA_VERSION == 1)
+NetBSaveRemoteProbe.gd:360 [dot] ends_with | 		if str(_name).ends_with(".tmp"):
+NetBSaveRemoteProbe.gd:98 [string] slot_0 | slot_0.json
+NetBSaveRemoteProbe.gd:98 [string] slot_0 | slot_0.json
+NetBSaveRemoteProbe.gd:100 [string] slot_0 | user://saves/slot_0.json
+NetBSaveRemoteProbe.gd:102 [string] NETB_SAVE_PASS | NETB_SAVE_PASS=%d FAIL=%d
+NetBSaveRemoteProbe.gd:189 [string] whitelist_has | whitelist_has_
+NetCAccountProbe.gd:23 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetCAccountProbe.gd:38 [token] pop_front | 		var _entry: Variant = responses.pop_front()
+NetCAccountProbe.gd:23 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetCAccountProbe.gd:38 [dot] pop_front | 		var _entry: Variant = responses.pop_front()
+NetCAccountProbe.gd:69 [string] NETC_ACCOUNT | [NETC_ACCOUNT] RESULT pass=%d fail=%d
+NetCAccountProbe.gd:84 [string] save_rev | save_rev 透传 0
+NetCAccountProbe.gd:85 [string] has_save | has_save=false 透传
+NetCAccountProbe.gd:89 [string] dev_openid | mock code=dev_openid
+NetCAccountProbe.gd:90 [string] anonymous_code | mock anonymous_code 为空
+NetCAccountProbe.gd:91 [string] client_version | client_version 来自 game.json
+NetCAccountProbe.gd:106 [string] invalid_code | invalid_code 重登成功
+NetCAccountProbe.gd:107 [string] invalid_code | invalid_code 后 net.login 调两次
+NetCAccountProbe.gd:109 [string] clear_auth | 重试前 clear_auth 一次
+NetCAccountProbe.gd:110 [string] save_rev | 第二轮 save_rev/has_save 生效
+NetCAccountProbe.gd:110 [string] has_save | 第二轮 save_rev/has_save 生效
+NetCAccountProbe.gd:124 [string] invalid_token | invalid_token 重登成功
+NetCAccountProbe.gd:125 [string] invalid_token | invalid_token 后 net.login 调两次
+NetCAccountProbe.gd:126 [string] invalid_token | invalid_token 重试前 clear_auth 一次
+NetCAccountProbe.gd:126 [string] clear_auth | invalid_token 重试前 clear_auth 一次
+NetCAccountProbe.gd:137 [string] platform_unavailable | platform_unavailable 返回失败
+NetCAccountProbe.gd:139 [string] platform_unavailable | platform_unavailable 不重试
+NetCAccountProbe.gd:186 [string] clear_auth | clear 调 net.clear_auth 一次
+NetCAdProbe.gd:212 [token] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:221 [token] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:230 [token] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:196 [dot] SERVICE_DATA | 	var _hadData: bool = Kernel.Services.Has(ConstDefine.SERVICE_DATA)
+NetCAdProbe.gd:197 [dot] SERVICE_DATA | 	var _originalData: Variant = Kernel.Services.GetService(ConstDefine.SERVICE_DATA)
+NetCAdProbe.gd:202 [dot] SERVICE_DATA | 	Kernel.Services.Register(ConstDefine.SERVICE_DATA, _data)
+NetCAdProbe.gd:212 [dot] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:221 [dot] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:230 [dot] _on_feather_ad_confirmed | 	await _tactics._on_feather_ad_confirmed()
+NetCAdProbe.gd:241 [dot] SERVICE_DATA | 		Kernel.Services.Register(ConstDefine.SERVICE_DATA, _originalData)
+NetCAdProbe.gd:243 [dot] SERVICE_DATA | 		Kernel.Services.Unregister(ConstDefine.SERVICE_DATA)
+NetCAdProbe.gd:64 [string] NETC_AD | [NETC_AD] RESULT pass=%d fail=%d
+NetCAdProbe.gd:81 [string] reward_granted | reward_granted 信号一次
+NetCAdProbe.gd:82 [string] is_busy | 完成后 is_busy=false
+NetCAdProbe.gd:95 [string] grant_reward | 重复 grant_reward 返回 duplicate
+NetCAdProbe.gd:106 [string] missing_ad_unit | 激励视频缺 ID 返回 missing_ad_unit
+NetCAdProbe.gd:107 [string] missing_ad_unit | 插屏缺 ID 返回 missing_ad_unit
+NetCAdProbe.gd:108 [string] missing_ad_unit | banner 缺 ID 返回 missing_ad_unit
+NetCAdProbe.gd:109 [string] missing_ad_unit | 预加载缺 ID 返回 missing_ad_unit
+NetCAdProbe.gd:144 [string] mock_ad_error | 三次失败返回 mock_ad_error
+NetCAdProbe.gd:148 [string] ad_failed | ad_failed 信号一次
+NetCAdProbe.gd:167 [string] hide_banner | hide_banner 不报错
+NetCAdProbe.gd:176 [string] ad_paused | 暂停时展示返回 ad_paused
+NetCAdProbe.gd:234 [string] request_id | 复活广告不复用固定 request_id
+NetCBridgeProbe.gd:26 [string] anonymous_code | anonymous_code
+NetCBridgeProbe.gd:28 [string] err_msg | err_msg
+NetCBridgeProbe.gd:99 [string] is_available | 假 tt 节点下 is_available=true
+NetCBridgeProbe.gd:104 [string] anonymous_code | anonymous_code 透传
+NetCBridgeProbe.gd:126 [string] ad_unit_id | 显式 ad_unit_id 覆盖 config
+NetCBridgeProbe.gd:132 [string] missing_ad_unit | 空广告位返回 missing_ad_unit
+NetCBridgeProbe.gd:134 [string] NETC_BRIDGE | [NETC_BRIDGE] RESULT pass=%d fail=%d
+NetCPlatformProbe.gd:25 [string] NETC_PLATFORM | [NETC_PLATFORM] RESULT pass=%d fail=%d
+NetDHttpSmoke.gd:51 [token] get_string_from_utf8 | 	var _text := (_res[3] as PackedByteArray).get_string_from_utf8()
+NetDHttpSmoke.gd:51 [dot] get_string_from_utf8 | 	var _text := (_res[3] as PackedByteArray).get_string_from_utf8()
+NetDHttpSmoke.gd:17 [string] NETD_BASE_URL | NETD_BASE_URL
+NetDHttpSmoke.gd:47 [string] request_err | request_err_%d
+NetDHttpSmoke.gd:58 [string] netd_probe | mock:netd_probe_%d
+NetEAuthorityProbe.gd:65 [token] is_instance_of | 	Check(is_instance_of(_local, WORLD_AUTHORITY_SCRIPT), "本地块继承权威基类")
+NetEAuthorityProbe.gd:76 [token] is_instance_of | 	Check(is_instance_of(_remote, WORLD_AUTHORITY_SCRIPT), "远端块继承权威基类")
+NetEAuthorityProbe.gd:46 [dot] AUTH_LOCAL | 	Check(AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL == "local", "AUTH_LOCAL = local")
+NetEAuthorityProbe.gd:47 [dot] AUTH_REMOTE | 	Check(AUTHORITY_MODEL_SCRIPT.AUTH_REMOTE == "remote", "AUTH_REMOTE = remote")
+NetEAuthorityProbe.gd:48 [dot] CMD_MOVE | 	Check(AUTHORITY_MODEL_SCRIPT.CMD_MOVE == "move" and AUTHORITY_MODEL_SCRIPT.CMD_INTERACT == "interact" and AUTHORITY_MODEL_SCRIPT.CMD_USE_SKILL == "useSkill" an
+NetEAuthorityProbe.gd:48 [dot] CMD_INTERACT | 	Check(AUTHORITY_MODEL_SCRIPT.CMD_MOVE == "move" and AUTHORITY_MODEL_SCRIPT.CMD_INTERACT == "interact" and AUTHORITY_MODEL_SCRIPT.CMD_USE_SKILL == "useSkill" an
+NetEAuthorityProbe.gd:48 [dot] CMD_USE_SKILL | 	Check(AUTHORITY_MODEL_SCRIPT.CMD_MOVE == "move" and AUTHORITY_MODEL_SCRIPT.CMD_INTERACT == "interact" and AUTHORITY_MODEL_SCRIPT.CMD_USE_SKILL == "useSkill" an
+NetEAuthorityProbe.gd:48 [dot] CMD_TICK | 	Check(AUTHORITY_MODEL_SCRIPT.CMD_MOVE == "move" and AUTHORITY_MODEL_SCRIPT.CMD_INTERACT == "interact" and AUTHORITY_MODEL_SCRIPT.CMD_USE_SKILL == "useSkill" an
+NetEAuthorityProbe.gd:49 [dot] EVENT_STATE_CHANGED | 	Check(AUTHORITY_MODEL_SCRIPT.EVENT_STATE_CHANGED == "stateChanged" and AUTHORITY_MODEL_SCRIPT.EVENT_OBJECT_ADDED == "objectAdded" and AUTHORITY_MODEL_SCRIPT.EV
+NetEAuthorityProbe.gd:49 [dot] EVENT_OBJECT_ADDED | 	Check(AUTHORITY_MODEL_SCRIPT.EVENT_STATE_CHANGED == "stateChanged" and AUTHORITY_MODEL_SCRIPT.EVENT_OBJECT_ADDED == "objectAdded" and AUTHORITY_MODEL_SCRIPT.EV
+NetEAuthorityProbe.gd:49 [dot] EVENT_OBJECT_REMOVED | 	Check(AUTHORITY_MODEL_SCRIPT.EVENT_STATE_CHANGED == "stateChanged" and AUTHORITY_MODEL_SCRIPT.EVENT_OBJECT_ADDED == "objectAdded" and AUTHORITY_MODEL_SCRIPT.EV
+NetEAuthorityProbe.gd:50 [dot] STATE_HERO | 	Check(AUTHORITY_MODEL_SCRIPT.STATE_HERO == "hero" and AUTHORITY_MODEL_SCRIPT.STATE_OBJECTS == "objects" and AUTHORITY_MODEL_SCRIPT.STATE_CLOCK == "clock" and A
+NetEAuthorityProbe.gd:50 [dot] STATE_OBJECTS | 	Check(AUTHORITY_MODEL_SCRIPT.STATE_HERO == "hero" and AUTHORITY_MODEL_SCRIPT.STATE_OBJECTS == "objects" and AUTHORITY_MODEL_SCRIPT.STATE_CLOCK == "clock" and A
+NetEAuthorityProbe.gd:50 [dot] STATE_CLOCK | 	Check(AUTHORITY_MODEL_SCRIPT.STATE_HERO == "hero" and AUTHORITY_MODEL_SCRIPT.STATE_OBJECTS == "objects" and AUTHORITY_MODEL_SCRIPT.STATE_CLOCK == "clock" and A
+NetEAuthorityProbe.gd:50 [dot] STATE_FOG | 	Check(AUTHORITY_MODEL_SCRIPT.STATE_HERO == "hero" and AUTHORITY_MODEL_SCRIPT.STATE_OBJECTS == "objects" and AUTHORITY_MODEL_SCRIPT.STATE_CLOCK == "clock" and A
+NetEAuthorityProbe.gd:55 [dot] AUTH_LOCAL | 	Check(str(_authority.AuthorityMode()) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "基类默认 local")
+NetEAuthorityProbe.gd:57 [dot] CMD_MOVE | 	var _applied: Dictionary = _authority.ApplyCommand({"kind": AUTHORITY_MODEL_SCRIPT.CMD_MOVE})
+NetEAuthorityProbe.gd:66 [dot] AUTH_LOCAL | 	Check(str(_local.AuthorityMode()) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "本地块 authority_mode=local")
+NetEAuthorityProbe.gd:68 [dot] CMD_INTERACT | 	var _applied: Dictionary = _local.ApplyCommand({"kind": AUTHORITY_MODEL_SCRIPT.CMD_INTERACT})
+NetEAuthorityProbe.gd:77 [dot] AUTH_REMOTE | 	Check(str(_remote.AuthorityMode()) == AUTHORITY_MODEL_SCRIPT.AUTH_REMOTE, "远端块 authority_mode=remote")
+NetEAuthorityProbe.gd:79 [dot] CMD_USE_SKILL | 	var _applied: Dictionary = _remote.ApplyCommand({"kind": AUTHORITY_MODEL_SCRIPT.CMD_USE_SKILL})
+NetEAuthorityProbe.gd:86 [dot] AUTH_REMOTE | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({"worldAuthority": "remote"}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_REMOTE, "mode_from_flags 读到 remo
+NetEAuthorityProbe.gd:87 [dot] AUTH_LOCAL | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({"worldAuthority": "local"}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "mode_from_flags 读到 local"
+NetEAuthorityProbe.gd:88 [dot] AUTH_LOCAL | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "缺键默认 local")
+NetEAuthorityProbe.gd:89 [dot] AUTH_LOCAL | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({"worldAuthority": "cloud"}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "非法值回 local")
+NetEAuthorityProbe.gd:90 [dot] AUTH_LOCAL | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({"worldAuthority": ""}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "空串回 local")
+NetEAuthorityProbe.gd:91 [dot] AUTH_LOCAL | 	Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags({"battleAuthority": "remote"}, "worldAuthority")) == AUTHORITY_MODEL_SCRIPT.AUTH_LOCAL, "只认指定 key，别键 remote 不影响"
+NetEAuthorityProbe.gd:41 [string] NETE_AUTHORITY | [NETE_AUTHORITY] RESULT pass=%d fail=%d
+NetEAuthorityProbe.gd:46 [string] AUTH_LOCAL | AUTH_LOCAL = local
+NetEAuthorityProbe.gd:47 [string] AUTH_REMOTE | AUTH_REMOTE = remote
+NetEAuthorityProbe.gd:56 [string] events_out | 基类信号 events_out/state_changed 齐全
+NetEAuthorityProbe.gd:56 [string] state_changed | 基类信号 events_out/state_changed 齐全
+NetEAuthorityProbe.gd:58 [string] apply_command | 基类 apply_command not_implemented
+NetEAuthorityProbe.gd:58 [string] not_implemented | 基类 apply_command not_implemented
+NetEAuthorityProbe.gd:66 [string] authority_mode | 本地块 authority_mode=local
+NetEAuthorityProbe.gd:69 [string] apply_command | 本地块 apply_command not_implemented
+NetEAuthorityProbe.gd:69 [string] not_implemented | 本地块 apply_command not_implemented
+NetEAuthorityProbe.gd:77 [string] authority_mode | 远端块 authority_mode=remote
+NetEAuthorityProbe.gd:80 [string] apply_command | 远端块 apply_command not_implemented
+NetEAuthorityProbe.gd:80 [string] not_implemented | 远端块 apply_command not_implemented
+NetEAuthorityProbe.gd:86 [string] mode_from_flags | mode_from_flags 读到 remote
+NetEAuthorityProbe.gd:87 [string] mode_from_flags | mode_from_flags 读到 local
+NetEAuthorityProbe.gd:96 [string] feature_flags | feature_flags.json 经 gateway 读到 Dictionary
+NetEAuthorityProbe.gd:101 [string] feature_flags | feature_flags 含
+NetEAuthorityProbe.gd:103 [string] mode_from_flags |  经 mode_from_flags = local
+NetEAuthorityProbe.gd:116 [string] apply_command | FakeAuthority apply_command ok=true
+NetEAuthorityProbe.gd:117 [string] state_changed | state_changed 订阅收到 1 次
+NetEAuthorityProbe.gd:120 [string] events_out | events_out 订阅收到 1 次
+NetEAuthorityProbe.gd:122 [string] events_out | events_out 载荷是事件数组
+NetEBattleAuthorityProbe.gd:28 [dot] AUTH_LOCAL | 	Check(_base.AuthorityMode() == PROTOCOL.AUTH_LOCAL, "基类默认 local")
+NetEBattleAuthorityProbe.gd:33 [dot] AUTH_LOCAL | 	Check(_local.AuthorityMode() == PROTOCOL.AUTH_LOCAL, "本地块 mode=local")
+NetEBattleAuthorityProbe.gd:44 [dot] AUTH_REMOTE | 	Check(_remote.AuthorityMode() == PROTOCOL.AUTH_REMOTE, "远端块 mode=remote")
+NetEBattleAuthorityProbe.gd:34 [string] not_implemented | 未绑服务=not_implemented
+NetEBattleAuthorityProbe.gd:49 [string] NETE_BATTLE_AUTHORITY | [NETE_BATTLE_AUTHORITY] RESULT pass=%d fail=%d
+NetEWorldCacheMeasure.gd:58 [token] to_utf8_buffer | 	var _bytes := _text.to_utf8_buffer()
+NetEWorldCacheMeasure.gd:64 [token] to_utf8_buffer | 	var _gzCompact := _compact.to_utf8_buffer().compress(FileAccess.COMPRESSION_GZIP)
+NetEWorldCacheMeasure.gd:89 [token] to_utf8_buffer | 	var _bytes := _compact.to_utf8_buffer()
+NetEWorldCacheMeasure.gd:91 [token] to_utf8_buffer | 	var _tabBytes := JSON.stringify(_map, "\t").to_utf8_buffer()
+NetEWorldCacheMeasure.gd:129 [token] path_join | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheMeasure.gd:58 [dot] to_utf8_buffer | 	var _bytes := _text.to_utf8_buffer()
+NetEWorldCacheMeasure.gd:64 [dot] to_utf8_buffer | 	var _gzCompact := _compact.to_utf8_buffer().compress(FileAccess.COMPRESSION_GZIP)
+NetEWorldCacheMeasure.gd:89 [dot] to_utf8_buffer | 	var _bytes := _compact.to_utf8_buffer()
+NetEWorldCacheMeasure.gd:91 [dot] to_utf8_buffer | 	var _tabBytes := JSON.stringify(_map, "\t").to_utf8_buffer()
+NetEWorldCacheMeasure.gd:100 [dot] MAX_FILE_BYTES | 	Check(_gz.size() <= MODEL_DEFINE.MAX_FILE_BYTES, "%d² gzip 体积 %d ≤ MAX_FILE_BYTES" % [side, _gz.size()])
+NetEWorldCacheMeasure.gd:110 [dot] MAX_FILE_BYTES | 		Check(_fileBytes > 0 and _fileBytes <= MODEL_DEFINE.MAX_FILE_BYTES, "加密文件 %d ≤ MAX_FILE_BYTES" % _fileBytes)
+NetEWorldCacheMeasure.gd:129 [dot] DIR_PATH | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheMeasure.gd:129 [dot] path_join | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheMeasure.gd:129 [dot] FILE_NAME | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheMeasure.gd:48 [string] NETE_MEASURE_FAILED | NETE_MEASURE_FAILED=%d PASSED=%d
+NetEWorldCacheMeasure.gd:67 [string] tab_gzip | [saved world.json] %dx%d raw=%d tab_gzip=%d (%.1fKB) compact_gzip=%d (%.1fKB) elapsed=%dms
+NetEWorldCacheMeasure.gd:67 [string] compact_gzip | [saved world.json] %dx%d raw=%d tab_gzip=%d (%.1fKB) compact_gzip=%d (%.1fKB) elapsed=%dms
+NetEWorldCacheMeasure.gd:95 [string] raw_compact | [gen %d²] objects=%d raw_compact=%d (%.2fMB) gzip_compact=%d (%.1fKB) gzip_tab=%d (%.1fKB) gen=%dms ser+gzip=%dms
+NetEWorldCacheMeasure.gd:95 [string] gzip_compact | [gen %d²] objects=%d raw_compact=%d (%.2fMB) gzip_compact=%d (%.1fKB) gzip_tab=%d (%.1fKB) gen=%dms ser+gzip=%dms
+NetEWorldCacheMeasure.gd:95 [string] gzip_tab | [gen %d²] objects=%d raw_compact=%d (%.2fMB) gzip_compact=%d (%.1fKB) gzip_tab=%d (%.1fKB) gen=%dms ser+gzip=%dms
+NetEWorldCacheMeasure.gd:100 [string] MAX_FILE_BYTES | %d² gzip 体积 %d ≤ MAX_FILE_BYTES
+NetEWorldCacheMeasure.gd:108 [string] world_cache | 1024² 快照能写入 world_cache
+NetEWorldCacheMeasure.gd:110 [string] MAX_FILE_BYTES | 加密文件 %d ≤ MAX_FILE_BYTES
+NetEWorldCacheProbe.gd:55 [token] get_string_from_utf8 | 	var _rawText := _raw.get_string_from_utf8()
+NetEWorldCacheProbe.gd:65 [token] to_utf8_buffer | 		_brokenFile.store_buffer("not a valid cache file (E probe)".to_utf8_buffer())
+NetEWorldCacheProbe.gd:137 [token] path_join | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheProbe.gd:55 [dot] get_string_from_utf8 | 	var _rawText := _raw.get_string_from_utf8()
+NetEWorldCacheProbe.gd:65 [dot] to_utf8_buffer | 		_brokenFile.store_buffer("not a valid cache file (E probe)".to_utf8_buffer())
+NetEWorldCacheProbe.gd:78 [dot] MAX_RAW_BYTES | 	var _huge := {"pad": "x".repeat(MODEL_DEFINE.MAX_RAW_BYTES + 1)}
+NetEWorldCacheProbe.gd:126 [dot] DIR_PATH | 	var _dir := DirAccess.open(MODEL_DEFINE.DIR_PATH)
+NetEWorldCacheProbe.gd:137 [dot] DIR_PATH | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheProbe.gd:137 [dot] path_join | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheProbe.gd:137 [dot] FILE_NAME | 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
+NetEWorldCacheProbe.gd:43 [string] load_map | tiles 读回是 int（与 load_map 同口径）
+NetEWorldCacheProbe.gd:59 [string] XHW_SECRET_MARKER_B | XHW_SECRET_MARKER_B
+NetEWorldCacheProbe.gd:79 [string] MAX_RAW_BYTES | 超过 MAX_RAW_BYTES 拒写返回 false
+NetEWorldCacheProbe.gd:86 [string] NETE_WORLD_CACHE_FAILED | NETE_WORLD_CACHE_FAILED=%d PASSED=%d
+NetEWorldCacheProbe.gd:161 [string] XHW_SECRET_MARKER | XHW_SECRET_MARKER_
+NetZFullChainProbe.gd:44 [dot] SERVICE_NET | 	Check("net已注册", Kernel.Services.has(ConstDefine.SERVICE_NET))
+NetZFullChainProbe.gd:45 [dot] SERVICE_SOCIAL | 	Check("social已注册", Kernel.Services.has(ConstDefine.SERVICE_SOCIAL))
+NetZFullChainProbe.gd:46 [dot] SERVICE_ACCOUNT | 	Check("account已注册", Kernel.Services.has(ConstDefine.SERVICE_ACCOUNT))
+NetZFullChainProbe.gd:47 [dot] SERVICE_ADS | 	Check("ads已注册", Kernel.Services.has(ConstDefine.SERVICE_ADS))
+NetZFullChainProbe.gd:61 [dot] NETWORK_STATE | 	Kernel.Events.Subscribe(Topics.NETWORK_STATE, OnNetState, 0, false, self)
+NetZFullChainProbe.gd:62 [dot] NETWORK_ERROR | 	Kernel.Events.Subscribe(Topics.NETWORK_ERROR, OnNetError, 0, false, self)
+NetZFullChainProbe.gd:129 [dot] SAVE_VERSION | 	Check("服务器带version", int(_cloud.get("version", 0)) == SaveStore.SAVE_VERSION)
+NetZFullChainProbe.gd:205 [dot] QUIT_FLUSH_TIMEOUT | 	Check("关窗有超时兜底", Kernel.QUIT_FLUSH_TIMEOUT > 0.0)
+NetZFullChainProbe.gd:218 [dot] SERVICE_NET | 	Check("boot后net仍在表", Kernel.Services.has(ConstDefine.SERVICE_NET))
+NetZFullChainProbe.gd:219 [dot] SERVICE_NET | 	Check("boot后net仍是同一个", Kernel.Services.Require(ConstDefine.SERVICE_NET) == Kernel.Net)
+NetZFullChainProbe.gd:55 [string] offline_queue | offline_queue已删
+NetZFullChainProbe.gd:56 [string] base_url | base_url已填
+NetZFullChainProbe.gd:83 [string] MOCK_LOGIN | （服务器起了吗？MOCK_LOGIN=1 吗？）
+NetZFullChainProbe.gd:85 [string] mock_uid | mock_uid逐字
+NetZFullChainProbe.gd:87 [string] save_rev | 壳含save_rev
+NetZFullChainProbe.gd:88 [string] has_save | 壳含has_save
+NetZFullChainProbe.gd:90 [string] account_uid | account_uid一致
+NetZFullChainProbe.gd:92 [string] net_auth_uid | net_auth_uid一致
+NetZFullChainProbe.gd:95 [string] NETWORK_ERROR | 登录期零NETWORK_ERROR
+NetZFullChainProbe.gd:104 [string] save_rev | 壳含save_rev
+NetZFullChainProbe.gd:154 [string] e2e_rate | flags/e2e_rate
+NetZFullChainProbe.gd:191 [string] chat_history | chat_history空
+NetZFullChainProbe.gd:192 [string] rank_top | rank_top空
+NetZFullChainProbe.gd:193 [string] mail_list | mail_list空
+NetZFullChainProbe.gd:226 [string] slot_0 | 没有slot_0.json
+NetZFullChainProbe.gd:226 [string] slot_0 | slot_0.json
+NetZFullChainProbe.gd:226 [string] slot_0 | slot_0.json
+NetZFullChainProbe.gd:227 [string] NETZ_FULLCHAIN_PASS | NETZ_FULLCHAIN_PASS=%d FAIL=%d
+NetZTtAutoloadProbe.gd:16 [string] check_session | check_session
+NetZTtAutoloadProbe.gd:16 [string] check_session | tt.check_session 可调
+NetZTtAutoloadProbe.gd:17 [string] create_rewarded_video_ad | create_rewarded_video_ad
+NetZTtAutoloadProbe.gd:17 [string] create_rewarded_video_ad | tt.create_rewarded_video_ad 可调
+NetZTtAutoloadProbe.gd:18 [string] create_banner_ad | create_banner_ad
+NetZTtAutoloadProbe.gd:18 [string] create_banner_ad | tt.create_banner_ad 可调
+NetZTtAutoloadProbe.gd:19 [string] create_interstitial_ad | create_interstitial_ad
+NetZTtAutoloadProbe.gd:19 [string] create_interstitial_ad | tt.create_interstitial_ad 可调
+NetZTtAutoloadProbe.gd:20 [string] on_hide | on_hide
+NetZTtAutoloadProbe.gd:20 [string] on_hide | tt.on_hide 信号存在
+NetZTtAutoloadProbe.gd:22 [string] NETZ_TT_PASS | NETZ_TT_PASS=%d FAIL=%d
+NetReplayProbe.gd:65 [token] to_lower | 		if _name.get_extension().to_lower() != "json":
+NetReplayProbe.gd:148 [token] distance_squared_to | 		var _d := _pos.distance_squared_to(_u.get("pos", Vector2i.ZERO))
+NetReplayProbe.gd:161 [token] distance_squared_to | 	var _bestD := _target.distance_squared_to(_best)
+NetReplayProbe.gd:163 [token] distance_squared_to | 		var _d := _target.distance_squared_to(_cell)
+NetReplayProbe.gd:173 [token] begins_with | 		if _text.begins_with("skill:") or _text.begins_with("move:"):
+NetReplayProbe.gd:173 [token] begins_with | 		if _text.begins_with("skill:") or _text.begins_with("move:"):
+NetReplayProbe.gd:182 [token] to_utf8_buffer | 		_ctx.update(str(_step).to_utf8_buffer())
+NetReplayProbe.gd:183 [token] to_utf8_buffer | 		_ctx.update("\n".to_utf8_buffer())
+NetReplayProbe.gd:184 [token] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetReplayProbe.gd:65 [dot] to_lower | 		if _name.get_extension().to_lower() != "json":
+NetReplayProbe.gd:148 [dot] distance_squared_to | 		var _d := _pos.distance_squared_to(_u.get("pos", Vector2i.ZERO))
+NetReplayProbe.gd:161 [dot] distance_squared_to | 	var _bestD := _target.distance_squared_to(_best)
+NetReplayProbe.gd:163 [dot] distance_squared_to | 		var _d := _target.distance_squared_to(_cell)
+NetReplayProbe.gd:173 [dot] begins_with | 		if _text.begins_with("skill:") or _text.begins_with("move:"):
+NetReplayProbe.gd:173 [dot] begins_with | 		if _text.begins_with("skill:") or _text.begins_with("move:"):
+NetReplayProbe.gd:182 [dot] to_utf8_buffer | 		_ctx.update(str(_step).to_utf8_buffer())
+NetReplayProbe.gd:183 [dot] to_utf8_buffer | 		_ctx.update("\n".to_utf8_buffer())
+NetReplayProbe.gd:184 [dot] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetReplayProbe.gd:43 [string] DIGEST_A | DIGEST_A=
+NetReplayProbe.gd:44 [string] DIGEST_B | DIGEST_B=
+NetReplayProbe.gd:45 [string] REPLAY_FAILED | REPLAY_FAILED=
+NetReplayProbe.gd:45 [string] REPLAY_PASSED |  REPLAY_PASSED=
+NetZoneProbe.gd:40 [token] pop_front | 	return scripted.pop_front()
+NetZoneProbe.gd:40 [dot] pop_front | 	return scripted.pop_front()
+NetZoneProbe.gd:78 [string] zone_id | setup 读取 network.zone_id=main
+NetZoneProbe.gd:89 [string] zone_id | login body zone_id=main
+NetZoneProbe.gd:92 [string] get_save | get_save 成功
+NetZoneProbe.gd:93 [string] get_save | get_save URL 带 zone_id=main
+NetZoneProbe.gd:93 [string] zone_id | get_save URL 带 zone_id=main
+NetZoneProbe.gd:94 [string] get_save | get_save 仍无 body
+NetZoneProbe.gd:97 [string] put_save | put_save 成功
+NetZoneProbe.gd:99 [string] zone_id | put body zone_id=main
+NetZoneProbe.gd:103 [string] set_zone_id | set_zone_id 生效
+NetZoneProbe.gd:109 [string] get_save | 切区后 get_save 成功
+NetZoneProbe.gd:110 [string] zone_id | 切区后 URL zone_id=z2
+NetZoneProbe.gd:112 [string] put_save | 切区后 put_save 成功
+NetZoneProbe.gd:114 [string] zone_id | 切区后 put body zone_id=z2
+NetZoneProbe.gd:122 [string] zone_id | 缺省配置 zone_id=main
+NetZoneProbe.gd:128 [string] zone_id | 缺省 login body zone_id=main
+NetZoneProbe.gd:132 [string] zone_id | 配置 zone_id=z3
+NetZoneProbe.gd:141 [string] PROBE_DONE | PROBE_DONE
+ReviveAdStub.gd:11 [token] pop_front | 	var _response: Dictionary = Responses.pop_front()
+ReviveAdStub.gd:11 [dot] pop_front | 	var _response: Dictionary = Responses.pop_front()
+WeProbe.gd:56 [string] wind_power | res://tests/_wind_power.png
+WeProbe.gd:56 [string] wind_calm | res://tests/_wind_calm.png
+SocketProbe.gd:35 [string] socket_probe | user://saves/socket_probe.json
+SocketProbe.gd:38 [string] SOCKET_FAILED | SOCKET_FAILED=
+SocketProbe.gd:38 [string] SOCKET_SKIPPED |  SOCKET_SKIPPED=
+NetAVersionGateProbe.gd:22 [dup-func] Login | [22, 37]
+NetCAccountProbe.gd:19 [dup-func] Login | [19, 34]

@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "小翠Bt",
+  "name": "小翠",
+  "desc": "一个选择器 + 四条守卫分支（生气>感动>开心>平静）。情绪行为是普通动作节点，参数直接在节点上改（wander/follow）；只有平静分支引用多分支的日常行为树，方便复用。条件只读情绪分，不写状态。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "小翠的情绪总控：每拍从上往下判断，命中第一个就做对应动作。顺序：生气 > 感动 > 开心 > 平静。情绪分由情绪层维护，这里只读；行为是普通动作节点，参数直接在侧栏改。"
+      },
+      "children": [
+        {
+          "id": "evGreet",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件支线（2026-11-16）：被招呼就回一句招呼（不期待回应）。"
+          },
+          "children": [
+            {
+              "id": "evGreetGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "greet",
+                "note": "收到招呼 ID。"
+              }
+            },
+            {
+              "id": "evGreetSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.greet",
+                "stateName": "reply",
+                "note": "按 ID 说招呼，不期待回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evDefault",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件兜底：有事件但不认识这个 ID，说一句默认反应，不刷屏。"
+          },
+          "children": [
+            {
+              "id": "evDefaultGuard",
+              "type": "condition",
+              "props": {
+                "check": "exists",
+                "left": "bb",
+                "key": "event.id",
+                "note": "只要还有没处理的事件就成立（前面支线都没命中时才到这）。"
+              }
+            },
+            {
+              "id": "evDefaultSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.default",
+                "stateName": "reply",
+                "note": "未知事件 ID 的默认回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "brAngry",
+          "type": "sequence",
+          "props": {
+            "note": "生气：怒气过 60 → 愤怒踱步。"
+          },
+          "children": [
+            {
+              "id": "brAngryGuard",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "bb",
+                "key": "emotion.angry",
+                "value": 60,
+                "note": "怒气 > 60"
+              }
+            },
+            {
+              "id": "brAngryBody",
+              "type": "action",
+              "props": {
+                "action": "wander",
+                "radius": 2,
+                "pause": [
+                  0.4,
+                  1
+                ],
+                "speed": 140,
+                "stateName": "angry",
+                "note": "愤怒踱步：在小范围里快步走来走去（半径 2 格，速度 140）"
+              }
+            }
+          ]
+        },
+        {
+          "id": "brMoved",
+          "type": "sequence",
+          "props": {
+            "note": "感动：感动过 50 → 感动跟随。"
+          },
+          "children": [
+            {
+              "id": "brMovedGuard",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "bb",
+                "key": "emotion.moved",
+                "value": 50,
+                "note": "感动 > 50"
+              }
+            },
+            {
+              "id": "brMovedBody",
+              "type": "action",
+              "props": {
+                "action": "follow",
+                "target": "actor",
+                "stop": 2,
+                "repath": 0.5,
+                "speed": 130,
+                "stateName": "moved",
+                "note": "感动跟随：跟着主角保持一点距离（停 2 格，0.5 秒重算一次路径）"
+              }
+            }
+          ]
+        },
+        {
+          "id": "brHappy",
+          "type": "sequence",
+          "props": {
+            "note": "开心：开心过 50 → 开心雀跃。"
+          },
+          "children": [
+            {
+              "id": "brHappyGuard",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "bb",
+                "key": "emotion.happy",
+                "value": 50,
+                "note": "开心 > 50"
+              }
+            },
+            {
+              "id": "brHappyBody",
+              "type": "action",
+              "props": {
+                "action": "wander",
+                "radius": 2,
+                "stateName": "happy",
+                "note": "开心雀跃：在出生点附近快步转悠（半径 2 格）"
+              }
+            }
+          ]
+        },
+        {
+          "id": "brCalm",
+          "type": "sequence",
+          "props": {
+            "note": "兜底：没有情绪过线就是平静，跑日常这棵可复用的行为树。"
+          },
+          "children": [
+            {
+              "id": "brCalmGuard",
+              "type": "condition",
+              "props": {
+                "check": "always",
+                "note": "总是成立（兜底分支）"
+              }
+            },
+            {
+              "id": "brCalmBody",
+              "type": "subtree",
+              "props": {
+                "tree": "城镇日常Bt",
+                "stateName": "calm",
+                "note": "跑「城镇日常Bt」—— 日常：对话中站住、夜里回家、白天在门口小逛（多分支子树，全 NPC 共用）"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {},
+    "layoutManual": false
+  }
+}

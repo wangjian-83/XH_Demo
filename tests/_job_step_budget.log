@@ -1,0 +1,7 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+JOBSTEP 512x512 seed=11 wall=5303ms steps=1186 | lakes 280.5ms · sink 245.4ms · component 197.2ms · zone_map 143.1ms · terrain 79.1ms · roads 60.2ms · sea_sort 54.1ms · player_zone 52.8ms · corridors 43.4ms · mountains 32.4ms · land_set 23.0ms · mountains 20.4ms
+JOBSTEP 512x512 seed=22 wall=5645ms steps=1291 | lakes 280.3ms · sink 245.8ms · component 197.8ms · zone_map 140.4ms · terrain 79.3ms · roads 58.0ms · sea_sort 57.5ms · player_zone 53.2ms · corridors 44.5ms · mountains 32.1ms · land_set 22.6ms · mountains 19.5ms
+JOBSTEP 256x512 seed=11 wall=3108ms steps=1066 | lakes 142.1ms · sink 121.2ms · component 98.8ms · zone_map 63.6ms · terrain 40.5ms · roads 29.7ms · sea_sort 27.9ms · corridors 22.7ms · mountains 16.5ms · player_zone 15.4ms · zone_map 13.9ms · mountains 10.8ms
+JOBSTEP done

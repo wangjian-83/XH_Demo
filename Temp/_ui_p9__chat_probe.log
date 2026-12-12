@@ -1,0 +1,43 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:324)
+       [4] _ready (res://Assets/Scripts/Adventure/world_view.gd:234)
+       [5] _ready (res://tests/_chat_probe.gd:14)
+WORLD SEED 939468552
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,505)
+GROUP_OBJ prop watchtower group=grp_test_npc (128,306)
+GROUP_OBJ prop inn group=grp_test_npc (122,302)
+GROUP_OBJ prop cottage group=grp_test_npc (122,307)
+GROUP_OBJ prop paifang group=grp_test_npc (116,300)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (125,300)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (122,298)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (124,306)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (139,297)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (141,306)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (136,309)
+INTERACT_DATA buildings=2026-11-28T11:29:34 temple_passage=12 temple_blocked=4 temple_art=auto
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'Nil'.
+   at: _run (res://tests/_chat_probe.gd:39)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/_chat_probe.gd:39)
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:116)

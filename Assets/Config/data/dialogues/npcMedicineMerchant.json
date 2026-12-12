@@ -1,0 +1,53 @@
+{
+  "Tag": "npcMedicineMerchant",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "药商·李掌柜",
+      "Text": "客官，看看我的药方图纸？都是名家传下来的方子。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "看看图纸",
+          "NextNodeId": null,
+          "TriggerEventId": "openShop"
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "openShop": {
+      "Id": "openShop",
+      "Type": "panel",
+      "Name": "打开图纸商店",
+      "PanelId": "npc_shop",
+      "PanelArgs": {
+        "shop": "行脚商人的货担"
+      },
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        120
+      ]
+    }
+  }
+}

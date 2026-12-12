@@ -1,0 +1,30 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 有空位时分离队只回角色池，不自动上阵
+  PASS 有空位时分离队标记被收回
+  PASS 回池成员仍保留在 heroes
+  PASS 满 6 时主队编成不变
+  PASS 满 6 时分离队也回角色池
+  PASS 满 6 时溢出成员仍保留在 heroes
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _test_split_defeat (res://tests/_split_pool_probe.gd:108)
+       [2] _run (res://tests/_split_pool_probe.gd:72)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL 分裂队战斗按全灭结算
+  PASS 分裂队战败不改变主队编成
+  FAIL 分裂队战败先收回整支队伍
+  PASS 战败成员回角色池且仍被拥有
+  FAIL 战败成员回池后 HP 置 1
+  FAIL 战败成员回池后 MP 置 1
+  FAIL 置 1 发生在 split_team 已清空之后
+  FAIL 回收后世界只剩主队代表
+[SPLIT_POOL] RESULT pass=9 fail=6
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

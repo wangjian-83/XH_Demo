@@ -1,0 +1,44 @@
+[
+  {
+    "id": "alchemy",
+    "name": "密炼",
+    "table": "alchemy_recipes",
+    "order": 1,
+    "desc": "制造药品与仙丹。"
+  },
+  {
+    "id": "forge",
+    "name": "锻造",
+    "table": "forge_recipes",
+    "order": 2,
+    "desc": "重兵器与护具，主攻击。"
+  },
+  {
+    "id": "tailor",
+    "name": "裁缝",
+    "table": "tailor_recipes",
+    "order": 3,
+    "desc": "衣装与皮具，主敏锐。"
+  },
+  {
+    "id": "talisman",
+    "name": "符箓",
+    "table": "talisman_recipes",
+    "order": 4,
+    "desc": "战斗符与日常符。"
+  },
+  {
+    "id": "synth",
+    "name": "合成",
+    "table": "synth_recipes",
+    "order": 5,
+    "desc": "心法、法宝与本场能力。"
+  },
+  {
+    "id": "enchant",
+    "name": "附魔",
+    "table": "enchant_recipes",
+    "order": 6,
+    "desc": "把附魔写进装备。"
+  }
+]

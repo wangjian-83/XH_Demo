@@ -1,0 +1,183 @@
+[
+  {
+    "id": "graph_1",
+    "name": "荒村外野",
+    "mode": "graph",
+    "bg": "art/bg/map.webp",
+    "desc": "荒村外的薄雾里，潜伏着最低阶的深渊气息。",
+    "level": 1,
+    "layers": 12,
+    "lanes": 5,
+    "branch_lines": 2,
+    "post_battle_heal": 0.2,
+    "min_nodes_per_layer": 5,
+    "monster_roster": [
+      {
+        "id": "team_wolf",
+        "count": 9
+      },
+      {
+        "id": "team_bandit",
+        "count": 8
+      },
+      {
+        "id": "team_archer",
+        "count": 5
+      }
+    ],
+    "boss_pool": [
+      "team_stone"
+    ],
+    "node_weights": {
+      "battle": 35,
+      "elite": 5,
+      "reward": 12,
+      "shop": 8,
+      "rest": 10,
+      "upgrade": 8,
+      "teleport_random": 4,
+      "teleport_choice": 3
+    },
+    "hard_rules": [
+      {
+        "layer": 1,
+        "forbid": [
+          "elite",
+          "boss",
+          "shop"
+        ]
+      },
+      {
+        "layer": 5,
+        "require": [
+          "shop"
+        ]
+      },
+      {
+        "layer": 8,
+        "require": [
+          "rest"
+        ]
+      },
+      {
+        "layer": 12,
+        "require": [
+          "boss"
+        ]
+      }
+    ],
+    "threat": {
+      "safe_band": [
+        0,
+        10
+      ],
+      "middle_band": [
+        10,
+        80
+      ],
+      "death_band": [
+        100,
+        999
+      ]
+    },
+    "teleport": {
+      "allow_backward": true,
+      "can_land_boss": false
+    },
+    "loot": "battle_common"
+  },
+  {
+    "id": "graph_2",
+    "name": "枯骨古道",
+    "mode": "graph",
+    "bg": "art/bg/map.webp",
+    "desc": "古道两侧的枯骨，指向更深的深渊。",
+    "level": 3.0,
+    "layers": 15.0,
+    "lanes": 5.0,
+    "branch_lines": 2.0,
+    "post_battle_heal": 0.2,
+    "min_nodes_per_layer": 5.0,
+    "monster_roster": [
+      {
+        "id": "team_bandit",
+        "count": 12.0
+      },
+      {
+        "id": "team_archer",
+        "count": 10.0
+      },
+      {
+        "id": "team_wolf",
+        "count": 8.0
+      }
+    ],
+    "boss_pool": [
+      "team_warlock",
+      "team_blade"
+    ],
+    "node_weights": {
+      "battle": 34.0,
+      "elite": 7.0,
+      "reward": 12.0,
+      "shop": 8.0,
+      "rest": 9.0,
+      "upgrade": 8.0,
+      "teleport_random": 4.0,
+      "teleport_choice": 3.0
+    },
+    "hard_rules": [
+      {
+        "layer": 1.0,
+        "forbid": [
+          "elite",
+          "boss",
+          "shop"
+        ]
+      },
+      {
+        "layer": 4.0,
+        "require": [
+          "shop"
+        ]
+      },
+      {
+        "layer": 7.0,
+        "require": [
+          "rest"
+        ]
+      },
+      {
+        "layer": 11.0,
+        "require": [
+          "shop"
+        ]
+      },
+      {
+        "layer": 15.0,
+        "require": [
+          "boss"
+        ]
+      }
+    ],
+    "threat": {
+      "safe_band": [
+        0.0,
+        10.0
+      ],
+      "middle_band": [
+        10.0,
+        80.0
+      ],
+      "death_band": [
+        100.0,
+        999.0
+      ]
+    },
+    "teleport": {
+      "allow_backward": true,
+      "can_land_boss": false
+    },
+    "loot": "battle_elite"
+  }
+]

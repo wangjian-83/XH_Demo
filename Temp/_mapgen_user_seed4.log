@@ -1,0 +1,25 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,504)
+GROUP_OBJ prop watchtower group=grp_test_npc (119,299)
+GROUP_OBJ prop inn group=grp_test_npc (119,308)
+GROUP_OBJ prop cottage group=grp_test_npc (121,307)
+GROUP_OBJ prop paifang group=grp_test_npc (124,299)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (120,297)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (116,304)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (123,307)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (133,308)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (145,304)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (137,306)
+SEED 23527410 w=1024 h=1024 towns=[[1000, 827], [570, 332]] clusters=[4, 6] starts=[{ "owner": "blue", "town": "town_0", "hero": { "x": 999, "y": 827 } }]
+  HERO (999, 827) terrain=6 walkable=true water=3 grass=0
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

@@ -1,0 +1,12 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS herbNodes 独立资源表字段齐全
+  PASS woodNodes 独立资源表字段齐全
+  PASS 数据编辑器提供产出列表构建器
+  PASS 采集产出列表编辑器脚本存在
+  PASS 编辑器读取已有产出行
+  PASS 编辑器可添加产出行
+  PASS 编辑器可写数量下限
+RESULT: 7 passed, 0 failed

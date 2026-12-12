@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "tag": "tailor_linen_belt",
+    "name": "亚麻腰带",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_tailor_linen_belt": 1
+    },
+    "materials": {
+      "mat_linen_bolt": 1,
+      "mat_coarse_thread": 1
+    },
+    "blueprint": "bp_tailor_linen_belt",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "tag": "tailor_azure_hood",
+    "name": "碧蓝丝绸兜帽",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_tailor_azure_hood": 1
+    },
+    "materials": {
+      "mat_silk": 2,
+      "mat_fine_thread": 1
+    },
+    "blueprint": "bp_tailor_azure_hood",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "tag": "tailor_silk_headband",
+    "name": "丝绸头带",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_tailor_silk_headband": 1
+    },
+    "materials": {
+      "mat_silk": 3,
+      "mat_fine_thread": 2
+    },
+    "blueprint": "bp_tailor_silk_headband",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "tag": "tailor_crimson_vest",
+    "name": "深红丝绸背心",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_tailor_crimson_vest": 1
+    },
+    "materials": {
+      "mat_silk": 4,
+      "mat_fine_thread": 2
+    },
+    "blueprint": "bp_tailor_crimson_vest",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "tag": "tailor_wool_shoulders",
+    "name": "双线毛料护肩",
+    "door": "tailor",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_tailor_wool_shoulder_l": 1,
+      "test_tailor_wool_shoulder_r": 1
+    },
+    "materials": {
+      "mat_linen_bolt": 3,
+      "mat_fine_thread": 2
+    },
+    "blueprint": "bp_tailor_wool_shoulders",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  }
+]

@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "daily",
+  "id": "enemy_hero_bt",
+  "name": "敌方英雄",
+  "desc": "精英怪/敌方英雄：复用 monster_combat_bt 的三圈战斗段，日常线为待机→巡逻→工作循环。与野怪同执行器、同活跃窗。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "共用战斗子树先判；不在战斗状态就走待机/巡逻/工作三条日常线。"
+      },
+      "children": [
+        {
+          "id": "combat",
+          "type": "subtree",
+          "props": {
+            "tree": "monster_combat_bt",
+            "note": "共用战斗子树：仇恨/关注/警戒/追踪/交战/回家"
+          }
+        },
+        {
+          "id": "line_guard",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：待机 —— 站满 2 秒出去巡逻"
+          },
+          "children": [
+            {
+              "id": "line_guard_from",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "guard"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  }
+                ],
+                "note": "当前状态 = 待机（空 = 刚进图）"
+              }
+            },
+            {
+              "id": "line_guard_body",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "tr_guard_patrol",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：待机满 2 秒 → 巡逻。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_gp_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "state_time",
+                        "value": 2,
+                        "note": "待机已满 2 秒"
+                      }
+                    },
+                    {
+                      "id": "tr_gp_act",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 4,
+                        "pause": [
+                          1.2,
+                          3.2
+                        ],
+                        "speed": 90,
+                        "stateName": "patrol",
+                        "note": "切到巡逻"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_guard",
+                  "type": "action",
+                  "props": {
+                    "action": "wait",
+                    "stateName": "guard",
+                    "note": "阶段体：待机"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "line_patrol",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：巡逻 —— 走 6 秒去干活"
+          },
+          "children": [
+            {
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "patrol",
+                "note": "当前状态 = 巡逻"
+              }
+            },
+            {
+              "id": "line_patrol_body",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "tr_patrol_work",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：巡逻满 6 秒 → 工作。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_pw_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "state_time",
+                        "value": 6,
+                        "note": "巡逻已满 6 秒"
+                      }
+                    },
+                    {
+                      "id": "tr_pw_act",
+                      "type": "action",
+                      "props": {
+                        "action": "work",
+                        "duration": 5,
+                        "stateName": "work",
+                        "note": "切到工作"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_patrol",
+                  "type": "action",
+                  "props": {
+                    "action": "wander",
+                    "radius": 4,
+                    "pause": [
+                      1.2,
+                      3.2
+                    ],
+                    "speed": 90,
+                    "stateName": "patrol",
+                    "note": "在出生格附近巡逻"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "line_work",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：工作 —— 干 5 秒回待机"
+          },
+          "children": [
+            {
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "work",
+                "note": "当前状态 = 工作"
+              }
+            },
+            {
+              "id": "line_work_body",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "tr_work_guard",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：工作满 5 秒 → 待机。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_wg_time",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "state_time",
+                        "value": 5,
+                        "note": "工作已满 5 秒"
+                      }
+                    },
+                    {
+                      "id": "tr_wg_act",
+                      "type": "action",
+                      "props": {
+                        "action": "wait",
+                        "stateName": "guard",
+                        "note": "切到待机"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_work",
+                  "type": "action",
+                  "props": {
+                    "action": "work",
+                    "duration": 5,
+                    "stateName": "work",
+                    "note": "干活（逻辑占位）"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}

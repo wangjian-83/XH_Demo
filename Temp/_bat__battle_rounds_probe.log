@@ -1,0 +1,46 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Invalid call. Nonexistent function 'bind_source' in base 'RefCounted (MediumGround.gd)'.
+   at: GridBattle.MediumFor (res://Assets/Scripts/Battle/core/GridBattle.gd:1825)
+   GDScript backtrace (most recent call first):
+       [0] MediumFor (res://Assets/Scripts/Battle/core/GridBattle.gd:1825)
+       [1] CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1841)
+       [2] ReachableCells (res://Assets/Scripts/Battle/core/GridBattle.gd:400)
+       [3] _step_toward (res://tests/_battle_rounds_probe.gd:111)
+       [4] _run (res://tests/_battle_rounds_probe.gd:25)
+SCRIPT ERROR: Invalid call. Nonexistent function 'ready' in base 'RefCounted (MediumGround.gd)'.
+   at: GridBattle.CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+   GDScript backtrace (most recent call first):
+       [0] CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+       [1] ReachableCells (res://Assets/Scripts/Battle/core/GridBattle.gd:400)
+       [2] ResolveMoveAnchor (res://Assets/Scripts/Battle/core/GridBattle.gd:442)
+       [3] MoveCurrent (res://Assets/Scripts/Battle/core/GridBattle.gd:810)
+       [4] _run (res://tests/_battle_rounds_probe.gd:25)
+SCRIPT ERROR: Invalid call. Nonexistent function 'ready' in base 'RefCounted (MediumGround.gd)'.
+   at: GridBattle.CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+   GDScript backtrace (most recent call first):
+       [0] CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+       [1] ReachableCells (res://Assets/Scripts/Battle/core/GridBattle.gd:400)
+       [2] _step_toward (res://tests/_battle_rounds_probe.gd:111)
+       [3] _run (res://tests/_battle_rounds_probe.gd:27)
+SCRIPT ERROR: Invalid call. Nonexistent function 'ready' in base 'RefCounted (MediumGround.gd)'.
+   at: GridBattle.CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+   GDScript backtrace (most recent call first):
+       [0] CanUnitMove (res://Assets/Scripts/Battle/core/GridBattle.gd:1842)
+       [1] ReachableCells (res://Assets/Scripts/Battle/core/GridBattle.gd:400)
+       [2] ResolveMoveAnchor (res://Assets/Scripts/Battle/core/GridBattle.gd:442)
+       [3] MoveCurrent (res://Assets/Scripts/Battle/core/GridBattle.gd:810)
+       [4] _run (res://tests/_battle_rounds_probe.gd:27)
+  FAIL 走位回合（没掉血）不判死局
+  PASS 推进到第 2 回合（round=2）
+  PASS 真死局仍能判 stalemate 收场
+  PASS set_max_rounds(1) → 超时收场
+  PASS 超时结算回合数 = 1（不是 2）
+  PASS 规则表 max_rounds=1 → 超时收场
+  PASS 对轰分出胜负（winner=blue / reason=redDead）
+  PASS 不限回合 → 不以超时收场
+  PASS 不限回合 → 不以死局收场
+  PASS 对轰至少 2 回合（rounds=2）
+RESULT: 9 passed, 1 failed

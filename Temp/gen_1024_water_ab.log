@@ -1,0 +1,36 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+RUN 1024 seed=11 water=0.270  WALL=51158 ms  steps=7633
+   sea_rows        15020 ms   29.4%  steps=1024  max=25.8
+   player_zone      5523 ms   10.8%  steps=80    max=96.3
+   zone_map         5406 ms   10.6%  steps=259   max=59.3
+   lakes            3961 ms    7.7%  steps=2650  max=103.1
+   mountains        3765 ms    7.4%  steps=425   max=246.3
+   counts           3759 ms    7.3%  steps=1     max=3759.2
+   pockets          3571 ms    7.0%  steps=495   max=24.2
+   connect          2948 ms    5.8%  steps=335   max=84.5
+   sink             2461 ms    4.8%  steps=520   max=22.1
+   component        2232 ms    4.4%  steps=213   max=86.0
+   seeds            2191 ms    4.3%  steps=101   max=101.7
+   mines            1099 ms    2.1%  steps=63    max=84.5
+   roads             460 ms    0.9%  steps=102   max=39.2
+   corridors         315 ms    0.6%  steps=71    max=15.4
+RUN 1024 seed=11 water=0.002  WALL=53187 ms  steps=5813
+   sea_rows        16900 ms   31.8%  steps=1024  max=24.3
+   zone_map        10045 ms   18.9%  steps=362   max=85.2
+   counts           4923 ms    9.3%  steps=1     max=4923.1
+   pockets          4366 ms    8.2%  steps=557   max=21.8
+   mountains        3715 ms    7.0%  steps=425   max=251.3
+   seeds            2437 ms    4.6%  steps=119   max=194.2
+   lakes            2404 ms    4.5%  steps=540   max=20.7
+   sink             2375 ms    4.5%  steps=520   max=19.7
+   connect          2040 ms    3.8%  steps=245   max=20.9
+   component        1997 ms    3.8%  steps=245   max=26.6
+   mines            1843 ms    3.5%  steps=92    max=107.6
+   player_zone       724 ms    1.4%  steps=109   max=9.0
+   terrain           585 ms    1.1%  steps=1114  max=1.7
+   roads             473 ms    0.9%  steps=133   max=42.7
+PROBE DONE
+EXIT=0

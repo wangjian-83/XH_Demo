@@ -1,0 +1,1416 @@
+{
+	"build": [
+		{
+			"build_total_ms": 790.612,
+			"grid_cells_ms": 26.693,
+			"grid_deep_water_ms": 57.046,
+			"grid_gates_ms": 0.258,
+			"grid_objects_ms": 2.133,
+			"grid_total_ms": 87.229,
+			"grid_update_ms": 1.099,
+			"ground_pixels_ms": 4.894,
+			"ground_texture_ms": 0.01,
+			"ground_total_ms": 4.921,
+			"h": 256,
+			"label": "256 w=256 h=256 seed=11",
+			"layers_fog_configure_ms": 0.061,
+			"layers_range_image_ms": 0.054,
+			"layers_total_ms": 0.115,
+			"minimap_total_ms": 14.842,
+			"objects": 1284,
+			"specs_cells": 7106,
+			"specs_count": 7149,
+			"specs_footprints": 1004,
+			"specs_objects_ms": 172.138,
+			"specs_total_ms": 683.505,
+			"specs_tree_row_max_ms": 437.808,
+			"specs_tree_rows_ms": 511.367,
+			"specs_trees": 5865,
+			"w": 256
+		},
+		{
+			"build_total_ms": 263.446,
+			"grid_cells_ms": 27.075,
+			"grid_deep_water_ms": 56.775,
+			"grid_gates_ms": 0.258,
+			"grid_objects_ms": 1.759,
+			"grid_total_ms": 87.56,
+			"grid_update_ms": 1.693,
+			"ground_pixels_ms": 4.456,
+			"ground_texture_ms": 0.01,
+			"ground_total_ms": 4.478,
+			"h": 256,
+			"label": "256 w=256 h=256 seed=22",
+			"layers_fog_configure_ms": 0.06,
+			"layers_range_image_ms": 0.061,
+			"layers_total_ms": 0.121,
+			"minimap_total_ms": 14.695,
+			"objects": 1187,
+			"specs_cells": 7110,
+			"specs_count": 7155,
+			"specs_footprints": 907,
+			"specs_objects_ms": 82.89,
+			"specs_total_ms": 156.592,
+			"specs_tree_row_max_ms": 0.606,
+			"specs_tree_rows_ms": 73.702,
+			"specs_trees": 5968,
+			"w": 256
+		},
+		{
+			"build_total_ms": 807.692,
+			"grid_cells_ms": 108.594,
+			"grid_deep_water_ms": 234.045,
+			"grid_gates_ms": 0.323,
+			"grid_objects_ms": 2.443,
+			"grid_total_ms": 351.749,
+			"grid_update_ms": 6.344,
+			"ground_pixels_ms": 15.247,
+			"ground_texture_ms": 0.012,
+			"ground_total_ms": 15.275,
+			"h": 512,
+			"label": "512 w=512 h=512 seed=11",
+			"layers_fog_configure_ms": 0.221,
+			"layers_range_image_ms": 0.203,
+			"layers_total_ms": 0.424,
+			"minimap_total_ms": 54.881,
+			"objects": 1578,
+			"specs_cells": 25749,
+			"specs_count": 25791,
+			"specs_footprints": 1251,
+			"specs_objects_ms": 88.39,
+			"specs_total_ms": 385.363,
+			"specs_tree_row_max_ms": 1.03,
+			"specs_tree_rows_ms": 296.973,
+			"specs_trees": 24213,
+			"w": 512
+		},
+		{
+			"build_total_ms": 812.168,
+			"grid_cells_ms": 108.594,
+			"grid_deep_water_ms": 230.545,
+			"grid_gates_ms": 0.647,
+			"grid_objects_ms": 3.154,
+			"grid_total_ms": 350.011,
+			"grid_update_ms": 7.071,
+			"ground_pixels_ms": 15.216,
+			"ground_texture_ms": 0.013,
+			"ground_total_ms": 15.246,
+			"h": 512,
+			"label": "512 w=512 h=512 seed=22",
+			"layers_fog_configure_ms": 0.212,
+			"layers_range_image_ms": 0.214,
+			"layers_total_ms": 0.426,
+			"minimap_total_ms": 56.792,
+			"objects": 1794,
+			"specs_cells": 25833,
+			"specs_count": 25878,
+			"specs_footprints": 1462,
+			"specs_objects_ms": 90.743,
+			"specs_total_ms": 389.693,
+			"specs_tree_row_max_ms": 0.928,
+			"specs_tree_rows_ms": 298.95,
+			"specs_trees": 24084,
+			"w": 512
+		},
+		{
+			"build_total_ms": 442.481,
+			"grid_cells_ms": 52.911,
+			"grid_deep_water_ms": 114.088,
+			"grid_gates_ms": 0.28,
+			"grid_objects_ms": 2.062,
+			"grid_total_ms": 172.766,
+			"grid_update_ms": 3.425,
+			"ground_pixels_ms": 7.723,
+			"ground_texture_ms": 0.01,
+			"ground_total_ms": 7.749,
+			"h": 512,
+			"label": "runtime-template w=256 h=512 seed=11",
+			"layers_fog_configure_ms": 0.124,
+			"layers_range_image_ms": 0.034,
+			"layers_total_ms": 0.158,
+			"minimap_total_ms": 28.237,
+			"objects": 1334,
+			"specs_cells": 13522,
+			"specs_count": 13566,
+			"specs_footprints": 1062,
+			"specs_objects_ms": 85.571,
+			"specs_total_ms": 233.571,
+			"specs_tree_row_max_ms": 0.505,
+			"specs_tree_rows_ms": 148.0,
+			"specs_trees": 12232,
+			"w": 256
+		}
+	],
+	"job": [
+		{
+			"by_type": {
+				"chest": 4,
+				"mine": 2,
+				"monster": 16,
+				"mountain": 755,
+				"prop": 303,
+				"resource": 16,
+				"rock": 186,
+				"town": 2
+			},
+			"h": 256,
+			"label": "256",
+			"objects": 1284,
+			"rows": [
+				{
+					"avg_ms": 96.2985,
+					"max_ms": 108.918,
+					"pct": 40.6921393406032,
+					"phase": "connect",
+					"steps": 14,
+					"total_ms": 1348.179
+				},
+				{
+					"avg_ms": 2.18030078125,
+					"max_ms": 2.645,
+					"pct": 16.8468745010366,
+					"phase": "sea_rows",
+					"steps": 256,
+					"total_ms": 558.157
+				},
+				{
+					"avg_ms": 425.071,
+					"max_ms": 425.071,
+					"pct": 12.8299345722264,
+					"phase": "counts",
+					"steps": 1,
+					"total_ms": 425.071
+				},
+				{
+					"avg_ms": 174.511,
+					"max_ms": 174.511,
+					"pct": 5.26727231952731,
+					"phase": "seeds",
+					"steps": 1,
+					"total_ms": 174.511
+				},
+				{
+					"avg_ms": 143.162,
+					"max_ms": 143.162,
+					"pct": 4.32106422980883,
+					"phase": "zone_map",
+					"steps": 1,
+					"total_ms": 143.162
+				},
+				{
+					"avg_ms": 123.837,
+					"max_ms": 123.837,
+					"pct": 3.73777700106757,
+					"phase": "mountains",
+					"steps": 1,
+					"total_ms": 123.837
+				},
+				{
+					"avg_ms": 123.388,
+					"max_ms": 123.388,
+					"pct": 3.72422481655503,
+					"phase": "lakes",
+					"steps": 1,
+					"total_ms": 123.388
+				},
+				{
+					"avg_ms": 115.066,
+					"max_ms": 115.066,
+					"pct": 3.4730415659685,
+					"phase": "pockets",
+					"steps": 1,
+					"total_ms": 115.066
+				},
+				{
+					"avg_ms": 80.061,
+					"max_ms": 80.061,
+					"pct": 2.41648428565349,
+					"phase": "sink",
+					"steps": 1,
+					"total_ms": 80.061
+				},
+				{
+					"avg_ms": 50.958,
+					"max_ms": 50.958,
+					"pct": 1.53806730153671,
+					"phase": "component",
+					"steps": 1,
+					"total_ms": 50.958
+				},
+				{
+					"avg_ms": 6.3254,
+					"max_ms": 14.506,
+					"pct": 0.954598974561433,
+					"phase": "kinds",
+					"steps": 5,
+					"total_ms": 31.627
+				},
+				{
+					"avg_ms": 20.334,
+					"max_ms": 20.334,
+					"pct": 0.613741915095715,
+					"phase": "terrain",
+					"steps": 1,
+					"total_ms": 20.334
+				},
+				{
+					"avg_ms": 6.09166666666667,
+					"max_ms": 15.029,
+					"pct": 0.551595037787656,
+					"phase": "mines",
+					"steps": 3,
+					"total_ms": 18.275
+				},
+				{
+					"avg_ms": 17.879,
+					"max_ms": 17.879,
+					"pct": 0.539642554342298,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 17.879
+				},
+				{
+					"avg_ms": 15.171,
+					"max_ms": 15.171,
+					"pct": 0.457906884721014,
+					"phase": "roads",
+					"steps": 1,
+					"total_ms": 15.171
+				},
+				{
+					"avg_ms": 14.229,
+					"max_ms": 14.229,
+					"pct": 0.429474461979784,
+					"phase": "props",
+					"steps": 1,
+					"total_ms": 14.229
+				},
+				{
+					"avg_ms": 6.084,
+					"max_ms": 12.163,
+					"pct": 0.367267218593718,
+					"phase": "player_towns",
+					"steps": 2,
+					"total_ms": 12.168
+				},
+				{
+					"avg_ms": 11.666,
+					"max_ms": 11.666,
+					"pct": 0.352115333013997,
+					"phase": "corridors",
+					"steps": 1,
+					"total_ms": 11.666
+				},
+				{
+					"avg_ms": 8.967,
+					"max_ms": 8.967,
+					"pct": 0.270651310743743,
+					"phase": "neutral_town",
+					"steps": 1,
+					"total_ms": 8.967
+				},
+				{
+					"avg_ms": 8.211,
+					"max_ms": 8.211,
+					"pct": 0.247832933257151,
+					"phase": "player_zone",
+					"steps": 1,
+					"total_ms": 8.211
+				},
+				{
+					"avg_ms": 3.309,
+					"max_ms": 3.309,
+					"pct": 0.0998756760623449,
+					"phase": "town_paths",
+					"steps": 1,
+					"total_ms": 3.309
+				},
+				{
+					"avg_ms": 3.16,
+					"max_ms": 3.16,
+					"pct": 0.095378403250834,
+					"phase": "land_set",
+					"steps": 1,
+					"total_ms": 3.16
+				},
+				{
+					"avg_ms": 2.447,
+					"max_ms": 2.447,
+					"pct": 0.0738578964413895,
+					"phase": "sea_sort",
+					"steps": 1,
+					"total_ms": 2.447
+				},
+				{
+					"avg_ms": 1.491,
+					"max_ms": 1.491,
+					"pct": 0.0450029111541119,
+					"phase": "sea_apply",
+					"steps": 1,
+					"total_ms": 1.491
+				},
+				{
+					"avg_ms": 0.474,
+					"max_ms": 0.474,
+					"pct": 0.0143067604876251,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.474
+				},
+				{
+					"avg_ms": 0.125,
+					"max_ms": 0.125,
+					"pct": 0.00377287987542856,
+					"phase": "sea_setup",
+					"steps": 1,
+					"total_ms": 0.125
+				},
+				{
+					"avg_ms": 0.007,
+					"max_ms": 0.007,
+					"pct": 0.000211281273023999,
+					"phase": "fallback_towns",
+					"steps": 1,
+					"total_ms": 0.007
+				},
+				{
+					"avg_ms": 0.006,
+					"max_ms": 0.006,
+					"pct": 0.000181098234020571,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.006
+				},
+				{
+					"avg_ms": 0.006,
+					"max_ms": 0.006,
+					"pct": 0.000181098234020571,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.006
+				}
+			],
+			"seed": 11,
+			"steps": 304,
+			"w": 256,
+			"wall_ms": 3313.119,
+			"zones": 2
+		},
+		{
+			"by_type": {
+				"chest": 4,
+				"mine": 2,
+				"monster": 16,
+				"mountain": 645,
+				"prop": 301,
+				"resource": 16,
+				"rock": 201,
+				"town": 2
+			},
+			"h": 256,
+			"label": "256",
+			"objects": 1187,
+			"rows": [
+				{
+					"avg_ms": 90.9608,
+					"max_ms": 103.218,
+					"pct": 34.2127801062106,
+					"phase": "connect",
+					"steps": 10,
+					"total_ms": 909.608
+				},
+				{
+					"avg_ms": 2.00858203125,
+					"max_ms": 2.499,
+					"pct": 19.3403190080487,
+					"phase": "sea_rows",
+					"steps": 256,
+					"total_ms": 514.197
+				},
+				{
+					"avg_ms": 262.915,
+					"max_ms": 262.915,
+					"pct": 9.88893356437539,
+					"phase": "counts",
+					"steps": 1,
+					"total_ms": 262.915
+				},
+				{
+					"avg_ms": 182.091,
+					"max_ms": 182.091,
+					"pct": 6.84892760652941,
+					"phase": "seeds",
+					"steps": 1,
+					"total_ms": 182.091
+				},
+				{
+					"avg_ms": 147.21,
+					"max_ms": 147.21,
+					"pct": 5.53696027237587,
+					"phase": "zone_map",
+					"steps": 1,
+					"total_ms": 147.21
+				},
+				{
+					"avg_ms": 122.963,
+					"max_ms": 122.963,
+					"pct": 4.62496600755488,
+					"phase": "mountains",
+					"steps": 1,
+					"total_ms": 122.963
+				},
+				{
+					"avg_ms": 122.684,
+					"max_ms": 122.684,
+					"pct": 4.61447207428952,
+					"phase": "lakes",
+					"steps": 1,
+					"total_ms": 122.684
+				},
+				{
+					"avg_ms": 112.439,
+					"max_ms": 112.439,
+					"pct": 4.22913033126602,
+					"phase": "pockets",
+					"steps": 1,
+					"total_ms": 112.439
+				},
+				{
+					"avg_ms": 79.927,
+					"max_ms": 79.927,
+					"pct": 3.00626739820791,
+					"phase": "sink",
+					"steps": 1,
+					"total_ms": 79.927
+				},
+				{
+					"avg_ms": 50.978,
+					"max_ms": 50.978,
+					"pct": 1.91741838710126,
+					"phase": "component",
+					"steps": 1,
+					"total_ms": 50.978
+				},
+				{
+					"avg_ms": 6.5618,
+					"max_ms": 13.703,
+					"pct": 1.23403389427607,
+					"phase": "kinds",
+					"steps": 5,
+					"total_ms": 32.809
+				},
+				{
+					"avg_ms": 19.36,
+					"max_ms": 19.36,
+					"pct": 0.72818117568913,
+					"phase": "terrain",
+					"steps": 1,
+					"total_ms": 19.36
+				},
+				{
+					"avg_ms": 17.159,
+					"max_ms": 17.159,
+					"pct": 0.645395702151332,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 17.159
+				},
+				{
+					"avg_ms": 5.24233333333333,
+					"max_ms": 12.573,
+					"pct": 0.591534367255317,
+					"phase": "mines",
+					"steps": 3,
+					"total_ms": 15.727
+				},
+				{
+					"avg_ms": 13.472,
+					"max_ms": 13.472,
+					"pct": 0.506717809859708,
+					"phase": "props",
+					"steps": 1,
+					"total_ms": 13.472
+				},
+				{
+					"avg_ms": 13.224,
+					"max_ms": 13.224,
+					"pct": 0.497389869179393,
+					"phase": "roads",
+					"steps": 1,
+					"total_ms": 13.224
+				},
+				{
+					"avg_ms": 10.662,
+					"max_ms": 10.662,
+					"pct": 0.401026223925491,
+					"phase": "corridors",
+					"steps": 1,
+					"total_ms": 10.662
+				},
+				{
+					"avg_ms": 8.092,
+					"max_ms": 8.092,
+					"pct": 0.30436167735932,
+					"phase": "player_zone",
+					"steps": 1,
+					"total_ms": 8.092
+				},
+				{
+					"avg_ms": 2.939,
+					"max_ms": 5.873,
+					"pct": 0.221087239189086,
+					"phase": "player_towns",
+					"steps": 2,
+					"total_ms": 5.878
+				},
+				{
+					"avg_ms": 5.36,
+					"max_ms": 5.36,
+					"pct": 0.201603879219718,
+					"phase": "neutral_town",
+					"steps": 1,
+					"total_ms": 5.36
+				},
+				{
+					"avg_ms": 3.115,
+					"max_ms": 3.115,
+					"pct": 0.117163448464444,
+					"phase": "town_paths",
+					"steps": 1,
+					"total_ms": 3.115
+				},
+				{
+					"avg_ms": 2.972,
+					"max_ms": 2.972,
+					"pct": 0.111784837507649,
+					"phase": "land_set",
+					"steps": 1,
+					"total_ms": 2.972
+				},
+				{
+					"avg_ms": 2.698,
+					"max_ms": 2.698,
+					"pct": 0.101478967562462,
+					"phase": "sea_sort",
+					"steps": 1,
+					"total_ms": 2.698
+				},
+				{
+					"avg_ms": 1.499,
+					"max_ms": 1.499,
+					"pct": 0.0563813833862606,
+					"phase": "sea_apply",
+					"steps": 1,
+					"total_ms": 1.499
+				},
+				{
+					"avg_ms": 0.435,
+					"max_ms": 0.435,
+					"pct": 0.0163615088545853,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.435
+				},
+				{
+					"avg_ms": 0.115,
+					"max_ms": 0.115,
+					"pct": 0.00432545636385588,
+					"phase": "sea_setup",
+					"steps": 1,
+					"total_ms": 0.115
+				},
+				{
+					"avg_ms": 0.008,
+					"max_ms": 0.008,
+					"pct": 0.000300901312268235,
+					"phase": "fallback_towns",
+					"steps": 1,
+					"total_ms": 0.008
+				},
+				{
+					"avg_ms": 0.005,
+					"max_ms": 0.005,
+					"pct": 0.000188063320167647,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.005
+				},
+				{
+					"avg_ms": 0.005,
+					"max_ms": 0.005,
+					"pct": 0.000188063320167647,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.005
+				}
+			],
+			"seed": 22,
+			"steps": 300,
+			"w": 256,
+			"wall_ms": 2658.679,
+			"zones": 2
+		},
+		{
+			"by_type": {
+				"chest": 12,
+				"mine": 5,
+				"monster": 40,
+				"mountain": 994,
+				"prop": 299,
+				"resource": 32,
+				"rock": 194,
+				"town": 2
+			},
+			"h": 512,
+			"label": "512",
+			"objects": 1578,
+			"rows": [
+				{
+					"avg_ms": 3.87473861123397,
+					"max_ms": 11.667,
+					"pct": 63.1695681448513,
+					"phase": "connect",
+					"steps": 2261,
+					"total_ms": 8760.784
+				},
+				{
+					"avg_ms": 3.752890625,
+					"max_ms": 4.475,
+					"pct": 13.8548173084702,
+					"phase": "sea_rows",
+					"steps": 512,
+					"total_ms": 1921.48
+				},
+				{
+					"avg_ms": 699.415,
+					"max_ms": 699.415,
+					"pct": 5.04312667725071,
+					"phase": "counts",
+					"steps": 1,
+					"total_ms": 699.415
+				},
+				{
+					"avg_ms": 0.474399132321041,
+					"max_ms": 61.365,
+					"pct": 3.15384061840646,
+					"phase": "lakes",
+					"steps": 922,
+					"total_ms": 437.396
+				},
+				{
+					"avg_ms": 2.93835251798561,
+					"max_ms": 31.493,
+					"pct": 2.94498870043706,
+					"phase": "mountains",
+					"steps": 139,
+					"total_ms": 408.431
+				},
+				{
+					"avg_ms": 2.72096503496503,
+					"max_ms": 7.908,
+					"pct": 2.80558824712781,
+					"phase": "pockets",
+					"steps": 143,
+					"total_ms": 389.098
+				},
+				{
+					"avg_ms": 1.99312213740458,
+					"max_ms": 7.446,
+					"pct": 1.88265240565828,
+					"phase": "sink",
+					"steps": 131,
+					"total_ms": 261.099
+				},
+				{
+					"avg_ms": 8.26648387096774,
+					"max_ms": 27.365,
+					"pct": 1.84776804249114,
+					"phase": "seeds",
+					"steps": 31,
+					"total_ms": 256.261
+				},
+				{
+					"avg_ms": 3.28983333333333,
+					"max_ms": 7.954,
+					"pct": 1.28095121971972,
+					"phase": "component",
+					"steps": 54,
+					"total_ms": 177.651
+				},
+				{
+					"avg_ms": 2.57848214285714,
+					"max_ms": 17.446,
+					"pct": 1.04115907803181,
+					"phase": "zone_map",
+					"steps": 56,
+					"total_ms": 144.395
+				},
+				{
+					"avg_ms": 0.216526946107784,
+					"max_ms": 0.571,
+					"pct": 0.521462824358601,
+					"phase": "terrain",
+					"steps": 334,
+					"total_ms": 72.32
+				},
+				{
+					"avg_ms": 4.11566666666667,
+					"max_ms": 10.715,
+					"pct": 0.44513976025689,
+					"phase": "player_zone",
+					"steps": 15,
+					"total_ms": 61.735
+				},
+				{
+					"avg_ms": 2.20977777777778,
+					"max_ms": 6.452,
+					"pct": 0.430206830095846,
+					"phase": "roads",
+					"steps": 27,
+					"total_ms": 59.664
+				},
+				{
+					"avg_ms": 46.433,
+					"max_ms": 46.433,
+					"pct": 0.334804802591855,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 46.433
+				},
+				{
+					"avg_ms": 6.17983333333333,
+					"max_ms": 20.339,
+					"pct": 0.267357854872685,
+					"phase": "mines",
+					"steps": 6,
+					"total_ms": 37.079
+				},
+				{
+					"avg_ms": 0.97227027027027,
+					"max_ms": 1.481,
+					"pct": 0.259390260556918,
+					"phase": "corridors",
+					"steps": 37,
+					"total_ms": 35.974
+				},
+				{
+					"avg_ms": 1.78790909090909,
+					"max_ms": 3.963,
+					"pct": 0.141808757835462,
+					"phase": "land_set",
+					"steps": 11,
+					"total_ms": 19.667
+				},
+				{
+					"avg_ms": 14.159,
+					"max_ms": 14.159,
+					"pct": 0.102093364630717,
+					"phase": "props",
+					"steps": 1,
+					"total_ms": 14.159
+				},
+				{
+					"avg_ms": 12.234,
+					"max_ms": 12.234,
+					"pct": 0.0882131663883176,
+					"phase": "town_paths",
+					"steps": 1,
+					"total_ms": 12.234
+				},
+				{
+					"avg_ms": 5.8055,
+					"max_ms": 11.607,
+					"pct": 0.0837210295025957,
+					"phase": "player_towns",
+					"steps": 2,
+					"total_ms": 11.611
+				},
+				{
+					"avg_ms": 10.187,
+					"max_ms": 10.187,
+					"pct": 0.073453288049517,
+					"phase": "sea_sort",
+					"steps": 1,
+					"total_ms": 10.187
+				},
+				{
+					"avg_ms": 0.740181818181818,
+					"max_ms": 2.029,
+					"pct": 0.0587078306959034,
+					"phase": "kinds",
+					"steps": 11,
+					"total_ms": 8.142
+				},
+				{
+					"avg_ms": 5.855,
+					"max_ms": 5.855,
+					"pct": 0.0422174341346738,
+					"phase": "sea_apply",
+					"steps": 1,
+					"total_ms": 5.855
+				},
+				{
+					"avg_ms": 2.463,
+					"max_ms": 2.463,
+					"pct": 0.0177594432576775,
+					"phase": "neutral_town",
+					"steps": 1,
+					"total_ms": 2.463
+				},
+				{
+					"avg_ms": 0.37,
+					"max_ms": 0.37,
+					"pct": 0.00266788225957802,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.37
+				},
+				{
+					"avg_ms": 0.341,
+					"max_ms": 0.341,
+					"pct": 0.00245877797436785,
+					"phase": "sea_setup",
+					"steps": 1,
+					"total_ms": 0.341
+				},
+				{
+					"avg_ms": 0.008,
+					"max_ms": 0.008,
+					"pct": 0.0000576839407476329,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.008
+				},
+				{
+					"avg_ms": 0.006,
+					"max_ms": 0.006,
+					"pct": 0.0000432629555607247,
+					"phase": "fallback_towns",
+					"steps": 1,
+					"total_ms": 0.006
+				},
+				{
+					"avg_ms": 0.004,
+					"max_ms": 0.004,
+					"pct": 0.0000288419703738165,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.004
+				}
+			],
+			"seed": 11,
+			"steps": 4704,
+			"w": 512,
+			"wall_ms": 13868.678,
+			"zones": 5
+		},
+		{
+			"by_type": {
+				"chest": 12,
+				"mine": 5,
+				"monster": 40,
+				"mountain": 1209,
+				"prop": 302,
+				"resource": 36,
+				"rock": 188,
+				"town": 2
+			},
+			"h": 512,
+			"label": "512",
+			"objects": 1794,
+			"rows": [
+				{
+					"avg_ms": 3.82802969348659,
+					"max_ms": 11.051,
+					"pct": 60.1384936194898,
+					"phase": "connect",
+					"steps": 2088,
+					"total_ms": 7992.926
+				},
+				{
+					"avg_ms": 3.7499765625,
+					"max_ms": 4.249,
+					"pct": 14.4459220675253,
+					"phase": "sea_rows",
+					"steps": 512,
+					"total_ms": 1919.988
+				},
+				{
+					"avg_ms": 905.717,
+					"max_ms": 905.717,
+					"pct": 6.81458279803459,
+					"phase": "counts",
+					"steps": 1,
+					"total_ms": 905.717
+				},
+				{
+					"avg_ms": 0.465571125265393,
+					"max_ms": 60.487,
+					"pct": 3.29977018049615,
+					"phase": "lakes",
+					"steps": 942,
+					"total_ms": 438.568
+				},
+				{
+					"avg_ms": 2.89287234042553,
+					"max_ms": 31.58,
+					"pct": 3.06898760915862,
+					"phase": "mountains",
+					"steps": 141,
+					"total_ms": 407.895
+				},
+				{
+					"avg_ms": 2.7197972027972,
+					"max_ms": 8.47,
+					"pct": 2.92630314129291,
+					"phase": "pockets",
+					"steps": 143,
+					"total_ms": 388.931
+				},
+				{
+					"avg_ms": 1.96957251908397,
+					"max_ms": 7.415,
+					"pct": 1.94128824572366,
+					"phase": "sink",
+					"steps": 131,
+					"total_ms": 258.014
+				},
+				{
+					"avg_ms": 8.18616129032258,
+					"max_ms": 26.46,
+					"pct": 1.90936406321184,
+					"phase": "seeds",
+					"steps": 31,
+					"total_ms": 253.771
+				},
+				{
+					"avg_ms": 3.2827037037037,
+					"max_ms": 8.162,
+					"pct": 1.33374313861438,
+					"phase": "component",
+					"steps": 54,
+					"total_ms": 177.266
+				},
+				{
+					"avg_ms": 2.55641818181818,
+					"max_ms": 16.835,
+					"pct": 1.05789201831484,
+					"phase": "zone_map",
+					"steps": 55,
+					"total_ms": 140.603
+				},
+				{
+					"avg_ms": 0.222347432024169,
+					"max_ms": 0.773,
+					"pct": 0.553741235051293,
+					"phase": "terrain",
+					"steps": 331,
+					"total_ms": 73.597
+				},
+				{
+					"avg_ms": 4.13433333333333,
+					"max_ms": 10.695,
+					"pct": 0.466598675105044,
+					"phase": "player_zone",
+					"steps": 15,
+					"total_ms": 62.015
+				},
+				{
+					"avg_ms": 2.035,
+					"max_ms": 6.017,
+					"pct": 0.413404244193286,
+					"phase": "roads",
+					"steps": 27,
+					"total_ms": 54.945
+				},
+				{
+					"avg_ms": 7.26683333333333,
+					"max_ms": 24.265,
+					"pct": 0.328052387861889,
+					"phase": "mines",
+					"steps": 6,
+					"total_ms": 43.601
+				},
+				{
+					"avg_ms": 0.988864864864865,
+					"max_ms": 1.457,
+					"pct": 0.275286822941923,
+					"phase": "corridors",
+					"steps": 37,
+					"total_ms": 36.588
+				},
+				{
+					"avg_ms": 34.621,
+					"max_ms": 34.621,
+					"pct": 0.260487184242711,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 34.621
+				},
+				{
+					"avg_ms": 1.85681818181818,
+					"max_ms": 4.812,
+					"pct": 0.153676980392172,
+					"phase": "land_set",
+					"steps": 11,
+					"total_ms": 20.425
+				},
+				{
+					"avg_ms": 14.228,
+					"max_ms": 14.228,
+					"pct": 0.107050970723124,
+					"phase": "props",
+					"steps": 1,
+					"total_ms": 14.228
+				},
+				{
+					"avg_ms": 12.056,
+					"max_ms": 12.056,
+					"pct": 0.0907089192464147,
+					"phase": "town_paths",
+					"steps": 1,
+					"total_ms": 12.056
+				},
+				{
+					"avg_ms": 10.747,
+					"max_ms": 10.747,
+					"pct": 0.0808600493647328,
+					"phase": "sea_sort",
+					"steps": 1,
+					"total_ms": 10.747
+				},
+				{
+					"avg_ms": 0.801636363636364,
+					"max_ms": 2.155,
+					"pct": 0.0663463213267158,
+					"phase": "kinds",
+					"steps": 11,
+					"total_ms": 8.818
+				},
+				{
+					"avg_ms": 3.827,
+					"max_ms": 7.65,
+					"pct": 0.0575884263364348,
+					"phase": "player_towns",
+					"steps": 2,
+					"total_ms": 7.654
+				},
+				{
+					"avg_ms": 7.471,
+					"max_ms": 7.471,
+					"pct": 0.0562115407838391,
+					"phase": "neutral_town",
+					"steps": 1,
+					"total_ms": 7.471
+				},
+				{
+					"avg_ms": 5.886,
+					"max_ms": 5.886,
+					"pct": 0.0442860566261112,
+					"phase": "sea_apply",
+					"steps": 1,
+					"total_ms": 5.886
+				},
+				{
+					"avg_ms": 0.5,
+					"max_ms": 0.5,
+					"pct": 0.00376198238414129,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.5
+				},
+				{
+					"avg_ms": 0.341,
+					"max_ms": 0.341,
+					"pct": 0.00256567198598436,
+					"phase": "sea_setup",
+					"steps": 1,
+					"total_ms": 0.341
+				},
+				{
+					"avg_ms": 0.007,
+					"max_ms": 0.007,
+					"pct": 0.000052667753377978,
+					"phase": "fallback_towns",
+					"steps": 1,
+					"total_ms": 0.007
+				},
+				{
+					"avg_ms": 0.006,
+					"max_ms": 0.006,
+					"pct": 0.0000451437886096955,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.006
+				},
+				{
+					"avg_ms": 0.005,
+					"max_ms": 0.005,
+					"pct": 0.0000376198238414129,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.005
+				}
+			],
+			"seed": 22,
+			"steps": 4549,
+			"w": 512,
+			"wall_ms": 13290.865,
+			"zones": 5
+		},
+		{
+			"by_type": {
+				"chest": 4,
+				"mine": 2,
+				"monster": 16,
+				"mountain": 815,
+				"prop": 300,
+				"resource": 8,
+				"rock": 187,
+				"town": 2
+			},
+			"h": 512,
+			"label": "runtime-template",
+			"objects": 1334,
+			"rows": [
+				{
+					"avg_ms": 3.636015130674,
+					"max_ms": 8.04,
+					"pct": 49.2398546228369,
+					"phase": "connect",
+					"steps": 727,
+					"total_ms": 2643.383
+				},
+				{
+					"avg_ms": 1.89193359375,
+					"max_ms": 2.695,
+					"pct": 18.0439875634758,
+					"phase": "sea_rows",
+					"steps": 512,
+					"total_ms": 968.67
+				},
+				{
+					"avg_ms": 518.453,
+					"max_ms": 518.453,
+					"pct": 9.65752989588481,
+					"phase": "counts",
+					"steps": 1,
+					"total_ms": 518.453
+				},
+				{
+					"avg_ms": 0.45409631147541,
+					"max_ms": 30.33,
+					"pct": 4.12785530684204,
+					"phase": "lakes",
+					"steps": 488,
+					"total_ms": 221.599
+				},
+				{
+					"avg_ms": 2.29058888888889,
+					"max_ms": 15.546,
+					"pct": 3.84013355236895,
+					"phase": "mountains",
+					"steps": 90,
+					"total_ms": 206.153
+				},
+				{
+					"avg_ms": 2.12283516483516,
+					"max_ms": 7.974,
+					"pct": 3.59844057267917,
+					"phase": "pockets",
+					"steps": 91,
+					"total_ms": 193.178
+				},
+				{
+					"avg_ms": 1.98924242424242,
+					"max_ms": 7.666,
+					"pct": 2.44561628543131,
+					"phase": "sink",
+					"steps": 66,
+					"total_ms": 131.29
+				},
+				{
+					"avg_ms": 4.54614285714286,
+					"max_ms": 26.576,
+					"pct": 2.37114318078393,
+					"phase": "seeds",
+					"steps": 28,
+					"total_ms": 127.292
+				},
+				{
+					"avg_ms": 3.16603571428571,
+					"max_ms": 8.087,
+					"pct": 1.65131722208241,
+					"phase": "component",
+					"steps": 28,
+					"total_ms": 88.649
+				},
+				{
+					"avg_ms": 1.8264,
+					"max_ms": 16.372,
+					"pct": 1.02064290891425,
+					"phase": "zone_map",
+					"steps": 30,
+					"total_ms": 54.792
+				},
+				{
+					"avg_ms": 0.213608187134503,
+					"max_ms": 0.648,
+					"pct": 0.680409978352878,
+					"phase": "terrain",
+					"steps": 171,
+					"total_ms": 36.527
+				},
+				{
+					"avg_ms": 1.16858333333333,
+					"max_ms": 4.547,
+					"pct": 0.522429387929061,
+					"phase": "roads",
+					"steps": 24,
+					"total_ms": 28.046
+				},
+				{
+					"avg_ms": 13.4625,
+					"max_ms": 26.92,
+					"pct": 0.501547859587462,
+					"phase": "player_towns",
+					"steps": 2,
+					"total_ms": 26.925
+				},
+				{
+					"avg_ms": 21.925,
+					"max_ms": 21.925,
+					"pct": 0.408409909803347,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 21.925
+				},
+				{
+					"avg_ms": 6.55533333333333,
+					"max_ms": 15.876,
+					"pct": 0.366330184090883,
+					"phase": "mines",
+					"steps": 3,
+					"total_ms": 19.666
+				},
+				{
+					"avg_ms": 0.48975,
+					"max_ms": 0.65,
+					"pct": 0.328423038528748,
+					"phase": "corridors",
+					"steps": 36,
+					"total_ms": 17.631
+				},
+				{
+					"avg_ms": 1.24958333333333,
+					"max_ms": 5.401,
+					"pct": 0.279320711402563,
+					"phase": "player_zone",
+					"steps": 12,
+					"total_ms": 14.995
+				},
+				{
+					"avg_ms": 13.278,
+					"max_ms": 13.278,
+					"pct": 0.247337139446697,
+					"phase": "props",
+					"steps": 1,
+					"total_ms": 13.278
+				},
+				{
+					"avg_ms": 1.525,
+					"max_ms": 2.461,
+					"pct": 0.170442448104931,
+					"phase": "land_set",
+					"steps": 6,
+					"total_ms": 9.15
+				},
+				{
+					"avg_ms": 6.492,
+					"max_ms": 6.492,
+					"pct": 0.120930313999696,
+					"phase": "town_paths",
+					"steps": 1,
+					"total_ms": 6.492
+				},
+				{
+					"avg_ms": 5.035,
+					"max_ms": 5.035,
+					"pct": 0.0937899154326044,
+					"phase": "sea_sort",
+					"steps": 1,
+					"total_ms": 5.035
+				},
+				{
+					"avg_ms": 0.6334,
+					"max_ms": 1.61,
+					"pct": 0.0589935773932588,
+					"phase": "kinds",
+					"steps": 5,
+					"total_ms": 3.167
+				},
+				{
+					"avg_ms": 3.08,
+					"max_ms": 3.08,
+					"pct": 0.0573729770670152,
+					"phase": "sea_apply",
+					"steps": 1,
+					"total_ms": 3.08
+				},
+				{
+					"avg_ms": 2.276,
+					"max_ms": 2.276,
+					"pct": 0.0423963947417294,
+					"phase": "neutral_town",
+					"steps": 1,
+					"total_ms": 2.276
+				},
+				{
+					"avg_ms": 0.328,
+					"max_ms": 0.328,
+					"pct": 0.00610984950583798,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.328
+				},
+				{
+					"avg_ms": 0.201,
+					"max_ms": 0.201,
+					"pct": 0.00374414558132144,
+					"phase": "sea_setup",
+					"steps": 1,
+					"total_ms": 0.201
+				},
+				{
+					"avg_ms": 0.007,
+					"max_ms": 0.007,
+					"pct": 0.000130393129697762,
+					"phase": "fallback_towns",
+					"steps": 1,
+					"total_ms": 0.007
+				},
+				{
+					"avg_ms": 0.006,
+					"max_ms": 0.006,
+					"pct": 0.000111765539740939,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.006
+				},
+				{
+					"avg_ms": 0.005,
+					"max_ms": 0.005,
+					"pct": 0.0000931379497841155,
+					"phase": "finish",
+					"steps": 1,
+					"total_ms": 0.005
+				}
+			],
+			"seed": 11,
+			"steps": 2331,
+			"w": 256,
+			"wall_ms": 5368.381,
+			"zones": 2
+		}
+	]
+}

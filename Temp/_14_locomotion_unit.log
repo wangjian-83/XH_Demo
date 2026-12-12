@@ -1,0 +1,74 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:50)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "empty" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:50)
+SCRIPT ERROR: Parse Error: Static function "modes()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:51)
+SCRIPT ERROR: Parse Error: Static function "active_mode()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:52)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:53)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:54)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:62)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "m" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:62)
+SCRIPT ERROR: Parse Error: Static function "modes()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:63)
+SCRIPT ERROR: Parse Error: Static function "active_mode()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:64)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:65)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:66)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:67)
+SCRIPT ERROR: Parse Error: Static function "set_active()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:68)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:70)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "declared" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:70)
+SCRIPT ERROR: Parse Error: Static function "modes()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:71)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:72)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:74)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "as_text" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:74)
+SCRIPT ERROR: Parse Error: Static function "tier()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:75)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:154)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "model" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:154)
+SCRIPT ERROR: Parse Error: Member "position" is not a function.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:187)
+SCRIPT ERROR: Parse Error: Name "position" called as a function but is a "Vector2".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:187)
+SCRIPT ERROR: Parse Error: Member "position" is not a function.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:189)
+SCRIPT ERROR: Parse Error: Name "position" called as a function but is a "Vector2".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:189)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:209)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "air_model" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:209)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:225)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "model" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:225)
+SCRIPT ERROR: Parse Error: Member "position" is not a function.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:238)
+SCRIPT ERROR: Parse Error: Name "position" called as a function but is a "Vector2".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:238)
+SCRIPT ERROR: Parse Error: Static function "parse()" not found in base "res://Assets/Scripts/Locomotion/LocomotionModel.gd".
+   at: GDScript::reload (res://tests/locomotion_unit.gd:251)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "model" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/locomotion_unit.gd:251)
+ERROR: Failed to load script "res://tests/locomotion_unit.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)

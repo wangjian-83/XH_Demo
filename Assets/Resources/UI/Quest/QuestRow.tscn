@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/QuestRow.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="RowBg"]
+bg_color = Color(0.06, 0.07, 0.1, 0.72)
+border_width_bottom = 1
+border_color = Color(0.42, 0.36, 0.22, 0.35)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="QuestRow" type="Panel"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 0
+theme_override_styles/panel = SubResource("RowBg")
+script = ExtResource("1_script")
+
+[node name="RowTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 21.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.93, 0.82, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "任务标题"
+vertical_alignment = 1
+
+[node name="RowContent" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 23.0
+offset_right = -8.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "任务内容"
+autowrap_mode = 3
+max_lines_visible = 3
+text_overrun_behavior = 3

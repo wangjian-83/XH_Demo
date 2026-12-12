@@ -1,0 +1,1171 @@
+class_name WorldSim
+extends "res://Assets/Scripts/Core/authority/world_authority.gd"
+
+## 世界模拟内核（E2-S1 立骨架，E2-S2 接物件/刷怪/账本/行走网格）：
+## scene-free，照 GridBattle 形状；地图/仓库/刷怪入口/怪物账本/AStarGrid2D 的唯一所有者。
+## 视图只发命令（方法或 apply_command）并订阅 events_out；不复制实现，视图侧对应的读写已删。
+## 禁碰：任何全局管理器、场景树、输入与操作系统接口；跨域数据一律经 setup 注入。
+
+const Model := preload("res://Assets/Scripts/Adventure/sim/world_sim_model_define.gd")
+const Logic := preload("res://Assets/Scripts/Adventure/world_logic.gd")
+const WorldModel := preload("res://Assets/Scripts/Adventure/adventure_model_define.gd")
+const StoreScript := preload("res://Assets/Scripts/Adventure/world_object_store.gd")
+const SpawnerScript := preload("res://Assets/Scripts/Adventure/world_spawner.gd")
+const LedgerScript := preload("res://Assets/Scripts/Adventure/world_monster_ledger.gd")
+const Shapes := preload("res://Assets/Scripts/Adventure/interact_shapes.gd")
+
+const HERO_ID := "1"
+
+var _loaded := false
+var _state: Dictionary = {}
+var _ports: Dictionary = {}
+## 流名 → RandomNumberGenerator；seed 来自 run seed，state 随 checkpoint 往返。
+var _rng: Dictionary = {}
+## "x,y" → true；S1 只认 map.solid 这个占位封格集（真网格见 _grid）。
+var _blocked: Dictionary = {}
+
+## ---- S2：世界物件/行走网格所有权 ----
+## 地图本身（与视图 map 同一引用）：物件数组即仓库的 _objects，不另抄一份。
+var _world_map: Dictionary = {}
+var _map_w := 0
+var _map_h := 0
+var _store = null
+var _spawner = null
+var _ledger = null
+var _grid: AStarGrid2D = null
+var _gate_pairs: Array = []
+var _grid_footprints: Dictionary = {}
+var _interact_shapes: Dictionary = {}
+var _grid_ready := false
+var _object_events_bound := false
+## 网格分帧建图游标（view 每帧调 grid_build_step 推进，规则全在这里）。
+var _grid_stage := Model.WGRID_STAGE_IDLE
+var _grid_scan: Dictionary = {}
+var _grid_deep: Dictionary = {}
+var _grid_objects: Array = []
+var _grid_y := 0
+var _grid_obj_index := 0
+var _grid_done_count := 0
+
+
+## 装配：config 认 run 元信息（seed/run_id/authority/hero_cell/clock_running）、
+## 规则值（hero_speed_px 等）与 map（w/h/tiles/starts/objects/solid）；
+## ports 存引用：S2 用 hero_cell（视图当前英雄格）与 clock_day（账本天数），缺省走 state 兜底。
+func setup(config: Dictionary = {}, ports: Dictionary = {}) -> void:
+	_ports = ports
+	var run_seed := int(config.get("seed", 0))
+	var run_id := str(config.get("run_id", "run_local"))
+	var authority := str(config.get("authority", Protocol.AUTH_LOCAL))
+	var day_minutes := int(config.get("day_minutes", 0))
+	var night_minutes := int(config.get("night_minutes", 0))
+	var clock_running := bool(config.get("clock_running", true))
+	var raw_map: Dictionary = {}
+	var raw_map_value: Variant = config.get("map", {})
+	if raw_map_value is Dictionary:
+		raw_map = raw_map_value
+	var map_state := _normalized_map(raw_map)
+	var hero_cell := _cell_of(config.get("hero_cell", null))
+	if hero_cell.is_empty():
+		hero_cell = _start_cell(map_state)
+	_state = {
+		Model.WKEY_V: Model.STATE_VERSION,
+		Model.WKEY_RUN: {"id": run_id, "seed": run_seed, "authority": authority},
+		Model.WKEY_CONFIG: _rules_of(config),
+		Model.WKEY_MAP: map_state,
+		Protocol.STATE_CLOCK: _default_clock(day_minutes, night_minutes, clock_running),
+		Protocol.STATE_HERO: _default_hero(hero_cell),
+		Model.WKEY_PARTY: {"controlled_id": HERO_ID, "members": {}},
+		Protocol.STATE_OBJECTS: [],
+		Model.WKEY_NPCS: {},
+		Model.WKEY_MONSTERS: {},
+		Protocol.STATE_FOG: {"w": int(map_state["w"]), "h": int(map_state["h"]), "bits": ""},
+		Model.WKEY_RESOURCES: {"trees_removed": [], "debris": [], "scorched": []},
+		Model.WKEY_WEATHER: {"entries": []},
+		Model.WKEY_DISASTERS: [],
+		Model.WKEY_WORLD_EVENTS: {
+			"now_hour": 0.0, "timeline_index": 0, "cycle_base": 0,
+			"periods": [], "weather_periods": [], "weather_sets": [],
+		},
+		Model.WKEY_ENCOUNTER: {"pending_monster_id": ""},
+		Model.WKEY_FLAGS: _default_flags(),
+		Model.WKEY_RNG: {"map": 0, "ai": 0, "events": 0, "disaster": 0},
+	}
+	_rebuild_blocked()
+	_seed_rngs(run_seed)
+	_loaded = true
+	state_changed.emit({"rev": 0, "keys": _state.keys()})
+
+
+## 存量状态恢复（B4 快照 / 远程进房）：v 与核心键不符返回 false，当前状态保持不动。
+func load_checkpoint(state: Dictionary) -> bool:
+	if state.is_empty():
+		return false
+	if int(state.get(Model.WKEY_V, 0)) != Model.STATE_VERSION:
+		return false
+	for key in [Model.WKEY_RUN, Model.WKEY_CONFIG, Model.WKEY_MAP, Protocol.STATE_CLOCK, Protocol.STATE_HERO]:
+		if not state.has(key):
+			return false
+	_state = state.duplicate(true)
+	_ensure_skeleton()
+	_rebuild_blocked()
+	_restore_rngs()
+	_loaded = true
+	state_changed.emit({"rev": _grid_rev(), "keys": _state.keys()})
+	return true
+
+
+## 命令入口：返回 {ok, error, code, data, rev}；错误码见 Model.ERR_*。
+## move / hero_step / hero_teleport 落账；snapshot / load_checkpoint 走命令通道；
+## 其余已知 kind 返回 not_implemented，未知 kind 返回 bad_command。
+func apply_command(cmd: Dictionary) -> Dictionary:
+	if not _loaded:
+		return _fail(Model.ERR_NOT_LOADED)
+	var kind := str(cmd.get("kind", ""))
+	if kind.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	if cmd.has("base_rev"):
+		if int(cmd.get("base_rev", -1)) != _grid_rev():
+			return _fail(Model.ERR_STALE_REV)
+	if kind == Protocol.CMD_MOVE:
+		return _cmd_move(cmd)
+	if kind == Model.WCMD_HERO_STEP:
+		return _cmd_hero_step(cmd)
+	if kind == Model.WCMD_HERO_TELEPORT:
+		return _cmd_hero_teleport(cmd)
+	if kind == Model.WCMD_SPAWN:
+		return _cmd_spawn(cmd)
+	if kind == Model.WCMD_DESPAWN:
+		return _cmd_despawn(cmd)
+	if kind == Model.WCMD_SNAPSHOT:
+		return _cmd_snapshot(cmd)
+	if kind == Model.WCMD_LOAD_CHECKPOINT:
+		return _cmd_load_checkpoint(cmd)
+	if Model.is_known_cmd(kind):
+		return _fail(Model.ERR_NOT_IMPLEMENTED)
+	return _fail(Model.ERR_BAD_COMMAND)
+
+
+## 逻辑拍：只推进时钟（S1），返回本拍事件并 events_out 一次。RNG 流留给后续小节消费。
+func tick(dt: float) -> Array:
+	if not _loaded:
+		return []
+	var events: Array = []
+	var clock: Dictionary = _dict_at(Protocol.STATE_CLOCK)
+	if bool(clock.get("running", true)) and not bool(clock.get("battle_paused", false)):
+		var prev_minute := int(floor(float(clock.get("seconds", 0.0)) / 60.0))
+		var seconds := float(clock.get("seconds", 0.0)) + maxf(0.0, dt)
+		var day_minutes := int(clock.get("day_minutes", 0))
+		var total_minutes := day_minutes + int(clock.get("night_minutes", 0))
+		if day_minutes > 0 and total_minutes > 0:
+			var day_seconds := float(total_minutes) * 60.0
+			if seconds >= day_seconds:
+				var add_days := int(floor(seconds / day_seconds))
+				seconds = fmod(seconds, day_seconds)
+				clock["days"] = int(clock.get("days", 0)) + add_days
+				events.append({"kind": Model.WEVT_CLOCK_DAY_CHANGED, "day": int(clock["days"])})
+		clock["seconds"] = seconds
+		var minute := int(floor(seconds / 60.0))
+		if minute != prev_minute:
+			events.append({
+				"kind": Model.WEVT_CLOCK_MINUTE_CHANGED,
+				"minute": minute,
+				"day": int(clock.get("days", 0)),
+			})
+		_state[Protocol.STATE_CLOCK] = clock
+	events_out.emit(events)
+	return events
+
+
+## 完整可序列化状态（存档 / 远程进房）：深拷贝 + 实时 RNG 流状态，外部改动不回写。
+func get_state() -> Dictionary:
+	if not _loaded:
+		return {}
+	var out: Dictionary = _state.duplicate(true)
+	out[Model.WKEY_RNG] = _rng_states()
+	return out
+
+
+## 轻量逐帧视图数据：只读，不改状态。
+func get_frame() -> Dictionary:
+	if not _loaded:
+		return {}
+	var hero: Dictionary = _dict_at(Protocol.STATE_HERO)
+	var clock: Dictionary = _dict_at(Protocol.STATE_CLOCK)
+	return {
+		"rev": _grid_rev(),
+		"clock": clock.duplicate(true),
+		"hero": {
+			"cell": _cell_of(hero.get("cell", null)),
+			"facing": int(hero.get("facing", -1)),
+		},
+	}
+
+
+## 持久化子集（B4 用）：S1 阶段与 get_state 同体，S8 再拆静态地图与动态状态。
+func snapshot() -> Dictionary:
+	return get_state()
+
+
+func authority_mode() -> String:
+	if not _loaded:
+		return Protocol.AUTH_LOCAL
+	return Protocol.mode_from_flags(_dict_at(Model.WKEY_RUN), "authority")
+
+
+## ---- 命令实现（S1 最小语义） ----
+
+func _cmd_move(cmd: Dictionary) -> Dictionary:
+	var err := _movement_gate(cmd)
+	if err != "":
+		return _fail(err)
+	var cell := _cell_of(cmd.get("cell", null))
+	if cell.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	err = _cell_error(cell)
+	if err != "":
+		return _fail(err)
+	var hero: Dictionary = _dict_at(Protocol.STATE_HERO)
+	var path := _line_path(hero.get("cell", null), cell)
+	hero["path"] = path
+	hero["path_i"] = 0
+	hero["step_t"] = 0.0
+	_state[Protocol.STATE_HERO] = hero
+	_bump_rev()
+	_emit_state_changed(["hero"])
+	return _ok({"path": path, "target": cell})
+
+
+func _cmd_hero_step(cmd: Dictionary) -> Dictionary:
+	var err := _movement_gate(cmd)
+	if err != "":
+		return _fail(err)
+	var cell := _cell_of(cmd.get("cell", null))
+	if cell.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	err = _cell_error(cell)
+	if err != "":
+		return _fail(err)
+	var hero: Dictionary = _dict_at(Protocol.STATE_HERO)
+	if _cell_equal(hero.get("cell", null), cell):
+		return _ok({})
+	hero["cell"] = cell
+	hero["path"] = []
+	hero["path_i"] = 0
+	hero["step_t"] = 0.0
+	_state[Protocol.STATE_HERO] = hero
+	_bump_rev()
+	_emit_state_changed(["hero"])
+	return _ok({})
+
+
+func _cmd_hero_teleport(cmd: Dictionary) -> Dictionary:
+	var err := _movement_gate(cmd)
+	if err != "":
+		return _fail(err)
+	var cell := _cell_of(cmd.get("cell", null))
+	if cell.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	err = _cell_error(cell)
+	if err != "":
+		return _fail(err)
+	var hero: Dictionary = _dict_at(Protocol.STATE_HERO)
+	hero["cell"] = cell
+	hero["path"] = []
+	hero["path_i"] = 0
+	hero["step_t"] = 0.0
+	_state[Protocol.STATE_HERO] = hero
+	_bump_rev()
+	_emit_state_changed(["hero"])
+	return _ok({})
+
+
+func _cmd_snapshot(_cmd: Dictionary) -> Dictionary:
+	return _ok({"state": get_state()})
+
+
+func _cmd_load_checkpoint(cmd: Dictionary) -> Dictionary:
+	var state_value: Variant = cmd.get("state", null)
+	if not (state_value is Dictionary):
+		return _fail(Model.ERR_BAD_COMMAND)
+	if not load_checkpoint(state_value as Dictionary):
+		return _fail(Model.ERR_BAD_COMMAND)
+	return _ok({})
+
+
+## ---- S2：世界物件 / 刷怪 / 账本 / 行走网格（唯一所有者） ----
+
+## 接管一张图：仓库从 map.objects 原样装载（同一数组引用，B4 存档读写零改动），
+## 刷怪入口同库；账本由视图在装载中途调 setup_ledger（时序与 S2 前一致）。
+func attach_world(map_data: Dictionary, map_w: int, map_h: int) -> void:
+	if _state.is_empty():
+		setup({}, _ports)
+	_world_map = map_data
+	_map_w = map_w
+	_map_h = map_h
+	_state[Model.WKEY_MAP] = _normalized_map(map_data)
+	_rebuild_blocked()
+	_store = StoreScript.new()
+	_store.load_from(map_data.get("objects", []))
+	_state[Protocol.STATE_OBJECTS] = _store.all()
+	_spawner = SpawnerScript.new()
+	_spawner.setup(_store, map_data, map_w, map_h)
+	_grid_footprints = _store.footprints()
+	_grid = null
+	_grid_ready = false
+	_grid_stage = Model.WGRID_STAGE_IDLE
+	_gate_pairs = []
+	_object_events_bound = false
+	_ledger = null
+
+
+## 仓库信号 → 网格跟动 + events_out；视图在这一拍之后订阅 events_out（与旧时序一致）。
+func bind_object_events() -> void:
+	if _store == null or _object_events_bound:
+		return
+	_object_events_bound = true
+	_store.object_added.connect(_on_store_object_added)
+	_store.object_removed.connect(_on_store_object_removed)
+	_store.object_moved.connect(_on_store_object_moved)
+	_store.footprint_changed.connect(_on_store_footprint_changed)
+
+
+## 怪物账本：天数走 clock_day 端口（S2 时钟仍归视图），拆件/补刷走本 sim 的刷怪入口。
+func setup_ledger() -> void:
+	if _store == null:
+		return
+	if _ledger == null:
+		_ledger = LedgerScript.new()
+	_ledger.setup(_store, Callable(self, "_ledger_day_now"),
+		Callable(self, "_ledger_despawn_now"), Callable(self, "_ledger_spawn_now"))
+
+
+func set_interact_shapes(shapes: Dictionary) -> void:
+	_interact_shapes = shapes
+
+
+func world_map() -> Dictionary:
+	return _world_map
+
+
+func store():
+	return _store
+
+
+func spawner():
+	return _spawner
+
+
+func ledger():
+	return _ledger
+
+
+func grid() -> AStarGrid2D:
+	return _grid
+
+
+func gate_pairs() -> Array:
+	return _gate_pairs
+
+
+## 唯一刷/拆入口：英雄格不刷；红蓝占地按"会不会封路"分档拦；越界/仓库占用由入口拒。
+func spawn_object(kind: StringName, cell: Vector2i, data: Dictionary = {}) -> bool:
+	if _spawner == null:
+		return false
+	if _cell_equal(cell, _hero_cell_now()):
+		return false
+	var blocks := _blocks_kind(kind, data)
+	if _cell_in_interact_area(cell, blocks):
+		return false
+	return _spawner.spawn(kind, cell, data)
+
+
+func despawn_object(cell: Vector2i) -> bool:
+	if _spawner == null:
+		return false
+	return _spawner.despawn(cell)
+
+
+## 物件挪格：仓库落账 + 网格随动一次做完。seal=false 用于 NPC（不封格）；
+## keep_old_check 在落账之后才求值——"旧格是否被别的占地压着"由视图判（它才有占地表），
+## 求值时刻与旧实现一致（先挪账、再决定旧格放不放开）。
+func move_object(obj: Dictionary, old_cell: Vector2i, new_cell: Vector2i, seal: bool,
+		keep_old_check: Callable = Callable()) -> bool:
+	if _store == null:
+		return false
+	if not _store.move_npc(obj, old_cell, new_cell):
+		return false
+	if seal and _grid_ready:
+		if Logic.in_bounds(new_cell, _map_w, _map_h):
+			_grid.set_point_solid(new_cell, true)
+		if Logic.in_bounds(old_cell, _map_w, _map_h):
+			var keep_old := keep_old_check.is_valid() and bool(keep_old_check.call())
+			if not keep_old:
+				_grid.set_point_solid(old_cell, false)
+	return true
+
+
+## 单格放行（传送落地等强制移动用）：只解一格，不动别的。
+func open_cell(cell: Vector2i) -> void:
+	if _grid_ready and Logic.in_bounds(cell, _map_w, _map_h):
+		_grid.set_point_solid(cell, false)
+
+
+## 网格分帧建图：begin 收下当前地图（换图探针也走这条）并起状态机；step 按时间预算推进。
+## 规则与旧视图逐行同口径：深水→林地权重→物件 occupancy/footprint→路格放行
+## →结构回封→通道放行→门缝放行→门缝边表。
+func grid_build_begin(map_data: Dictionary, map_w: int, map_h: int,
+		shallow_water_max: int) -> void:
+	_world_map = map_data
+	_map_w = map_w
+	_map_h = map_h
+	_state[Model.WKEY_MAP] = _normalized_map(map_data)
+	_grid = AStarGrid2D.new()
+	_grid.region = Rect2i(0, 0, _map_w, _map_h)
+	_grid.cell_size = Vector2(1, 1)
+	_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	_grid.update()
+	_grid_ready = true
+	if _store != null:
+		_grid_footprints = _store.footprints()
+	var objects_value: Variant = _world_map.get("objects", [])
+	if objects_value is Array:
+		_grid_objects = objects_value
+	else:
+		_grid_objects = []
+	_gate_pairs = []
+	_grid_scan = Logic.deep_water_scan_begin(_world_map, _map_w, _map_h, shallow_water_max)
+	_grid_deep = {}
+	_grid_y = 0
+	_grid_obj_index = 0
+	_grid_done_count = 0
+	_grid_stage = Model.WGRID_STAGE_WATER
+
+
+func grid_build_step(budget_usec: int) -> Dictionary:
+	if _grid_stage == Model.WGRID_STAGE_IDLE:
+		return _grid_report(true)
+	var deadline := Time.get_ticks_usec() + maxi(budget_usec, 1)
+	while true:
+		if _grid_stage == Model.WGRID_STAGE_WATER:
+			var left := maxi(deadline - Time.get_ticks_usec(), 1)
+			if not Logic.deep_water_scan_step(_grid_scan, left):
+				return _grid_report(false)
+			_grid_deep = Logic.deep_water_scan_result(_grid_scan)
+			_grid_stage = Model.WGRID_STAGE_TERRAIN
+		elif _grid_stage == Model.WGRID_STAGE_TERRAIN:
+			while _grid_y < _map_h:
+				var y := _grid_y
+				for x in range(_map_w):
+					var terrain_id := Logic.terrain_at(_world_map, Vector2i(x, y))
+					# 水面不可走；岩地只是地表纹理，山石由物件挡，山脚可以走。
+					if terrain_id == WorldModel.WATER and _grid_deep.has(Vector2i(x, y)):
+						_grid.set_point_solid(Vector2i(x, y), true)
+					elif terrain_id == WorldModel.FOREST:
+						_grid.set_point_weight_scale(Vector2i(x, y), 2.0)
+				_grid_y += 1
+				_grid_done_count += 1
+				if Time.get_ticks_usec() >= deadline:
+					return _grid_report(false)
+			_grid_obj_index = 0
+			_grid_stage = Model.WGRID_STAGE_OBJECTS
+		elif _grid_stage == Model.WGRID_STAGE_OBJECTS:
+			while _grid_obj_index < _grid_objects.size():
+				_grid_seal_object(_grid_objects[_grid_obj_index])
+				_grid_obj_index += 1
+				if Time.get_ticks_usec() >= deadline:
+					return _grid_report(false)
+			_grid_y = 0
+			_grid_stage = Model.WGRID_STAGE_ROADS
+		elif _grid_stage == Model.WGRID_STAGE_ROADS:
+			var tiles: Array = _world_map.get("tiles", [])
+			while _grid_y < _map_h:
+				var row_y := _grid_y
+				var row: Array = tiles[row_y] if row_y < tiles.size() else []
+				var row_w := mini(_map_w, row.size())
+				for x in range(row_w):
+					var road_terrain := int(row[x])
+					if road_terrain >= WorldModel.ROAD and road_terrain <= WorldModel.BRIDGE:
+						_grid.set_point_solid(Vector2i(x, row_y), false)
+				_grid_y += 1
+				if Time.get_ticks_usec() >= deadline:
+					return _grid_report(false)
+			_grid_finish()
+			_grid_stage = Model.WGRID_STAGE_DONE
+			return _grid_report(true)
+		else:
+			return _grid_report(true)
+	return _grid_report(true)
+
+
+## 拆掉 sim 持有的一切（退树/换图用）：先断仓库信号再抛引用，避免 RefCounted 引用环。
+func teardown() -> void:
+	if _ledger != null:
+		_ledger.clear()
+		_ledger = null
+	if _store != null and _object_events_bound:
+		if _store.object_added.is_connected(_on_store_object_added):
+			_store.object_added.disconnect(_on_store_object_added)
+		if _store.object_removed.is_connected(_on_store_object_removed):
+			_store.object_removed.disconnect(_on_store_object_removed)
+		if _store.object_moved.is_connected(_on_store_object_moved):
+			_store.object_moved.disconnect(_on_store_object_moved)
+		if _store.footprint_changed.is_connected(_on_store_footprint_changed):
+			_store.footprint_changed.disconnect(_on_store_footprint_changed)
+	_object_events_bound = false
+	_store = null
+	_spawner = null
+	_grid = null
+	_grid_objects = []
+	_grid_ready = false
+	_grid_stage = Model.WGRID_STAGE_IDLE
+	_gate_pairs = []
+	_world_map = {}
+
+
+## ---- 仓库信号：网格跟动 + 事件外发（事件顺序与旧视图订阅一致） ----
+
+func _on_store_object_added(obj: Dictionary, cell: Vector2i) -> void:
+	# 怪禁止穿越：补刷/新刷的怪当场封格；死亡拆件由 removed 的空 footprint 分支解封。
+	if str(obj.get("type", "")) == "monster" and _grid_ready \
+			and Logic.in_bounds(cell, _map_w, _map_h):
+		_grid.set_point_solid(cell, true)
+	_emit_object_event({"kind": Protocol.EVENT_OBJECT_ADDED, "obj": obj, "cell": cell})
+
+
+func _on_store_object_removed(obj: Dictionary, cell: Vector2i, footprint: Array) -> void:
+	if _grid_ready:
+		if footprint.is_empty():
+			if Logic.in_bounds(cell, _map_w, _map_h):
+				_grid.set_point_solid(cell, false)
+		else:
+			for raw_off in footprint:
+				var blocked := cell + (raw_off as Vector2i)
+				if Logic.in_bounds(blocked, _map_w, _map_h):
+					_grid.set_point_solid(blocked, false)
+	_emit_object_event({
+		"kind": Protocol.EVENT_OBJECT_REMOVED,
+		"obj": obj, "cell": cell, "footprint": footprint,
+	})
+
+
+func _on_store_object_moved(obj: Dictionary, old_cell: Vector2i, new_cell: Vector2i) -> void:
+	_emit_object_event({
+		"kind": Model.WEVT_OBJECT_MOVED,
+		"obj": obj, "old_cell": old_cell, "new_cell": new_cell,
+	})
+
+
+## 占地回填后封格：路面只封锚点，塔基/矿洞整块保封，与装载期那两遍规则同口径。
+## 非封格物件（资源/宝箱/树等）不动网格、也不外发事件 —— 与旧视图早退一致。
+func _on_store_footprint_changed(cell: Vector2i, offsets: Array) -> void:
+	if not _grid_ready or _store == null:
+		return
+	var obj: Dictionary = _store.at(cell)
+	if obj.is_empty() or not _blocks_cell(obj):
+		return
+	var tower := str(obj.get("type", "")) == "prop" \
+		and str(obj.get("variant", "")) == "watchtower"
+	var mine := str(obj.get("type", "")) == "mine"
+	if offsets.is_empty():
+		_grid.set_point_solid(cell, true)
+	else:
+		for raw_off in offsets:
+			var off: Vector2i = raw_off
+			var blocked := cell + off
+			if not Logic.in_bounds(blocked, _map_w, _map_h):
+				continue
+			if not tower and not mine and off != Vector2i.ZERO and _is_road_cell(blocked):
+				continue
+			_grid.set_point_solid(blocked, true)
+	_release_interact_passages()
+	_emit_object_event({
+		"kind": Model.WEVT_FOOTPRINT_CHANGED, "cell": cell, "offsets": offsets,
+	})
+
+
+func _emit_object_event(event: Dictionary) -> void:
+	events_out.emit([event])
+
+
+## ---- 网格构建内部（逐段与旧 world_view 同口径） ----
+
+func _grid_seal_object(raw: Variant) -> void:
+	if not (raw is Dictionary):
+		return
+	var obj: Dictionary = raw
+	if not _blocks_cell(obj):
+		return
+	var cell := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+	if cell.x >= 0 and cell.y >= 0 and cell.x < _map_w and cell.y < _map_h:
+		if _grid_footprints.has(cell):
+			for raw_off in _grid_footprints[cell]:
+				var off: Vector2i = raw_off
+				var blocked := cell + off
+				if Logic.in_bounds(blocked, _map_w, _map_h):
+					_grid.set_point_solid(blocked, true)
+		else:
+			_grid.set_point_solid(cell, true)
+	_grid_done_count += 1
+
+
+## 路格放行之后的结构回封：塔基/矿洞/房子/手画占地整块保封，其他 footprint 只保锚点。
+func _grid_reseal_structures() -> void:
+	for raw in _grid_objects:
+		if not (raw is Dictionary):
+			continue
+		var solid_obj: Dictionary = raw
+		if not _blocks_cell(solid_obj):
+			continue
+		var solid_cell := Vector2i(int(solid_obj.get("x", -1)), int(solid_obj.get("y", -1)))
+		if not Logic.in_bounds(solid_cell, _map_w, _map_h):
+			continue
+		var offsets: Array = _grid_footprints.get(solid_cell, [])
+		var tower := str(solid_obj.get("type", "")) == "prop" \
+			and str(solid_obj.get("variant", "")) == "watchtower"
+		var mine := str(solid_obj.get("type", "")) == "mine"
+		var building := str(solid_obj.get("type", "")) == "town" \
+			or (str(solid_obj.get("type", "")) == "prop" \
+				and WorldModel.BUILDING_PROPS.has(str(solid_obj.get("variant", ""))))
+		var manual := _has_manual_shape(solid_obj)
+		if offsets.is_empty():
+			_grid.set_point_solid(solid_cell, true)
+			continue
+		for raw_off in offsets:
+			var keep_off: Vector2i = raw_off
+			if not tower and not mine and not building and not manual and keep_off != Vector2i.ZERO:
+				continue
+			var keep_cell := solid_cell + keep_off
+			if Logic.in_bounds(keep_cell, _map_w, _map_h):
+				_grid.set_point_solid(keep_cell, true)
+
+
+## 城门不能被隔壁压死：牌坊那格、瞭望塔锚点与门缝格照常放行。
+func _grid_release_gates() -> void:
+	for raw_gate in _grid_objects:
+		if not (raw_gate is Dictionary):
+			continue
+		var gate_obj: Dictionary = raw_gate
+		if str(gate_obj.get("type", "")) != "prop":
+			continue
+		var gate_variant := str(gate_obj.get("variant", ""))
+		var is_tower_gate := gate_variant == "watchtower"
+		if not is_tower_gate and not WorldModel.GATE_PASSABLE_PROPS.has(gate_variant):
+			continue
+		var gate_cell := Vector2i(int(gate_obj.get("x", -1)), int(gate_obj.get("y", -1)))
+		if _has_manual_shape(gate_obj):
+			var gate_shape := Shapes.shape_of(_interact_shapes, Shapes.key_of(gate_obj))
+			var gate_passage: Array = Shapes.passage_of(gate_shape)
+			if gate_passage.has(Vector2i.ZERO) and Logic.in_bounds(gate_cell, _map_w, _map_h):
+				_grid.set_point_solid(gate_cell, false)
+			if is_tower_gate and gate_passage.has(WorldModel.WATCHTOWER_PASSAGE):
+				var tower_door := gate_cell + WorldModel.WATCHTOWER_PASSAGE
+				if Logic.in_bounds(tower_door, _map_w, _map_h):
+					_grid.set_point_solid(tower_door, false)
+			continue
+		if Logic.in_bounds(gate_cell, _map_w, _map_h):
+			_grid.set_point_solid(gate_cell, false)
+		if is_tower_gate:
+			var passage_cell := gate_cell + WorldModel.WATCHTOWER_PASSAGE
+			if Logic.in_bounds(passage_cell, _map_w, _map_h):
+				_grid.set_point_solid(passage_cell, false)
+
+
+func _grid_finish() -> void:
+	_grid_reseal_structures()
+	_release_interact_passages()
+	_grid_release_gates()
+	_gate_pairs = Logic.gate_passages(_grid_objects, _grid, _map_w, _map_h,
+		WorldModel.WATCHTOWER_PASSAGE)
+
+
+func _grid_report(done: bool) -> Dictionary:
+	return {
+		"done": done or _grid_stage == Model.WGRID_STAGE_DONE,
+		"stage": _grid_stage,
+		"y": _grid_y,
+		"scan_y": int(_grid_scan.get("y", 0)),
+		"done_count": _grid_done_count,
+		"objects_done": maxi(0, _grid_done_count - _map_h),
+		"objects_total": _grid_objects.size(),
+	}
+
+
+## 编辑器画的两份数据落进寻路网格：红格保封，蓝格放行，水/熔岩不放行。
+## 旧图若还留着重叠，红格优先（重新生成一张图即可）。
+func _release_interact_passages() -> void:
+	if _interact_shapes.is_empty() or _store == null or _grid == null:
+		return
+	var blocked: Dictionary = {}
+	for raw in _store.all():
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		if not _blocks_cell(obj):
+			continue
+		var anchor := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if anchor.x < 0:
+			continue
+		var type := str(obj.get("type", ""))
+		var shape := Shapes.shape_of(_interact_shapes, Shapes.key_of(obj))
+		if shape.is_empty() and (type == "mountain" or type == "rock"):
+			continue
+		var offsets: Array = _grid_footprints.get(anchor, []) if not shape.is_empty() else []
+		if offsets.is_empty():
+			offsets = [Vector2i.ZERO]
+		for raw_off in offsets:
+			var cell: Vector2i = anchor + (raw_off as Vector2i)
+			if Logic.in_bounds(cell, _map_w, _map_h):
+				blocked[cell] = true
+	for raw in _store.all():
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		var shape := Shapes.shape_of(_interact_shapes, Shapes.key_of(obj))
+		if not Shapes.has_passage(shape):
+			continue
+		var anchor := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if anchor.x < 0:
+			continue
+		# 通道照常放行；交互点/点击点只是圆心落点，压着本物件手画红格的点格保持实心。
+		var own_blocked: Dictionary = {}
+		for raw_own in Shapes.blocked_of(shape):
+			own_blocked[raw_own] = true
+		var walk_offsets: Array = Shapes.passage_of(shape)
+		for raw_point in [Shapes.point_of(shape), Shapes.click_point_of(shape)]:
+			if raw_point is Vector2:
+				var point_cell: Vector2i = Shapes.point_cell(raw_point)
+				if own_blocked.has(point_cell) or walk_offsets.has(point_cell):
+					continue
+				walk_offsets.append(point_cell)
+		for raw_off in walk_offsets:
+			var cell: Vector2i = anchor + (raw_off as Vector2i)
+			if not Logic.in_bounds(cell, _map_w, _map_h):
+				continue
+			if blocked.has(cell):
+				continue
+			var terrain := Logic.terrain_at(_world_map, cell)
+			if terrain == WorldModel.WATER or terrain == WorldModel.LAVA:
+				continue
+			_grid.set_point_solid(cell, false)
+
+
+## ---- 行走网格判据（自 world_view 原样搬入；视图不再持有这些规则） ----
+
+## 会封格的物件：道具看 block（牌坊是门洞，不算）；山/石/城镇/矿洞/怪一律算。
+func _blocks_cell(obj: Dictionary) -> bool:
+	var object_type := str(obj.get("type", ""))
+	if object_type == "prop":
+		if WorldModel.GATE_PASSABLE_PROPS.has(str(obj.get("variant", ""))) \
+				and _manual_blocked(obj).is_empty():
+			return false
+		return bool(obj.get("block", false))
+	if object_type == "resource" or object_type == "chest":
+		return not _manual_blocked(obj).is_empty()
+	return object_type == "mountain" or object_type == "rock" or object_type == "town" \
+		or object_type == "mine" or object_type == "monster"
+
+
+func _has_manual_shape(obj: Dictionary) -> bool:
+	if _interact_shapes.is_empty():
+		return false
+	var shape := Shapes.shape_of(_interact_shapes, Shapes.key_of(obj))
+	return Shapes.has_blocked(shape)
+
+
+func _manual_blocked(obj: Dictionary) -> Array:
+	if _interact_shapes.is_empty():
+		return []
+	var key := Shapes.key_of(obj)
+	if not Shapes.has_shape(_interact_shapes, key):
+		return []
+	return Shapes.blocked_of(Shapes.shape_of(_interact_shapes, key))
+
+
+func _is_road_cell(cell: Vector2i) -> bool:
+	var terrain := Logic.terrain_at(_world_map, cell)
+	return terrain >= WorldModel.ROAD and terrain <= WorldModel.BRIDGE
+
+
+func _blocks_kind(kind: StringName, data: Dictionary) -> bool:
+	if kind == &"monster" or kind == &"resource" or kind == &"chest":
+		return false
+	if kind == &"prop":
+		return bool(data.get("block", false))
+	return true
+
+
+## 这一格是否落在任意物件画的格子里。include_passage=false 只看红格（本体），
+## true 连蓝格（可走圈）一起看：会封路的物件不能刷进可走圈。
+func _cell_in_interact_area(cell: Vector2i, include_passage: bool) -> bool:
+	if _interact_shapes.is_empty() or _store == null:
+		return false
+	for raw in _store.all():
+		if not (raw is Dictionary):
+			continue
+		var obj: Dictionary = raw
+		var shape := Shapes.shape_of(_interact_shapes, Shapes.key_of(obj))
+		if shape.is_empty():
+			continue
+		var anchor := Vector2i(int(obj.get("x", -1)), int(obj.get("y", -1)))
+		if anchor.x < 0:
+			continue
+		for raw_off in Shapes.blocked_of(shape):
+			if anchor + (raw_off as Vector2i) == cell:
+				return true
+		if not include_passage:
+			continue
+		for raw_off in Shapes.passage_of(shape):
+			if anchor + (raw_off as Vector2i) == cell:
+				return true
+	return false
+
+
+## ---- 账本端口（天数 / 拆件 / 补刷） ----
+
+func _ledger_day_now() -> int:
+	var port_value: Variant = _ports.get("clock_day", null)
+	if port_value is Callable and (port_value as Callable).is_valid():
+		return maxi(0, int((port_value as Callable).call()))
+	return maxi(0, int(_dict_at(Protocol.STATE_CLOCK).get("days", 0)))
+
+
+func _ledger_despawn_now(cell: Vector2i) -> bool:
+	return despawn_object(cell)
+
+
+## 补刷落点同生成期口径：森林树格上不补（树不在仓库，靠树哈希判）；
+## 物件/占地/英雄格由 spawn_object 内部各自把住（仓库占用、红格、占地）。
+func _ledger_spawn_now(cell: Vector2i, data: Dictionary) -> bool:
+	if Logic.forest_tree_hash(_world_map, cell) >= 0:
+		return false
+	return spawn_object(&"monster", cell, data)
+
+
+## 视图在 S2 仍持有英雄格；没接端口时退回 state.hero.cell。
+func _hero_cell_now() -> Array:
+	var port_value: Variant = _ports.get("hero_cell", null)
+	if port_value is Callable and (port_value as Callable).is_valid():
+		var cell := _cell_of((port_value as Callable).call())
+		if not cell.is_empty():
+			return cell
+	return _cell_of(_dict_at(Protocol.STATE_HERO).get("cell", null))
+
+
+func _cmd_spawn(cmd: Dictionary) -> Dictionary:
+	var object_kind := str(cmd.get("object_kind", cmd.get("spawn_kind", "")))
+	if object_kind.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	var cell := _cell_of(cmd.get("cell", null))
+	if cell.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	var data_value: Variant = cmd.get("data", {})
+	var data: Dictionary = {}
+	if data_value is Dictionary:
+		data = data_value
+	var at := Vector2i(int(cell[0]), int(cell[1]))
+	if not spawn_object(StringName(object_kind), at, data):
+		return _fail(Model.ERR_BLOCKED)
+	var spawned: Dictionary = {}
+	if _store != null:
+		spawned = _store.at(at)
+	return _ok({"id": str(spawned.get("id", ""))})
+
+
+func _cmd_despawn(cmd: Dictionary) -> Dictionary:
+	var cell := _cell_of(cmd.get("cell", null))
+	if cell.is_empty():
+		return _fail(Model.ERR_BAD_COMMAND)
+	if not despawn_object(Vector2i(int(cell[0]), int(cell[1]))):
+		return _fail(Model.ERR_NO_TARGET)
+	return _ok({})
+
+
+func _movement_gate(cmd: Dictionary) -> String:
+	if bool(_dict_at(Model.WKEY_FLAGS).get("battle_active", false)):
+		return Model.ERR_BATTLE_BUSY
+	var controlled := str(_dict_at(Model.WKEY_PARTY).get("controlled_id", HERO_ID))
+	if cmd.has("hero_id") and str(cmd.get("hero_id", "")) != controlled:
+		return Model.ERR_NOT_OWNER
+	return ""
+
+
+## ---- 状态骨架 / 校验 ----
+
+func _rules_of(config: Dictionary) -> Dictionary:
+	return {
+		"hero_speed_px": float(config.get("hero_speed_px", 300.0)),
+		"reveal_every": int(config.get("reveal_every", 3)),
+		"npc_walk_scale": float(config.get("npc_walk_scale", 0.35)),
+		"monster_battle_rounds": int(config.get("monster_battle_rounds", 0)),
+		"tuning": _dup_value(config.get("tuning", {})),
+		"ai_settings": _dup_value(config.get("ai_settings", {})),
+		"day_minutes": int(config.get("day_minutes", 0)),
+		"night_minutes": int(config.get("night_minutes", 0)),
+	}
+
+
+## 地图状态按引用收（不复制）：objects 必须与仓库 _objects 同一数组，
+## tiles/starts 也不该在 sim 里再存一份 —— 单一真源，get_state 输出时才深拷贝。
+func _normalized_map(raw: Dictionary) -> Dictionary:
+	return {
+		"w": int(raw.get("w", raw.get("width", 0))),
+		"h": int(raw.get("h", raw.get("height", 0))),
+		"tiles": raw.get("tiles", ""),
+		"starts": raw.get("starts", []),
+		"objects": raw.get("objects", []),
+		"solid": raw.get("solid", []),
+	}
+
+
+func _default_clock(day_minutes: int, night_minutes: int, running: bool) -> Dictionary:
+	return {
+		"seconds": 0.0, "days": 0,
+		"day_minutes": day_minutes, "night_minutes": night_minutes,
+		"running": running, "battle_paused": false,
+	}
+
+
+func _default_hero(cell: Array) -> Dictionary:
+	return {
+		"id": HERO_ID, "cell": cell, "facing": -1, "stun_until_minute": 0,
+		"path": [], "path_i": 0, "step_t": 0.0,
+	}
+
+
+func _default_flags() -> Dictionary:
+	return {"battle_active": false, "grid_rev": 0}
+
+
+## 旧档/远程进房缺键时补骨架，保证 get_state 始终结构齐全（不覆盖已有值）。
+func _ensure_skeleton() -> void:
+	if not _state.has(Model.WKEY_V):
+		_state[Model.WKEY_V] = Model.STATE_VERSION
+	if not _state.has(Model.WKEY_RUN):
+		_state[Model.WKEY_RUN] = {"id": "run_local", "seed": 0, "authority": Protocol.AUTH_LOCAL}
+	if not _state.has(Model.WKEY_CONFIG):
+		_state[Model.WKEY_CONFIG] = _rules_of({})
+	if not _state.has(Model.WKEY_MAP):
+		_state[Model.WKEY_MAP] = _normalized_map({})
+	else:
+		var map: Dictionary = _dict_at(Model.WKEY_MAP)
+		if not map.has("w"):
+			map["w"] = int(map.get("width", 0))
+		if not map.has("h"):
+			map["h"] = int(map.get("height", 0))
+		if not map.has("tiles"):
+			map["tiles"] = ""
+		if not map.has("starts"):
+			map["starts"] = []
+		if not map.has("objects"):
+			map["objects"] = []
+		if not map.has("solid"):
+			map["solid"] = []
+		_state[Model.WKEY_MAP] = map
+	if not _state.has(Protocol.STATE_CLOCK):
+		_state[Protocol.STATE_CLOCK] = _default_clock(0, 0, true)
+	if not _state.has(Protocol.STATE_HERO):
+		_state[Protocol.STATE_HERO] = _default_hero([0, 0])
+	if not _state.has(Model.WKEY_PARTY):
+		_state[Model.WKEY_PARTY] = {"controlled_id": HERO_ID, "members": {}}
+	if not _state.has(Protocol.STATE_OBJECTS):
+		_state[Protocol.STATE_OBJECTS] = []
+	if not _state.has(Model.WKEY_NPCS):
+		_state[Model.WKEY_NPCS] = {}
+	if not _state.has(Model.WKEY_MONSTERS):
+		_state[Model.WKEY_MONSTERS] = {}
+	if not _state.has(Protocol.STATE_FOG):
+		_state[Protocol.STATE_FOG] = {"w": 0, "h": 0, "bits": ""}
+	if not _state.has(Model.WKEY_RESOURCES):
+		_state[Model.WKEY_RESOURCES] = {"trees_removed": [], "debris": [], "scorched": []}
+	if not _state.has(Model.WKEY_WEATHER):
+		_state[Model.WKEY_WEATHER] = {"entries": []}
+	if not _state.has(Model.WKEY_DISASTERS):
+		_state[Model.WKEY_DISASTERS] = []
+	if not _state.has(Model.WKEY_WORLD_EVENTS):
+		_state[Model.WKEY_WORLD_EVENTS] = {
+			"now_hour": 0.0, "timeline_index": 0, "cycle_base": 0,
+			"periods": [], "weather_periods": [], "weather_sets": [],
+		}
+	if not _state.has(Model.WKEY_ENCOUNTER):
+		_state[Model.WKEY_ENCOUNTER] = {"pending_monster_id": ""}
+	if not _state.has(Model.WKEY_FLAGS):
+		_state[Model.WKEY_FLAGS] = _default_flags()
+
+
+func _rebuild_blocked() -> void:
+	_blocked.clear()
+	var solid_value: Variant = _dict_at(Model.WKEY_MAP).get("solid", [])
+	if not (solid_value is Array):
+		return
+	var solid: Array = solid_value
+	for raw in solid:
+		var cell := _cell_of(raw)
+		if cell.is_empty():
+			continue
+		_blocked[_cell_key(int(cell[0]), int(cell[1]))] = true
+
+
+func _start_cell(map_state: Dictionary) -> Array:
+	var starts: Variant = map_state.get("starts", [])
+	if not (starts is Array) or (starts as Array).is_empty():
+		return [0, 0]
+	var first: Variant = (starts as Array)[0]
+	var cell := _cell_of(first)
+	if not cell.is_empty():
+		return cell
+	if first is Dictionary:
+		var hero := _cell_of((first as Dictionary).get("hero", null))
+		if not hero.is_empty():
+			return hero
+	return [0, 0]
+
+
+func _cell_error(cell: Array) -> String:
+	var map: Dictionary = _dict_at(Model.WKEY_MAP)
+	var width := int(map.get("w", 0))
+	var height := int(map.get("h", 0))
+	var x := int(cell[0])
+	var y := int(cell[1])
+	if width > 0 and height > 0:
+		if x < 0 or y < 0 or x >= width or y >= height:
+			return Model.ERR_OUT_OF_RANGE
+	if _blocked.has(_cell_key(x, y)):
+		return Model.ERR_BLOCKED
+	return ""
+
+
+## S1 占位路径：先 x 后 y 的直线推进（不含起点）；正式寻路/窗口 A* 归 S4。
+func _line_path(from_value: Variant, target: Array) -> Array:
+	var from := _cell_of(from_value)
+	if from.is_empty():
+		return []
+	var x := int(from[0])
+	var y := int(from[1])
+	var tx := int(target[0])
+	var ty := int(target[1])
+	var path: Array = []
+	while x != tx:
+		x += 1 if tx > x else -1
+		path.append([x, y])
+	while y != ty:
+		y += 1 if ty > y else -1
+		path.append([x, y])
+	return path
+
+
+func _cell_of(value: Variant) -> Array:
+	if value is Vector2i:
+		var as_vector: Vector2i = value
+		return [as_vector.x, as_vector.y]
+	if value is Array:
+		var arr: Array = value
+		if arr.size() >= 2 and _is_number(arr[0]) and _is_number(arr[1]):
+			return [int(arr[0]), int(arr[1])]
+		return []
+	if value is Dictionary:
+		var dict: Dictionary = value
+		if _is_number(dict.get("x", null)) and _is_number(dict.get("y", null)):
+			return [int(dict.get("x", 0)), int(dict.get("y", 0))]
+	return []
+
+
+func _cell_equal(a: Variant, b: Array) -> bool:
+	if b.size() < 2:
+		return false
+	var cell := _cell_of(a)
+	return not cell.is_empty() and int(cell[0]) == int(b[0]) and int(cell[1]) == int(b[1])
+
+
+func _cell_key(x: int, y: int) -> String:
+	return "%d,%d" % [x, y]
+
+
+## ---- RNG 流 / 修订号 / 返回 ----
+
+func _seed_rngs(run_seed: int) -> void:
+	var overrides_value: Variant = _ports.get("rng_seeds", {})
+	var overrides: Dictionary = {}
+	if overrides_value is Dictionary:
+		overrides = overrides_value
+	_rng.clear()
+	for stream in Model.RNG_STREAMS:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = _derive_seed(run_seed, str(stream))
+		var override_value := int(overrides.get(stream, 0))
+		if override_value != 0:
+			rng.seed = override_value
+		_rng[str(stream)] = rng
+
+
+func _restore_rngs() -> void:
+	var states: Dictionary = _dict_at(Model.WKEY_RNG)
+	var run_seed := int(_dict_at(Model.WKEY_RUN).get("seed", 0))
+	_rng.clear()
+	for stream in Model.RNG_STREAMS:
+		var rng := RandomNumberGenerator.new()
+		var state_value: Variant = states.get(stream, null)
+		if _is_number(state_value):
+			rng.state = int(state_value)
+		else:
+			rng.seed = _derive_seed(run_seed, str(stream))
+		_rng[str(stream)] = rng
+
+
+func _rng_states() -> Dictionary:
+	var out := {}
+	for stream in Model.RNG_STREAMS:
+		var rng: Variant = _rng.get(stream, null)
+		if rng == null:
+			out[str(stream)] = 0
+		else:
+			out[str(stream)] = int((rng as RandomNumberGenerator).state)
+	return out
+
+
+func _derive_seed(run_seed: int, stream: String) -> int:
+	return run_seed + int(Model.RNG_SEED_OFFSETS.get(stream, 0))
+
+
+func _grid_rev() -> int:
+	return int(_dict_at(Model.WKEY_FLAGS).get("grid_rev", 0))
+
+
+func _bump_rev() -> int:
+	var flags: Dictionary = _dict_at(Model.WKEY_FLAGS)
+	var rev := int(flags.get("grid_rev", 0)) + 1
+	flags["grid_rev"] = rev
+	_state[Model.WKEY_FLAGS] = flags
+	return rev
+
+
+func _emit_state_changed(keys: Array) -> void:
+	state_changed.emit({"rev": _grid_rev(), "keys": keys})
+
+
+func _ok(data: Dictionary = {}) -> Dictionary:
+	return {"ok": true, "error": "", "code": 0, "data": data, "rev": _grid_rev()}
+
+
+func _fail(err: String) -> Dictionary:
+	return {"ok": false, "error": err, "code": Model.code_of(err), "data": {}, "rev": _grid_rev()}
+
+
+## ---- 小工具 ----
+
+func _dict_at(key: String) -> Dictionary:
+	var value: Variant = _state.get(key, {})
+	if value is Dictionary:
+		return value as Dictionary
+	return {}
+
+
+func _dup_value(value: Variant) -> Variant:
+	if value is Dictionary:
+		return (value as Dictionary).duplicate(true)
+	if value is Array:
+		return (value as Array).duplicate(true)
+	return value
+
+
+func _is_number(value: Variant) -> bool:
+	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT

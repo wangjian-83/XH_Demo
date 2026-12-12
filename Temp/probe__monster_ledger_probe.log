@@ -1,0 +1,26 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PASSAGE 整块占地清掉 4 件物件
+  PASS 生成 3 只怪（实测 3）
+  PASS 账本登记全量 3 条（实测 3）
+  PASS 初始全部存活
+  PASS 槽位字段与物件一致（敌人/出生格/有效频率）
+  PASS 仓库拆掉一只怪
+  PASS 拆怪 → 死槽 + 死亡天 3
+  PASS 总数 3、存活 2、死亡 1（总量守恒）
+  PASS record_death 记山魈死亡
+  PASS 死亡天记 5（取实时天数）
+  PASS 重复记死亡被拒（幂等）
+  PASS record_death 不拆物件（物件还在仓库）
+  PASS 补刷回出生格（仓库收下）
+  PASS 补回 → 槽复活、死亡天清掉
+  PASS 补回不产生重复槽（总数仍 3）
+  PASS 新怪进仓库（仓库自动补 id）
+  PASS 未知怪补新槽（总数 4、存活 3）
+  PASS 新槽按仓库补的 id 登记
+  PASS 宝箱增删不影响账本（仍 4）
+  PASS clear 清空槽位
+  PASS clear 后仓库增删不再进账（信号已断）
+RESULT: 20 passed, 0 failed

@@ -1,0 +1,158 @@
+[
+  {
+    "id": 7,
+    "name": "合成·雷纹皮甲",
+    "door": "synth",
+    "desc": "合成盒：护甲×2 + 矿石×2 + 雷符×1。",
+    "components": [
+      {
+        "match": {
+          "category": "equipment",
+          "equipType": "armor"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "material",
+          "materialType": "ore"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "rune",
+          "runeType": "thunder"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "blueprint": "",
+    "durationSeconds": 2.0,
+    "workbench": "none",
+    "landing": "bag",
+    "failPenalty": 0.3,
+    "outputMode": "generated",
+    "genName": "皮甲",
+    "genSlot": "armor",
+    "genIcon": "chest-armor",
+    "genAffixPool": [
+      "坚韧",
+      "护体"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "合成·风纹战靴",
+    "door": "synth",
+    "desc": "合成盒：护甲×2 + 皮革×2 + 风符×1。",
+    "components": [
+      {
+        "match": {
+          "category": "equipment",
+          "equipType": "armor"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "material",
+          "materialType": "leather"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "rune",
+          "runeType": "wind"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "blueprint": "",
+    "durationSeconds": 2.0,
+    "workbench": "none",
+    "landing": "bag",
+    "failPenalty": 0.3,
+    "outputMode": "generated",
+    "genName": "战靴",
+    "genSlot": "boots",
+    "genIcon": "boots",
+    "genAffixPool": [
+      "轻身",
+      "坚韧"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "合成·灵纹长剑",
+    "door": "synth",
+    "desc": "合成盒：武器×2 + 矿石×2 + 风符×1。",
+    "components": [
+      {
+        "match": {
+          "category": "equipment",
+          "equipType": "weapon"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "material",
+          "materialType": "ore"
+        },
+        "threshold": 2.0
+      },
+      {
+        "match": {
+          "category": "rune",
+          "runeType": "wind"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "blueprint": "",
+    "durationSeconds": 2.0,
+    "workbench": "none",
+    "landing": "bag",
+    "failPenalty": 0.3,
+    "outputMode": "generated",
+    "genName": "长剑",
+    "genSlot": "weapon",
+    "genIcon": "crossed-swords",
+    "genAffixPool": [
+      "锋锐",
+      "会心"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "合成·金创药",
+    "door": "synth",
+    "desc": "合成盒：草药×3 + 容器×1。",
+    "output": {
+      "治疗药水": 2
+    },
+    "components": [
+      {
+        "match": {
+          "category": "material",
+          "materialType": "herb"
+        },
+        "threshold": 3.0
+      },
+      {
+        "match": {
+          "category": "material",
+          "materialType": "container"
+        },
+        "threshold": 1.0
+      }
+    ],
+    "blueprint": "",
+    "durationSeconds": 2.0,
+    "workbench": "none",
+    "landing": "bag",
+    "failPenalty": 0.3
+  }
+]

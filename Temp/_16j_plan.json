@@ -1,0 +1,301 @@
+{
+  "files": [
+    {
+      "path": "Addons/AiGraph/plugin.gd",
+      "scene": {
+        "_mount_panel": "MountPanel",
+        "_unmount_panel": "UnmountPanel",
+        "_reload_panel": "ReloadPanel"
+      },
+      "member": {
+        "_panel": "panel",
+        "_dock": "dock"
+      },
+      "scopes": [
+        {
+          "start": 29,
+          "end": 50,
+          "names": {
+            "resource": "_resource",
+            "script": "_script"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Addons/AiGraph/path_route.gd",
+      "scene": {
+        "view_world_size": "ViewWorldSize",
+        "default_route": "DefaultRoute",
+        "cell_to_world": "CellToWorld",
+        "world_to_cell": "WorldToCell",
+        "route_points": "RoutePoints"
+      },
+      "member": {},
+      "scopes": [
+        {
+          "start": 27,
+          "end": 33,
+          "names": {
+            "view_px": "viewPx",
+            "z": "_z"
+          }
+        },
+        {
+          "start": 34,
+          "end": 46,
+          "names": {
+            "view_px": "viewPx",
+            "margin_cells": "marginCells",
+            "world_w": "_worldW",
+            "half": "_half",
+            "a": "_a",
+            "b": "_b"
+          }
+        },
+        {
+          "start": 47,
+          "end": 50,
+          "names": {
+            "cell_pos": "cellPos"
+          }
+        },
+        {
+          "start": 51,
+          "end": 55,
+          "names": {
+            "world_pos": "worldPos"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Addons/AiGraph/ai_settings_panel.gd",
+      "scene": {
+        "_build_ui": "BuildUi",
+        "_on_reload": "OnReload",
+        "_on_save": "OnSave",
+        "debug_load": "DebugLoad",
+        "debug_load_dict": "DebugLoadDict",
+        "debug_save": "DebugSave",
+        "_load_data": "LoadData",
+        "_load_status_text": "LoadStatusText",
+        "_rebuild_fields": "RebuildFields",
+        "_build_value_row": "BuildValueRow",
+        "_make_scalar_spin": "MakeScalarSpin",
+        "_on_field_value_changed": "OnFieldValueChanged",
+        "_on_bool_toggled": "OnBoolToggled",
+        "_make_button": "MakeButton",
+        "_make_name_label": "MakeNameLabel",
+        "_set_status": "SetStatus",
+        "_label_for": "LabelFor",
+        "_count_nested": "CountNested",
+        "_clear_children": "ClearChildren",
+        "_normalize_path": "NormalizePath",
+        "debug_state": "DebugState",
+        "debug_values": "DebugValues",
+        "debug_set_bool": "DebugSetBool",
+        "debug_set_scalar": "DebugSetScalar",
+        "debug_set_nested": "DebugSetNested",
+        "_set_spin_value": "SetSpinValue"
+      },
+      "member": {
+        "data_path": "dataPath",
+        "_data": "data",
+        "_status": "status",
+        "_fields_box": "fieldsBox",
+        "_bool_checks": "boolChecks",
+        "_scalar_spins": "scalarSpins",
+        "_nested_spins": "nestedSpins"
+      },
+      "scopes": [
+        {
+          "start": 63,
+          "end": 98,
+          "names": {
+            "head": "_head",
+            "toolbar": "_toolbar",
+            "scroll": "_scroll",
+            "hint": "_hint"
+          }
+        },
+        {
+          "start": 109,
+          "end": 130,
+          "names": {
+            "path": "_path",
+            "text": "_text",
+            "typed": "_typed",
+            "parsed": "_parsed"
+          }
+        },
+        {
+          "start": 136,
+          "end": 159,
+          "names": {
+            "path": "_path",
+            "backup_path": "_backupPath",
+            "backup": "_backup",
+            "file": "_file"
+          }
+        },
+        {
+          "start": 166,
+          "end": 175,
+          "names": {
+            "field_count": "_fieldCount"
+          }
+        },
+        {
+          "start": 176,
+          "end": 190,
+          "names": {
+            "hint": "_hint",
+            "key": "_key"
+          }
+        },
+        {
+          "start": 191,
+          "end": 235,
+          "names": {
+            "section_key": "sectionKey",
+            "row": "_row",
+            "check": "_check",
+            "spin": "_spin",
+            "header": "_header",
+            "child_key": "_childKey",
+            "label": "_label"
+          }
+        },
+        {
+          "start": 236,
+          "end": 248,
+          "names": {
+            "spin": "_spin",
+            "is_int": "_isInt"
+          }
+        },
+        {
+          "start": 249,
+          "end": 252,
+          "names": {
+            "new_value": "newValue",
+            "is_int": "isInt"
+          }
+        },
+        {
+          "start": 259,
+          "end": 265,
+          "names": {
+            "button": "_button"
+          }
+        },
+        {
+          "start": 266,
+          "end": 272,
+          "names": {
+            "label": "_label"
+          }
+        },
+        {
+          "start": 286,
+          "end": 294,
+          "names": {
+            "total": "_total",
+            "key": "_key",
+            "inner": "_inner"
+          }
+        },
+        {
+          "start": 295,
+          "end": 300,
+          "names": {
+            "child": "_child"
+          }
+        },
+        {
+          "start": 337,
+          "end": 343,
+          "names": {
+            "raw": "_raw"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Addons/AiGraph/tree_graph.gd",
+      "scene": {
+        "_style_minimap": "StyleMinimap",
+        "_minimap_control": "MinimapControl",
+        "_find_minimap": "FindMinimap",
+        "debug_minimap_node_style": "DebugMinimapNodeStyle",
+        "_on_begin_move": "OnBeginMove",
+        "_on_end_move": "OnEndMove",
+        "_local_rect": "LocalRect"
+      },
+      "member": {
+        "_moving": "moving",
+        "_last_zoom": "lastZoom",
+        "_last_scroll": "lastScroll"
+      },
+      "scopes": [
+        {
+          "start": 20,
+          "end": 38,
+          "names": {
+            "built_in_layer": "_builtInLayer"
+          }
+        },
+        {
+          "start": 39,
+          "end": 50,
+          "names": {
+            "minimap": "_minimap",
+            "box": "_box"
+          }
+        },
+        {
+          "start": 56,
+          "end": 66,
+          "names": {
+            "child": "_child",
+            "deeper": "_deeper"
+          }
+        },
+        {
+          "start": 67,
+          "end": 73,
+          "names": {
+            "minimap": "_minimap"
+          }
+        },
+        {
+          "start": 91,
+          "end": 125,
+          "names": {
+            "inverse": "_inverse",
+            "connection": "_connection",
+            "from_node": "_fromNode",
+            "to_node": "_toNode",
+            "from_rect": "_fromRect",
+            "to_rect": "_toRect",
+            "start": "_start",
+            "end": "_end",
+            "points": "_points",
+            "forward": "_forward",
+            "bus_y": "_busY"
+          }
+        },
+        {
+          "start": 126,
+          "end": 130,
+          "names": {
+            "global": "_global",
+            "a": "_a",
+            "b": "_b"
+          }
+        }
+      ]
+    }
+  ]
+}

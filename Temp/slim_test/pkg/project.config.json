@@ -1,0 +1,26 @@
+{
+  "appid": "tt50cc2671ceb1b15102",
+  "engineInfos": [
+    {
+      "name": "godot",
+      "version": "4.5.2"
+    }
+  ],
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "__MACOSX"
+      },
+      {
+        "type": "file",
+        "value": ".gdignore"
+      }
+    ],
+    "include": []
+  },
+  "projectname": "循环",
+  "setting": {
+    "urlCheck": true
+  }
+}

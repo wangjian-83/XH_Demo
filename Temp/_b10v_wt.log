@@ -1,0 +1,31 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 真实武器行按武器槽判定为投掷道具：短斧
+  PASS 真实武器行按武器槽判定为投掷道具：青锋剑粗胚
+  PASS 真实武器行按武器槽判定为投掷道具：青锋剑精制
+  PASS 真实武器行按武器槽判定为投掷道具：青锋剑灵纹
+  PASS 真实武器行按武器槽判定为投掷道具：学徒宽斧
+  PASS 非武器装备不算战斗道具：玄铁甲精制
+  PASS 非武器装备不算战斗道具：疾风靴粗胚
+  PASS 非武器装备不算战斗道具：铁盔
+  PASS 真实战斗服务建池成功
+  蓝方道具池 = { "青锋剑粗胚": 5, "青锋剑精制": 3, "青锋剑灵纹": 1, "短斧": 1, "小血瓶": 1, "四君子汤": 1, "治疗药水": 1 }
+  PASS 背包短斧进入战斗道具池
+  PASS 背包青锋剑精制进入战斗道具池
+  PASS 护甲不进战斗道具池
+  PASS 材料不进战斗道具池
+  面板武器条目 = ["青锋剑粗胚", "青锋剑精制", "青锋剑灵纹", "短斧"]
+  PASS 面板战斗道具分类含背包武器
+  蓝方位置=(1, 4) 敌方位置=(10, 4)
+  短斧目标格数=40 含敌格=true
+  PASS 投掷目标格覆盖敌人所在格
+  PASS 短斧投掷结算成功
+  PASS 投掷后池内短斧归零
+  PASS 投掷造成实际伤害
+  PASS 本场使用记录短斧 ×1
+  PASS 战后按使用数从背包扣掉短斧
+RESULT: 21 passed, 0 failed

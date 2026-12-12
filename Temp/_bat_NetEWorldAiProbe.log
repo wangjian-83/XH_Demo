@@ -1,0 +1,61 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+PASS 001: 能读取 res://Assets/Scripts/Adventure/sim/WorldSim.gd
+PASS 002: WorldSim.gd 无禁词（命中：[]）
+PASS 003: 能读取 res://Assets/Scripts/Adventure/sim/WorldSimModelDefine.gd
+PASS 004: WorldSimModelDefine.gd 无禁词（命中：[]）
+PASS 005: 能读取 res://Assets/Scripts/Adventure/sim/WorldSimCodec.gd
+PASS 006: WorldSimCodec.gd 无禁词（命中：[]）
+PASS 007: 能读取 WorldView.gd
+PASS 008: 视图无 AI 格直写（monsterBrains[）
+PASS 009: 视图无 AI 格直写（npcBrain.TickNpcAI(）
+PASS 010: 视图无 AI 格直写（monsterScheduler.Tick(）
+PASS 011: 视图无 AI 格直写（control.tick(delta)）
+PASS 012: 视图经 sim.Tick( 委托
+PASS 013: 视图经 sim.TickInteraction( 委托
+PASS 014: 视图经 sim.DigLedger( 委托
+PASS 015: 视图经 sim.GameHours( 委托
+PASS 016: WorldSim 有 SetupMonsterAI
+PASS 017: WorldSim 有 SetupNpcAI
+PASS 018: WorldSim 有 TickMonsterAI
+PASS 019: WorldSim 有 TickNpcAI
+PASS 020: WorldSim 有 NpcAIFallback
+PASS 021: WorldSim 有 DisposeMonsterAI
+PASS 022: WorldSim 有 DisposeNpcAI
+PASS 023: WorldSim 有 MonsterBrains
+PASS 024: WorldSim 有 MonsterScheduler
+PASS 025: WorldSim 有 NpcBrain
+PASS 026: 装配前 scheduler 为空
+PASS 027: 装配前 brains 为空
+PASS 028: 装配前 npc_brain 为空
+PASS 029: SetupMonsterAI 建出调度器
+PASS 030: 调度器吃进 think 预算（2000 us）
+PASS 031: 未 SetupLedger 时活跃窗为空
+PASS 032: 门面引用落账
+PASS 033: SetupNpcAI 建出 NPC 脑
+PASS 034: NPC 脑吃进默认图 id
+PASS 035: DisposeMonsterAI 清空执行器
+PASS 036: DisposeMonsterAI 解绑门面
+PASS 037: DisposeNpcAI 清空 NPC 脑
+PASS 038: SetBrains 收 3 只
+PASS 039: 调度器内部列表有序容器
+PASS 040: 预算为 0 也至少跑一只（1）
+PASS 041: 轮转游标推进（分帧预算）
+PASS 042: Clear 清空列表
+PASS 043: 怪物脑从物件坐标起格
+PASS 044: 怪物脑 uid 落账
+PASS 045: 怪物脑 Dispose 幂等
+PASS 046: NPC 脑默认图 id 落账
+PASS 047: NPC 脑感知半径落账
+PASS 048: MODEL 有 WEVT_MONSTER_STEP
+PASS 049: MODEL 有 WEVT_NPC_STEP
+PASS 050: MODEL 有 WEVT_NPC_FACING
+PASS 051: MODEL 有 WCMD_DIALOGUE
+PASS 052: MODEL 有 WCMD_MEMBER_AI
+PASS 053: MODEL 有 ERR_BAD_COMMAND
+PASS 054: WorldSim 暴露 EventsOut 事件通道
+PASS 055: 未知命令返回 bad_command
+PASS 056: 空命令返回 bad_command
+[NETE_WORLD_AI] RESULT pass=56 fail=0

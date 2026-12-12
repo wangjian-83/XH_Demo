@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1,
+    "name": "白泽",
+    "desc": "游荡山野的白色灵兽，群起时极难对付。",
+    "icon": "skull-mask",
+    "sprite": "art/units/baize.webp",
+    "size_w": 2,
+    "size_h": 2,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 1,
+    "is_boss": false,
+    "stats": {
+      "atk": 13,
+      "max_hp": 170,
+      "def": 4,
+      "speed": 15,
+      "crit": 0.05,
+      "dodge": 0.02,
+      "crit_damage": 1.4
+    },
+    "skills": [
+      1,
+      6
+    ],
+    "ai": "enemy_melee",
+    "loot": "battle_common",
+    "tag": "enemy_wolf"
+  },
+  {
+    "id": 2,
+    "name": "山魈",
+    "desc": "盘踞山道的山魈，挥杖驱赶过路人。",
+    "icon": "skull-mask",
+    "sprite": "art/units/shanxiao.webp",
+    "size_w": 2,
+    "size_h": 2,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 2,
+    "is_boss": false,
+    "stats": {
+      "atk": 17,
+      "max_hp": 230,
+      "def": 7,
+      "speed": 13,
+      "crit": 0.08,
+      "dodge": 0.03,
+      "crit_damage": 1.5,
+      "max_mp": 40
+    },
+    "skills": [
+      1,
+      7
+    ],
+    "ai": "enemy_melee",
+    "loot": "battle_common",
+    "tag": "enemy_bandit"
+  },
+  {
+    "id": 3,
+    "name": "麒麟",
+    "desc": "被深渊气息侵蚀的麒麟，以寒灵气远击。",
+    "icon": "skull-mask",
+    "sprite": "art/units/qilin.webp",
+    "size_w": 3,
+    "size_h": 1,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 3,
+    "is_boss": false,
+    "stats": {
+      "atk": 20,
+      "max_hp": 200,
+      "def": 5,
+      "speed": 21,
+      "crit": 0.12,
+      "dodge": 0.05,
+      "crit_damage": 1.6,
+      "max_mp": 40
+    },
+    "skills": [
+      1,
+      3
+    ],
+    "ai": "enemy_ranged",
+    "loot": "battle_elite",
+    "tag": "enemy_archer"
+  },
+  {
+    "id": 4,
+    "name": "妖蛮",
+    "desc": "盘踞深渊入口的蛇尾妖蛮。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguai_brute.webp",
+    "size_w": 2,
+    "size_h": 3,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 5,
+    "is_boss": true,
+    "stats": {
+      "atk": 28,
+      "max_hp": 620,
+      "def": 18,
+      "speed": 10,
+      "crit": 0.06,
+      "dodge": 0,
+      "crit_damage": 1.5
+    },
+    "skills": [
+      8,
+      1
+    ],
+    "ai": "boss_control_bt",
+    "loot": "boss",
+    "tag": "boss_stone"
+  },
+  {
+    "id": 5,
+    "name": "妖姬",
+    "desc": "以魂火滋养深渊的妖姬。",
+    "icon": "skull-mask",
+    "sprite": "art/units/yaoguai_enchantress.webp",
+    "size_w": 1,
+    "size_h": 3,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 6,
+    "is_boss": true,
+    "stats": {
+      "atk": 34,
+      "max_hp": 520,
+      "def": 10,
+      "speed": 16,
+      "crit": 0.1,
+      "dodge": 0.03,
+      "crit_damage": 1.7,
+      "max_mp": 90
+    },
+    "skills": [
+      9,
+      7
+    ],
+    "ai": "boss_control_bt",
+    "loot": "boss",
+    "tag": "boss_warlock"
+  },
+  {
+    "id": 6,
+    "name": "无面剑主",
+    "desc": "没有面孔的剑客，每一击都像在试炼。",
+    "icon": "skull-mask",
+    "sprite": "art/units/swordswoman_female.webp",
+    "size_w": 1,
+    "size_h": 2,
+    "locomotion": {
+      "modes": [
+        "ground"
+      ],
+      "active": "ground"
+    },
+    "level": 7,
+    "is_boss": true,
+    "stats": {
+      "atk": 40,
+      "max_hp": 480,
+      "def": 12,
+      "speed": 24,
+      "crit": 0.15,
+      "dodge": 0.08,
+      "crit_damage": 1.8
+    },
+    "skills": [
+      8,
+      1
+    ],
+    "ai": "boss_aggressive",
+    "loot": "boss",
+    "tag": "boss_blade"
+  }
+]

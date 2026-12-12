@@ -1,0 +1,120 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+---- 底座级装配 ----
+CHECK boot前模块零装载=true
+SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'RefCounted (ServiceRegistry)'.
+   at: _case_assembly (res://tests/_netZ_full_chain_probe.gd:44)
+   GDScript backtrace (most recent call first):
+       [0] _case_assembly (res://tests/_netZ_full_chain_probe.gd:44)
+       [1] _run (res://tests/_netZ_full_chain_probe.gd:23)
+       [2] _ready (res://tests/_netZ_full_chain_probe.gd:18)
+---- 登录链 C→A→D ----
+CHECK login_ok=true
+CHECK mock_uid逐字=true
+CHECK token非空=true
+CHECK 壳含save_rev=true
+CHECK 壳含has_save=true
+CHECK account已登录=true
+CHECK account_uid一致=true
+CHECK net已鉴权=true
+CHECK net_auth_uid一致=true
+CHECK authed恰好派发一次=true
+CHECK 登录期零NETWORK_ERROR=true
+---- 拉档链 B→A→D ----
+CHECK load_remote_ok=true
+CHECK 壳含created=true
+CHECK 壳含save_rev=true
+CHECK rev与壳一致=true
+CHECK 拉档后不dirty=true
+CHECK 内存有白名单键_profile=true
+CHECK 内存有白名单键_inventory=true
+CHECK 内存有白名单键_board=true
+CHECK 内存有白名单键_cube=true
+CHECK 内存有白名单键_meta=true
+CHECK 内存有白名单键_flags=true
+CHECK 内存有白名单键_statistics=true
+CHECK 内存有白名单键_settings=true
+CHECK 内存有白名单键_version=true
+CHECK battlefield只在内存=true
+---- 上传链 + 白名单 + 迁移号 ----
+CHECK 改后dirty=true
+CHECK flush_async_ok=true
+CHECK 真上传了=true
+CHECK rev递增=true
+CHECK 上传后不dirty=true
+CHECK 服务器回读ok=true
+CHECK 服务器rev一致=true
+CHECK 服务器收到marker=true
+CHECK 服务器无battlefield=true
+CHECK 服务器带version=true
+CHECK 服务器有白名单键_profile=true
+CHECK 服务器有白名单键_inventory=true
+CHECK 服务器有白名单键_board=true
+CHECK 服务器有白名单键_cube=true
+CHECK 服务器有白名单键_meta=true
+CHECK 服务器有白名单键_flags=true
+CHECK 服务器有白名单键_statistics=true
+CHECK 服务器有白名单键_settings=true
+CHECK 无改动不重复上传=true
+---- 服务器护栏 429 / 409 ----
+CHECK 紧接PUT吃429=true
+CHECK 旧rev吃409=true
+CHECK 409带服务器rev=true
+CHECK 护栏未改服务器rev=true
+---- 429 排队不丢（真等限频窗口）----
+CHECK 限频后仍传成功=true
+CHECK 限频后不dirty=true
+CHECK 服务器收到限频后的改动=true
+---- 409 最后写入者胜 ----
+CHECK 冲突后仍ok=true
+CHECK 冲突标记=true
+CHECK rev跟服务器=true
+CHECK 本地改动被覆盖=true
+CHECK 覆盖后不dirty=true
+---- 五服务默认全关 ----
+CHECK 默认关_chat=true
+CHECK 默认关_rank=true
+CHECK 默认关_mail=true
+CHECK 默认关_achievementOnline=true
+CHECK chat_send_disabled=true
+CHECK 关闭时不改频道=true
+CHECK rank_submit_disabled=true
+CHECK mail_claim_disabled=true
+CHECK chat_history空=true
+CHECK rank_top空=true
+CHECK mail_list空=true
+CHECK 频道在0..63=true
+CHECK 频道可复算=true
+---- 广告底座 + 关窗上传 ----
+CHECK ads非空=true
+CHECK ads未暂停=true
+SCRIPT ERROR: Invalid call. Nonexistent function 'is_busy' in base 'Node (AdService.gd)'.
+   at: _case_ads_and_quit (res://tests/_netZ_full_chain_probe.gd:203)
+   GDScript backtrace (most recent call first):
+       [0] _case_ads_and_quit (res://tests/_netZ_full_chain_probe.gd:203)
+       [1] _run (res://tests/_netZ_full_chain_probe.gd:35)
+       [2] _case_conflict_last_writer_wins (res://tests/_netZ_full_chain_probe.gd:176)
+       [3] FlushAsync (res://Assets/Scripts/Core/save/SaveStore.gd:176)
+       [4] SettleOnce (res://Assets/Scripts/Core/save/SaveStore.gd:193)
+       [5] UploadDriver (res://Assets/Scripts/Core/save/SaveStore.gd:300)
+       [6] UploadOnce (res://Assets/Scripts/Core/save/SaveStore.gd:355)
+       [7] LoadRemote (res://Assets/Scripts/Core/save/RemoteBackend.gd:19)
+       [8] GetSave (res://Assets/Scripts/Net/NetService.gd:183)
+       [9] Request (res://Assets/Scripts/Net/Transport.gd:47)
+       [10] Execute (res://Assets/Scripts/Net/Transport.gd:63)
+       [11] Send (res://Assets/Scripts/Net/Transport.gd:80)
+       [12] RequestJson (res://Assets/Scripts/Core/net/HttpUtil.gd:28)
+---- boot 次序 ----
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+CHECK boot返回true=true
+CHECK boot后模块非空=true
+SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'RefCounted (ServiceRegistry)'.
+   at: _case_boot_order (res://tests/_netZ_full_chain_probe.gd:218)
+   GDScript backtrace (most recent call first):
+       [0] _case_boot_order (res://tests/_netZ_full_chain_probe.gd:218)
+       [1] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+CHECK 不产生本地存档文件=true
+CHECK 没有slot_0.json=true
+NETZ_FULLCHAIN_PASS=77 FAIL=0

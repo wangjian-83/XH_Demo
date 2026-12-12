@@ -1,0 +1,33 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 真实物品表可按名称读取无 tag 药品：小血瓶
+  PASS 药品进入真实背包：小血瓶
+  PASS 真实背包统计药品数量：小血瓶
+  PASS 真实物品表可按名称读取无 tag 药品：四君子汤
+  PASS 药品进入真实背包：四君子汤
+  PASS 真实背包统计药品数量：四君子汤
+  PASS 真实物品表可按名称读取无 tag 药品：治疗药水
+  PASS 药品进入真实背包：治疗药水
+  PASS 真实背包统计药品数量：治疗药水
+  PASS 真实战斗服务成功建池
+  PASS 真实战斗池包含三种药品
+  PASS 战斗侧栏生成三条真实药品数据
+  PASS 点击使用物品打开独立面板
+  PASS 独立面板实例存在
+  PASS 药品分类实际显示三种真实药品
+  PASS 面板显示真实药品名称与数量
+  PASS 无战斗道具时显示空状态
+  PASS 战斗道具进入真实背包：青锋剑
+  PASS 战斗道具进入真实背包：火攻灵符
+  PASS 带战斗道具时真实战斗服务成功建池
+  PASS 真实背包有武器和符文时战斗道具分类显示两条
+  PASS 战斗道具分类显示真实武器和符文名称
+  PASS 空战斗池打开面板时从当前背包恢复三种药品
+  PASS 恢复后战斗核道具池包含三种药品与两件战斗道具
+  PASS 恢复后的药品可真实使用并消耗
+  PASS 本场已使用道具后空池不会重新补充
+RESULT: 27 passed, 0 failed

@@ -1,0 +1,12 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Invalid call. Nonexistent function 'Setup' in base 'RefCounted (world_team_ledger.gd)'.
+   at: _test_team_units (res://tests/_battle_request_probe.gd:50)
+   GDScript backtrace (most recent call first):
+       [0] _test_team_units (res://tests/_battle_request_probe.gd:50)
+       [1] _run (res://tests/_battle_request_probe.gd:34)
+PROBE 战斗服务提供显式双方解析 FAIL
+PROBE first_fail: 战斗服务提供显式双方解析
+RESULT: 0 passed, 1 failed

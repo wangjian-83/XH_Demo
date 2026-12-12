@@ -1,0 +1,58 @@
+FAIL  NPC 下拉显示中文名（）
+FAIL  birdFlightBt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  gt + 小时 有比较值控件
+FAIL  monsterGuardBt 追踪摘要显示「追踪」
+FAIL  npcNear 的「指定 NPC」是下拉
+FAIL  set 动作的变量值是数值控件
+FAIL  set 动作的变量名是下拉（不用手写键）
+FAIL  useItem 显示道具下拉（中文名）
+FAIL  useItem 的 ID 写进 item
+FAIL  wander 的半径 / 停留区间用可视控件呈现
+FAIL  业务条件参数用 SpinBox 呈现
+FAIL  业务条件数值带单位「格」
+FAIL  优先级选择的子节点出现「优先级」数字
+FAIL  低优先级写回节点
+FAIL  侧栏有「说明」多行输入框
+FAIL  保存 id 取文件名 smoke_bt
+FAIL  保存到临时目录
+FAIL  保存的 JSON 可解析
+FAIL  卡片折叠随 editor.card_collapsed 保存
+FAIL  叶子节点没有整支折叠，但有卡片折叠（▾）
+FAIL  商贩Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  图列表仍列出主 AI（贤妻/泼皮/小翠）
+FAIL  图名称按 JSON 的 name 显示中文
+FAIL  城镇日常Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  导出保留子节点优先级 9
+FAIL  左值=物品数量 时出现道具下拉
+FAIL  左值=自身有状态 时出现状态下拉（中文名）
+FAIL  左值=自身有状态 时状态 ID 写进 key
+FAIL  带黑板的图能保存
+FAIL  引用图下拉列出了现有图
+FAIL  引用图下拉列出同用途行为树 城镇日常Bt
+FAIL  引用图下拉把子流程标出来（不冒充独立 AI）
+FAIL  引用图下拉能选到子流程
+FAIL  找到动作节点的 GraphNode
+FAIL  找到根节点的 GraphNode
+FAIL  折叠后子、孙节点隐藏
+FAIL  折叠状态写进模型
+FAIL  折叠状态随 editor.collapsed 保存
+FAIL  新动作节点 id = action_1
+FAIL  新条件节点 id = condition_1
+FAIL  有子节点的节点带整支折叠按钮（-）
+FAIL  条件摘要中文：条件名 + 目标 NPC（子节点：0）
+FAIL  泼皮Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  泼皮选目标Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  画布卡片上显示节点说明
+FAIL  画布节点标题带中文类型名（）
+FAIL  第二个子节点也有「优先级」数字
+FAIL  算子比较值框可编辑
+FAIL  行为树图列表列出 smoke_bt
+FAIL  说明写回节点属性
+FAIL  贤妻平静Bt 校验通过（「未知类型」的类型不受支持。 / 「未知类型」的类型不受支持。）
+FAIL  贤妻生气Bt 校验通过（「未知类型」的类型不受支持。）
+FAIL  输出以 { 换行开始
+FAIL  输出是 2 空格缩进
+FAIL  高优先级写回节点
+FAIL  黑板变量值写进 props
+FAIL  黑板变量名写进 props
+RESULT: FAIL (57 failed / 306 checks)

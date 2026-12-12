@@ -1,0 +1,1581 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://Addons/RandomMapEditor/map_editor_panel.gd" id="1_panel"]
+[ext_resource type="Script" path="res://Addons/RandomMapEditor/map_preview.gd" id="2_preview"]
+[ext_resource type="Shader" path="res://Assets/Resources/Shaders/iso_ground.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/tiles/grass_plain.webp" id="4_plain"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/tiles/grass_tufts.webp" id="5_tufts"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/tiles/grass_flowers.webp" id="6_flowers"]
+[ext_resource type="Script" path="res://Addons/RandomMapEditor/map_overlay.gd" id="7_overlay"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/dirt.webp" id="8_dirt"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/forest.webp" id="9_forest"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/rock.webp" id="10_rock"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/water.webp" id="11_water"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/dirt_path.webp" id="12_path"]
+[ext_resource type="Texture2D" path="res://Assets/Resources/Texture/world/terrain/cobble.webp" id="13_cobble"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_terrain"]
+shader = ExtResource("3_shader")
+shader_parameter/tex_grass_plain = ExtResource("4_plain")
+shader_parameter/tex_grass_tufts = ExtResource("5_tufts")
+shader_parameter/tex_grass_flowers = ExtResource("6_flowers")
+shader_parameter/tex_dirt = ExtResource("8_dirt")
+shader_parameter/tex_forest = ExtResource("9_forest")
+shader_parameter/tex_rock = ExtResource("10_rock")
+shader_parameter/tex_water = ExtResource("11_water")
+shader_parameter/tex_path_dirt = ExtResource("12_path")
+shader_parameter/tex_path_cobble = ExtResource("13_cobble")
+
+[node name="MapEditorPanel" type="MarginContainer"]
+custom_minimum_size = Vector2(360, 0)
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 18
+script = ExtResource("1_panel")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Box" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "随机冒险地图"
+
+[node name="Line" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="MapParamsHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MapParamsTitle" type="Label" parent="Scroll/Box/MapParamsHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "地图参数"
+
+[node name="MapParamsToggle" type="Button" parent="Scroll/Box/MapParamsHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开地图参数"
+
+[node name="PreviewPanel" type="PanelContainer" parent="Scroll/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewMargin" type="MarginContainer" parent="Scroll/Box/PreviewPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="MapPreview" type="Control" parent="Scroll/Box/PreviewPanel/PreviewMargin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 320)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_preview")
+
+[node name="Terrain" type="ColorRect" parent="Scroll/Box/PreviewPanel/PreviewMargin/MapPreview"]
+material = SubResource("ShaderMaterial_terrain")
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Overlay" type="Control" parent="Scroll/Box/PreviewPanel/PreviewMargin/MapPreview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_overlay")
+
+[node name="Params" type="GridContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="SizeLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "尺寸"
+
+[node name="SizeRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="XLabel" type="Label" parent="Scroll/Box/Params/SizeRow"]
+layout_mode = 2
+text = "X"
+
+[node name="SizeXOption" type="OptionButton" parent="Scroll/Box/Params/SizeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="YLabel" type="Label" parent="Scroll/Box/Params/SizeRow"]
+layout_mode = 2
+text = "Y"
+
+[node name="SizeYOption" type="OptionButton" parent="Scroll/Box/Params/SizeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SizeLock" type="CheckBox" parent="Scroll/Box/Params/SizeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(44, 0)
+text = "锁"
+tooltip_text = "开启后 X/Y 按当前比例同步调整"
+
+[node name="PlayersLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "玩家"
+
+[node name="PlayersOption" type="OptionButton" parent="Scroll/Box/Params"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ZonesLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "区域"
+
+[node name="ZonesRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ZoneLandSpin" type="SpinBox" parent="Scroll/Box/Params/ZonesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 99999999.0
+value = 10000.0
+
+[node name="ZoneLandUnit" type="Label" parent="Scroll/Box/Params/ZonesRow"]
+layout_mode = 2
+text = "格/区"
+
+[node name="ZoneCountLabel" type="Label" parent="Scroll/Box/Params/ZonesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "—"
+horizontal_alignment = 2
+
+[node name="RidgeMergeLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "山脉缝合"
+
+[node name="RidgeMergeRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RidgeMergeSpin" type="SpinBox" parent="Scroll/Box/Params/RidgeMergeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "两团山最近距离不超过这个格数就补山融成一团。4 = 把 2 格以内的窄缝全补上（那种缝人走不进去，看着却有缝）；补完剩下的缝至少 3 格宽，能走人。0 = 不缝合"
+min_value = 0.0
+max_value = 5.0
+value = 4.0
+
+[node name="RidgeMergeUnit" type="Label" parent="Scroll/Box/Params/RidgeMergeRow"]
+layout_mode = 2
+text = "格"
+
+[node name="SeedLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "种子"
+
+[node name="SeedRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeedSpin" type="SpinBox" parent="Scroll/Box/Params/SeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 99999999.0
+value = 12345.0
+
+[node name="RandomSeedButton" type="Button" parent="Scroll/Box/Params/SeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+text = "随机"
+
+[node name="WaterLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "水域"
+
+[node name="WaterRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WaterSlider" type="HSlider" parent="Scroll/Box/Params/WaterRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 30.0
+step = 1.0
+value = 12.0
+
+[node name="WaterValue" type="Label" parent="Scroll/Box/Params/WaterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "12%"
+horizontal_alignment = 2
+
+[node name="RockLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "山地"
+
+[node name="RockRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RockSlider" type="HSlider" parent="Scroll/Box/Params/RockRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 20.0
+step = 1.0
+value = 8.0
+
+[node name="RockValue" type="Label" parent="Scroll/Box/Params/RockRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "8%"
+horizontal_alignment = 2
+
+[node name="ForestLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "森林"
+
+[node name="ForestRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ForestSlider" type="HSlider" parent="Scroll/Box/Params/ForestRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 30.0
+step = 1.0
+value = 16.0
+
+[node name="ForestValue" type="Label" parent="Scroll/Box/Params/ForestRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "16%"
+horizontal_alignment = 2
+
+[node name="SeaLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "海面"
+
+[node name="SeaRow" type="HBoxContainer" parent="Scroll/Box/Params"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SeaSlider" type="HSlider" parent="Scroll/Box/Params/SeaRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 80.0
+step = 1.0
+value = 50.0
+
+[node name="SeaValue" type="Label" parent="Scroll/Box/Params/SeaRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "50%"
+horizontal_alignment = 2
+
+[node name="DayLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "白天(分)"
+
+[node name="DaySpin" type="SpinBox" parent="Scroll/Box/Params"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 9999.0
+step = 0.1
+value = 4.0
+digits = 1
+
+[node name="NightLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "夜晚(分)"
+
+[node name="NightSpin" type="SpinBox" parent="Scroll/Box/Params"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 9999.0
+step = 0.1
+value = 2.0
+digits = 1
+
+[node name="DebugPanelLabel" type="Label" parent="Scroll/Box/Params"]
+layout_mode = 2
+text = "天气测试面板"
+
+[node name="DebugPanelCheck" type="CheckBox" parent="Scroll/Box/Params"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+button_pressed = true
+text = "进游戏显示"
+tooltip_text = "关掉后进入游戏不显示左侧那列天气测试按钮（全天气/飓风/飞鸟）；只影响显示，不影响天气排班"
+
+[node name="TuneHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TuneTitle" type="Label" parent="Scroll/Box/TuneHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "手感参数"
+
+[node name="TuneToggle" type="Button" parent="Scroll/Box/TuneHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开手感参数"
+
+[node name="HeroSpeedLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+text = "角色速度(像素/秒)"
+
+[node name="HeroSpeedSpin" type="SpinBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 30.0
+max_value = 1200.0
+step = 1.0
+value = 300.0
+tooltip_text = "屏幕上每秒走多少像素。默认 300。"
+
+[node name="RevealRadiusLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+text = "行走视野(格)"
+
+[node name="RevealRadiusSpin" type="SpinBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 30.0
+step = 1.0
+value = 6.0
+tooltip_text = "走路时每一推揭开的半径（格）。默认 6：屏幕上是一圈半径约 590 像素的圆。开局那一次固定 4 格。"
+
+[node name="RevealStepLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+text = "揭雾间隔(格)"
+
+[node name="RevealStepSpin" type="SpinBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 10.0
+step = 1.0
+value = 3.0
+tooltip_text = "移动中每走多少格推一次迷雾。默认 3；到目标点还会再补推一次。不要大于行走视野半径。"
+
+[node name="WindLightLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+text = "风速倍率（微风）"
+
+[node name="WindLightSpin" type="SpinBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 2.0
+step = 0.1
+value = 1.5
+digits = 1
+tooltip_text = "微风推出去的风值倍率，填多少就是多少、进游戏不再摇。这一格同时管着雨有多斜、雪被吹多横、雾被吹散多少、云飘多快，跟当下是不是中风无关。"
+
+[node name="WindModerateLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+text = "风速倍率（中风）"
+
+[node name="WindModerateSpin" type="SpinBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 2.0
+max_value = 4.0
+step = 0.1
+value = 3.0
+digits = 1
+tooltip_text = "中风只改树：摆幅按这一格，摆速还加快 1.5 倍。这一格的下限就是微风那格的上限，两档相接不留缝。雨/雪/雾/云影不吃这一格。"
+
+[node name="StatusLabel" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "等待生成"
+autowrap_mode = 3
+
+[node name="InfoLabel" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "点预览里的格子查看地形和物件。"
+autowrap_mode = 3
+
+[node name="WESeparator" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="WorldEventHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WETitle" type="Label" parent="Scroll/Box/WorldEventHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "世界事件"
+
+[node name="WorldEventToggle" type="Button" parent="Scroll/Box/WorldEventHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开世界事件"
+
+[node name="WENote" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "随地图保存。固定=照表排；随机=进游戏时按种子算出本局模板（切场景不重算），一轮结束后照旧循环；完全随机=每轮结束重摇，勾了「固」的行永不改。"
+autowrap_mode = 3
+
+[node name="WEModeRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WEModeLabel" type="Label" parent="Scroll/Box/WEModeRow"]
+layout_mode = 2
+text = "生成方式"
+
+[node name="WEModeOption" type="OptionButton" parent="Scroll/Box/WEModeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WESeedRow" type="HBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="WESeedLabel" type="Label" parent="Scroll/Box/WESeedRow"]
+layout_mode = 2
+text = "种子"
+
+[node name="WESeedSpin" type="SpinBox" parent="Scroll/Box/WESeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 999999.0
+value = 12345.0
+
+[node name="WERandomSeedButton" type="Button" parent="Scroll/Box/WESeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "随机"
+
+[node name="WERandomBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="WeatherCheckLabel" type="Label" parent="Scroll/Box/WERandomBlock"]
+layout_mode = 2
+text = "天气（勾选的参与随机）"
+
+[node name="WeatherRandomChecks1" type="HBoxContainer" parent="Scroll/Box/WERandomBlock"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RWeatherLightRain" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "小雨"
+
+[node name="RWeatherModerateRain" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "中雨"
+
+[node name="RWeatherHeavyRain" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "大雨"
+
+[node name="WeatherRandomChecks2" type="HBoxContainer" parent="Scroll/Box/WERandomBlock"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RWeatherLightWind" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "微风"
+
+[node name="RWeatherModerateWind" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "中风"
+
+[node name="RWeatherCloud" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "云"
+
+[node name="RWeatherFog" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "雾"
+
+[node name="RWeatherSnow" type="CheckBox" parent="Scroll/Box/WERandomBlock/WeatherRandomChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "雪"
+
+[node name="WeatherParamList" type="VBoxContainer" parent="Scroll/Box/WERandomBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DisasterCheckLabel" type="Label" parent="Scroll/Box/WERandomBlock"]
+layout_mode = 2
+text = "天灾（勾选的参与随机）"
+
+[node name="DisasterRandomChecks" type="HBoxContainer" parent="Scroll/Box/WERandomBlock"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RQuakeCheck" type="CheckBox" parent="Scroll/Box/WERandomBlock/DisasterRandomChecks"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "地震"
+
+[node name="RVolcanoCheck" type="CheckBox" parent="Scroll/Box/WERandomBlock/DisasterRandomChecks"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "火山"
+
+[node name="RTyphoonCheck" type="CheckBox" parent="Scroll/Box/WERandomBlock/DisasterRandomChecks"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "台风"
+
+[node name="DisasterParamList" type="VBoxContainer" parent="Scroll/Box/WERandomBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DisasterTitle" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "天灾"
+
+[node name="DisasterPoolRow" type="HBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="QuakeCheck" type="CheckBox" parent="Scroll/Box/DisasterPoolRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "地震"
+
+[node name="VolcanoCheck" type="CheckBox" parent="Scroll/Box/DisasterPoolRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "火山"
+
+[node name="TyphoonCheck" type="CheckBox" parent="Scroll/Box/DisasterPoolRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "台风"
+
+[node name="TimelineTools" type="HBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TimelineRangeMin" type="SpinBox" parent="Scroll/Box/TimelineTools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+max_value = 9999.0
+value = 10.0
+
+[node name="TimelineRangeLabel" type="Label" parent="Scroll/Box/TimelineTools"]
+layout_mode = 2
+text = "~"
+
+[node name="TimelineRangeMax" type="SpinBox" parent="Scroll/Box/TimelineTools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+max_value = 9999.0
+value = 120.0
+
+[node name="TimelineCount" type="SpinBox" parent="Scroll/Box/TimelineTools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+max_value = 60.0
+value = 6.0
+
+[node name="RandomTimelineButton" type="Button" parent="Scroll/Box/TimelineTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "随机时间轴"
+
+[node name="TimelineList" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AddTimeButton" type="Button" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 时刻"
+
+[node name="WeatherTitle" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "天气集合"
+
+[node name="WeatherList" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddWeatherSetButton" type="Button" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 天气集合"
+
+[node name="RainBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RainTitle" type="Label" parent="Scroll/Box/RainBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "雨与雷击"
+
+[node name="RainSmallRow" type="HBoxContainer" parent="Scroll/Box/RainBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RainSmallLabel" type="Label" parent="Scroll/Box/RainBlock/RainSmallRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "小雨"
+
+[node name="RainSmallFlash" type="CheckBox" parent="Scroll/Box/RainBlock/RainSmallRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "闪电"
+
+[node name="RainSmallThunder" type="CheckBox" parent="Scroll/Box/RainBlock/RainSmallRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "雷击"
+
+[node name="RainModerateRow" type="HBoxContainer" parent="Scroll/Box/RainBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RainModerateLabel" type="Label" parent="Scroll/Box/RainBlock/RainModerateRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "中雨"
+
+[node name="RainModerateFlash" type="CheckBox" parent="Scroll/Box/RainBlock/RainModerateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "闪电"
+
+[node name="RainModerateThunder" type="CheckBox" parent="Scroll/Box/RainBlock/RainModerateRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "雷击"
+
+[node name="RainHeavyRow" type="HBoxContainer" parent="Scroll/Box/RainBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RainHeavyLabel" type="Label" parent="Scroll/Box/RainBlock/RainHeavyRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "大雨"
+
+[node name="RainHeavyFlash" type="CheckBox" parent="Scroll/Box/RainBlock/RainHeavyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "闪电"
+
+[node name="RainHeavyThunder" type="CheckBox" parent="Scroll/Box/RainBlock/RainHeavyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "雷击"
+
+[node name="RainThunderRow" type="HBoxContainer" parent="Scroll/Box/RainBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RainThunderLabel" type="Label" parent="Scroll/Box/RainBlock/RainThunderRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "雷击"
+
+[node name="RainThunderLock" type="CheckBox" parent="Scroll/Box/RainBlock/RainThunderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "固定：随机重摇时锁住触发几率"
+text = "固"
+
+[node name="RainThunderChance" type="HSlider" parent="Scroll/Box/RainBlock/RainThunderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "每次闪电落雷的几率"
+max_value = 100.0
+step = 1.0
+value = 8.0
+
+[node name="RainThunderValue" type="Label" parent="Scroll/Box/RainBlock/RainThunderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "8%"
+
+[node name="FogBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="FogTitle" type="Label" parent="Scroll/Box/FogBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "雾"
+
+[node name="FogNote" type="Label" parent="Scroll/Box/FogBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "随地图一起保存。每片雾落地时只在你填的最小~最大之间摇一个浓度，填的这两个数本身不会被重摇。同屏两片雾可以一浓一淡。"
+autowrap_mode = 3
+
+[node name="FogDensityRow" type="HBoxContainer" parent="Scroll/Box/FogBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FogDensityLabel" type="Label" parent="Scroll/Box/FogBlock/FogDensityRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "浓度"
+
+[node name="FogDensityMin" type="SpinBox" parent="Scroll/Box/FogBlock/FogDensityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 50.0
+suffix = " %"
+tooltip_text = "一片雾落地时摇的浓度下限。这一档最淡，画面上是一层能看穿地形厚度的白纱。"
+
+[node name="FogDensityTilde" type="Label" parent="Scroll/Box/FogBlock/FogDensityRow"]
+layout_mode = 2
+text = "~"
+
+[node name="FogDensityMax" type="SpinBox" parent="Scroll/Box/FogBlock/FogDensityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 80.0
+suffix = " %"
+tooltip_text = "一片雾落地时摇的浓度上限。填的这两个数就是定值，进游戏只在两数之间摇，摇完不回填。100 = 白茫茫，地形只剩轮廓。改动前固定用 62，但那档因为画面算法把大片格子压成接近透明，看着比现在同数值的淡一半。"
+
+[node name="GameEventTitle" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "游戏事件"
+
+[node name="GameEventList" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddGameEventButton" type="Button" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 游戏事件"
+
+[node name="BirdSeparator" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="BirdHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdTitle" type="Label" parent="Scroll/Box/BirdHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "飞鸟"
+
+[node name="BirdToggle" type="Button" parent="Scroll/Box/BirdHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开飞鸟"
+
+[node name="BirdNote" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "随地图一起保存。刷鸟只在你填的最小~最大之间摇落点，填的这两个数本身不会被重摇。鸟不进事件排班，也不写进左下角事件框。"
+autowrap_mode = 3
+
+[node name="BirdWaveRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdWaveLabel" type="Label" parent="Scroll/Box/BirdWaveRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "一波刷几只"
+
+[node name="BirdWaveMin" type="SpinBox" parent="Scroll/Box/BirdWaveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 10.0
+step = 1.0
+value = 1.0
+suffix = " 只"
+tooltip_text = "一次开波最少放几只。0 = 这一波不放鸟。"
+
+[node name="BirdWaveTilde" type="Label" parent="Scroll/Box/BirdWaveRow"]
+layout_mode = 2
+text = "~"
+
+[node name="BirdWaveMax" type="SpinBox" parent="Scroll/Box/BirdWaveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 10.0
+step = 1.0
+value = 3.0
+suffix = " 只"
+tooltip_text = "一次开波最多放几只；开波时在这个区间里摇一个数。"
+
+[node name="BirdGapRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdGapLabel" type="Label" parent="Scroll/Box/BirdGapRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "波内每只隔"
+
+[node name="BirdGapMin" type="SpinBox" parent="Scroll/Box/BirdGapRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 30.0
+step = 0.1
+value = 0.0
+digits = 1
+suffix = " 秒"
+tooltip_text = "这一波里，上一只起飞之后最少等多久再放下一只。0 = 同一帧一起放（老行为）。"
+
+[node name="BirdGapTilde" type="Label" parent="Scroll/Box/BirdGapRow"]
+layout_mode = 2
+text = "~"
+
+[node name="BirdGapMax" type="SpinBox" parent="Scroll/Box/BirdGapRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 30.0
+step = 0.1
+value = 0.0
+digits = 1
+suffix = " 秒"
+tooltip_text = "最多等多久；每放一只都在这两个数之间重新摇一次。"
+
+[node name="BirdRestRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdRestLabel" type="Label" parent="Scroll/Box/BirdRestRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "波与波之间"
+
+[node name="BirdRestMin" type="SpinBox" parent="Scroll/Box/BirdRestRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 600.0
+step = 1.0
+value = 15.0
+suffix = " 秒"
+tooltip_text = "这一波放完后，最少等多久开下一波。"
+
+[node name="BirdRestTilde" type="Label" parent="Scroll/Box/BirdRestRow"]
+layout_mode = 2
+text = "~"
+
+[node name="BirdRestMax" type="SpinBox" parent="Scroll/Box/BirdRestRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 600.0
+step = 1.0
+value = 60.0
+suffix = " 秒"
+tooltip_text = "最多等多久；每次开完一波都在这两个数之间重新摇一次。"
+
+[node name="BirdActiveRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdActiveLabel" type="Label" parent="Scroll/Box/BirdActiveRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "同屏最多"
+
+[node name="BirdActiveSpin" type="SpinBox" parent="Scroll/Box/BirdActiveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.0
+max_value = 12.0
+step = 1.0
+value = 3.0
+suffix = " 只"
+tooltip_text = "天上同时最多几只带 AI 的鸟；满了这一波就不放，等下一波。鸟的对象池常驻数与上限跟着这个数一起放大。"
+
+[node name="BirdSpeedRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdSpeedLabel" type="Label" parent="Scroll/Box/BirdSpeedRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "鸟速倍率"
+
+[node name="BirdSpeedSpin" type="SpinBox" parent="Scroll/Box/BirdSpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.2
+max_value = 4.0
+step = 0.05
+value = 1.0
+digits = 2
+tooltip_text = "鸟的飞行速度倍率。1 = 原速（150~230 像素/秒），2 = 快一倍。"
+
+[node name="BirdNightCheck" type="CheckBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "夜晚刷鸟"
+tooltip_text = "不勾：入夜不再开新波，天亮恢复（这是现在的行为）。"
+
+[node name="BirdRainCheck" type="CheckBox" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "雨天刷鸟"
+tooltip_text = "勾上照刷：鸟自己会避开正在下的雨圈。取消：画面里任一雨区压到出生点附近就不开这一波。"
+
+[node name="BirdShapeLabel" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "可选飞行轨迹（取消勾选就不抽这一种）"
+
+[node name="BirdShapeChecks1" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdShapeStraight" type="CheckBox" parent="Scroll/Box/BirdShapeChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "直飞"
+
+[node name="BirdShapeLongArc" type="CheckBox" parent="Scroll/Box/BirdShapeChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "长弧"
+
+[node name="BirdShapeShortArc" type="CheckBox" parent="Scroll/Box/BirdShapeChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "短弧"
+
+[node name="BirdShapeSCurve" type="CheckBox" parent="Scroll/Box/BirdShapeChecks1"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "S形"
+
+[node name="BirdShapeChecks2" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdShapeDoubleBend" type="CheckBox" parent="Scroll/Box/BirdShapeChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "双弯"
+
+[node name="BirdShapeSwoop" type="CheckBox" parent="Scroll/Box/BirdShapeChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "大弯掠过"
+
+[node name="BirdShapeHop" type="CheckBox" parent="Scroll/Box/BirdShapeChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "短跳"
+
+[node name="BirdShapeLoopSmall" type="CheckBox" parent="Scroll/Box/BirdShapeChecks2"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "小水滴环"
+
+[node name="BirdShapeChecks3" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdShapeLoopBig" type="CheckBox" parent="Scroll/Box/BirdShapeChecks3"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "大椭圆环"
+
+[node name="BirdShapeSpiral" type="CheckBox" parent="Scroll/Box/BirdShapeChecks3"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "收小盘旋"
+
+[node name="BirdChaseRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BirdChaseLabel" type="Label" parent="Scroll/Box/BirdChaseRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "角色追鸟时"
+
+[node name="BirdChaseOption" type="OptionButton" parent="Scroll/Box/BirdChaseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "逃离=靠够近就绕开你继续飞；加速逃离=绕开时提速；重复=完全不理你，把这一段飞完；消失=贴到跟前当场收掉（这一档是画面内消失的唯一例外）。"
+
+[node name="MonsterSeparator" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="MonsterHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MonsterTitle" type="Label" parent="Scroll/Box/MonsterHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "怪物生成"
+
+[node name="MonsterToggle" type="Button" parent="Scroll/Box/MonsterHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开怪物生成"
+
+[node name="MonsterModeRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MonsterModeLabel" type="Label" parent="Scroll/Box/MonsterModeRow"]
+layout_mode = 2
+text = "怪物生成模式"
+
+[node name="MonsterModeOption" type="OptionButton" parent="Scroll/Box/MonsterModeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MonsterModeHint" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "随机：全部按公式摇，不看清单；部分随机：必刷清单必出，其余按允许清单摇、清单为空按公式补；固定：只出清单。只作用于怪，地形/建筑/资源/宝箱的生成不变。"
+autowrap_mode = 3
+
+[node name="MonsterDensityBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MonsterDensityRow" type="HBoxContainer" parent="Scroll/Box/MonsterDensityBlock"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MonsterDensityLabel" type="Label" parent="Scroll/Box/MonsterDensityBlock/MonsterDensityRow"]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+text = "随机怪密度"
+
+[node name="MonsterDensitySlider" type="HSlider" parent="Scroll/Box/MonsterDensityBlock/MonsterDensityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 300.0
+step = 10.0
+value = 100.0
+
+[node name="MonsterDensityValue" type="Label" parent="Scroll/Box/MonsterDensityBlock/MonsterDensityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+
+[node name="MonsterDensityHint" type="Label" parent="Scroll/Box/MonsterDensityBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "倍率乘在随机怪数量上：随机档乘每区公式数量，部分随机档乘允许清单的条目数量。0% 只留必刷清单；固定档不受影响。"
+autowrap_mode = 3
+
+[node name="MonsterRosterBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MonsterRosterTitle" type="Label" parent="Scroll/Box/MonsterRosterBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "允许怪清单"
+
+[node name="MonsterRosterHint" type="Label" parent="Scroll/Box/MonsterRosterBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "部分随机档：空着 = 敌人数据库里所有怪都可能随机刷；加了条目 = 只刷这里的怪，各按自己的等级和数量区间。固定档：只刷必刷清单 + 这里。"
+autowrap_mode = 3
+
+[node name="MonsterRosterList" type="VBoxContainer" parent="Scroll/Box/MonsterRosterBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="AddMonsterRosterButton" type="Button" parent="Scroll/Box/MonsterRosterBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 允许怪"
+
+[node name="FixedMonsterBlock" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FixedMonsterTitle" type="Label" parent="Scroll/Box/FixedMonsterBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "必刷怪清单"
+
+[node name="FixedMonsterHint" type="Label" parent="Scroll/Box/FixedMonsterBlock"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "部分随机/固定档必出；每条自己选怪、填等级和数量区间（min~max），生成时各在区间里随机。"
+autowrap_mode = 3
+
+[node name="FixedMonsterList" type="VBoxContainer" parent="Scroll/Box/FixedMonsterBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="AddFixedMonsterButton" type="Button" parent="Scroll/Box/FixedMonsterBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 必刷怪"
+
+[node name="GroupSeparator" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="GroupBlockHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GroupBlockTitle" type="Label" parent="Scroll/Box/GroupBlockHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "组"
+
+[node name="GroupToggle" type="Button" parent="Scroll/Box/GroupBlockHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "+"
+
+[node name="GroupBody" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="GroupHint" type="Label" parent="Scroll/Box/GroupBody"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "三层结构：组（可建多个，各自固定落图 X/Y 或随机挑空地）→ 组内建筑/NPC（可再「定位」，坐标是组框内的局部坐标，不勾 = 盒内随机）→ 建筑附加NPC（可为空，刷在建筑旁）。改动即时保存。"
+autowrap_mode = 3
+
+[node name="GroupManageRow" type="HBoxContainer" parent="Scroll/Box/GroupBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GroupSelect" type="OptionButton" parent="Scroll/Box/GroupBody/GroupManageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GroupNewButton" type="Button" parent="Scroll/Box/GroupBody/GroupManageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 新建"
+
+[node name="GroupDeleteButton" type="Button" parent="Scroll/Box/GroupBody/GroupManageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "× 删除"
+
+[node name="GroupMetaRow" type="HBoxContainer" parent="Scroll/Box/GroupBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GroupNameEdit" type="LineEdit" parent="Scroll/Box/GroupBody/GroupMetaRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "组名"
+
+[node name="GroupFixRow" type="HBoxContainer" parent="Scroll/Box/GroupBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GroupFixCheck" type="CheckBox" parent="Scroll/Box/GroupBody/GroupFixRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "固定位置"
+
+[node name="GroupFixX" type="SpinBox" parent="Scroll/Box/GroupBody/GroupFixRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(76, 0)
+prefix = "X"
+max_value = 4096.0
+
+[node name="GroupFixY" type="SpinBox" parent="Scroll/Box/GroupBody/GroupFixRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(76, 0)
+prefix = "Y"
+max_value = 4096.0
+
+[node name="GroupElementList" type="VBoxContainer" parent="Scroll/Box/GroupBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="AddGroupElementButton" type="Button" parent="Scroll/Box/GroupBody"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 加元素"
+
+[node name="InteractSeparator" type="HSeparator" parent="Scroll/Box"]
+layout_mode = 2
+
+[node name="InteractHeader" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InteractTitle" type="Label" parent="Scroll/Box/InteractHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "交互"
+
+[node name="InteractToggle" type="Button" parent="Scroll/Box/InteractHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开交互参数"
+
+[node name="InteractBody" type="VBoxContainer" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InteractNote" type="Label" parent="Scroll/Box/InteractBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "建筑从数据编辑器的建筑表取值；资源产出从物品表取值；宝箱从宝箱表取值；事件盒从事件编辑器的对话图取值。这四块只决定“哪些能交互、怎么交互”，运行时逻辑另接。"
+autowrap_mode = 3
+
+[node name="BuildingHeader" type="HBoxContainer" parent="Scroll/Box/InteractBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BuildingTitle" type="Label" parent="Scroll/Box/InteractBody/BuildingHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "建筑"
+
+[node name="BuildingToggle" type="Button" parent="Scroll/Box/InteractBody/BuildingHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开建筑"
+
+[node name="BuildingBlock" type="VBoxContainer" parent="Scroll/Box/InteractBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BuildingList" type="VBoxContainer" parent="Scroll/Box/InteractBody/BuildingBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddBuildingButton" type="Button" parent="Scroll/Box/InteractBody/BuildingBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 建筑"
+
+[node name="ResourceHeader" type="HBoxContainer" parent="Scroll/Box/InteractBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ResourceTitle" type="Label" parent="Scroll/Box/InteractBody/ResourceHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "资源"
+
+[node name="ResourceToggle" type="Button" parent="Scroll/Box/InteractBody/ResourceHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开资源"
+
+[node name="ResourceBlock" type="VBoxContainer" parent="Scroll/Box/InteractBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ResourceList" type="VBoxContainer" parent="Scroll/Box/InteractBody/ResourceBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddResourceButton" type="Button" parent="Scroll/Box/InteractBody/ResourceBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 资源"
+
+[node name="ChestHeader" type="HBoxContainer" parent="Scroll/Box/InteractBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChestTitle" type="Label" parent="Scroll/Box/InteractBody/ChestHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "宝箱"
+
+[node name="ChestToggle" type="Button" parent="Scroll/Box/InteractBody/ChestHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开宝箱"
+
+[node name="ChestBlock" type="VBoxContainer" parent="Scroll/Box/InteractBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ChestList" type="VBoxContainer" parent="Scroll/Box/InteractBody/ChestBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddChestButton" type="Button" parent="Scroll/Box/InteractBody/ChestBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 宝箱"
+
+[node name="EventBoxHeader" type="HBoxContainer" parent="Scroll/Box/InteractBody"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EventBoxTitle" type="Label" parent="Scroll/Box/InteractBody/EventBoxHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.70, 0.62, 1)
+text = "事件盒子"
+
+[node name="EventBoxToggle" type="Button" parent="Scroll/Box/InteractBody/EventBoxHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+text = "−"
+tooltip_text = "收起 / 展开事件盒子"
+
+[node name="EventBoxBlock" type="VBoxContainer" parent="Scroll/Box/InteractBody"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EventBoxList" type="VBoxContainer" parent="Scroll/Box/InteractBody/EventBoxBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddEventBoxButton" type="Button" parent="Scroll/Box/InteractBody/EventBoxBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ 事件盒"
+
+[node name="WESaveNote" type="Label" parent="Scroll/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "地图、怪物、天气、天灾、雨雷、游戏事件、交互都存进同一份地图 JSON。"
+autowrap_mode = 3
+
+[node name="SaveNameRow" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SaveNameLabel" type="Label" parent="Scroll/Box/SaveNameRow"]
+layout_mode = 2
+text = "存档名"
+
+[node name="SaveNameEdit" type="LineEdit" parent="Scroll/Box/SaveNameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "留空 = 覆盖 world.json"
+
+[node name="SaveNameRandom" type="Button" parent="Scroll/Box/SaveNameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "随机名"
+
+[node name="Buttons" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GenerateButton" type="Button" parent="Scroll/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "生成"
+
+[node name="SaveButton" type="Button" parent="Scroll/Box/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 48)
+layout_mode = 2
+text = "保存"

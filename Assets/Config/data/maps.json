@@ -1,0 +1,160 @@
+[
+  {
+    "id": 1,
+    "name": "荒村外野",
+    "mode": "scan",
+    "width": 6,
+    "height": 7,
+    "start": [
+      0,
+      6
+    ],
+    "scanRadius": 1,
+    "maxEnergy": 10,
+    "level": 1,
+    "enemyPool": [
+      "白泽",
+      "山魈"
+    ],
+    "elitePool": [
+      "山魈",
+      "麒麟"
+    ],
+    "bossPool": [
+      "妖蛮"
+    ],
+    "nodeWeights": {
+      "battle": 55,
+      "elite": 12,
+      "treasure": 15,
+      "rest": 10,
+      "buff": 8
+    },
+    "loot": "battleCommon",
+    "bg": "art/bg/map.webp",
+    "desc": "荒村外的薄雾里，潜伏着最低阶的深渊气息。"
+  },
+  {
+    "id": 2,
+    "name": "枯骨古道",
+    "mode": "scan",
+    "width": 6,
+    "height": 7,
+    "start": [
+      0,
+      6
+    ],
+    "scanRadius": 1,
+    "maxEnergy": 12,
+    "level": 3,
+    "enemyPool": [
+      "山魈",
+      "麒麟"
+    ],
+    "elitePool": [
+      "麒麟"
+    ],
+    "bossPool": [
+      "妖姬",
+      "无面剑主"
+    ],
+    "nodeWeights": {
+      "battle": 50,
+      "elite": 18,
+      "treasure": 12,
+      "rest": 8,
+      "buff": 8,
+      "abyss": 4
+    },
+    "loot": "battleElite",
+    "bg": "art/bg/map.webp",
+    "desc": "古道两侧的枯骨，指向更深的深渊。"
+  },
+  {
+    "id": 3,
+    "name": "沉渊 / 第一层",
+    "mode": "route",
+    "level": 5,
+    "roster": [
+      "妖蛮",
+      "妖姬",
+      "无面剑主"
+    ],
+    "nodes": [
+      {
+        "id": "n0",
+        "type": "start",
+        "x": 1,
+        "y": 6,
+        "next": [
+          "n1",
+          "n2"
+        ]
+      },
+      {
+        "id": "n1",
+        "type": "boss",
+        "x": 0,
+        "y": 5,
+        "next": [
+          "n3"
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "rest",
+        "x": 2,
+        "y": 5,
+        "next": [
+          "n3"
+        ]
+      },
+      {
+        "id": "n3",
+        "type": "elite",
+        "x": 1,
+        "y": 4,
+        "next": [
+          "n4",
+          "n5"
+        ]
+      },
+      {
+        "id": "n4",
+        "type": "treasure",
+        "x": 0,
+        "y": 3,
+        "next": [
+          "n6"
+        ]
+      },
+      {
+        "id": "n5",
+        "type": "boss",
+        "x": 2,
+        "y": 3,
+        "next": [
+          "n6"
+        ]
+      },
+      {
+        "id": "n6",
+        "type": "boss",
+        "x": 1,
+        "y": 2,
+        "next": [
+          "n7"
+        ]
+      },
+      {
+        "id": "n7",
+        "type": "end",
+        "x": 1,
+        "y": 1,
+        "next": []
+      }
+    ],
+    "bg": "art/bg/map.webp",
+    "desc": "沉渊的每一道岔路，都通向不同的代价。"
+  }
+]

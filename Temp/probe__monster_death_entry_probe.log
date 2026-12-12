@@ -1,0 +1,25 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 主题常量 MONSTER_DIED = monster.died
+PASSAGE 整块占地清掉 4 件物件
+  PASS handle_death 接手白泽死亡
+  PASS 槽位翻死 + 死亡天记 4
+  PASS 拆件按出生格执行（despawn_object 口径）
+  PASS 物件已从仓库拆掉
+  PASS 信号回流不二次记（总量 3、存活 2、死亡 1）
+  PASS 重复死亡消息被拒
+  PASS 重复消息不二次拆件
+  PASS 空 payload 拒
+  PASS 未知 id 拒
+  PASS 非法消息不触发拆件
+  PASS 直拆 → 信号同步翻死槽（死亡天仍 4）
+  PASS 已死槽再发死亡消息拒
+  PASS handle_death 接手山魈死亡
+  PASS 山魈死亡天记 6（实时天数）
+  PASS 三只全灭：总量 3 不变（槽位守恒）
+  PASS 补回 → 槽复活
+  PASS 复活后再死，消息又能接手
+  PASS 二次死亡天更新为 6
+RESULT: 19 passed, 0 failed

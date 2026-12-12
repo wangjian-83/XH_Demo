@@ -1,0 +1,1414 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+BENCH begin mode=cascade godot=4.5.2-stable (official)
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 988601344
+BENCH map seed=988601344 objects=1737 tiles=256x512
+BENCH floor frames=300 avg_us=15891.7 max_us=414127
+BENCH b key=full i=0 avg_us=6897.8 max_us=7068
+BENCH b key=full i=1 avg_us=6899.0 max_us=6987
+BENCH b key=full i=2 avg_us=6899.0 max_us=6988
+BENCH b key=full i=3 avg_us=6899.1 max_us=6960
+BENCH b key=full i=4 avg_us=6898.9 max_us=7031
+BENCH b key=full i=5 avg_us=6896.5 max_us=6971
+BENCH b key=full i=6 avg_us=6898.8 max_us=6935
+BENCH b key=full i=7 avg_us=6899.1 max_us=6915
+BENCH b key=full i=8 avg_us=6900.4 max_us=7080
+BENCH b key=full i=9 avg_us=6897.8 max_us=6943
+BENCH b key=full i=10 avg_us=6898.9 max_us=7114
+BENCH b key=full i=11 avg_us=6899.1 max_us=6998
+BENCH b key=full i=12 avg_us=6899.1 max_us=6949
+BENCH b key=full i=13 avg_us=6899.2 max_us=7063
+BENCH b key=full i=14 avg_us=6899.1 max_us=6928
+BENCH b key=full i=15 avg_us=6898.8 max_us=7052
+BENCH b key=full i=16 avg_us=6898.6 max_us=6955
+BENCH b key=full i=17 avg_us=6898.8 max_us=7090
+BENCH b key=full i=18 avg_us=6898.9 max_us=7097
+BENCH b key=full i=19 avg_us=6899.3 max_us=6932
+BENCH b key=full i=20 avg_us=6898.8 max_us=6971
+BENCH b key=full i=21 avg_us=6899.0 max_us=6992
+BENCH b key=full i=22 avg_us=6899.1 max_us=7048
+BENCH b key=full i=23 avg_us=6899.1 max_us=7033
+BENCH b key=full i=24 avg_us=6899.1 max_us=6972
+BENCH b key=full i=25 avg_us=6899.1 max_us=6926
+BENCH b key=full i=26 avg_us=6899.0 max_us=6962
+BENCH b key=full i=27 avg_us=6898.8 max_us=7145
+BENCH b key=full i=28 avg_us=6898.8 max_us=7011
+BENCH b key=full i=29 avg_us=6899.1 max_us=6931
+BENCH b key=full i=30 avg_us=6899.2 max_us=7012
+BENCH b key=full i=31 avg_us=6898.9 max_us=6974
+BENCH b key=full i=32 avg_us=6899.3 max_us=7083
+BENCH b key=full i=33 avg_us=6898.6 max_us=6963
+BENCH b key=full i=34 avg_us=6898.8 max_us=7048
+BENCH b key=full i=35 avg_us=6898.9 max_us=6980
+BENCH b key=full i=36 avg_us=6898.8 max_us=6936
+BENCH b key=full i=37 avg_us=6898.8 max_us=6993
+BENCH b key=full i=38 avg_us=6899.0 max_us=6969
+BENCH b key=full i=39 avg_us=6898.8 max_us=6933
+BENCH b key=full i=40 avg_us=6898.2 max_us=7046
+BENCH b key=full i=41 avg_us=6897.8 max_us=6952
+BENCH b key=full i=42 avg_us=6899.0 max_us=7111
+BENCH b key=full i=43 avg_us=6899.3 max_us=6920
+BENCH b key=full i=44 avg_us=6899.6 max_us=6917
+BENCH b key=full i=45 avg_us=6899.1 max_us=6931
+BENCH b key=full i=46 avg_us=6899.2 max_us=7063
+BENCH b key=full i=47 avg_us=6899.1 max_us=6920
+BENCH b key=full i=48 avg_us=6899.3 max_us=6987
+BENCH b key=full i=49 avg_us=6899.5 max_us=6916
+BENCH b key=full i=50 avg_us=6899.4 max_us=7131
+BENCH b key=full i=51 avg_us=6899.3 max_us=7060
+BENCH b key=full i=52 avg_us=6899.1 max_us=6921
+BENCH b key=full i=53 avg_us=6899.3 max_us=6996
+BENCH b key=full i=54 avg_us=6900.0 max_us=6936
+BENCH b key=full i=55 avg_us=6898.5 max_us=7081
+BENCH b key=full i=56 avg_us=6899.3 max_us=6929
+BENCH b key=full i=57 avg_us=6899.0 max_us=6998
+BENCH b key=full i=58 avg_us=6899.1 max_us=6920
+BENCH b key=full i=59 avg_us=6899.3 max_us=6943
+BENCH b key=full i=60 avg_us=6899.2 max_us=6916
+BENCH b key=full i=61 avg_us=6899.3 max_us=6942
+BENCH b key=full i=62 avg_us=6899.4 max_us=6913
+BENCH b key=full i=63 avg_us=6899.5 max_us=7002
+BENCH b key=full i=64 avg_us=6898.7 max_us=6942
+BENCH b key=full i=65 avg_us=6899.1 max_us=6958
+BENCH b key=full i=66 avg_us=6899.1 max_us=6923
+BENCH b key=full i=67 avg_us=6899.3 max_us=6928
+BENCH b key=full i=68 avg_us=6899.2 max_us=6987
+BENCH b key=full i=69 avg_us=6899.2 max_us=7021
+BENCH b key=full i=70 avg_us=6899.4 max_us=6970
+BENCH b key=full i=71 avg_us=6899.1 max_us=6923
+BENCH b key=full i=72 avg_us=6899.2 max_us=6943
+BENCH b key=full i=73 avg_us=6899.3 max_us=6916
+BENCH b key=full i=74 avg_us=6899.3 max_us=7029
+BENCH b key=full i=75 avg_us=6899.5 max_us=7062
+BENCH b key=full i=76 avg_us=6899.1 max_us=6994
+BENCH b key=full i=77 avg_us=6899.5 max_us=7079
+BENCH b key=full i=78 avg_us=6898.8 max_us=7007
+BENCH b key=full i=79 avg_us=6899.0 max_us=6966
+BENCH b key=full i=80 avg_us=6899.3 max_us=7024
+BENCH b key=full i=81 avg_us=6899.3 max_us=6939
+BENCH b key=full i=82 avg_us=6899.2 max_us=7099
+BENCH b key=full i=83 avg_us=6899.3 max_us=6970
+BENCH b key=full i=84 avg_us=6899.1 max_us=6929
+BENCH b key=full i=85 avg_us=6899.4 max_us=7005
+BENCH b key=full i=86 avg_us=6899.1 max_us=6937
+BENCH b key=full i=87 avg_us=6899.4 max_us=7065
+BENCH b key=full i=88 avg_us=6899.5 max_us=6914
+BENCH b key=full i=89 avg_us=6899.1 max_us=6910
+BENCH b key=full i=90 avg_us=6899.4 max_us=6950
+BENCH b key=full i=91 avg_us=6899.3 max_us=6987
+BENCH b key=full i=92 avg_us=6899.3 max_us=6999
+BENCH b key=full i=93 avg_us=6899.4 max_us=6916
+BENCH b key=full i=94 avg_us=6899.6 max_us=6994
+BENCH b key=full i=95 avg_us=6899.6 max_us=7152
+BENCH b key=full i=96 avg_us=6898.7 max_us=6925
+BENCH b key=full i=97 avg_us=7443.0 max_us=46443
+BENCH b key=full i=98 avg_us=6899.3 max_us=6926
+BENCH b key=full i=99 avg_us=6899.4 max_us=8780
+BENCH b key=full i=100 avg_us=6899.2 max_us=6916
+BENCH b key=full i=101 avg_us=6899.2 max_us=6928
+BENCH b key=full i=102 avg_us=6899.3 max_us=6987
+BENCH b key=full i=103 avg_us=6899.3 max_us=6912
+BENCH b key=full i=104 avg_us=6898.9 max_us=6945
+BENCH b key=full i=105 avg_us=6899.2 max_us=6998
+BENCH b key=full i=106 avg_us=6899.3 max_us=6921
+BENCH b key=full i=107 avg_us=6899.4 max_us=6968
+BENCH b key=full i=108 avg_us=6899.2 max_us=6925
+BENCH b key=full i=109 avg_us=6899.3 max_us=6918
+BENCH b key=full i=110 avg_us=6899.3 max_us=6944
+BENCH b key=full i=111 avg_us=6898.4 max_us=7243
+BENCH b key=full i=112 avg_us=6899.1 max_us=6982
+BENCH b key=full i=113 avg_us=6898.7 max_us=7025
+BENCH b key=full i=114 avg_us=6899.4 max_us=6937
+BENCH b key=full i=115 avg_us=6899.1 max_us=6920
+BENCH b key=full i=116 avg_us=6899.3 max_us=6925
+BENCH b key=full i=117 avg_us=6899.5 max_us=7069
+BENCH b key=full i=118 avg_us=6899.3 max_us=7065
+BENCH b key=full i=119 avg_us=6899.4 max_us=6943
+BENCH b key=full i=120 avg_us=6899.4 max_us=7067
+BENCH b key=full i=121 avg_us=6899.1 max_us=7258
+BENCH b key=full i=122 avg_us=6899.1 max_us=7281
+BENCH b key=full i=123 avg_us=6899.3 max_us=7134
+BENCH b key=full i=124 avg_us=6899.4 max_us=6992
+BENCH b key=full i=125 avg_us=6899.1 max_us=6932
+BENCH b key=full i=126 avg_us=6899.3 max_us=7051
+BENCH b key=full i=127 avg_us=6899.4 max_us=6989
+BENCH b key=full i=128 avg_us=6899.3 max_us=7115
+BENCH b key=full i=129 avg_us=6899.4 max_us=6923
+BENCH b key=full i=130 avg_us=6899.4 max_us=6913
+BENCH b key=full i=131 avg_us=6899.4 max_us=6911
+BENCH b key=full i=132 avg_us=6899.3 max_us=7378
+BENCH b key=full i=133 avg_us=6899.4 max_us=7092
+BENCH b key=full i=134 avg_us=6899.3 max_us=7019
+BENCH b key=full i=135 avg_us=6899.3 max_us=7024
+BENCH b key=full i=136 avg_us=6899.4 max_us=7022
+BENCH b key=full i=137 avg_us=6899.5 max_us=7209
+BENCH b key=full i=138 avg_us=6898.9 max_us=6925
+BENCH b key=full i=139 avg_us=6899.3 max_us=6955
+BENCH b key=full i=140 avg_us=6899.3 max_us=6981
+BENCH b key=full i=141 avg_us=6899.2 max_us=7230
+BENCH b key=full i=142 avg_us=6899.2 max_us=7063
+BENCH b key=full i=143 avg_us=6899.3 max_us=6914
+BENCH b key=full i=144 avg_us=6897.9 max_us=7203
+BENCH round key=full frames=8691 wall_s=60.00 fps=145 avg_us=6902.9 max_us=46443 median_bucket_avg_us=6899.2 p95_bucket_avg_us=6899.5 worst_bucket_avg_us=7443.0 best_bucket_avg_us=6896.5
+BENCH detach key=bird ok
+BENCH b key=bird i=0 avg_us=6898.6 max_us=6921
+BENCH b key=bird i=1 avg_us=6899.1 max_us=7181
+BENCH b key=bird i=2 avg_us=6899.6 max_us=7192
+BENCH b key=bird i=3 avg_us=6899.3 max_us=7012
+BENCH b key=bird i=4 avg_us=6899.4 max_us=6914
+BENCH b key=bird i=5 avg_us=6899.2 max_us=6917
+BENCH b key=bird i=6 avg_us=6899.3 max_us=6914
+BENCH b key=bird i=7 avg_us=6899.5 max_us=7023
+BENCH b key=bird i=8 avg_us=6899.4 max_us=6937
+BENCH b key=bird i=9 avg_us=6899.4 max_us=6911
+BENCH b key=bird i=10 avg_us=6899.4 max_us=6968
+BENCH b key=bird i=11 avg_us=6899.2 max_us=7006
+BENCH b key=bird i=12 avg_us=6899.4 max_us=6912
+BENCH b key=bird i=13 avg_us=6899.4 max_us=6910
+BENCH b key=bird i=14 avg_us=6899.3 max_us=6953
+BENCH b key=bird i=15 avg_us=6899.1 max_us=7128
+BENCH b key=bird i=16 avg_us=6899.4 max_us=7126
+BENCH b key=bird i=17 avg_us=6899.1 max_us=6987
+BENCH b key=bird i=18 avg_us=6899.3 max_us=6914
+BENCH b key=bird i=19 avg_us=6899.2 max_us=6928
+BENCH b key=bird i=20 avg_us=6899.3 max_us=6919
+BENCH b key=bird i=21 avg_us=6899.3 max_us=6919
+BENCH b key=bird i=22 avg_us=6899.6 max_us=6915
+BENCH b key=bird i=23 avg_us=6899.3 max_us=6922
+BENCH b key=bird i=24 avg_us=6899.2 max_us=6960
+BENCH b key=bird i=25 avg_us=6899.3 max_us=6930
+BENCH b key=bird i=26 avg_us=6899.3 max_us=6946
+BENCH b key=bird i=27 avg_us=6899.2 max_us=7051
+BENCH b key=bird i=28 avg_us=6899.4 max_us=6948
+BENCH b key=bird i=29 avg_us=6899.3 max_us=7051
+BENCH b key=bird i=30 avg_us=6899.1 max_us=6939
+BENCH b key=bird i=31 avg_us=6899.3 max_us=6920
+BENCH b key=bird i=32 avg_us=6899.1 max_us=6912
+BENCH b key=bird i=33 avg_us=6899.4 max_us=6923
+BENCH b key=bird i=34 avg_us=6899.1 max_us=6967
+BENCH b key=bird i=35 avg_us=6899.4 max_us=6973
+BENCH b key=bird i=36 avg_us=6899.4 max_us=6946
+BENCH b key=bird i=37 avg_us=6899.1 max_us=6920
+BENCH b key=bird i=38 avg_us=6899.4 max_us=6914
+BENCH b key=bird i=39 avg_us=6899.2 max_us=6922
+BENCH b key=bird i=40 avg_us=6899.3 max_us=6929
+BENCH b key=bird i=41 avg_us=6899.3 max_us=7078
+BENCH b key=bird i=42 avg_us=6899.3 max_us=6914
+BENCH b key=bird i=43 avg_us=6899.3 max_us=6913
+BENCH b key=bird i=44 avg_us=6899.3 max_us=7026
+BENCH b key=bird i=45 avg_us=6899.1 max_us=7142
+BENCH b key=bird i=46 avg_us=6899.3 max_us=6921
+BENCH b key=bird i=47 avg_us=6899.7 max_us=6914
+BENCH b key=bird i=48 avg_us=6898.7 max_us=6963
+BENCH b key=bird i=49 avg_us=6898.7 max_us=7107
+BENCH b key=bird i=50 avg_us=6899.2 max_us=6925
+BENCH b key=bird i=51 avg_us=6899.3 max_us=7032
+BENCH b key=bird i=52 avg_us=6899.1 max_us=6917
+BENCH b key=bird i=53 avg_us=11458.9 max_us=287379
+BENCH b key=bird i=54 avg_us=6899.2 max_us=6937
+BENCH b key=bird i=55 avg_us=6899.3 max_us=6923
+BENCH b key=bird i=56 avg_us=6898.8 max_us=6971
+BENCH b key=bird i=57 avg_us=6899.4 max_us=6999
+BENCH b key=bird i=58 avg_us=6899.5 max_us=6920
+BENCH b key=bird i=59 avg_us=6899.1 max_us=7095
+BENCH b key=bird i=60 avg_us=6899.3 max_us=6915
+BENCH b key=bird i=61 avg_us=6899.4 max_us=6995
+BENCH b key=bird i=62 avg_us=6899.6 max_us=6917
+BENCH b key=bird i=63 avg_us=6899.3 max_us=6920
+BENCH b key=bird i=64 avg_us=6897.1 max_us=7130
+BENCH b key=bird i=65 avg_us=6899.1 max_us=7085
+BENCH b key=bird i=66 avg_us=6899.3 max_us=7092
+BENCH b key=bird i=67 avg_us=6899.4 max_us=6915
+BENCH b key=bird i=68 avg_us=6899.4 max_us=6947
+BENCH b key=bird i=69 avg_us=6899.4 max_us=6918
+BENCH b key=bird i=70 avg_us=6899.2 max_us=7078
+BENCH b key=bird i=71 avg_us=6899.4 max_us=7000
+BENCH b key=bird i=72 avg_us=6899.1 max_us=7340
+BENCH b key=bird i=73 avg_us=6899.4 max_us=6910
+BENCH b key=bird i=74 avg_us=6899.6 max_us=6961
+BENCH b key=bird i=75 avg_us=6898.9 max_us=6925
+BENCH b key=bird i=76 avg_us=6900.0 max_us=6961
+BENCH b key=bird i=77 avg_us=6898.3 max_us=7007
+BENCH b key=bird i=78 avg_us=6899.3 max_us=7002
+BENCH b key=bird i=79 avg_us=6899.6 max_us=7199
+BENCH b key=bird i=80 avg_us=6899.2 max_us=6986
+BENCH b key=bird i=81 avg_us=6899.5 max_us=6911
+BENCH b key=bird i=82 avg_us=6919.6 max_us=8137
+BENCH b key=bird i=83 avg_us=6878.5 max_us=6926
+BENCH b key=bird i=84 avg_us=6899.4 max_us=7077
+BENCH b key=bird i=85 avg_us=6898.8 max_us=6947
+BENCH b key=bird i=86 avg_us=6899.1 max_us=6982
+BENCH b key=bird i=87 avg_us=6899.5 max_us=7125
+BENCH b key=bird i=88 avg_us=6899.3 max_us=6936
+BENCH b key=bird i=89 avg_us=6899.3 max_us=6918
+BENCH b key=bird i=90 avg_us=6899.4 max_us=7011
+BENCH b key=bird i=91 avg_us=6899.3 max_us=6981
+BENCH b key=bird i=92 avg_us=6899.4 max_us=7139
+BENCH b key=bird i=93 avg_us=6899.4 max_us=7005
+BENCH b key=bird i=94 avg_us=6899.5 max_us=6914
+BENCH b key=bird i=95 avg_us=6901.7 max_us=7037
+BENCH b key=bird i=96 avg_us=6897.1 max_us=7464
+BENCH b key=bird i=97 avg_us=6899.3 max_us=6963
+BENCH b key=bird i=98 avg_us=6899.4 max_us=7021
+BENCH b key=bird i=99 avg_us=6899.3 max_us=6946
+BENCH b key=bird i=100 avg_us=6899.3 max_us=6916
+BENCH b key=bird i=101 avg_us=6899.3 max_us=6955
+BENCH b key=bird i=102 avg_us=6899.3 max_us=6913
+BENCH b key=bird i=103 avg_us=6899.3 max_us=6927
+BENCH b key=bird i=104 avg_us=6899.4 max_us=7019
+BENCH b key=bird i=105 avg_us=6899.5 max_us=7022
+BENCH b key=bird i=106 avg_us=6899.5 max_us=6976
+BENCH b key=bird i=107 avg_us=6899.1 max_us=6919
+BENCH b key=bird i=108 avg_us=6898.6 max_us=6921
+BENCH b key=bird i=109 avg_us=6899.6 max_us=7090
+BENCH b key=bird i=110 avg_us=6899.4 max_us=7126
+BENCH b key=bird i=111 avg_us=6899.5 max_us=7118
+BENCH b key=bird i=112 avg_us=6899.3 max_us=6946
+BENCH b key=bird i=113 avg_us=6899.4 max_us=6928
+BENCH b key=bird i=114 avg_us=6899.4 max_us=7121
+BENCH b key=bird i=115 avg_us=6899.2 max_us=7081
+BENCH b key=bird i=116 avg_us=6899.3 max_us=7200
+BENCH b key=bird i=117 avg_us=6899.5 max_us=7042
+BENCH b key=bird i=118 avg_us=6899.3 max_us=6926
+BENCH b key=bird i=119 avg_us=6899.1 max_us=7145
+BENCH b key=bird i=120 avg_us=6899.2 max_us=6983
+BENCH b key=bird i=121 avg_us=6899.3 max_us=6913
+BENCH b key=bird i=122 avg_us=6899.3 max_us=7166
+BENCH b key=bird i=123 avg_us=6899.1 max_us=6969
+BENCH b key=bird i=124 avg_us=6899.5 max_us=7083
+BENCH b key=bird i=125 avg_us=6899.2 max_us=7154
+BENCH b key=bird i=126 avg_us=6899.3 max_us=6973
+BENCH b key=bird i=127 avg_us=6899.4 max_us=7147
+BENCH b key=bird i=128 avg_us=6899.3 max_us=6975
+BENCH b key=bird i=129 avg_us=6899.3 max_us=6929
+BENCH b key=bird i=130 avg_us=6899.7 max_us=7125
+BENCH b key=bird i=131 avg_us=6898.9 max_us=6943
+BENCH b key=bird i=132 avg_us=6899.1 max_us=6924
+BENCH b key=bird i=133 avg_us=6899.2 max_us=7088
+BENCH b key=bird i=134 avg_us=6899.3 max_us=6924
+BENCH b key=bird i=135 avg_us=6899.4 max_us=6919
+BENCH b key=bird i=136 avg_us=6899.4 max_us=6968
+BENCH b key=bird i=137 avg_us=6899.5 max_us=6916
+BENCH b key=bird i=138 avg_us=6899.2 max_us=7023
+BENCH b key=bird i=139 avg_us=6899.3 max_us=6915
+BENCH b key=bird i=140 avg_us=6899.3 max_us=6915
+BENCH b key=bird i=141 avg_us=6899.2 max_us=7022
+BENCH b key=bird i=142 avg_us=6899.2 max_us=7996
+BENCH b key=bird i=143 avg_us=6899.4 max_us=6918
+BENCH b key=bird i=144 avg_us=6899.2 max_us=6915
+BENCH round key=bird frames=8657 wall_s=60.01 fps=144 avg_us=6930.9 max_us=287379 median_bucket_avg_us=6899.3 p95_bucket_avg_us=6899.6 worst_bucket_avg_us=11458.9 best_bucket_avg_us=6878.5
+BENCH detach key=fish ok
+BENCH b key=fish i=0 avg_us=6898.0 max_us=7005
+BENCH b key=fish i=1 avg_us=6899.4 max_us=6919
+BENCH b key=fish i=2 avg_us=6898.9 max_us=6947
+BENCH b key=fish i=3 avg_us=6899.3 max_us=7005
+BENCH b key=fish i=4 avg_us=6899.3 max_us=6926
+BENCH b key=fish i=5 avg_us=6900.0 max_us=6967
+BENCH b key=fish i=6 avg_us=6898.6 max_us=6915
+BENCH b key=fish i=7 avg_us=6899.2 max_us=6915
+BENCH b key=fish i=8 avg_us=6899.3 max_us=6915
+BENCH b key=fish i=9 avg_us=6899.3 max_us=7048
+BENCH b key=fish i=10 avg_us=6899.2 max_us=7103
+BENCH b key=fish i=11 avg_us=6899.1 max_us=6993
+BENCH b key=fish i=12 avg_us=6899.3 max_us=7009
+BENCH b key=fish i=13 avg_us=6899.4 max_us=7101
+BENCH b key=fish i=14 avg_us=6899.3 max_us=7006
+BENCH b key=fish i=15 avg_us=6899.5 max_us=7008
+BENCH b key=fish i=16 avg_us=6898.9 max_us=6915
+BENCH b key=fish i=17 avg_us=6899.0 max_us=6926
+BENCH b key=fish i=18 avg_us=6899.1 max_us=7001
+BENCH b key=fish i=19 avg_us=6899.2 max_us=6922
+BENCH b key=fish i=20 avg_us=6899.2 max_us=6917
+BENCH b key=fish i=21 avg_us=6899.1 max_us=6916
+BENCH b key=fish i=22 avg_us=6899.3 max_us=6927
+BENCH b key=fish i=23 avg_us=6899.2 max_us=6947
+BENCH b key=fish i=24 avg_us=6899.3 max_us=6916
+BENCH b key=fish i=25 avg_us=6899.4 max_us=6917
+BENCH b key=fish i=26 avg_us=6899.2 max_us=7098
+BENCH b key=fish i=27 avg_us=6899.1 max_us=6987
+BENCH b key=fish i=28 avg_us=6899.4 max_us=6923
+BENCH b key=fish i=29 avg_us=6899.0 max_us=6921
+BENCH b key=fish i=30 avg_us=6899.4 max_us=7171
+BENCH b key=fish i=31 avg_us=6899.4 max_us=6915
+BENCH b key=fish i=32 avg_us=6899.3 max_us=6921
+BENCH b key=fish i=33 avg_us=6899.3 max_us=6913
+BENCH b key=fish i=34 avg_us=6897.1 max_us=6912
+BENCH b key=fish i=35 avg_us=6899.3 max_us=6921
+BENCH b key=fish i=36 avg_us=6899.3 max_us=6914
+BENCH b key=fish i=37 avg_us=6899.2 max_us=7136
+BENCH b key=fish i=38 avg_us=6899.3 max_us=7015
+BENCH b key=fish i=39 avg_us=6899.4 max_us=6923
+BENCH b key=fish i=40 avg_us=6899.1 max_us=6973
+BENCH b key=fish i=41 avg_us=6899.4 max_us=6933
+BENCH b key=fish i=42 avg_us=6899.3 max_us=7216
+BENCH b key=fish i=43 avg_us=6899.2 max_us=6968
+BENCH b key=fish i=44 avg_us=6899.5 max_us=6933
+BENCH b key=fish i=45 avg_us=6899.8 max_us=7026
+BENCH b key=fish i=46 avg_us=6898.6 max_us=6963
+BENCH b key=fish i=47 avg_us=6899.1 max_us=7229
+BENCH b key=fish i=48 avg_us=6899.2 max_us=7043
+BENCH b key=fish i=49 avg_us=6899.3 max_us=6992
+BENCH b key=fish i=50 avg_us=6899.4 max_us=7109
+BENCH b key=fish i=51 avg_us=6899.3 max_us=7004
+BENCH b key=fish i=52 avg_us=6899.1 max_us=6969
+BENCH b key=fish i=53 avg_us=6899.4 max_us=7036
+BENCH b key=fish i=54 avg_us=6899.1 max_us=6919
+BENCH b key=fish i=55 avg_us=6898.9 max_us=7126
+BENCH b key=fish i=56 avg_us=6899.2 max_us=6923
+BENCH b key=fish i=57 avg_us=6899.3 max_us=6915
+BENCH b key=fish i=58 avg_us=6898.9 max_us=6981
+BENCH b key=fish i=59 avg_us=6899.0 max_us=6934
+BENCH b key=fish i=60 avg_us=6899.4 max_us=6919
+BENCH b key=fish i=61 avg_us=6899.3 max_us=7053
+BENCH b key=fish i=62 avg_us=6899.4 max_us=7160
+BENCH b key=fish i=63 avg_us=6899.3 max_us=7652
+BENCH b key=fish i=64 avg_us=6899.2 max_us=6996
+BENCH b key=fish i=65 avg_us=6899.3 max_us=7298
+BENCH b key=fish i=66 avg_us=6899.5 max_us=7027
+BENCH b key=fish i=67 avg_us=6899.2 max_us=6909
+BENCH b key=fish i=68 avg_us=6899.5 max_us=6945
+BENCH b key=fish i=69 avg_us=6899.3 max_us=6916
+BENCH b key=fish i=70 avg_us=6899.4 max_us=6933
+BENCH b key=fish i=71 avg_us=6899.5 max_us=6915
+BENCH b key=fish i=72 avg_us=6899.0 max_us=6967
+BENCH b key=fish i=73 avg_us=6896.6 max_us=6931
+BENCH b key=fish i=74 avg_us=6899.3 max_us=6945
+BENCH b key=fish i=75 avg_us=6899.3 max_us=6974
+BENCH b key=fish i=76 avg_us=6899.5 max_us=6916
+BENCH b key=fish i=77 avg_us=6899.1 max_us=6919
+BENCH b key=fish i=78 avg_us=6899.1 max_us=7108
+BENCH b key=fish i=79 avg_us=6899.4 max_us=7141
+BENCH b key=fish i=80 avg_us=6899.4 max_us=6912
+BENCH b key=fish i=81 avg_us=6899.4 max_us=7119
+BENCH b key=fish i=82 avg_us=6899.4 max_us=7156
+BENCH b key=fish i=83 avg_us=6899.3 max_us=7020
+BENCH b key=fish i=84 avg_us=6899.1 max_us=6932
+BENCH b key=fish i=85 avg_us=6899.4 max_us=7025
+BENCH b key=fish i=86 avg_us=6899.3 max_us=7023
+BENCH b key=fish i=87 avg_us=6899.4 max_us=7150
+BENCH b key=fish i=88 avg_us=6899.3 max_us=7128
+BENCH b key=fish i=89 avg_us=6899.6 max_us=6915
+BENCH b key=fish i=90 avg_us=6899.1 max_us=7573
+BENCH b key=fish i=91 avg_us=6899.3 max_us=6918
+BENCH b key=fish i=92 avg_us=6899.6 max_us=7028
+BENCH b key=fish i=93 avg_us=6899.3 max_us=7159
+BENCH b key=fish i=94 avg_us=6899.4 max_us=7035
+BENCH b key=fish i=95 avg_us=6899.3 max_us=7113
+BENCH b key=fish i=96 avg_us=6901.1 max_us=7147
+BENCH b key=fish i=97 avg_us=6897.5 max_us=6993
+BENCH b key=fish i=98 avg_us=6899.4 max_us=6919
+BENCH b key=fish i=99 avg_us=6899.4 max_us=7143
+BENCH b key=fish i=100 avg_us=6899.4 max_us=7000
+BENCH b key=fish i=101 avg_us=6899.4 max_us=7208
+BENCH b key=fish i=102 avg_us=6899.2 max_us=6914
+BENCH b key=fish i=103 avg_us=6899.1 max_us=7167
+BENCH b key=fish i=104 avg_us=6899.2 max_us=7059
+BENCH b key=fish i=105 avg_us=6899.4 max_us=7007
+BENCH b key=fish i=106 avg_us=6899.4 max_us=7094
+BENCH b key=fish i=107 avg_us=6899.3 max_us=7081
+BENCH b key=fish i=108 avg_us=6899.4 max_us=6929
+BENCH b key=fish i=109 avg_us=6899.1 max_us=7099
+BENCH b key=fish i=110 avg_us=6899.4 max_us=7169
+BENCH b key=fish i=111 avg_us=6899.3 max_us=6933
+BENCH b key=fish i=112 avg_us=6899.4 max_us=7110
+BENCH b key=fish i=113 avg_us=6899.4 max_us=6997
+BENCH b key=fish i=114 avg_us=6899.4 max_us=7093
+BENCH b key=fish i=115 avg_us=6899.3 max_us=7050
+BENCH b key=fish i=116 avg_us=6899.3 max_us=6915
+BENCH b key=fish i=117 avg_us=6899.3 max_us=6919
+BENCH b key=fish i=118 avg_us=6898.7 max_us=6927
+BENCH b key=fish i=119 avg_us=6899.4 max_us=6917
+BENCH b key=fish i=120 avg_us=6899.2 max_us=7139
+BENCH b key=fish i=121 avg_us=6899.3 max_us=6989
+BENCH b key=fish i=122 avg_us=6899.4 max_us=7156
+BENCH b key=fish i=123 avg_us=6899.5 max_us=6950
+BENCH b key=fish i=124 avg_us=6899.6 max_us=6919
+BENCH b key=fish i=125 avg_us=6899.0 max_us=7048
+BENCH b key=fish i=126 avg_us=6899.3 max_us=7007
+BENCH b key=fish i=127 avg_us=6899.2 max_us=6929
+BENCH b key=fish i=128 avg_us=6899.2 max_us=7180
+BENCH b key=fish i=129 avg_us=6899.3 max_us=7019
+BENCH b key=fish i=130 avg_us=6899.1 max_us=6951
+BENCH b key=fish i=131 avg_us=6899.3 max_us=7475
+BENCH b key=fish i=132 avg_us=6898.9 max_us=6931
+BENCH b key=fish i=133 avg_us=6899.2 max_us=6928
+BENCH b key=fish i=134 avg_us=6899.2 max_us=6915
+BENCH b key=fish i=135 avg_us=6899.0 max_us=6919
+BENCH b key=fish i=136 avg_us=6899.4 max_us=6919
+BENCH b key=fish i=137 avg_us=6899.4 max_us=6978
+BENCH b key=fish i=138 avg_us=6899.3 max_us=6918
+BENCH b key=fish i=139 avg_us=6899.8 max_us=6937
+BENCH b key=fish i=140 avg_us=6898.7 max_us=6914
+BENCH b key=fish i=141 avg_us=6899.2 max_us=6916
+BENCH b key=fish i=142 avg_us=6899.4 max_us=6915
+BENCH b key=fish i=143 avg_us=6899.4 max_us=6920
+BENCH b key=fish i=144 avg_us=6899.3 max_us=6914
+BENCH round key=fish frames=8696 wall_s=60.00 fps=145 avg_us=6899.2 max_us=7652 median_bucket_avg_us=6899.3 p95_bucket_avg_us=6899.5 worst_bucket_avg_us=6901.1 best_bucket_avg_us=6896.6
+BENCH detach key=object_stream ok
+BENCH b key=object_stream i=0 avg_us=6899.1 max_us=6916
+BENCH b key=object_stream i=1 avg_us=6899.1 max_us=6917
+BENCH b key=object_stream i=2 avg_us=6899.2 max_us=6920
+BENCH b key=object_stream i=3 avg_us=6899.0 max_us=7172
+BENCH b key=object_stream i=4 avg_us=6899.3 max_us=7001
+BENCH b key=object_stream i=5 avg_us=6899.6 max_us=6915
+BENCH b key=object_stream i=6 avg_us=6899.3 max_us=6950
+BENCH b key=object_stream i=7 avg_us=6899.1 max_us=6914
+BENCH b key=object_stream i=8 avg_us=6899.4 max_us=6913
+BENCH b key=object_stream i=9 avg_us=6899.2 max_us=6939
+BENCH b key=object_stream i=10 avg_us=6899.4 max_us=7033
+BENCH b key=object_stream i=11 avg_us=6898.9 max_us=7070
+BENCH b key=object_stream i=12 avg_us=6899.5 max_us=7041
+BENCH b key=object_stream i=13 avg_us=6899.2 max_us=6914
+BENCH b key=object_stream i=14 avg_us=6899.5 max_us=6914
+BENCH b key=object_stream i=15 avg_us=6898.9 max_us=6917
+BENCH b key=object_stream i=16 avg_us=6899.1 max_us=6923
+BENCH b key=object_stream i=17 avg_us=6899.5 max_us=6917
+BENCH b key=object_stream i=18 avg_us=6899.4 max_us=6917
+BENCH b key=object_stream i=19 avg_us=6899.1 max_us=6931
+BENCH b key=object_stream i=20 avg_us=6899.2 max_us=6913
+BENCH b key=object_stream i=21 avg_us=6899.2 max_us=6947
+BENCH b key=object_stream i=22 avg_us=6899.2 max_us=6920
+BENCH b key=object_stream i=23 avg_us=6899.2 max_us=6933
+BENCH b key=object_stream i=24 avg_us=6899.4 max_us=6914
+BENCH b key=object_stream i=25 avg_us=6899.2 max_us=7022
+BENCH b key=object_stream i=26 avg_us=6899.3 max_us=6949
+BENCH b key=object_stream i=27 avg_us=6899.3 max_us=7102
+BENCH b key=object_stream i=28 avg_us=6899.4 max_us=6955
+BENCH b key=object_stream i=29 avg_us=6899.4 max_us=6935
+BENCH b key=object_stream i=30 avg_us=6899.2 max_us=6960
+BENCH b key=object_stream i=31 avg_us=6899.3 max_us=6963
+BENCH b key=object_stream i=32 avg_us=6899.3 max_us=7329
+BENCH b key=object_stream i=33 avg_us=6899.0 max_us=7024
+BENCH b key=object_stream i=34 avg_us=6899.4 max_us=7064
+BENCH b key=object_stream i=35 avg_us=6899.4 max_us=7072
+BENCH b key=object_stream i=36 avg_us=6899.1 max_us=6997
+BENCH b key=object_stream i=37 avg_us=6899.1 max_us=7037
+BENCH b key=object_stream i=38 avg_us=6899.3 max_us=7141
+BENCH b key=object_stream i=39 avg_us=6899.1 max_us=7106
+BENCH b key=object_stream i=40 avg_us=6899.1 max_us=7160
+BENCH b key=object_stream i=41 avg_us=6899.1 max_us=7013
+BENCH b key=object_stream i=42 avg_us=6899.5 max_us=6945
+BENCH b key=object_stream i=43 avg_us=6899.5 max_us=6913
+BENCH b key=object_stream i=44 avg_us=6899.1 max_us=7050
+BENCH b key=object_stream i=45 avg_us=6899.5 max_us=6925
+BENCH b key=object_stream i=46 avg_us=6898.8 max_us=6915
+BENCH b key=object_stream i=47 avg_us=6899.2 max_us=6918
+BENCH b key=object_stream i=48 avg_us=6899.3 max_us=7010
+BENCH b key=object_stream i=49 avg_us=6899.6 max_us=6958
+BENCH b key=object_stream i=50 avg_us=6899.1 max_us=7074
+BENCH b key=object_stream i=51 avg_us=6899.4 max_us=6918
+BENCH b key=object_stream i=52 avg_us=6899.5 max_us=6922
+BENCH b key=object_stream i=53 avg_us=6899.2 max_us=7117
+BENCH b key=object_stream i=54 avg_us=6899.5 max_us=7140
+BENCH b key=object_stream i=55 avg_us=6899.5 max_us=6912
+BENCH b key=object_stream i=56 avg_us=6899.4 max_us=7105
+BENCH b key=object_stream i=57 avg_us=6899.1 max_us=6914
+BENCH b key=object_stream i=58 avg_us=6899.5 max_us=7088
+BENCH b key=object_stream i=59 avg_us=6898.8 max_us=7052
+BENCH b key=object_stream i=60 avg_us=6899.4 max_us=6916
+BENCH b key=object_stream i=61 avg_us=6899.3 max_us=6965
+BENCH b key=object_stream i=62 avg_us=6899.2 max_us=6908
+BENCH b key=object_stream i=63 avg_us=6899.2 max_us=7166
+BENCH b key=object_stream i=64 avg_us=6899.3 max_us=6917
+BENCH b key=object_stream i=65 avg_us=6899.3 max_us=7022
+BENCH b key=object_stream i=66 avg_us=6899.2 max_us=6975
+BENCH b key=object_stream i=67 avg_us=6899.1 max_us=7181
+BENCH b key=object_stream i=68 avg_us=6899.0 max_us=6926
+BENCH b key=object_stream i=69 avg_us=6899.1 max_us=6922
+BENCH b key=object_stream i=70 avg_us=6899.4 max_us=6981
+BENCH b key=object_stream i=71 avg_us=6899.0 max_us=7180
+BENCH b key=object_stream i=72 avg_us=6899.4 max_us=6958
+BENCH b key=object_stream i=73 avg_us=6899.1 max_us=7012
+BENCH b key=object_stream i=74 avg_us=6899.4 max_us=7087
+BENCH b key=object_stream i=75 avg_us=6899.1 max_us=7007
+BENCH b key=object_stream i=76 avg_us=6899.1 max_us=6915
+BENCH b key=object_stream i=77 avg_us=6898.7 max_us=7179
+BENCH b key=object_stream i=78 avg_us=6899.0 max_us=6921
+BENCH b key=object_stream i=79 avg_us=6899.2 max_us=6917
+BENCH b key=object_stream i=80 avg_us=6899.5 max_us=7102
+BENCH b key=object_stream i=81 avg_us=6899.4 max_us=6980
+BENCH b key=object_stream i=82 avg_us=6899.2 max_us=7123
+BENCH b key=object_stream i=83 avg_us=6902.0 max_us=7063
+BENCH b key=object_stream i=84 avg_us=6896.4 max_us=6915
+BENCH b key=object_stream i=85 avg_us=6899.2 max_us=7056
+BENCH b key=object_stream i=86 avg_us=6899.3 max_us=6911
+BENCH b key=object_stream i=87 avg_us=6899.2 max_us=7128
+BENCH b key=object_stream i=88 avg_us=6899.4 max_us=7040
+BENCH b key=object_stream i=89 avg_us=6899.2 max_us=6931
+BENCH b key=object_stream i=90 avg_us=6899.1 max_us=7169
+BENCH b key=object_stream i=91 avg_us=6899.2 max_us=7034
+BENCH b key=object_stream i=92 avg_us=6899.3 max_us=6914
+BENCH b key=object_stream i=93 avg_us=6899.4 max_us=7068
+BENCH b key=object_stream i=94 avg_us=6899.4 max_us=6954
+BENCH b key=object_stream i=95 avg_us=6899.4 max_us=7011
+BENCH b key=object_stream i=96 avg_us=6899.1 max_us=7057
+BENCH b key=object_stream i=97 avg_us=6899.3 max_us=6920
+BENCH b key=object_stream i=98 avg_us=6899.5 max_us=7101
+BENCH b key=object_stream i=99 avg_us=6899.1 max_us=7039
+BENCH b key=object_stream i=100 avg_us=6899.2 max_us=7179
+BENCH b key=object_stream i=101 avg_us=6899.3 max_us=7094
+BENCH b key=object_stream i=102 avg_us=6898.8 max_us=7246
+BENCH b key=object_stream i=103 avg_us=6899.1 max_us=6974
+BENCH b key=object_stream i=104 avg_us=6899.3 max_us=7039
+BENCH b key=object_stream i=105 avg_us=6899.0 max_us=7141
+BENCH b key=object_stream i=106 avg_us=6899.1 max_us=7136
+BENCH b key=object_stream i=107 avg_us=6899.3 max_us=7028
+BENCH b key=object_stream i=108 avg_us=6900.1 max_us=6978
+BENCH b key=object_stream i=109 avg_us=6897.8 max_us=7164
+BENCH b key=object_stream i=110 avg_us=6899.2 max_us=6922
+BENCH b key=object_stream i=111 avg_us=6898.9 max_us=7229
+BENCH b key=object_stream i=112 avg_us=6899.1 max_us=7123
+BENCH b key=object_stream i=113 avg_us=6898.7 max_us=6918
+BENCH b key=object_stream i=114 avg_us=6899.1 max_us=7187
+BENCH b key=object_stream i=115 avg_us=6899.2 max_us=7066
+BENCH b key=object_stream i=116 avg_us=6899.0 max_us=7001
+BENCH b key=object_stream i=117 avg_us=6899.2 max_us=6964
+BENCH b key=object_stream i=118 avg_us=6899.6 max_us=7073
+BENCH b key=object_stream i=119 avg_us=6898.6 max_us=7025
+BENCH b key=object_stream i=120 avg_us=6899.4 max_us=6917
+BENCH b key=object_stream i=121 avg_us=6898.9 max_us=6945
+BENCH b key=object_stream i=122 avg_us=6899.2 max_us=6916
+BENCH b key=object_stream i=123 avg_us=6899.3 max_us=6913
+BENCH b key=object_stream i=124 avg_us=6899.2 max_us=6918
+BENCH b key=object_stream i=125 avg_us=6899.3 max_us=7126
+BENCH b key=object_stream i=126 avg_us=6899.3 max_us=7077
+BENCH b key=object_stream i=127 avg_us=6899.2 max_us=7002
+BENCH b key=object_stream i=128 avg_us=6899.3 max_us=6969
+BENCH b key=object_stream i=129 avg_us=6899.4 max_us=7080
+BENCH b key=object_stream i=130 avg_us=6899.4 max_us=6917
+BENCH b key=object_stream i=131 avg_us=6899.4 max_us=7047
+BENCH b key=object_stream i=132 avg_us=6899.3 max_us=6952
+BENCH b key=object_stream i=133 avg_us=6899.4 max_us=6923
+BENCH b key=object_stream i=134 avg_us=6898.6 max_us=7039
+BENCH b key=object_stream i=135 avg_us=6899.0 max_us=6914
+BENCH b key=object_stream i=136 avg_us=6899.1 max_us=6970
+BENCH b key=object_stream i=137 avg_us=6899.1 max_us=6995
+BENCH b key=object_stream i=138 avg_us=6898.9 max_us=6956
+BENCH b key=object_stream i=139 avg_us=6899.1 max_us=7015
+BENCH b key=object_stream i=140 avg_us=6899.2 max_us=6918
+BENCH b key=object_stream i=141 avg_us=6898.9 max_us=7078
+BENCH b key=object_stream i=142 avg_us=6899.5 max_us=7133
+BENCH b key=object_stream i=143 avg_us=6899.3 max_us=6961
+BENCH b key=object_stream i=144 avg_us=6899.4 max_us=7127
+BENCH round key=object_stream frames=8696 wall_s=60.00 fps=145 avg_us=6899.2 max_us=7329 median_bucket_avg_us=6899.2 p95_bucket_avg_us=6899.5 worst_bucket_avg_us=6902.0 best_bucket_avg_us=6896.4
+BENCH detach key=weather ok
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+SCRIPT ERROR: Invalid call. Nonexistent function 'specs' in base 'Nil'.
+   at: _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+   GDScript backtrace (most recent call first):
+       [0] _area_has_liftable (res://Assets/Scripts/Adventure/world_view.gd:1441)
+       [1] pick_disaster_cell (res://Assets/Scripts/Adventure/world_view.gd:1429)
+       [2] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:399)
+       [3] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+       [4] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+       [5] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+       [6] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+
+================================================================
+CrashHandlerException: Program crashed with signal 11
+Engine version: Godot Engine v4.5.2.stable.official (6ce3de25aa58466e14ef354703ba8d9791a417da)
+Dumping the backtrace. Please include this when reporting the bug on: https://github.com/godotengine/godot/issues
+[1] error(-1): no debug info in PE/COFF executable
+[2] error(-1): no debug info in PE/COFF executable
+[3] error(-1): no debug info in PE/COFF executable
+[4] error(-1): no debug info in PE/COFF executable
+[5] error(-1): no debug info in PE/COFF executable
+[6] error(-1): no debug info in PE/COFF executable
+[7] error(-1): no debug info in PE/COFF executable
+[8] error(-1): no debug info in PE/COFF executable
+[9] error(-1): no debug info in PE/COFF executable
+[10] error(-1): no debug info in PE/COFF executable
+[11] error(-1): no debug info in PE/COFF executable
+[12] error(-1): no debug info in PE/COFF executable
+[13] error(-1): no debug info in PE/COFF executable
+[14] error(-1): no debug info in PE/COFF executable
+[15] error(-1): no debug info in PE/COFF executable
+[16] error(-1): no debug info in PE/COFF executable
+[17] error(-1): no debug info in PE/COFF executable
+[18] error(-1): no debug info in PE/COFF executable
+[19] error(-1): no debug info in PE/COFF executable
+[20] error(-1): no debug info in PE/COFF executable
+[21] error(-1): no debug info in PE/COFF executable
+[22] error(-1): no debug info in PE/COFF executable
+[23] error(-1): no debug info in PE/COFF executable
+[24] error(-1): no debug info in PE/COFF executable
+[25] error(-1): no debug info in PE/COFF executable
+[26] error(-1): no debug info in PE/COFF executable
+[27] error(-1): no debug info in PE/COFF executable
+[28] error(-1): no debug info in PE/COFF executable
+[29] error(-1): no debug info in PE/COFF executable
+[30] error(-1): no debug info in PE/COFF executable
+[31] error(-1): no debug info in PE/COFF executable
+[32] error(-1): no debug info in PE/COFF executable
+[33] error(-1): no debug info in PE/COFF executable
+[34] error(-1): no debug info in PE/COFF executable
+[35] error(-1): no debug info in PE/COFF executable
+[36] error(-1): no debug info in PE/COFF executable
+[37] error(-1): no debug info in PE/COFF executable
+[38] error(-1): no debug info in PE/COFF executable
+[39] error(-1): no debug info in PE/COFF executable
+[40] error(-1): no debug info in PE/COFF executable
+[41] error(-1): no debug info in PE/COFF executable
+[42] error(-1): no debug info in PE/COFF executable
+[43] error(-1): no debug info in PE/COFF executable
+[44] error(-1): no debug info in PE/COFF executable
+[45] error(-1): no debug info in PE/COFF executable
+[46] error(-1): no debug info in PE/COFF executable
+[47] error(-1): no debug info in PE/COFF executable
+[48] error(-1): no debug info in PE/COFF executable
+[49] error(-1): no debug info in PE/COFF executable
+[50] error(-1): no debug info in PE/COFF executable
+-- END OF C++ BACKTRACE --
+================================================================
+GDScript backtrace (most recent call first):
+    [0] _disaster_typhoon (res://Assets/Scripts/Adventure/disaster_layer.gd:361)
+    [1] trigger_disaster_at (res://Assets/Scripts/Adventure/disaster_layer.gd:226)
+    [2] _trigger_disaster_at (res://Assets/Scripts/Adventure/world_view.gd:1465)
+    [3] _fire (res://Assets/Scripts/Adventure/world_event_runtime.gd:402)
+    [4] _tick_periods (res://Assets/Scripts/Adventure/world_event_runtime.gd:375)
+    [5] tick (res://Assets/Scripts/Adventure/world_event_runtime.gd:347)
+    [6] _tick_world_events (res://Assets/Scripts/Adventure/world_view.gd:1401)
+    [7] _process (res://Assets/Scripts/Adventure/world_view.gd:348)
+-- END OF GDSCRIPT BACKTRACE --
+================================================================

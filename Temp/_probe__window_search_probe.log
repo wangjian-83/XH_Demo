@@ -1,0 +1,22 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:59)
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:60)
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:74)
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:91)
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:112)
+SCRIPT ERROR: Parse Error: Static function "window_search_target()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:130)
+SCRIPT ERROR: Parse Error: Static function "window_search_stats()" not found in base "WorldLogic".
+   at: GDScript::reload (res://tests/_window_search_probe.gd:201)
+ERROR: Failed to load script "res://tests/_window_search_probe.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3041)
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+ERROR: BUG: Unreferenced static string to 0: servers
+   at: unref (core/string/string_name.cpp:116)

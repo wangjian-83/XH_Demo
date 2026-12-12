@@ -1,0 +1,410 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/Battle/TacticsView.gd" id="1_script"]
+[ext_resource type="Script" path="res://Assets/Scripts/Battle/BattleGridBoard.gd" id="2_board"]
+
+[node name="TacticsView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="SceneCenter" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="SceneCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.043, 0.051, 0.078, 1)
+
+[node name="BgTexture" type="TextureRect" parent="SceneCenter"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="SceneCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.04, 0.42)
+
+[node name="Board" type="Control" parent="SceneCenter"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 14.0
+offset_top = 68.0
+offset_right = 946.0
+offset_bottom = 586.0
+script = ExtResource("2_board")
+
+[node name="OtherCenter" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UIViewCenter" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="UIViewCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="UIViewCenter/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="HBoxContainer" parent="UIViewCenter/Margin/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="UIViewCenter/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 26
+text = "战斗"
+
+[node name="TurnBar" type="HBoxContainer" parent="UIViewCenter/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Round" type="Label" parent="UIViewCenter/Margin/VBox/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.72, 0.69, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "第 1 回合"
+
+[node name="Body" type="HBoxContainer" parent="UIViewCenter/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="LeftColumn" type="VBoxContainer" parent="UIViewCenter/Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BoardHolder" type="Control" parent="UIViewCenter/Margin/VBox/Body/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SidePanel" type="PanelContainer" parent="UIViewCenter/Margin/VBox/Body"]
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="SideMargin" type="MarginContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="SideBox" type="VBoxContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SelectedName" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+text = "单位"
+
+[node name="SelectedSub" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 15
+text = "Lv.1"
+
+[node name="LineA" type="ColorRect" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.22)
+
+[node name="HpBar" type="ProgressBar" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="HpText" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.8, 0.74, 1)
+theme_override_font_sizes/font_size = 14
+text = "100 / 100"
+
+[node name="MpBar" type="ProgressBar" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+max_value = 100.0
+value = 0.0
+show_percentage = false
+
+[node name="MpText" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.68, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "0 / 0"
+
+[node name="StatusLabel" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="LineB" type="ColorRect" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.16)
+
+[node name="SkillsTitle" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.58, 0.51, 1)
+theme_override_font_sizes/font_size = 16
+text = "技能"
+
+[node name="SkillsScroll" type="ScrollContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+
+[node name="SkillsBox" type="VBoxContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox/SkillsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="BuffScroll" type="ScrollContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+scroll_deadzone = 12
+
+[node name="BuffGrid" type="GridContainer" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox/BuffScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="SkillDesc" type="Label" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="CancelButton" type="Button" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "取消"
+
+[node name="ItemButton" type="Button" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "使用物品"
+
+[node name="WaitButton" type="Button" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "待命"
+
+[node name="AiToggle" type="CheckButton" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+tooltip_text = "勾选后我方由 AI 自动出招；取消勾选可随时收回手动"
+text = "AI 接管"
+
+[node name="SkillConfirmToggle" type="CheckButton" parent="UIViewCenter/Margin/VBox/Body/SidePanel/SideMargin/SideBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+tooltip_text = "开启后：选好的攻击点会标紫并弹出确认框，点「确定」才释放；关闭则点格直接释放"
+text = "技能释放确认"
+button_pressed = true
+
+[node name="LogPanel" type="PanelContainer" parent="UIViewCenter/Margin/VBox/Body/LeftColumn"]
+custom_minimum_size = Vector2(0, 118)
+layout_mode = 2
+
+[node name="LogMargin" type="MarginContainer" parent="UIViewCenter/Margin/VBox/Body/LeftColumn/LogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
+
+[node name="Log" type="RichTextLabel" parent="UIViewCenter/Margin/VBox/Body/LeftColumn/LogPanel/LogMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.82, 0.8, 0.74, 1)
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = false
+scroll_following = false
+
+[node name="ResultOverlay" type="Control" parent="UIViewCenter"]
+unique_name_in_owner = true
+visible = false
+z_index = 4096
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="UIViewCenter/ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.68)
+
+[node name="Center" type="CenterContainer" parent="UIViewCenter/ResultOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="UIViewCenter/ResultOverlay/Center"]
+custom_minimum_size = Vector2(620, 400)
+layout_mode = 2
+
+[node name="ResultMargin" type="MarginContainer" parent="UIViewCenter/ResultOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="ResultBox" type="VBoxContainer" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResultTitle" type="Label" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 46
+text = "胜利"
+horizontal_alignment = 1
+
+[node name="ResultSummary" type="Label" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.62, 1)
+theme_override_font_sizes/font_size = 20
+text = "回合 0"
+horizontal_alignment = 1
+
+[node name="Line" type="ColorRect" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin/ResultBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.3)
+
+[node name="Rewards" type="Label" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 21
+text = "战利品"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="ResultButton" type="Button" parent="UIViewCenter/ResultOverlay/Center/Panel/ResultMargin/ResultBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "返回"

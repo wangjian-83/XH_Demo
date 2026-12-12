@@ -1,0 +1,654 @@
+=== _quest_kill_victory_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 战斗服务提供敌方阵容计数
+  PASS 1 个九尾 2 个麒麟计为 1 和 2
+  PASS 胜利后山魈击杀 +2
+  PASS 胜利后白泽击杀 +1
+  PASS 任务服务提供交付前检查
+  PASS 纯击杀任务完成后可交付
+  PASS 重复胜利结果不会重复计数
+  PASS 失败不计击杀
+  PASS 击杀未完成时不可交付
+RESULT: 9 passed, 0 failed
+=== _hero_state_persistence_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 角色服务提供当前法力
+  PASS 新英雄当前法力等于上限
+  PASS 下一场按保存生命开场
+  PASS 下一场按保存法力开场
+  PASS 0 血英雄不参战
+  PASS 全队 0 血时没有可上场队伍
+  PASS 法力药品可日常使用
+  PASS 日常使用实际恢复法力
+  PASS 战后结算探针战斗胜利
+  PASS 胜利后写回当前生命
+  PASS 胜利后写回当前法力
+  PASS 重复结算不重复写状态
+  PASS 失败后保留剩余生命
+  PASS 失败后保留剩余法力
+RESULT: 14 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _world_battle_guard_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 世界视图提供冻结开关
+  PASS 玩家进战后世界逻辑冻结
+  PASS 地图与天气层停止处理
+  PASS 战斗界面所在根节点不冻结
+  PASS 战斗结束后世界恢复处理
+  PASS 无头战斗提供队伍锁
+  PASS 首支队伍可以锁住战斗
+  PASS 同一队伍不能同时开另一场无头战斗
+  PASS 守方队伍也不能重复开战
+  PASS 无关队伍可以并行
+  PASS 战斗结束后释放队伍锁
+RESULT: 11 passed, 0 failed
+=== _battle_throw_rune_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 投掷伤害 = 角色攻击 20 + 武器攻击 25
+  PASS 投掷命中扣目标生命
+  PASS 投掷消耗一件背包武器
+  PASS 投掷进入战后扣账
+  PASS 投掷消耗一次行动
+  PASS 灵符伤害 = 角色攻击 20 × 1.5 + 5
+  PASS 灵符命中扣目标生命
+  PASS 灵符消耗一件
+  PASS 灵符消耗一次行动
+  PASS 目标超出投掷射程时失败
+  PASS 超距失败不消耗武器
+  PASS 超距失败不消耗行动
+RESULT: 12 passed, 0 failed
+=== _battle_item_ui_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 战斗核心提供物品定义查询
+  PASS 战斗核心提供物品合法目标格
+  PASS 投掷只点亮射程内敌方
+  PASS 战斗侧栏提供物品列表
+  PASS 战斗侧栏提供物品选目标
+  PASS 物品列表显示治疗药和投掷剑
+  PASS 点击投掷进入物品选目标
+  PASS 物品选目标点亮敌方格
+RESULT: 8 passed, 0 failed
+=== _battle_item_data_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 青锋剑读取到投掷配置
+  PASS 火攻灵符读取到灵符配置
+  PASS NPC 商店可买到投掷武器和灵符
+RESULT: 3 passed, 0 failed
+=== _battle_item_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+-- 阵营道具池初始化
+  PASS get_state 蓝方池 con_potion=2（content.battle_items 灌入）
+  PASS get_state 红方池 poison_flask=1（敌 raw battle_items）
+  PASS 蓝方池只有 battle_use 道具（无别的键）
+  PASS battle_items_of 返回快照（改快照不动真池）
+  PASS 开局 items_used 为空
+-- AI use_item 计划（真 AIService + 内联图）
+  PASS 非道具回复 → 计划不是 use_item（走旧出招兜底）
+  PASS ctx.items = {con_potion: 2}（棋战 ctx 喂道具池）
+  PASS 大于(物品数量) 棋战真分支（池里 2 瓶）
+  PASS 大于(物品数量) 缺失落空（无 ctx.items）
+  PASS AIService.setup(假资产) 成功
+  PASS 血量 0.33<0.5 → 计划 use_item(con_potion)
+  PASS 目标自动选最低血友方 b2（0.17 < 自己 0.33）
+  PASS AIService.setup(假资产) 成功
+  PASS 池空 → use_item 计划落待命
+  PASS AIService.setup(假资产) 成功
+  PASS 叶子指定火把（无 battle_use）→ 待命，不偷换池里的血瓶
+  PASS AIService.setup(假资产) 成功
+  PASS 叶子不写 item → 自动挑池序第一件 con_potion
+  PASS AIService.setup(假资产) 成功
+  PASS 写死敌方目标非法 → 兜底自动选 b2
+  PASS AIService.setup(假资产) 成功
+  PASS self 模式道具 → 计划目标是自己
+-- use_item 真实结算（消耗 / 效果 / 行动）
+  PASS 事件带 item 条目
+  PASS 事件带 heal 条目
+  PASS heal 60（battle_use 数据驱动）
+  PASS b2 血量 50 → 110
+  PASS 道具池 2 → 1（真实消耗）
+  PASS items_used 记账 1 次
+  PASS use_item 算行动（has_acted）
+  PASS 同回合再用 → 空事件（已行动）
+  PASS 第二回合再喝 → 成功（池 1 → 0）
+  PASS items_used 累计 2 次
+  PASS 池空后再用 → 空事件
+  PASS 失败不记账（仍 2 次）
+  PASS 溢出封顶：290/300 + 60 只回 10
+  PASS 血量封顶 300
+  PASS 满血 b1 没被选中（比例目标）
+-- self / enemy 模式与 mp / status 效果
+  PASS self 道具 mp +20（resource 事件）
+  PASS b1 法力 10 → 30
+  PASS self 模式写别人 uid → 失败（不兜底）
+  PASS enemy 模式自动选最近敌人 b1
+  PASS status 效果施加成功（poison）
+  PASS poison 时长 2 回合（battle_use.status_rounds）
+  PASS 红方池毒瓶消耗归零
+  PASS 红方消耗也进 items_used
+-- 红方自带道具的 AI 计划
+  PASS AIService.setup(假资产) 成功
+  PASS 红方自动挑池中毒瓶 → 计划 use_item
+  PASS enemy 模式目标 = 最近蓝方 b1
+-- 托管出招来源（role 图驱动 vs 旧走位兜底）
+  PASS 真图 role_warrior.json 原文可解析（真数据驱动探针）
+  PASS AIService.setup(假资产) 成功
+  PASS ai=role_warrior → 树计划 t_hit → r1（托管出招来自分类图）
+  PASS 空 ai 单位 → 旧走位兜底仍有计划
+  PASS 空 ai 单位不问 AI（choose_action 调用 0 次）
+
+RESULT: 53 passed, 0 failed
+=== _enchant_slot_type_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 附魔编辑器使用单一装备部位字段
+  PASS 主手武器 同时有属性与触发效果附魔
+  PASS 副手武器 同时有属性与触发效果附魔
+  PASS 头盔 同时有属性与触发效果附魔
+  PASS 左肩甲 同时有属性与触发效果附魔
+  PASS 右肩甲 同时有属性与触发效果附魔
+  PASS 胸甲 同时有属性与触发效果附魔
+  PASS 左手套 同时有属性与触发效果附魔
+  PASS 右手套 同时有属性与触发效果附魔
+  PASS 腰带 同时有属性与触发效果附魔
+  PASS 裤子 同时有属性与触发效果附魔
+  PASS 靴子 同时有属性与触发效果附魔
+  PASS 旧的多部位数组已迁移为单部位
+  PASS NPC 四个测试附魔覆盖四个不同部位（实际 4）
+  PASS NPC 测试附魔不再全是武器
+  PASS 敏捷测试附魔绑定左手套属性
+  PASS 左手套可以附敏捷属性
+  PASS 左手套附魔不能附到胸甲
+  PASS 吸血测试附魔绑定胸甲触发效果
+  PASS 胸甲可以附吸血效果
+RESULT: 20 passed, 0 failed
+=== _enchant_slot_ui_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 列表显示左手套属性附魔
+  PASS 列表显示胸甲触发效果
+  PASS 列表显示腰带属性附魔
+  PASS 列表显示靴子触发效果
+  PASS 列表不再显示旧怪物技能名
+  PASS 详情显示部位与类型
+  PASS 目标提示明确左手套
+RESULT: 7 passed, 0 failed
+=== _enchant_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  数据：烈焰属性附魔带 atk 4 词条
+  PASS  数据：烈焰配方要图纸
+  PASS  数据：附魔图纸物品存在
+  PASS  数据：配方门类为附魔
+  PASS  穿戴：武器已穿上
+  PASS  附魔：属性附魔写入成功
+  PASS  属性：附魔 atk 词条叠加到英雄（35.5 → 39.5）
+  PASS  附魔位：装备记录属性附魔
+  PASS  重附：效果附魔覆盖成功
+  PASS  重附：旧属性附魔被覆盖
+  PASS  重附：只保留一个效果附魔位
+  PASS  战斗单位：附魔触发已带入
+  PASS  重附：属性附魔覆盖效果附魔
+  PASS  重附：只保留一个附魔位
+  PASS  重附：旧触发效果被覆盖
+  PASS  图纸：未学会时拦下附魔
+  PASS  图纸：学会后可附魔
+  PASS  消耗：附魔尘扣 3
+  PASS  落点：附魔写到装备实例
+  PASS  面板：制作面板打开
+  PASS  面板：附魔页显示目标选择
+  PASS  面板：可制作状态
+  PASS  面板：附魔时带出角色面板
+  PASS  面板：读条后附魔写入装备
+  PASS  触发：真伤 12+25+技能 5 扣血（158）
+  PASS  触发：概率状态已附加
+  PASS  触发：吸血回复 10（60）
+RESULT: 28 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _npc_shop_transaction_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 数据层提供背包容量预检
+  PASS 有效购买扣款 10
+  PASS 有效购买发货 2 个
+  PASS 购买成功发背包刷新消息
+  PASS 无效物品不扣款
+  PASS 无效购买不发刷新消息
+  PASS 背包满时不扣款
+  PASS 背包满时不静默写入溢出背包
+  PASS 背包满时给出明确提示
+  PASS 满包购买不发刷新消息
+RESULT: 10 passed, 0 failed
+=== _gather_node_store_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 采集资源运行时脚本存在
+  PASS 采集资源表加载成功
+  PASS 采药与伐木分类独立
+  PASS 固定模式每样都出，数量分别按固定/随机配置
+  PASS 随机模式逐项判定，不出现在列表外 hardcode 物品
+RESULT: 5 passed, 0 failed
+=== _gather_editor_schema_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS herb_nodes 独立资源表字段齐全
+  PASS wood_nodes 独立资源表字段齐全
+  PASS 数据编辑器提供产出列表构建器
+  PASS 采集产出列表编辑器脚本存在
+  PASS 编辑器读取已有产出行
+  PASS 编辑器可添加产出行
+  PASS 编辑器可写数量下限
+RESULT: 7 passed, 0 failed
+=== _gather_provider_config_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 森林树按伐木资源表产出木材 3
+  PASS 采药按采药资源表产出，不再走硬编码药材列表
+RESULT: 2 passed, 0 failed
+=== _gather_art_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 物件层支持采集资源表
+  PASS 采药物件读取资源立绘
+  PASS 采药物件读取立绘尺寸
+  PASS 森林树读取伐木资源立绘与尺寸
+RESULT: 4 passed, 0 failed
+=== _equipment_quality_factor_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 品质 1 存入装备实例
+  PASS 品质 1 攻击系数 1.0
+  PASS 品质 1 生命系数 1.0
+  PASS 品质 1 暴击系数 1.0
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 2 存入装备实例
+  PASS 品质 2 攻击系数 1.5
+  PASS 品质 2 生命系数 1.5
+  PASS 品质 2 暴击系数 1.5
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 3 存入装备实例
+  PASS 品质 3 攻击系数 2.0
+  PASS 品质 3 生命系数 2.0
+  PASS 品质 3 暴击系数 2.0
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 4 存入装备实例
+  PASS 品质 4 攻击系数 2.5
+  PASS 品质 4 生命系数 2.5
+  PASS 品质 4 暴击系数 2.5
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 5 存入装备实例
+  PASS 品质 5 攻击系数 3.0
+  PASS 品质 5 生命系数 3.0
+  PASS 品质 5 暴击系数 3.0
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 6 存入装备实例
+  PASS 品质 6 攻击系数 3.5
+  PASS 品质 6 生命系数 3.5
+  PASS 品质 6 暴击系数 3.5
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 品质 7 存入装备实例
+  PASS 品质 7 攻击系数 4.0
+  PASS 品质 7 生命系数 4.0
+  PASS 品质 7 暴击系数 4.0
+  PASS 非数值属性不缩放
+  PASS 品质计算不回写物品定义
+  PASS 未配置品质按白色 1.0
+RESULT: 43 passed, 0 failed
+=== _equipment_wear_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  面板：通过 UI 服务打开角色面板
+  PASS  面板：背包里找得到完整形态装备
+  PASS  面板：双击背包装备后武器槽有实例
+  PASS  面板：穿上后攻击立即变高
+  PASS  面板：点击纸娃娃槽位不再卸下
+  PASS  面板：拖到背包后卸下
+  PASS  面板：卸下的实例出现在背包空格（1）
+  PASS  面板：背包里找得到未装备实例
+  PASS  面板：双击未装备实例再穿
+  PASS  养成：完整形态穿上有返回 ok
+  PASS  养成：生成了装备实例
+  PASS  养成：背包扣掉一件
+  PASS  养成：属性立即变高
+  PASS  养成：武器槽记录实例 uid
+  PASS  养成：不同槽位可以再穿一件
+  PASS  养成：头盔槽有实例
+  PASS  养成：同槽第二件可以换
+  PASS  养成：武器槽换成新实例
+  PASS  养成：旧实例退回未装备
+  PASS  养成：卸下清空槽位
+  PASS  养成：卸下后攻击回到基础值
+  PASS  养成：未装备实例可以再穿
+  PASS  养成：角色摘要带当前穿戴
+  PASS  养成：未完成形态拒绝穿戴
+  PASS  养成：拒绝原因是 not_final
+  PASS  养成：拒绝后背包不扣
+  PASS  养成：实例带属性/词条/附带技能字段
+  PASS  养成：穿戴后存档标脏
+  PASS  养成：存档体含装备实例 uid
+  PASS  养成：存档往返后装备实例仍在
+  PASS  养成：存档往返后仍保持穿戴
+RESULT: 32 passed, 0 failed
+=== _enemy_equip_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  成长开启：结算成功
+  PASS  两名成员都有成长记录
+  PASS  三件掉落都生成了实例
+  PASS  自动分配：先填空槽（m1=1 / m2=2）
+  PASS  两名成员武器槽互不串
+  PASS  实例挂在成员自己的池里
+  PASS  实例字段完整（含预解析 mods）
+  PASS  同槽替换：结算成功
+  PASS  同槽掉落入池且穿戴引用有效
+  PASS  同槽替换：旧实例保留在池里
+  PASS  decorate_units：等级按队伍行
+  PASS  decorate_units：只带已穿戴（1）
+  PASS  战斗单位：装备属性生效（29.1 > 15.1）
+  PASS  战斗单位：附带技能进技能列表
+  PASS  非完整装备：结算成功
+  PASS  非完整装备：只记物品数量
+  PASS  非完整装备：没有多出穿戴
+  PASS  玩家存档零变化
+  PASS  玩家背包零变化
+  PASS  clear 清空
+  PASS  成长关闭：不写入
+RESULT: 22 passed, 0 failed
+=== _dialogue_request_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 双 null 结束选项被规范成空触发
+  PASS 交付扣掉所需材料
+  PASS 交付后金币 +60
+  PASS 任务进度已完成
+RESULT: 4 passed, 0 failed
+=== _quest_per_character_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+CHECK boot_ok=true
+[CRAFT_TEST] 已发放制作测试物资
+[CRAFT_TEST] 已发放测试图纸 5 张
+[CRAFT_TEST] 已发放测试金币 500
+[CRAFT_TEST] 已发放附魔图纸 4 张 + 附魔尘 30
+[CRAFT_TEST] 已发放后四张附魔图纸 4 张
+[CRAFT_TEST] 已发放合成测试内容 6 项
+[CRAFT_TEST] 已发放符箓测试内容 5 项
+[DIG_TEST] 已发放透视符 5 张
+[DIG_TEST] 追加发放透视符 99 张
+CHECK load_ok=true
+CHECK no_current_before=true
+CHECK no_quests_before=true
+CHECK persist_without_current_false=true
+CHECK select_unknown_false=true
+CHECK still_no_current=true
+CHECK select_sword_ok=true
+CHECK current_sword=true
+CHECK persist_sword_ok=true
+CHECK read_sword=true
+CHECK select_archer_ok=true
+CHECK archer_quests_empty=true
+CHECK persist_archer_ok=true
+CHECK sword_kept=true
+CHECK sword_not_archer=true
+CHECK quests_uploaded_with_meta=true
+CHECK dirty_after_persist=true
+CHECK current_saved=true
+[QUEST_PER_CHAR] RESULT pass=19 fail=0
+=== _battle_settlement_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 战斗核脚本已预热进缓存
+  PASS 战术界面场景已预热进缓存
+  PASS 胜利口径：outcome = victory
+  PASS 胜利口径：victory = true
+  PASS 胜利口径：reason 透传
+  PASS 胜利口径：BATTLE_FINISHED 带 victory
+  PASS 胜利口径：发 MONSTER_DIED（1 条）
+  PASS MONSTER_DIED payload.id = 世界怪 id
+  PASS MONSTER_DIED payload.source = world_battle
+  PASS 败退口径：outcome = defeat
+  PASS 败退口径：victory = false
+  PASS 败退口径：不发 MONSTER_DIED
+  PASS 非世界遭遇：胜利照常
+  PASS 非世界遭遇：不发 MONSTER_DIED
+  PASS 超时口径：outcome = timeout
+  PASS 超时口径：victory = false（蓝方血多也不算赢）
+  PASS 超时口径：不发奖励
+  PASS 超时口径：不判世界怪死亡
+RESULT: 19 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _hero_exp_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  战斗核心：伤害计入 damage_dealt（7）
+  PASS  胜利：outcome = victory
+  PASS  胜利：参战三人都有经验（3）
+  PASS  胜利：人人至少 1 点
+  PASS  战功：伤害最高者经验最多
+  PASS  战功：伤害+治疗者高于零战功者
+  PASS  阵亡且零战功：只拿基础，不升级
+  PASS  经验写入存档
+  PASS  非参战英雄不变
+  PASS  party_after 回传三人
+  PASS  party_after 保留阵亡成员
+  PASS  party_after 带 level/exp
+  PASS  发经验后存档标脏
+  PASS  同一场结算重复调用不重复发经验
+  PASS  失败：不发经验
+  PASS  失败：存档经验为零
+  PASS  超时：不发经验
+  PASS  超时：存档经验为零
+  PASS  等级差：低等级敌人也给经验（7）
+  PASS  等级差：高级敌人经验更多（55 > 7）
+  PASS  升级：经验跨阈值触发升级
+  PASS  升级：等级到 2
+  PASS  升级：写入存档
+  PASS  升级：party_after 回传新等级
+RESULT: 25 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _headless_settlement_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+PROBE 战斗服务提供无头结算入口 PASS
+PROBE 无头结算返回成功 PASS
+PROBE 攻方归属方获胜 PASS
+PROBE 结果保留归属队伍 PASS
+PROBE 生成归属奖励计划 PASS
+PROBE 无头结算不写玩家数据 PASS
+PROBE 只判实际阵亡成员死亡（2） PASS
+PROBE 死亡事件按世界成员 id 精确发送 PASS
+PROBE 守方获胜时归属方未获胜 PASS
+PROBE 归属方失败不发奖励 PASS
+PROBE 失败无头结算仍不写玩家数据 PASS
+RESULT: 11 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+=== _craft_failure_refund_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 无落点配方会失败
+  PASS 未配置退还比例时材料全退（不吞）
+  PASS 仍失败
+  PASS 按 50% 退还：应退回 2（实测退回 2）
+  PASS 背包满时校验拦下（实测 bag_full）
+  PASS 拦下时不扣材料
+  PASS 成功率 0 必失败
+  PASS 成功率 100 必成功
+RESULT: 8 passed, 0 failed
+=== _potion_daily_use_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 新英雄当前血量等于上限
+  PASS 英雄可以掉血
+  PASS 药品可以日常使用
+  PASS 使用后当前血量恢复
+  PASS 使用后扣除药品
+  PASS 血量不会低于0
+RESULT: 6 passed, 0 failed
+=== _herb_gather_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS  资源名：草药
+  PASS  奖励：出的是采药表配置的宁神花（mat_peacebloom）
+  PASS  奖励：数量按采药表 1~3 随机
+  PASS  采集：资源点被采集 provider 认领
+  PASS  采集：来源识别为 herb
+  PASS  渲染：草药图标 lotus-flower
+  PASS  奖励：不同采药资源 ID 出不同配置产出
+RESULT: 7 passed, 0 failed
+=== _hero_strength_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 英雄编辑器提供强度系数
+  PASS 临时测试数据已提高玩家强度（1.25）
+  PASS 玩家攻击按强度系数计算
+RESULT: 3 passed, 0 failed
+=== _monster_party_size_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 地图Editor已保存4候选、2~4出战
+  PASS 随机队伍组可落图（种子 1）
+  PASS 种子 1 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 2）
+  PASS 种子 2 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 3）
+  PASS 种子 3 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 4）
+  PASS 种子 4 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 5）
+  PASS 种子 5 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 6）
+  PASS 种子 6 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 7）
+  PASS 种子 7 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 8）
+  PASS 种子 8 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 9）
+  PASS 种子 9 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 10）
+  PASS 种子 10 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 11）
+  PASS 种子 11 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 12）
+  PASS 种子 12 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 13）
+  PASS 种子 13 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 14）
+  PASS 种子 14 出战人数 4 在 2~4
+  PASS 随机队伍组可落图（种子 15）
+  PASS 种子 15 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 16）
+  PASS 种子 16 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 17）
+  PASS 种子 17 出战人数 3 在 2~4
+  PASS 随机队伍组可落图（种子 18）
+  PASS 种子 18 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 19）
+  PASS 种子 19 出战人数 2 在 2~4
+  PASS 随机队伍组可落图（种子 20）
+  PASS 种子 20 出战人数 2 在 2~4
+  PASS 多 seed 下实际人数不固定
+RESULT: 42 passed, 0 failed
+=== _monster_party_editor_probe ===
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS 组编辑器提供出战人数上下限
+  PASS 编辑器回读人数区间
+  PASS 编辑器修改写回组配置
+RESULT: 3 passed, 0 failed

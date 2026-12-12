@@ -1,0 +1,111 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+CHECK preboot_no_modules=true
+CHECK preboot_net_not_registered=true
+CHECK preboot_load_offline=true
+CHECK preboot_flush_false=true
+CHECK schema_version_const=true
+CHECK save_rev_zero=true
+CHECK save_path_remote=true
+CHECK flush_clean_true=true
+CHECK get200_ok=true
+CHECK get200_created_false=true
+CHECK get200_rev=true
+CHECK get200_data_overwritten=true
+CHECK get200_nested_merged=true
+CHECK get200_defaults_merged=true
+CHECK get200_version_kept=false
+CHECK get200_single_get=true
+CHECK get200_not_dirty=true
+CHECK get200_hydrated=true
+CHECK get404_ok=true
+CHECK get404_created=true
+CHECK get404_rev=true
+CHECK get404_default_name=true
+CHECK get404_version=false
+CHECK get404_single_get=true
+CHECK get401_ok_false=true
+CHECK get401_error=true
+CHECK get401_not_hydrated=true
+CHECK migrate_ok=true
+CHECK migrate_version=false
+CHECK migrate_bag1=true
+CHECK migrate_bag7=true
+CHECK migrate_marks_dirty=true
+CHECK migrate_upload_version=false
+CHECK put_ok=true
+CHECK put_one_call=true
+CHECK put_rev_used=true
+CHECK put_rev_bumped=true
+CHECK put_not_dirty=true
+CHECK put_uploaded_flag=true
+CHECK put_notuploading_after=true
+CHECK whitelist_cube=true
+CHECK whitelist_has_profile=true
+CHECK whitelist_has_inventory=true
+CHECK whitelist_has_board=true
+CHECK whitelist_has_cube=true
+CHECK whitelist_has_meta=true
+CHECK whitelist_has_flags=true
+CHECK whitelist_has_statistics=true
+CHECK whitelist_has_settings=true
+CHECK whitelist_has_version=true
+CHECK whitelist_version_value=false
+CHECK whitelist_no_battlefield=true
+CHECK written_remote_path=true
+CHECK dirty_first_put_ok=true
+CHECK dirty_first_put_order=true
+CHECK dirty_first_put_rev=true
+CHECK dirty_first_put_name=true
+CHECK conflict_ok=true
+CHECK conflict_rev=true
+CHECK conflict_overwritten=true
+CHECK conflict_not_dirty=true
+CHECK conflict_put_then_get=true
+CHECK rate_ok_after_queue=true
+CHECK rate_two_puts=true
+CHECK rate_not_dirty=true
+CHECK rate_rev=true
+CHECK timer429_put_twice=true
+CHECK timer429_settled=true
+CHECK timer429_rev=true
+CHECK server413_ok_false=true
+CHECK server413_error=true
+CHECK server413_keeps_dirty=true
+CHECK server413_one_put=true
+ERROR: 存档超过 256KB，已阻止上传
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] Flush (res://Assets/Scripts/Core/save/SaveStore.gd:156)
+       [1] _case_too_large_local (res://tests/_netB_save_remote_probe.gd:265)
+       [2] _run (res://tests/_netB_save_remote_probe.gd:90)
+       [3] _case_too_large_server (res://tests/_netB_save_remote_probe.gd:256)
+       [4] FlushAsync (res://Assets/Scripts/Core/save/SaveStore.gd:178)
+       [5] SettleOnce (res://Assets/Scripts/Core/save/SaveStore.gd:193)
+       [6] UploadDriver (res://Assets/Scripts/Core/save/SaveStore.gd:300)
+       [7] UploadOnce (res://Assets/Scripts/Core/save/SaveStore.gd:373)
+       [8] Upload (res://Assets/Scripts/Core/save/RemoteBackend.gd:30)
+       [9] PutSave (res://tests/_netB_save_remote_probe.gd:41)
+CHECK local413_rejected=true
+CHECK local413_no_put=true
+CHECK local413_keeps_dirty=true
+CHECK debounce_single_put=true
+CHECK debounce_settled=true
+CHECK throttle_first_ok=true
+CHECK throttle_first_count=true
+CHECK throttle_flush_accepted=true
+CHECK throttle_second_not_yet=true
+CHECK throttle_second_ok=true
+CHECK throttle_second_sent=true
+CHECK throttle_not_dirty=true
+CHECK no_net_flush_false=true
+CHECK no_net_no_put=true
+CHECK no_net_load_offline=true
+CHECK stub_still_registered=true
+CHECK no_local_save_files=true
+CHECK no_slot0_json_created=true
+CHECK no_local_tmp_files=true
+CHECK written_never_disk_path=true
+NETB_SAVE_PASS=88 FAIL=5

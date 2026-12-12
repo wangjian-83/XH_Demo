@@ -1,0 +1,31 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  数据表：敌人表按队伍配置（每行一支队伍）
+  PASS  数据表：每支队伍的队长有非空掉落数组
+  PASS  数据表：野怪与首领队长都在（14 支队伍）
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _probe_single_drop (res://tests/_enemy_loot_probe.gd:100)
+       [2] _run (res://tests/_enemy_loot_probe.gd:65)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL  玩家胜利：一只敌人抽一次（0）
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _probe_two_enemies (res://tests/_enemy_loot_probe.gd:113)
+       [2] _run (res://tests/_enemy_loot_probe.gd:66)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL  两只敌人抽两次（0）
+  PASS  战斗桥：按队伍成员汇编两份掉落列表（2）
+  PASS  战斗桥：列表条目是对象
+RESULT: 6 passed, 2 failed
+FIRST FAIL: 玩家胜利：一只敌人抽一次（0）
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

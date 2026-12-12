@@ -1,0 +1,100 @@
+TOTAL 95
+  dot            31
+  func           3
+  string         40
+  token          21
+ArtRectCompareProbe.gd:16 [func] _initialize | func _initialize() -> void:
+ArtRectCompareProbe.gd:61 [token] distance_to | 		Check(_rect.size.distance_to(_editorSize) < 0.51,
+ArtRectCompareProbe.gd:36 [dot] PROP_HEIGHTS | 	_layer.set("propHeights", MODEL_DEFINE.PROP_HEIGHTS)
+ArtRectCompareProbe.gd:61 [dot] distance_to | 		Check(_rect.size.distance_to(_editorSize) < 0.51,
+ArtRectCompareProbe.gd:45 [string] tree_pine_large | prop:tree_pine_large
+ArtRectCompareProbe.gd:45 [string] tree_pine_large | art/world/props/tree_pine_large.webp
+ArtSizeProbe.gd:14 [func] _initialize | func _initialize() -> void:
+ArtSizeProbe.gd:34 [dot] PROP_HEIGHTS | 	_layer.set("propHeights", MODEL_DEFINE.PROP_HEIGHTS)
+ArtSizeProbe.gd:8 [string] probe_art_size | user://probe_art_size.json
+ArtSizeProbe.gd:23 [string] load_art_sizes | load_art_sizes 找到 prop:temple
+ArtSizeProbe.gd:50 [string] art_rect_of | art_rect_of 尺寸=600x420（实际 %s）
+ArtSizeProbe.gd:53 [string] art_rect_of | art_rect_of 底边中心压在锚点格中心（实际 %s）
+BuildingBlockProbe.gd:78 [string] building_block | PROBE building_block done pass=%d fail=%d
+BuildingFpProbe.gd:75 [token] trim_prefix | 	var _kind := {"type": "prop", "variant": label.trim_prefix("prop:")}
+BuildingFpProbe.gd:75 [dot] trim_prefix | 	var _kind := {"type": "prop", "variant": label.trim_prefix("prop:")}
+BuildingFpProbe.gd:38 [string] building_fp | PROBE building_fp boot
+FreshBuildingsProbe.gd:46 [string] stream_rect | FPROBE stream_rect=%s
+FreshBuildingsProbe.gd:82 [string] no_spec | FPROBE near=%d no_spec=%d no_token=%d hidden=%d
+FreshBuildingsProbe.gd:82 [string] no_token | FPROBE near=%d no_spec=%d no_token=%d hidden=%d
+Gen1024LowwaterProbe.gd:66 [token] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024LowwaterProbe.gd:66 [dot] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024PhasesProbe.gd:53 [token] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024PhasesProbe.gd:53 [dot] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024Probe.gd:65 [token] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024Probe.gd:65 [dot] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024WaterAbProbe.gd:66 [token] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen1024WaterAbProbe.gd:66 [dot] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen512Probe.gd:52 [token] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+Gen512Probe.gd:52 [dot] sort_custom | 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["total"]) > float(b["total"]))
+LakeFragProbe.gd:8 [func] _initialize | func _initialize() -> void:
+MapOptionsProbe.gd:20 [dot] MAP_INDEX_PATH | 	var _opened: bool = _doc.Open(CONST_DEFINE.MAP_INDEX_PATH)
+ReproTownLoss.gd:53 [string] town_0 | REPRO town_0 appears at phase=%s status=%s objects=%d
+ReproTownLoss.gd:55 [string] town_0 | REPRO town_0 VANISHED after phase=%s status=%s objects=%d towns=%s
+ReproTownLoss.gd:66 [string] vanished_at | REPRO final towns=%s vanished_at=%s
+ReproTownLoss.gd:76 [string] never_vanished | REPRO seen=%s never_vanished=%s starts_town_ok=%s
+ReproTownLoss.gd:76 [string] starts_town_ok | REPRO seen=%s never_vanished=%s starts_town_ok=%s
+RidgeNotchProbe.gd:14 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+RidgeNotchProbe.gd:41 [token] begins_with | 		if not _text.begins_with("--"):
+RidgeNotchProbe.gd:41 [dot] begins_with | 		if not _text.begins_with("--"):
+RidgeNotchProbe.gd:52 [dot] RIDGE_MERGE_GAP_DEFAULT | 	var _gap := int(args.get("gap", GEN.RIDGE_MERGE_GAP_DEFAULT))
+RidgeNotchProbe.gd:54 [dot] RIDGE_MERGE_GAP_DEFAULT | 	var _check := int(args.get("check", _gap if _gap > 0 else GEN.RIDGE_MERGE_GAP_DEFAULT))
+RidgeNotchProbe.gd:14 [string] shadowed_global_identifier | shadowed_global_identifier
+RidgeRegenProbe.gd:29 [string] ridge_merge_gap | 存档参数 ridge_merge_gap=%d，seed=%s，%dx%d
+RoadProbe.gd:15 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+RoadProbe.gd:17 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+RoadProbe.gd:164 [dot] GATE_PASSABLE_PROPS | 		if ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(_gateVariant):
+RoadProbe.gd:168 [dot] WATCHTOWER_PASSAGE | 			_gateOpen[_gateCell + ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE] = true
+RoadProbe.gd:187 [dot] BUILDING_PROPS | 				and ADVENTURE_MODEL_DEFINE.BUILDING_PROPS.has(str(_obj.get("variant", ""))))
+RoadProbe.gd:206 [dot] GATE_PASSABLE_PROPS | 		if ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(str(obj.get("variant", ""))):
+RoadProbe.gd:15 [string] shadowed_global_identifier | shadowed_global_identifier
+RoadProbe.gd:17 [string] shadowed_global_identifier | shadowed_global_identifier
+RoadProbe.gd:124 [string] covered_by | PROBE %s BAD road cell=%s terrain=%s obj=%s covered_by=%s
+RoadProbe.gd:129 [string] covered_by | PROBE %s OPEN 实体格被放行 %s obj=%s covered_by=%s
+RoadProbe.gd:260 [string] MOVE_RANGE | MOVE_RANGE
+RoadProbe.gd:314 [string] build_grid_staged | saved _build_grid_staged 完成
+RuleMultiseedProbe.gd:44 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+RuleMultiseedProbe.gd:137 [token] begins_with | 		if not _arg.begins_with("--"):
+RuleMultiseedProbe.gd:137 [dot] begins_with | 		if not _arg.begins_with("--"):
+RuleMultiseedProbe.gd:409 [dot] GATE_PASSABLE_PROPS | 			if MODEL_DEFINE.GATE_PASSABLE_PROPS.has(str(_obj.get("variant", ""))):
+RuleMultiseedProbe.gd:44 [string] shadowed_global_identifier | shadowed_global_identifier
+RuleMultiseedProbe.gd:88 [string] rule_multiseed | PROBE rule_multiseed start template=%s players=%d water=%s rock=%s forest=%s sea=%s zone_land_cells=%s
+RuleMultiseedProbe.gd:88 [string] zone_land_cells | PROBE rule_multiseed start template=%s players=%d water=%s rock=%s forest=%s sea=%s zone_land_cells=%s
+RuleMultiseedProbe.gd:115 [string] mines_checked | TOTALS mines_checked=%d front_bare_rock_cells=%d mountain_rock_suspects=%d
+RuleMultiseedProbe.gd:115 [string] front_bare_rock_cells | TOTALS mines_checked=%d front_bare_rock_cells=%d mountain_rock_suspects=%d
+RuleMultiseedProbe.gd:115 [string] mountain_rock_suspects | TOTALS mines_checked=%d front_bare_rock_cells=%d mountain_rock_suspects=%d
+RuleMultiseedProbe.gd:206 [string] front_bare |   PASS %s wall=%.0fms objects=%d mines=%d mountains=%d rocks=%d front_bare=0
+RuleMultiseedProbe.gd:211 [string] front_bare |   FAIL %s wall=%.0fms objects=%d mines=%d mountains=%d rocks=%d front_bare=%d issues=%d
+SceneObjectProbe.gd:56 [token] ends_with | 	Check(SHAPES.DefaultArt("mountain:small").ends_with("hillSmall.webp")
+SceneObjectProbe.gd:57 [token] ends_with | 			and SHAPES.DefaultArt("rock:group").ends_with("rockGroup.webp"),
+SceneObjectProbe.gd:67 [token] begins_with | 		var _type := "mountain" if _massKey.begins_with("mountain:") else "rock"
+SceneObjectProbe.gd:100 [token] trim_prefix | 			_propKey.trim_prefix("prop:"), 0.0))
+SceneObjectProbe.gd:56 [dot] ends_with | 	Check(SHAPES.DefaultArt("mountain:small").ends_with("hillSmall.webp")
+SceneObjectProbe.gd:57 [dot] ends_with | 			and SHAPES.DefaultArt("rock:group").ends_with("rockGroup.webp"),
+SceneObjectProbe.gd:64 [dot] MASS_ART | 	for _key in SHAPES.MASS_ART.keys():
+SceneObjectProbe.gd:67 [dot] begins_with | 		var _type := "mountain" if _massKey.begins_with("mountain:") else "rock"
+SceneObjectProbe.gd:80 [dot] MOUNTAIN_FOOTPRINT_BIG | 			var _fallback: Array = GEN.MOUNTAIN_FOOTPRINT_BIG if _massKey == "mountain:big" \
+SceneObjectProbe.gd:81 [dot] MOUNTAIN_FOOTPRINT_SMALL | 					else (GEN.MOUNTAIN_FOOTPRINT_SMALL if _massKey == "mountain:small" else [Vector2i.ZERO])
+SceneObjectProbe.gd:99 [dot] PROP_HEIGHTS | 		var _wantHeight := float(ADVENTURE_MODEL_DEFINE.PROP_HEIGHTS.get(
+SceneObjectProbe.gd:100 [dot] trim_prefix | 			_propKey.trim_prefix("prop:"), 0.0))
+SceneObjectProbe.gd:97 [string] rock_formation | prop:rock_formation
+SceneObjectProbe.gd:97 [string] rocks_a | prop:rocks_a
+SceneObjectProbe.gd:97 [string] bush_rock | prop:bush_rock
+SpawnProbe.gd:19 [string] world_slot | user://saves/world_slot.json
+MapGenSnapshotProbe.gd:22 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+MapGenSnapshotProbe.gd:260 [token] begins_with | 		if _arg.begins_with("--"):
+MapGenSnapshotProbe.gd:260 [dot] begins_with | 		if _arg.begins_with("--"):
+MapGenSnapshotProbe.gd:22 [string] shadowed_global_identifier | shadowed_global_identifier
+MapGenSnapshotProbe.gd:25 [string] map_gen_snapshot_baseline | res://tests/map_gen_snapshot_baseline.json
+MapGenTimingProbe.gd:123 [token] sort_custom | 	_topSteps.sort_custom(func(a, b) -> bool: return int(a["us"]) > int(b["us"]))
+MapGenTimingProbe.gd:144 [token] sort_custom | 	_rows.sort_custom(func(a, b) -> bool: return float(a["totalMs"]) > float(b["totalMs"]))
+MapGenTimingProbe.gd:123 [dot] sort_custom | 	_topSteps.sort_custom(func(a, b) -> bool: return int(a["us"]) > int(b["us"]))
+MapGenTimingProbe.gd:144 [dot] sort_custom | 	_rows.sort_custom(func(a, b) -> bool: return float(a["totalMs"]) > float(b["totalMs"]))
+MapGenTimingProbe.gd:315 [dot] GATE_PASSABLE_PROPS | 			if MODEL_DEFINE.GATE_PASSABLE_PROPS.has(str(_obj.get("variant", ""))):
+MapGenTimingProbe.gd:86 [string] map_gen_timing_results | res://tests/map_gen_timing_results.json
+MapGenTimingProbe.gd:90 [string] map_gen_timing_results | json written: res://tests/map_gen_timing_results.json

@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "type": "behavior_tree",
+  "unit": "npc",
+  "id": "npc_wife_bt",
+  "name": "贤妻（行为树版）",
+  "desc": "与 npc_wife 同一套情绪行为，改用纯行为树表达：阶段名存黑板 wife.mode。「阶段推进」按原图 7 条过渡的顺序判断（平静→生气 60、生气→躲藏 80、生气→平静 40、躲藏→平静 40、躲藏→探头 30 秒、探头→平静 40、探头→生气 3 秒）；「阶段体」按阶段跑对应动作：平静/生气跑各自的子树，躲藏=hide，探头=wait。情绪值仍由情绪层唯一写，这里只读。对外状态名仍是 calm/angry/hiding/peek。",
+  "blackboard": {
+    "vars": [
+      {
+        "key": "wife.mode",
+        "name": "当前阶段",
+        "type": "string",
+        "default": "calm"
+      }
+    ]
+  },
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "贤妻的反应总控：每拍先判要不要换状态（平静↔生气↔躲藏↔探头），再按当前状态做事。被泼皮挑逗会涨怒气，怒气过 80 躲进屋，躲 30 秒探头看一眼，3 秒后决定继续躲还是回平静。"
+      },
+      "children": [
+        {
+          "id": "advance_then_body",
+          "type": "sequence",
+          "props": {
+            "note": "先跑一次阶段推进（可能改阶段），再按最新阶段产出这一拍的动作。"
+          },
+          "children": [
+            {
+              "id": "advance",
+              "type": "force_success",
+              "props": {
+                "note": "状态切换规则：按顺序判断要不要换状态，命中一条就换，本拍不再看后面的。"
+              },
+              "children": [
+                {
+                  "id": "transitions",
+                  "type": "selector",
+                  "props": {
+                    "note": "这 7 条就是全部状态规则，按顺序试，命中一条就换状态。"
+                  },
+                  "children": [
+                    {
+                      "id": "tr_calm_angry",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「平静」时：如果怒气 > 59 → 切到「生气」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_calm_angry_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "calm",
+                            "note": "门：阶段必须是「平静」"
+                          }
+                        },
+                        {
+                          "id": "tr_ca_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.angry",
+                            "value": 59,
+                            "note": "怒气 > 59"
+                          }
+                        },
+                        {
+                          "id": "tr_calm_angry_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "angry",
+                            "note": "切到「生气」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_angry_hiding",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「生气」时：如果怒气 > 79 → 切到「躲藏」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_angry_hiding_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "angry",
+                            "note": "门：阶段必须是「生气」"
+                          }
+                        },
+                        {
+                          "id": "tr_ah_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_gt",
+                            "key": "emotion.angry",
+                            "value": 79,
+                            "note": "怒气 > 79"
+                          }
+                        },
+                        {
+                          "id": "tr_angry_hiding_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "hiding",
+                            "note": "切到「躲藏」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_angry_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「生气」时：如果怒气 < 40 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_angry_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "angry",
+                            "note": "门：阶段必须是「生气」"
+                          }
+                        },
+                        {
+                          "id": "tr_ac_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.angry",
+                            "value": 40,
+                            "note": "怒气 < 40"
+                          }
+                        },
+                        {
+                          "id": "tr_angry_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_hiding_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「躲藏」时：如果怒气 < 40 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_hiding_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "hiding",
+                            "note": "门：阶段必须是「躲藏」"
+                          }
+                        },
+                        {
+                          "id": "tr_hc_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.angry",
+                            "value": 40,
+                            "note": "怒气 < 40"
+                          }
+                        },
+                        {
+                          "id": "tr_hiding_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_hiding_peek",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「躲藏」时：如果已持续 30 秒 → 切到「探头」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_hiding_peek_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "hiding",
+                            "note": "门：阶段必须是「躲藏」"
+                          }
+                        },
+                        {
+                          "id": "tr_hp_t",
+                          "type": "condition",
+                          "props": {
+                            "check": "state_time_gt",
+                            "value": 30,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_hiding_peek_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "peek",
+                            "note": "切到「探头」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_peek_calm",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「探头」时：如果怒气 < 40 → 切到「平静」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_peek_calm_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "peek",
+                            "note": "门：阶段必须是「探头」"
+                          }
+                        },
+                        {
+                          "id": "tr_pc_e",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_lt",
+                            "key": "emotion.angry",
+                            "value": 40,
+                            "note": "怒气 < 40"
+                          }
+                        },
+                        {
+                          "id": "tr_peek_calm_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "calm",
+                            "note": "切到「平静」"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tr_peek_angry",
+                      "type": "sequence",
+                      "props": {
+                        "note": "当「探头」时：如果已持续 3 秒 → 切到「生气」"
+                      },
+                      "children": [
+                        {
+                          "id": "tr_peek_angry_mode",
+                          "type": "condition",
+                          "props": {
+                            "check": "bb_str_eq",
+                            "key": "wife.mode",
+                            "value": "peek",
+                            "note": "门：阶段必须是「探头」"
+                          }
+                        },
+                        {
+                          "id": "tr_pa_t",
+                          "type": "condition",
+                          "props": {
+                            "check": "state_time_gt",
+                            "value": 3,
+                            "note": "过渡：阶段匹配 + 条件成立时改写阶段变量（和状态机里那条过渡等价）。"
+                          }
+                        },
+                        {
+                          "id": "tr_peek_angry_set",
+                          "type": "action",
+                          "props": {
+                            "action": "set",
+                            "key": "wife.mode",
+                            "value": "angry",
+                            "note": "切到「生气」"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bodies",
+              "type": "selector",
+              "props": {
+                "note": "按当前状态做事：平静/生气各自跑一张子树，躲藏=回家藏起来，探头=站着看一眼。"
+              },
+              "children": [
+                {
+                  "id": "body_calm",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「平静」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_calm_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "wife.mode",
+                        "value": "calm",
+                        "note": "门：阶段必须是「平静」"
+                      }
+                    },
+                    {
+                      "id": "body_calm_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_wife_calm",
+                        "state_name": "calm",
+                        "note": "跑「npc_wife_calm」—— 平静守门：对话站住、夜里回家、门口小逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_angry",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「生气」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_angry_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "wife.mode",
+                        "value": "angry",
+                        "note": "门：阶段必须是「生气」"
+                      }
+                    },
+                    {
+                      "id": "body_angry_act",
+                      "type": "subtree",
+                      "props": {
+                        "tree": "npc_wife_angry",
+                        "state_name": "angry",
+                        "note": "跑「npc_wife_angry」—— 生气踱步：守在门口小幅踱步"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_hiding",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「躲藏」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_hiding_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "wife.mode",
+                        "value": "hiding",
+                        "note": "门：阶段必须是「躲藏」"
+                      }
+                    },
+                    {
+                      "id": "body_hiding_act",
+                      "type": "action",
+                      "props": {
+                        "action": "hide",
+                        "state_name": "hiding",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "body_peek",
+                  "type": "sequence",
+                  "props": {
+                    "note": "「探头」阶段这一拍要做的动作"
+                  },
+                  "children": [
+                    {
+                      "id": "body_peek_mode",
+                      "type": "condition",
+                      "props": {
+                        "check": "bb_str_eq",
+                        "key": "wife.mode",
+                        "value": "peek",
+                        "note": "门：阶段必须是「探头」"
+                      }
+                    },
+                    {
+                      "id": "body_peek_act",
+                      "type": "action",
+                      "props": {
+                        "action": "wait",
+                        "state_name": "peek",
+                        "note": "阶段体：当前阶段匹配时执行这个动作。"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallback_unknown_mode",
+          "type": "sequence",
+          "props": {
+            "note": "阶段名不在表里：复位到平静"
+          },
+          "children": [
+            {
+              "id": "fallback_set",
+              "type": "action",
+              "props": {
+                "action": "set",
+                "key": "wife.mode",
+                "value": "calm",
+                "note": "切到「平静」"
+              }
+            },
+            {
+              "id": "fallback_act",
+              "type": "subtree",
+              "props": {
+                "tree": "npc_wife_calm",
+                "state_name": "calm",
+                "note": "跑「npc_wife_calm」—— 平静守门：对话站住、夜里回家、门口小逛"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layout_manual": false
+  }
+}

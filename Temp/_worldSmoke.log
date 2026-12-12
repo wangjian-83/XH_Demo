@@ -1,0 +1,115 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 世界场景可加载
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] InstallUIScenes (res://Assets/Scripts/Adventure/WorldHudBridge.gd:449)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _run (res://tests/world.gd:34)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 1137289841
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,505)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,506)
+GROUP_OBJ prop watchtower group=grp_test_npc (122,300)
+GROUP_OBJ prop inn group=grp_test_npc (119,307)
+GROUP_OBJ prop cottage group=grp_test_npc (127,303)
+GROUP_OBJ prop paifang group=grp_test_npc (127,308)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (118,302)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (117,303)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (122,304)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (135,308)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (143,299)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (136,300)
+INTERACT_DATA buildings=2026-12-07T16:48:53 temple_passage=12 temple_blocked=4 temple_art=auto
+WARNING: 物件立绘缺失：art/world/props/tree_pine_large.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_pine.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_pine_small.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_willow.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_green.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_pink.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_yellow.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+WARNING: 物件立绘缺失：art/world/props/tree_autumn.webp
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] ObjectSpec (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:1089)
+       [1] CollectMapObject (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:593)
+       [2] BuildObjectsStaged (res://Assets/Scripts/Adventure/ObjectStreamLayer.gd:564)
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+  PASS 世界加载完成
+  PASS 地图 1024×1024
+  PASS 地面节点存在
+  PASS 地面着色器已挂上
+  PASS 着色器地图尺寸一致
+  PASS UI 独立 CanvasLayer（layer=5）
+  PASS 小地图挂 UI 中心的 WorldHud 下
+  PASS 小地图面板鼠标穿透
+  PASS 返回按钮仍可点击
+  PASS 小地图迷雾材质已挂上
+  PASS 物件标记齐全（4777）
+  PASS 建筑/矿/资源/宝箱都不贴水（0）
+  PASS 找到矿洞（22）
+  PASS 矿洞障碍格全部封死（错 0）
+  PASS 矿洞通道格全部可走（错 0）
+  PASS 视野内物件按需生成（11 / 全图 4817 格）
+  PASS 英雄棋子已生成
+  PASS 寻路网格已建立
+  PASS 牌坊中央通道可走 (323, 231)
+  PASS 瞭望塔门缝可走且塔基按画面封死
+  PASS 找到门缝两端都能站的瞭望塔
+  PASS 门缝一步穿过（1 步）
+  PASS 门缝在移动范围里 (317, 237)
+  PASS 岩地地表可走，山石由物件挡（(50, 0)）
+  PASS 小水洼能走、成片水域挡路（浅633/深122600，错0）
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Vector2i'.
+   at: _run (res://tests/world.gd:249)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/world.gd:249)

@@ -1,0 +1,54 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+SCRIPT ERROR: Invalid call. Nonexistent function 'GetResult' in base 'RefCounted (FakeRuntime)'.
+   at: BattleService.PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+   GDScript backtrace (most recent call first):
+       [0] PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+       [1] _probe_plan (res://tests/_headless_rewards_probe.gd:69)
+       [2] _run (res://tests/_headless_rewards_probe.gd:59)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL  归属队伍 = attacker
+  FAIL  归属方获胜
+  FAIL  归属方两名成员都有经验（0）
+  FAIL  战功高者经验更多
+  FAIL  零战功成员也有基础经验
+  FAIL  掉落计划带一份列表
+  FAIL  金币计划存在
+  PASS  无头结算不写玩家养成
+  PASS  无头结算不写玩家背包
+SCRIPT ERROR: Invalid assignment of property or key 'Winner' with value of type 'String' on a base object of type 'RefCounted (FakeRuntime)'.
+   at: _probe_plan (res://tests/_headless_rewards_probe.gd:89)
+   GDScript backtrace (most recent call first):
+       [0] _probe_plan (res://tests/_headless_rewards_probe.gd:89)
+       [1] _run (res://tests/_headless_rewards_probe.gd:59)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+SCRIPT ERROR: Invalid call. Nonexistent function 'GetResult' in base 'RefCounted (FakeRuntime)'.
+   at: BattleService.PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+   GDScript backtrace (most recent call first):
+       [0] PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+       [1] _probe_switch_off (res://tests/_headless_rewards_probe.gd:97)
+       [2] _run (res://tests/_headless_rewards_probe.gd:60)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  PASS  经验开关关闭：不带经验计划
+  FAIL  经验开关关闭：掉落仍在
+SCRIPT ERROR: Invalid call. Nonexistent function 'GetResult' in base 'RefCounted (FakeRuntime)'.
+   at: BattleService.PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+   GDScript backtrace (most recent call first):
+       [0] PrepareHeadlessResult (res://Assets/Scripts/Battle/BattleService.gd:279)
+       [1] _probe_growth_apply (res://tests/_headless_rewards_probe.gd:105)
+       [2] _run (res://tests/_headless_rewards_probe.gd:61)
+       [3] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+SCRIPT ERROR: Invalid call. Nonexistent function 'Setup' in base 'RefCounted (world_enemy_growth.gd)'.
+   at: _probe_growth_apply (res://tests/_headless_rewards_probe.gd:107)
+   GDScript backtrace (most recent call first):
+       [0] _probe_growth_apply (res://tests/_headless_rewards_probe.gd:107)
+       [1] _run (res://tests/_headless_rewards_probe.gd:61)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+RESULT: 4 passed, 8 failed
+FIRST FAIL: 归属队伍 = attacker
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

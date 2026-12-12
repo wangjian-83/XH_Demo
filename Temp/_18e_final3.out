@@ -1,0 +1,77 @@
+TOTAL 71
+  dot            20
+  dup-func       14
+  func           4
+  string         29
+  token          4
+CraftCapabilityProbe.gd:50 [func] _initialize | func _initialize() -> void:
+CraftCapabilityProbe.gd:167 [token] append_array | 				_snapshotRestoredCaps.append_array(values),
+CraftCapabilityProbe.gd:167 [dot] append_array | 				_snapshotRestoredCaps.append_array(values),
+CraftCapabilityProbe.gd:176 [string] CRAFT_CAPABILITY_PROBE | CRAFT_CAPABILITY_PROBE
+CraftDoorsProbe.gd:23 [string] craft_doors | craft_doors 表已加载（%d）
+CraftDoorsProbe.gd:61 [string] CRAFT_DOORS_PROBE | CRAFT_DOORS_PROBE checks=%d failed=%d
+CraftWorkbenchUiProbe.gd:69 [func] _initialize | func _initialize() -> void:
+CraftWorkbenchUiProbe.gd:109 [dot] INVENTORY_CHANGED | 		_kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "probe"})
+CraftWorkbenchUiProbe.gd:120 [string] CRAFT_WORKBENCH_UI_PROBE | CRAFT_WORKBENCH_UI_PROBE
+EnchantSlotTypeProbe.gd:53 [token] strip_edges | 		var _teachKey := str((_raw as Dictionary).get("tag", "")).strip_edges()
+EnchantSlotTypeProbe.gd:55 [token] strip_edges | 			_teachKey = str((_raw as Dictionary).get("name", "")).strip_edges()
+EnchantSlotTypeProbe.gd:38 [dot] EQUIP_SLOTS | 		if not SLOTS.EQUIP_SLOTS.has(_slot) or _type not in ["attribute", "effect"]:
+EnchantSlotTypeProbe.gd:43 [dot] EQUIP_SLOTS | 	for _slot in SLOTS.EQUIP_SLOTS:
+EnchantSlotTypeProbe.gd:46 [dot] SLOT_NAMES | 			"%s 同时有属性与触发效果附魔" % str(SLOTS.SLOT_NAMES[_slot]))
+EnchantSlotTypeProbe.gd:53 [dot] strip_edges | 		var _teachKey := str((_raw as Dictionary).get("tag", "")).strip_edges()
+EnchantSlotTypeProbe.gd:55 [dot] strip_edges | 			_teachKey = str((_raw as Dictionary).get("name", "")).strip_edges()
+EnemyGatherProbe.gd:96 [string] first_fail | PROBE first_fail:
+GatherCancelProbe.gd:85 [string] click_move | GC click_move: running_before=%s running_after=%s cancelled=%d done=%d moved=%s
+GatherCancelProbe.gd:85 [string] running_before | GC click_move: running_before=%s running_after=%s cancelled=%d done=%d moved=%s
+GatherCancelProbe.gd:85 [string] running_after | GC click_move: running_before=%s running_after=%s cancelled=%d done=%d moved=%s
+GatherCancelProbe.gd:95 [string] direct_move | GC direct_move: running_before=%s running_after=%s cancelled=%d done=%d direct_walking=%s
+GatherCancelProbe.gd:95 [string] running_before | GC direct_move: running_before=%s running_after=%s cancelled=%d done=%d direct_walking=%s
+GatherCancelProbe.gd:95 [string] running_after | GC direct_move: running_before=%s running_after=%s cancelled=%d done=%d direct_walking=%s
+GatherCancelProbe.gd:95 [string] direct_walking | GC direct_move: running_before=%s running_after=%s cancelled=%d done=%d direct_walking=%s
+GatherCancelProbe.gd:103 [string] idle_complete | GC idle_complete: done=%d cancelled=%d running=%s
+GatherCancelProbe.gd:106 [string] move_allowed | GC move_allowed: moving=%s hero=%s
+GatherKeepUnit.gd:48 [func] _initialize | func _initialize() -> void:
+GatherKeepUnit.gd:59 [string] GATHER_KEEP | [GATHER_KEEP] callbacks_registered=%s cancel_keeps_object=%s complete_removes=%s
+GatherKeepUnit.gd:59 [string] callbacks_registered | [GATHER_KEEP] callbacks_registered=%s cancel_keeps_object=%s complete_removes=%s
+GatherKeepUnit.gd:59 [string] cancel_keeps_object | [GATHER_KEEP] callbacks_registered=%s cancel_keeps_object=%s complete_removes=%s
+GatherKeepUnit.gd:59 [string] complete_removes | [GATHER_KEEP] callbacks_registered=%s cancel_keeps_object=%s complete_removes=%s
+GatherKeepUnit.gd:61 [string] GATHER_KEEP | [GATHER_KEEP] %s
+GatherWorldProbe.gd:48 [dot] TREE_PROPS | 		if _type == "prop" and MODEL_DEFINE.TREE_PROPS.has(str(_obj.get("variant", ""))):
+GatherWorldProbe.gd:94 [string] gather_world | PROBE gather_world done pass=%d fail=%d
+HerbGatherProbe.gd:21 [dot] RESOURCE_NAMES | 	_checks.append([str(MODEL_DEFINE.RESOURCE_NAMES.get("herb", "")) == "草药", "资源名：草药"])
+MineDensityProbe.gd:35 [dot] ZONE_LAND_CELLS_DEFAULT | 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
+MineDensityProbe.gd:57 [dot] MINE_SPACING_DEFAULT | 	Check(MinGap(_mines) >= GEN.MINE_SPACING_DEFAULT or _mines.size() < 2,
+MineDensityProbe.gd:58 [dot] MINE_SPACING_DEFAULT | 		"seed %d 默认档两座矿距离 ≥ %d（实测 %d）" % [seedValue, GEN.MINE_SPACING_DEFAULT, MinGap(_mines)])
+MineDensityProbe.gd:67 [dot] MINE_PER_ZONE_DEFAULT | 	Check(_mines.size() <= _zones * GEN.MINE_PER_ZONE_DEFAULT,
+MineDensityProbe.gd:69 [dot] MINE_PER_ZONE_DEFAULT | 			seedValue, _mines.size(), _zones, GEN.MINE_PER_ZONE_DEFAULT])
+MineDensityProbe.gd:73 [dot] MINE_PER_ZONE_DEFAULT | 	Check(int(_defaultOpts.get("minePerZone", -1)) == GEN.MINE_PER_ZONE_DEFAULT,
+MineDensityProbe.gd:75 [dot] MINE_SPACING_DEFAULT | 	Check(int(_defaultOpts.get("mineSpacing", -1)) == GEN.MINE_SPACING_DEFAULT,
+MineDensityProbe.gd:74 [string] mine_per_zone | seed %d 出图的 options 带 mine_per_zone
+MineDensityProbe.gd:76 [string] mine_spacing | seed %d 出图的 options 带 mine_spacing
+MineDensityProbe.gd:150 [string] mine_density | PROBE mine_density done pass=%d fail=%d
+MineOutputProbe.gd:32 [func] _initialize | func _initialize() -> void:
+MineOutputProbe.gd:93 [string] output_item | output_item
+MineOutputProbe.gd:93 [string] refresh_minutes | refresh_minutes
+MineOutputProbe.gd:103 [string] output_item | output_item
+NpcCraftFeatureProbe.gd:27 [dot] PANEL_OPEN_REQUESTED | 	Kernel.Events.Dispatch(Topics.PANEL_OPEN_REQUESTED, {
+NpcCraftFeatureProbe.gd:6 [string] event_editor | res://Addons/EventEditor/EventGraphStore.gd
+RuneCubeProbe.gd:338 [token] strip_edges | 		Check(_hint == null or _hint.text.strip_edges().is_empty(), "失败：提示条不再吞消息")
+RuneCubeProbe.gd:32 [dot] CRAFT_JUDGED | 	Kernel.Events.Subscribe(Topics.CRAFT_JUDGED, func(_p: Variant) -> void: order.append("judged"), 100, false, self)
+RuneCubeProbe.gd:33 [dot] CRAFT_FINISHED | 	Kernel.Events.Subscribe(Topics.CRAFT_FINISHED, func(_p: Variant) -> void: order.append("finished"), 100, false, self)
+RuneCubeProbe.gd:338 [dot] strip_edges | 		Check(_hint == null or _hint.text.strip_edges().is_empty(), "失败：提示条不再吞消息")
+RuneCubeProbe.gd:244 [string] craft_cube | 未完成保护：投放后 craft_cube 暂存 5 件（实测 %d）
+TalismanBuffProbe.gd:65 [string] Mod_meta | Mod_meta
+CraftCapabilityProbe.gd:10 [dup-func] IsRecipeLearned | [10, 30]
+CraftCapabilityProbe.gd:13 [dup-func] CountItem | [13, 33]
+CraftCapabilityProbe.gd:16 [dup-func] TakeItem | [16, 36]
+CraftCapabilityProbe.gd:19 [dup-func] AddItem | [19, 42]
+CraftCapabilityProbe.gd:22 [dup-func] Item | [22, 46]
+CraftWorkbenchUiProbe.gd:9 [dup-func] Table | [9, 33]
+CraftWorkbenchUiProbe.gd:12 [dup-func] IsRecipeLearned | [12, 36]
+CraftWorkbenchUiProbe.gd:15 [dup-func] CountItem | [15, 39]
+CraftWorkbenchUiProbe.gd:18 [dup-func] TakeItem | [18, 42]
+CraftWorkbenchUiProbe.gd:21 [dup-func] AddItem | [21, 48]
+CraftWorkbenchUiProbe.gd:24 [dup-func] Item | [24, 52]
+GatherKeepUnit.gd:33 [dup-func] Events | [33, 38]
+GatherProviderConfigProbe.gd:32 [dup-func] Events | [32, 35]
+MineOutputProbe.gd:15 [dup-func] Table | [15, 20]

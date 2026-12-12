@@ -1,0 +1,45 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure"]
+WORLD SEED 390860337
+PASSAGE 整块占地清掉 1 件物件
+INTERACT_DATA buildings=2026-11-05T04:46:27 temple_passage=8 temple_blocked=1 temple_art=auto
+[CHECK] OK  世界名单 = 队长 + 分离队员（["hero_sword", "hero_archer", "hero_mage"]）
+[CHECK] OK  默认控制 1 号队长
+[CHECK] OK  分离队员生成 2 个实际角色
+[CHECK] OK  跟随件对应 B 队成员
+[CHECK] OK  跟随件已挂到物件层
+[CHECK] OK  三人各占自己的格子（(432, 496)/(433, 496)/(432, 497)）
+[CHECK] OK  2 号站在自己格子上
+[CHECK] OK  左侧编号槽显示 3 格（实测 3）
+[CHECK] OK  编号按名单顺序 1/2/3（["1", "2", "3"]）
+[CHECK] OK  战斗名单就是队长+分离队员 3 人（实测 3）
+[CHECK] OK  队长走远后 2 号原地不动
+[CHECK] OK  队长走远后 3 号原地不动
+[CHECK] OK  点 2 号槽切到 2 号队员
+[CHECK] OK  世界主角立绘跟着换成 2 号
+[CHECK] OK  切换后主控落在 2 号自己的格子
+[CHECK] OK  主控站桩位置即 2 号格子
+[CHECK] OK  换控制后原队长变成跟随件
+[CHECK] OK  换下的队长留在走远后的格子
+[CHECK] OK  点 1 号槽切回队长
+[CHECK] OK  切回后落在队长自己的远格
+[CHECK] OK  快捷键 2 切到 2 号
+[CHECK] OK  快捷键 1 切回队长远格
+[CHECK] OK  快捷键 0 超出名单不切
+[CHECK] OK  顶部黑条取消
+[CHECK] OK  标题移右下信息列上方
+[CHECK] OK  按钮不用容器拼
+[CHECK] OK  设置按钮收小（56×20）
+[CHECK] OK  按钮组贴信息文字左侧空位（白框区）
+[CHECK] OK  按钮组进入信息列左侧空位（白框区，贴文字）[按钮右缘 980 / 信息列 906..1266]
+[CHECK] OK  按钮不压聊天框
+[CHECK] OK  AI 按钮在位
+[CHECK] OK  AI 面板打开
+[CHECK] OK  设跟随后 2 号贴主控
+[CHECK] OK  驻守的 3 号原地不动
+[WORLD_TEAM_PROBE] checks=34 failed=0
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

@@ -1,0 +1,203 @@
+[
+  {
+    "id": "wood_pine",
+    "name": "松树",
+    "sprite": "art/world/props/tree_pine.webp",
+    "desc": "松木来源，偶尔掉落通用零件。",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2.0,
+        "max": 4.0
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1.0,
+        "max": 1.0
+      }
+    ],
+    "tag": "wood_pine",
+    "art_width": 220.0,
+    "art_height": 240.0
+  },
+  {
+    "id": "wood_autumn",
+    "name": "秋树",
+    "sprite": "art/world/props/tree_autumn.webp",
+    "desc": "固定出木材，数量可随机。",
+    "mode": "fixed",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2.0,
+        "max": 5.0
+      }
+    ],
+    "tag": "wood_autumn",
+    "art_width": 220.0,
+    "art_height": 240.0
+  },
+  {
+    "id": "wood_green",
+    "name": "Green",
+    "sprite": "art/world/props/tree_green.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_green",
+    "art_width": 0.0,
+    "art_height": 215.0
+  },
+  {
+    "id": "wood_yellow",
+    "name": "Yellow",
+    "sprite": "art/world/props/tree_yellow.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_yellow",
+    "art_width": 0.0,
+    "art_height": 210.0
+  },
+  {
+    "id": "wood_pine_large",
+    "name": "Pine",
+    "sprite": "art/world/props/tree_pine_large.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_pine_large",
+    "art_width": 0.0,
+    "art_height": 260.0
+  },
+  {
+    "id": "wood_pine_small",
+    "name": "Pine",
+    "sprite": "art/world/props/tree_pine_small.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_pine_small",
+    "art_width": 0.0,
+    "art_height": 180.0
+  },
+  {
+    "id": "wood_pink",
+    "name": "Pink",
+    "sprite": "art/world/props/tree_pink.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_pink",
+    "art_width": 0.0,
+    "art_height": 220.0
+  },
+  {
+    "id": "wood_willow",
+    "name": "Willow",
+    "sprite": "art/world/props/tree_willow.webp",
+    "desc": "临时伐木测试资源",
+    "mode": "random",
+    "outputs": [
+      {
+        "item": "mat_wood",
+        "chance": 1.0,
+        "quantity_mode": "random",
+        "min": 2,
+        "max": 4
+      },
+      {
+        "item": "mat_reusable_parts",
+        "chance": 0.2,
+        "quantity_mode": "fixed",
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "tag": "wood_willow",
+    "art_width": 0.0,
+    "art_height": 230.0
+  }
+]

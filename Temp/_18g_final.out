@@ -1,0 +1,161 @@
+TOTAL 155
+  dot            30
+  dup-func       27
+  func           4
+  string         83
+  token          11
+BattleCenterProbe.gd:89 [token] begins_with | 		if str(_child.name).begins_with("grp_"):
+BattleCenterProbe.gd:72 [dot] BATTLE_STARTED | 	Kernel.Events.Dispatch(Topics.BATTLE_STARTED, {})
+BattleCenterProbe.gd:77 [dot] BATTLE_FINISHED | 	Kernel.Events.Dispatch(Topics.BATTLE_FINISHED, {})
+BattleCenterProbe.gd:89 [dot] begins_with | 		if str(_child.name).begins_with("grp_"):
+BattleCenterProbe.gd:29 [string] BATTLE_CENTER | BATTLE_CENTER %d/%d%s
+BattleCtxProbe.gd:57 [string] max_mp | 小于(法力比例) 无蓝单位落空（max_mp=0 当满）
+BattleCtxProbe.gd:98 [string] gold_gt | gold_gt 缺失落空
+BattleCtxProbe.gd:102 [string] has_item | has_item 假分支（5 不大于 5）
+BattleCtxProbe.gd:148 [string] choose_action | choose_action 被调用一次
+BattleCtxProbe.gd:150 [string] t_hit | 树计划走通（t_hit → r1）
+BattleCtxProbe.gd:152 [string] max_mp | ctx.max_mp = 100
+BattleItemAoeProbe.gd:6 [func] _initialize | func _initialize() -> void:
+BattleItemAoeProbe.gd:39 [string] ITEM_AOE | ITEM_AOE damaged=%s expected=%s
+BattleItemEditorProbe.gd:17 [string] ITEM_EDITOR | ITEM_EDITOR select_failed
+BattleItemEditorProbe.gd:17 [string] select_failed | ITEM_EDITOR select_failed
+BattleItemEditorProbe.gd:38 [string] ITEM_EDITOR | ITEM_EDITOR type=%s range_before=%s range_after=%s shape=%s heal=%s range_medicine=%s
+BattleItemEditorProbe.gd:38 [string] range_before | ITEM_EDITOR type=%s range_before=%s range_after=%s shape=%s heal=%s range_medicine=%s
+BattleItemEditorProbe.gd:38 [string] range_after | ITEM_EDITOR type=%s range_before=%s range_after=%s shape=%s heal=%s range_medicine=%s
+BattleItemEditorProbe.gd:38 [string] range_medicine | ITEM_EDITOR type=%s range_before=%s range_after=%s shape=%s heal=%s range_medicine=%s
+BattleItemPanelIntegrationProbe.gd:26 [token] strip_edges | 		Check(not _def.is_empty() and str(_def.get("tag", "")).strip_edges().is_empty(),
+BattleItemPanelIntegrationProbe.gd:26 [dot] strip_edges | 		Check(not _def.is_empty() and str(_def.get("tag", "")).strip_edges().is_empty(),
+BattleItemProbe.gd:90 [token] get_basename | 		var _id := path.get_file().get_basename()
+BattleItemProbe.gd:90 [dot] get_basename | 		var _id := path.get_file().get_basename()
+BattleItemProbe.gd:202 [string] con_potion | get_state 蓝方池 con_potion=2（content.battle_items 灌入）
+BattleItemProbe.gd:202 [string] battle_items | get_state 蓝方池 con_potion=2（content.battle_items 灌入）
+BattleItemProbe.gd:203 [string] poison_flask | get_state 红方池 poison_flask=1（敌 raw battle_items）
+BattleItemProbe.gd:203 [string] battle_items | get_state 红方池 poison_flask=1（敌 raw battle_items）
+BattleItemProbe.gd:204 [string] battle_use | 蓝方池只有 battle_use 道具（无别的键）
+BattleItemProbe.gd:208 [string] battle_items_of | battle_items_of 返回快照（改快照不动真池）
+BattleItemProbe.gd:210 [string] items_used | 开局 items_used 为空
+BattleItemProbe.gd:228 [string] con_potion | ctx.items = {con_potion: 2}（棋战 ctx 喂道具池）
+BattleItemProbe.gd:239 [string] con_potion | 血量 0.33<0.5 → 计划 useItem(con_potion)
+BattleItemProbe.gd:254 [string] battle_use | 叶子指定火把（无 battle_use）→ 待命，不偷换池里的血瓶
+BattleItemProbe.gd:261 [string] con_potion | 叶子不写 item → 自动挑池序第一件 con_potion
+BattleItemProbe.gd:295 [string] battle_use | heal 60（battle_use 数据驱动）
+BattleItemProbe.gd:300 [string] items_used | items_used 记账 1 次
+BattleItemProbe.gd:301 [string] has_acted | useItem 算行动（has_acted）
+BattleItemProbe.gd:311 [string] items_used | items_used 累计 2 次
+BattleItemProbe.gd:365 [string] battle_use | poison 时长 2 回合（battle_use.status_rounds）
+BattleItemProbe.gd:365 [string] status_rounds | poison 时长 2 回合（battle_use.status_rounds）
+BattleItemProbe.gd:367 [string] items_used | 红方消耗也进 items_used
+BattleItemProbe.gd:402 [string] t_hit | ai=roleWarrior → 树计划 t_hit → r1（托管出招来自分类图）
+BattleItemProbe.gd:410 [string] choose_action | 空 ai 单位不问 AI（choose_action 调用 0 次）
+BattleItemRulesProbe.gd:10 [func] _initialize | func _initialize() -> void:
+BattleItemRulesProbe.gd:42 [string] ITEM_RULES | ITEM_RULES fails=%d
+BattleItemSchemaProbe.gd:6 [func] _initialize | func _initialize() -> void:
+BattleItemSchemaProbe.gd:19 [string] ITEM_SCHEMA | ITEM_SCHEMA missing=%s type=%s
+BattleItemsRealSaveProbe.gd:21 [string] real_save_dev | res://Temp/real_save_dev.json
+BattleItemsRealSaveProbe.gd:32 [string] battle_item_type |   item(%s) 命中=%s battle_item_type=%s battle_use=%s count=%d
+BattleItemsRealSaveProbe.gd:32 [string] battle_use |   item(%s) 命中=%s battle_item_type=%s battle_use=%s count=%d
+BattleItemsRealSaveProbe.gd:51 [string] item_defs |   _item_defs 键数 =
+BattleRequestProbe.gd:145 [string] first_fail | PROBE first_fail:
+BattleRoundsProbe.gd:110 [token] distance_squared_to | 	var _bestDist := _target.distance_squared_to(_best)
+BattleRoundsProbe.gd:112 [token] distance_squared_to | 		var _dist := _target.distance_squared_to(_cell)
+BattleRoundsProbe.gd:110 [dot] distance_squared_to | 	var _bestDist := _target.distance_squared_to(_best)
+BattleRoundsProbe.gd:112 [dot] distance_squared_to | 		var _dist := _target.distance_squared_to(_cell)
+BattleRoundsProbe.gd:49 [string] set_max_rounds | set_max_rounds(1) → 超时收场
+BattleRoundsProbe.gd:60 [string] max_rounds | 规则表 max_rounds=1 → 超时收场
+BattleSettlementProbe.gd:72 [dot] MONSTER_DIED | 	Kernel.Events.Subscribe(TOPICS.MONSTER_DIED, CaptureDeath, 0, false, self)
+BattleSettlementProbe.gd:73 [dot] BATTLE_FINISHED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_FINISHED, CaptureFinish, 0, false, self)
+BattleSettlementProbe.gd:89 [string] BATTLE_FINISHED | 胜利口径：BATTLE_FINISHED 带 victory
+BattleSettlementProbe.gd:90 [string] MONSTER_DIED | 胜利口径：发 MONSTER_DIED（%d 条）
+BattleSettlementProbe.gd:93 [string] MONSTER_DIED | MONSTER_DIED payload.id = 世界怪 id
+BattleSettlementProbe.gd:95 [string] MONSTER_DIED | MONSTER_DIED payload.source = world_battle
+BattleSettlementProbe.gd:95 [string] world_battle | MONSTER_DIED payload.source = world_battle
+BattleSettlementProbe.gd:103 [string] MONSTER_DIED | 败退口径：不发 MONSTER_DIED
+BattleSettlementProbe.gd:110 [string] MONSTER_DIED | 非世界遭遇：不发 MONSTER_DIED
+BattleUseSchemaProbe.gd:24 [string] battle_use | battle_use 是对象配置字段
+BattleWeaponThrowProbe.gd:24 [string] real_save_dev | res://Temp/real_save_dev.json
+BuildingGridProbe.gd:117 [token] begins_with | 		if _arg.begins_with("--dump="):
+BuildingGridProbe.gd:118 [token] trim_prefix | 			_path = _arg.trim_prefix("--dump=")
+BuildingGridProbe.gd:117 [dot] begins_with | 		if _arg.begins_with("--dump="):
+BuildingGridProbe.gd:118 [dot] trim_prefix | 			_path = _arg.trim_prefix("--dump=")
+BuildingGridProbe.gd:36 [string] building_grid | PROBE building_grid boot
+BuildingGridProbe.gd:90 [string] unique_cells |   objects=%d unique_cells=%d
+BuildingGridProbe.gd:108 [string] BLUE_OVERRIDES | BLUE_OVERRIDES %d
+DefeatUiLockProbe.gd:48 [dot] SERVICE_DATA | 	Kernel.Services.Unregister(ConstDefine.SERVICE_DATA)
+DefeatUiLockProbe.gd:49 [dot] SERVICE_DATA | 	Kernel.Services.Register(ConstDefine.SERVICE_DATA, _data)
+DefeatUiLockProbe.gd:133 [string] DEFEAT_UI_LOCK | [DEFEAT_UI_LOCK] RESULT pass=%d fail=%d
+EliteDropProbe.gd:131 [token] begins_with | 	Check(not _imported.is_empty() and str(_imported.get("uid", "")).begins_with("eq_"),
+EliteDropProbe.gd:233 [token] begins_with | 				and str(_item.get("uid", "")).begins_with("eq_"):
+EliteDropProbe.gd:131 [dot] begins_with | 	Check(not _imported.is_empty() and str(_imported.get("uid", "")).begins_with("eq_"),
+EliteDropProbe.gd:233 [dot] begins_with | 				and str(_item.get("uid", "")).begins_with("eq_"):
+EliteDropProbe.gd:113 [string] def_id | 穿戴条目带完整实例字段（def_id/stats/affixes）
+EliteDropProbe.gd:125 [string] def_id | 掉落实例可找到（def_id=%s）
+EnemyEquipProbe.gd:106 [string] decorate_units | decorate_units：等级按队伍行
+EnemyEquipProbe.gd:107 [string] decorate_units | decorate_units：只带已穿戴（%d）
+EnemyLootProbe.gd:82 [token] strip_edges | 		var _leader := str(_row.get("leader", "")).strip_edges()
+EnemyLootProbe.gd:82 [dot] strip_edges | 		var _leader := str(_row.get("leader", "")).strip_edges()
+HeadlessBattleProbe.gd:21 [dot] BATTLE_STARTED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_STARTED, OnStarted, 0, false, self)
+HeadlessBattleProbe.gd:22 [dot] BATTLE_FINISHED | 	Kernel.Events.Subscribe(TOPICS.BATTLE_FINISHED, OnFinished, 0, false, self)
+HeadlessBattleProbe.gd:94 [string] first_fail | PROBE first_fail:
+HeadlessSettlementProbe.gd:66 [dot] MONSTER_DIED | 	Kernel.Events.Subscribe(TOPICS.MONSTER_DIED, CaptureDeath, 0, false, self)
+HeadlessSettlementProbe.gd:139 [string] first_fail | PROBE first_fail:
+MineGridProbe.gd:12 [token] warning_ignore | @warning_ignore("shadowed_global_identifier")
+MineGridProbe.gd:12 [string] shadowed_global_identifier | shadowed_global_identifier
+MineGridProbe.gd:27 [string] mine_grid | PROBE mine_grid boot
+MineGridProbe.gd:162 [string] body_open | PROBE MINE %d cell=%s tile=%s footprint=%s anchor_solid=%s body_open=%d/%d open=%s
+MineGridProbe.gd:183 [string] FRONT_OBJ | PROBE FRONT_OBJ mine=%d cell=%s obj=%s fp=%s solid=1
+MineGridProbe.gd:187 [string] FRONT_BARE | PROBE FRONT_BARE mine=%d cell=%s tile=%s no_obj_no_footprint solid=1
+MineGridProbe.gd:187 [string] no_obj_no_footprint | PROBE FRONT_BARE mine=%d cell=%s tile=%s no_obj_no_footprint solid=1
+MineGridProbe.gd:201 [string] FRONT_ART | PROBE FRONT_ART mine=%d cell=%s tile=%s covered_by=%s
+MineGridProbe.gd:201 [string] covered_by | PROBE FRONT_ART mine=%d cell=%s tile=%s covered_by=%s
+MineGridProbe.gd:204 [string] body_open_cells | PROBE SUMMARY anchor_solid=%d/%d body_open_cells=%d/%d front_bare=%d front_art=%d front_art_unseen=%d front_obj=%d
+MineGridProbe.gd:204 [string] front_bare | PROBE SUMMARY anchor_solid=%d/%d body_open_cells=%d/%d front_bare=%d front_art=%d front_art_unseen=%d front_obj=%d
+MineGridProbe.gd:204 [string] front_art | PROBE SUMMARY anchor_solid=%d/%d body_open_cells=%d/%d front_bare=%d front_art=%d front_art_unseen=%d front_obj=%d
+MineGridProbe.gd:204 [string] front_art_unseen | PROBE SUMMARY anchor_solid=%d/%d body_open_cells=%d/%d front_bare=%d front_art=%d front_art_unseen=%d front_obj=%d
+MineGridProbe.gd:204 [string] front_obj | PROBE SUMMARY anchor_solid=%d/%d body_open_cells=%d/%d front_bare=%d front_art=%d front_art_unseen=%d front_obj=%d
+PendingDefeatReloadProbe.gd:57 [string] PENDING_DEFEAT_RELOAD | [PENDING_DEFEAT_RELOAD] RESULT pass=%d fail=%d
+WorldBattleAudioProbe.gd:45 [dot] MUSIC_WORLD_DEFAULT | 	while AudioMgr.MusicId() != ConstDefine.MUSIC_WORLD_DEFAULT and Time.get_ticks_msec() < _bgmDeadline:
+WorldBattleAudioProbe.gd:47 [dot] AUDIO_ZONE_WORLD | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "进世界 → 前台域 = world")
+WorldBattleAudioProbe.gd:48 [dot] MUSIC_WORLD_DEFAULT | 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_WORLD_DEFAULT and AudioMgr.IsMusicPlaying(),
+WorldBattleAudioProbe.gd:51 [dot] MUSIC_WORLD_DEFAULT | 	Check(_env != null and _env.MusicLayer != null and _env.MusicLayer.CurrentTrack() == ConstDefine.MUSIC_WORLD_DEFAULT,
+WorldBattleAudioProbe.gd:58 [dot] AUDIO_ZONE_BATTLE | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_BATTLE, "战斗开始 → 前台域 = battle")
+WorldBattleAudioProbe.gd:59 [dot] MUSIC_BATTLE_DEFAULT | 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_BATTLE_DEFAULT and AudioMgr.IsMusicPlaying(),
+WorldBattleAudioProbe.gd:66 [dot] AUDIO_ZONE_BATTLE | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_BATTLE, "结算面板还开着 → 前台域仍是 battle")
+WorldBattleAudioProbe.gd:67 [dot] MUSIC_BATTLE_DEFAULT | 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_BATTLE_DEFAULT and AudioMgr.IsMusicPlaying(),
+WorldBattleAudioProbe.gd:71 [dot] BATTLE_CLOSED | 	Kernel.Events.Dispatch(Topics.BATTLE_CLOSED, {})
+WorldBattleAudioProbe.gd:74 [dot] AUDIO_ZONE_WORLD | 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "战斗界面关闭 → 前台域回 world")
+WorldBattleAudioProbe.gd:75 [dot] MUSIC_WORLD_DEFAULT | 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_WORLD_DEFAULT and AudioMgr.IsMusicPlaying(),
+WorldBattleAudioProbe.gd:91 [string] WORLD_BATTLE_AUDIO_PROBE | WORLD_BATTLE_AUDIO_PROBE done pass=%d fail=%d
+WorldBattleModuleProbe.gd:54 [string] get__BattleActive | get__BattleActive
+WorldBattleModuleProbe.gd:55 [string] set__BattleActive | set__BattleActive
+WorldBattleModuleProbe.gd:56 [string] get__sim | get__sim
+WorldBattleModuleProbe.gd:57 [string] set__sim | set__sim
+BattleLocomotionUnit.gd:12 [func] _initialize | func _initialize() -> void:
+Grid.gd:360 [string] unit_at | 每个占地格 unit_at 都回到同一个角色
+Grid.gd:666 [string] choose_action | choose_action 被调用一次
+BattleDefenderRewardProbe.gd:46 [dup-func] Events | [46, 49]
+BattleItemProbe.gd:84 [dup-func] LoadJson | [84, 89]
+BattleItemProbe.gd:99 [dup-func] Assets | [99, 104]
+BattleSettlementProbe.gd:32 [dup-func] GrantLoot | [32, 41]
+BattleSettlementProbe.gd:35 [dup-func] AddCurrency | [35, 43]
+BattleSettlementProbe.gd:38 [dup-func] AddStat | [38, 45]
+BattleSettlementProbe.gd:50 [dup-func] Events | [50, 53]
+BattleSettlementProbe.gd:55 [dup-func] Svc | [55, 58]
+EliteDropProbe.gd:18 [dup-func] Events | [18, 21]
+EliteDropProbe.gd:23 [dup-func] Assets | [23, 26]
+EliteDropProbe.gd:28 [dup-func] Svc | [28, 31]
+EliteDropProbe.gd:36 [dup-func] GrantLoot | [36, 51]
+EliteDropProbe.gd:39 [dup-func] GrantLootEntries | [39, 53]
+EliteDropProbe.gd:42 [dup-func] AddCurrency | [42, 55]
+EliteDropProbe.gd:45 [dup-func] AddStat | [45, 57]
+EliteDropProbe.gd:48 [dup-func] TakeItem | [48, 59]
+EnemyLootProbe.gd:18 [dup-func] Events | [18, 21]
+EnemyLootProbe.gd:23 [dup-func] Assets | [23, 26]
+EnemyLootProbe.gd:28 [dup-func] Svc | [28, 31]
+HeadlessRewardsProbe.gd:18 [dup-func] Events | [18, 21]
+HeadlessRewardsProbe.gd:23 [dup-func] Assets | [23, 26]
+HeadlessRewardsProbe.gd:28 [dup-func] Svc | [28, 31]
+HeadlessSettlementProbe.gd:26 [dup-func] GrantLoot | [26, 39]
+HeadlessSettlementProbe.gd:29 [dup-func] AddCurrency | [29, 42]
+HeadlessSettlementProbe.gd:32 [dup-func] AddStat | [32, 44]
+HeadlessSettlementProbe.gd:35 [dup-func] TakeItem | [35, 46]
+HeadlessSettlementProbe.gd:51 [dup-func] Events | [51, 54]

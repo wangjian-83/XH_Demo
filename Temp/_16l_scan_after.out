@@ -1,0 +1,6 @@
+
+### Addons/AiGraph/ai_graph_panel.gd  (3)
+   2920 [member_snake              ] the_key                      | var the_key := str(cond.get("", "")).strip_edges()
+   2928 [for_noprefix              ] field                        | for field in fields:
+   3568 [lambda_param_snake        ] new_cond                     | return func(new_cond: Dictionary) -> void:
+{"total": 3, "files": 1, "kinds": {"member_snake": 1, "for_noprefix": 1, "lambda_param_snake": 1}}

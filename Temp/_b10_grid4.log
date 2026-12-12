@@ -1,0 +1,172 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot
+  PASS 蓝方在左侧 x=1
+  PASS 蓝方在左侧 x=1
+  PASS 蓝方在左侧 x=1
+  PASS 红方在右侧 x=10
+  PASS 红方在右侧 x=10
+  PASS 红方在右侧 x=10
+  PASS 蓝方 3 人上场
+  PASS 红方 3 人上场
+  PASS 站位不重叠 (1, 3)
+  PASS 站位不重叠 (1, 4)
+  PASS 站位不重叠 (1, 5)
+  PASS 站位不重叠 (10, 3)
+  PASS 站位不重叠 (10, 4)
+  PASS 站位不重叠 (10, 5)
+  PASS 移动测试轮到 b1
+  PASS 移动 4 格可达 30 格，菱形裁掉越界行（实际 30）
+  PASS 移动范围是曼哈顿菱形，不含斜角远格
+  PASS 到 (5,4) 路径 5 格（实际 5）
+  PASS 路径起点是当前格 (1, 4)
+  PASS 路径终点是目标格
+  PASS 敌方格不可走
+  PASS 移动后位置更新
+  PASS 一回合只能移动一次
+-- 移动朝向
+  PASS 蓝方初始朝右
+  PASS 红方初始朝左
+  PASS 向屏幕左移动后朝左
+  PASS 红方向屏幕右移动后翻朝右
+  PASS 纯纵深移动保持原朝向
+  PASS 状态里带朝向
+  PASS 速度高者先手
+  PASS 行动序含 2 人
+  PASS 没学的技能不能使用
+  PASS 移动到目标身旁
+DEBUG skills keys=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]
+DEBUG unit skills=[{ "id": "1", "level": 1 }]
+DEBUG usable=[{ "id": 1.0, "name": "普通攻击", "desc": "对单个敌人造成攻击力伤害。", "category": "basic", "target": "enemy", "target_mode": "single", "target_side": "enemy", "mode": "selected_unit", "target_slot": 0.0, "shape": "point", "aoe_radius": 0.0, "max_targets": 1.0, "min_range": 0.0, "max_range": 9.0, "chain_decay": 1.0, "power": 1.0, "flat": 0.0, "cooldown": 0.0, "tags": ["attack"], "effects": [{ "type": "damage", "ratio": 1.0, "flat": 0.0 }], "weight": 100.0, "grid_range": 1.0, "tag": "1" }]
+DEBUG skill1=1.0
+DEBUG targets=[{ "uid": "r1", "name": "r1", "side": "red", "max_hp": 400.0, "hp": 400.0, "mp": 0.0, "max_mp": 0.0, "atk": 12.0, "def": 0.0, "speed": 10.0, "crit": 0.0, "crit_damage": 1.5, "dodge": 0.0, "hit_rate_bonus": 1.0, "move": 0, "skills": [{ "id": "1", "level": 1 }], "statuses": {  }, "size_w": 1, "size_h": 1, "facing": -1, "pos": (10, 4), "defending": false }]
+  PASS 攻击产生伤害事件
+  PASS 近战攻击触发反击
+  PASS 目标掉血
+  PASS 攻击者被反击掉血
+  PASS 行动后标记已行动
+  PASS 治疗产生回血事件
+  PASS 治疗目标回血
+  PASS 治疗消耗法力
+-- 状态规则：石化 / 冰冻 / 冻结 / 麻痹
+  FAIL 石化封锁行动
+  FAIL 石化不能接受治疗
+  FAIL 石化不吃增益状态
+  PASS 石化仍会受到伤害
+  PASS 石化仍会吃负面状态
+  PASS 冰冻不封锁行动
+  FAIL 冰冻降速 20%
+  PASS 冰冻能接受治疗
+  FAIL 冻结不吃伤害
+  FAIL 冻结不接受治疗
+  FAIL 冻结封锁行动
+  FAIL 冻结时身上已有的灼烧照常结算
+  FAIL 麻痹禁止普攻
+  FAIL 麻痹禁止物理技能
+  PASS 麻痹仍可释放法术
+  PASS 麻痹不再降速
+-- 技能带状态
+  FAIL 技能 3 带状态 freeze
+  FAIL 技能 5 带状态 paralyze
+  FAIL 技能 8 带状态 petrify
+  FAIL 技能 13 带状态 freeze
+  FAIL 技能 15 带状态 paralyze
+  FAIL 冰霜新星带冻结
+  PASS 施法前目标没有冰冻
+  FAIL 寒冰箭必中时给目标挂上冰冻
+-- 多格占地
+  PASS 2×2 占地登记
+  PASS 2×3 占 6 格
+  PASS 3×1 占 3 格
+  PASS 占地全部在 12×8 内
+  PASS 每个占地格 unit_at 都回到同一个角色
+  PASS 占地互不重叠
+-- 最近格距离
+  PASS 锚点隔 2 格但尾部相邻，1 格攻击仍够得着目标
+  PASS 大体积目标锚点超距但身体够得着时能施法
+-- 整块移动
+  PASS 2×2 有可走锚点
+  PASS 点块内任意格落到覆盖该格的锚点
+  PASS 移动后仍占 4 格
+  PASS 离开的格子已释放（4 格）
+-- 全屏只结算一次 + 死亡清整块
+  PASS 全屏测试轮到施法者
+  PASS 占 6 格的角色只吃 1 次伤害（实际 1）
+  PASS 1 格角色吃 1 次伤害
+  PASS 全屏只对 2 个角色结算
+  PASS 6 格角色被击杀
+  PASS 死亡后 6 格全部释放
+-- 形状偏移表
+  FAIL 点 = 1 格
+  FAIL 横排 r=2 = 同行 5 格
+  FAIL 竖列 r=1 = 同列 3 格
+  FAIL 十字 r=1 = 5 格，不含斜角
+  FAIL 斜十字 r=1 = 5 格，不含正角
+  FAIL 菱形 r=3 = 25 格，曼哈顿半径 3
+  FAIL 圆形 r=3 = 29 格，欧氏半径 3
+  FAIL 矩形 r=1 = 3×3
+  FAIL 越界格被裁掉
+-- 十字施法
+  PASS 基点在射程外不施放
+  FAIL 十字命中 4 人（实际 0）
+  FAIL 十字命中基点与上下左右
+  PASS 十字不打斜角与形状外
+-- 横排施法
+  FAIL 横排命中 5 人（实际 0）
+  FAIL 横排只打同一行
+-- 连锁施法
+  FAIL 连锁命中 3 人（实际 0）
+-- AI 选择基点
+  PASS AI 使用形状技能
+  FAIL AI 基点命中 3 人（实际 0）
+-- 选择范围按菱形
+  PASS 曼哈顿 4 的敌人可选
+  PASS 曼哈顿 5 的斜角敌人不可选
+  PASS 超距敌人无法选定为目标
+  PASS 射程格按曼哈顿半径 4 展开（实际 36 格）
+  PASS 射程含自身格，可以原地释放
+-- 空地也能施法，按形状命中
+  FAIL 空格作为基点时，形状内的敌人照样挨打
+  FAIL 单位格作为基点按形状展开
+-- 原地释放
+  FAIL 点自身格子原地释放，形状内的敌人挨打
+-- 空地空放
+  FAIL 空地空放也产生施法事件，不造成伤害
+  FAIL 空放消耗行动
+-- 全体技能双方都吃
+SCRIPT ERROR: Invalid call. Nonexistent function '_add_unit' in base 'RefCounted (GridBattle)'.
+   at: _test_skill_ranges (res://tests/grid.gd:580)
+   GDScript backtrace (most recent call first):
+       [0] _test_skill_ranges (res://tests/grid.gd:580)
+       [1] _run (res://tests/grid.gd:47)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+-- 最新 AI 系统（BT）接线
+  PASS 树选的技能被战斗采用（skill 6）
+  PASS 树选的目标被战斗采用（b1）
+  PASS choose_action 被调用一次
+  PASS Kernel 提供 ai 服务
+  FAIL enemy_melee 树能出招（）
+  FAIL enemy_ranged 树能出招（）
+  FAIL boss_control_bt 树能出招（）
+  FAIL boss_aggressive 树能出招（）
+  PASS AI 树清单包含 content/ai 的图
+  PASS 树 AI 驱动的真实阵容能打完（19 步）
+-- 真实阵容（含首领占地）
+  PASS 9 人都按自身尺寸落位（9）
+  PASS 每人占地格数 = 宽×深
+  PASS 真实阵容占地不重叠
+  PASS 真实阵容能打完（20 步）
+  PASS 自动战斗在 3000 步内结束（实际 28）
+  PASS 胜者合法: blue
+  PASS 回合数 >= 1（实际 6）
+  PASS 战报有内容
+  PASS 至少 3 人倒下（实际 3）
+
+RESULT: 90 passed, 41 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

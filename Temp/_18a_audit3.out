@@ -1,0 +1,439 @@
+TOTAL 435
+  dot            225
+  string         193
+  token          17
+NetEWalkDeterminismProbe.gd:425 [dot] MOVE_MODE_CLICK | 	_hero.SetStrategy(CONST_DEFINE.MOVE_MODE_CLICK)
+NetEWalkDeterminismProbe.gd:110 [string] NETE_WALK_DETERMINISM | [NETE_WALK_DETERMINISM] RESULT pass=%d fail=%d seed=%d
+NetEWalkDeterminismProbe.gd:191 [string] request_hero_move | 这是 _request_hero_move 的既定产品规则；tests/world.tscn『不限格数走到 far』
+NetEWalkDeterminismProbe.gd:525 [string] NETE_WALK_DETERMINISM | [NETE_WALK_DETERMINISM] RESULT pass=%d fail=%d seed=%d
+NetEWorldAiProbe.gd:205 [token] sort_custom | 	_snapshot.sort_custom(func(x, y) -> bool: return str(x[0]) < str(y[0]))
+NetEWorldAiProbe.gd:294 [token] sort_custom | 			_snapshot.sort_custom(func(x, y) -> bool: return str(x[0]) < str(y[0]))
+NetEWorldAiProbe.gd:362 [token] append_array | 	_sim.EventsOut.connect(func(list: Array) -> void: _events.append_array(list))
+NetEWorldAiProbe.gd:136 [dot] WCMD_NPC_PAUSE | 	var _cmd: Dictionary = _sim.ApplyCommand({"kind": MODEL.WCMD_NPC_PAUSE, "npcId": "nope"})
+NetEWorldAiProbe.gd:138 [dot] WCMD_NPC_RESUME | 	_cmd = _sim.ApplyCommand({"kind": MODEL.WCMD_NPC_RESUME, "npcId": ""})
+NetEWorldAiProbe.gd:139 [dot] ERR_BAD_COMMAND | 	Check(not bool(_cmd.get("ok", true)) and str(_cmd.get("error", "")) == MODEL.ERR_BAD_COMMAND,
+NetEWorldAiProbe.gd:205 [dot] sort_custom | 	_snapshot.sort_custom(func(x, y) -> bool: return str(x[0]) < str(y[0]))
+NetEWorldAiProbe.gd:294 [dot] sort_custom | 			_snapshot.sort_custom(func(x, y) -> bool: return str(x[0]) < str(y[0]))
+NetEWorldAiProbe.gd:362 [dot] append_array | 	_sim.EventsOut.connect(func(list: Array) -> void: _events.append_array(list))
+NetEWorldAiProbe.gd:380 [dot] WEVT_MONSTER_STEP | 			if _kind == MODEL.WEVT_MONSTER_STEP:
+NetEWorldAiProbe.gd:385 [dot] WEVT_MONSTER_FACING | 			elif _kind == MODEL.WEVT_MONSTER_FACING:
+NetEWorldAiProbe.gd:388 [dot] WEVT_NPC_STEP | 			elif _kind == MODEL.WEVT_NPC_STEP:
+NetEWorldAiProbe.gd:392 [dot] WEVT_NPC_FACING | 			elif _kind == MODEL.WEVT_NPC_FACING:
+NetEWorldAiProbe.gd:408 [dot] AUTH_LOCAL | 	_sim.Setup({"seed": seedValue, "runId": "runAiProbe", "authority": PROTOCOL.AUTH_LOCAL,
+NetEWorldAiProbe.gd:66 [string] NETE_WORLD_AI | [NETE_WORLD_AI] RESULT pass=%d fail=%d
+NetEWorldAiProbe.gd:105 [string] npc_brain | _npc_brain.get(
+NetEWorldAiProbe.gd:106 [string] monster_world | brain.setup(_monster_world
+NetEWorldAiProbe.gd:106 [string] monster_scheduler | _monster_scheduler.tick(delta)
+NetEWorldAiProbe.gd:107 [string] token_at | _world.token_at
+NetEWorldAiProbe.gd:107 [string] pos_of | _world.pos_of
+NetEWorldAiProbe.gd:107 [string] object_children | _world.object_children
+NetEWorldAiProbe.gd:108 [string] alpha_at | _world.alpha_at
+NetEWorldAiProbe.gd:108 [string] draws_in_front | _world.draws_in_front
+NetEWorldAiProbe.gd:110 [string] attach_ai | _sim.attach_ai(
+NetEWorldAiProbe.gd:111 [string] npc_pause | _sim.npc_pause(
+NetEWorldAiProbe.gd:111 [string] npc_resume | _sim.npc_resume(
+NetEWorldAiProbe.gd:112 [string] add_npc_unit | _sim.add_npc_unit(
+NetEWorldAiProbe.gd:112 [string] set_ai_battle_active | _sim.set_ai_battle_active(
+NetEWorldAiProbe.gd:114 [string] WEVT_MONSTER_STEP | WEVT_MONSTER_STEP
+NetEWorldAiProbe.gd:114 [string] WEVT_MONSTER_STEP_CANCEL | WEVT_MONSTER_STEP_CANCEL
+NetEWorldAiProbe.gd:114 [string] WEVT_MONSTER_FACING | WEVT_MONSTER_FACING
+NetEWorldAiProbe.gd:115 [string] WEVT_NPC_STEP | WEVT_NPC_STEP
+NetEWorldAiProbe.gd:115 [string] WEVT_NPC_FACING | WEVT_NPC_FACING
+NetEWorldAiProbe.gd:125 [string] attach_ai | WorldSim 有 S5 入口（attach_ai/tick_monster_ai/tick_npc_ai/npc_pause）
+NetEWorldAiProbe.gd:125 [string] tick_monster_ai | WorldSim 有 S5 入口（attach_ai/tick_monster_ai/tick_npc_ai/npc_pause）
+NetEWorldAiProbe.gd:125 [string] tick_npc_ai | WorldSim 有 S5 入口（attach_ai/tick_monster_ai/tick_npc_ai/npc_pause）
+NetEWorldAiProbe.gd:125 [string] npc_pause | WorldSim 有 S5 入口（attach_ai/tick_monster_ai/tick_npc_ai/npc_pause）
+NetEWorldAiProbe.gd:126 [string] attach_ai | attach_ai 之前 ai_ready = false
+NetEWorldAiProbe.gd:126 [string] ai_ready | attach_ai 之前 ai_ready = false
+NetEWorldAiProbe.gd:127 [string] NPC_WORLD | NPC_WORLD
+NetEWorldAiProbe.gd:132 [string] attach_ai | attach_ai 之后 ai_ready = true
+NetEWorldAiProbe.gd:132 [string] ai_ready | attach_ai 之后 ai_ready = true
+NetEWorldAiProbe.gd:135 [string] view_id | tunables.view_id 落账
+NetEWorldAiProbe.gd:137 [string] npc_pause | npc_pause 命令对未知 id 也返回 ok（幂等）
+NetEWorldAiProbe.gd:140 [string] npc_resume | npc_resume 空 id 返回 bad_command
+NetEWorldAiProbe.gd:140 [string] bad_command | npc_resume 空 id 返回 bad_command
+NetEWorldAiProbe.gd:237 [string] npc_pause | npc_pause 置 ai_paused
+NetEWorldAiProbe.gd:237 [string] ai_paused | npc_pause 置 ai_paused
+NetEWorldAiProbe.gd:238 [string] npc_pause | npc_pause 清 walking
+NetEWorldAiProbe.gd:243 [string] npc_resume | npc_resume 清 ai_paused
+NetEWorldAiProbe.gd:243 [string] ai_paused | npc_resume 清 ai_paused
+NetEWorldCodecProbe.gd:38 [dot] INVALID_CELL | 	Check(CODEC.CellFromWire("x,y") == CODEC.INVALID_CELL, "非法格键回哨兵")
+NetEWorldCodecProbe.gd:39 [dot] INVALID_CELL | 	Check(CODEC.CellFromWire([1]) == CODEC.INVALID_CELL, "短数组回哨兵")
+NetEWorldCodecProbe.gd:42 [dot] INVALID_CELL | 	Check(CODEC.KeyToCell("3,4,5") == CODEC.INVALID_CELL, "三段键拒绝")
+NetEWorldCodecProbe.gd:26 [string] NETE_WORLD_CODEC | [NETE_WORLD_CODEC] RESULT pass=%d fail=%d
+NetEWorldCodecProbe.gd:72 [string] to_wire | to_wire 把 Vector2i 值写成数组
+NetEWorldCodecProbe.gd:73 [string] to_wire | to_wire 把格键写成字符串
+NetEWorldCodecProbe.gd:74 [string] to_wire | to_wire 输出无 Vector2i（键与值）
+NetEWorldCodecProbe.gd:77 [string] from_wire | from_wire 还原格键
+NetEWorldCodecProbe.gd:79 [string] from_wire | from_wire 幂等
+NetEWorldCodecProbe.gd:94 [string] pack_fog | 与 B4 RunSnapshot.pack_fog 同格式
+NetEWorldFogclockProbe.gd:413 [token] append_array | 	sim.EventsOut.connect(func(events: Array) -> void: _out.append_array(events))
+NetEWorldFogclockProbe.gd:104 [dot] WEVT_FOG_REVEALED | 	Check(HasEventKind(_events, MODEL.WEVT_FOG_REVEALED), "reveal_start 发 fog_revealed")
+NetEWorldFogclockProbe.gd:124 [dot] WEVT_FOG_REVEALED | 		if _raw is Dictionary and str((_raw as Dictionary).get("kind", "")) == MODEL.WEVT_FOG_REVEALED:
+NetEWorldFogclockProbe.gd:151 [dot] STATE_FOG | 	var _fogState: Dictionary = _simB.GetState().get(PROTOCOL.STATE_FOG, {})
+NetEWorldFogclockProbe.gd:178 [dot] STATE_CLOCK | 	var _clock: Dictionary = _sim.GetState().get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldFogclockProbe.gd:181 [dot] WEVT_CLOCK_MINUTE_CHANGED | 	Check(HasEventKind(_events, MODEL.WEVT_CLOCK_MINUTE_CHANGED), "首分钟发 clock_minute_changed")
+NetEWorldFogclockProbe.gd:186 [dot] STATE_CLOCK | 	Check(absf(float(_sim.GetState().get(PROTOCOL.STATE_CLOCK, {}).get("seconds", 1.0))) < 0.001,
+NetEWorldFogclockProbe.gd:188 [dot] WEVT_CLOCK_DAY_CHANGED | 	Check(HasEventKind(_events, MODEL.WEVT_CLOCK_DAY_CHANGED), "日切发 clock_day_changed")
+NetEWorldFogclockProbe.gd:190 [dot] STATE_CLOCK | 	var _frozen := float(_sim.GetState().get(PROTOCOL.STATE_CLOCK, {}).get("seconds", 0.0))
+NetEWorldFogclockProbe.gd:192 [dot] STATE_CLOCK | 	Check(absf(float(_sim.GetState().get(PROTOCOL.STATE_CLOCK, {}).get("seconds", 9.0)) - _frozen) < 0.001,
+NetEWorldFogclockProbe.gd:198 [dot] WEVT_CLOCK_RUNNING_CHANGED | 	Check(HasEventKind(_events, MODEL.WEVT_CLOCK_RUNNING_CHANGED), "停表发 clock_running_changed")
+NetEWorldFogclockProbe.gd:200 [dot] STATE_CLOCK | 	Check(absf(float(_sim.GetState().get(PROTOCOL.STATE_CLOCK, {}).get("seconds", 9.0)) - _frozen) < 0.001,
+NetEWorldFogclockProbe.gd:205 [dot] WEVT_CLOCK_RUNNING_CHANGED | 	Check(HasEventKind(_events, MODEL.WEVT_CLOCK_RUNNING_CHANGED), "开表发 clock_running_changed")
+NetEWorldFogclockProbe.gd:320 [dot] AUTH_LOCAL | 		"authority": PROTOCOL.AUTH_LOCAL,
+NetEWorldFogclockProbe.gd:413 [dot] append_array | 	sim.EventsOut.connect(func(events: Array) -> void: _out.append_array(events))
+NetEWorldFogclockProbe.gd:52 [string] NETE_WORLD_FOGCLOCK | [NETE_WORLD_FOGCLOCK] RESULT pass=%d fail=%d
+NetEWorldFogclockProbe.gd:82 [string] fog_layer | _fog_layer._explored
+NetEWorldFogclockProbe.gd:82 [string] fog_layer | _fog_layer._explored[
+NetEWorldFogclockProbe.gd:85 [string] sync_real_time | _clock._sync_real_time
+NetEWorldFogclockProbe.gd:88 [string] fog_layer | _fog_layer.BindSim(
+NetEWorldFogclockProbe.gd:104 [string] reveal_start | reveal_start 发 fog_revealed
+NetEWorldFogclockProbe.gd:104 [string] fog_revealed | reveal_start 发 fog_revealed
+NetEWorldFogclockProbe.gd:116 [string] reveal_around | reveal_around 与 WorldLogic 圆口径相等（%d vs %d）
+NetEWorldFogclockProbe.gd:128 [string] set_reveal_radius | set_reveal_radius 落账
+NetEWorldFogclockProbe.gd:143 [string] export_explored | export_explored 非空
+NetEWorldFogclockProbe.gd:145 [string] pack_fog | B4 pack_fog 非空
+NetEWorldFogclockProbe.gd:155 [string] load_checkpoint | load_checkpoint 后探索表原样
+NetEWorldFogclockProbe.gd:160 [string] bind_sim | bind_sim + configure_fog 后 sim 表清空
+NetEWorldFogclockProbe.gd:160 [string] configure_fog | bind_sim + configure_fog 后 sim 表清空
+NetEWorldFogclockProbe.gd:180 [string] time_hours | time_hours = 秒/15（4+2 分钟昼夜）
+NetEWorldFogclockProbe.gd:181 [string] clock_minute_changed | 首分钟发 clock_minute_changed
+NetEWorldFogclockProbe.gd:182 [string] game_minute | game_minute = 240（60 现实秒 = 4 游戏小时）
+NetEWorldFogclockProbe.gd:188 [string] clock_day_changed | 日切发 clock_day_changed
+NetEWorldFogclockProbe.gd:197 [string] stop_clock | stop_clock 停表
+NetEWorldFogclockProbe.gd:198 [string] clock_running_changed | 停表发 clock_running_changed
+NetEWorldFogclockProbe.gd:204 [string] start_clock | start_clock 开表
+NetEWorldFogclockProbe.gd:205 [string] clock_running_changed | 开表发 clock_running_changed
+NetEWorldFogclockProbe.gd:222 [string] time_hours | import 后 time_hours 对齐
+NetEWorldFogclockProbe.gd:225 [string] start_clock | import 后 start_clock 不覆盖
+NetEWorldFogclockProbe.gd:235 [string] time_hours | 显示壳 time_hours 读 sim
+NetEWorldHeroProbe.gd:101 [token] strip_edges | 		var _text := str(_line).strip_edges()
+NetEWorldHeroProbe.gd:102 [token] begins_with | 		if _text.begins_with("_hero_cell = ") or _text.begins_with("_hero_cell="):
+NetEWorldHeroProbe.gd:102 [token] begins_with | 		if _text.begins_with("_hero_cell = ") or _text.begins_with("_hero_cell="):
+NetEWorldHeroProbe.gd:108 [token] strip_edges | 		var _text := str(_line).strip_edges()
+NetEWorldHeroProbe.gd:109 [token] begins_with | 		if _text.begins_with("_member_cells[") and _text.contains("] = "):
+NetEWorldHeroProbe.gd:503 [token] append_array | 	sim.EventsOut.connect(func(events: Array) -> void: _out.append_array(events))
+NetEWorldHeroProbe.gd:540 [token] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldHeroProbe.gd:541 [token] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldHeroProbe.gd:101 [dot] strip_edges | 		var _text := str(_line).strip_edges()
+NetEWorldHeroProbe.gd:102 [dot] begins_with | 		if _text.begins_with("_hero_cell = ") or _text.begins_with("_hero_cell="):
+NetEWorldHeroProbe.gd:102 [dot] begins_with | 		if _text.begins_with("_hero_cell = ") or _text.begins_with("_hero_cell="):
+NetEWorldHeroProbe.gd:108 [dot] strip_edges | 		var _text := str(_line).strip_edges()
+NetEWorldHeroProbe.gd:109 [dot] begins_with | 		if _text.begins_with("_member_cells[") and _text.contains("] = "):
+NetEWorldHeroProbe.gd:214 [dot] WCMD_QUERY_MOVE_RANGE | 		"kind": MODEL.WCMD_QUERY_MOVE_RANGE, "start": [SPAWN.x, SPAWN.y],
+NetEWorldHeroProbe.gd:218 [dot] WCMD_QUERY_MOVE_RANGE | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_QUERY_MOVE_RANGE,
+NetEWorldHeroProbe.gd:219 [dot] ERR_OUT_OF_RANGE | 		"start": [-5, 0]}), MODEL.ERR_OUT_OF_RANGE), "query_move_range 越界 → out_of_range")
+NetEWorldHeroProbe.gd:231 [dot] WCMD_HERO_STEP | 		"kind": MODEL.WCMD_HERO_STEP, "cell": [_target.x, _target.y],
+NetEWorldHeroProbe.gd:235 [dot] WEVT_HERO_MOVED | 	Check(HasEventKind(_events, MODEL.WEVT_HERO_MOVED), "hero_step 发 hero_moved")
+NetEWorldHeroProbe.gd:240 [dot] WCMD_HERO_STEP | 		"kind": MODEL.WCMD_HERO_STEP, "cell": [_target.x, _target.y],
+NetEWorldHeroProbe.gd:246 [dot] WCMD_HERO_STEP | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP,
+NetEWorldHeroProbe.gd:247 [dot] ERR_OUT_OF_RANGE | 		"cell": [-1, 0]}), MODEL.ERR_OUT_OF_RANGE), "hero_step 越界 → out_of_range")
+NetEWorldHeroProbe.gd:250 [dot] WCMD_HERO_SETTLE | 		"kind": MODEL.WCMD_HERO_SETTLE, "cell": [_target.x, _target.y],
+NetEWorldHeroProbe.gd:253 [dot] WEVT_HERO_PATH_FINISHED | 	Check(HasEventKind(_events, MODEL.WEVT_HERO_PATH_FINISHED), "hero_settle 发 hero_path_finished")
+NetEWorldHeroProbe.gd:255 [dot] WCMD_HERO_SETTLE | 	_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_SETTLE, "cell": [_target.x, _target.y]})
+NetEWorldHeroProbe.gd:256 [dot] WEVT_HERO_PATH_FINISHED | 	Check(HasEventKind(_events, MODEL.WEVT_HERO_PATH_FINISHED),
+NetEWorldHeroProbe.gd:259 [dot] WCMD_HERO_STEP | 	_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [_target.x, _target.y + 1]})
+NetEWorldHeroProbe.gd:263 [dot] WCMD_HERO_TELEPORT | 		"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [_teleportTo.x, _teleportTo.y],
+NetEWorldHeroProbe.gd:266 [dot] WEVT_HERO_MOVED | 	Check(HasEventKind(_events, MODEL.WEVT_HERO_MOVED), "hero_teleport 发 hero_moved")
+NetEWorldHeroProbe.gd:286 [dot] WCMD_MEMBER_AI | 	Check(bool(_sim.ApplyCommand({"kind": MODEL.WCMD_MEMBER_AI,
+NetEWorldHeroProbe.gd:289 [dot] WCMD_MEMBER_AI | 	_sim.ApplyCommand({"kind": MODEL.WCMD_MEMBER_AI, "heroId": "2", "mode": "hold"})
+NetEWorldHeroProbe.gd:299 [dot] WCMD_MEMBER_STEP | 	Check(bool(_sim.ApplyCommand({"kind": MODEL.WCMD_MEMBER_STEP,
+NetEWorldHeroProbe.gd:302 [dot] WEVT_MEMBER_MOVED | 	Check(HasEventKind(_events, MODEL.WEVT_MEMBER_MOVED), "member_step 发 member_moved")
+NetEWorldHeroProbe.gd:303 [dot] WCMD_MEMBER_STEP | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_MEMBER_STEP,
+NetEWorldHeroProbe.gd:304 [dot] ERR_OUT_OF_RANGE | 		"heroId": "2", "cell": [-1, 0]}), MODEL.ERR_OUT_OF_RANGE), "member_step 越界 → out_of_range")
+NetEWorldHeroProbe.gd:307 [dot] WCMD_CONTROL_SWITCH | 		"kind": MODEL.WCMD_CONTROL_SWITCH, "heroId": "2", "roster": _roster,
+NetEWorldHeroProbe.gd:316 [dot] WCMD_CONTROL_SWITCH | 	_sim.ApplyCommand({"kind": MODEL.WCMD_CONTROL_SWITCH, "heroId": "9", "roster": _roster})
+NetEWorldHeroProbe.gd:351 [dot] CMD_MOVE | 		"kind": PROTOCOL.CMD_MOVE, "cell": [_target.x, _target.y], "mode": "click",
+NetEWorldHeroProbe.gd:361 [dot] WEVT_HERO_PATH_STARTED | 	Check(HasEventKind(_events, MODEL.WEVT_HERO_PATH_STARTED) or not _pending,
+NetEWorldHeroProbe.gd:365 [dot] WEVT_HERO_PATH_STARTED | 		if _raw is Dictionary and str((_raw as Dictionary).get("kind", "")) == MODEL.WEVT_HERO_PATH_STARTED:
+NetEWorldHeroProbe.gd:383 [dot] CMD_MOVE | 	_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [_target.x, _target.y],
+NetEWorldHeroProbe.gd:400 [dot] CMD_MOVE | 		"kind": PROTOCOL.CMD_MOVE, "cell": [_monsterCell.x, _monsterCell.y], "mode": "walk",
+NetEWorldHeroProbe.gd:413 [dot] WCMD_HERO_SETTLE | 		"kind": MODEL.WCMD_HERO_SETTLE, "cell": [int(_land[0]), int(_land[1])],
+NetEWorldHeroProbe.gd:420 [dot] WCMD_HERO_TELEPORT | 	_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [_far.x, _far.y]})
+NetEWorldHeroProbe.gd:424 [dot] CMD_MOVE | 	_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [_monsterCell.x, _monsterCell.y]})
+NetEWorldHeroProbe.gd:435 [dot] WCMD_CONTROL_SWITCH | 	_sim.ApplyCommand({"kind": MODEL.WCMD_CONTROL_SWITCH, "heroId": "1", "roster": ["1", "2"]})
+NetEWorldHeroProbe.gd:443 [dot] STATE_HERO | 	var _heroState: Dictionary = _restored.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldHeroProbe.gd:446 [dot] STATE_HERO | 	_bad.erase(PROTOCOL.STATE_HERO)
+NetEWorldHeroProbe.gd:459 [dot] AUTH_LOCAL | 		"authority": PROTOCOL.AUTH_LOCAL,
+NetEWorldHeroProbe.gd:503 [dot] append_array | 	sim.EventsOut.connect(func(events: Array) -> void: _out.append_array(events))
+NetEWorldHeroProbe.gd:540 [dot] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldHeroProbe.gd:541 [dot] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldHeroProbe.gd:53 [string] NETE_WORLD_HERO | [NETE_WORLD_HERO] RESULT pass=%d fail=%d
+NetEWorldHeroProbe.gd:84 [string] path_state | var _path_state
+NetEWorldHeroProbe.gd:84 [string] path_pending | var _path_pending
+NetEWorldHeroProbe.gd:84 [string] path_turn_move | var _path_turn_move
+NetEWorldHeroProbe.gd:85 [string] path_grid_rev | var _path_grid_rev
+NetEWorldHeroProbe.gd:85 [string] monster_cell_approach | func _monster_cell_approach
+NetEWorldHeroProbe.gd:90 [string] WCMD_HERO_STEP | SimModel.WCMD_HERO_STEP
+NetEWorldHeroProbe.gd:91 [string] WCMD_HERO_SETTLE | SimModel.WCMD_HERO_SETTLE
+NetEWorldHeroProbe.gd:91 [string] WCMD_HERO_TELEPORT | SimModel.WCMD_HERO_TELEPORT
+NetEWorldHeroProbe.gd:92 [string] WCMD_CONTROL_SWITCH | SimModel.WCMD_CONTROL_SWITCH
+NetEWorldHeroProbe.gd:92 [string] WCMD_MEMBER_AI | SimModel.WCMD_MEMBER_AI
+NetEWorldHeroProbe.gd:93 [string] WCMD_MEMBER_STEP | SimModel.WCMD_MEMBER_STEP
+NetEWorldHeroProbe.gd:102 [string] hero_cell | _hero_cell =
+NetEWorldHeroProbe.gd:102 [string] hero_cell | _hero_cell=
+NetEWorldHeroProbe.gd:104 [string] hero_cell | 视图 _hero_cell 直写点收敛（%d 处：装载 4 + 缓存入口 1）
+NetEWorldHeroProbe.gd:109 [string] member_cells | _member_cells[
+NetEWorldHeroProbe.gd:111 [string] member_cells | 视图 _member_cells 直写点收敛（%d 处：上报回填 2 + 事件缓存 1）
+NetEWorldHeroProbe.gd:217 [string] query_move_range | query_move_range 命令通道返回 cells/edges
+NetEWorldHeroProbe.gd:219 [string] query_move_range | query_move_range 越界 → out_of_range
+NetEWorldHeroProbe.gd:219 [string] out_of_range | query_move_range 越界 → out_of_range
+NetEWorldHeroProbe.gd:233 [string] hero_step | hero_step 成功
+NetEWorldHeroProbe.gd:234 [string] hero_step | hero_step 落格
+NetEWorldHeroProbe.gd:235 [string] hero_step | hero_step 发 hero_moved
+NetEWorldHeroProbe.gd:235 [string] hero_moved | hero_step 发 hero_moved
+NetEWorldHeroProbe.gd:243 [string] hero_step | 重复 hero_step 幂等（rev 不变）
+NetEWorldHeroProbe.gd:244 [string] hero_step | 重复 hero_step 状态不变
+NetEWorldHeroProbe.gd:245 [string] hero_step | 重复 hero_step 不发事件
+NetEWorldHeroProbe.gd:247 [string] hero_step | hero_step 越界 → out_of_range
+NetEWorldHeroProbe.gd:247 [string] out_of_range | hero_step 越界 → out_of_range
+NetEWorldHeroProbe.gd:252 [string] hero_settle | hero_settle 成功
+NetEWorldHeroProbe.gd:253 [string] hero_settle | hero_settle 发 hero_path_finished
+NetEWorldHeroProbe.gd:253 [string] hero_path_finished | hero_settle 发 hero_path_finished
+NetEWorldHeroProbe.gd:257 [string] path_finished | 重复 settle 仍回 path_finished（视图收尾依赖它）
+NetEWorldHeroProbe.gd:265 [string] hero_teleport | hero_teleport 落格
+NetEWorldHeroProbe.gd:266 [string] hero_teleport | hero_teleport 发 hero_moved
+NetEWorldHeroProbe.gd:266 [string] hero_moved | hero_teleport 发 hero_moved
+NetEWorldHeroProbe.gd:267 [string] hero_teleport | hero_teleport 清交战意图
+NetEWorldHeroProbe.gd:287 [string] member_ai | member_ai 命令成功
+NetEWorldHeroProbe.gd:288 [string] member_ai | member_ai 落账 follow
+NetEWorldHeroProbe.gd:290 [string] member_ai | member_ai 落账 hold
+NetEWorldHeroProbe.gd:300 [string] member_step | member_step 成功
+NetEWorldHeroProbe.gd:301 [string] member_step | member_step 落格
+NetEWorldHeroProbe.gd:302 [string] member_step | member_step 发 member_moved
+NetEWorldHeroProbe.gd:302 [string] member_moved | member_step 发 member_moved
+NetEWorldHeroProbe.gd:304 [string] member_step | member_step 越界 → out_of_range
+NetEWorldHeroProbe.gd:304 [string] out_of_range | member_step 越界 → out_of_range
+NetEWorldHeroProbe.gd:309 [string] control_switch | control_switch 成功
+NetEWorldHeroProbe.gd:310 [string] controlled_id | controlled_id 换成 2
+NetEWorldHeroProbe.gd:362 [string] hero_path_started | 窗口 A* 算完发 hero_path_started
+NetEWorldHeroProbe.gd:367 [string] hero_path_started | hero_path_started 带路径（%d 步）
+NetEWorldHeroProbe.gd:382 [string] cancel_path_job | cancel_path_job 清任务
+NetEWorldHeroProbe.gd:438 [string] load_checkpoint | load_checkpoint 成功
+NetEWorldOwnershipProbe.gd:738 [token] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldOwnershipProbe.gd:739 [token] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldOwnershipProbe.gd:119 [dot] STATE_OBJECTS | 	Check((_state.get(PROTOCOL.STATE_OBJECTS, []) as Array).size() == _before + 1,
+NetEWorldOwnershipProbe.gd:121 [dot] WKEY_MAP | 	Check((_state.get(MODEL.WKEY_MAP, {}) as Dictionary).get("objects", []) is Array,
+NetEWorldOwnershipProbe.gd:126 [dot] STATE_HERO | 	var _hero: Dictionary = _sim.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldOwnershipProbe.gd:171 [dot] STATE_HERO | 	var _hero: Dictionary = _sim.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldOwnershipProbe.gd:189 [dot] WEVT_OBJECT_ADDED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_ADDED]), "spawn 事件 object_added")
+NetEWorldOwnershipProbe.gd:198 [dot] WEVT_OBJECT_ADDED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_ADDED]), "岩石 add 事件")
+NetEWorldOwnershipProbe.gd:202 [dot] WEVT_FOOTPRINT_CHANGED | 	Check(EventsEqual(_events, [MODEL.WEVT_FOOTPRINT_CHANGED]), "footprint_changed 事件")
+NetEWorldOwnershipProbe.gd:206 [dot] WEVT_OBJECT_REMOVED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_REMOVED]), "despawn 事件 object_removed")
+NetEWorldOwnershipProbe.gd:213 [dot] WEVT_OBJECT_MOVED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_MOVED]), "move 事件 object_moved")
+NetEWorldOwnershipProbe.gd:219 [dot] WEVT_OBJECT_MOVED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_MOVED]), "怪挪格事件")
+NetEWorldOwnershipProbe.gd:243 [dot] WEVT_FOOTPRINT_CHANGED | 		Check(EventsEqual(_events, [MODEL.WEVT_FOOTPRINT_CHANGED]), "多格 footprint 事件")
+NetEWorldOwnershipProbe.gd:249 [dot] WCMD_SPAWN | 			"kind": MODEL.WCMD_SPAWN, "objectKind": "monster",
+NetEWorldOwnershipProbe.gd:255 [dot] WCMD_DESPAWN | 			"kind": MODEL.WCMD_DESPAWN, "cell": [_cmdCell.x, _cmdCell.y],
+NetEWorldOwnershipProbe.gd:259 [dot] WCMD_DESPAWN | 			"kind": MODEL.WCMD_DESPAWN, "cell": [_cmdCell.x, _cmdCell.y],
+NetEWorldOwnershipProbe.gd:261 [dot] ERR_NO_TARGET | 		Check(not bool(_again.get("ok", true)) and str(_again.get("error", "")) == MODEL.ERR_NO_TARGET,
+NetEWorldOwnershipProbe.gd:284 [dot] STATE_HERO | 	var _hero: Dictionary = _sim.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldOwnershipProbe.gd:303 [dot] WEVT_OBJECT_REMOVED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_REMOVED]), "死亡拆件事件")
+NetEWorldOwnershipProbe.gd:313 [dot] WEVT_OBJECT_ADDED | 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_ADDED]), "补刷事件 object_added")
+NetEWorldOwnershipProbe.gd:344 [dot] STATE_HERO | 	var _hero: Dictionary = _sim.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldOwnershipProbe.gd:429 [dot] BUILDING_PROPS | 				and ADVENTURE_MODEL_DEFINE.BUILDING_PROPS.has(str(_solidObj.get("variant", ""))))
+NetEWorldOwnershipProbe.gd:450 [dot] GATE_PASSABLE_PROPS | 		if not _isTowerGate and not ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(_gateVariant):
+NetEWorldOwnershipProbe.gd:458 [dot] WATCHTOWER_PASSAGE | 			if _isTowerGate and _gatePassage.has(ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE):
+NetEWorldOwnershipProbe.gd:459 [dot] WATCHTOWER_PASSAGE | 				var _towerDoor := _gateCell + ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE
+NetEWorldOwnershipProbe.gd:466 [dot] WATCHTOWER_PASSAGE | 			var _passageCell := _gateCell + ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE
+NetEWorldOwnershipProbe.gd:469 [dot] WATCHTOWER_PASSAGE | 	var _pairs := WORLD_LOGIC.GatePassages(_objects, _grid, _w, _h, ADVENTURE_MODEL_DEFINE.WATCHTOWER_PASSAGE)
+NetEWorldOwnershipProbe.gd:534 [dot] GATE_PASSABLE_PROPS | 		if ADVENTURE_MODEL_DEFINE.GATE_PASSABLE_PROPS.has(str(obj.get("variant", ""))) \
+NetEWorldOwnershipProbe.gd:738 [dot] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldOwnershipProbe.gd:739 [dot] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldOwnershipProbe.gd:54 [string] NETE_WORLD_OWNERSHIP | [NETE_WORLD_OWNERSHIP] RESULT pass=%d fail=%d
+NetEWorldOwnershipProbe.gd:91 [string] object_store | _object_store.Add(
+NetEWorldOwnershipProbe.gd:91 [string] object_store | _object_store.RemoveAt(
+NetEWorldOwnershipProbe.gd:91 [string] object_store | _object_store.MoveNpc(
+NetEWorldOwnershipProbe.gd:92 [string] object_store | _object_store.LoadFrom(
+NetEWorldOwnershipProbe.gd:92 [string] object_store | _object_store.SetFootprint(
+NetEWorldOwnershipProbe.gd:108 [string] setup_ledger | 账本在 setup_ledger 之前为空
+NetEWorldOwnershipProbe.gd:109 [string] grid_build_begin | 网格在 grid_build_begin 之前为空
+NetEWorldOwnershipProbe.gd:117 [string] world_map | world_map 与视图 map 同一引用
+NetEWorldOwnershipProbe.gd:124 [string] setup_ledger | setup_ledger 后账本就位
+NetEWorldOwnershipProbe.gd:189 [string] object_added | spawn 事件 object_added
+NetEWorldOwnershipProbe.gd:202 [string] footprint_changed | footprint_changed 事件
+NetEWorldOwnershipProbe.gd:206 [string] object_removed | despawn 事件 object_removed
+NetEWorldOwnershipProbe.gd:213 [string] object_moved | move 事件 object_moved
+NetEWorldOwnershipProbe.gd:222 [string] keep_old_check | keep_old_check 挪格
+NetEWorldOwnershipProbe.gd:223 [string] keep_old_check | keep_old_check=true 时旧格保持封死
+NetEWorldOwnershipProbe.gd:226 [string] open_cell | open_cell 单格放行
+NetEWorldOwnershipProbe.gd:227 [string] open_cell | open_cell 不发物件事件
+NetEWorldOwnershipProbe.gd:262 [string] no_target | 空格 despawn 命令 → no_target
+NetEWorldOwnershipProbe.gd:301 [string] clock_day | 记死 + 天数走 clock_day 端口
+NetEWorldOwnershipProbe.gd:313 [string] object_added | 补刷事件 object_added
+NetEWorldSimProbe.gd:67 [token] is_instance_of | 	Check(is_instance_of(_sim, WORLD_AUTHORITY_SCRIPT), "WorldSim 继承权威基类")
+NetEWorldSimProbe.gd:403 [token] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldSimProbe.gd:404 [token] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldSimProbe.gd:69 [dot] AUTH_LOCAL | 	Check(str(_sim.AuthorityMode()) == str(PROTOCOL.AUTH_LOCAL), "未装配默认 local")
+NetEWorldSimProbe.gd:74 [dot] CMD_MOVE | 	var _applied: Dictionary = _sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [1, 1]})
+NetEWorldSimProbe.gd:75 [dot] ERR_NOT_LOADED | 	Check(not bool(_applied.get("ok", true)) and str(_applied.get("error", "")) == MODEL.ERR_NOT_LOADED, "未装配命令回 not_loaded")
+NetEWorldSimProbe.gd:84 [dot] WKEY_V | 		MODEL.WKEY_V, MODEL.WKEY_RUN, MODEL.WKEY_CONFIG, MODEL.WKEY_MAP,
+NetEWorldSimProbe.gd:84 [dot] WKEY_RUN | 		MODEL.WKEY_V, MODEL.WKEY_RUN, MODEL.WKEY_CONFIG, MODEL.WKEY_MAP,
+NetEWorldSimProbe.gd:84 [dot] WKEY_CONFIG | 		MODEL.WKEY_V, MODEL.WKEY_RUN, MODEL.WKEY_CONFIG, MODEL.WKEY_MAP,
+NetEWorldSimProbe.gd:84 [dot] WKEY_MAP | 		MODEL.WKEY_V, MODEL.WKEY_RUN, MODEL.WKEY_CONFIG, MODEL.WKEY_MAP,
+NetEWorldSimProbe.gd:85 [dot] STATE_CLOCK | 		PROTOCOL.STATE_CLOCK, PROTOCOL.STATE_HERO, MODEL.WKEY_PARTY, PROTOCOL.STATE_OBJECTS,
+NetEWorldSimProbe.gd:85 [dot] STATE_HERO | 		PROTOCOL.STATE_CLOCK, PROTOCOL.STATE_HERO, MODEL.WKEY_PARTY, PROTOCOL.STATE_OBJECTS,
+NetEWorldSimProbe.gd:85 [dot] WKEY_PARTY | 		PROTOCOL.STATE_CLOCK, PROTOCOL.STATE_HERO, MODEL.WKEY_PARTY, PROTOCOL.STATE_OBJECTS,
+NetEWorldSimProbe.gd:85 [dot] STATE_OBJECTS | 		PROTOCOL.STATE_CLOCK, PROTOCOL.STATE_HERO, MODEL.WKEY_PARTY, PROTOCOL.STATE_OBJECTS,
+NetEWorldSimProbe.gd:86 [dot] WKEY_NPCS | 		MODEL.WKEY_NPCS, MODEL.WKEY_MONSTERS, PROTOCOL.STATE_FOG, MODEL.WKEY_RESOURCES,
+NetEWorldSimProbe.gd:86 [dot] WKEY_MONSTERS | 		MODEL.WKEY_NPCS, MODEL.WKEY_MONSTERS, PROTOCOL.STATE_FOG, MODEL.WKEY_RESOURCES,
+NetEWorldSimProbe.gd:86 [dot] STATE_FOG | 		MODEL.WKEY_NPCS, MODEL.WKEY_MONSTERS, PROTOCOL.STATE_FOG, MODEL.WKEY_RESOURCES,
+NetEWorldSimProbe.gd:86 [dot] WKEY_RESOURCES | 		MODEL.WKEY_NPCS, MODEL.WKEY_MONSTERS, PROTOCOL.STATE_FOG, MODEL.WKEY_RESOURCES,
+NetEWorldSimProbe.gd:87 [dot] WKEY_WEATHER | 		MODEL.WKEY_WEATHER, MODEL.WKEY_DISASTERS, MODEL.WKEY_WORLD_EVENTS,
+NetEWorldSimProbe.gd:87 [dot] WKEY_DISASTERS | 		MODEL.WKEY_WEATHER, MODEL.WKEY_DISASTERS, MODEL.WKEY_WORLD_EVENTS,
+NetEWorldSimProbe.gd:87 [dot] WKEY_WORLD_EVENTS | 		MODEL.WKEY_WEATHER, MODEL.WKEY_DISASTERS, MODEL.WKEY_WORLD_EVENTS,
+NetEWorldSimProbe.gd:88 [dot] WKEY_ENCOUNTER | 		MODEL.WKEY_ENCOUNTER, MODEL.WKEY_FLAGS, MODEL.WKEY_RNG,
+NetEWorldSimProbe.gd:88 [dot] WKEY_FLAGS | 		MODEL.WKEY_ENCOUNTER, MODEL.WKEY_FLAGS, MODEL.WKEY_RNG,
+NetEWorldSimProbe.gd:88 [dot] WKEY_RNG | 		MODEL.WKEY_ENCOUNTER, MODEL.WKEY_FLAGS, MODEL.WKEY_RNG,
+NetEWorldSimProbe.gd:95 [dot] WKEY_V | 	Check(int(_st.get(MODEL.WKEY_V, 0)) == MODEL.STATE_VERSION, "v = 1")
+NetEWorldSimProbe.gd:95 [dot] STATE_VERSION | 	Check(int(_st.get(MODEL.WKEY_V, 0)) == MODEL.STATE_VERSION, "v = 1")
+NetEWorldSimProbe.gd:96 [dot] WKEY_RUN | 	var _run: Dictionary = _st.get(MODEL.WKEY_RUN, {})
+NetEWorldSimProbe.gd:98 [dot] AUTH_LOCAL | 	Check(str(_run.get("authority", "")) == PROTOCOL.AUTH_LOCAL, "run.authority = local")
+NetEWorldSimProbe.gd:99 [dot] WKEY_CONFIG | 	var _conf: Dictionary = _st.get(MODEL.WKEY_CONFIG, {})
+NetEWorldSimProbe.gd:103 [dot] WKEY_MAP | 	var _map: Dictionary = _st.get(MODEL.WKEY_MAP, {})
+NetEWorldSimProbe.gd:106 [dot] STATE_CLOCK | 	var _clock: Dictionary = _st.get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:109 [dot] STATE_HERO | 	var _hero: Dictionary = _st.get(PROTOCOL.STATE_HERO, {})
+NetEWorldSimProbe.gd:114 [dot] WKEY_PARTY | 	var _party: Dictionary = _st.get(MODEL.WKEY_PARTY, {})
+NetEWorldSimProbe.gd:116 [dot] STATE_FOG | 	var _fog: Dictionary = _st.get(PROTOCOL.STATE_FOG, {})
+NetEWorldSimProbe.gd:118 [dot] WKEY_FLAGS | 	var _flags: Dictionary = _st.get(MODEL.WKEY_FLAGS, {})
+NetEWorldSimProbe.gd:120 [dot] STATE_OBJECTS | 	Check((_st.get(PROTOCOL.STATE_OBJECTS, [0]) as Array).is_empty(), "objects 空")
+NetEWorldSimProbe.gd:121 [dot] WKEY_NPCS | 	Check((_st.get(MODEL.WKEY_NPCS, {}) as Dictionary).is_empty(), "npcs 空")
+NetEWorldSimProbe.gd:122 [dot] WKEY_MONSTERS | 	Check((_st.get(MODEL.WKEY_MONSTERS, {}) as Dictionary).is_empty(), "monsters 空")
+NetEWorldSimProbe.gd:123 [dot] WKEY_DISASTERS | 	Check((_st.get(MODEL.WKEY_DISASTERS, [0]) as Array).is_empty(), "disasters 空")
+NetEWorldSimProbe.gd:124 [dot] WKEY_RESOURCES | 	Check((_st.get(MODEL.WKEY_RESOURCES, {}) as Dictionary).keys().size() == 3, "resources 三键骨架")
+NetEWorldSimProbe.gd:125 [dot] WKEY_WEATHER | 	Check((_st.get(MODEL.WKEY_WEATHER, {}) as Dictionary).has("entries"), "weather 骨架")
+NetEWorldSimProbe.gd:126 [dot] WKEY_ENCOUNTER | 	Check((_st.get(MODEL.WKEY_ENCOUNTER, {}) as Dictionary).get("pendingMonsterId", "x") == "", "encounter 骨架")
+NetEWorldSimProbe.gd:127 [dot] WKEY_WORLD_EVENTS | 	Check((_st.get(MODEL.WKEY_WORLD_EVENTS, {}) as Dictionary).has("timelineIndex"), "world_events 骨架")
+NetEWorldSimProbe.gd:128 [dot] WKEY_RNG | 	var _rng: Dictionary = _st.get(MODEL.WKEY_RNG, {})
+NetEWorldSimProbe.gd:130 [dot] RNG_STREAMS | 	for _stream in MODEL.RNG_STREAMS:
+NetEWorldSimProbe.gd:135 [dot] STATE_HERO | 	var _copiedHero: Dictionary = _copied.get(PROTOCOL.STATE_HERO, {})
+NetEWorldSimProbe.gd:138 [dot] STATE_HERO | 	Check((_after.get(PROTOCOL.STATE_HERO, {}) as Dictionary).get("cell", []) == [4, 4], "get_state 返回深拷贝，外部改动不回写")
+NetEWorldSimProbe.gd:143 [dot] STATE_HERO | 	Check((_fallback.GetState().get(PROTOCOL.STATE_HERO, {}) as Dictionary).get("cell", []) == [4, 4], "缺 hero_cell 时用 map.starts 出生")
+NetEWorldSimProbe.gd:168 [dot] ERR_BAD_COMMAND | 	Check(IsError(_unknown, MODEL.ERR_BAD_COMMAND), "未知 kind → bad_command")
+NetEWorldSimProbe.gd:170 [dot] ERR_BAD_COMMAND | 	Check(int(_unknown.get("code", -1)) == MODEL.CodeOf(MODEL.ERR_BAD_COMMAND), "bad_command 数字码对齐")
+NetEWorldSimProbe.gd:171 [dot] ERR_BAD_COMMAND | 	Check(IsError(_sim.ApplyCommand({}), MODEL.ERR_BAD_COMMAND), "空命令 → bad_command")
+NetEWorldSimProbe.gd:172 [dot] WCMD_DIG | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_DIG, "cell": [4, 4]}), MODEL.ERR_NOT_IMPLEMENTED), "已知未实现 dig → not_implemented")
+NetEWorldSimProbe.gd:172 [dot] ERR_NOT_IMPLEMENTED | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_DIG, "cell": [4, 4]}), MODEL.ERR_NOT_IMPLEMENTED), "已知未实现 dig → not_implemented")
+NetEWorldSimProbe.gd:173 [dot] CMD_INTERACT | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_INTERACT, "targetId": "npc1"}), MODEL.ERR_NOT_IMPLEMENTED), "E1 interact → not_implemented")
+NetEWorldSimProbe.gd:173 [dot] ERR_NOT_IMPLEMENTED | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_INTERACT, "targetId": "npc1"}), MODEL.ERR_NOT_IMPLEMENTED), "E1 interact → not_implemented")
+NetEWorldSimProbe.gd:174 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE}), MODEL.ERR_BAD_COMMAND), "move 缺 cell → bad_command")
+NetEWorldSimProbe.gd:174 [dot] ERR_BAD_COMMAND | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE}), MODEL.ERR_BAD_COMMAND), "move 缺 cell → bad_command")
+NetEWorldSimProbe.gd:175 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": "3,4"}), MODEL.ERR_BAD_COMMAND), "move cell 字符串 → bad_command")
+NetEWorldSimProbe.gd:175 [dot] ERR_BAD_COMMAND | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": "3,4"}), MODEL.ERR_BAD_COMMAND), "move cell 字符串 → bad_command")
+NetEWorldSimProbe.gd:176 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [-1, 0]}), MODEL.ERR_OUT_OF_RANGE), "move 负格 → out_of_range")
+NetEWorldSimProbe.gd:176 [dot] ERR_OUT_OF_RANGE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [-1, 0]}), MODEL.ERR_OUT_OF_RANGE), "move 负格 → out_of_range")
+NetEWorldSimProbe.gd:177 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [32, 32]}), MODEL.ERR_OUT_OF_RANGE), "move 越界 → out_of_range")
+NetEWorldSimProbe.gd:177 [dot] ERR_OUT_OF_RANGE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [32, 32]}), MODEL.ERR_OUT_OF_RANGE), "move 越界 → out_of_range")
+NetEWorldSimProbe.gd:178 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [10, 10]}), MODEL.ERR_BLOCKED), "move 封格 → blocked")
+NetEWorldSimProbe.gd:178 [dot] ERR_BLOCKED | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [10, 10]}), MODEL.ERR_BLOCKED), "move 封格 → blocked")
+NetEWorldSimProbe.gd:179 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [5, 5], "heroId": "2"}), MODEL.ERR_NOT_OWNER), "move 非控制英雄 → not_owner")
+NetEWorldSimProbe.gd:179 [dot] ERR_NOT_OWNER | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [5, 5], "heroId": "2"}), MODEL.ERR_NOT_OWNER), "move 非控制英雄 → not_owner")
+NetEWorldSimProbe.gd:180 [dot] CMD_MOVE | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [5, 5], "baseRev": 99}), MODEL.ERR_STALE_REV), "base_rev 过期 → stale_rev")
+NetEWorldSimProbe.gd:180 [dot] ERR_STALE_REV | 	Check(IsError(_sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [5, 5], "baseRev": 99}), MODEL.ERR_STALE_REV), "base_rev 过期 → stale_rev")
+NetEWorldSimProbe.gd:181 [dot] ERR_BAD_COMMAND | 	for _err in [MODEL.ERR_BAD_COMMAND, MODEL.ERR_NOT_LOADED, MODEL.ERR_OUT_OF_RANGE, MODEL.ERR_BLOCKED,
+NetEWorldSimProbe.gd:181 [dot] ERR_NOT_LOADED | 	for _err in [MODEL.ERR_BAD_COMMAND, MODEL.ERR_NOT_LOADED, MODEL.ERR_OUT_OF_RANGE, MODEL.ERR_BLOCKED,
+NetEWorldSimProbe.gd:181 [dot] ERR_OUT_OF_RANGE | 	for _err in [MODEL.ERR_BAD_COMMAND, MODEL.ERR_NOT_LOADED, MODEL.ERR_OUT_OF_RANGE, MODEL.ERR_BLOCKED,
+NetEWorldSimProbe.gd:181 [dot] ERR_BLOCKED | 	for _err in [MODEL.ERR_BAD_COMMAND, MODEL.ERR_NOT_LOADED, MODEL.ERR_OUT_OF_RANGE, MODEL.ERR_BLOCKED,
+NetEWorldSimProbe.gd:182 [dot] ERR_NO_PATH | 			MODEL.ERR_NO_PATH, MODEL.ERR_NO_TARGET, MODEL.ERR_BUSY, MODEL.ERR_BATTLE_BUSY,
+NetEWorldSimProbe.gd:182 [dot] ERR_NO_TARGET | 			MODEL.ERR_NO_PATH, MODEL.ERR_NO_TARGET, MODEL.ERR_BUSY, MODEL.ERR_BATTLE_BUSY,
+NetEWorldSimProbe.gd:182 [dot] ERR_BUSY | 			MODEL.ERR_NO_PATH, MODEL.ERR_NO_TARGET, MODEL.ERR_BUSY, MODEL.ERR_BATTLE_BUSY,
+NetEWorldSimProbe.gd:182 [dot] ERR_BATTLE_BUSY | 			MODEL.ERR_NO_PATH, MODEL.ERR_NO_TARGET, MODEL.ERR_BUSY, MODEL.ERR_BATTLE_BUSY,
+NetEWorldSimProbe.gd:183 [dot] ERR_STALE_REV | 			MODEL.ERR_STALE_REV, MODEL.ERR_NOT_OWNER, MODEL.ERR_NOT_IMPLEMENTED]:
+NetEWorldSimProbe.gd:183 [dot] ERR_NOT_OWNER | 			MODEL.ERR_STALE_REV, MODEL.ERR_NOT_OWNER, MODEL.ERR_NOT_IMPLEMENTED]:
+NetEWorldSimProbe.gd:183 [dot] ERR_NOT_IMPLEMENTED | 			MODEL.ERR_STALE_REV, MODEL.ERR_NOT_OWNER, MODEL.ERR_NOT_IMPLEMENTED]:
+NetEWorldSimProbe.gd:195 [dot] CMD_MOVE | 	var _move: Dictionary = _sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [8, 9]})
+NetEWorldSimProbe.gd:203 [dot] STATE_HERO | 	var _heroAfterMove: Dictionary = _stateAfterMove.get(PROTOCOL.STATE_HERO, {})
+NetEWorldSimProbe.gd:206 [dot] WKEY_FLAGS | 	Check(int(_move.get("rev", -1)) == 1 and int((_stateAfterMove.get(MODEL.WKEY_FLAGS, {}) as Dictionary).get("gridRev", -1)) == 1, "move 后 rev = 1")
+NetEWorldSimProbe.gd:213 [dot] CMD_MOVE | 	var _second: Dictionary = _sim.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [9, 9], "baseRev": 1})
+NetEWorldSimProbe.gd:215 [dot] WCMD_HERO_STEP | 	var _step: Dictionary = _sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [5, 4]})
+NetEWorldSimProbe.gd:217 [dot] STATE_HERO | 	var _afterStep: Dictionary = _sim.GetState().get(PROTOCOL.STATE_HERO, {})
+NetEWorldSimProbe.gd:221 [dot] WCMD_HERO_STEP | 	var _repeated: Dictionary = _sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [5, 4]})
+NetEWorldSimProbe.gd:224 [dot] WCMD_HERO_STEP | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [10, 10]}), MODEL.ERR_BLOCKED), "hero_step 封格 → blocked")
+NetEWorldSimProbe.gd:224 [dot] ERR_BLOCKED | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [10, 10]}), MODEL.ERR_BLOCKED), "hero_step 封格 → blocked")
+NetEWorldSimProbe.gd:225 [dot] WCMD_HERO_STEP | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [99, 99]}), MODEL.ERR_OUT_OF_RANGE), "hero_step 越界 → out_of_range")
+NetEWorldSimProbe.gd:225 [dot] ERR_OUT_OF_RANGE | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [99, 99]}), MODEL.ERR_OUT_OF_RANGE), "hero_step 越界 → out_of_range")
+NetEWorldSimProbe.gd:226 [dot] WCMD_HERO_TELEPORT | 	var _teleport: Dictionary = _sim.ApplyCommand({"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [12, 12]})
+NetEWorldSimProbe.gd:228 [dot] STATE_HERO | 	Check((_sim.GetState().get(PROTOCOL.STATE_HERO, {}) as Dictionary).get("cell", []) == [12, 12], "hero_teleport 落格")
+NetEWorldSimProbe.gd:230 [dot] WCMD_HERO_TELEPORT | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [40, 4]}), MODEL.ERR_OUT_OF_RANGE), "hero_teleport 越界 → out_of_range")
+NetEWorldSimProbe.gd:230 [dot] ERR_OUT_OF_RANGE | 	Check(IsError(_sim.ApplyCommand({"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [40, 4]}), MODEL.ERR_OUT_OF_RANGE), "hero_teleport 越界 → out_of_range")
+NetEWorldSimProbe.gd:233 [dot] WKEY_FLAGS | 	var _busyFlags: Dictionary = _busyState.get(MODEL.WKEY_FLAGS, {})
+NetEWorldSimProbe.gd:237 [dot] CMD_MOVE | 	Check(IsError(_busy.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [3, 3]}), MODEL.ERR_BATTLE_BUSY), "战斗中 move → battle_busy")
+NetEWorldSimProbe.gd:237 [dot] ERR_BATTLE_BUSY | 	Check(IsError(_busy.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [3, 3]}), MODEL.ERR_BATTLE_BUSY), "战斗中 move → battle_busy")
+NetEWorldSimProbe.gd:238 [dot] WCMD_HERO_STEP | 	Check(IsError(_busy.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [3, 3]}), MODEL.ERR_BATTLE_BUSY), "战斗中 hero_step → battle_busy")
+NetEWorldSimProbe.gd:238 [dot] ERR_BATTLE_BUSY | 	Check(IsError(_busy.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [3, 3]}), MODEL.ERR_BATTLE_BUSY), "战斗中 hero_step → battle_busy")
+NetEWorldSimProbe.gd:245 [dot] WCMD_HERO_STEP | 	_simA.ApplyCommand({"kind": MODEL.WCMD_HERO_STEP, "cell": [4, 5]})
+NetEWorldSimProbe.gd:246 [dot] CMD_MOVE | 	_simA.ApplyCommand({"kind": PROTOCOL.CMD_MOVE, "cell": [7, 7]})
+NetEWorldSimProbe.gd:251 [dot] STATE_HERO | 	Check((_simB.GetState().get(PROTOCOL.STATE_HERO, {}) as Dictionary).get("cell", []) == [4, 5], "恢复 hero.cell")
+NetEWorldSimProbe.gd:252 [dot] WKEY_FLAGS | 	Check(int((_simB.GetState().get(MODEL.WKEY_FLAGS, {}) as Dictionary).get("gridRev", -1)) == 2, "恢复 grid_rev")
+NetEWorldSimProbe.gd:253 [dot] WKEY_RNG | 	Check(Canon(_simB.GetState().get(MODEL.WKEY_RNG, {})) == Canon(_checkpoint.get(MODEL.WKEY_RNG, {})), "恢复 RNG 流 state")
+NetEWorldSimProbe.gd:253 [dot] WKEY_RNG | 	Check(Canon(_simB.GetState().get(MODEL.WKEY_RNG, {})) == Canon(_checkpoint.get(MODEL.WKEY_RNG, {})), "恢复 RNG 流 state")
+NetEWorldSimProbe.gd:258 [dot] WKEY_V | 	_badVersion[MODEL.WKEY_V] = 2
+NetEWorldSimProbe.gd:261 [dot] STATE_HERO | 	_badMissing.erase(PROTOCOL.STATE_HERO)
+NetEWorldSimProbe.gd:264 [dot] WCMD_SNAPSHOT | 	var _snapCmd: Dictionary = _simA.ApplyCommand({"kind": MODEL.WCMD_SNAPSHOT})
+NetEWorldSimProbe.gd:268 [dot] WCMD_LOAD_CHECKPOINT | 	var _loadCmd: Dictionary = _simC.ApplyCommand({"kind": MODEL.WCMD_LOAD_CHECKPOINT, "state": _checkpoint})
+NetEWorldSimProbe.gd:281 [dot] WEVT_CLOCK_MINUTE_CHANGED | 	Check(HasEventKind(_ev1, MODEL.WEVT_CLOCK_MINUTE_CHANGED), "61 秒 → clock_minute_changed")
+NetEWorldSimProbe.gd:283 [dot] STATE_CLOCK | 	var _clock1: Dictionary = _sim.GetState().get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:286 [dot] STATE_CLOCK | 	var _clock2: Dictionary = _sim.GetState().get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:289 [dot] WEVT_CLOCK_DAY_CHANGED | 	Check(HasEventKind(_ev2, MODEL.WEVT_CLOCK_DAY_CHANGED), "日切发 clock_day_changed")
+NetEWorldSimProbe.gd:293 [dot] STATE_CLOCK | 	var _pausedClockState: Dictionary = _pausedState.get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:297 [dot] STATE_CLOCK | 	var _pausedClock: Dictionary = _sim.GetState().get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:300 [dot] STATE_CLOCK | 	var _stoppedClockState: Dictionary = _stoppedState.get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:305 [dot] STATE_CLOCK | 	var _stoppedClock: Dictionary = _sim.GetState().get(PROTOCOL.STATE_CLOCK, {})
+NetEWorldSimProbe.gd:320 [dot] WKEY_FLAGS | 	Check(int((_stateA.get(MODEL.WKEY_FLAGS, {}) as Dictionary).get("gridRev", -1)) == 4, "命令日志 rev 递增到 4")
+NetEWorldSimProbe.gd:321 [dot] STATE_HERO | 	Check((_stateA.get(PROTOCOL.STATE_HERO, {}) as Dictionary).get("cell", []) == [6, 7], "命令日志终点格")
+NetEWorldSimProbe.gd:329 [dot] WCMD_HERO_STEP | 		{"kind": MODEL.WCMD_HERO_STEP, "cell": [4, 5]},
+NetEWorldSimProbe.gd:330 [dot] CMD_MOVE | 		{"kind": PROTOCOL.CMD_MOVE, "cell": [9, 9]},
+NetEWorldSimProbe.gd:331 [dot] WCMD_HERO_TELEPORT | 		{"kind": MODEL.WCMD_HERO_TELEPORT, "cell": [6, 6]},
+NetEWorldSimProbe.gd:332 [dot] WCMD_HERO_STEP | 		{"kind": MODEL.WCMD_HERO_STEP, "cell": [6, 7]},
+NetEWorldSimProbe.gd:333 [dot] WCMD_SNAPSHOT | 		{"kind": MODEL.WCMD_SNAPSHOT},
+NetEWorldSimProbe.gd:368 [dot] AUTH_LOCAL | 		"authority": PROTOCOL.AUTH_LOCAL,
+NetEWorldSimProbe.gd:403 [dot] to_utf8_buffer | 	_ctx.update(var_to_str(value).to_utf8_buffer())
+NetEWorldSimProbe.gd:404 [dot] hex_encode | 	return _ctx.finish().hex_encode().substr(0, 16)
+NetEWorldSimProbe.gd:42 [string] NETE_WORLD_SIM | [NETE_WORLD_SIM] RESULT pass=%d fail=%d
+NetEWorldSimProbe.gd:68 [string] events_out | 继承 events_out / state_changed 信号
+NetEWorldSimProbe.gd:68 [string] state_changed | 继承 events_out / state_changed 信号
+NetEWorldSimProbe.gd:75 [string] not_loaded | 未装配命令回 not_loaded
+NetEWorldSimProbe.gd:100 [string] hero_speed_px | config.hero_speed_px = 300
+NetEWorldSimProbe.gd:108 [string] battle_paused | clock running / battle_paused 初值
+NetEWorldSimProbe.gd:113 [string] path_i | hero.path_i / step_t 初值
+NetEWorldSimProbe.gd:113 [string] step_t | hero.path_i / step_t 初值
+NetEWorldSimProbe.gd:127 [string] world_events | world_events 骨架
+NetEWorldSimProbe.gd:143 [string] hero_cell | 缺 hero_cell 时用 map.starts 出生
+NetEWorldSimProbe.gd:168 [string] bad_command | 未知 kind → bad_command
+NetEWorldSimProbe.gd:170 [string] bad_command | bad_command 数字码对齐
+NetEWorldSimProbe.gd:171 [string] bad_command | 空命令 → bad_command
+NetEWorldSimProbe.gd:172 [string] not_implemented | 已知未实现 dig → not_implemented
+NetEWorldSimProbe.gd:173 [string] not_implemented | E1 interact → not_implemented
+NetEWorldSimProbe.gd:174 [string] bad_command | move 缺 cell → bad_command
+NetEWorldSimProbe.gd:175 [string] bad_command | move cell 字符串 → bad_command
+NetEWorldSimProbe.gd:176 [string] out_of_range | move 负格 → out_of_range
+NetEWorldSimProbe.gd:177 [string] out_of_range | move 越界 → out_of_range
+NetEWorldSimProbe.gd:179 [string] not_owner | move 非控制英雄 → not_owner
+NetEWorldSimProbe.gd:180 [string] base_rev | base_rev 过期 → stale_rev
+NetEWorldSimProbe.gd:180 [string] stale_rev | base_rev 过期 → stale_rev
+NetEWorldSimProbe.gd:185 [string] state_changed | 失败命令不发 state_changed
+NetEWorldSimProbe.gd:212 [string] state_changed | move 发一次 state_changed(hero)
+NetEWorldSimProbe.gd:214 [string] base_rev | 带当前 base_rev 的 move 通过，rev = 2
+NetEWorldSimProbe.gd:216 [string] hero_step | hero_step 成功
+NetEWorldSimProbe.gd:218 [string] hero_step | hero_step 落格并清路径
+NetEWorldSimProbe.gd:219 [string] hero_step | hero_step 后 rev = 3
+NetEWorldSimProbe.gd:222 [string] hero_step | 重复 hero_step 幂等（rev 不变）
+NetEWorldSimProbe.gd:223 [string] hero_step | 重复 hero_step 状态不变
+NetEWorldSimProbe.gd:224 [string] hero_step | hero_step 封格 → blocked
+NetEWorldSimProbe.gd:225 [string] hero_step | hero_step 越界 → out_of_range
+NetEWorldSimProbe.gd:225 [string] out_of_range | hero_step 越界 → out_of_range
+NetEWorldSimProbe.gd:227 [string] hero_teleport | hero_teleport 成功 rev = 4
+NetEWorldSimProbe.gd:228 [string] hero_teleport | hero_teleport 落格
+NetEWorldSimProbe.gd:230 [string] hero_teleport | hero_teleport 越界 → out_of_range
+NetEWorldSimProbe.gd:230 [string] out_of_range | hero_teleport 越界 → out_of_range
+NetEWorldSimProbe.gd:237 [string] battle_busy | 战斗中 move → battle_busy
+NetEWorldSimProbe.gd:238 [string] hero_step | 战斗中 hero_step → battle_busy
+NetEWorldSimProbe.gd:238 [string] battle_busy | 战斗中 hero_step → battle_busy
+NetEWorldSimProbe.gd:249 [string] load_checkpoint | load_checkpoint 有效档返回 true
+NetEWorldSimProbe.gd:252 [string] grid_rev | 恢复 grid_rev
+NetEWorldSimProbe.gd:269 [string] load_checkpoint | load_checkpoint 命令通道成功
+NetEWorldSimProbe.gd:280 [string] events_out | tick 返回事件并 events_out 发同一份
+NetEWorldSimProbe.gd:281 [string] clock_minute_changed | 61 秒 → clock_minute_changed
+NetEWorldSimProbe.gd:289 [string] clock_day_changed | 日切发 clock_day_changed
+NetEWorldSimProbe.gd:291 [string] events_out | 两次 tick 各发一次 events_out
+NetEWorldSimProbe.gd:298 [string] battle_paused | battle_paused 时时钟不走

@@ -1,0 +1,38 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+SCRIPT ERROR: Invalid call. Nonexistent function 'build_between' in base 'RefCounted (PathTask.gd)'.
+   at: _check_between (res://tests/_path_task_probe.gd:34)
+   GDScript backtrace (most recent call first):
+       [0] _check_between (res://tests/_path_task_probe.gd:34)
+       [1] _ready (res://tests/_path_task_probe.gd:17)
+PROBE g_leg_built PASS
+SCRIPT ERROR: Invalid access to property or key 'points' on a base object of type 'RefCounted (PathTask.gd)'.
+   at: _check_leg (res://tests/_path_task_probe.gd:59)
+   GDScript backtrace (most recent call first):
+       [0] _check_leg (res://tests/_path_task_probe.gd:59)
+       [1] _ready (res://tests/_path_task_probe.gd:18)
+PROBE l_smooth_points PASS
+PROBE m_smooth_keeps_start PASS
+PROBE n_smooth_keeps_end PASS
+PROBE.. angle raw=90.0 smooth=25.3 smooth0=45.0
+PROBE o_smooth_rounds_corner PASS
+PROBE p_smooth_spacing_even PASS
+PROBE q_smooth_zero_keeps_corner PASS
+PROBE r_spec_detects_preset PASS
+PROBE s_spec_preset_built PASS
+SCRIPT ERROR: Invalid access to property or key 'source' on a base object of type 'RefCounted (PathTask.gd)'.
+   at: _check_preset (res://tests/_path_task_probe.gd:105)
+   GDScript backtrace (most recent call first):
+       [0] _check_preset (res://tests/_path_task_probe.gd:105)
+       [1] _ready (res://tests/_path_task_probe.gd:20)
+SCRIPT ERROR: Invalid call. Nonexistent function 'build_between' in base 'RefCounted (PathTask.gd)'.
+   at: _check_step (res://tests/_path_task_probe.gd:118)
+   GDScript backtrace (most recent call first):
+       [0] _check_step (res://tests/_path_task_probe.gd:118)
+       [1] _ready (res://tests/_path_task_probe.gd:21)
+PROBE z_shape_by_name PASS
+PROBE aa_shape_circle_group PASS
+PROBE ab_shape_fallback PASS
+RESULT: 12 passed, 0 failed

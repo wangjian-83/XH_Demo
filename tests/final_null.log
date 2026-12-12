@@ -1,0 +1,22 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "util", "clock", "ui", "ai", "meta"]
+NULL_BOOT=true
+NULL_MODULES=["data", "util", "clock", "ui", "ai", "meta"]
+CHECK battle_not_null=true
+CHECK battle_not_live=true
+CHECK battle_start=true
+CHECK battle_unavailable=true
+CHECK pool_not_null=true
+CHECK pool_not_live=true
+CHECK adventure_not_null=true
+CHECK adventure_not_live=true
+CHECK data_live=true
+CHECK meta_live=true
+CHECK data_profile=true
+CHECK meta_team=true
+CHECK clock_not_null=true
+CHECK ui_not_null=true
+NULL_POOL_NODE=false
+NULL_FAILED=0

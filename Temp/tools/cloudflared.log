@@ -1,0 +1,44 @@
+{"level":"info","time":"2026-11-22T05:40:02Z","message":"Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps"}
+{"level":"info","time":"2026-11-22T05:40:02Z","message":"Requesting new quick Tunnel on trycloudflare.com..."}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"|  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"|  https://watches-impaired-insurance-studies.trycloudflare.com                              |"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"Version 2026.11.1 (Checksum 341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35)"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"GOOS: windows, GOVersion: go1.27.4, GoArch: amd64"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"Settings: map[ha-connections:1 logfile:E:\\GodotProject\\WebGameGD\\XunHuanGD\\Temp\\tools\\cloudflared.log loglevel:info no-autoupdate:true url:http://127.0.0.1:8791]"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"cloudflared will not automatically update on Windows systems."}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"Generated Connector ID: d6c73666-bdb0-45cb-8bd7-cde08c0fc898"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"Initial protocol quic"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"ICMP proxy will use 192.168.0.3 as source for IPv4"}
+{"level":"info","time":"2026-11-22T05:40:07Z","message":"ICMP proxy will use fe80::5c:e4a6:85fe:7bb8 in zone 以太网 as source for IPv6"}
+{"level":"info","time":"2026-11-22T05:40:08Z","message":"cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool"}
+{"level":"info","time":"2026-11-22T05:40:08Z","message":"ICMP proxy will use 192.168.0.3 as source for IPv4"}
+{"level":"info","event":0,"ip":"198.41.192.107","connIndex":0,"time":"2026-11-22T05:40:08Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","time":"2026-11-22T05:40:08Z","message":"ICMP proxy will use fe80::5c:e4a6:85fe:7bb8 in zone 以太网 as source for IPv6"}
+{"level":"info","time":"2026-11-22T05:40:08Z","message":"Starting metrics server on 127.0.0.1:20241/metrics"}
+{"level":"info","event":0,"connection":"527a4bf0-1de2-43cf-a61a-a31fe3361de9","connIndex":0,"location":"lax09","ip":"198.41.192.107","protocol":"quic","time":"2026-11-22T05:40:08Z","message":"Registered tunnel connection"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"+-----------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|                                    CONNECTIVITY PRE-CHECKS                                    |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"+-----------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  COMPONENT         TARGET                     STATUS  DETAILS                                 |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully               |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully               |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful              |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  UDP Connectivity  region2.v2.argotunnel.com  FAIL    QUIC connection failed                  |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful            |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful            |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable                        |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  WARNING: Allow outbound QUIC traffic on port 7844 or use HTTP2.                              |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|                                                                                               |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"|  SUMMARY: Environment ready with degraded transport. cloudflared will proceed using 'http2'.  |"}
+{"level":"info","time":"2026-11-22T05:40:17Z","message":"+-----------------------------------------------------------------------------------------------+"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"DNS Resolution","target":"region1.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"DNS Resolution","target":"region2.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"UDP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"QUIC connection successful","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"UDP Connectivity","target":"region2.v2.argotunnel.com","status":"fail","details":"QUIC connection failed","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"TCP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"TCP Connectivity","target":"region2.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","component":"Cloudflare API","target":"api.cloudflare.com:443","status":"pass","details":"API is reachable","time":"2026-11-22T05:40:17Z","message":"precheck"}
+{"level":"info","run_id":"5cb850b4-f22a-4b99-84f0-cedab149c920","hard_fail":false,"suggested_protocol":"http2","time":"2026-11-22T05:40:17Z","message":"precheck complete"}

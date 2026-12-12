@@ -1,0 +1,25 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+SCRIPT ERROR: Invalid call. Nonexistent function 'AddStat' in base 'Nil'.
+   at: BattleService.PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+   GDScript backtrace (most recent call first):
+       [0] PrepareResult (res://Assets/Scripts/Battle/BattleService.gd:470)
+       [1] _run (res://tests/_battle_defender_reward_probe.gd:101)
+       [2] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+  FAIL 防守方胜利
+  FAIL 标记为玩家胜利
+  FAIL 防守胜利也发战利品
+  FAIL 防守胜利也发金币
+  FAIL 结算显示木材数量（没有获得战利品。）
+  FAIL 结算显示兽肉数量（没有获得战利品。）
+  FAIL 有战利品时不走空提示
+  PASS 同类战利品合并数量（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+  PASS 其他战利品保留（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+  PASS 金币仍显示（木材 ×5  /  兽肉 ×1  /  金币 ×28）
+RESULT: 4 passed, 7 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

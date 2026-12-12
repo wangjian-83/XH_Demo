@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "battle",
+  "id": "roleHealer",
+  "name": "英雄·治疗",
+  "desc": "治疗通用战斗策略：队友血量低于 60% 先治疗；否则用攻击技能。角色特定 ai 可覆盖。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {},
+      "children": [
+        {
+          "id": "healBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condAllyHurt",
+              "type": "condition",
+              "props": {
+                "check": "lt",
+                "left": "allyMinHp",
+                "value": 0.6
+              }
+            },
+            {
+              "id": "leafHeal",
+              "type": "action",
+              "props": {
+                "action": "cast",
+                "tag": "heal"
+              }
+            }
+          ]
+        },
+        {
+          "id": "attackBranch",
+          "type": "sequence",
+          "props": {},
+          "children": [
+            {
+              "id": "condEnemy",
+              "type": "condition",
+              "props": {
+                "check": "gt",
+                "left": "enemyCount",
+                "value": 0
+              }
+            },
+            {
+              "id": "leafAttack",
+              "type": "action",
+              "props": {
+                "action": "cast",
+                "tag": "attack"
+              }
+            }
+          ]
+        },
+        {
+          "id": "leafWait",
+          "type": "action",
+          "props": {
+            "action": "wait"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        80,
+        80
+      ],
+      "healBranch": [
+        340,
+        40
+      ],
+      "condAllyHurt": [
+        620,
+        40
+      ],
+      "leafHeal": [
+        900,
+        40
+      ],
+      "attackBranch": [
+        340,
+        220
+      ],
+      "condEnemy": [
+        620,
+        220
+      ],
+      "leafAttack": [
+        900,
+        220
+      ],
+      "leafWait": [
+        340,
+        400
+      ]
+    }
+  }
+}

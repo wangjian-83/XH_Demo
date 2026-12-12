@@ -1,0 +1,498 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "column": 0,
+      "level": "error",
+      "line": 0,
+      "messageText": " [!] 模拟器启动过程中加载失败，可能对功能产生影响，请刷新或退出重试\n错误详情：LaunchError: mp_launch_error in phase mp_request_meta: request setting error: AssertionError [ERR_ASSERTION]: protocol mismatch",
+      "type": "error"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "HITCH[尖峰] f=67265 用时=67.0ms(平时17.0) 调度=65.0 物理=0.0 脚本=0.0 绘制=2.0 | 帧间:队列前=64.00;帧间:队列后=1.00;池清扫拍=0.00;时钟拍=0.00 | 节点+0/-0 ",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 5973,
+      "level": "info",
+      "line": 1,
+      "messageText": "[TMG] use engine:  helium",
+      "stackTrace": "    at <anonymous> (http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js:1:5973)\n    at <anonymous> (http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js:1:1625635)\n    at 2 (http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js:1:1632943)",
+      "type": "info",
+      "url": "http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210632)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210617)\n    at ve (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210014)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at <anonymous> (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210632)\n    at _addCanvasEventHandler (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210617)\n    at ve (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:210014)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c"
+    },
+    {
+      "column": 12,
+      "level": "info",
+      "line": 36,
+      "messageText": "systemInfo.SDKVersion 4.33.0",
+      "stackTrace": "    at loadLauncher (game.js:36:12)\n    at main (game.js:45:19)\n    at eval (game.js:51:0)",
+      "type": "log",
+      "url": "game.js"
+    },
+    {
+      "column": 16,
+      "level": "warning",
+      "line": 38,
+      "messageText": "using embed godot launcher.",
+      "stackTrace": "    at loadLauncher (game.js:38:16)\n    at main (game.js:45:19)\n    at eval (game.js:51:0)",
+      "type": "warning",
+      "url": "game.js"
+    },
+    {
+      "column": 28,
+      "level": "warning",
+      "line": 1419,
+      "messageText": "failed to get StarkInnerApi: Error: token is not valid",
+      "stackTrace": "    at eval (godot.launcher.js:1419:28)\n    at le (godot.launcher.js:1422:13)\n    at start (godot.launcher.js:3321:28)",
+      "type": "warning",
+      "url": "godot.launcher.js"
+    },
+    {
+      "column": 42,
+      "level": "info",
+      "line": 1542,
+      "messageText": "using TTAudioContext",
+      "stackTrace": "    at eval (godot.launcher.js:1542:42)\n    at le (godot.launcher.js:1544:17)\n    at start (godot.launcher.js:3321:28)",
+      "type": "log",
+      "url": "godot.launcher.js"
+    },
+    {
+      "column": 36,
+      "level": "info",
+      "line": 3175,
+      "messageText": "fixGodotCanvas",
+      "stackTrace": "    at eval (godot.launcher.js:3175:36)\n    at configure (godot.launcher.js:3176:25)\n    at eval (godot.launcher.js:2350:46)",
+      "type": "log",
+      "url": "godot.launcher.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "Godot Engine v4.5.1.rc.custom_build.225c88986 (2026-08-25 10:11:48 UTC) - https://godotengine.org",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'wheel' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at addEventListener (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:212121)\n    at add (godot/godot.js:9784:35)\n    at _godot_js_input_mouse_wheel_cb (godot/godot.js:2096:32)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchstart' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at addEventListener (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:212121)\n    at add (godot/godot.js:9784:35)\n    at _godot_js_input_touch_cb (godot/godot.js:2128:32)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c"
+    },
+    {
+      "column": 0,
+      "level": "verbose",
+      "line": 1,
+      "messageText": "Added non-passive event listener to a scroll-blocking 'touchmove' event. Consider marking event handler as 'passive' to make the page more responsive. See https://www.chromestatus.com/feature/5745543795965952",
+      "stackTrace": "    at addEventListener (blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c:1:212121)\n    at add (godot/godot.js:9784:35)\n    at _godot_js_input_touch_cb (godot/godot.js:2131:32)",
+      "type": "log",
+      "url": "blob:http://127.0.0.1:7046/d36f867d-9de3-4c0b-b178-9dd616c3213c"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 0,
+      "level": "warning",
+      "line": 1,
+      "messageText": "[Deprecation] The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)",
+      "stackTrace": "    at e.<computed> (http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js:1:822699)\n    at createScriptProcessor (godot.launcher.js:2560:59)\n    at create (godot/godot.js:9540:69)",
+      "type": "log",
+      "url": "http://127.0.0.1:7046/core/4.33.0.1/tmg-core.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "Build configuration: Emscripten 4.0.11, single-threaded, no GDExtension support.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "BENCHMARK:",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t[Startup]",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Main::Setup: 109.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Servers: 373.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Setup Window and Boot: 1.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Translations and Remaps: 0.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Text Server: 1.001 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Scene: 299.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Platforms: 1.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Finalize Setup: 25.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Main::Setup2: 703.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Load Autoloads: 1258.001 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Load Game: 164.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Main::Start: 1430.001 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t[Core]",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Types: 52.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Extensions: 1.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Singletons: 0.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t[Servers]",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Extensions: 67.001 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Modules and Extensions: 4.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Input: 3.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Display: 59.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Tablet Driver: 0.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Rendering: 221.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Audio: 13.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Singletons: 0.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t[Scene]",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Types: 229.999 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Register Singletons: 0.000 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "\t\t- Modules and Extensions: 68.001 msec.",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "PERF 记录器开 f=0 log=/userfs/godot/app_userdata/循环/perf/hitch_2026-11-22 14-45-58.csv 调试器=false",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "[INFO] Kernel ready | { \"godot\": \"4.5.1-rc (custom_build)\", \"content\": \"\" }",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    },
+    {
+      "column": 24,
+      "level": "info",
+      "line": 12202,
+      "messageText": "[INFO] Modules active | [\"input\", \"data\", \"pool\", \"util\", \"clock\", \"meta\", \"ui\", \"ai\", \"battle\", \"adventure\", \"quest\", \"audio\"]",
+      "stackTrace": "    at onPrint (godot/godot.js:12202:24)\n    at put_char (godot/godot.js:3356:36)\n    at write (godot/godot.js:3339:55)",
+      "type": "log",
+      "url": "godot/godot.js"
+    }
+  ]
+}

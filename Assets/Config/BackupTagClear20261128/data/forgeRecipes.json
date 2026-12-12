@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "tag": "forge_apprentice_axe",
+    "name": "学徒宽斧",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_forge_apprentice_axe": 1
+    },
+    "materials": {
+      "mat_reusable_parts": 3,
+      "mat_iron": 2
+    },
+    "blueprint": "bp_forge_apprentice_axe",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 2,
+    "tag": "forge_apprentice_boots",
+    "name": "学徒战靴",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_forge_apprentice_boots": 1
+    },
+    "materials": {
+      "mat_reusable_parts": 2,
+      "mat_leather": 2
+    },
+    "blueprint": "bp_forge_apprentice_boots",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 3,
+    "tag": "forge_leather_doublet",
+    "name": "学徒皮甲",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_forge_leather_doublet": 1
+    },
+    "materials": {
+      "mat_reusable_parts": 3,
+      "mat_leather": 3
+    },
+    "blueprint": "bp_forge_leather_doublet",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 4,
+    "tag": "forge_splint_cuirass",
+    "name": "熟练工板甲胸",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_forge_splint_cuirass": 1
+    },
+    "materials": {
+      "mat_reusable_parts": 10,
+      "mat_arcane_dust": 10,
+      "mat_veiled_crystal": 5
+    },
+    "blueprint": "bp_forge_splint_cuirass",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  },
+  {
+    "id": 5,
+    "tag": "forge_sacred_targe",
+    "name": "学徒圣盾",
+    "door": "forge",
+    "desc": "测试配方，参考暗黑 3 / 魔兽世界配方结构；数值仅用于验收。",
+    "output": {
+      "test_forge_sacred_targe": 1
+    },
+    "materials": {
+      "mat_reusable_parts": 4,
+      "mat_iron": 3
+    },
+    "blueprint": "bp_forge_sacred_targe",
+    "duration_seconds": 2.0,
+    "workbench": "none"
+  }
+]

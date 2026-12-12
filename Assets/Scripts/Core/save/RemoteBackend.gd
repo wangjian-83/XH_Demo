@@ -1,0 +1,45 @@
+# 远端存档后端 , 只调网络服务的存档接口 .
+class_name RemoteBackend
+extends "res://Assets/Scripts/Core/save/SaveBackend.gd"
+
+
+# 网络服务可用即视为可用 .
+func Available() -> bool:
+	return ResolveNet() != null
+
+
+# 拉远端存档 .
+func LoadRemote() -> Dictionary:
+	var _net: Variant = ResolveNet()
+	if _net == null:
+		return {"ok": false, "error": "offline"}
+	var _resp: Variant = await _net.GetSave()
+	if not (_resp is Dictionary):
+		return {"ok": false, "error": "badResponse"}
+	return _resp as Dictionary
+
+
+# 上传存档 .
+func Upload(rev: int, body: Dictionary) -> Dictionary:
+	var _net: Variant = ResolveNet()
+	if _net == null:
+		return {"ok": false, "error": "offline"}
+	var _resp: Variant = await _net.PutSave(rev, body)
+	if not (_resp is Dictionary):
+		return {"ok": false, "error": "badResponse"}
+	return _resp as Dictionary
+
+
+# 取网络服务 .
+func ResolveNet() -> Variant:
+	if not is_instance_valid(Kernel):
+		return null
+	var _registry: ServiceRegistry = Kernel.Services
+	if _registry == null or not _registry.Has(ConstDefine.SERVICE_NET):
+		return null
+	var _service: Variant = _registry.Require(ConstDefine.SERVICE_NET)
+	if _service == null:
+		return null
+	if not (_service.has_method("GetSave") and _service.has_method("PutSave")):
+		return null
+	return _service

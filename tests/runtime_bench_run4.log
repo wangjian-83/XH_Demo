@@ -1,0 +1,519 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+BENCH begin mode=cascade godot=4.5.2-stable (official)
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+WORLD SEED 2096555890
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] _build_hero (res://Assets/Scripts/Adventure/world_view.gd:622)
+       [1] _load_world (res://Assets/Scripts/Adventure/world_view.gd:250)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] acquire_cell (res://Assets/Scripts/Adventure/object_stream_layer.gd:674)
+       [2] _acquire_cell (res://Assets/Scripts/Adventure/world_view.gd:534)
+       [3] _reveal_tokens (res://Assets/Scripts/Adventure/world_view.gd:1204)
+       [4] _on_fog_cells_revealed (res://Assets/Scripts/Adventure/world_view.gd:1199)
+       [5] reveal_around (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:177)
+       [6] reveal_buildings (res://Assets/Scripts/Adventure/fog_minimap_layer.gd:136)
+       [7] _reveal_buildings (res://Assets/Scripts/Adventure/world_view.gd:1187)
+       [8] _load_world (res://Assets/Scripts/Adventure/world_view.gd:263)
+BENCH map seed=2096555890 objects=1706 tiles=256x512
+BENCH floor frames=300 avg_us=24315.1 max_us=1051141
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] _acquire_bird (res://Assets/Scripts/Adventure/bird_layer.gd:267)
+       [2] _spawn_bird (res://Assets/Scripts/Adventure/bird_layer.gd:242)
+       [3] tick (res://Assets/Scripts/Adventure/bird_layer.gd:190)
+       [4] _process (res://Assets/Scripts/Adventure/world_view.gd:360)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] _acquire_bird (res://Assets/Scripts/Adventure/bird_layer.gd:267)
+       [2] _spawn_bird (res://Assets/Scripts/Adventure/bird_layer.gd:242)
+       [3] tick (res://Assets/Scripts/Adventure/bird_layer.gd:190)
+       [4] _process (res://Assets/Scripts/Adventure/world_view.gd:360)
+ERROR: Error calling from signal 'child_entered_tree' to callable: 'Node2D(weather_layer.gd)::_mark_prop_scan_dirty': Method expected 0 argument(s), but called with 1.
+   at: emit_signalp (core/object/object.cpp:1310)
+   GDScript backtrace (most recent call first):
+       [0] acquire (res://Assets/Scripts/Pool/node_pool_service.gd:61)
+       [1] _acquire_bird (res://Assets/Scripts/Adventure/bird_layer.gd:267)
+       [2] _spawn_bird (res://Assets/Scripts/Adventure/bird_layer.gd:242)
+       [3] tick (res://Assets/Scripts/Adventure/bird_layer.gd:190)
+       [4] _process (res://Assets/Scripts/Adventure/world_view.gd:360)
+BENCH b key=full i=0 avg_us=6899.2 max_us=7097
+BENCH b key=full i=1 avg_us=6898.0 max_us=7058
+BENCH b key=full i=2 avg_us=6898.4 max_us=7171
+BENCH b key=full i=3 avg_us=6898.9 max_us=7032
+BENCH b key=full i=4 avg_us=6899.1 max_us=7152
+BENCH b key=full i=5 avg_us=6898.8 max_us=7102
+BENCH b key=full i=6 avg_us=6899.3 max_us=7076
+BENCH b key=full i=7 avg_us=6898.7 max_us=7174
+BENCH b key=full i=8 avg_us=6898.5 max_us=7015
+BENCH b key=full i=9 avg_us=6899.1 max_us=7167
+BENCH b key=full i=10 avg_us=6899.1 max_us=7136
+BENCH b key=full i=11 avg_us=6899.1 max_us=6955
+BENCH b key=full i=12 avg_us=6899.6 max_us=6970
+BENCH b key=full i=13 avg_us=6898.6 max_us=7189
+BENCH b key=full i=14 avg_us=6899.0 max_us=6923
+BENCH b key=full i=15 avg_us=6899.0 max_us=7171
+BENCH b key=full i=16 avg_us=6899.3 max_us=7001
+BENCH b key=full i=17 avg_us=6899.3 max_us=6965
+BENCH b key=full i=18 avg_us=6899.1 max_us=7107
+BENCH b key=full i=19 avg_us=6899.1 max_us=7077
+BENCH b key=full i=20 avg_us=6899.1 max_us=7122
+BENCH b key=full i=21 avg_us=6899.0 max_us=7013
+BENCH b key=full i=22 avg_us=6898.9 max_us=6919
+BENCH b key=full i=23 avg_us=6899.3 max_us=7156
+BENCH b key=full i=24 avg_us=6899.1 max_us=7069
+BENCH b key=full i=25 avg_us=6896.9 max_us=6929
+BENCH b key=full i=26 avg_us=6899.1 max_us=7098
+BENCH b key=full i=27 avg_us=6898.9 max_us=7104
+BENCH b key=full i=28 avg_us=6898.9 max_us=7254
+BENCH b key=full i=29 avg_us=6899.4 max_us=7088
+BENCH b key=full i=30 avg_us=6899.1 max_us=7021
+BENCH b key=full i=31 avg_us=6898.7 max_us=7017
+BENCH b key=full i=32 avg_us=6898.4 max_us=7036
+BENCH b key=full i=33 avg_us=6898.9 max_us=6919
+BENCH b key=full i=34 avg_us=6899.1 max_us=7144
+BENCH b key=full i=35 avg_us=6898.8 max_us=6919
+BENCH b key=full i=36 avg_us=6899.2 max_us=7093
+BENCH b key=full i=37 avg_us=6899.1 max_us=6942
+BENCH b key=full i=38 avg_us=6898.9 max_us=7143
+BENCH b key=full i=39 avg_us=6898.5 max_us=6953
+BENCH b key=full i=40 avg_us=6899.0 max_us=7134
+BENCH b key=full i=41 avg_us=6899.1 max_us=7055
+BENCH b key=full i=42 avg_us=6898.2 max_us=7042
+BENCH b key=full i=43 avg_us=6899.2 max_us=7068
+BENCH b key=full i=44 avg_us=6898.8 max_us=6927
+BENCH b key=full i=45 avg_us=6898.8 max_us=7016
+BENCH b key=full i=46 avg_us=6898.1 max_us=7010
+BENCH b key=full i=47 avg_us=6898.6 max_us=6933
+BENCH b key=full i=48 avg_us=6899.3 max_us=7114
+BENCH b key=full i=49 avg_us=6899.1 max_us=7586
+BENCH b key=full i=50 avg_us=6898.8 max_us=6928
+BENCH b key=full i=51 avg_us=6898.8 max_us=6918
+BENCH b key=full i=52 avg_us=6899.3 max_us=6925
+BENCH b key=full i=53 avg_us=6899.0 max_us=6942
+BENCH b key=full i=54 avg_us=6899.1 max_us=6924
+BENCH b key=full i=55 avg_us=6898.9 max_us=6930
+BENCH b key=full i=56 avg_us=6898.9 max_us=6919
+BENCH b key=full i=57 avg_us=6898.9 max_us=6927
+BENCH b key=full i=58 avg_us=6899.1 max_us=6925
+BENCH b key=full i=59 avg_us=14058.4 max_us=443423
+BENCH b key=full i=60 avg_us=6899.2 max_us=7013
+BENCH b key=full i=61 avg_us=6898.8 max_us=6918
+BENCH b key=full i=62 avg_us=6899.3 max_us=7045
+BENCH b key=full i=63 avg_us=6898.7 max_us=6920
+BENCH b key=full i=64 avg_us=6899.1 max_us=6960
+BENCH b key=full i=65 avg_us=6898.8 max_us=7035
+BENCH b key=full i=66 avg_us=6899.0 max_us=6931
+BENCH b key=full i=67 avg_us=6899.0 max_us=6919
+BENCH b key=full i=68 avg_us=6900.5 max_us=6992
+BENCH b key=full i=69 avg_us=6897.9 max_us=7245
+BENCH b key=full i=70 avg_us=6898.9 max_us=7108
+BENCH b key=full i=71 avg_us=6899.0 max_us=6999
+BENCH b key=full i=72 avg_us=6898.8 max_us=6928
+BENCH b key=full i=73 avg_us=6898.9 max_us=7050
+BENCH b key=full i=74 avg_us=6899.3 max_us=7002
+BENCH b key=full i=75 avg_us=6898.8 max_us=7059
+BENCH b key=full i=76 avg_us=6899.0 max_us=6971
+BENCH b key=full i=77 avg_us=6898.6 max_us=6992
+BENCH b key=full i=78 avg_us=6899.1 max_us=6917
+BENCH b key=full i=79 avg_us=6899.1 max_us=6960
+BENCH b key=full i=80 avg_us=6899.1 max_us=6952
+BENCH b key=full i=81 avg_us=6899.1 max_us=6917
+BENCH b key=full i=82 avg_us=6899.1 max_us=6949
+BENCH b key=full i=83 avg_us=6899.1 max_us=7261
+BENCH b key=full i=84 avg_us=6899.1 max_us=7084
+BENCH b key=full i=85 avg_us=6899.3 max_us=7080
+BENCH b key=full i=86 avg_us=6898.7 max_us=7253
+BENCH b key=full i=87 avg_us=6898.6 max_us=6933
+BENCH b key=full i=88 avg_us=6899.4 max_us=7002
+BENCH b key=full i=89 avg_us=6899.1 max_us=6922
+BENCH b key=full i=90 avg_us=6899.1 max_us=6974
+BENCH b key=full i=91 avg_us=6899.1 max_us=6931
+BENCH b key=full i=92 avg_us=6898.9 max_us=6934
+BENCH b key=full i=93 avg_us=6899.0 max_us=6989
+BENCH b key=full i=94 avg_us=6898.8 max_us=6939
+BENCH b key=full i=95 avg_us=6899.3 max_us=6944
+BENCH b key=full i=96 avg_us=6899.0 max_us=6925
+BENCH b key=full i=97 avg_us=6898.9 max_us=7683
+BENCH b key=full i=98 avg_us=6899.2 max_us=6925
+BENCH b key=full i=99 avg_us=6898.8 max_us=7141
+BENCH b key=full i=100 avg_us=6898.8 max_us=6937
+BENCH b key=full i=101 avg_us=6899.1 max_us=6919
+BENCH b key=full i=102 avg_us=6899.1 max_us=6921
+BENCH b key=full i=103 avg_us=6898.9 max_us=6970
+BENCH b key=full i=104 avg_us=6897.8 max_us=6932
+BENCH b key=full i=105 avg_us=6898.5 max_us=7206
+BENCH b key=full i=106 avg_us=6898.8 max_us=6955
+BENCH b key=full i=107 avg_us=6898.9 max_us=7002
+BENCH b key=full i=108 avg_us=6899.1 max_us=7111
+BENCH b key=full i=109 avg_us=6898.8 max_us=7058
+BENCH b key=full i=110 avg_us=6899.4 max_us=7246
+BENCH b key=full i=111 avg_us=6898.9 max_us=7029
+BENCH b key=full i=112 avg_us=6899.2 max_us=7125
+BENCH b key=full i=113 avg_us=6898.5 max_us=6977
+BENCH b key=full i=114 avg_us=6899.2 max_us=6998
+BENCH b key=full i=115 avg_us=6899.1 max_us=6985
+BENCH b key=full i=116 avg_us=6899.0 max_us=6920
+BENCH b key=full i=117 avg_us=6899.1 max_us=7006
+BENCH b key=full i=118 avg_us=6899.2 max_us=6924
+BENCH b key=full i=119 avg_us=6898.2 max_us=6932
+BENCH b key=full i=120 avg_us=6899.2 max_us=7555
+BENCH b key=full i=121 avg_us=6899.1 max_us=7197
+BENCH b key=full i=122 avg_us=6899.4 max_us=7121
+BENCH b key=full i=123 avg_us=6898.9 max_us=7142
+BENCH b key=full i=124 avg_us=6899.0 max_us=6929
+BENCH b key=full i=125 avg_us=6898.8 max_us=6990
+BENCH b key=full i=126 avg_us=6899.1 max_us=6955
+BENCH b key=full i=127 avg_us=6899.2 max_us=6976
+BENCH b key=full i=128 avg_us=6899.2 max_us=7038
+BENCH b key=full i=129 avg_us=6899.0 max_us=6992
+BENCH b key=full i=130 avg_us=6899.1 max_us=6916
+BENCH b key=full i=131 avg_us=6899.1 max_us=6926
+BENCH b key=full i=132 avg_us=6898.8 max_us=6923
+BENCH b key=full i=133 avg_us=6898.6 max_us=6927
+BENCH b key=full i=134 avg_us=6899.3 max_us=7354
+BENCH b key=full i=135 avg_us=6899.0 max_us=7101
+BENCH b key=full i=136 avg_us=6898.8 max_us=7012
+BENCH b key=full i=137 avg_us=6898.8 max_us=7002
+BENCH b key=full i=138 avg_us=6898.9 max_us=7048
+BENCH b key=full i=139 avg_us=6899.3 max_us=6970
+BENCH b key=full i=140 avg_us=6899.3 max_us=7138
+BENCH b key=full i=141 avg_us=6898.7 max_us=6937
+BENCH b key=full i=142 avg_us=6899.0 max_us=6925
+BENCH b key=full i=143 avg_us=6898.9 max_us=6962
+BENCH round key=full frames=8634 wall_s=60.00 fps=144 avg_us=6948.7 max_us=443423 median_bucket_avg_us=6899.0 p95_bucket_avg_us=6899.3 worst_bucket_avg_us=14058.4 best_bucket_avg_us=6896.9
+BENCH detach key=bird ok

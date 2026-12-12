@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS kernel_boot
+  PASS 0% 奖励任务接取
+  PASS 0% 爆率不发奖励
+  PASS 0% 爆率金币不变
+  PASS 100% 奖励任务接取
+  PASS 100% 爆率正常发放
+  PASS 100% 爆率金币到账
+  PASS 未配爆率任务接取
+  PASS 未配 chance 按 100% 发放
+  PASS 物品奖励任务接取
+  PASS 物品奖励按爆率发放
+  PASS 数值奖励文案带爆率
+  PASS 物品奖励说明带爆率
+RESULT: 13 passed, 0 failed

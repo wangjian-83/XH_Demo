@@ -1,0 +1,20 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  ok 选中 buildings
+  FAIL 选中 temple
+  ok 画布已建
+  ok outer point 写回行
+  ok click point 写回行
+  ok outer 立绘 UV 写回行
+  ok click 立绘 UV 写回行
+  ok 点编辑标脏
+  FAIL load_shapes 读到 outer point
+  FAIL load_shapes 读到 click point
+  ok load_shapes 读到 outer 立绘 UV
+  ok load_shapes 读到 trigger=mouse
+SCRIPT ERROR: Invalid call. Nonexistent function 'get' in base 'Nil'.
+   at: _initialize (res://tests/_point_chain_probe.gd:71)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://tests/_point_chain_probe.gd:71)

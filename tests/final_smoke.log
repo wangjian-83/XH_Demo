@@ -1,0 +1,31 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["data", "pool", "util", "clock", "ui", "ai", "meta", "battle", "adventure"]
+  PASS Kernel.boot 返回 true
+  PASS 模块已激活 data
+  PASS 模块已激活 pool
+  PASS 模块已激活 ui
+  PASS 模块已激活 ai
+  PASS 模块已激活 meta
+  PASS 模块已激活 battle
+  PASS data 服务存在
+  PASS meta 服务存在
+  PASS 英雄表 >= 3
+  PASS 技能表 >= 8
+  PASS 敌人表 >= 6
+  PASS skills 表可读取
+  PASS statuses 表可读取
+  PASS 出征队伍 3 人
+  PASS 主界面宿主 1280x720
+  PASS 出征按钮已排版
+  PASS 英雄行已排版
+  PASS 出征按钮在视口内 y=574..646
+  PASS 战场区域已排版 w=932
+  PASS 战场区域高度 h=530
+  PASS 侧栏已排版 w=310
+  PASS 战场与侧栏不重叠
+  PASS 侧栏在视口内
+  PASS 日志面板在视口内 y=716
+
+RESULT: 25 passed, 0 failed

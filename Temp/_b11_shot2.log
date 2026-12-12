@@ -1,0 +1,1558 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-05 16-01-11.csv 调试器=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+   at: add_child (scene/main/node.cpp:1689)
+   GDScript backtrace (most recent call first):
+       [0] EnsureDetailHost (res://Assets/Scripts/UI/BuffBar.gd:238)
+       [1] BuildDetail (res://Assets/Scripts/UI/BuffBar.gd:229)
+       [2] _ready (res://Assets/Scripts/UI/BuffBar.gd:60)
+       [3] _install_ui_scenes (res://Assets/Scripts/Adventure/world_hud_bridge.gd:324)
+       [4] _ready (res://Assets/Scripts/Adventure/WorldView.gd:250)
+       [5] _run (res://tests/_b11_shot_probe.gd:22)
+       [6] Boot (res://Assets/Scripts/Autoload/Kernel.gd:280)
+WORLD SEED 1143705860
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=71 用时=135.9ms(平时16.9) 调度=0.1 物理=1.0 脚本=134.1 绘制=0.7 | 视图外其余=134.06;世界逻辑拍=0.03;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=99 用时=87.3ms(平时17.2) 调度=0.1 物理=0.7 脚本=85.7 绘制=0.9 | 视图外其余=85.57;世界逻辑拍=0.05;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=100 用时=26.2ms(平时17.2) 调度=7.3 物理=0.0 脚本=18.1 绘制=0.8 | 视图外其余=17.98;世界逻辑拍=0.05;音乐区域=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=133 用时=33.4ms(平时17.4) 调度=0.8 物理=0.0 脚本=31.8 绘制=0.8 | 视图外其余=31.75;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=134 用时=27.4ms(平时17.4) 调度=0.6 物理=0.6 脚本=24.7 绘制=1.5 | 视图外其余=24.62;世界逻辑拍=0.05;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=136 用时=30.2ms(平时17.4) 调度=0.1 物理=0.8 脚本=28.6 绘制=0.8 | 视图外其余=28.52;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=139 用时=28.6ms(平时17.4) 调度=0.1 物理=0.9 脚本=26.9 绘制=0.7 | 视图外其余=26.80;世界逻辑拍=0.03;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=206 用时=55.4ms(平时17.4) 调度=0.1 物理=0.8 脚本=53.7 绘制=0.8 | 视图外其余=53.67;世界逻辑拍=0.05;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=248 用时=62.8ms(平时17.6) 调度=0.1 物理=46.2 脚本=15.6 绘制=0.9 | 视图外其余=15.56;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=249 用时=25.9ms(平时17.6) 调度=8.1 物理=0.0 脚本=17.0 绘制=0.8 | 视图外其余=16.87;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=273 用时=28.5ms(平时17.7) 调度=0.1 物理=0.9 脚本=26.7 绘制=0.8 | 视图外其余=26.60;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=274 用时=29.7ms(平时17.7) 调度=0.7 物理=0.9 脚本=27.2 绘制=0.9 | 视图外其余=27.14;世界逻辑拍=0.05;天气闸=0.02;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=275 用时=29.6ms(平时17.7) 调度=1.5 物理=0.0 脚本=27.3 绘制=0.8 | 视图外其余=27.19;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.02 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=276 用时=28.3ms(平时17.7) 调度=0.7 物理=0.7 脚本=26.2 绘制=0.8 | 视图外其余=26.12;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=281 用时=26.1ms(平时17.7) 调度=0.1 物理=0.7 脚本=24.4 绘制=0.9 | 视图外其余=24.27;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=282 用时=28.7ms(平时17.7) 调度=1.5 物理=0.0 脚本=26.5 绘制=0.8 | 视图外其余=26.41;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=283 用时=29.7ms(平时17.7) 调度=0.7 物理=0.7 脚本=27.1 绘制=1.3 | 视图外其余=26.97;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=284 用时=30.5ms(平时17.7) 调度=1.6 物理=0.0 脚本=28.0 绘制=0.8 | 视图外其余=27.97;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=285 用时=28.8ms(平时17.7) 调度=1.4 物理=0.0 脚本=26.5 绘制=0.8 | 视图外其余=26.45;世界逻辑拍=0.04;天气画面=0.02;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=286 用时=29.1ms(平时17.7) 调度=1.6 物理=0.0 脚本=26.8 绘制=0.8 | 视图外其余=26.69;世界逻辑拍=0.04;天气闸=0.01;HUD拍=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=287 用时=28.6ms(平时17.7) 调度=1.2 物理=0.0 脚本=26.6 绘制=0.7 | 视图外其余=26.57;世界逻辑拍=0.03;天气画面=0.02;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=288 用时=28.6ms(平时17.7) 调度=0.9 物理=0.6 脚本=26.2 绘制=0.8 | 视图外其余=26.17;世界逻辑拍=0.04;天气闸=0.02;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=289 用时=29.8ms(平时17.7) 调度=1.2 物理=0.0 脚本=27.1 绘制=1.4 | 视图外其余=26.60;世界逻辑拍=0.51;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=290 用时=30.8ms(平时17.7) 调度=1.5 物理=0.0 脚本=28.3 绘制=1.0 | 视图外其余=27.72;世界逻辑拍=0.51;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=291 用时=30.6ms(平时17.7) 调度=1.3 物理=0.0 脚本=27.7 绘制=1.6 | 视图外其余=27.58;世界逻辑拍=0.04;天气画面=0.02;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=292 用时=28.3ms(平时17.8) 调度=0.9 物理=0.6 脚本=26.0 绘制=0.7 | 视图外其余=25.99;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=293 用时=28.4ms(平时17.8) 调度=1.3 物理=0.0 脚本=26.4 绘制=0.7 | 视图外其余=26.30;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=294 用时=30.1ms(平时17.8) 调度=2.0 物理=0.0 脚本=27.2 绘制=0.8 | 视图外其余=27.17;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=295 用时=29.2ms(平时17.9) 调度=1.4 物理=0.0 脚本=26.9 绘制=0.8 | 视图外其余=26.85;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=296 用时=28.9ms(平时17.9) 调度=1.5 物理=0.0 脚本=26.7 绘制=0.8 | 视图外其余=26.62;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=297 用时=29.8ms(平时18.0) 调度=0.6 物理=0.7 脚本=27.6 绘制=0.9 | 视图外其余=27.48;世界逻辑拍=0.08;天气画面=0.02;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=298 用时=27.8ms(平时18.1) 调度=1.6 物理=0.0 脚本=25.4 绘制=0.8 | 视图外其余=25.29;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=299 用时=26.1ms(平时18.1) 调度=2.2 物理=0.0 脚本=23.2 绘制=0.7 | 视图外其余=23.07;世界逻辑拍=0.05;音乐区域=0.04;天气画面=0.03 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=305 用时=27.0ms(平时18.2) 调度=0.1 物理=1.3 脚本=24.8 绘制=0.8 | 视图外其余=24.67;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=316 用时=84.4ms(平时18.3) 调度=1.1 物理=0.0 脚本=82.6 绘制=0.8 | 视图外其余=82.51;世界逻辑拍=0.04;天气闸=0.02;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[明显] f=317 用时=301.1ms(平时18.3) 调度=10.8 物理=0.0 脚本=289.6 绘制=0.8 | 视图外其余=289.49;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+HITCH 前后几帧(第317帧附近) f314=16.97[平:调0.08/物0.87/脚15.25/绘0.76] f315=20.67[平:调0.09/物1.42/脚18.36/绘0.80] f316=84.43[尖峰:调1.09/物0.01/脚82.57/绘0.76] f317=301.14[明显:调10.77/物0.01/脚289.57/绘0.79]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=331 用时=28.9ms(平时18.5) 调度=0.1 物理=0.8 脚本=27.2 绘制=0.8 | 视图外其余=27.12;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=349 用时=27.0ms(平时18.4) 调度=0.1 物理=1.0 脚本=25.0 绘制=1.0 | 视图外其余=24.70;世界逻辑拍=0.21;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=356 用时=51.8ms(平时18.4) 调度=0.1 物理=0.7 脚本=50.1 绘制=0.8 | 视图外其余=50.07;世界逻辑拍=0.05;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=365 用时=55.9ms(平时18.3) 调度=0.1 物理=0.8 脚本=54.3 绘制=0.8 | 视图外其余=54.19;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=366 用时=28.4ms(平时18.3) 调度=13.0 物理=0.0 脚本=14.6 绘制=0.8 | 视图外其余=14.51;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=372 用时=66.8ms(平时18.3) 调度=0.1 物理=49.3 脚本=16.5 绘制=0.8 | 视图外其余=16.47;世界逻辑拍=0.05;天气闸=0.01;池清扫拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=420 用时=37.7ms(平时18.3) 调度=0.1 物理=0.9 脚本=36.0 绘制=0.8 | 视图外其余=35.90;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=429 用时=26.5ms(平时18.3) 调度=0.1 物理=1.1 脚本=24.6 绘制=0.8 | 视图外其余=24.51;世界逻辑拍=0.04;天气画面=0.02;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[明显] f=430 用时=3652.5ms(平时18.3) 调度=0.6 物理=0.6 脚本=3650.5 绘制=0.8 | 视图外其余=3650.45;世界逻辑拍=0.04;天气闸=0.01;池清扫拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第430帧附近) f427=18.13[平:调0.89/物0.01/脚16.48/绘0.76] f428=17.81[平:调0.08/物0.81/脚16.19/绘0.74] f429=26.55[抖动:调0.08/物1.09/脚24.59/绘0.79] f430=3652.55[明显:调0.56/物0.63/脚3650.51/绘0.84]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (457,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (456,504)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,506)
+GROUP_OBJ monster  group=grp_enemy_hero_01 (455,505)
+GROUP_OBJ prop watchtower group=grp_test_npc (128,297)
+GROUP_OBJ prop inn group=grp_test_npc (117,296)
+GROUP_OBJ prop cottage group=grp_test_npc (120,301)
+GROUP_OBJ prop paifang group=grp_test_npc (126,308)
+GROUP_OBJ npc npc_daoren group=grp_test_npc (124,298)
+GROUP_OBJ npc npc_xingjiao group=grp_test_npc (119,296)
+GROUP_OBJ npc npc_huxiaocui group=grp_test_npc (118,302)
+GROUP_OBJ prop cottage group=grp_ai_test3 (136,299)
+GROUP_OBJ prop lantern group=grp_ai_test3 (142,301)
+GROUP_OBJ npc npc_ai_wife group=grp_ai_test3 (138,298)
+GROUP_OBJ npc npc_ai_rogue group=grp_ai_test3 (140,300)
+GROUP_OBJ npc npc_ai_vendor group=grp_ai_test3 (146,305)
+GROUP_OBJ npc npc_medicine_merchant group=grp_ai_test3 (139,305)
+GROUP_OBJ npc npc_herb_master group=grp_ai_test3 (144,298)
+GROUP_OBJ npc npc_scholar group=grp_ai_test3 (138,306)
+HITCH[抖动] f=431 用时=42.2ms(平时18.3) 调度=2.2 物理=0.0 脚本=39.1 绘制=0.9 | 视图外其余=39.02;世界逻辑拍=0.04;天气画面=0.03;天气闸=0.01 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[明显] f=432 用时=374.6ms(平时18.3) 调度=1.2 物理=0.0 脚本=372.6 绘制=0.8 | 视图外其余=372.56;世界逻辑拍=0.04;天气闸=0.01;音频拍=0.00 | 节点+0/-0 
+HITCH 前后几帧(第432帧附近) f429=26.55[抖动:调0.08/物1.09/脚24.59/绘0.79] f430=3652.55[明显:调0.56/物0.63/脚3650.51/绘0.84] f431=42.17[抖动:调2.16/物0.01/脚39.12/绘0.88] f432=374.62[明显:调1.17/物0.01/脚372.62/绘0.82]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=433 用时=93.4ms(平时18.3) 调度=1.9 物理=0.0 脚本=90.6 绘制=0.8 | 视图外其余=90.47;世界逻辑拍=0.06;音乐区域=0.05;天气画面=0.03 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+INTERACT_DATA buildings=2026-11-28T11:29:34 temple_passage=12 temple_blocked=4 temple_art=auto
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=436 用时=56.2ms(平时18.4) 调度=0.1 物理=0.7 脚本=54.7 绘制=0.8 | 视图外其余=54.58;天气闸=0.05;世界逻辑拍=0.04;音频拍=0.00 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[明显] f=438 用时=219.2ms(平时18.4) 调度=0.1 物理=0.7 脚本=217.1 绘制=1.3 | 视图外其余=216.95;世界逻辑拍=0.10;天气闸=0.05;音频拍=0.00 | 节点+817/-528 Control@root/Kernel;TextureRect@root/Kernel/@Control@77;TextureRect@root/Kernel/@Control@77;Control@root/Kernel;TextureRect@root/Kernel/@Control@78;TextureRect@root/Kernel/@Control@78
+HITCH 前后几帧(第438帧附近) f435=23.06[平:调-1.00/物1.19/脚22.16/绘0.84] f436=56.23[尖峰:调0.09/物0.66/脚54.68/绘0.80] f437=14.17[平:调4.79/物0.01/脚3.89/绘5.49] f438=219.25[明显:调0.08/物0.73/脚217.10/绘1.34]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=453 用时=25.9ms(平时18.2) 调度=0.1 物理=0.9 脚本=24.1 绘制=0.8 | 视图外其余=23.98;世界逻辑拍=0.05;天气闸=0.04;天气画面=0.03 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=462 用时=55.4ms(平时18.1) 调度=0.1 物理=0.8 脚本=53.1 绘制=1.3 | 视图外其余=40.12;镜头与流式=6.69;流式收挂=6.15;天气闸=0.05 | 节点+375/-231 Control@SceneCenter/MapClip/MapRoot;TextureRect@MapClip/MapRoot/HeroXray;SubViewport@@Control@5/MainScene/WorldHeroView;Control@MainScene/WorldHeroView/@SubViewport@179;TextureRect@WorldHeroView/@SubViewport@179/@Control@180;TextureRect@WorldHeroView/@SubViewport@179/@Control@180
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=518 用时=65.9ms(平时17.5) 调度=0.1 物理=50.2 脚本=14.7 绘制=1.0 | 视图外其余=14.48;镜头与流式=0.07;天气闸=0.04;走路=0.04 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=521 用时=33.0ms(平时17.4) 调度=0.1 物理=0.9 脚本=14.6 绘制=17.5 | 视图外其余=14.38;天气闸=0.04;走路=0.03;台风画面=0.03 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[抖动] f=523 用时=33.3ms(平时17.4) 调度=0.1 物理=0.9 脚本=14.7 绘制=17.5 | 视图外其余=14.52;天气闸=0.04;走路=0.03;台风画面=0.03 | 节点+0/-0 
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ENCOUNTER_RULE bump-1114 build=1114b
+MONSTER_SCHEDULER active budget=2.0ms path_nodes=400
+NPC_SPEECH active lines=8
+HITCH[明显] f=543 用时=150.3ms(平时16.8) 调度=0.1 物理=1.0 脚本=148.3 绘制=1.0 | 视图外其余=147.59;走路=0.40;镜头与流式=0.05;台风画面=0.05 | 节点+46/-0 Control@MapClip/MapRoot/Objects;TextureRect@MapRoot/Objects/@Control@295;TextureRect@MapRoot/Objects/@Control@295;Control@SceneCenter/MapClip/MapRoot;TextureRect@MapClip/MapRoot/NpcXray;Control@MapClip/MapRoot/Objects
+HITCH 前后几帧(第543帧附近) f540=16.63[平:调0.07/物0.93/脚14.69/绘0.93] f541=16.68[平:调0.08/物0.78/脚14.60/绘1.22] f542=16.65[平:调0.10/物0.74/脚14.33/绘1.48] f543=150.27[明显:调0.08/物0.97/脚148.27/绘0.95]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+PROBE shot target=(632, 357) tokens=[]
+HITCH[明显] f=544 用时=217.3ms(平时16.8) 调度=1.9 物理=0.0 脚本=212.4 绘制=3.0 | 视图外其余=194.98;镜头与流式=7.43;流式收挂=6.04;物件重排=1.96 | 节点+595/-503 Label@TeamSlotBar/Grid/Slot1;Control@root/Kernel;TextureRect@root/Kernel/@Control@292;TextureRect@root/Kernel/@Control@292;Control@root/Kernel;TextureRect@root/Kernel/@Control@291
+HITCH 前后几帧(第544帧附近) f541=16.68[平:调0.08/物0.78/脚14.60/绘1.22] f542=16.65[平:调0.10/物0.74/脚14.33/绘1.48] f543=150.27[明显:调0.08/物0.97/脚148.27/绘0.95] f544=217.34[明显:调1.93/物0.00/脚212.37/绘3.04]
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+ERROR: Too many instances using shader instance variables. Consider increasing rendering/limits/global_shader_variables/buffer_size in the Project Settings. Maximum items supported by this hardware is: 4096.
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2041)
+HITCH[尖峰] f=548 用时=61.4ms(平时16.8) 调度=0.1 物理=1.0 脚本=8.8 绘制=51.6 | 镜头与流式=7.47;流式收挂=5.53;流式序=1.71;物件重排=1.01 | 节点+210/-12 Control@root/Kernel;TextureRect@root/Kernel/@Control@544;TextureRect@root/Kernel/@Control@544;Control@root/Kernel;TextureRect@root/Kernel/@Control@545;TextureRect@root/Kernel/@Control@545
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+PROBE shot saved res://Temp/_b11_shot.png size=1280x720
+ERROR: Error calling deferred method: 'Node(PerfWatch.gd)::_on_deferred_mark': Method not found.
+   at: _call_function (core/object/message_queue.cpp:222)
+HITCH[尖峰] f=648 用时=77.0ms(平时16.7) 调度=73.3 物理=0.8 脚本=1.9 绘制=1.0 | 走路=1.65;镜头与流式=0.07;天气闸=0.06;世界逻辑拍=0.04 | 节点+0/-0 
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+ERROR: Condition "global_shader_uniforms.instance_buffer_pos.has(p_instance)" is true. Returning: -1
+   at: global_shader_parameters_instance_allocate (drivers/gles3/storage/material_storage.cpp:2038)
+PERF 统计 帧=649 平时=16.66ms 窗口最差=3652.55ms 尖峰=19 抖动=40 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-05 16-01-11.csv
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2688)
+ERROR: 13 RID allocations of type 'N5GLES37TextureE' were leaked at exit.
+ERROR: Texture with GL ID of 48: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 49: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 50: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 51: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 52: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 53: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 54: leaked 699050 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 55: leaked 174762 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 56: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 57: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 115: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 122: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: Texture with GL ID of 123: leaked 131072 bytes.
+   at: ~Utilities (drivers/gles3/storage/utilities.cpp:77)
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

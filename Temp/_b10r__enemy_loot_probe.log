@@ -1,0 +1,19 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS  kernel_boot
+  PASS  数据表：敌人表按队伍配置（每行一支队伍）
+  PASS  数据表：每支队伍的队长有非空掉落数组
+  PASS  数据表：野怪与首领队长都在（14 支队伍）
+  PASS  玩家胜利：一只敌人抽一次（1）
+  PASS  掉落来自该敌人自己的列表（聚灵珠灵胚）
+  PASS  两只敌人抽两次（2）
+  PASS  第一抽来自首领列表
+  PASS  第二抽来自野怪列表
+  PASS  战斗桥：按队伍成员汇编两份掉落列表（2）
+  PASS  战斗桥：列表条目是对象
+RESULT: 11 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)

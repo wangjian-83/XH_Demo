@@ -1,0 +1,143 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://Assets/Scripts/UI/views/ShopView.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopAdCard.tscn" id="2_ad"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods1.tscn" id="3_goods1"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods2.tscn" id="4_goods2"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods3.tscn" id="5_goods3"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods4.tscn" id="6_goods4"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods5.tscn" id="7_goods5"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods6.tscn" id="8_goods6"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods7.tscn" id="9_goods7"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods8.tscn" id="10_goods8"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods9.tscn" id="11_goods9"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods10.tscn" id="12_goods10"]
+[ext_resource type="PackedScene" path="res://Assets/Resources/UI/Shop/ShopGoods11.tscn" id="13_goods11"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 8
+
+[node name="ShopView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(720, 496)
+layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+text = "商城"
+
+[node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseButton" type="Button" parent="Center/Panel/Margin/VBox/TitleRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "×"
+
+[node name="Line" type="ColorRect" parent="Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.91, 0.78, 0.48, 0.3)
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(680, 406)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="Center/Panel/Margin/VBox/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 14
+columns = 4
+
+[node name="ShopAdCard" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("2_ad")]
+layout_mode = 2
+
+[node name="ShopGoods1" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("3_goods1")]
+layout_mode = 2
+
+[node name="ShopGoods2" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("4_goods2")]
+layout_mode = 2
+
+[node name="ShopGoods3" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("5_goods3")]
+layout_mode = 2
+
+[node name="ShopGoods4" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("6_goods4")]
+layout_mode = 2
+
+[node name="ShopGoods5" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("7_goods5")]
+layout_mode = 2
+
+[node name="ShopGoods6" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("8_goods6")]
+layout_mode = 2
+
+[node name="ShopGoods7" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("9_goods7")]
+layout_mode = 2
+
+[node name="ShopGoods8" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("10_goods8")]
+layout_mode = 2
+
+[node name="ShopGoods9" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("11_goods9")]
+layout_mode = 2
+
+[node name="ShopGoods10" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("12_goods10")]
+layout_mode = 2
+
+[node name="ShopGoods11" parent="Center/Panel/Margin/VBox/Scroll/Grid" instance=ExtResource("13_goods11")]
+layout_mode = 2

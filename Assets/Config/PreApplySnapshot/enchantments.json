@@ -1,0 +1,351 @@
+[
+  {
+    "id": 1,
+    "name": "主手武器·触发效果",
+    "icon": "fire",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_attack_true_damage",
+      "value": 12
+    },
+    "tag": "enchant_flame",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slot": "weapon"
+  },
+  {
+    "id": 2,
+    "name": "副手武器·触发效果",
+    "icon": "crystal-ball",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.25,
+      "duration": 2
+    },
+    "tag": "enchant_frost",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slot": "weapon_off"
+  },
+  {
+    "id": 3,
+    "name": "头盔·触发效果",
+    "icon": "heart-key",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_damage_lifesteal",
+      "value": 0.08
+    },
+    "tag": "enchant_vampire",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slot": "helmet"
+  },
+  {
+    "id": 4,
+    "name": "左肩甲·触发效果",
+    "icon": "lightning-arc",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_third_attack_true_damage",
+      "value": 25
+    },
+    "tag": "enchant_thunder",
+    "mods": {
+
+    },
+    "type": "effect",
+    "slot": "shoulder_l"
+  },
+  {
+    "id": 5,
+    "name": "左手套·属性附魔",
+    "icon": "feather",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+
+    },
+    "tag": "enchant_test_agility",
+    "type": "attribute",
+    "mods": {
+      "atk": 3
+    },
+    "slot": "glove_l"
+  },
+  {
+    "id": 6,
+    "name": "胸甲·触发效果",
+    "icon": "heart-key",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_damage_lifesteal",
+      "value": 0.1
+    },
+    "tag": "enchant_test_lifesteal",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slot": "armor"
+  },
+  {
+    "id": 7,
+    "name": "靴子·触发效果",
+    "icon": "crystal-ball",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.3,
+      "duration": 2
+    },
+    "tag": "enchant_test_frost",
+    "type": "effect",
+    "mods": {
+
+    },
+    "slot": "boots"
+  },
+  {
+    "id": 8,
+    "name": "腰带·属性附魔",
+    "icon": "lightning-arc",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "trigger": {
+
+    },
+    "tag": "enchant_test_thunder",
+    "type": "attribute",
+    "mods": {
+      "speed": 3
+    },
+    "slot": "belt"
+  },
+  {
+    "id": 9,
+    "name": "主手武器·属性附魔",
+    "type": "attribute",
+    "icon": "fire",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "atk": 4
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_flame_attribute",
+    "slot": "weapon"
+  },
+  {
+    "id": 10,
+    "name": "副手武器·属性附魔",
+    "type": "attribute",
+    "icon": "crystal-ball",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "crit": 0.02
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_frost_attribute",
+    "slot": "weapon_off"
+  },
+  {
+    "id": 11,
+    "name": "头盔·属性附魔",
+    "type": "attribute",
+    "icon": "heart-key",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "max_hp": 20
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_vampire_attribute",
+    "slot": "helmet"
+  },
+  {
+    "id": 12,
+    "name": "左肩甲·属性附魔",
+    "type": "attribute",
+    "icon": "lightning-arc",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "atk": 3
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_thunder_attribute",
+    "slot": "shoulder_l"
+  },
+  {
+    "id": 13,
+    "name": "右肩甲·属性附魔",
+    "type": "attribute",
+    "slot": "shoulder_r",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "def": 3
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_shoulder_r_attribute"
+  },
+  {
+    "id": 14,
+    "name": "右肩甲·触发效果",
+    "type": "effect",
+    "slot": "shoulder_r",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "mods": {
+
+    },
+    "trigger": {
+      "type": "on_attack_true_damage",
+      "value": 10
+    },
+    "tag": "enchant_shoulder_r_effect"
+  },
+  {
+    "id": 15,
+    "name": "胸甲·属性附魔",
+    "type": "attribute",
+    "slot": "armor",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "max_hp": 30
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_armor_attribute"
+  },
+  {
+    "id": 16,
+    "name": "左手套·触发效果",
+    "type": "effect",
+    "slot": "glove_l",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "mods": {
+
+    },
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.2,
+      "duration": 2
+    },
+    "tag": "enchant_glove_l_effect"
+  },
+  {
+    "id": 17,
+    "name": "右手套·属性附魔",
+    "type": "attribute",
+    "slot": "glove_r",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "atk": 2
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_glove_r_attribute"
+  },
+  {
+    "id": 18,
+    "name": "右手套·触发效果",
+    "type": "effect",
+    "slot": "glove_r",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "mods": {
+
+    },
+    "trigger": {
+      "type": "on_third_attack_true_damage",
+      "value": 20
+    },
+    "tag": "enchant_glove_r_effect"
+  },
+  {
+    "id": 19,
+    "name": "腰带·触发效果",
+    "type": "effect",
+    "slot": "belt",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "mods": {
+
+    },
+    "trigger": {
+      "type": "on_attack_true_damage",
+      "value": 10
+    },
+    "tag": "enchant_belt_effect"
+  },
+  {
+    "id": 20,
+    "name": "裤子·属性附魔",
+    "type": "attribute",
+    "slot": "legs",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "max_hp": 20
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_legs_attribute"
+  },
+  {
+    "id": 21,
+    "name": "裤子·触发效果",
+    "type": "effect",
+    "slot": "legs",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "mods": {
+
+    },
+    "trigger": {
+      "type": "on_attack_status",
+      "status": "slow",
+      "chance": 0.2,
+      "duration": 2
+    },
+    "tag": "enchant_legs_effect"
+  },
+  {
+    "id": 22,
+    "name": "靴子·属性附魔",
+    "type": "attribute",
+    "slot": "boots",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "mods": {
+      "speed": 3
+    },
+    "trigger": {
+
+    },
+    "tag": "enchant_boots_attribute"
+  }
+]

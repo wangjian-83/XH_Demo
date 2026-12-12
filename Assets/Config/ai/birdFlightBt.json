@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "birdFlightBt",
+  "name": "飞鸟",
+  "desc": "两条跨状态规则（惊飞 / 避雨）+ 六条状态线（惊飞 / 避雨飞离 / 降落 / 栖息 / 起飞 / 盘旋），兜底巡航。阈值与时长判断都在各自状态内部。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "飞鸟总控：两条跨状态规则（有敌人惊飞 / 下雨避雨）先判，再按当前状态走六条状态线之一；兜底按巡航处理。"
+      },
+      "children": [
+        {
+          "id": "trAnyFlee",
+          "type": "sequence",
+          "props": {
+            "note": "全局过渡：敌人靠近 14 格内 → 惊飞（任何阶段都优先）。"
+          },
+          "children": [
+            {
+              "id": "trAfGuard",
+              "type": "enemyNear",
+              "props": {
+                "value": 14,
+                "note": "敌人 ≤ 14 格"
+              }
+            },
+            {
+              "id": "trAfAct",
+              "type": "action",
+              "props": {
+                "action": "flee",
+                "from": "threat",
+                "duration": [
+                  3,
+                  6
+                ],
+                "speed": [
+                  420,
+                  600
+                ],
+                "stateName": "flee",
+                "note": "切到惊飞"
+              }
+            }
+          ]
+        },
+        {
+          "id": "trAnyRain",
+          "type": "sequence",
+          "props": {
+            "note": "全局过渡：身在下雨区域 → 避雨飞离（任何阶段都优先）。"
+          },
+          "children": [
+            {
+              "id": "trArGuard",
+              "type": "inRain",
+              "props": {
+                "note": "身在下雨区域"
+              }
+            },
+            {
+              "id": "trArAct",
+              "type": "action",
+              "props": {
+                "action": "flee",
+                "from": "rain",
+                "duration": [
+                  4,
+                  8
+                ],
+                "speed": [
+                  420,
+                  600
+                ],
+                "stateName": "rainEscape",
+                "note": "切到避雨飞离"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lineFlee",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：惊飞 —— 威胁解除 3 秒后回到巡航"
+          },
+          "children": [
+            {
+              "id": "lineFleeFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "flee",
+                "note": "当前状态 = 惊飞"
+              }
+            },
+            {
+              "id": "lineFleeBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trFleeCruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：惊飞中威胁解除（主角>12 且敌人>16）并飞满 3 秒 → 回巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "trFcClear",
+                      "type": "condition",
+                      "props": {
+                        "not": {
+                          "any": [
+                            {
+                              "check": "actorNear",
+                              "value": 12
+                            },
+                            {
+                              "check": "enemyNear",
+                              "value": 16
+                            }
+                          ]
+                        },
+                        "note": "主角和敌人都已经离远"
+                      }
+                    },
+                    {
+                      "id": "trFcTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 3,
+                        "note": "惊飞已满 3 秒"
+                      }
+                    },
+                    {
+                      "id": "trFcAct",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "randomLeg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "stateName": "cruise",
+                        "note": "切到巡飞"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyFlee",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：惊飞中（无过渡命中）继续逃。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyFleeAct",
+                      "type": "action",
+                      "props": {
+                        "action": "flee",
+                        "from": "threat",
+                        "duration": [
+                          3,
+                          6
+                        ],
+                        "speed": [
+                          420,
+                          600
+                        ],
+                        "stateName": "flee",
+                        "note": "背向威胁高速飞离"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineRain",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：避雨飞离 —— 雨停就近降落 / 雨停飞满 6 秒回巡航"
+          },
+          "children": [
+            {
+              "id": "lineRainFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "rainEscape",
+                "note": "当前状态 = 避雨飞离"
+              }
+            },
+            {
+              "id": "lineRainBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trRainLand",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：避雨中出雨（rainFar）且 12 格内有落点 → 降落。"
+                  },
+                  "children": [
+                    {
+                      "id": "trRlRainFar",
+                      "type": "rainFar",
+                      "props": {
+                        "note": "已经不在雨区"
+                      }
+                    },
+                    {
+                      "id": "trRlPerch",
+                      "type": "perchNear",
+                      "props": {
+                        "value": 12,
+                        "note": "12 格内有落点"
+                      }
+                    },
+                    {
+                      "id": "trRlAct",
+                      "type": "action",
+                      "props": {
+                        "action": "land",
+                        "kinds": [
+                          "tree",
+                          "rock",
+                          "mountain",
+                          "ground"
+                        ],
+                        "maxDist": 12,
+                        "stateName": "land",
+                        "note": "切到降落"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trRainCruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：避雨中出雨且已飞满 6 秒 → 回巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "trRcRainFar",
+                      "type": "rainFar",
+                      "props": {
+                        "note": "已经不在雨区"
+                      }
+                    },
+                    {
+                      "id": "trRcTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 6,
+                        "note": "避雨已满 6 秒"
+                      }
+                    },
+                    {
+                      "id": "trRcAct",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "randomLeg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "stateName": "cruise",
+                        "note": "切到巡飞"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyRain",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：避雨中（无过渡命中）继续朝雨外飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyRainAct",
+                      "type": "action",
+                      "props": {
+                        "action": "flee",
+                        "from": "rain",
+                        "duration": [
+                          4,
+                          8
+                        ],
+                        "speed": [
+                          420,
+                          600
+                        ],
+                        "stateName": "rainEscape",
+                        "note": "朝雨区外飞"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineLand",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：降落 —— 落地后转栖息"
+          },
+          "children": [
+            {
+              "id": "lineLandFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "land",
+                "note": "当前状态 = 降落"
+              }
+            },
+            {
+              "id": "lineLandBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trLandPerch",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：降落中落到位（perched）→ 栖息。"
+                  },
+                  "children": [
+                    {
+                      "id": "trLpPerched",
+                      "type": "perched",
+                      "props": {
+                        "note": "已停到落点"
+                      }
+                    },
+                    {
+                      "id": "trLpAct",
+                      "type": "action",
+                      "props": {
+                        "action": "perch",
+                        "duration": [
+                          4,
+                          12
+                        ],
+                        "stateName": "perch",
+                        "note": "切到栖息"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyLand",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：降落中（无过渡命中）继续下降。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyLandAct",
+                      "type": "action",
+                      "props": {
+                        "action": "land",
+                        "kinds": [
+                          "tree",
+                          "rock",
+                          "mountain",
+                          "ground"
+                        ],
+                        "maxDist": 12,
+                        "stateName": "land",
+                        "note": "朝最近的可落点下降"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "linePerch",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：栖息 —— 被惊动或站满 14 秒起飞"
+          },
+          "children": [
+            {
+              "id": "linePerchFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "perch",
+                "note": "当前状态 = 栖息"
+              }
+            },
+            {
+              "id": "linePerchBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trPerchTakeoff",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：栖息中已经离枝（airborne）或歇满 14 秒 → 起飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "trPtWhen",
+                      "type": "condition",
+                      "props": {
+                        "any": [
+                          {
+                            "check": "airborne"
+                          },
+                          {
+                            "check": "gt",
+                            "left": "stateTime",
+                            "value": 14
+                          }
+                        ],
+                        "note": "已经离枝，或歇满 14 秒"
+                      }
+                    },
+                    {
+                      "id": "trPtAct",
+                      "type": "action",
+                      "props": {
+                        "action": "takeoff",
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "stateName": "takeoff",
+                        "note": "切到起飞"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyPerch",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：栖息中（无过渡命中）继续歇。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyPerchAct",
+                      "type": "action",
+                      "props": {
+                        "action": "perch",
+                        "duration": [
+                          4,
+                          12
+                        ],
+                        "stateName": "perch",
+                        "note": "停在落点上歇一阵"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineTakeoff",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：起飞 —— 2 秒后回巡航"
+          },
+          "children": [
+            {
+              "id": "lineTakeoffFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "takeoff",
+                "note": "当前状态 = 起飞"
+              }
+            },
+            {
+              "id": "lineTakeoffBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trTakeoffCruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：起飞满 2 秒 → 回巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "trTcTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 2,
+                        "note": "起飞已满 2 秒"
+                      }
+                    },
+                    {
+                      "id": "trTcAct",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "randomLeg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "stateName": "cruise",
+                        "note": "切到巡飞"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyTakeoff",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：起飞中（无过渡命中）继续爬升。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyTakeoffAct",
+                      "type": "action",
+                      "props": {
+                        "action": "takeoff",
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "stateName": "takeoff",
+                        "note": "从落点爬升回巡航高度"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineCircle",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：盘旋 —— 圈满 5 秒就近降落 / 圈满 12 秒回巡航"
+          },
+          "children": [
+            {
+              "id": "lineCircleFrom",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "self.state",
+                "value": "circle",
+                "note": "当前状态 = 盘旋"
+              }
+            },
+            {
+              "id": "lineCircleBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trCircleLand",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：盘旋满 5 秒且 12 格内有落点 → 降落。"
+                  },
+                  "children": [
+                    {
+                      "id": "trClTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 5,
+                        "note": "盘旋已满 5 秒"
+                      }
+                    },
+                    {
+                      "id": "trClPerch",
+                      "type": "perchNear",
+                      "props": {
+                        "value": 12,
+                        "note": "12 格内有落点"
+                      }
+                    },
+                    {
+                      "id": "trClAct",
+                      "type": "action",
+                      "props": {
+                        "action": "land",
+                        "kinds": [
+                          "tree",
+                          "rock",
+                          "mountain",
+                          "ground"
+                        ],
+                        "maxDist": 12,
+                        "stateName": "land",
+                        "note": "切到降落"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trCircleCruise",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：盘旋满 12 秒 → 回巡飞。"
+                  },
+                  "children": [
+                    {
+                      "id": "trCcTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 12,
+                        "note": "盘旋已满 12 秒"
+                      }
+                    },
+                    {
+                      "id": "trCcAct",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "randomLeg",
+                        "shape": "any",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          150,
+                          230
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "duration": [
+                          8,
+                          14
+                        ],
+                        "stateName": "cruise",
+                        "note": "切到巡飞"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyCircle",
+                  "type": "sequence",
+                  "props": {
+                    "note": "阶段体：盘旋中（无过渡命中）继续绕圈。"
+                  },
+                  "children": [
+                    {
+                      "id": "bodyCircleAct",
+                      "type": "action",
+                      "props": {
+                        "action": "path",
+                        "to": "randomLeg",
+                        "shape": "circle",
+                        "length": [
+                          900,
+                          1800
+                        ],
+                        "speed": [
+                          90,
+                          130
+                        ],
+                        "alt": [
+                          120,
+                          190
+                        ],
+                        "stateName": "circle",
+                        "note": "在当前区域绕圈"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bodyCruise",
+          "type": "action",
+          "props": {
+            "action": "path",
+            "to": "randomLeg",
+            "shape": "any",
+            "length": [
+              900,
+              1800
+            ],
+            "speed": [
+              150,
+              230
+            ],
+            "alt": [
+              120,
+              190
+            ],
+            "duration": [
+              8,
+              14
+            ],
+            "stateName": "cruise",
+            "note": "阶段体：巡飞（兜底，含刚进图还没跑过）——算一条随机航段飞过去。"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}
