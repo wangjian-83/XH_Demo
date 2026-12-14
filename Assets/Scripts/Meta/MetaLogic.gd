@@ -69,6 +69,21 @@ static func ApplyHeartNode(stats: Dictionary, node: Dictionary, skillMods: Array
 			stats["thorns"] = float(stats.get("thorns", 0.0)) + _value
 
 
+# 心法节点面板效果：mods 按层线性叠加进 stats（xxxPct 乘算，其余加算）。
+static func ApplyHeartTreeMods(stats: Dictionary, node: Dictionary, layers: int) -> void:
+	var _mods: Variant = node.get("mods", {})
+	if not (_mods is Dictionary) or layers <= 0:
+		return
+	for _key in (_mods as Dictionary).keys():
+		var _keyString := str(_key)
+		var _value := float((_mods as Dictionary)[_key]) * float(layers)
+		if _keyString.ends_with("Pct"):
+			var _baseKey := _keyString.trim_suffix("Pct")
+			stats[_baseKey] = float(stats.get(_baseKey, 0.0)) * (1.0 + _value)
+		else:
+			stats[_keyString] = float(stats.get(_keyString, 0.0)) + _value
+
+
 # 队伍清理：只留已拥有的英雄，去重后截到上限。
 static func CleanTeam(heroes: Dictionary, team: Array, maxTeam: int) -> Array:
 	var _clean: Array = []

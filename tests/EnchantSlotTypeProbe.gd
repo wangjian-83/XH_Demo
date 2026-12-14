@@ -18,7 +18,7 @@ func Run() -> void:
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	var _data = Kernel.GetService("data")
 	var _meta = Kernel.GetService("meta")
-	var _table: Dictionary = SCHEMA.GetTable("enchantments")
+	var _table: Dictionary = SCHEMA.GetTable("affixes")
 	var _keys: Array = []
 	for _group in _table.get("groups", []):
 		for _field in (_group as Dictionary).get("fields", []):
@@ -29,13 +29,15 @@ func Run() -> void:
 
 	var _legacySlots := false
 	var _badRows := 0
-	for _raw in _data.Table("enchantments"):
+	for _raw in _data.Table("affixes"):
 		if not (_raw is Dictionary):
 			continue
 		var _row: Dictionary = _raw
 		if _row.has("slots"):
 			_legacySlots = true
 		var _slot := str(_row.get("slot", ""))
+		if _slot.is_empty():
+			continue
 		var _skills: Variant = _row.get("skills", [])
 		var _mods: Variant = _row.get("mods", {})
 		if not SLOTS.EQUIP_SLOTS.has(_slot) or not (_skills is Array) or not (_mods is Dictionary):
@@ -61,7 +63,7 @@ func Run() -> void:
 			if _data.EnchantRecipe(_recipeTag).is_empty():
 				continue
 			var _recipe: Dictionary = _data.EnchantRecipe(_recipeTag)
-			var _enchant: Dictionary = _data.Enchantment(str(_recipe.get("output", "")))
+			var _enchant: Dictionary = _data.Affix(str(_recipe.get("output", "")))
 			var _slot := str(_enchant.get("slot", ""))
 			if not _slot.is_empty() and not _npcSlots.has(_slot):
 				_npcSlots.append(_slot)
@@ -72,7 +74,7 @@ func Run() -> void:
 	var _gloveUid := FindUid(_data, "皮手套·左")
 	var _gloveWorn: Dictionary = _meta.EquipFromStack("剑客", _gloveUid)
 	var _gloveInstance := str(_gloveWorn.get("uid", ""))
-	var _agility: Dictionary = _data.Enchantment("左手套·属性附魔")
+	var _agility: Dictionary = _data.Affix("左手套·属性附魔")
 	var _agilitySkills: Array = _agility.get("skills", [])
 	Check(str(_agility.get("slot", "")) == "gloveL"
 		and not (_agility.get("mods", {}) as Dictionary).is_empty() and _agilitySkills.is_empty(),
@@ -86,7 +88,7 @@ func Run() -> void:
 	var _armorInstance := str(_armorWorn.get("uid", ""))
 	var _wrong: Dictionary = _meta.ApplyEnchant(_armorInstance, "左手套·属性附魔")
 	Check(str(_wrong.get("error", "")) == "slotMismatch", "左手套附魔不能附到胸甲")
-	var _triggerEnchant: Dictionary = _data.Enchantment("胸甲·触发效果")
+	var _triggerEnchant: Dictionary = _data.Affix("胸甲·触发效果")
 	var _triggerSkills: Array = _triggerEnchant.get("skills", [])
 	Check(str(_triggerEnchant.get("slot", "")) == "armor" and not _triggerSkills.is_empty(),
 		"触发测试附魔绑定胸甲触发效果")

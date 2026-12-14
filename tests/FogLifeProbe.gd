@@ -52,10 +52,12 @@ func Run() -> void:
 			float(_fog["durationHours"]))
 		var _spawned: Dictionary = (_events.call("ActiveWeather") as Array)[0]
 		var _liveSeconds := (float(_spawned["until"]) - float(_events.get("nowHour"))) * _hourSeconds
-		var _heroSpeed := 600.0
+		var _heroSpeed := ConstDefine.SPEED_ANCHOR_PX
 		var _doc := MAP_DOC.new()
 		if _doc.Open(MAP_INDEX):
-			_heroSpeed = float(_doc.Tuning().get(ConstDefine.FIELD_HERO_SPEED, 600.0))
+			# tuning.heroSpeed 是倍率：基准跑速 = 锚点 × 倍率。
+			_heroSpeed = ConstDefine.SPEED_ANCHOR_PX \
+				* float(_doc.Tuning().get(ConstDefine.FIELD_HERO_SPEED, 1.0))
 		var _worldSpeed := _heroSpeed / CAMERA_ZOOM
 		print("MEASURE 一片雾从生到灭 = %.1f 现实秒（%.2f 现实分钟）" % [_liveSeconds, _liveSeconds / 60.0])
 		print("MEASURE 走穿这片雾：直径 %.0f 世界像素 ÷ 移速 %.0f 世界像素每秒（面板 %s 屏像素/秒 ÷ 缩放 %.2f）= %.1f 秒；从雾心走到边上 %.1f 秒"

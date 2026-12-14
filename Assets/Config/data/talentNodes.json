@@ -1,0 +1,1227 @@
+[
+  {
+    "id": 1,
+    "name": "迅捷之魂",
+    "desc": "速度 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "灵巧之势",
+    "desc": "技能伤害 +5%、闪避 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.05
+      },
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "破军之技",
+    "desc": "反伤 +9%、技能伤害 +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.09
+      },
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "炽烈之技",
+    "desc": "闪避 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "幽影之技",
+    "desc": "法力 +7",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "雷霆之势",
+    "desc": "攻击 +5",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "沉稳之心",
+    "desc": "速度 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "破军之势",
+    "desc": "暴击 +4%、攻击 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.04
+      },
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "沉重之意",
+    "desc": "暴伤 +0.18",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.18
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "迅捷之法",
+    "desc": "习得 流星火雨 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "流星火雨",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "沉重之息",
+    "desc": "习得 烈焰斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "烈焰斩",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "雷霆之意",
+    "desc": "习得 流星火雨 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "流星火雨",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "守护之势",
+    "desc": "反伤 +7%、生命 +32",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.07
+      },
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 32
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "狂暴之法",
+    "desc": "防御 +1、生命% +7%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 1
+      },
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.07
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "灵巧之技",
+    "desc": "技能伤害 +8%、速度 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.08
+      },
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "洞察之息",
+    "desc": "防御 +2、速度% +5%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 2
+      },
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.05
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "玄冰之法",
+    "desc": "生命 +23",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 23
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "狂暴之技",
+    "desc": "防御 +1",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "守护之躯",
+    "desc": "闪避 +6%、技能伤害 +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.06
+      },
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "铁壁之意",
+    "desc": "习得 十字斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "坚韧之躯",
+    "desc": "习得 普通攻击 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "普通攻击",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "疾风之技",
+    "desc": "攻击 +2、生命 +16",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 2
+      },
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 16
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "寒霜之魂",
+    "desc": "速度 +1",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "狂暴之心",
+    "desc": "生命% +5%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.05
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "锋锐之法",
+    "desc": "攻击 +5",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "逐风之心",
+    "desc": "速度 +3",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "幽影之势",
+    "desc": "速度% +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "洞察之法",
+    "desc": "习得 撕咬 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "撕咬",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "狂暴之意",
+    "desc": "习得 旋风斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "旋风斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "玄冰之息",
+    "desc": "技能伤害 +20%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "灵巧之躯",
+    "desc": "攻击 +4、反伤 +9%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 4
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.09
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "铁壁之魂",
+    "desc": "暴击 +3%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.03
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "迅捷之技",
+    "desc": "法力 +8、防御 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 8
+      },
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "疾风之法",
+    "desc": "攻击% +11%、反伤 +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.11
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "炽烈之势",
+    "desc": "生命% +6%、法力 +13",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.06
+      },
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 13
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "逐风之魂",
+    "desc": "反伤 +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "守护之魂",
+    "desc": "攻击% +10%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "沉重之心",
+    "desc": "暴伤 +0.28、法力 +5",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.28
+      },
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "狂暴之息",
+    "desc": "法力 +17",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 17
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "破军之心",
+    "desc": "防御 +2、反伤 +20%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 2
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "幽影之魂",
+    "desc": "习得 崩山击 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "幽影之息",
+    "desc": "反伤 +19%、技能伤害 +13%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.19
+      },
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.13
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "灵巧之心",
+    "desc": "速度 +2、反伤 +9%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.09
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "坚韧之法",
+    "desc": "法力 +20",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "疾风之躯",
+    "desc": "闪避 +4%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.04
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "锋锐之意",
+    "desc": "速度 +4",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "逐风之法",
+    "desc": "生命% +5%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.05
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "锋锐之势",
+    "desc": "速度 +4",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "破军之息",
+    "desc": "闪避 +7%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.07
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "疾风之势",
+    "desc": "习得 暗影弹 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "疾风之意",
+    "desc": "反伤 +19%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.19
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "洞察之势",
+    "desc": "技能伤害 +6%、暴击 +4%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.06
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.04
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "烈阳之意",
+    "desc": "反伤 +6%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.06
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "锋锐之魂",
+    "desc": "攻击 +10、防御 +6",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 10
+      },
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "炽烈之躯",
+    "desc": "防御% +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "炽烈之息",
+    "desc": "防御% +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "雷霆之法",
+    "desc": "生命 +44",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 44
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "疾风之魂",
+    "desc": "速度% +13%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.13
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "破军之法",
+    "desc": "习得 蚀魂咒 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "蚀魂咒",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "破军之躯",
+    "desc": "习得 寒冰箭 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "炽烈之意",
+    "desc": "速度 +3",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "寒霜之技",
+    "desc": "暴伤 +0.17",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.17
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "寒霜之意",
+    "desc": "防御 +1、法力 +11",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 1
+      },
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 11
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "沉稳之躯",
+    "desc": "反伤 +10%、速度 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.1
+      },
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "name": "守护之法",
+    "desc": "速度 +1",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "name": "惊雷之势",
+    "desc": "闪避 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "name": "逐风之势",
+    "desc": "生命 +56、速度 +4",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 56
+      },
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "name": "灵巧之意",
+    "desc": "攻击% +8%、生命% +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.08
+      },
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "name": "幽影之意",
+    "desc": "暴击 +2%、反伤 +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.02
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "name": "玄冰之势",
+    "desc": "习得 崩山击 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "name": "逐风之技",
+    "desc": "防御% +20%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.2
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "name": "沉稳之息",
+    "desc": "闪避 +4%、攻击% +13%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.04
+      },
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.13
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "name": "烈阳之躯",
+    "desc": "技能伤害 +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "name": "迅捷之势",
+    "desc": "攻击 +3",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "name": "沉重之技",
+    "desc": "攻击% +6%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.06
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "name": "灵巧之魂",
+    "desc": "速度% +10%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "name": "烈阳之势",
+    "desc": "法力 +19",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 19
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "name": "惊雷之躯",
+    "desc": "反伤 +10%、防御 +5",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.1
+      },
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "name": "幽影之心",
+    "desc": "习得 横扫千军 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "横扫千军",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "惊雷之技",
+    "desc": "生命% +15%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.15
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "玄冰之技",
+    "desc": "习得 冰霜新星 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "铁壁之息",
+    "desc": "攻击 +8、防御% +10%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 8
+      },
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.1
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "雷霆之技",
+    "desc": "攻击 +5",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "name": "玄冰之躯",
+    "desc": "攻击% +4%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.04
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "name": "坚韧之息",
+    "desc": "速度 +4、暴击 +1%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.01
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "name": "沉重之法",
+    "desc": "闪避 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "name": "寒霜之势",
+    "desc": "生命% +9%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.09
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "name": "沉稳之技",
+    "desc": "攻击% +16%、暴击 +3%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.16
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.03
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "name": "坚韧之魂",
+    "desc": "习得 寒冰箭 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "惊雷之心",
+    "desc": "习得 暗影弹 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 3
+      }
+    ]
+  }
+]

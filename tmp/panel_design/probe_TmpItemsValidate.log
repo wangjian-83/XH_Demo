@@ -1,0 +1,42 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+ERROR combatRules/  : 表未加载
+ERROR skills/2.0 effects : 状态引用不存在：灼烧
+ERROR skills/3.0 effects : 状态引用不存在：冰冻
+ERROR skills/5.0 effects : 状态引用不存在：麻痹
+ERROR skills/8.0 effects : 状态引用不存在：石化
+ERROR skills/9.0 effects : 状态引用不存在：中毒
+ERROR skills/13.0 effects : 状态引用不存在：冰冻
+ERROR skills/13.0 effects : 状态引用不存在：冻结
+ERROR skills/14.0 effects : 状态引用不存在：灼烧
+ERROR skills/15.0 effects : 状态引用不存在：麻痹
+ERROR skills/16.0 effects : 状态引用不存在：沉默
+ERROR statuses/  : 表未加载
+ERROR enemies/  : 表未加载
+ERROR elites/  : 表未加载
+ERROR quests/  : 表未加载
+ERROR equipBases/  : 表未加载
+ERROR enchantRecipes/  : 表未加载
+ERROR craftDoors/  : 表未加载
+ERROR craftRecipes/  : 表未加载
+ERROR alchemyRecipes/  : 表未加载
+ERROR forgeRecipes/  : 表未加载
+ERROR tailorRecipes/  : 表未加载
+ERROR talismanRecipes/  : 表未加载
+ERROR synthRecipes/  : 表未加载
+ERROR loot/  : 表未加载
+ERROR dig/  : 表未加载
+ERROR digLevels/  : 表未加载
+ERROR maps/  : 表未加载
+ERROR buildings/  : 表未加载
+ERROR resources/  : 表未加载
+ERROR herbNodes/  : 表未加载
+ERROR woodNodes/  : 表未加载
+ERROR sceneObjects/  : 表未加载
+ERROR chests/  : 表未加载
+ERROR npcs/  : 表未加载
+ERROR npcShops/  : 表未加载
+ERROR npcTeach/  : 表未加载
+VALIDATE errors=37 total=37

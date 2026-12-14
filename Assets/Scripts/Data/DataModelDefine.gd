@@ -66,8 +66,8 @@ const BATTLE_ITEM_TYPE_NAMES := {
 
 # 必需内容表清单 .
 const REQUIRED_TABLES := [
-	"items", "heroes", "skills", "statuses", "enemies", "artifacts", "talents",
-	"heartMethods", "affixes", "enchantments", "enchantRecipes", "maps", "loot",
+	"items", "heroes", "skills", "statuses", "enemies", "artifacts", "talents", "talentTrees", "talentNodes",
+	"heartMethods", "affixes", "enchantRecipes", "maps", "loot",
 	"graphMaps", "nodeTypes", "scenes",
 	"craftDoors", "craftRecipes",
 	"alchemyRecipes", "forgeRecipes", "tailorRecipes", "talismanRecipes", "synthRecipes",

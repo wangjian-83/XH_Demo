@@ -31,6 +31,8 @@ func Activate() -> bool:
 	Ui.RegisterView(&"npcShop", "res://Assets/Resources/UI/Npc/NpcShopView.tscn")
 	Ui.RegisterView(&"learnList", "res://Assets/Resources/UI/Npc/LearnListView.tscn")
 	Ui.RegisterView(&"battleItems", "res://Assets/Resources/UI/Battle/BattleItemPanel.tscn")
+	Ui.RegisterView(&"talent", "res://Assets/Resources/UI/Meta/TalentView.tscn")
+	Ui.RegisterView(&"heartMethod", "res://Assets/Resources/UI/Meta/HeartMethodView.tscn")
 	Events().Subscribe(Topics.CHARACTER_OPEN_REQUESTED, OnCharacterRequested, 0, false, self)
 	Events().Subscribe(Topics.SETTINGS_OPEN_REQUESTED, OnSettingsRequested, 0, false, self)
 	# 事件触发打开功能面板 .
@@ -81,6 +83,8 @@ func OnPanelOpenRequested(payload: Variant) -> void:
 			OpenPanelOnce(&"learnList", _viewArgs)
 		"craft":
 			OpenCraftFeature(_viewArgs)
+		"talent", "heartMethod":
+			OpenPanelOnce(_panel, _viewArgs)
 		_:
 			Ui.Toast("未知功能面板：" + _panel)
 

@@ -95,6 +95,18 @@ func OwnedTalentIds() -> Array:
 	return []
 
 
+func HeroTalentPicks(_heroId: String) -> Dictionary:
+	return {}
+
+
+func SetHeroTalentPick(_heroId: String, _tierLevel: int, _nodeId: String) -> void:
+	pass
+
+
+func ClearHeroTalentPick(_heroId: String, _tierLevel: int) -> void:
+	pass
+
+
 # 承诺面：当前法器 ID（"" = 没挂）
 func ActiveArtifactId() -> String:
 	return ""
@@ -128,6 +140,31 @@ func HeartOwner(_uid: String) -> String:
 # 承诺面：心法实例（空字典 = 没有这件）
 func HeartInstance(_uid: String) -> Dictionary:
 	return {}
+
+
+# 承诺面：心法修炼进度（空块给初始值，不落盘）
+func HeartProgress(_heroId: String, _heartName: String) -> Dictionary:
+	return {"rate": 100.0, "nodes": {}}
+
+
+# 承诺面：写心法修炼进度（空块什么也不做）
+func UpdateHeartProgress(_heroId: String, _heartName: String, _progress: Dictionary) -> void:
+	pass
+
+
+# 承诺面：废弃心法（空块什么也不做）
+func ForgetHeartMethod(_heroId: String, _heartName: String) -> bool:
+	return false
+
+
+# 承诺面：角色已掌握的心法列表（空数组 = 没学）
+func HeroHeartMethods(_heroId: String) -> Array:
+	return []
+
+
+# 承诺面：学习心法（空块返回失败）
+func LearnHeartMethod(_heroId: String, _heartId: String) -> Dictionary:
+	return {"ok": false, "error": "metaOffline", "message": "养成模块未装载"}
 
 
 # 承诺面：背包装备生成实例并穿戴（写类，空块什么也不做）
@@ -228,6 +265,11 @@ func BuildParty() -> Array:
 # 承诺面：队长 id（空块 = 没有队长）
 func CaptainId() -> String:
 	return ""
+
+
+# 承诺面：角色最终速度点数（空块 = 0）
+func HeroSpeedPoints(_heroId: String) -> float:
+	return 0.0
 
 
 # 承诺面：所有上阵角色最高等级（空块 = 0）

@@ -1,0 +1,61 @@
+{
+  "Tag": "npcHeartTeach",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "武学师父·青岚",
+      "Text": "想学心法？我这儿的规矩只教对话的队长本人——旁人代学可不行。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "学习「碧木心法」。",
+          "NextNodeId": null,
+          "TriggerEventId": "teachHeart"
+        },
+        {
+          "Text": "只是路过，告辞。",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "Constraints": [],
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "teachHeart": {
+      "Id": "teachHeart",
+      "Type": "reward",
+      "Name": "传授心法：碧木心法",
+      "Rewards": [
+        {
+          "Type": "manual",
+          "Id": "碧木心法"
+        }
+      ],
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        120
+      ]
+    }
+  }
+}

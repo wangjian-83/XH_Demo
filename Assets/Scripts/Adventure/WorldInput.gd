@@ -1,6 +1,6 @@
 extends "res://Assets/Scripts/Input/InputBase.gd"
 
-# 世界地图的专有键位单元,M 大地图 / B 角色 / E 交互 / A 移动范围 / L 任务详情 / Esc 关大地图 / 1~0 切队 .
+# 世界地图的专有键位单元,M 大地图 / B 角色 / E 交互 / A 移动范围 / L 任务详情 / I 天赋 / J 心法 / Esc 关大地图 / 1~0 切队 .
 # 常量: inputmgrscript .
 const INPUT_MGR_SCRIPT := preload("res://Assets/Scripts/Input/InputMgr.gd")
 
@@ -84,3 +84,19 @@ func OnCancel(_event: InputEvent) -> bool:
 # 当任务 .
 func OnQuest(_event: InputEvent) -> bool:
 	return view != null and bool(view.call("InputToggleQuestDetail"))
+
+
+# on天赋 .
+func OnTalent(_event: InputEvent) -> bool:
+	if view == null:
+		return false
+	view.call("InputOpenTalent")
+	return true
+
+
+# on心法 .
+func OnHeartMethod(_event: InputEvent) -> bool:
+	if view == null:
+		return false
+	view.call("InputOpenHeartMethod")
+	return true

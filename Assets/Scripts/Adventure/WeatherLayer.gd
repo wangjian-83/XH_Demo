@@ -478,6 +478,7 @@ func PublishWind() -> void:
 	windZonesSent = _signature
 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {
 		"zones": _zones, "moderate": _moderate, "dir": WIND_DIR,
+		"light_amp": windScaleLight, "strong_amp": windScaleModerate,
 	})
 
 
@@ -1303,6 +1304,9 @@ func PropScanList() -> Array[Control]:
 	propChildCount = _count
 	var _list: Array[Control] = []
 	for _child in _flat:
+		# 池停放中的 token 原地留在层里（不再搬去 Kernel），雨遮罩扫描要跳过。
+		if NodePoolService.IsIdle(_child):
+			continue
 		if _child is Control:
 			_list.append(_child)
 	propScanCache = _list

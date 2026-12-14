@@ -48,6 +48,8 @@ func OnOpen() -> void:
 		INPUT_MODEL.ACTION_MOVE_RANGE: [%MoveRangeKey],
 		INPUT_MODEL.ACTION_CONFIRM: [%ConfirmKey],
 		INPUT_MODEL.ACTION_QUEST: [%QuestKey],
+		INPUT_MODEL.ACTION_TALENT: [%TalentKey],
+		INPUT_MODEL.ACTION_HEART_METHOD: [%HeartMethodKey],
 		INPUT_MODEL.ACTION_MOVE_LEFT: [%MoveLeftKey0, %MoveLeftKey1],
 		INPUT_MODEL.ACTION_MOVE_RIGHT: [%MoveRightKey0, %MoveRightKey1],
 		INPUT_MODEL.ACTION_MOVE_UP: [%MoveUpKey0, %MoveUpKey1],

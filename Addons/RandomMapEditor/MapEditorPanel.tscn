@@ -424,17 +424,17 @@ tooltip_text = "收起 / 展开手感参数"
 
 [node name="HeroSpeedLabel" type="Label" parent="Layout/Scroll/Box"]
 layout_mode = 2
-text = "角色速度(像素/秒)"
+text = "角色速度倍率"
 
 [node name="HeroSpeedSpin" type="SpinBox" parent="Layout/Scroll/Box"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-min_value = 30.0
-max_value = 1200.0
-step = 1.0
-value = 300.0
-tooltip_text = "屏幕上每秒走多少像素。默认 300。"
+min_value = 0.1
+max_value = 4.0
+step = 0.1
+value = 1.0
+tooltip_text = "按角色速度换算出的基准跑速的倍率。1.0 = 角色速度 22.5 点 = 500 像素/秒。"
 
 [node name="RevealRadiusLabel" type="Label" parent="Layout/Scroll/Box"]
 layout_mode = 2

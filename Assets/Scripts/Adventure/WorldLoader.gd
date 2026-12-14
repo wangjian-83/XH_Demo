@@ -236,6 +236,14 @@ func Teardown() -> void:
 	for _layer in [FishLayer, BirdLayer, ObjectStream, DisasterLayer]:
 		if _layer != null and is_instance_valid(_layer):
 			_layer.Teardown()
+	# 停放中的 token 原地留在世界场景里会随场景释放：拆层后一次性搬进 Kernel 持久宿主 .
+	# 只在这一低频时机搬树，不参与逐帧收挂（逐帧搬运是移动卡帧的根因） 。
+	if PoolMgr.IsLive() and PoolMgr.Instance.has_method("ReparentIdle"):
+		var _tree := Engine.get_main_loop() as SceneTree
+		if _tree != null:
+			var _kernel: Node = _tree.root.get_node_or_null("Kernel")
+			if _kernel != null:
+				PoolMgr.Instance.call("ReparentIdle", _kernel)
 
 
 # releaseworldcore .
@@ -399,6 +407,9 @@ var HeroController:
 
 # 英雄速度像素 .
 var HeroSpeedPx := 0.0
+
+# 地图 tuning 的跑速倍率（heroSpeed），1.0 = 按角色速度换算出的基准跑速 .
+var HeroSpeedScale := 1.0
 
 
 # 英雄眩晕色调 .
@@ -1141,24 +1152,41 @@ func SetupGround() -> void:
 
 # apply调参 .
 func ApplyTuning() -> void:
+	HeroSpeedScale = 1.0
+	if not mapTuning.is_empty():
+		# heroSpeed 是倍率：1.0 = 按角色速度换算出的基准跑速，单张图可微调。
+		HeroSpeedScale = maxf(float(mapTuning.get(ConstDefine.FIELD_HERO_SPEED, 1.0)), 0.0)
+		var _radius := float(mapTuning.get(ConstDefine.FIELD_REVEAL_RADIUS, 0.0))
+		if _radius >= 1.0:
+			if FogLayer != null and is_instance_valid(FogLayer):
+				FogLayer.call("SetRevealRadius", _radius)
+			elif sim != null:
+				# 迷雾件还没建（_ApplyTuning 早于 _SetupLayers）：直接落进 sim，规则只有一个写者。
+				sim.SetRevealRadius(_radius)
+		# 两档风速倍率：微风格管雨/雪/雾/云影，也管微风时的树；中风格只多喂树。
+		if WeatherLayer != null and is_instance_valid(WeatherLayer):
+			WeatherLayer.call("SetWindScales",
+				float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_LIGHT, 1.5)),
+				float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_MODERATE, 3.0)))
+		objects.SetRevealEvery(maxi(
+			int(round(float(mapTuning.get(ConstDefine.FIELD_REVEAL_STEP, DEFAULT_REVEAL_STEP)))), 1))
+	RefreshHeroSpeedPx("")
+
+
+# 大世界跑速 = 角色速度点 × WORLD_PX_PER_SPEED（15 像素/秒每点，即基准 20 点 = 300px）× 地图倍率；heroId 空 = 主控/队长。
+func RefreshHeroSpeedPx(heroId: String) -> void:
 	HeroSpeedPx = 0.0
-	if mapTuning.is_empty():
+	if not MetaMgr.IsLive():
 		return
-	HeroSpeedPx = maxf(float(mapTuning.get(ConstDefine.FIELD_HERO_SPEED, 0.0)), 0.0)
-	var _radius := float(mapTuning.get(ConstDefine.FIELD_REVEAL_RADIUS, 0.0))
-	if _radius >= 1.0:
-		if FogLayer != null and is_instance_valid(FogLayer):
-			FogLayer.call("SetRevealRadius", _radius)
-		elif sim != null:
-			# 迷雾件还没建（_ApplyTuning 早于 _SetupLayers）：直接落进 sim，规则只有一个写者。
-			sim.SetRevealRadius(_radius)
-	# 两档风速倍率：微风格管雨/雪/雾/云影，也管微风时的树；中风格只多喂树。
-	if WeatherLayer != null and is_instance_valid(WeatherLayer):
-		WeatherLayer.call("SetWindScales",
-			float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_LIGHT, 1.5)),
-			float(mapTuning.get(ConstDefine.FIELD_WIND_SPEED_MODERATE, 3.0)))
-	objects.SetRevealEvery(maxi(
-		int(round(float(mapTuning.get(ConstDefine.FIELD_REVEAL_STEP, DEFAULT_REVEAL_STEP)))), 1))
+	var _id := heroId
+	if _id.is_empty() and team != null:
+		_id = str(team.ControlledId)
+	if _id.is_empty():
+		_id = str(MetaMgr.Instance.CaptainId())
+	if _id.is_empty():
+		return
+	HeroSpeedPx = float(MetaMgr.Instance.HeroSpeedPoints(_id)) \
+		* ConstDefine.WORLD_PX_PER_SPEED * HeroSpeedScale
 
 
 # 迷雾与行走范围各占一层,和地面共用同一份等距格几何参数，互不写入对方纹理 .

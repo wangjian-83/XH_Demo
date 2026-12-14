@@ -57,6 +57,10 @@ func OnAction(action: StringName, event: InputEvent) -> bool:
 			return OnConfirm(event)
 		INPUT_MODEL.ACTION_QUEST:
 			return OnQuest(event)
+		INPUT_MODEL.ACTION_TALENT:
+			return OnTalent(event)
+		INPUT_MODEL.ACTION_HEART_METHOD:
+			return OnHeartMethod(event)
 	return false
 
 
@@ -102,4 +106,14 @@ func OnConfirm(_event: InputEvent) -> bool:
 
 # 打开任务详情 , 子类覆盖 .
 func OnQuest(_event: InputEvent) -> bool:
+	return false
+
+
+# 打开天赋面板 , 子类覆盖 .
+func OnTalent(_event: InputEvent) -> bool:
+	return false
+
+
+# 打开心法面板 , 子类覆盖 .
+func OnHeartMethod(_event: InputEvent) -> bool:
 	return false

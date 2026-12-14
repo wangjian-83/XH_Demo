@@ -54,6 +54,27 @@
 			"elements": [],
 			"id": "grp_63636",
 			"name": "新组"
+		},
+		{
+			"elements": [
+				{
+					"kind": "npc",
+					"npc": "npcHeartGrant",
+					"x": 0.0,
+					"y": 0.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcHeartTeach",
+					"x": 3.0,
+					"y": 0.0
+				}
+			],
+			"fixed": true,
+			"id": "grp_heart_npcs",
+			"name": "心法传授：传功长老/武学师父",
+			"x": 500.0,
+			"y": 500.0
 		}
 	],
 	"height": 1024,
@@ -62,20 +83,19 @@
 		"buildings": [
 			{
 				"buildingId": "客栈",
-				"sceneId": "room_default",
+				"sceneId": "RoomDefault",
 				"sceneMode": "fixed",
 				"scenes": [
 					{
 						"locked": false,
 						"mode": "fixed",
-						"sceneId": "room_default"
+						"sceneId": "RoomDefault"
 					}
 				]
 			}
 		],
 		"chests": [],
-		"eventBoxes": [],
-		"resources": []
+		"eventBoxes": []
 	},
 	"mapLevelCap": 255,
 	"minePerZone": 1,
@@ -205,8 +225,8 @@
 	"name": "随机地图 731212",
 	"options": {
 		"forest": 0.18,
-		"minePerZone": 1,
-		"mineSpacing": 4,
+		"minePerZone": 1.0,
+		"mineSpacing": 4.0,
 		"ridgeMergeGap": 2,
 		"rock": 0.07,
 		"sea": 0.01,
@@ -217,13 +237,13 @@
 	"players": 1,
 	"seed": 731212,
 	"tuning": {
-		"heroSpeed": 500.0,
+		"heroSpeed": 1.0,
 		"revealRadius": 6,
 		"revealStep": 3,
 		"windSpeedLight": 1.5,
 		"windSpeedModerate": 3.0
 	},
-	"version": 1,
+	"version": 1.0,
 	"width": 1024,
 	"worldEvents": {
 		"bird": {
@@ -383,8 +403,12 @@
 		},
 		"randomParams": {
 			"disaster": {
-				"quake": {},
-				"typhoon": {}
+				"quake": {
+
+				},
+				"typhoon": {
+
+				}
 			},
 			"disasterPool": [
 				"quake",
@@ -394,13 +418,27 @@
 				"chance": 0.07
 			},
 			"weather": {
-				"cloud": {},
-				"fog": {},
-				"heavyRain": {},
-				"lightRain": {},
-				"lightWind": {},
-				"moderateRain": {},
-				"moderateWind": {}
+				"cloud": {
+
+				},
+				"fog": {
+
+				},
+				"heavyRain": {
+
+				},
+				"lightRain": {
+
+				},
+				"lightWind": {
+
+				},
+				"moderateRain": {
+
+				},
+				"moderateWind": {
+
+				}
 			},
 			"weatherPool": [
 				"lightRain",

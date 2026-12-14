@@ -25,9 +25,10 @@ static func BuildIndexes(tables: Dictionary) -> Dictionary:
 		"enemies": {},
 		"artifacts": {},
 		"talents": {},
+		"talentTrees": {},
+		"talentNodes": {},
 		"heartMethods": {},
 		"affixes": {},
-		"enchantments": {},
 		"enchantRecipes": {},
 		"alchemyRecipes": {},
 		"forgeRecipes": {},
@@ -44,10 +45,10 @@ static func BuildIndexes(tables: Dictionary) -> Dictionary:
 	}
 	# 内容表按 tag 建索引（旧字符串 id 原值已搬进 tag）；地图图两张表仍按 id。
 	var _tagTables := ["items", "heroes", "skills", "statuses", "enemies", "artifacts",
-		"talents", "heartMethods", "affixes", "enchantments", "enchantRecipes",
+		"talents", "talentTrees", "heartMethods", "affixes", "enchantRecipes",
 		"alchemyRecipes", "forgeRecipes", "tailorRecipes", "talismanRecipes", "synthRecipes",
 		"npcShops", "npcTeach", "dig", "digLevels", "maps"]
-	for _tableName in ["items", "heroes", "skills", "statuses", "enemies", "artifacts", "talents", "heartMethods", "affixes", "enchantments", "enchantRecipes", "alchemyRecipes", "forgeRecipes", "tailorRecipes", "talismanRecipes", "synthRecipes", "npcShops", "npcTeach", "dig", "digLevels", "maps", "graphMaps", "nodeTypes"]:
+	for _tableName in ["items", "heroes", "skills", "statuses", "enemies", "artifacts", "talents", "talentTrees", "talentNodes", "heartMethods", "affixes", "enchantRecipes", "alchemyRecipes", "forgeRecipes", "tailorRecipes", "talismanRecipes", "synthRecipes", "npcShops", "npcTeach", "dig", "digLevels", "maps", "graphMaps", "nodeTypes"]:
 		var _rawRows: Variant = tables.get(_tableName, [])
 		# 字典表（掉落池等）不建行索引；只索引数组表。
 		if not (_rawRows is Array):

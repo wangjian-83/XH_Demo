@@ -637,6 +637,14 @@ func InputToggleQuestDetail() -> bool:
 func InputOpenCharacter() -> void:
 	InputView.InputOpenCharacter()
 
+# input打开天赋 .
+func InputOpenTalent() -> void:
+	InputView.InputOpenTalent()
+
+# input打开心法 .
+func InputOpenHeartMethod() -> void:
+	InputView.InputOpenHeartMethod()
+
 # input队伍槽位 .
 func InputTeamSlot(index: int) -> bool:
 	return InputView.InputTeamSlot(index)

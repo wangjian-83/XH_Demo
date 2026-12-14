@@ -2,67 +2,55 @@
   {
     "id": 1,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "剑客残片",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_sword",
-    "merge_name": "剑客",
+    "maxTier": 4.0,
+    "mergeKey": "heroSword",
+    "mergeName": "剑客",
     "next": "剑客残魂",
     "icon": "knight-banner",
     "desc": "剑客的残片。两个同名同阶的残片可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 6.0,
-      "max_hp": 75.0,
+      "maxHp": 75.0,
       "def": 3.0,
       "speed": 4.0,
       "crit": 0.02,
       "dodge": 0.007,
-      "crit_damage": 0.375
+      "critDamage": 0.375
     },
     "sprite": "",
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "quality": 1.0
   },
   {
     "id": 2,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "剑客残魂",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_sword",
-    "merge_name": "剑客",
+    "maxTier": 4.0,
+    "mergeKey": "heroSword",
+    "mergeName": "剑客",
     "next": "剑客英魂",
     "icon": "knight-banner",
     "desc": "剑客的残魂。两个同名同阶的残魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 10.0,
-      "max_hp": 135.0,
+      "maxHp": 135.0,
       "def": 5.0,
       "speed": 8.0,
       "crit": 0.036,
       "dodge": 0.013,
-      "crit_damage": 0.675
+      "critDamage": 0.675
     },
     "sprite": "",
     "quality": 1.0
@@ -70,27 +58,25 @@
   {
     "id": 3,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "剑客英魂",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_sword",
-    "merge_name": "剑客",
+    "maxTier": 4.0,
+    "mergeKey": "heroSword",
+    "mergeName": "剑客",
     "next": "剑客",
     "icon": "knight-banner",
     "desc": "剑客的英魂。两个同名同阶的英魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 15.0,
-      "max_hp": 210.0,
+      "maxHp": 210.0,
       "def": 8.0,
       "speed": 13.0,
       "crit": 0.056,
       "dodge": 0.021,
-      "crit_damage": 1.05
+      "critDamage": 1.05
     },
     "sprite": "",
     "quality": 1.0
@@ -98,28 +84,28 @@
   {
     "id": 4,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "剑客",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_sword",
-    "merge_name": "剑客",
+    "maxTier": 4.0,
+    "mergeKey": "heroSword",
+    "mergeName": "剑客",
     "next": "",
     "icon": "knight-banner",
     "desc": "剑客的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "hero",
-      "hero_id": "剑客"
+      "heroId": "剑客"
     },
     "stats": {
       "atk": 22.0,
-      "max_hp": 300.0,
+      "maxHp": 300.0,
       "def": 12.0,
       "speed": 18.0,
       "crit": 0.08,
       "dodge": 0.03,
-      "crit_damage": 1.5
+      "critDamage": 1.5
     },
     "sprite": "",
     "quality": 1.0
@@ -127,27 +113,25 @@
   {
     "id": 5,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "弓手残片",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_archer",
-    "merge_name": "弓手",
+    "maxTier": 4.0,
+    "mergeKey": "heroArcher",
+    "mergeName": "弓手",
     "next": "弓手残魂",
     "icon": "archer",
     "desc": "弓手的残片。两个同名同阶的残片可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 5.0,
-      "max_hp": 60.0,
+      "maxHp": 60.0,
       "def": 2.0,
       "speed": 6.0,
       "crit": 0.03,
       "dodge": 0.015,
-      "crit_damage": 0.4
+      "critDamage": 0.4
     },
     "sprite": "",
     "quality": 1.0
@@ -155,27 +139,25 @@
   {
     "id": 6,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "弓手残魂",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_archer",
-    "merge_name": "弓手",
+    "maxTier": 4.0,
+    "mergeKey": "heroArcher",
+    "mergeName": "弓手",
     "next": "弓手英魂",
     "icon": "archer",
     "desc": "弓手的残魂。两个同名同阶的残魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 9.0,
-      "max_hp": 108.0,
+      "maxHp": 108.0,
       "def": 4.0,
       "speed": 10.0,
       "crit": 0.054,
       "dodge": 0.027,
-      "crit_damage": 0.72
+      "critDamage": 0.72
     },
     "sprite": "",
     "quality": 1.0
@@ -183,27 +165,25 @@
   {
     "id": 7,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "弓手英魂",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_archer",
-    "merge_name": "弓手",
+    "maxTier": 4.0,
+    "mergeKey": "heroArcher",
+    "mergeName": "弓手",
     "next": "弓手",
     "icon": "archer",
     "desc": "弓手的英魂。两个同名同阶的英魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 14.0,
-      "max_hp": 168.0,
+      "maxHp": 168.0,
       "def": 6.0,
       "speed": 15.0,
       "crit": 0.084,
       "dodge": 0.042,
-      "crit_damage": 1.12
+      "critDamage": 1.12
     },
     "sprite": "",
     "quality": 1.0
@@ -211,28 +191,28 @@
   {
     "id": 8,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "弓手",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_archer",
-    "merge_name": "弓手",
+    "maxTier": 4.0,
+    "mergeKey": "heroArcher",
+    "mergeName": "弓手",
     "next": "",
     "icon": "archer",
     "desc": "弓手的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "hero",
-      "hero_id": "蚌精"
+      "heroId": "蚌精"
     },
     "stats": {
       "atk": 20.0,
-      "max_hp": 240.0,
+      "maxHp": 240.0,
       "def": 8.0,
       "speed": 22.0,
       "crit": 0.12,
       "dodge": 0.06,
-      "crit_damage": 1.6
+      "critDamage": 1.6
     },
     "sprite": "",
     "quality": 1.0
@@ -240,27 +220,25 @@
   {
     "id": 9,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "术士残片",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_mage",
-    "merge_name": "术士",
+    "maxTier": 4.0,
+    "mergeKey": "heroMage",
+    "mergeName": "术士",
     "next": "术士残魂",
     "icon": "crystal-ball",
     "desc": "术士的残片。两个同名同阶的残片可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 7.0,
-      "max_hp": 55.0,
+      "maxHp": 55.0,
       "def": 2.0,
       "speed": 4.0,
       "crit": 0.025,
       "dodge": 0.005,
-      "crit_damage": 0.425
+      "critDamage": 0.425
     },
     "sprite": "",
     "quality": 1.0
@@ -268,27 +246,25 @@
   {
     "id": 10,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "术士残魂",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_mage",
-    "merge_name": "术士",
+    "maxTier": 4.0,
+    "mergeKey": "heroMage",
+    "mergeName": "术士",
     "next": "术士英魂",
     "icon": "crystal-ball",
     "desc": "术士的残魂。两个同名同阶的残魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 12.0,
-      "max_hp": 99.0,
+      "maxHp": 99.0,
       "def": 3.0,
       "speed": 7.0,
       "crit": 0.045,
       "dodge": 0.009,
-      "crit_damage": 0.765
+      "critDamage": 0.765
     },
     "sprite": "",
     "quality": 1.0
@@ -296,27 +272,25 @@
   {
     "id": 11,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "术士英魂",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_mage",
-    "merge_name": "术士",
+    "maxTier": 4.0,
+    "mergeKey": "heroMage",
+    "mergeName": "术士",
     "next": "术士",
     "icon": "crystal-ball",
     "desc": "术士的英魂。两个同名同阶的英魂可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 19.0,
-      "max_hp": 154.0,
+      "maxHp": 154.0,
       "def": 4.0,
       "speed": 10.0,
       "crit": 0.07,
       "dodge": 0.014,
-      "crit_damage": 1.19
+      "critDamage": 1.19
     },
     "sprite": "",
     "quality": 1.0
@@ -324,28 +298,28 @@
   {
     "id": 12,
     "category": "character",
-    "category_name": "角色",
+    "categoryName": "角色",
     "name": "术士",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "hero_mage",
-    "merge_name": "术士",
+    "maxTier": 4.0,
+    "mergeKey": "heroMage",
+    "mergeName": "术士",
     "next": "",
     "icon": "crystal-ball",
     "desc": "术士的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "hero",
-      "hero_id": "狐灵"
+      "heroId": "狐灵"
     },
     "stats": {
       "atk": 27.0,
-      "max_hp": 220.0,
+      "maxHp": 220.0,
       "def": 6.0,
       "speed": 15.0,
       "crit": 0.1,
       "dodge": 0.02,
-      "crit_damage": 1.7
+      "critDamage": 1.7
     },
     "sprite": "",
     "quality": 1.0
@@ -353,84 +327,78 @@
   {
     "id": 13,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "青锋剑粗胚",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_sword",
-    "merge_name": "青锋剑",
+    "maxTier": 4.0,
+    "mergeKey": "equipSword",
+    "mergeName": "青锋剑",
     "next": "青锋剑精制",
     "icon": "crossed-swords",
     "desc": "青锋剑的粗胚。两个同名同阶的粗胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 2.0,
       "crit": 0.007
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 14,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "青锋剑精制",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_sword",
-    "merge_name": "青锋剑",
+    "maxTier": 4.0,
+    "mergeKey": "equipSword",
+    "mergeName": "青锋剑",
     "next": "青锋剑灵纹",
     "icon": "crossed-swords",
     "desc": "青锋剑的精制。两个同名同阶的精制可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 4.0,
       "crit": 0.013
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 15,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "青锋剑灵纹",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_sword",
-    "merge_name": "青锋剑",
+    "maxTier": 4.0,
+    "mergeKey": "equipSword",
+    "mergeName": "青锋剑",
     "next": "青锋剑",
     "icon": "crossed-swords",
     "desc": "青锋剑的灵纹。两个同名同阶的灵纹可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "atk": 6.0,
       "crit": 0.021
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 16,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "青锋剑",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_sword",
-    "merge_name": "青锋剑",
+    "maxTier": 4.0,
+    "mergeKey": "equipSword",
+    "mergeName": "青锋剑",
     "next": "",
     "icon": "crossed-swords",
     "desc": "青锋剑的完整形态，可在详情中启用。",
@@ -438,10 +406,10 @@
     "grant": {
       "type": "equipment",
       "slot": "weapon",
-      "skill_ids": [
+      "skillIds": [
         "3"
       ],
-      "affix_pool": [
+      "affixPool": [
         "锋锐",
         "会心",
         "轻身"
@@ -452,108 +420,102 @@
       "crit": 0.03
     },
     "sprite": "",
-    "battle_use": {
-      "action": "throw_weapon",
+    "battleUse": {
+      "action": "throwWeapon",
       "target": "enemy",
       "range": 4.0,
-      "damage_ratio": 1.0
+      "damageRatio": 1.0
     },
     "quality": "1",
-    "battle_item_type": "weapon",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
-    "equip_type": "weapon"
+    "battleItemType": "weapon",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
+    "equipType": "weapon"
   },
   {
     "id": 17,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "玄铁甲粗胚",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_armor",
-    "merge_name": "玄铁甲",
+    "maxTier": 4.0,
+    "mergeKey": "equipArmor",
+    "mergeName": "玄铁甲",
     "next": "玄铁甲精制",
     "icon": "chest-armor",
     "desc": "玄铁甲的粗胚。两个同名同阶的粗胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "def": 2.0,
-      "max_hp": 15.0
+      "maxHp": 15.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 18,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "玄铁甲精制",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_armor",
-    "merge_name": "玄铁甲",
+    "maxTier": 4.0,
+    "mergeKey": "equipArmor",
+    "mergeName": "玄铁甲",
     "next": "玄铁甲灵纹",
     "icon": "chest-armor",
     "desc": "玄铁甲的精制。两个同名同阶的精制可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "def": 4.0,
-      "max_hp": 27.0
+      "maxHp": 27.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 19,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "玄铁甲灵纹",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_armor",
-    "merge_name": "玄铁甲",
+    "maxTier": 4.0,
+    "mergeKey": "equipArmor",
+    "mergeName": "玄铁甲",
     "next": "玄铁甲",
     "icon": "chest-armor",
     "desc": "玄铁甲的灵纹。两个同名同阶的灵纹可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "def": 7.0,
-      "max_hp": 42.0
+      "maxHp": 42.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 20,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "玄铁甲",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_armor",
-    "merge_name": "玄铁甲",
+    "maxTier": 4.0,
+    "mergeKey": "equipArmor",
+    "mergeName": "玄铁甲",
     "next": "",
     "icon": "chest-armor",
     "desc": "玄铁甲的完整形态，可在详情中启用。",
@@ -561,8 +523,8 @@
     "grant": {
       "type": "equipment",
       "slot": "armor",
-      "skill_ids": [],
-      "affix_pool": [
+      "skillIds": [],
+      "affixPool": [
         "坚韧",
         "护体",
         "荆棘"
@@ -570,93 +532,87 @@
     },
     "stats": {
       "def": 10.0,
-      "max_hp": 60.0
+      "maxHp": 60.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 21,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "疾风靴粗胚",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_boots",
-    "merge_name": "疾风靴",
+    "maxTier": 4.0,
+    "mergeKey": "equipBoots",
+    "mergeName": "疾风靴",
     "next": "疾风靴精制",
     "icon": "boots",
     "desc": "疾风靴的粗胚。两个同名同阶的粗胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "speed": 2.0,
       "dodge": 0.013
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 22,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "疾风靴精制",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_boots",
-    "merge_name": "疾风靴",
+    "maxTier": 4.0,
+    "mergeKey": "equipBoots",
+    "mergeName": "疾风靴",
     "next": "疾风靴灵纹",
     "icon": "boots",
     "desc": "疾风靴的精制。两个同名同阶的精制可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "speed": 3.0,
       "dodge": 0.023
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 23,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "疾风靴灵纹",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_boots",
-    "merge_name": "疾风靴",
+    "maxTier": 4.0,
+    "mergeKey": "equipBoots",
+    "mergeName": "疾风靴",
     "next": "疾风靴",
     "icon": "boots",
     "desc": "疾风靴的灵纹。两个同名同阶的灵纹可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
+    "grant": {},
     "stats": {
       "speed": 4.0,
       "dodge": 0.035
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 24,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "疾风靴",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "equip_boots",
-    "merge_name": "疾风靴",
+    "maxTier": 4.0,
+    "mergeKey": "equipBoots",
+    "mergeName": "疾风靴",
     "next": "",
     "icon": "boots",
     "desc": "疾风靴的完整形态，可在详情中启用。",
@@ -664,8 +620,8 @@
     "grant": {
       "type": "equipment",
       "slot": "boots",
-      "skill_ids": [],
-      "affix_pool": [
+      "skillIds": [],
+      "affixPool": [
         "轻身",
         "缥缈",
         "坚韧"
@@ -677,1085 +633,917 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 25,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "烈焰斩残页",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_flame",
-    "merge_name": "烈焰斩",
+    "maxTier": 4.0,
+    "mergeKey": "skillFlame",
+    "mergeName": "烈焰斩",
     "next": "烈焰斩秘卷",
     "icon": "fire",
     "desc": "烈焰斩的残页。两个同名同阶的残页可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 26,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "烈焰斩秘卷",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_flame",
-    "merge_name": "烈焰斩",
+    "maxTier": 4.0,
+    "mergeKey": "skillFlame",
+    "mergeName": "烈焰斩",
     "next": "烈焰斩真传",
     "icon": "fire",
     "desc": "烈焰斩的秘卷。两个同名同阶的秘卷可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 27,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "烈焰斩真传",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_flame",
-    "merge_name": "烈焰斩",
+    "maxTier": 4.0,
+    "mergeKey": "skillFlame",
+    "mergeName": "烈焰斩",
     "next": "烈焰斩",
     "icon": "fire",
     "desc": "烈焰斩的真传。两个同名同阶的真传可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 28,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "烈焰斩",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_flame",
-    "merge_name": "烈焰斩",
+    "maxTier": 4.0,
+    "mergeKey": "skillFlame",
+    "mergeName": "烈焰斩",
     "next": "",
     "icon": "fire",
     "desc": "烈焰斩的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "skill",
-      "skill_id": "2"
+      "skillId": "2"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 29,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "寒冰箭残页",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_ice",
-    "merge_name": "寒冰箭",
+    "maxTier": 4.0,
+    "mergeKey": "skillIce",
+    "mergeName": "寒冰箭",
     "next": "寒冰箭秘卷",
     "icon": "crystal-ball",
     "desc": "寒冰箭的残页。两个同名同阶的残页可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 30,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "寒冰箭秘卷",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_ice",
-    "merge_name": "寒冰箭",
+    "maxTier": 4.0,
+    "mergeKey": "skillIce",
+    "mergeName": "寒冰箭",
     "next": "寒冰箭真传",
     "icon": "crystal-ball",
     "desc": "寒冰箭的秘卷。两个同名同阶的秘卷可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 31,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "寒冰箭真传",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_ice",
-    "merge_name": "寒冰箭",
+    "maxTier": 4.0,
+    "mergeKey": "skillIce",
+    "mergeName": "寒冰箭",
     "next": "寒冰箭",
     "icon": "crystal-ball",
     "desc": "寒冰箭的真传。两个同名同阶的真传可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 32,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "寒冰箭",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_ice",
-    "merge_name": "寒冰箭",
+    "maxTier": 4.0,
+    "mergeKey": "skillIce",
+    "mergeName": "寒冰箭",
     "next": "",
     "icon": "crystal-ball",
     "desc": "寒冰箭的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "skill",
-      "skill_id": "3"
+      "skillId": "3"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 33,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "回春诀残页",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_heal",
-    "merge_name": "回春诀",
+    "maxTier": 4.0,
+    "mergeKey": "skillHeal",
+    "mergeName": "回春诀",
     "next": "回春诀秘卷",
     "icon": "healing",
     "desc": "回春诀的残页。两个同名同阶的残页可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 34,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "回春诀秘卷",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_heal",
-    "merge_name": "回春诀",
+    "maxTier": 4.0,
+    "mergeKey": "skillHeal",
+    "mergeName": "回春诀",
     "next": "回春诀真传",
     "icon": "healing",
     "desc": "回春诀的秘卷。两个同名同阶的秘卷可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 35,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "回春诀真传",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_heal",
-    "merge_name": "回春诀",
+    "maxTier": 4.0,
+    "mergeKey": "skillHeal",
+    "mergeName": "回春诀",
     "next": "回春诀",
     "icon": "healing",
     "desc": "回春诀的真传。两个同名同阶的真传可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 36,
     "category": "skill",
-    "category_name": "技能",
+    "categoryName": "技能",
     "name": "回春诀",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "skill_heal",
-    "merge_name": "回春诀",
+    "maxTier": 4.0,
+    "mergeKey": "skillHeal",
+    "mergeName": "回春诀",
     "next": "",
     "icon": "healing",
     "desc": "回春诀的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "skill",
-      "skill_id": "4"
+      "skillId": "4"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 37,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "聚灵珠碎屑",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_orb",
-    "merge_name": "聚灵珠",
+    "maxTier": 4.0,
+    "mergeKey": "artifactOrb",
+    "mergeName": "聚灵珠",
     "next": "聚灵珠灵胚",
     "icon": "gem-pendant",
     "desc": "聚灵珠的碎屑。两个同名同阶的碎屑可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 38,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "聚灵珠灵胚",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_orb",
-    "merge_name": "聚灵珠",
+    "maxTier": 4.0,
+    "mergeKey": "artifactOrb",
+    "mergeName": "聚灵珠",
     "next": "聚灵珠宝器",
     "icon": "gem-pendant",
     "desc": "聚灵珠的灵胚。两个同名同阶的灵胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 39,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "聚灵珠宝器",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_orb",
-    "merge_name": "聚灵珠",
+    "maxTier": 4.0,
+    "mergeKey": "artifactOrb",
+    "mergeName": "聚灵珠",
     "next": "聚灵珠",
     "icon": "gem-pendant",
     "desc": "聚灵珠的宝器。两个同名同阶的宝器可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 40,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "聚灵珠",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_orb",
-    "merge_name": "聚灵珠",
+    "maxTier": 4.0,
+    "mergeKey": "artifactOrb",
+    "mergeName": "聚灵珠",
     "next": "",
     "icon": "gem-pendant",
     "desc": "聚灵珠的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "artifact",
-      "artifact_id": "聚灵珠"
+      "artifactId": "聚灵珠"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 41,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "镇魂铃碎屑",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_bell",
-    "merge_name": "镇魂铃",
+    "maxTier": 4.0,
+    "mergeKey": "artifactBell",
+    "mergeName": "镇魂铃",
     "next": "镇魂铃灵胚",
     "icon": "medal",
     "desc": "镇魂铃的碎屑。两个同名同阶的碎屑可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 42,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "镇魂铃灵胚",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_bell",
-    "merge_name": "镇魂铃",
+    "maxTier": 4.0,
+    "mergeKey": "artifactBell",
+    "mergeName": "镇魂铃",
     "next": "镇魂铃宝器",
     "icon": "medal",
     "desc": "镇魂铃的灵胚。两个同名同阶的灵胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 43,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "镇魂铃宝器",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_bell",
-    "merge_name": "镇魂铃",
+    "maxTier": 4.0,
+    "mergeKey": "artifactBell",
+    "mergeName": "镇魂铃",
     "next": "镇魂铃",
     "icon": "medal",
     "desc": "镇魂铃的宝器。两个同名同阶的宝器可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 44,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "镇魂铃",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_bell",
-    "merge_name": "镇魂铃",
+    "maxTier": 4.0,
+    "mergeKey": "artifactBell",
+    "mergeName": "镇魂铃",
     "next": "",
     "icon": "medal",
     "desc": "镇魂铃的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "artifact",
-      "artifact_id": "镇魂铃"
+      "artifactId": "镇魂铃"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 45,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "天机盘碎屑",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_compass",
-    "merge_name": "天机盘",
+    "maxTier": 4.0,
+    "mergeKey": "artifactCompass",
+    "mergeName": "天机盘",
     "next": "天机盘灵胚",
     "icon": "compass",
     "desc": "天机盘的碎屑。两个同名同阶的碎屑可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 46,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "天机盘灵胚",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_compass",
-    "merge_name": "天机盘",
+    "maxTier": 4.0,
+    "mergeKey": "artifactCompass",
+    "mergeName": "天机盘",
     "next": "天机盘宝器",
     "icon": "compass",
     "desc": "天机盘的灵胚。两个同名同阶的灵胚可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 47,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "天机盘宝器",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_compass",
-    "merge_name": "天机盘",
+    "maxTier": 4.0,
+    "mergeKey": "artifactCompass",
+    "mergeName": "天机盘",
     "next": "天机盘",
     "icon": "compass",
     "desc": "天机盘的宝器。两个同名同阶的宝器可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 48,
     "category": "artifact",
-    "category_name": "法器",
+    "categoryName": "法器",
     "name": "天机盘",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "artifact_compass",
-    "merge_name": "天机盘",
+    "maxTier": 4.0,
+    "mergeKey": "artifactCompass",
+    "mergeName": "天机盘",
     "next": "",
     "icon": "compass",
     "desc": "天机盘的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "artifact",
-      "artifact_id": "天机盘"
+      "artifactId": "天机盘"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 49,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "天生神力微光",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_power",
-    "merge_name": "天生神力",
+    "maxTier": 4.0,
+    "mergeKey": "talentPower",
+    "mergeName": "天生神力",
     "next": "天生神力灵光",
     "icon": "muscle-up",
     "desc": "天生神力的微光。两个同名同阶的微光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 50,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "天生神力灵光",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_power",
-    "merge_name": "天生神力",
+    "maxTier": 4.0,
+    "mergeKey": "talentPower",
+    "mergeName": "天生神力",
     "next": "天生神力天赋",
     "icon": "muscle-up",
     "desc": "天生神力的灵光。两个同名同阶的灵光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 51,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "天生神力天赋",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_power",
-    "merge_name": "天生神力",
+    "maxTier": 4.0,
+    "mergeKey": "talentPower",
+    "mergeName": "天生神力",
     "next": "天生神力",
     "icon": "muscle-up",
     "desc": "天生神力的天赋。两个同名同阶的天赋可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 52,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "天生神力",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_power",
-    "merge_name": "天生神力",
+    "maxTier": 4.0,
+    "mergeKey": "talentPower",
+    "mergeName": "天生神力",
     "next": "",
     "icon": "muscle-up",
     "desc": "天生神力的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "talent",
-      "talent_id": "天生神力"
+      "talentId": "天生神力"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 53,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "灵巧微光",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_agility",
-    "merge_name": "灵巧",
+    "maxTier": 4.0,
+    "mergeKey": "talentAgility",
+    "mergeName": "灵巧",
     "next": "灵巧灵光",
     "icon": "feather",
     "desc": "灵巧的微光。两个同名同阶的微光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 54,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "灵巧灵光",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_agility",
-    "merge_name": "灵巧",
+    "maxTier": 4.0,
+    "mergeKey": "talentAgility",
+    "mergeName": "灵巧",
     "next": "灵巧天赋",
     "icon": "feather",
     "desc": "灵巧的灵光。两个同名同阶的灵光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 55,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "灵巧天赋",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_agility",
-    "merge_name": "灵巧",
+    "maxTier": 4.0,
+    "mergeKey": "talentAgility",
+    "mergeName": "灵巧",
     "next": "灵巧",
     "icon": "feather",
     "desc": "灵巧的天赋。两个同名同阶的天赋可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 56,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "灵巧",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_agility",
-    "merge_name": "灵巧",
+    "maxTier": 4.0,
+    "mergeKey": "talentAgility",
+    "mergeName": "灵巧",
     "next": "",
     "icon": "feather",
     "desc": "灵巧的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "talent",
-      "talent_id": "灵巧"
+      "talentId": "灵巧"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 57,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "悟性微光",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_insight",
-    "merge_name": "悟性",
+    "maxTier": 4.0,
+    "mergeKey": "talentInsight",
+    "mergeName": "悟性",
     "next": "悟性灵光",
     "icon": "crystal-eye",
     "desc": "悟性的微光。两个同名同阶的微光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 58,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "悟性灵光",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_insight",
-    "merge_name": "悟性",
+    "maxTier": 4.0,
+    "mergeKey": "talentInsight",
+    "mergeName": "悟性",
     "next": "悟性天赋",
     "icon": "crystal-eye",
     "desc": "悟性的灵光。两个同名同阶的灵光可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 59,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "悟性天赋",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_insight",
-    "merge_name": "悟性",
+    "maxTier": 4.0,
+    "mergeKey": "talentInsight",
+    "mergeName": "悟性",
     "next": "悟性",
     "icon": "crystal-eye",
     "desc": "悟性的天赋。两个同名同阶的天赋可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 60,
     "category": "talent",
-    "category_name": "天赋",
+    "categoryName": "天赋",
     "name": "悟性",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "talent_insight",
-    "merge_name": "悟性",
+    "maxTier": 4.0,
+    "mergeKey": "talentInsight",
+    "mergeName": "悟性",
     "next": "",
     "icon": "crystal-eye",
     "desc": "悟性的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
       "type": "talent",
-      "talent_id": "悟性"
+      "talentId": "悟性"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 61,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "焚心心法残篇",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_flame",
-    "merge_name": "焚心心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartFlame",
+    "mergeName": "焚心心法",
     "next": "焚心心法心诀",
     "icon": "lotus-flower",
     "desc": "焚心心法的残篇。两个同名同阶的残篇可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 62,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "焚心心法心诀",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_flame",
-    "merge_name": "焚心心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartFlame",
+    "mergeName": "焚心心法",
     "next": "焚心心法真经",
     "icon": "lotus-flower",
     "desc": "焚心心法的心诀。两个同名同阶的心诀可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 63,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "焚心心法真经",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_flame",
-    "merge_name": "焚心心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartFlame",
+    "mergeName": "焚心心法",
     "next": "焚心心法",
     "icon": "lotus-flower",
     "desc": "焚心心法的真经。两个同名同阶的真经可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 64,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "焚心心法",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_flame",
-    "merge_name": "焚心心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartFlame",
+    "mergeName": "焚心心法",
     "next": "",
     "icon": "lotus-flower",
     "desc": "焚心心法的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
-      "type": "heart_method",
-      "heart_id": "焚心心法"
+      "type": "heartMethod",
+      "heartId": "焚心心法"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 65,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "玄水心法残篇",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_water",
-    "merge_name": "玄水心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartWater",
+    "mergeName": "玄水心法",
     "next": "玄水心法心诀",
     "icon": "yin-yang",
     "desc": "玄水心法的残篇。两个同名同阶的残篇可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 66,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "玄水心法心诀",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_water",
-    "merge_name": "玄水心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartWater",
+    "mergeName": "玄水心法",
     "next": "玄水心法真经",
     "icon": "yin-yang",
     "desc": "玄水心法的心诀。两个同名同阶的心诀可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 67,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "玄水心法真经",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_water",
-    "merge_name": "玄水心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartWater",
+    "mergeName": "玄水心法",
     "next": "玄水心法",
     "icon": "yin-yang",
     "desc": "玄水心法的真经。两个同名同阶的真经可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 68,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "玄水心法",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_water",
-    "merge_name": "玄水心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartWater",
+    "mergeName": "玄水心法",
     "next": "",
     "icon": "yin-yang",
     "desc": "玄水心法的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
-      "type": "heart_method",
-      "heart_id": "玄水心法"
+      "type": "heartMethod",
+      "heartId": "玄水心法"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 69,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "金刚心法残篇",
     "tier": 1.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_iron",
-    "merge_name": "金刚心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartIron",
+    "mergeName": "金刚心法",
     "next": "金刚心法心诀",
     "icon": "heart-key",
     "desc": "金刚心法的残篇。两个同名同阶的残篇可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 70,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "金刚心法心诀",
     "tier": 2.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_iron",
-    "merge_name": "金刚心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartIron",
+    "mergeName": "金刚心法",
     "next": "金刚心法真经",
     "icon": "heart-key",
     "desc": "金刚心法的心诀。两个同名同阶的心诀可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 71,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "金刚心法真经",
     "tier": 3.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_iron",
-    "merge_name": "金刚心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartIron",
+    "mergeName": "金刚心法",
     "next": "金刚心法",
     "icon": "heart-key",
     "desc": "金刚心法的真经。两个同名同阶的真经可以合成下一阶。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 72,
     "category": "heart",
-    "category_name": "心法",
+    "categoryName": "心法",
     "name": "金刚心法",
     "tier": 4.0,
-    "max_tier": 4.0,
-    "merge_key": "heart_iron",
-    "merge_name": "金刚心法",
+    "maxTier": 4.0,
+    "mergeKey": "heartIron",
+    "mergeName": "金刚心法",
     "next": "",
     "icon": "heart-key",
     "desc": "金刚心法的完整形态，可在详情中启用。",
     "final": true,
     "grant": {
-      "type": "heart_method",
-      "heart_id": "金刚心法"
+      "type": "heartMethod",
+      "heartId": "金刚心法"
     },
-    "stats": {
-
-    },
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 73,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "铁盔",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_helmet",
-    "merge_name": "铁盔",
+    "maxTier": 1.0,
+    "mergeKey": "equipHelmet",
+    "mergeName": "铁盔",
     "next": "",
     "icon": "castle",
     "desc": "占位装备，名称、数值、图标都可改。",
@@ -1763,38 +1551,38 @@
     "grant": {
       "type": "equipment",
       "slot": "helmet",
-      "skill_ids": [],
-      "affix_pool": [
+      "skillIds": [],
+      "affixPool": [
         "坚韧",
         "护体"
       ]
     },
     "stats": {
       "def": 4.0,
-      "max_hp": 30.0
+      "maxHp": 30.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 74,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "护肩·左",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_shoulder_l",
-    "merge_name": "护肩·左",
+    "maxTier": 1.0,
+    "mergeKey": "equipShoulderL",
+    "mergeName": "护肩·左",
     "next": "",
     "icon": "muscle-up",
     "desc": "占位装备，名称、数值、图标都可改。",
     "final": true,
     "grant": {
       "type": "equipment",
-      "slot": "shoulder_l",
-      "skill_ids": [],
-      "affix_pool": [
+      "slot": "shoulderL",
+      "skillIds": [],
+      "affixPool": [
         "护体"
       ]
     },
@@ -1803,26 +1591,26 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 75,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "护肩·右",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_shoulder_r",
-    "merge_name": "护肩·右",
+    "maxTier": 1.0,
+    "mergeKey": "equipShoulderR",
+    "mergeName": "护肩·右",
     "next": "",
     "icon": "muscle-up",
     "desc": "占位装备，名称、数值、图标都可改。",
     "final": true,
     "grant": {
       "type": "equipment",
-      "slot": "shoulder_r",
-      "skill_ids": [],
-      "affix_pool": [
+      "slot": "shoulderR",
+      "skillIds": [],
+      "affixPool": [
         "护体"
       ]
     },
@@ -1831,26 +1619,26 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 76,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "皮手套·左",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_glove_l",
-    "merge_name": "皮手套·左",
+    "maxTier": 1.0,
+    "mergeKey": "equipGloveL",
+    "mergeName": "皮手套·左",
     "next": "",
     "icon": "cog",
     "desc": "占位装备，名称、数值、图标都可改。",
     "final": true,
     "grant": {
       "type": "equipment",
-      "slot": "glove_l",
-      "skill_ids": [],
-      "affix_pool": [
+      "slot": "gloveL",
+      "skillIds": [],
+      "affixPool": [
         "锋锐"
       ]
     },
@@ -1859,26 +1647,26 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 77,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "皮手套·右",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_glove_r",
-    "merge_name": "皮手套·右",
+    "maxTier": 1.0,
+    "mergeKey": "equipGloveR",
+    "mergeName": "皮手套·右",
     "next": "",
     "icon": "cog",
     "desc": "占位装备，名称、数值、图标都可改。",
     "final": true,
     "grant": {
       "type": "equipment",
-      "slot": "glove_r",
-      "skill_ids": [],
-      "affix_pool": [
+      "slot": "gloveR",
+      "skillIds": [],
+      "affixPool": [
         "锋锐"
       ]
     },
@@ -1887,17 +1675,17 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 78,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "麻绳腰带",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_belt",
-    "merge_name": "麻绳腰带",
+    "maxTier": 1.0,
+    "mergeKey": "equipBelt",
+    "mergeName": "麻绳腰带",
     "next": "",
     "icon": "ring",
     "desc": "占位装备，名称、数值、图标都可改。",
@@ -1905,27 +1693,27 @@
     "grant": {
       "type": "equipment",
       "slot": "belt",
-      "skill_ids": [],
-      "affix_pool": [
+      "skillIds": [],
+      "affixPool": [
         "坚韧"
       ]
     },
     "stats": {
-      "max_hp": 25.0
+      "maxHp": 25.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 79,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "布裤",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_legs",
-    "merge_name": "布裤",
+    "maxTier": 1.0,
+    "mergeKey": "equipLegs",
+    "mergeName": "布裤",
     "next": "",
     "icon": "chest-armor",
     "desc": "占位装备，名称、数值、图标都可改。",
@@ -1933,38 +1721,38 @@
     "grant": {
       "type": "equipment",
       "slot": "legs",
-      "skill_ids": [],
-      "affix_pool": [
+      "skillIds": [],
+      "affixPool": [
         "护体",
         "缥缈"
       ]
     },
     "stats": {
       "def": 2.0,
-      "max_hp": 20.0
+      "maxHp": 20.0
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 80,
     "category": "equipment",
-    "category_name": "装备",
+    "categoryName": "装备",
     "name": "短斧",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "equip_weapon_off",
-    "merge_name": "短斧",
+    "maxTier": 1.0,
+    "mergeKey": "equipWeaponOff",
+    "mergeName": "短斧",
     "next": "",
     "icon": "crossed-swords",
     "desc": "占位装备，名称、数值、图标都可改。",
     "final": true,
     "grant": {
       "type": "equipment",
-      "slot": "weapon_off",
-      "skill_ids": [],
-      "affix_pool": [
+      "slot": "weaponOff",
+      "skillIds": [],
+      "affixPool": [
         "锋锐",
         "会心"
       ]
@@ -1974,873 +1762,737 @@
     },
     "sprite": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 81,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "木材",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "mat_wood",
-    "merge_name": "木材",
+    "maxTier": 1.0,
+    "mergeKey": "matWood",
+    "mergeName": "木材",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "循环村后山所产的灵木，木质坚实、纹理细密，是村中修缮房屋、打造哨塔与农具的上好材料。\n相传此木生于灵气汇聚之地，年轮间隐有微光；砍伐时须以心法稳住木性，否则灵气散逸，便与凡木无异。\n村中老匠人说，用这种木料修成的哨塔能抵御山魈夜袭，塔身三年不腐、五年不裂。\n采集宜选晨露未干之际，此时木中灵气最盛；午后砍伐则质地偏燥，易生裂纹。\n除修缮外，灵木亦可制符纸、炼法器胚，更多用途随后续玩法逐步开放。\n（本段为加长占位描述，用于验证任务奖励说明区的滚动效果；正式文案与数值以设计定案为准。）",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "wood"
+    "materialType": "wood"
   },
   {
     "id": 82,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "石料",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "mat_stone",
-    "merge_name": "石料",
+    "maxTier": 1.0,
+    "mergeKey": "matStone",
+    "mergeName": "石料",
     "next": "",
     "icon": "cog",
     "desc": "占位材料，用途等逻辑设计时再定。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "stone"
+    "materialType": "stone"
   },
   {
     "id": 83,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "兽肉",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "mat_meat",
-    "merge_name": "兽肉",
+    "maxTier": 1.0,
+    "mergeKey": "matMeat",
+    "mergeName": "兽肉",
     "next": "",
     "icon": "heart-key",
     "desc": "占位材料，用途等逻辑设计时再定。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "other"
+    "materialType": "other"
   },
   {
     "id": 84,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "布匹",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "mat_cloth",
-    "merge_name": "布匹",
+    "maxTier": 1.0,
+    "mergeKey": "matCloth",
+    "mergeName": "布匹",
     "next": "",
     "icon": "feather",
     "desc": "占位材料，用途等逻辑设计时再定。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "cloth"
+    "materialType": "cloth"
   },
   {
     "id": 85,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "小血瓶",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "con_potion",
-    "merge_name": "小血瓶",
+    "maxTier": 1.0,
+    "mergeKey": "conPotion",
+    "mergeName": "小血瓶",
     "next": "",
     "icon": "healing",
     "desc": "随身携带的小瓶伤药，恢复 60 点生命。战斗中使用消耗一次行动，喝完为止。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 60.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 60.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 60.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 86,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "火把",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "con_torch",
-    "merge_name": "火把",
+    "maxTier": 1.0,
+    "mergeKey": "conTorch",
+    "mergeName": "火把",
     "next": "",
     "icon": "fire",
     "desc": "照明用的火把，不用于战斗。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 87,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "人参",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "大补元气，健脾益肺。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 88,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "白术",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "健脾益气，燥湿利水。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 89,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "茯苓",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "利水渗湿，健脾宁心。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 90,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "甘草",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "补脾和胃，调和诸药。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 91,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "当归",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "补血活血，调经止痛。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 92,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "川芎",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "活血行气，祛风止痛。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 93,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "白芍",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "养血敛阴，柔肝止痛。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 94,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "熟地黄",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "滋阴补血，益精填髓。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 95,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "山茱萸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "补益肝肾，收敛固涩。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 96,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "山药",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "补脾养胃，益肾固精。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 97,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "泽泻",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "利水渗湿，泄热化浊。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 98,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "牡丹皮",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "清热凉血，活血化瘀。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 99,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "桂枝",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "发汗解肌，温通经脉。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 100,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "生姜",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "散寒解表，温中止呕。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 101,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "大枣",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "补中益气，养血安神。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 102,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "柴胡",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "疏肝解郁，和解少阳。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 103,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "黄芩",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "清热燥湿，泻火解毒。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 104,
     "category": "material",
-    "category_name": "材料",
+    "categoryName": "材料",
     "name": "半夏",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "lotus-flower",
     "desc": "燥湿化痰，降逆止呕。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 105,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "四君子汤",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "healing",
     "desc": "益气健脾的补气名方。战斗中使用消耗一次行动，回复 80 生命。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 80.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 80.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 80.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 106,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "四物汤",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "healing",
     "desc": "补血调血的养血名方。战斗中使用消耗一次行动，回复 60 生命、20 法力。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 60.0,
       "mp": 20.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 60.0,
-    "battle_mp": 20.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 60.0,
+    "battleMp": 20.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 107,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "六味地黄丸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "healing",
     "desc": "滋阴补肾的经典丸剂。战斗中使用消耗一次行动，回复 120 生命。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 120.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 120.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 120.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 108,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "桂枝汤",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "healing",
     "desc": "解肌发表、调和营卫。战斗中使用消耗一次行动，回复 50 生命。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 50.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 50.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 50.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 109,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "小柴胡汤",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "healing",
     "desc": "和解少阳、疏肝和胃。战斗中使用消耗一次行动，回复 50 生命、30 法力。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 50.0,
       "mp": 30.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 50.0,
-    "battle_mp": 30.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 50.0,
+    "battleMp": 30.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 110,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "四君子汤·图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：四君子汤。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 111,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "四物汤·图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：四物汤。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 112,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "六味地黄丸·图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：六味地黄丸。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 113,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "桂枝汤·图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：桂枝汤。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 114,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "小柴胡汤·图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：小柴胡汤。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
@@ -2851,33 +2503,21 @@
     "desc": "暗黑 3 风格测试材料，用于基础锻造。",
     "icon": "cog",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_reusable_parts",
-    "merge_name": "通用零件",
+    "mergeKey": "matReusableParts",
+    "mergeName": "通用零件",
     "next": "",
     "quality": 1.0,
-    "material_type": "parts"
+    "materialType": "parts"
   },
   {
     "id": 116,
@@ -2886,33 +2526,21 @@
     "desc": "暗黑 3 风格测试材料，用于锻造与附魔。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_arcane_dust",
-    "merge_name": "奥术之尘",
+    "mergeKey": "matArcaneDust",
+    "mergeName": "奥术之尘",
     "next": "",
     "quality": 1.0,
-    "material_type": "powder"
+    "materialType": "powder"
   },
   {
     "id": 117,
@@ -2921,33 +2549,21 @@
     "desc": "暗黑 3 风格稀有测试材料。",
     "icon": "gem-pendant",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_veiled_crystal",
-    "merge_name": "隐秘水晶",
+    "mergeKey": "matVeiledCrystal",
+    "mergeName": "隐秘水晶",
     "next": "",
     "quality": 1.0,
-    "material_type": "gem"
+    "materialType": "gem"
   },
   {
     "id": 118,
@@ -2956,33 +2572,21 @@
     "desc": "锻造基础材料。",
     "icon": "cog",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_iron",
-    "merge_name": "铁矿石",
+    "mergeKey": "matIron",
+    "mergeName": "铁矿石",
     "next": "",
     "quality": 1.0,
-    "material_type": "ore"
+    "materialType": "ore"
   },
   {
     "id": 119,
@@ -2991,33 +2595,21 @@
     "desc": "裁缝基础材料。",
     "icon": "feather",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_leather",
-    "merge_name": "皮革",
+    "mergeKey": "matLeather",
+    "mergeName": "皮革",
     "next": "",
     "quality": 1.0,
-    "material_type": "leather"
+    "materialType": "leather"
   },
   {
     "id": 120,
@@ -3026,33 +2618,21 @@
     "desc": "魔兽世界裁缝基础材料。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_linen",
-    "merge_name": "亚麻布",
+    "mergeKey": "matLinen",
+    "mergeName": "亚麻布",
     "next": "",
     "quality": 1.0,
-    "material_type": "cloth"
+    "materialType": "cloth"
   },
   {
     "id": 121,
@@ -3061,33 +2641,21 @@
     "desc": "由亚麻布整理而成的裁缝材料。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_linen_bolt",
-    "merge_name": "亚麻布卷",
+    "mergeKey": "matLinenBolt",
+    "mergeName": "亚麻布卷",
     "next": "",
     "quality": 1.0,
-    "material_type": "cloth"
+    "materialType": "cloth"
   },
   {
     "id": 122,
@@ -3096,33 +2664,21 @@
     "desc": "低阶裁缝材料。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_coarse_thread",
-    "merge_name": "粗线",
+    "mergeKey": "matCoarseThread",
+    "mergeName": "粗线",
     "next": "",
     "quality": 1.0,
-    "material_type": "thread"
+    "materialType": "thread"
   },
   {
     "id": 123,
@@ -3131,33 +2687,21 @@
     "desc": "中阶裁缝材料。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_silk",
-    "merge_name": "丝绸",
+    "mergeKey": "matSilk",
+    "mergeName": "丝绸",
     "next": "",
     "quality": 1.0,
-    "material_type": "cloth"
+    "materialType": "cloth"
   },
   {
     "id": 124,
@@ -3166,33 +2710,21 @@
     "desc": "中阶裁缝材料。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_fine_thread",
-    "merge_name": "细线",
+    "mergeKey": "matFineThread",
+    "mergeName": "细线",
     "next": "",
     "quality": 1.0,
-    "material_type": "thread"
+    "materialType": "thread"
   },
   {
     "id": 125,
@@ -3201,33 +2733,21 @@
     "desc": "高阶裁缝测试材料。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_dream_dust",
-    "merge_name": "梦境之尘",
+    "mergeKey": "matDreamDust",
+    "mergeName": "梦境之尘",
     "next": "",
     "quality": 1.0,
-    "material_type": "powder"
+    "materialType": "powder"
   },
   {
     "id": 126,
@@ -3236,33 +2756,21 @@
     "desc": "高阶裁缝测试宝石。",
     "icon": "gem-pendant",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_star_ruby",
-    "merge_name": "星光红宝石",
+    "mergeKey": "matStarRuby",
+    "mergeName": "星光红宝石",
     "next": "",
     "quality": 1.0,
-    "material_type": "gem"
+    "materialType": "gem"
   },
   {
     "id": 127,
@@ -3271,33 +2779,21 @@
     "desc": "高阶裁缝测试材料。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_rune_thread",
-    "merge_name": "符文线",
+    "mergeKey": "matRuneThread",
+    "mergeName": "符文线",
     "next": "",
     "quality": 1.0,
-    "material_type": "thread"
+    "materialType": "thread"
   },
   {
     "id": 128,
@@ -3306,33 +2802,21 @@
     "desc": "魔兽世界炼金基础草药。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_peacebloom",
-    "merge_name": "宁神花",
+    "mergeKey": "matPeacebloom",
+    "mergeName": "宁神花",
     "next": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 129,
@@ -3341,33 +2825,21 @@
     "desc": "魔兽世界炼金基础草药。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_silverleaf",
-    "merge_name": "银叶草",
+    "mergeKey": "matSilverleaf",
+    "mergeName": "银叶草",
     "next": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 130,
@@ -3376,33 +2848,21 @@
     "desc": "魔兽世界炼金草药。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_briarthorn",
-    "merge_name": "野刺草",
+    "mergeKey": "matBriarthorn",
+    "mergeName": "野刺草",
     "next": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 131,
@@ -3411,33 +2871,21 @@
     "desc": "魔兽世界炼金草药。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_mageroyal",
-    "merge_name": "魔皇草",
+    "mergeKey": "matMageroyal",
+    "mergeName": "魔皇草",
     "next": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 132,
@@ -3446,33 +2894,21 @@
     "desc": "魔兽世界炼金草药。",
     "icon": "lotus-flower",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_stranglekelp",
-    "merge_name": "荆棘藻",
+    "mergeKey": "matStranglekelp",
+    "mergeName": "荆棘藻",
     "next": "",
     "quality": 1.0,
-    "material_type": "herb"
+    "materialType": "herb"
   },
   {
     "id": 133,
@@ -3481,33 +2917,21 @@
     "desc": "炼金药水容器。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_empty_vial",
-    "merge_name": "空瓶",
+    "mergeKey": "matEmptyVial",
+    "mergeName": "空瓶",
     "next": "",
     "quality": 1.0,
-    "material_type": "container"
+    "materialType": "container"
   },
   {
     "id": 134,
@@ -3516,33 +2940,21 @@
     "desc": "合成测试产物，参考暗黑 3 珠宝设计。",
     "icon": "gem-pendant",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "材料",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "材料",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "mat_royal_ruby",
-    "merge_name": "皇家红宝石",
+    "mergeKey": "matRoyalRuby",
+    "mergeName": "皇家红宝石",
     "next": "",
     "quality": 1.0,
-    "material_type": "gem"
+    "materialType": "gem"
   },
   {
     "id": 135,
@@ -3554,33 +2966,25 @@
     "stats": {
       "atk": 14.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "weapon",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_forge_apprentice_axe",
-    "merge_name": "学徒宽斧",
+    "mergeKey": "testForgeApprenticeAxe",
+    "mergeName": "学徒宽斧",
     "next": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 136,
@@ -3593,33 +2997,25 @@
       "def": 4.0,
       "speed": 2.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "boots",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_forge_apprentice_boots",
-    "merge_name": "学徒战靴",
+    "mergeKey": "testForgeApprenticeBoots",
+    "mergeName": "学徒战靴",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 137,
@@ -3630,35 +3026,27 @@
     "sprite": "",
     "stats": {
       "def": 6.0,
-      "max_hp": 20.0
+      "maxHp": 20.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "armor",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_forge_leather_doublet",
-    "merge_name": "学徒皮甲",
+    "mergeKey": "testForgeLeatherDoublet",
+    "mergeName": "学徒皮甲",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 138,
@@ -3669,35 +3057,27 @@
     "sprite": "",
     "stats": {
       "def": 10.0,
-      "max_hp": 35.0
+      "maxHp": 35.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "armor",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_forge_splint_cuirass",
-    "merge_name": "熟练工板甲胸",
+    "mergeKey": "testForgeSplintCuirass",
+    "mergeName": "熟练工板甲胸",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 139,
@@ -3708,35 +3088,27 @@
     "sprite": "",
     "stats": {
       "def": 8.0,
-      "max_hp": 20.0
+      "maxHp": 20.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
-      "slot": "weapon_off",
-      "skill_ids": [],
-      "affix_pool": []
+      "slot": "weaponOff",
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_forge_sacred_targe",
-    "merge_name": "学徒圣盾",
+    "mergeKey": "testForgeSacredTarge",
+    "mergeName": "学徒圣盾",
     "next": "",
     "quality": "1",
-    "equip_type": "weapon"
+    "equipType": "weapon"
   },
   {
     "id": 140,
@@ -3746,35 +3118,27 @@
     "icon": "ring",
     "sprite": "",
     "stats": {
-      "max_hp": 10.0
+      "maxHp": 10.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "belt",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_linen_belt",
-    "merge_name": "亚麻腰带",
+    "mergeKey": "testTailorLinenBelt",
+    "mergeName": "亚麻腰带",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 141,
@@ -3785,35 +3149,27 @@
     "sprite": "",
     "stats": {
       "def": 3.0,
-      "max_mp": 15.0
+      "maxMp": 15.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "helmet",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_azure_hood",
-    "merge_name": "碧蓝丝绸兜帽",
+    "mergeKey": "testTailorAzureHood",
+    "mergeName": "碧蓝丝绸兜帽",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 142,
@@ -3825,33 +3181,25 @@
     "stats": {
       "speed": 3.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "helmet",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_silk_headband",
-    "merge_name": "丝绸头带",
+    "mergeKey": "testTailorSilkHeadband",
+    "mergeName": "丝绸头带",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 143,
@@ -3862,36 +3210,28 @@
     "sprite": "",
     "stats": {
       "def": 5.0,
-      "max_hp": 25.0,
+      "maxHp": 25.0,
       "speed": 2.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
       "slot": "armor",
-      "skill_ids": [],
-      "affix_pool": []
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_crimson_vest",
-    "merge_name": "深红丝绸背心",
+    "mergeKey": "testTailorCrimsonVest",
+    "mergeName": "深红丝绸背心",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 144,
@@ -3903,33 +3243,25 @@
     "stats": {
       "def": 3.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
-      "slot": "shoulder_l",
-      "skill_ids": [],
-      "affix_pool": []
+      "slot": "shoulderL",
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_wool_shoulder_l",
-    "merge_name": "双线毛料护肩·左",
+    "mergeKey": "testTailorWoolShoulderL",
+    "mergeName": "双线毛料护肩·左",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 145,
@@ -3941,33 +3273,25 @@
     "stats": {
       "def": 3.0
     },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "equipment",
-      "slot": "shoulder_r",
-      "skill_ids": [],
-      "affix_pool": []
+      "slot": "shoulderR",
+      "skillIds": [],
+      "affixPool": []
     },
-    "category_name": "装备",
+    "categoryName": "装备",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "test_tailor_wool_shoulder_r",
-    "merge_name": "双线毛料护肩·右",
+    "mergeKey": "testTailorWoolShoulderR",
+    "mergeName": "双线毛料护肩·右",
     "next": "",
     "quality": "1",
-    "equip_type": "armor"
+    "equipType": "armor"
   },
   {
     "id": 146,
@@ -3976,47 +3300,35 @@
     "desc": "参考魔兽世界 Minor Healing Potion。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "potion_minor_healing",
-    "merge_name": "初级治疗药水",
+    "mergeKey": "potionMinorHealing",
+    "mergeName": "初级治疗药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 40.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 40.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 40.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4026,47 +3338,35 @@
     "desc": "参考魔兽世界 Lesser Healing Potion。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "potion_lesser_healing",
-    "merge_name": "次级治疗药水",
+    "mergeKey": "potionLesserHealing",
+    "mergeName": "次级治疗药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 80.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 80.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 80.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4076,47 +3376,35 @@
     "desc": "参考魔兽世界 Healing Potion。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "potion_healing",
-    "merge_name": "治疗药水",
+    "mergeKey": "potionHealing",
+    "mergeName": "治疗药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 120.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 120.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 120.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4126,98 +3414,74 @@
     "desc": "参考魔兽世界 Lesser Mana Potion。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "potion_lesser_mana",
-    "merge_name": "次级法力药水",
+    "mergeKey": "potionLesserMana",
+    "mergeName": "次级法力药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "mp": 25.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 25.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 25.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 150,
-    "tag": "potion_greater_mana",
+    "tag": "potionGreaterMana",
     "name": "强效法力药水",
     "category": "consumable",
     "desc": "参考魔兽世界 Greater Mana Potion。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "potion_greater_mana",
-    "merge_name": "强效法力药水",
+    "mergeKey": "potionGreaterMana",
+    "mergeName": "强效法力药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "mp": 50.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 50.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 50.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4227,47 +3491,35 @@
     "desc": "战斗符测试数据。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_healing",
-    "merge_name": "战斗治疗符",
+    "mergeKey": "talismanHealing",
+    "mergeName": "战斗治疗符",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 50.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 50.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 50.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4277,47 +3529,35 @@
     "desc": "战斗符测试数据。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_mana",
-    "merge_name": "战斗法力符",
+    "mergeKey": "talismanMana",
+    "mergeName": "战斗法力符",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "mp": 30.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 30.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 30.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4327,50 +3567,38 @@
     "desc": "使目标迟缓 2 回合。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_frost",
-    "merge_name": "霜寒符",
+    "mergeKey": "talismanFrost",
+    "mergeName": "霜寒符",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "enemy",
       "status": "迟缓",
       "duration": 2.0
     },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "迟缓",
-    "battle_status_rounds": 2.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "迟缓",
+    "battleStatusRounds": 2.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0,
-    "rune_type": "frost"
+    "runeType": "frost"
   },
   {
     "id": 154,
@@ -4379,135 +3607,97 @@
     "desc": "使目标眩晕 1 回合。",
     "icon": "lightning-arc",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_stun",
-    "merge_name": "眩晕符",
+    "mergeKey": "talismanStun",
+    "mergeName": "眩晕符",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "enemy",
       "status": "眩晕",
       "duration": 1.0
     },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "眩晕",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "眩晕",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0,
-    "rune_type": "stun"
+    "runeType": "stun"
   },
   {
     "id": 155,
     "name": "透视符",
     "category": "consumable",
-    "desc": "双击使用，获得 60 秒透视。",
+    "desc": "双击使用，获得透视。",
     "icon": "crystal-eye",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "buff",
-      "buff_id": "reveal",
+      "buffId": "reveal",
       "name": "透视",
-      "duration_seconds": 600.0,
-      "mods": {
-
-      }
+      "durationSeconds": 600.0,
+      "mods": {}
     },
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_reveal",
-    "merge_name": "透视符",
+    "mergeKey": "talismanReveal",
+    "mergeName": "透视符",
     "next": "",
-    "battle_use": {
-
-    },
+    "battleUse": {},
     "quality": 1.0
   },
   {
     "id": 156,
     "name": "神行符",
     "category": "consumable",
-    "desc": "双击使用，获得 60 秒神行加速。",
+    "desc": "双击使用，获得神行加速。",
     "icon": "feather",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
     "grant": {
       "type": "buff",
-      "buff_id": "swift",
+      "buffId": "swift",
       "name": "神行",
-      "duration_seconds": 600.0,
+      "durationSeconds": 600.0,
       "mods": {
-        "speed_pct": 0.2
+        "speedPct": 0.2
       }
     },
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "talisman_swift",
-    "merge_name": "神行符",
+    "mergeKey": "talismanSwift",
+    "mergeName": "神行符",
     "next": "",
-    "battle_use": {
-
-    },
+    "battleUse": {},
     "quality": 1.0
   },
   {
@@ -4517,98 +3707,74 @@
     "desc": "合成测试产物。",
     "icon": "healing",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "synth_greater_healing",
-    "merge_name": "强效治疗药水",
+    "mergeKey": "synthGreaterHealing",
+    "mergeName": "强效治疗药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "heal": 150.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 150.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 150.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
     "id": 158,
-    "tag": "synth_greater_mana",
+    "tag": "synthGreaterMana",
     "name": "强效法力药水",
     "category": "consumable",
     "desc": "合成测试产物。",
     "icon": "crystal-ball",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "消耗品",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "消耗品",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "synth_greater_mana",
-    "merge_name": "强效法力药水",
+    "mergeKey": "synthGreaterMana",
+    "mergeName": "强效法力药水",
     "next": "",
-    "battle_use": {
+    "battleUse": {
       "target": "ally",
       "mp": 60.0
     },
-    "battle_item_type": "medicine",
-    "battle_target": "ally",
-    "battle_range": 1.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.0,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 60.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
+    "battleItemType": "medicine",
+    "battleTarget": "ally",
+    "battleRange": 1.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.0,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 60.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
     "quality": 1.0
   },
   {
@@ -4618,30 +3784,18 @@
     "desc": "双击学习：初级治疗药水。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_alchemy_minor_healing",
-    "merge_name": "初级治疗药水·图纸",
+    "mergeKey": "bpAlchemyMinorHealing",
+    "mergeName": "初级治疗药水·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4652,30 +3806,18 @@
     "desc": "双击学习：次级治疗药水。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_alchemy_lesser_healing",
-    "merge_name": "次级治疗药水·图纸",
+    "mergeKey": "bpAlchemyLesserHealing",
+    "mergeName": "次级治疗药水·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4686,30 +3828,18 @@
     "desc": "双击学习：治疗药水。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_alchemy_healing",
-    "merge_name": "治疗药水·图纸",
+    "mergeKey": "bpAlchemyHealing",
+    "mergeName": "治疗药水·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4720,65 +3850,41 @@
     "desc": "双击学习：次级法力药水。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_alchemy_lesser_mana",
-    "merge_name": "次级法力药水·图纸",
+    "mergeKey": "bpAlchemyLesserMana",
+    "mergeName": "次级法力药水·图纸",
     "next": "",
     "quality": 1.0
   },
   {
     "id": 163,
-    "tag": "bp_alchemy_greater_mana",
+    "tag": "bpAlchemyGreaterMana",
     "name": "强效法力药水·图纸",
     "category": "blueprint",
     "desc": "双击学习：强效法力药水。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_alchemy_greater_mana",
-    "merge_name": "强效法力药水·图纸",
+    "mergeKey": "bpAlchemyGreaterMana",
+    "mergeName": "强效法力药水·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4789,30 +3895,18 @@
     "desc": "双击学习：学徒宽斧。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_forge_apprentice_axe",
-    "merge_name": "学徒宽斧·图纸",
+    "mergeKey": "bpForgeApprenticeAxe",
+    "mergeName": "学徒宽斧·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4823,30 +3917,18 @@
     "desc": "双击学习：学徒战靴。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_forge_apprentice_boots",
-    "merge_name": "学徒战靴·图纸",
+    "mergeKey": "bpForgeApprenticeBoots",
+    "mergeName": "学徒战靴·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4857,30 +3939,18 @@
     "desc": "双击学习：学徒皮甲。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_forge_leather_doublet",
-    "merge_name": "学徒皮甲·图纸",
+    "mergeKey": "bpForgeLeatherDoublet",
+    "mergeName": "学徒皮甲·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4891,30 +3961,18 @@
     "desc": "双击学习：熟练工板甲胸。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_forge_splint_cuirass",
-    "merge_name": "熟练工板甲胸·图纸",
+    "mergeKey": "bpForgeSplintCuirass",
+    "mergeName": "熟练工板甲胸·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4925,30 +3983,18 @@
     "desc": "双击学习：学徒圣盾。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_forge_sacred_targe",
-    "merge_name": "学徒圣盾·图纸",
+    "mergeKey": "bpForgeSacredTarge",
+    "mergeName": "学徒圣盾·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4959,30 +4005,18 @@
     "desc": "双击学习：亚麻腰带。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_tailor_linen_belt",
-    "merge_name": "亚麻腰带·图纸",
+    "mergeKey": "bpTailorLinenBelt",
+    "mergeName": "亚麻腰带·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -4993,30 +4027,18 @@
     "desc": "双击学习：碧蓝丝绸兜帽。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_tailor_azure_hood",
-    "merge_name": "碧蓝丝绸兜帽·图纸",
+    "mergeKey": "bpTailorAzureHood",
+    "mergeName": "碧蓝丝绸兜帽·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5027,30 +4049,18 @@
     "desc": "双击学习：丝绸头带。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_tailor_silk_headband",
-    "merge_name": "丝绸头带·图纸",
+    "mergeKey": "bpTailorSilkHeadband",
+    "mergeName": "丝绸头带·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5061,30 +4071,18 @@
     "desc": "双击学习：深红丝绸背心。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_tailor_crimson_vest",
-    "merge_name": "深红丝绸背心·图纸",
+    "mergeKey": "bpTailorCrimsonVest",
+    "mergeName": "深红丝绸背心·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5095,30 +4093,18 @@
     "desc": "双击学习：双线毛料护肩。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_tailor_wool_shoulders",
-    "merge_name": "双线毛料护肩·图纸",
+    "mergeKey": "bpTailorWoolShoulders",
+    "mergeName": "双线毛料护肩·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5129,30 +4115,18 @@
     "desc": "双击学习：战斗治疗符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_healing",
-    "merge_name": "战斗治疗符·图纸",
+    "mergeKey": "bpTalismanHealing",
+    "mergeName": "战斗治疗符·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5163,30 +4137,18 @@
     "desc": "双击学习：战斗法力符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_mana",
-    "merge_name": "战斗法力符·图纸",
+    "mergeKey": "bpTalismanMana",
+    "mergeName": "战斗法力符·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5197,30 +4159,18 @@
     "desc": "双击学习：霜寒符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_frost",
-    "merge_name": "霜寒符·图纸",
+    "mergeKey": "bpTalismanFrost",
+    "mergeName": "霜寒符·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5231,30 +4181,18 @@
     "desc": "双击学习：眩晕符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_stun",
-    "merge_name": "眩晕符·图纸",
+    "mergeKey": "bpTalismanStun",
+    "mergeName": "眩晕符·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5265,30 +4203,18 @@
     "desc": "双击学习：透视符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_reveal",
-    "merge_name": "透视符·图纸",
+    "mergeKey": "bpTalismanReveal",
+    "mergeName": "透视符·图纸",
     "next": "",
     "quality": 1.0
   },
@@ -5299,411 +4225,162 @@
     "desc": "双击学习：神行符。测试配方，暂不要求工作台。",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "grant": {},
+    "categoryName": "图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
+    "maxTier": 1.0,
     "final": true,
-    "merge_key": "bp_talisman_swift",
-    "merge_name": "神行符·图纸",
-    "next": "",
-    "quality": 1.0
-  },
-  {
-    "id": 180,
-    "name": "强效治疗药水·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：强效治疗药水。测试配方，暂不要求工作台。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_greater_healing",
-    "merge_name": "强效治疗药水·图纸",
-    "next": "",
-    "quality": 1.0
-  },
-  {
-    "id": 181,
-    "tag": "bp_synth_greater_mana",
-    "name": "强效法力药水·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：强效法力药水。测试配方，暂不要求工作台。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_greater_mana",
-    "merge_name": "强效法力药水·图纸",
-    "next": "",
-    "quality": 1.0
-  },
-  {
-    "id": 182,
-    "name": "皇家红宝石·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：皇家红宝石。测试配方，暂不要求工作台。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_royal_ruby",
-    "merge_name": "皇家红宝石·图纸",
-    "next": "",
-    "quality": 1.0
-  },
-  {
-    "id": 183,
-    "name": "合成心法·烈焰·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：合成心法·烈焰。测试配方，暂不要求工作台。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_heart_flame",
-    "merge_name": "合成心法·烈焰·图纸",
-    "next": "",
-    "quality": 1.0
-  },
-  {
-    "id": 184,
-    "name": "合成法器·聚灵珠·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：合成法器·聚灵珠。测试配方，暂不要求工作台。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_artifact_orb",
-    "merge_name": "合成法器·聚灵珠·图纸",
+    "mergeKey": "bpTalismanSwift",
+    "mergeName": "神行符·图纸",
     "next": "",
     "quality": 1.0
   },
   {
     "id": 185,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "主手武器·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：烈焰附魔。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 186,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "副手武器·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：霜寒附魔。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 187,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "头盔·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：汲血附魔。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 188,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "左肩甲·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "",
-    "merge_name": "",
+    "maxTier": 1.0,
+    "mergeKey": "",
+    "mergeName": "",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：雷罚附魔。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "quality": 1.0
-  },
-  {
-    "id": 189,
-    "name": "丹炉·图纸",
-    "category": "blueprint",
-    "desc": "双击学习：丹炉。",
-    "icon": "scroll-unfurled",
-    "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "grant": {
-
-    },
-    "category_name": "图纸",
-    "tier": 1.0,
-    "max_tier": 1.0,
-    "final": true,
-    "merge_key": "bp_synth_heart_flame",
-    "merge_name": "合成心法·烈焰·图纸",
-    "next": "",
     "quality": 1.0
   },
   {
     "id": 190,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "左手套·属性附魔图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "bp_enchant_test_agility",
-    "merge_name": "附魔武器·敏捷·图纸",
+    "maxTier": 1.0,
+    "mergeKey": "bpEnchantTestAgility",
+    "mergeName": "附魔武器·敏捷·图纸",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：附魔武器·敏捷。",
     "final": true,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 191,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "胸甲·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "bp_enchant_test_lifesteal",
-    "merge_name": "附魔武器·吸血·图纸",
+    "maxTier": 1.0,
+    "mergeKey": "bpEnchantTestLifesteal",
+    "mergeName": "附魔武器·吸血·图纸",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：附魔武器·吸血。",
     "final": true,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 192,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "靴子·触发效果图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "bp_enchant_test_frost",
-    "merge_name": "附魔武器·冰霜·图纸",
+    "maxTier": 1.0,
+    "mergeKey": "bpEnchantTestFrost",
+    "mergeName": "附魔武器·冰霜·图纸",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：附魔武器·冰霜。",
     "final": true,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
   {
     "id": 193,
     "category": "blueprint",
-    "category_name": "图纸",
+    "categoryName": "图纸",
     "name": "腰带·属性附魔图纸",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "bp_enchant_test_thunder",
-    "merge_name": "附魔武器·雷霆·图纸",
+    "maxTier": 1.0,
+    "mergeKey": "bpEnchantTestThunder",
+    "mergeName": "附魔武器·雷霆·图纸",
     "next": "",
     "icon": "scroll-unfurled",
     "desc": "双击学习：附魔武器·雷霆。",
     "final": true,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
     "quality": 1.0
   },
@@ -5715,44 +4392,32 @@
     "quality": "1",
     "icon": "flame",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {
       "action": "rune",
       "target": "enemy",
       "range": 4.0,
-      "damage_ratio": 1.5,
-      "damage_flat": 5.0
+      "damageRatio": 1.5,
+      "damageFlat": 5.0
     },
-    "grant": {
-
-    },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.5,
-    "battle_damage_flat": 5.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
-    "rune_type": "fire"
+    "grant": {},
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.5,
+    "battleDamageFlat": 5.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
+    "runeType": "fire"
   },
   {
     "id": 195,
@@ -5762,27 +4427,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 196,
@@ -5792,27 +4443,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 197,
@@ -5822,27 +4459,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 198,
@@ -5852,27 +4475,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 199,
@@ -5882,27 +4491,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 200,
@@ -5912,27 +4507,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 201,
@@ -5942,27 +4523,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 202,
@@ -5972,27 +4539,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 203,
@@ -6002,27 +4555,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 204,
@@ -6032,27 +4571,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 205,
@@ -6062,27 +4587,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 206,
@@ -6092,27 +4603,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 207,
@@ -6122,27 +4619,13 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 208,
@@ -6152,51 +4635,31 @@
     "quality": "1",
     "icon": "scroll-unfurled",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_use": {
-
-    },
-    "grant": {
-
-    }
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleUse": {},
+    "grant": {}
   },
   {
     "id": 209,
     "category": "consumable",
-    "category_name": "消耗品",
+    "categoryName": "消耗品",
     "name": "羽毛",
     "tier": 1.0,
-    "max_tier": 1.0,
-    "merge_key": "con_revive_feather",
-    "merge_name": "羽毛",
+    "maxTier": 1.0,
+    "mergeKey": "conReviveFeather",
+    "mergeName": "羽毛",
     "next": "",
     "icon": "feather",
     "desc": "复活符。战斗失败时使用：消耗 1 个，回到当前地图的出生点并恢复全队状态；日常增益不清空。",
     "final": false,
-    "grant": {
-
-    },
-    "stats": {
-
-    },
+    "grant": {},
+    "stats": {},
     "sprite": "",
-    "battle_use": {
-
-    },
+    "battleUse": {},
     "quality": 1.0
   },
   {
@@ -6207,44 +4670,32 @@
     "quality": "1",
     "icon": "lightning-arc",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "point",
-    "battle_radius": 0.0,
-    "battle_damage_ratio": 1.2,
-    "battle_damage_flat": 25.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
-    "battle_use": {
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "point",
+    "battleRadius": 0.0,
+    "battleDamageRatio": 1.2,
+    "battleDamageFlat": 25.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
+    "battleUse": {
       "action": "rune",
       "target": "enemy",
       "range": 4.0,
-      "damage_ratio": 1.2,
-      "damage_flat": 25.0
+      "damageRatio": 1.2,
+      "damageFlat": 25.0
     },
-    "grant": {
-
-    },
-    "rune_type": "thunder"
+    "grant": {},
+    "runeType": "thunder"
   },
   {
     "id": 211,
@@ -6254,46 +4705,34 @@
     "quality": "1",
     "icon": "feather",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "circle",
-    "battle_radius": 2.0,
-    "battle_damage_ratio": 0.7,
-    "battle_damage_flat": 8.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "",
-    "battle_status_rounds": 1.0,
-    "battle_status_stacks": 1.0,
-    "battle_use": {
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "circle",
+    "battleRadius": 2.0,
+    "battleDamageRatio": 0.7,
+    "battleDamageFlat": 8.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "",
+    "battleStatusRounds": 1.0,
+    "battleStatusStacks": 1.0,
+    "battleUse": {
       "action": "rune",
       "target": "enemy",
       "range": 4.0,
       "shape": "circle",
-      "aoe_radius": 2.0,
-      "damage_ratio": 0.7,
-      "damage_flat": 8.0
+      "aoeRadius": 2.0,
+      "damageRatio": 0.7,
+      "damageFlat": 8.0
     },
-    "grant": {
-
-    },
-    "rune_type": "wind"
+    "grant": {},
+    "runeType": "wind"
   },
   {
     "id": 212,
@@ -6303,46 +4742,114 @@
     "quality": "1",
     "icon": "skull-mask",
     "sprite": "",
-    "stats": {
-
-    },
-    "skills": {
-
-    },
-    "heart_methods": {
-
-    },
-    "talents": {
-
-    },
-    "equipment": {
-
-    },
-    "battle_item_type": "rune",
-    "battle_target": "enemy",
-    "battle_range": 4.0,
-    "battle_shape": "circle",
-    "battle_radius": 2.0,
-    "battle_damage_ratio": 0.3,
-    "battle_damage_flat": 0.0,
-    "battle_heal": 0.0,
-    "battle_mp": 0.0,
-    "battle_status": "中毒",
-    "battle_status_rounds": 3.0,
-    "battle_status_stacks": 1.0,
-    "battle_use": {
+    "stats": {},
+    "skills": {},
+    "heartMethods": {},
+    "talents": {},
+    "equipment": {},
+    "battleItemType": "rune",
+    "battleTarget": "enemy",
+    "battleRange": 4.0,
+    "battleShape": "circle",
+    "battleRadius": 2.0,
+    "battleDamageRatio": 0.3,
+    "battleDamageFlat": 0.0,
+    "battleHeal": 0.0,
+    "battleMp": 0.0,
+    "battleStatus": "中毒",
+    "battleStatusRounds": 3.0,
+    "battleStatusStacks": 1.0,
+    "battleUse": {
       "action": "rune",
       "target": "enemy",
       "range": 4.0,
       "shape": "circle",
-      "aoe_radius": 2.0,
-      "damage_ratio": 0.3,
+      "aoeRadius": 2.0,
+      "damageRatio": 0.3,
       "status": "中毒",
       "duration": 3.0
     },
+    "grant": {},
+    "runeType": "poison"
+  },
+  {
+    "id": 213,
+    "category": "equipment",
+    "categoryName": "装备",
+    "name": "青玉项链",
+    "tier": 1.0,
+    "maxTier": 1.0,
+    "mergeKey": "equipNecklace",
+    "mergeName": "青玉项链",
+    "next": "",
+    "icon": "heart-key",
+    "desc": "占位饰品，名称、数值、图标都可改。",
+    "final": true,
     "grant": {
-
+      "type": "equipment",
+      "slot": "necklace",
+      "skillIds": [],
+      "affixPool": []
     },
-    "rune_type": "poison"
+    "stats": {
+      "maxHp": 20.0
+    },
+    "sprite": "",
+    "quality": "1",
+    "equipType": "accessory"
+  },
+  {
+    "id": 214,
+    "category": "equipment",
+    "categoryName": "装备",
+    "name": "赤铜戒指",
+    "tier": 1.0,
+    "maxTier": 1.0,
+    "mergeKey": "equipRing",
+    "mergeName": "赤铜戒指",
+    "next": "",
+    "icon": "ring",
+    "desc": "占位饰品，名称、数值、图标都可改。",
+    "final": true,
+    "grant": {
+      "type": "equipment",
+      "slot": "ring",
+      "skillIds": [],
+      "affixPool": []
+    },
+    "stats": {
+      "atk": 2.0,
+      "crit": 0.01
+    },
+    "sprite": "",
+    "quality": "1",
+    "equipType": "accessory"
+  },
+  {
+    "id": 215,
+    "category": "equipment",
+    "categoryName": "装备",
+    "name": "灵纹手镯",
+    "tier": 1.0,
+    "maxTier": 1.0,
+    "mergeKey": "equipBracelet",
+    "mergeName": "灵纹手镯",
+    "next": "",
+    "icon": "lightning-arc",
+    "desc": "占位饰品，名称、数值、图标都可改。",
+    "final": true,
+    "grant": {
+      "type": "equipment",
+      "slot": "bracelet",
+      "skillIds": [],
+      "affixPool": []
+    },
+    "stats": {
+      "def": 2.0,
+      "dodge": 0.01
+    },
+    "sprite": "",
+    "quality": "1",
+    "equipType": "accessory"
   }
 ]

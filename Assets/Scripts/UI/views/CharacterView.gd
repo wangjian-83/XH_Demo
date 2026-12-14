@@ -147,6 +147,10 @@ var lastBlueprintClickSlot := -1
 
 var lastBlueprintClickMs := 0
 
+var lastHeartBookClickSlot := -1
+
+var lastHeartBookClickMs := 0
+
 var lastEquipClickIndex := -1
 
 var lastEquipClickMs := 0
@@ -895,7 +899,7 @@ func InstanceAttrLines(instance: Dictionary) -> Array:
 		_lines.append("技能「%s」" % str(data.Skill(_skillKey).get("name", _skillKey)))
 	var _enchantId := str(instance.get("enchantId", ""))
 	if not _enchantId.is_empty():
-		var _enchantDef: Dictionary = data.Enchantment(_enchantId)
+		var _enchantDef: Dictionary = data.Affix(_enchantId)
 		var _enchantMods := ModsText(_enchantDef.get("mods", {}) as Dictionary)
 		_lines.append(("附魔「%s」" % str(_enchantDef.get("name", _enchantId))) \
 			+ ("" if _enchantMods.is_empty() else "：" + _enchantMods))
@@ -1055,6 +1059,16 @@ func OnBagCellPressed(index: int) -> void:
 			return
 		lastBlueprintClickSlot = index
 		lastBlueprintClickMs = _now
+	if IsHeartManual(_def) and not Input.is_key_pressed(KEY_SHIFT):
+		var _now := Time.get_ticks_msec()
+		if lastHeartBookClickSlot == index and _now - lastHeartBookClickMs <= 400:
+			lastHeartBookClickSlot = -1
+			UseHeartManual(_stack, _def)
+			return
+		lastHeartBookClickSlot = index
+		lastHeartBookClickMs = _now
+		FocusHintEnd("再点一次学习：%s" % str(_def.get("name", "")))
+		return
 	if str(_def.get("category", "")) == "equipment" and not Input.is_key_pressed(KEY_SHIFT):
 		if not bool(_def.get("final", false)):
 			FocusHintEnd("先合成到完整形态再穿")
@@ -1208,6 +1222,37 @@ func LearnBlueprint(stack: Dictionary, def: Dictionary) -> void:
 	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "blueprintLearn", "tag": _tag})
 	Refresh()
 
+
+
+func IsHeartManual(def: Dictionary) -> bool:
+	var _grant: Variant = def.get("grant", {})
+	if not (_grant is Dictionary):
+		return false
+	var _grantDict: Dictionary = _grant
+	return str(_grantDict.get("type", "")) == "heartMethod" \
+		and not str(_grantDict.get("heartId", "")).strip_edges().is_empty()
+
+
+func UseHeartManual(stack: Dictionary, def: Dictionary) -> void:
+	if meta == null:
+		hintLabel.text = "养成模块没装载"
+		return
+	var _grant: Dictionary = def.get("grant", {})
+	var _heartId := str(_grant.get("heartId", "")).strip_edges()
+	var _result: Dictionary = meta.LearnHeartMethod(heroId, _heartId)
+	if not bool(_result.get("ok", false)):
+		var _msg := str(_result.get("message", "学习失败"))
+		hintLabel.text = _msg
+		if UIMgr.IsLive():
+			UIMgr.Instance.Toast(_msg)
+		return
+	data.RemoveUid(str(stack.get("uid", "")), 1)
+	var _text := "已掌握心法：%s" % str(_result.get("name", _heartId))
+	hintLabel.text = _text
+	if UIMgr.IsLive():
+		UIMgr.Instance.Toast(_text)
+	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "heartManual", "heartId": _heartId})
+	Refresh()
 
 
 func OnSplitHold(result: Dictionary) -> void:

@@ -57,6 +57,16 @@ func Talent(_talentId: String) -> Dictionary:
 	return {}
 
 
+# 角色天赋（每个角色选用一套）
+func TalentTree(_talentTreeId: String) -> Dictionary:
+	return {}
+
+
+# 天赋节点（天赋里的可选条目）
+func TalentNode(_talentNodeId: String) -> Dictionary:
+	return {}
+
+
 # 调用点：Meta/MetaService.gd（装配心法）
 func HeartMethod(_heartId: String) -> Dictionary:
 	return {}
@@ -64,11 +74,6 @@ func HeartMethod(_heartId: String) -> Dictionary:
 
 # 调用点：Meta/MetaService.gd（装备词条修正）
 func Affix(_affixId: String) -> Dictionary:
-	return {}
-
-
-# 调用点：Meta/MetaService.gd（附魔名与触发效果）
-func Enchantment(_enchantId: String) -> Dictionary:
 	return {}
 
 

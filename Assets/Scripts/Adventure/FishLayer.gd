@@ -43,6 +43,10 @@ const FISH_SPOT_REBUILD := 2.0
 const FISH_WAKE_MAX := 3.0
 # 收竿/离开鱼窝后的静默期,这窝鱼 10 秒内不跳，之后才恢复 .
 const FISH_RESUME_CD := 10.0
+# 鱼跃节点并发上限。每个鱼跃节点 = 4 块 FishSplash(每块 16 个 instance uniform) + 1 块 FishBody(3 个)，
+# 约 67 个实例槽；GLES3 硬件全局上限 4096，超限后引擎每帧报 "Too many instances using shader instance variables"
+# 并卡在绘制上。4096 / 67 ≈ 61，取 48 留余量给其它吃实例槽的特效。超限的鱼点降级为只有水面标记、不演跳。
+const FISH_INSTANCE_CAP := 48
 
 # —— 场景引用与依赖（setup 传入，不找视图）—— .
 var ObjectsLayer: Node2D = null
@@ -70,6 +74,8 @@ var MapClip: Control = null
 var fishSpots: Array = []
 # 用完还回来的鱼节点，下次铺窝先从这里拿，不反复 new/free .
 var fishFree: Array = []
+# 已创建且未销毁的鱼跃节点总数（含空闲复用的）。它直接决定实例槽占用，上限见 FISH_INSTANCE_CAP .
+var liveFishNodes := 0
 # 鱼重建 .
 var fishRebuild := 0.0
 # remove_spot 摘除过的格子记在这儿，自动重铺不再往这些格子上补窝 .
@@ -122,6 +128,7 @@ func Teardown() -> void:
 		if _fx != null and is_instance_valid(_fx):
 			_fx.queue_free()
 	fishFree.clear()
+	liveFishNodes = 0
 	spotBanned.clear()
 	fishRebuild = 0.0
 	map = {}
@@ -440,8 +447,10 @@ func MakeFishSpot(cell: Vector2i) -> Dictionary:
 		# 起跳时刻先随机铺开、每条再给一个自己的节奏倍率，
 		# 不然一个窝里的几条鱼会永远齐步跳。
 		var _fx := TakeFishNode()
-		if _fx != null:
-			_fx.position = _at
+		if _fx == null:
+			# 并发到顶（实例槽上限）：这个窝少几条鱼，水面标记照留。
+			break
+		_fx.position = _at
 		_fish.append({
 			"fx": _fx,
 			"next": randf_range(0.0, FISH_WAKE_MAX),
@@ -501,12 +510,17 @@ func TakeFishNode() -> Node2D:
 		var _fx := fishFree.pop_back() as Node2D
 		if _fx != null and is_instance_valid(_fx):
 			return _fx
+	# 新建前卡并发上限：每个鱼跃节点吃约 67 个实例槽，超硬件 4096 会每帧报错并卡在绘制上。
+	# 到顶就返回 null，鱼点保留水面标记、不演跳（Play 调用点都判了 null）。
+	if liveFishNodes >= FISH_INSTANCE_CAP:
+		return null
 	var _node := FISH_FX.new()
 	_node.name = "FishJump"
 	# 鱼和景物同一套层序：由物件流式件的 Y 排序写 z，迷雾（4096）盖在所有物件之上。
 	# 未探索水面上的鱼会被雾遮住，和树/山一致。
 	_node.set_meta("fishFx", true)
 	ObjectsLayer.add_child(_node)
+	liveFishNodes += 1
 	return _node
 
 

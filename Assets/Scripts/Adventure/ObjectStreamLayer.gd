@@ -18,8 +18,6 @@ const POOL_RESIDENT := 10
 const POOL_TTL := 300.0
 # 换窗差集的单帧消化预算（微秒）,跨区域要一次性挂/收几百个 token，一次干完单帧, 50~140ms 会明显卡顿（perf 实测） .
 const STREAM_SLICE_US := 3000
-# 风摆实例槽上限：GLES3 硬件实测 4096 个实例槽，每棵树吃 3 个（相位/摆幅/风强） .
-const WIND_INSTANCE_CAP := 1200
 # 懒树阈值,地图面积（格）超过这个数才把森林树立绘推迟到进视野时现建 .
 const LAZY_TREE_AREA := 65536
 # 懒树开局热身,每个树池 key 先备这么多 token（首次注册的常驻预热之外再补一批） .
@@ -28,7 +26,7 @@ const TREE_POOL_PREWARM := 12
 const LOAD_SLICE_US := 8000
 # 树/灌木的摆动幅度比例（原 WorldView.WIND_SWAY_RATIO） .
 const WIND_SWAY_RATIO := 0.06
-# 树风摆 shader,相位/摆幅/风强全是每棵树自己的 instance uniform，动画在 shader 里自管 .
+# 树风摆 shader,共享材质只收档位/风向/范围，逐树差异在 shader 内按地图坐标散列 .
 const WIND_SHADER := preload("res://Assets/Resources/Shaders/WeatherWind.gdshader")
 # 全局风包络的淡入淡出基准速度（每秒）,旧实现满档 0.4/秒，包络归一化后按满档倍率折算 .
 const WIND_FADE_RATE := 0.4
@@ -111,10 +109,13 @@ var HeroSize := Vector2(150, 176)
 var heroArtScale := 0.8
 # —— 树风摆（消息驱动，与镜头/角色无关）——, 风由天气件发 Topics.WEATHER_WIND 消息（风域圆 + 档位倍率） .
 var windMaterial: ShaderMaterial = null
-# 正在吃风摆实例槽的 token 数（上限见 WIND_INSTANCE_CAP，硬件上限实测 4096） .
-var windUsers := 0
 # 当前生效的风域,每项 {center, radius, soft, amplitude}（map-root 像素） .
 var windZones: Array = []
+# 两档强度，由天气消息随档位一起下发 .
+var windAmpLight := 1.5
+var windAmpStrong := 3.0
+# 上次写进 shader 的 MapRoot 画布原点，镜头移动时同步，保证逐树相位不漂 .
+var windMapOrigin := Vector2.INF
 # 全局包络 0..1,只在起风/停风时淡变，稳态不写材质 .
 var windEnv := 0.0
 # wind环境目标 .
@@ -224,12 +225,13 @@ func Setup(objectsLayerNode: Node2D, fogLayerNode, poolManagerNode,
 	self.scorchedTint = scorchedTint
 	self.HeroSize = heroSize
 	self.heroArtScale = heroArtScale
-	# 风摆材质归本件：树 token 在 _acquire 时把"自己的相位/摆幅/风强"写进这张立绘的实例槽，
-	# 树怎么摆由 shader 自己按 TIME 跑；本件只在收到风消息与淡变时动材质。
+	# 树/灌木共享同一张风摆材质：档位、风向、范围走普通 uniform，逐树差异由 shader 按地图坐标散列。
 	windMaterial = ShaderMaterial.new()
 	windMaterial.shader = WIND_SHADER
 	windMaterial.set_shader_parameter("wind", 0.0)
 	windMaterial.set_shader_parameter("wind_fast", 0.0)
+	windMaterial.set_shader_parameter("wind_amp_light", windAmpLight)
+	windMaterial.set_shader_parameter("wind_amp_strong", windAmpStrong)
 	if windSub < 0:
 		windSub = Kernel.Events.Subscribe(Topics.WEATHER_WIND, OnWindMessage, 0, false, self)
 	self.textureLoader = textureLoader
@@ -258,19 +260,23 @@ func OnWindMessage(payload: Variant = null) -> void:
 			_zones.append(_zone)
 			_peakAmplitude = maxf(_peakAmplitude, float(_zone.get("amplitude", 0.0)))
 	windZones = _zones
+	windAmpLight = float(_message.get("light_amp", windAmpLight))
+	windAmpStrong = float(_message.get("strong_amp", windAmpStrong))
+	SyncWindMapOrigin()
 	windFastTarget = 1.0 if bool(_message.get("moderate", false)) else 0.0
 	if _zones.is_empty():
 		# 风停：包络落回 0，树自己把最后这段摆完就静止（相位不回零，不会抽一下）。
 		windEnvTarget = 0.0
 	else:
 		windEnvTarget = 1.0
-		# 包络归一化后按满档倍率折算：满档 0.4/秒 的旧节奏在微风/中风两档都保持不变。
+		# 包络归一化后按满档倍率折算：满档 0.4/秒 的旧节奏在微风/大风两档都保持不变。
 		if _peakAmplitude > 0.0:
 			windEnvRate = WIND_FADE_RATE / _peakAmplitude
 	if windMaterial != null:
 		windMaterial.set_shader_parameter("wind_dir", float(_message.get("dir", -1.0)))
-	# 起风/换档：立刻把每棵树的目标风强换掉（起风时包络从 0 淡入，看不到跳变）。
-	# 停风：先留着最后的风强让包络把它收完，收干净那一拍再统一归零（见 _process）。
+		windMaterial.set_shader_parameter("wind_amp_light", windAmpLight)
+		windMaterial.set_shader_parameter("wind_amp_strong", windAmpStrong)
+	# 起风/换档：立刻把范围内的树挂上共享材质；停风先让包络收完，收干净再摘材质（见 _process）。
 	if not _zones.is_empty():
 		RefreshTreeWind()
 	set_process(true)
@@ -292,49 +298,36 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
-# 风消息到了,在视野里的每棵树重新算一遍"自己这一格吃到多少风" .
+# 风消息到了,按范围边界给视野内的树挂/摘共享风摆材质；不做逐树强度衰减 .
 func RefreshTreeWind() -> void:
 	for _rawCell in cellTokens.keys():
 		var _cell: Vector2i = _rawCell
-		var _strength := WindStrengthAt(_cell)
+		var _inWind := IsCellInWind(_cell)
 		for _rawToken in cellTokens[_cell]:
 			var _token := _rawToken as Control
 			if _token == null or not is_instance_valid(_token):
 				continue
+			if float(_token.get_meta("windSway", 0.0)) <= 0.0:
+				continue
 			var _sprite := _token.get_node_or_null("Sprite") as TextureRect
-			if _sprite != null and _sprite.material == windMaterial:
-				_sprite.set_instance_shader_parameter("sway_strength", _strength)
+			if _sprite != null:
+				_sprite.material = windMaterial if _inWind else null
 
 
-# 一格吃到多少风,覆盖这一格的所有风域里取最强的一条（档位倍率 × 距离衰减） .
-func WindStrengthAt(cell: Vector2i) -> float:
-	if windZones.is_empty():
-		return 0.0
+# 树心是否落在任一风域圆内；只做范围判断，不按距离衰减 .
+func IsCellInWind(cell: Vector2i) -> bool:
+	if windZones.is_empty() or cell.x < 0 or cell.y < 0:
+		return false
 	var _pos := WORLD_LOGIC.CellCenter(cell, MapH, tile)
-	var _best := 0.0
 	for _raw in windZones:
 		var _zone: Dictionary = _raw
 		var _radius := float(_zone.get("radius", 0.0))
 		if _radius <= 0.0:
 			continue
 		var _center: Vector2 = _zone.get("center", Vector2.ZERO)
-		var _dist := _pos.distance_to(_center)
-		if _dist >= _radius:
-			continue
-		var _soft := float(_zone.get("soft", 0.0))
-		var _falloff := 1.0
-		if _soft > 0.0 and _dist > _radius - _soft:
-			_falloff = clampf(1.0 - (_dist - (_radius - _soft)) / _soft, 0.0, 1.0)
-		_best = maxf(_best, _falloff * float(_zone.get("amplitude", 0.0)))
-	return _best
-
-
-# 一棵树的摆动相位,按"格子 + 池 key"散列 .
-func SwayPhaseFor(cell: Vector2i, key: StringName) -> float:
-	if cell.x < 0 or cell.y < 0:
-		return fposmod(float(hash(key) % 628) * 0.01, TAU)
-	var _seed := float(cell.x) * 12.9898 + float(cell.y) * 78.233 + float(hash(key) % 997) * 0.137
-	return fposmod(sin(_seed) * 43758.5453, 1.0) * TAU
+		if _pos.distance_to(_center) < _radius:
+			return true
+	return false
 
 
 # 世界滚轮缩放,可视格矩形按新缩放重算（调用方随后 update_streaming） .
@@ -1360,7 +1353,10 @@ func EnsurePoolKey(key: StringName) -> void:
 	poolKeys[key] = true
 	var _pool = Pool()
 	if _pool != null:
-		_pool.RegisterFactory(key, MakePooledToken, POOL_RESIDENT, POOL_RESIDENT, POOL_TTL)
+		# prewarm=0：不在注册时一次性新建一批 token（旧行为会把整批新节点塞进同一帧并挂到 Kernel 下）。
+		# 改为首次 Acquire 时懒建，创建量摊到实际挂载的帧里，由 TickStreamJob 的微秒预算兜住。
+		# 树仍走 WarmTreeTemplates 显式预热（Acquire→Release 落到正确类型组）。
+		_pool.RegisterFactory(key, MakePooledToken, 0, POOL_RESIDENT, POOL_TTL)
 
 
 # pool .
@@ -1439,26 +1435,14 @@ func ApplyToken(token: Control, spec: Dictionary, cell := Vector2i(-1, -1)) -> v
 				_sprite.pivot_offset = Vector2(_size.x * float(spec.get("artPivotX", 0.5)), _size.y)
 			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if bool(spec.get("nearest", false)) else CanvasItem.TEXTURE_FILTER_LINEAR
 			var _sway := float(spec.get("sway", 0.0))
-			# 树/灌木：共享同一份风摆材质，但相位、摆幅、风强是这张立绘自己的实例槽。
-			# 相位按格子+树种散列（跨进出视野稳定），风强按当前风域算；此后由风消息更新，
-			# 不跟镜头/角色走，shader 自己用 TIME 摆。
-			# 实例槽有硬件上限（实测 4096）：超限后引擎每帧报错并卡在绘制上，
-			# 所以超出上限的树只挂立绘、不吃风摆（静止不摆）。
-			var _hadWind := bool(token.get_meta("windOn", false))
-			var _useWind := _sway > 0.0 and windMaterial != null and \
-				(_hadWind or windUsers < WIND_INSTANCE_CAP)
-			if _useWind and not _hadWind:
-				windUsers += 1
-				token.set_meta("windOn", true)
-			elif not _useWind and _hadWind:
-				windUsers = maxi(windUsers - 1, 0)
-				token.remove_meta("windOn")
+			# 树/灌木共享同一份风摆材质：范围、档位、逐树相位差异都在 shader 内处理。
+			if _sway > 0.0:
+				token.set_meta("windSway", _sway)
+			else:
+				token.remove_meta("windSway")
+			var _useWind := _sway > 0.0 and windMaterial != null and IsCellInWind(cell)
 			if _useWind:
 				_sprite.material = windMaterial
-				_sprite.set_instance_shader_parameter("sway_phase",
-						SwayPhaseFor(cell, StringName(spec.get("key", &""))))
-				_sprite.set_instance_shader_parameter("sway_px", _sway)
-				_sprite.set_instance_shader_parameter("sway_strength", WindStrengthAt(cell))
 			else:
 				_sprite.material = null
 	var _badgeDef: Dictionary = spec.get("badge", {})
@@ -1509,10 +1493,22 @@ func IsStreaming() -> bool:
 	return not streamJob.is_empty()
 
 
+# 镜头移动时同步 MapRoot 画布原点，shader 用它把画布坐标还原成稳定的地图内坐标 .
+func SyncWindMapOrigin() -> void:
+	if windMaterial == null or MapRoot == null:
+		return
+	var _origin := MapRoot.get_global_transform_with_canvas().origin
+	if _origin == windMapOrigin:
+		return
+	windMapOrigin = _origin
+	windMaterial.set_shader_parameter("map_origin", _origin)
+
+
 # 更新streaming .
 func UpdateStreaming(force := false) -> void:
 	if map.is_empty() or MapRoot == null or MapClip == null:
 		return
+	SyncWindMapOrigin()
 	var _rect := WORLD_LOGIC.VisibleCellRect(
 		MapRoot.position, MapClip.size, MapW, MapH, tile, CameraZoom, viewMargin)
 	if _rect != streamRect:
@@ -1588,24 +1584,11 @@ func TickStreamJob() -> void:
 	if not _releaseQueue.is_empty() or not _acquireQueue.is_empty():
 		return
 	streamJob = {}
-	RecountWindUsers()
 	if _changed or not _released.is_empty():
 		var _orderT := Time.get_ticks_usec()
 		OrderApply([], ORDER_SPAN_LIMIT + 1)
 		if _perf != null:
 			_perf.call("NoteSpan", "流式序", Time.get_ticks_usec() - _orderT)
-
-
-# 按 token 的 meta 重数一遍风摆占用：换窗收挂后自愈，避免计数漂移把上限顶破 .
-func RecountWindUsers() -> void:
-	var _count := 0
-	for _rawTokens in cellTokens.values():
-		for _raw in _rawTokens:
-			var _token := _raw as Control
-			if _token != null and is_instance_valid(_token) \
-					and bool(_token.get_meta("windOn", false)):
-				_count += 1
-	windUsers = _count
 
 
 # 收掉"只靠这一格撑着"的锚点 token,锚点自己不在可视矩形里，且占地范围内也没有, 别的格里还有"本格已探索或锚点已探索"的格，就该还池 .
@@ -1807,9 +1790,6 @@ func ReleaseCell(cell: Vector2i) -> bool:
 func ReleaseToken(token: Control) -> void:
 	if token == null or not is_instance_valid(token):
 		return
-	if bool(token.get_meta("windOn", false)):
-		windUsers = maxi(windUsers - 1, 0)
-		token.remove_meta("windOn")
 	var _pool = Pool()
 	if _pool != null:
 		_pool.Release(StringName(str(token.get_meta("poolKey", ""))), token)
@@ -1845,6 +1825,7 @@ func GroupFor(poolKey: StringName) -> Node2D:
 
 
 # 层序参与节点的拍平枚举（2026-11-11 分组后口径）,类型组容器下的 token 与直挂的零散节点, （英雄/队员 token,鱼花,鸟兜底）一起返回，等价于分组前 Objects 的直挂子节点表 .
+# 池停放的 token 原地留在组里（不再搬去 Kernel），按 poolIdle 标记跳过，不参与层序/遮挡/鸟z/天气扫描 .
 func OrderChildren() -> Array:
 	var _flat: Array = []
 	if ObjectsLayer == null or not is_instance_valid(ObjectsLayer):
@@ -1852,8 +1833,10 @@ func OrderChildren() -> Array:
 	var _groupNodes := groups.values()
 	for _child in ObjectsLayer.get_children():
 		if _groupNodes.has(_child) and _child is Node2D:
-			_flat.append_array((_child as Node2D).get_children())
-		else:
+			for _kid in (_child as Node2D).get_children():
+				if not NodePoolService.IsIdle(_kid):
+					_flat.append(_kid)
+		elif not NodePoolService.IsIdle(_child):
 			_flat.append(_child)
 	return _flat
 

@@ -1,13 +1,12 @@
 extends Node
 
-## 树风摆探针（消息驱动版）：真实生成 128×128 图 + 真实仓库 + 真实流式件，
+## 树风摆探针（共享材质版）：真实生成 128×128 图 + 真实仓库 + 真实流式件，
 ## 走真实消息 Topics.WEATHER_WIND，不加载整个世界。
 ## 断言：
-##  1) 每棵树的相位/摆幅/风强写在自己的实例槽上；相位只由格子+池 key 决定（跨进出视野稳定），
-##     平移 MapRoot（模拟镜头跟角色）不会改任何实例参数；
-##  2) 风域消息只给圈内的树风强，圈外为 0；包络/快档按消息淡变，到位后停掉 _process；
-##  3) 风停消息把在视野里的每棵树风强清零；
-##  4) shader 源码里没有 MODEL_MATRIX / 屏幕坐标（防回归）；
+##  1) 树只在风域范围内挂共享风摆材质，范围外不挂；不再使用 instance uniform；
+##  2) 风域内不按距离衰减，圈内树统一挂材质；
+##  3) 微风/大风两档权重按消息平滑切换，风停包络归零后摘材质；
+##  4) shader 用 map_origin + 地图内坐标散列逐树相位，不用实例槽；
 ##  5) 天气件 update_runtime 发出的真实消息能让流式件里的树起摆/换档/停摆（两端合练）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/TreeWindProbe.tscn
 
@@ -104,6 +103,8 @@ func Run() -> void:
 
 	var _mat: ShaderMaterial = stream.get("windMaterial")
 	Check(_mat != null, "流式件自建风摆材质")
+	Check(float(_mat.get_shader_parameter("wind_amp_light")) > 0.0, "材质带微风档强度")
+	Check(float(_mat.get_shader_parameter("wind_amp_strong")) > 0.0, "材质带大风档强度")
 
 	# —— 1) 找两棵相距足够远的树 ——
 	var _treeCells: Array = []
@@ -136,36 +137,24 @@ func Run() -> void:
 	if _nearSprite == null or _farSprite == null:
 		Finish()
 		return
-	Check(_nearSprite.material == _mat, "树挂着共享风摆材质")
-	var _pxNear: float = _nearSprite.get_instance_shader_parameter("sway_px")
-	var _phaseNear: float = _nearSprite.get_instance_shader_parameter("sway_phase")
-	var _phaseFar: float = _farSprite.get_instance_shader_parameter("sway_phase")
-	Check(_pxNear > 0.0, "每棵树有摆幅（%.1f 像素）" % _pxNear)
-	Check(absf(_phaseNear - _phaseFar) > 0.05, "两棵树相位不同步（%.2f / %.2f）" % [_phaseNear, _phaseFar])
+	Check(_nearSprite.material == null and _farSprite.material == null, "没有风域时不挂风摆材质")
 
-	var _expectPhase := PhaseFor(_nearCell, StringName((stream.Specs()[_nearCell][0] as Dictionary).get("key", &"")))
-	Check(is_equal_approx(_phaseNear, _expectPhase),
-		"相位 = 格子+树种散列（%.4f / 期望 %.4f）" % [_phaseNear, _expectPhase])
-
-	# —— 2) 平移 MapRoot（角色移动 → 镜头跟随）不改任何实例参数 ——
-	_mapRoot.position += Vector2(53.0, -21.0)
-	await get_tree().process_frame
-	Check(is_equal_approx(_nearSprite.get_instance_shader_parameter("sway_phase"), _phaseNear)
-			and is_equal_approx(_nearSprite.get_instance_shader_parameter("sway_px"), _pxNear),
-		"平移镜头后树的相位/摆幅不变")
-
-	# —— 3) 风域消息：只给圈内树风强 ——
+	# —— 2) 起风：只给圈内的树挂共享材质，圈外不挂 ——
 	var _center := WORLD_LOGIC.CellCenter(_nearCell, MAP_H, TILE)
 	var _radiusPx := WIND_RADIUS_CELLS * CELL_DIAGONAL
 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {
 		"zones": [{"center": _center, "radius": _radiusPx, "soft": _radiusPx * 0.22, "amplitude": 1.5}],
 		"moderate": false, "dir": 1.0,
+		"light_amp": 1.5, "strong_amp": 3.0,
 	})
-	var _nearStrength: float = _nearSprite.get_instance_shader_parameter("sway_strength")
-	var _farStrength: float = _farSprite.get_instance_shader_parameter("sway_strength")
-	Check(is_equal_approx(_nearStrength, 1.5), "圈内树风强 = 档位倍率（%.2f）" % _nearStrength)
-	Check(is_zero_approx(_farStrength), "圈外树风强 = 0（%.2f）" % _farStrength)
+	Check(_nearSprite.material == _mat, "圈内树挂共享风摆材质")
+	Check(_farSprite.material == null, "圈外树不挂风摆材质")
+	Check(_nearSprite.get_instance_shader_parameter("sway_strength") == null
+			and _nearSprite.get_instance_shader_parameter("sway_phase") == null,
+		"树不再写实例 uniform")
 	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_dir")), 1.0), "消息里的风向落进材质")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_light")), 1.5), "微风档强度 = 1.5")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_strong")), 3.0), "大风档强度 = 3.0")
 
 	# 包络淡入：直接推进 _process（无头帧率不可控，按秒喂最稳）。
 	for _i in 20:
@@ -176,63 +165,66 @@ func Run() -> void:
 	var _fastOff: float = _mat.get_shader_parameter("wind_fast")
 	Check(is_zero_approx(_fastOff), "微风档快档混合权重 = 0（%.2f）" % _fastOff)
 
-	# 中风 → 快档权重淡到 1；风停 → 包络落回 0 且风强清零。
+	# —— 3) 大风 → 快档权重淡到 1；风停 → 包络落回 0 并摘材质 ——
 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {
 		"zones": [{"center": _center, "radius": _radiusPx, "soft": _radiusPx * 0.22, "amplitude": 3.0}],
 		"moderate": true, "dir": -1.0,
+		"light_amp": 1.5, "strong_amp": 3.0,
 	})
 	for _i in 10:
 		stream._process(0.25)
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0), "中风快档权重淡到 1")
-	Check(is_equal_approx(float(_nearSprite.get_instance_shader_parameter("sway_strength")), 3.0),
-		"中风消息把圈内树风强换成 3.0")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0), "大风快档权重淡到 1")
+	Check(_nearSprite.material == _mat and _farSprite.material == null,
+		"换档不改变范围：圈内仍挂、圈外仍不挂")
 
 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {"zones": [], "moderate": false, "dir": -1.0})
-	# 停风按最后一档的满档时长收（中风 3.0 → 0.4/3.0 每秒，7.5 秒收完）。
+	# 停风按最后一档的满档时长收（大风 3.0 → 0.4/3.0 每秒，7.5 秒收完）。
 	for _i in 40:
 		stream._process(0.25)
 	Check(is_zero_approx(float(_mat.get_shader_parameter("wind"))), "风停包络落回 0")
-	Check(is_zero_approx(float(_nearSprite.get_instance_shader_parameter("sway_strength"))),
-		"风停把在视野里的树风强清零")
+	Check(_nearSprite.material == null and _farSprite.material == null, "风停后摘掉风摆材质")
 
-	# —— 4) 相位跨进出视野稳定（同一格同一棵树，回池再挂相位不变） ——
+	# —— 4) 同一格重新挂 token：风域为空时不挂材质，也不写实例参数 ——
 	stream.ReleaseCell(_nearCell)
 	stream.AcquireCell(_nearCell)
 	var _again := SpriteAt(_nearCell)
-	Check(_again != null and is_equal_approx(_again.get_instance_shader_parameter("sway_phase"), _phaseNear),
-		"同一格重新挂 token 相位不变")
+	Check(_again != null and _again.material == null, "风停后重新挂 token 不带风摆材质")
+	Check(_again != null and _again.get_instance_shader_parameter("sway_phase") == null,
+		"重新挂 token 也不写实例参数")
 
-	# —— 5) shader 不再读屏幕坐标 ——
+	# —— 5) shader 使用共享材质 + 地图内坐标散列，不再有实例槽 ——
 	var _shaderSrc := FileAccess.get_file_as_string("res://Assets/Resources/Shaders/WeatherWind.gdshader")
-	Check(not _shaderSrc.contains("MODEL_MATRIX["), "风摆 shader 不读 MODEL_MATRIX（屏幕坐标）")
-	Check(_shaderSrc.contains("instance uniform float sway_phase"),
-		"相位走每棵树的实例槽")
+	Check(not _shaderSrc.contains("instance uniform float"), "风摆 shader 不再使用 instance uniform")
+	Check(_shaderSrc.contains("map_origin") and _shaderSrc.contains("MODEL_MATRIX["),
+		"shader 用 map_origin 还原地图内坐标")
+	Check(_shaderSrc.contains("hash21") and _shaderSrc.contains("freq_mul") and _shaderSrc.contains("amp_mul"),
+		"逐树相位/频率/幅度走 shader 内散列")
 
 	# —— 6) 两端合练：天气件 update_runtime 发真实消息，流式件里的树跟着变 ——
 	var _events := WindEventsStub.new()
 	_events.zones = [{"kind": "lightWind", "cell": _nearCell, "radius": 6, "until": 999999.0}]
 	var _weather = WEATHER_LAYER_SCRIPT.new()
-	_weather.set("mapW", MAP_W)
-	_weather.set("mapH", MAP_H)
+	_weather.set("MapW", MAP_W)
+	_weather.set("MapH", MAP_H)
 	_weather.set("tile", TILE)
 	_weather.set("worldEvents", _events)
 	_weather.call("UpdateRuntime", Vector2i(64, 64))
-	Check(is_equal_approx(float(_again.get_instance_shader_parameter("sway_strength")), 1.5),
-		"天气件消息 → 圈内树风强（微风 1.5）")
+	Check(_again != null and _again.material == _mat, "天气件消息 → 圈内树挂材质")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_light")), 1.5),
+		"天气件消息 → 微风档强度 1.5")
 	_events.zones = [{"kind": "moderateWind", "cell": _nearCell, "radius": 6, "until": 999999.0}]
 	_weather.call("UpdateRuntime", Vector2i(64, 64))
 	for _i in 10:
 		stream._process(0.25)
-	Check(is_equal_approx(float(_again.get_instance_shader_parameter("sway_strength")), 3.0),
-		"换中风 → 圈内树风强 3.0")
 	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0),
-		"换中风 → 快档权重淡到 1")
+		"换大风 → 快档权重淡到 1")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_strong")), 3.0),
+		"换大风 → 大风档强度 3.0")
 	_events.zones = []
 	_weather.call("UpdateRuntime", Vector2i(64, 64))
 	for _i in 40:
 		stream._process(0.25)
-	Check(is_zero_approx(float(_again.get_instance_shader_parameter("sway_strength"))),
-		"排班风停 → 圈内树风强清零")
+	Check(_again != null and _again.material == null, "排班风停 → 圈内树摘材质")
 	Check(is_zero_approx(float(_mat.get_shader_parameter("wind"))), "排班风停 → 包络落回 0")
 	_weather.free()
 
@@ -251,12 +243,6 @@ func SpriteAt(cell: Vector2i) -> TextureRect:
 		if _sprite != null:
 			return _sprite
 	return null
-
-
-## 与流式件同一口径：fposmod(sin(x*12.9898+y*78.233+key*0.137)*43758.5453, 1) * TAU
-func PhaseFor(cell: Vector2i, key: StringName) -> float:
-	var _seed := float(cell.x) * 12.9898 + float(cell.y) * 78.233 + float(hash(key) % 997) * 0.137
-	return fposmod(sin(_seed) * 43758.5453, 1.0) * TAU
 
 
 func PumpStream() -> void:

@@ -884,7 +884,7 @@ func ApplyClock(data: Dictionary) -> void:
 ## 鸟速倍率 11-03 搬到 world_events.bird（鸟的参数归鸟那一段），这里不再写也不再读。
 func CollectTuning() -> Dictionary:
 	return {
-		ConstDefine.FIELD_HERO_SPEED: OneDecimal(heroSpeedSpin.value),
+		ConstDefine.FIELD_HERO_SPEED: TwoDecimals(heroSpeedSpin.value),
 		ConstDefine.FIELD_REVEAL_RADIUS: int(round(revealRadiusSpin.value)),
 		ConstDefine.FIELD_REVEAL_STEP: int(round(revealStepSpin.value)),
 		ConstDefine.FIELD_WIND_SPEED_LIGHT: OneDecimal(windLightSpin.value),
@@ -893,7 +893,7 @@ func CollectTuning() -> Dictionary:
 
 
 func ApplyTuning(data: Dictionary) -> void:
-	heroSpeedSpin.value = float(data.get(ConstDefine.FIELD_HERO_SPEED, 300.0))
+	heroSpeedSpin.value = float(data.get(ConstDefine.FIELD_HERO_SPEED, 1.0))
 	revealRadiusSpin.value = float(data.get(ConstDefine.FIELD_REVEAL_RADIUS, 6))
 	revealStepSpin.value = float(data.get(ConstDefine.FIELD_REVEAL_STEP, 3))
 	windLightSpin.value = float(data.get(ConstDefine.FIELD_WIND_SPEED_LIGHT, 1.5))

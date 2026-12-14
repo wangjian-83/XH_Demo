@@ -4,7 +4,7 @@ const VALIDATOR = preload("res://Addons/DataEditor/DataValidator.gd")
 
 func _ready() -> void:
 	var _tables := {}
-	for _name in ["items", "skills", "heroes", "artifacts", "talents", "heartMethods", "affixes", "enchantments"]:
+	for _name in ["items", "skills", "heroes", "artifacts", "talents", "heartMethods", "affixes"]:
 		var _path := "res://Assets/Config/data/%s.json" % _name
 		if not FileAccess.file_exists(_path):
 			continue

@@ -9,6 +9,8 @@ extends RefCounted
 
 const META_LOGIC := preload("res://Assets/Scripts/Meta/MetaLogic.gd")
 
+const HEART_DEFINE := preload("res://Assets/Scripts/Data/HeartMethodDefine.gd")
+
 const LANDING_ENCHANT := preload("res://Assets/Scripts/Craft/LandingEnchant.gd")
 
 
@@ -17,6 +19,8 @@ const MAX_TEAM := 6
 const MAX_SPLIT_TEAM := 6
 
 const MAX_TALENTS := 3
+
+const MAX_HEART_METHODS := 10
 
 
 var Data = null
@@ -79,6 +83,12 @@ func EnsureStructure() -> void:
 		_root["activeArtifact"] = ""
 	if not (_root.get("activeTalents") is Array):
 		_root["activeTalents"] = []
+	if not (_root.get("heroTalents") is Dictionary):
+		_root["heroTalents"] = {}
+	if not (_root.get("heartProgress") is Dictionary):
+		_root["heartProgress"] = {}
+	if not (_root.get("heroHeartMethods") is Dictionary):
+		_root["heroHeartMethods"] = {}
 	if not (_root.get("buffs") is Dictionary):
 		_root["buffs"] = {}
 	var _teams: Dictionary = META_LOGIC.CleanTeams(
@@ -87,6 +97,41 @@ func EnsureStructure() -> void:
 	_root["team"] = _teams["team"]
 	_root["splitTeam"] = _teams["splitTeam"]
 	_root["activeTalents"] = META_LOGIC.FilterTalents(_root["talents"] as Array, _root["activeTalents"] as Array, MAX_TALENTS)
+	MigrateHeartProgress()
+
+
+# 旧存档的全局心法进度（heartProgress[心法名]）迁到队伍第一人名下，并记入该角色已掌握列表 .
+func MigrateHeartProgress() -> void:
+	var _all: Dictionary = Meta().get("heartProgress", {}) as Dictionary
+	var _oldNames: Array = []
+	for _key in _all.keys():
+		var _value: Variant = _all[_key]
+		if _value is Dictionary and ((_value as Dictionary).has("rate") or (_value as Dictionary).has("nodes")):
+			_oldNames.append(str(_key))
+	if _oldNames.is_empty():
+		return
+	var _heroId := CaptainId()
+	if _heroId.is_empty():
+		return
+	var _heroMap: Dictionary = {}
+	if _all.get(_heroId) is Dictionary:
+		_heroMap = _all[_heroId]
+	for _heartName in _oldNames:
+		var _legacy: Variant = _all[_heartName]
+		_all.erase(_heartName)
+		if not _heroMap.has(_heartName):
+			_heroMap[_heartName] = _legacy
+	_all[_heroId] = _heroMap
+	Meta()["heartProgress"] = _all
+	var _learnedAll: Dictionary = Meta().get("heroHeartMethods", {}) as Dictionary
+	var _list: Array = []
+	if _learnedAll.get(_heroId) is Array:
+		_list = _learnedAll[_heroId]
+	for _heartName in _oldNames:
+		if not _list.has(_heartName) and _list.size() < MAX_HEART_METHODS:
+			_list.append(_heartName)
+	_learnedAll[_heroId] = _list
+	Meta()["heroHeartMethods"] = _learnedAll
 
 
 
@@ -314,6 +359,10 @@ func BuildGeneratedEquipment(spec: Dictionary) -> Dictionary:
 		if _rows is Array:
 			for _raw in _rows:
 				if _raw is Dictionary:
+					# 带部位的词条是附魔，不进随机词条池 .
+					var _rawSlot := str((_raw as Dictionary).get("slot", "")).strip_edges()
+					if not _rawSlot.is_empty():
+						continue
 					var _affixName := str((_raw as Dictionary).get("name", "")).strip_edges()
 					if not _affixName.is_empty():
 						_pool.append(_affixName)
@@ -425,7 +474,7 @@ func ApplyEnchant(equipmentUid: String, enchantId: String) -> Dictionary:
 	var _instance := EquipmentInstance(equipmentUid)
 	if _instance.is_empty():
 		return {"ok": false, "error": "equipmentMissing", "message": "目标装备不存在"}
-	var _enchantDef: Dictionary = Data.Enchantment(enchantId)
+	var _enchantDef: Dictionary = Data.Affix(enchantId)
 	if _enchantDef.is_empty():
 		return {"ok": false, "error": "enchantMissing", "message": "附魔不存在"}
 	if not EnchantSlotMatches(_instance, _enchantDef):
@@ -434,6 +483,38 @@ func ApplyEnchant(equipmentUid: String, enchantId: String) -> Dictionary:
 	Meta()["equipment"][equipmentUid] = _instance
 	After("enchant", {"uid": equipmentUid, "enchantId": enchantId})
 	return {"ok": true, "enchantId": enchantId, "name": str(_enchantDef.get("name", enchantId))}
+
+
+# 应用一条词条：属性进 stats，附加技能进触发列表 .
+func ApplyAffixDef(affixDef: Dictionary, stats: Dictionary, skillMods: Array, triggers: Array) -> void:
+	if affixDef.is_empty():
+		return
+	for _modKey in (affixDef.get("mods", {}) as Dictionary).keys():
+		if str(_modKey) == "skillDamage":
+			skillMods.append({"type": "skillDamage", "tag": "", "value": float(affixDef["mods"][_modKey])})
+		else:
+			META_LOGIC.ApplyMods(stats, {_modKey: affixDef["mods"][_modKey]})
+	var _triggerTiming := str(affixDef.get("trigger", "")).strip_edges()
+	var _skillsVariant: Variant = affixDef.get("skills", [])
+	var _triggerSkills: Array = []
+	if _skillsVariant is Array:
+		for _rawSkill in (_skillsVariant as Array):
+			if not (_rawSkill is Dictionary):
+				continue
+			var _skillRow: Dictionary = _rawSkill
+			var _skillId := ConstDefine.IdText(_skillRow.get("skillId", ""))
+			if _skillId.is_empty():
+				continue
+			_triggerSkills.append({
+				"skillId": _skillId,
+				"chance": clampf(float(_skillRow.get("chance", 0.3)), 0.0, 1.0),
+			})
+	if not _triggerTiming.is_empty() and not _triggerSkills.is_empty():
+		triggers.append({
+			"when": _triggerTiming,
+			"name": str(affixDef.get("name", "")),
+			"skills": _triggerSkills,
+		})
 
 
 
@@ -511,6 +592,41 @@ func ActiveArtifactId() -> String:
 
 func ActiveTalentIds() -> Array:
 	return Meta().get("activeTalents", []) as Array
+
+
+
+
+func HeroTalentPicks(heroId: String) -> Dictionary:
+	var _all: Dictionary = Meta().get("heroTalents", {})
+	var _picks: Variant = _all.get(heroId, {})
+	return (_picks as Dictionary).duplicate(true) if _picks is Dictionary else {}
+
+
+func SetHeroTalentPick(heroId: String, tierLevel: int, nodeId: String) -> void:
+	var _nodeId := nodeId.strip_edges()
+	if _nodeId.is_empty() or not OwnsHero(heroId):
+		return
+	var _all: Dictionary = Meta().get("heroTalents", {})
+	var _picks: Dictionary = _all.get(heroId, {}) if _all.get(heroId, {}) is Dictionary else {}
+	_picks[str(tierLevel)] = _nodeId
+	_all[heroId] = _picks
+	Meta()["heroTalents"] = _all
+	Saves.MarkDirty()
+	After("heroTalents", {"heroId": heroId, "picks": _picks.duplicate(true)})
+
+
+func ClearHeroTalentPick(heroId: String, tierLevel: int) -> void:
+	var _all: Dictionary = Meta().get("heroTalents", {})
+	if not (_all.get(heroId, {}) is Dictionary):
+		return
+	var _picks: Dictionary = _all[heroId]
+	if not _picks.has(str(tierLevel)):
+		return
+	_picks.erase(str(tierLevel))
+	_all[heroId] = _picks
+	Meta()["heroTalents"] = _all
+	Saves.MarkDirty()
+	After("heroTalents", {"heroId": heroId, "picks": _picks.duplicate(true)})
 
 
 
@@ -637,6 +753,79 @@ func HeartOwner(uid: String) -> String:
 
 func HeartInstance(uid: String) -> Dictionary:
 	return (Meta().get("heartMethods", {}) as Dictionary).get(uid, {}) as Dictionary
+
+
+# 心法修炼进度：按角色分开，每角色每套心法一份，rate 成功率 / nodes 节点层数 .
+func HeartProgress(heroId: String, heartName: String) -> Dictionary:
+	var _all: Dictionary = Meta().get("heartProgress", {}) as Dictionary
+	if not (_all.get(heroId) is Dictionary):
+		_all[heroId] = {}
+		Meta()["heartProgress"] = _all
+	var _heroMap: Dictionary = _all[heroId]
+	if not (_heroMap.get(heartName) is Dictionary):
+		_heroMap[heartName] = {"rate": 100.0, "nodes": {}}
+	return _heroMap[heartName] as Dictionary
+
+
+# 改某角色某套心法的修炼进度并落盘 .
+func UpdateHeartProgress(heroId: String, heartName: String, progress: Dictionary) -> void:
+	var _all: Dictionary = Meta().get("heartProgress", {}) as Dictionary
+	if not (_all.get(heroId) is Dictionary):
+		_all[heroId] = {}
+		Meta()["heartProgress"] = _all
+	var _heroMap: Dictionary = _all[heroId]
+	_heroMap[heartName] = progress
+	After("heartProgress", {"heroId": heroId, "heart": heartName})
+
+
+# 废弃心法：从角色已掌握列表移除该心法，并清掉该角色对它的修炼进度；其余角色不受影响 .
+func ForgetHeartMethod(heroId: String, heartName: String) -> bool:
+	var _key := heartName.strip_edges()
+	var _list: Array = HeroHeartMethods(heroId).duplicate()
+	if not _list.has(_key):
+		return false
+	_list.erase(_key)
+	var _learnedAll: Dictionary = Meta().get("heroHeartMethods", {}) as Dictionary
+	_learnedAll[heroId] = _list
+	Meta()["heroHeartMethods"] = _learnedAll
+	var _all: Dictionary = Meta().get("heartProgress", {}) as Dictionary
+	if _all.get(heroId) is Dictionary:
+		var _heroMap: Dictionary = _all[heroId]
+		_heroMap.erase(_key)
+		_all[heroId] = _heroMap
+		Meta()["heartProgress"] = _all
+	After("heartForget", {"heroId": heroId, "heart": _key})
+	return true
+
+
+
+# 角色已掌握的心法名列表（空数组 = 还没学任何心法） .
+func HeroHeartMethods(heroId: String) -> Array:
+	var _all: Dictionary = Meta().get("heroHeartMethods", {}) as Dictionary
+	var _list: Variant = _all.get(heroId, null)
+	return _list if _list is Array else []
+
+
+
+# 学习心法：校验角色、心法存在、未重复、数量未达上限；成功记入并落盘 .
+func LearnHeartMethod(heroId: String, heartId: String) -> Dictionary:
+	if not OwnsHero(heroId):
+		return {"ok": false, "error": "heroNotOwned", "message": "没有这个角色"}
+	var _heartId := heartId.strip_edges()
+	var _heartDef: Dictionary = Data.HeartMethod(_heartId) if not _heartId.is_empty() else {}
+	if _heartDef.is_empty():
+		return {"ok": false, "error": "heartMissing", "message": "心法不存在：%s" % heartId}
+	var _list: Array = HeroHeartMethods(heroId)
+	if _list.has(_heartId):
+		return {"ok": false, "error": "alreadyLearned", "message": "已经掌握该心法：%s" % _heartId}
+	if _list.size() >= MAX_HEART_METHODS:
+		return {"ok": false, "error": "heartLimit", "message": "心法已达上限（最多 %d 个）" % MAX_HEART_METHODS}
+	var _all: Dictionary = Meta().get("heroHeartMethods", {}) as Dictionary
+	_list.append(_heartId)
+	_all[heroId] = _list
+	Meta()["heroHeartMethods"] = _all
+	After("heroHeartMethods", {"heroId": heroId, "heartId": _heartId})
+	return {"ok": true, "heroId": heroId, "heartId": _heartId, "name": str(_heartDef.get("name", _heartId))}
 
 
 
@@ -931,6 +1120,9 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 	for _key in _stats.keys():
 		var _value: Variant = _stats[_key]
 		if _value is float or _value is int:
+			# 速度不乘强度系数：速度是大世界跑速与战场移动的统一口径，保持表里原值。
+			if str(_key) == "speed":
+				continue
 			_stats[_key] = float(_value) * _strengthMultiplier
 	var _levelScale: float = META_LOGIC.HeroLevelScale(_level)
 	_stats["atk"] = float(_stats.get("atk", 10)) * _levelScale
@@ -953,43 +1145,16 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 		if _instance.is_empty():
 			continue
 		META_LOGIC.ApplyMods(_stats, _instance.get("stats", {}))
+		# 词条与附魔同表：逐条应用属性与附加技能 .
 		for _affixId in _instance.get("affixes", []):
-			var _affixMods: Dictionary = Data.Affix(str(_affixId)).get("mods", {})
-			for _modKey in _affixMods.keys():
-				
-				if str(_modKey) == "skillDamage":
-					_skillMods.append({"type": "skillDamage", "tag": "", "value": float(_affixMods[_modKey])})
-				else:
-					META_LOGIC.ApplyMods(_stats, {_modKey: _affixMods[_modKey]})
+			ApplyAffixDef(Data.Affix(str(_affixId)), _stats, _skillMods, _triggers)
 		for _grantedSkill in _instance.get("skillIds", []):
 			var _grantedId := ConstDefine.IdText(_grantedSkill)
 			if not _skillIds.has(_grantedId):
 				_skillIds.append(_grantedId)
 		var _enchantId := str(_instance.get("enchantId", ""))
 		if not _enchantId.is_empty():
-			var _enchantDef: Dictionary = Data.Enchantment(_enchantId)
-			META_LOGIC.ApplyMods(_stats, _enchantDef.get("mods", {}))
-			var _triggerTiming := str(_enchantDef.get("trigger", "")).strip_edges()
-			var _skillsVariant: Variant = _enchantDef.get("skills", [])
-			var _triggerSkills: Array = []
-			if _skillsVariant is Array:
-				for _rawSkill in (_skillsVariant as Array):
-					if not (_rawSkill is Dictionary):
-						continue
-					var _skillRow: Dictionary = _rawSkill
-					var _skillId := ConstDefine.IdText(_skillRow.get("skillId", ""))
-					if _skillId.is_empty():
-						continue
-					_triggerSkills.append({
-						"skillId": _skillId,
-						"chance": clampf(float(_skillRow.get("chance", 0.3)), 0.0, 1.0),
-					})
-			if not _triggerTiming.is_empty() and not _triggerSkills.is_empty():
-				_triggers.append({
-					"when": _triggerTiming,
-					"name": str(_enchantDef.get("name", _enchantId)),
-					"skills": _triggerSkills,
-				})
+			ApplyAffixDef(Data.Affix(_enchantId), _stats, _skillMods, _triggers)
 	var _hearts: Array = _entry.get("hearts", [])
 	for _heartUid in _hearts:
 		if str(_heartUid).is_empty():
@@ -997,6 +1162,65 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 		var _heart := HeartInstance(str(_heartUid))
 		for _node in _heart.get("nodes", []):
 			META_LOGIC.ApplyHeartNode(_stats, _node, _skillMods)
+	# 天赋激活节点：属性进 stats，技能进技能列表并带等级 .
+	var _talentSkillLevels: Dictionary = {}
+	# 心法修炼进度：该角色已修炼节点的属性/技能增伤按层叠加，习得技能并入技能列表 .
+	var _heartProgressAll: Variant = Meta().get("heartProgress", {})
+	if _heartProgressAll is Dictionary and (_heartProgressAll as Dictionary).get(heroId) is Dictionary:
+		var _heroHearts: Dictionary = (_heartProgressAll as Dictionary)[heroId]
+		for _heartName in _heroHearts.keys():
+			var _treeDef: Dictionary = HEART_DEFINE.TREES.get(str(_heartName), {})
+			var _treeNodes: Array = _treeDef.get("nodes", [])
+			var _entryProg: Variant = _heroHearts[_heartName]
+			if not (_entryProg is Dictionary):
+				continue
+			var _levels: Variant = (_entryProg as Dictionary).get("nodes", {})
+			if not (_levels is Dictionary):
+				continue
+			for _rawIndex in (_levels as Dictionary).keys():
+				var _layer := int((_levels as Dictionary)[_rawIndex])
+				var _nodeIndex := int(_rawIndex)
+				if _layer <= 0 or _nodeIndex < 0 or _nodeIndex >= _treeNodes.size():
+					continue
+				var _heartNode: Dictionary = _treeNodes[_nodeIndex]
+				META_LOGIC.ApplyHeartTreeMods(_stats, _heartNode, _layer)
+				for _rawSkillMod in _heartNode.get("skillMods", []):
+					if not (_rawSkillMod is Dictionary):
+						continue
+					var _skillMod: Dictionary = (_rawSkillMod as Dictionary).duplicate(true)
+					_skillMod["value"] = float(_skillMod.get("value", 0.0)) * float(_layer)
+					_skillMods.append(_skillMod)
+				var _skillGrant: Variant = _heartNode.get("skill", null)
+				if _skillGrant is Dictionary:
+					var _heartSkillId := ConstDefine.IdText((_skillGrant as Dictionary).get("id", ""))
+					if _heartSkillId.is_empty():
+						continue
+					_talentSkillLevels[_heartSkillId] = maxi(
+						int(_talentSkillLevels.get(_heartSkillId, 0)), int((_skillGrant as Dictionary).get("level", 1)))
+					if not _skillIds.has(_heartSkillId):
+						_skillIds.append(_heartSkillId)
+	var _talentTreeId := str(_base.get("talentId", ""))
+	if not _talentTreeId.is_empty():
+		var _tree: Dictionary = Data.TalentTree(_talentTreeId)
+		var _talentPicks: Dictionary = HeroTalentPicks(heroId)
+		for _rawTier in _tree.get("nodes", []):
+			var _tier: Dictionary = _rawTier
+			var _pickedId := str(_talentPicks.get(str(int(_tier.get("level", 0))), ""))
+			if _pickedId.is_empty():
+				continue
+			var _talentNode: Dictionary = Data.TalentNode(_pickedId)
+			for _rawBonus in _talentNode.get("bonuses", []):
+				var _bonus: Dictionary = _rawBonus
+				if str(_bonus.get("type", "")) == "attr":
+					META_LOGIC.ApplyMods(_stats, {str(_bonus.get("key", "")): float(_bonus.get("value", 0.0))})
+				elif str(_bonus.get("type", "")) == "skill":
+					var _talentSkillId := ConstDefine.IdText(_bonus.get("skillId", ""))
+					if _talentSkillId.is_empty():
+						continue
+					_talentSkillLevels[_talentSkillId] = maxi(
+						int(_talentSkillLevels.get(_talentSkillId, 0)), int(_bonus.get("level", 1)))
+					if not _skillIds.has(_talentSkillId):
+						_skillIds.append(_talentSkillId)
 	for _talentId in ActiveTalentIds():
 		META_LOGIC.ApplyMods(_stats, Data.Talent(str(_talentId)).get("mods", {}))
 	META_LOGIC.ApplyMods(_stats, BuffMods())
@@ -1012,11 +1236,11 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 	_stats["crit"] = clampf(float(_stats.get("crit", 0.0)), 0.0, 0.85)
 	_stats["dodge"] = clampf(float(_stats.get("dodge", 0.0)), 0.0, 0.75)
 	var _skills: Array = []
-	for _i in range(mini(_skillIds.size(), 5)):
+	for _i in range(mini(_skillIds.size(), 8)):
 		var _skillId := ConstDefine.IdText(_skillIds[_i])
 		if Data.Skill(_skillId).is_empty():
 			continue
-		_skills.append({"id": _skillId, "level": 1})
+		_skills.append({"id": _skillId, "level": int(_talentSkillLevels.get(_skillId, 1))})
 	if _skills.is_empty():
 		_skills.append({"id": 1, "level": 1})
 	var _unit := META_LOGIC.HeroUnit(heroId, _base, _level, _stats, _skills, _skillMods, _triggers)
@@ -1026,6 +1250,13 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 	_unit["hp"] = clampf(float(_heroEntry.get("hp", _maxHp)), 0.0, _maxHp)
 	_unit["mp"] = clampf(float(_heroEntry.get("mp", _maxMp)), 0.0, _maxMp)
 	return _unit
+
+
+# 角色最终速度点数（含强度系数、装备、心法、天赋、增益）：大世界跑速按它换算。
+func HeroSpeedPoints(heroId: String) -> float:
+	if not OwnsHero(heroId):
+		return 0.0
+	return float(BuildHeroUnit(heroId).get("speed", 10.0))
 
 
 

@@ -781,6 +781,9 @@ func BirdZForY(feetY: float) -> int:
 	var _kids: Array = orderChildrenCb.call() if orderChildrenCb.is_valid() \
 		else (ObjectsLayer.get_children() if ObjectsLayer != null else [])
 	for _child in _kids:
+		# 池停放中的 token 原地留在层里（不再搬去 Kernel），不参与停歇鸟的挡序计算。
+		if NodePoolService.IsIdle(_child):
+			continue
 		if _child is Control:
 			var _token := _child as Control
 			if _token.position.y + _token.size.y < feetY - 0.5:

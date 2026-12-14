@@ -8,6 +8,10 @@ const DEFAULT_RESIDENT := 10
 const DEFAULT_TTL := 300.0
 # 默认池上限 .
 const DEFAULT_LIMIT := 4096
+# 空闲标记：停放中的 token 原地留在原父层、只隐藏不搬树；层序枚举按这个 meta 跳过 .
+const POOL_IDLE_META := &"poolIdle"
+# 原地停放开关（默认开）。关掉退回旧行为（每次归还搬去 Kernel），只用于 A/B 对照与应急回滚 .
+static var InPlacePark := true
 
 # 池工厂表 .
 var factories: Dictionary = {}
@@ -67,9 +71,15 @@ func Acquire(key: StringName, parent: Node) -> Node:
 		return null
 	idleSince.erase(_node.get_instance_id())
 	active[key] = int(active.get(key, 0)) + 1
-	if _node.get_parent() != null:
-		_node.get_parent().remove_child(_node)
-	parent.add_child(_node)
+	# 停放时原地隐藏、不搬树；取用时若已在目标父层就直接复用，只有父层不同才搬一次 .
+	# 换图/跨层复用才会走到搬树分支，正常镜头移动不再产生 EXIT/ENTER_TREE 风暴。
+	if _node.get_parent() != parent:
+		if _node.get_parent() != null:
+			_node.get_parent().remove_child(_node)
+		if parent != null:
+			parent.add_child(_node)
+	if _node.has_meta(POOL_IDLE_META):
+		_node.remove_meta(POOL_IDLE_META)
 	_node.set_meta("poolKey", key)
 	if _node is CanvasItem:
 		(_node as CanvasItem).show()
@@ -154,25 +164,56 @@ func Stats() -> Dictionary:
 
 
 # 把节点收进空闲池 .
+# 关键：停放 = 原地隐藏 + 打 idle 标记，不搬树。旧实现每次归还都 remove_child 再挂到 Kernel，
+# 镜头每移一格收挂一批 token 时会产生每秒数千次 EXIT/ENTER_TREE（卡帧记录里表现为绘制后 100ms+ 停顿）。
+# 只有"新建但还没挂过任何父层"的池预热节点，才需要一个兜底宿主（挂 Kernel 下防被场景释放）。
 func Park(key: StringName, node: Node) -> void:
-	if node.get_parent() != null:
-		node.get_parent().remove_child(node)
 	if node is CanvasItem:
 		(node as CanvasItem).hide()
 	node.process_mode = Node.PROCESS_MODE_DISABLED
+	node.set_meta(POOL_IDLE_META, true)
 	idleSince[node.get_instance_id()] = Time.get_unix_time_from_system()
 	var _pool: Array = pools.get(key)
 	if _pool == null:
 		_pool = []
 		pools[key] = _pool
 	_pool.append(node)
-	# 池节点必须有宿主 , 挂到 Kernel 下 , 避免被场景切换释放 .
-	var _tree := Engine.get_main_loop() as SceneTree
-	if _tree == null:
+	# 旧行为（InPlacePark 关闭时）：搬去 Kernel 防场景释放；代价是逐帧搬树造成卡帧 .
+	if not InPlacePark:
+		if node.get_parent() != null:
+			node.get_parent().remove_child(node)
+		var _tree := Engine.get_main_loop() as SceneTree
+		if _tree == null:
+			return
+		var _kernel: Node = _tree.root.get_node_or_null("Kernel")
+		if _kernel != null:
+			_kernel.add_child(node)
 		return
-	var _kernel: Node = _tree.root.get_node_or_null("Kernel")
-	if _kernel != null and node.get_parent() == null:
-		_kernel.add_child(node)
+	if node.get_parent() != null:
+		return
+	var _tree2 := Engine.get_main_loop() as SceneTree
+	if _tree2 == null:
+		return
+	var _kernel2: Node = _tree2.root.get_node_or_null("Kernel")
+	if _kernel2 != null:
+		_kernel2.add_child(node)
+
+
+# 把全部停放节点搬进指定宿主,换世界/拆层时用：token 留在旧场景里会随场景释放，
+# 但只在这一低频时机搬一次树，不参与逐帧收挂 .
+func ReparentIdle(host: Node) -> void:
+	if host == null or not is_instance_valid(host):
+		return
+	for _key in pools.keys():
+		for _raw in pools[_key]:
+			if not (_raw is Node) or not is_instance_valid(_raw):
+				continue
+			var _node := _raw as Node
+			if _node.get_parent() == host:
+				continue
+			if _node.get_parent() != null:
+				_node.get_parent().remove_child(_node)
+			host.add_child(_node)
 
 
 # 按上限裁掉空闲节点 .
@@ -185,3 +226,8 @@ func Trim(key: StringName, count: int) -> void:
 			idleSince.erase((_node as Node).get_instance_id())
 			(_node as Node).queue_free()
 		_removed += 1
+
+
+# 层枚举兜底用：一个节点是不是池停放中的（原地隐藏、不该参与层序/扫描） .
+static func IsIdle(node: Node) -> bool:
+	return node != null and node.has_meta(POOL_IDLE_META)

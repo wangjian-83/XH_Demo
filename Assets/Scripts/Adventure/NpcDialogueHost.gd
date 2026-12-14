@@ -214,6 +214,19 @@ func RunReward(trigger: Dictionary) -> void:
 							_parts.append("技能未发放：%s" % str(_result.get("message", _skillId)))
 					else:
 						_parts.append("技能未发放：养成模块未装载")
+				"manual":
+					var _heartId := str(_row.get("Id", "")).strip_edges()
+					if _heartId.is_empty():
+						continue
+					if MetaMgr.IsLive():
+						var _leaderId := LeaderHeroId()
+						var _heartResult: Dictionary = MetaMgr.Instance.LearnHeartMethod(_leaderId, _heartId)
+						if bool(_heartResult.get("ok", false)):
+							_parts.append("心法 %s（%s）" % [str(_heartResult.get("name", _heartId)), _leaderId])
+						else:
+							_parts.append("心法未传授：%s" % str(_heartResult.get("message", _heartId)))
+					else:
+						_parts.append("心法未传授：养成模块未装载")
 				"talentPoint", "manualPoint", "spirit":
 					DataMgr.Instance.AddCurrency(_kind, _value)
 					_parts.append("%s %d" % [_kind, _value])
@@ -238,6 +251,15 @@ func RunBattle(trigger: Dictionary) -> void:
 		"source": "dialogue",
 		"controlledId": ControlledId,
 	})
+
+
+# 对话的队长：优先当前主控角色，缺省取队伍队长；NPC 传授的心法只记到该角色名下 .
+func LeaderHeroId() -> String:
+	if not MetaMgr.IsLive():
+		return ""
+	if not ControlledId.is_empty() and bool(MetaMgr.Instance.OwnsHero(ControlledId)):
+		return ControlledId
+	return str(MetaMgr.Instance.CaptainId())
 
 
 # controlled编号从世界 .

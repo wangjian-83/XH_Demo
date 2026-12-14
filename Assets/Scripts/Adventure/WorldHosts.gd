@@ -213,6 +213,7 @@ static func Input(view) -> Dictionary:
 		"cPathMargin": view.PATH_WINDOW_MARGIN, "cPathStepUs": view.PATH_STEP_BUDGET_US,
 		"cTouchGrace": view.TOUCH_MOUSE_GRACE_MS, "cStickThreshold": view.STICK_DRAG_THRESHOLD,
 		"cHeroSpeedPx": view.HERO_SPEED_PX, "cAroundNeighbors": view.AROUND_NEIGHBORS,
+		"refreshHeroSpeedPx": func() -> void: view.loader.RefreshHeroSpeedPx(""),
 		"fnTryPlayerMove": Callable(view, "TryPlayerMove"),
 		"fnHeroPos": Callable(view, "HeroPos"),
 		"fnClockMinute": Callable(view, "ClockGameMinute"),

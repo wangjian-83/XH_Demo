@@ -453,6 +453,7 @@ func DefaultData() -> Dictionary:
 			"equipped": DefaultEquipped(),
 			"activeArtifact": "",
 			"activeTalents": [],
+			"heartProgress": {},
 			"craftLearned": [],
 		},
 		"battlefield": {

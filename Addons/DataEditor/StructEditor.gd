@@ -191,7 +191,12 @@ func BindFields(container: Control, dict: Dictionary, specs: Array, attach: Call
 		_line.add_child(_label)
 		var _control := BuildControl(_spec, dict, attach)
 		if _control != null:
-			_control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if bool(_spec.get("compact", false)):
+				_control.size_flags_horizontal = Control.SIZE_FILL
+			else:
+				_control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if _inline and _spec.has("inlineMinWidth"):
+				_control.custom_minimum_size.x = float(_spec.get("inlineMinWidth"))
 			_line.add_child(_control)
 
 

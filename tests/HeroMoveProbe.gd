@@ -92,8 +92,8 @@ func Run() -> void:
 		await get_tree().process_frame
 		_speeds.append(await WalkSpeed(_target, _start))
 	var _okB := not _speeds.is_empty()
-	# 期望速度取产品实际生效的档位（地图 tuning 可能覆盖常量，world.json 现在是 600）。
-	var _expect := float(view.get("loader").get("heroSpeedPx"))
+	# 期望速度取产品实际生效的档位（loader 按角色速度换算后的像素/秒）。
+	var _expect := float(view.get("loader").get("HeroSpeedPx"))
 	if _expect <= 0.0:
 		_expect = 300.0
 	var _detail := "expect=%.0f " % _expect

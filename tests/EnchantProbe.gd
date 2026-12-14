@@ -40,7 +40,7 @@ func Run() -> void:
 
 
 func ProbeContent(data) -> void:
-	var _attribute: Dictionary = data.Enchantment("主手武器·属性附魔")
+	var _attribute: Dictionary = data.Affix("主手武器·属性附魔")
 	Check((_attribute.get("mods", {}) as Dictionary).get("atk", 0) == 4, "数据：烈焰属性附魔带 atk 4 词条")
 	var _recipe: Dictionary = data.EnchantRecipe("主手武器·触发效果")
 	Check(str(_recipe.get("blueprint", "")) == "主手武器·触发效果图纸", "数据：烈焰配方要图纸")
@@ -450,7 +450,7 @@ func ProbeSwordStarterLoadout() -> void:
 		if _enchantId.is_empty():
 			_missing.append(_slot)
 			continue
-		var _enchantDef: Dictionary = _data.Enchantment(_enchantId)
+		var _enchantDef: Dictionary = _data.Affix(_enchantId)
 		if _enchantDef.is_empty():
 			_missing.append(_slot)
 			continue

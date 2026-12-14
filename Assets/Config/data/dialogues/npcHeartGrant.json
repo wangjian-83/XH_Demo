@@ -1,0 +1,61 @@
+{
+  "Tag": "npcHeartGrant",
+  "StartNodeId": "n1",
+  "Nodes": {
+    "n1": {
+      "Id": "n1",
+      "SpeakerName": "传功长老·玄尘",
+      "Text": "老夫观你根骨不错，这一门「流云心法」便直接传予你们队长，拿去便是。",
+      "PortraitPath": null,
+      "UIType": 0,
+      "NextNodeId": null,
+      "Options": [
+        {
+          "Text": "多谢前辈传功。",
+          "NextNodeId": null,
+          "TriggerEventId": "grantHeart"
+        },
+        {
+          "Text": "改日再来。",
+          "NextNodeId": null,
+          "TriggerEventId": null
+        }
+      ],
+      "EditorPos": [
+        120,
+        120
+      ]
+    }
+  },
+  "EditorTriggers": {
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "Constraints": [],
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
+      "EditorPos": [
+        120,
+        40
+      ]
+    },
+    "grantHeart": {
+      "Id": "grantHeart",
+      "Type": "reward",
+      "Name": "直接赋予心法：流云心法",
+      "Rewards": [
+        {
+          "Type": "manual",
+          "Id": "流云心法"
+        }
+      ],
+      "NextNodeId": null,
+      "NextTriggerId": null,
+      "EditorPos": [
+        420,
+        120
+      ]
+    }
+  }
+}

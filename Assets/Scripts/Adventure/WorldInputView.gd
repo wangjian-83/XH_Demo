@@ -276,6 +276,9 @@ var HeroStunUntilMinute:
 # 增益轮询计时,到期不发信号，靠它把速度收回来 .
 var buffSpeedPoll := 0.0
 
+# 上一帧看到的增益速度%，变了才让 loader 重算像素速度 .
+var lastBuffSpeedPct := 0.0
+
 
 # 英雄棋子 .
 var HeroToken:
@@ -1014,7 +1017,7 @@ func TickHeroLocomotion(delta: float) -> void:
 	var _seg: Dictionary = HeroController.SegmentCells()
 	if _seg.is_empty():
 		return
-	var _index := int(_seg.get("index", 0))
+	var _index := int(_seg.get("Index", 0))
 	var _fromPx := CameraPosFor(_seg["from"])
 	if _index == 0:
 		_fromPx = cameraSegStart
@@ -1027,13 +1030,21 @@ func TickHeroLocomotion(delta: float) -> void:
 func PollBuffSpeed(delta: float) -> void:
 	if not MetaMgr.IsLive():
 		return
+	# 速度点已含增益（组装单位时已结算），增益增减会改速度点：变了就让 loader 重算像素速度。
+	var _pct := float(MetaMgr.Instance.BuffMods().get("speedPct", 0.0))
+	if not is_equal_approx(_pct, lastBuffSpeedPct):
+		lastBuffSpeedPct = _pct
+		buffSpeedPoll = 0.0
+		Call("refreshHeroSpeedPx")
+		HeroController.SetTierSpeed(BaseHeroSpeed())
+		return
 	if is_equal_approx(HeroController.Speed(), BaseHeroSpeed()):
 		return
 	buffSpeedPoll += delta
 	if buffSpeedPoll < 0.5:
 		return
 	buffSpeedPoll = 0.0
-	HeroController.SetTierSpeed(BuffedHeroSpeed())
+	HeroController.SetTierSpeed(BaseHeroSpeed())
 
 
 # 增益生效/到期都走这里 .
@@ -1041,27 +1052,28 @@ func RefreshHeroSpeed() -> void:
 	if host.is_empty() or not loaded:
 		return
 	buffSpeedPoll = 0.0
+	lastBuffSpeedPct = float(MetaMgr.Instance.BuffMods().get("speedPct", 0.0)) if MetaMgr.IsLive() else 0.0
+	Call("refreshHeroSpeedPx")
 	if HeroController != null and HeroToken != null:
-		HeroController.SetTierSpeed(BuffedHeroSpeed())
+		HeroController.SetTierSpeed(BaseHeroSpeed())
 		return
 	SetupHeroLocomotion()
 
 
-# baseherospeed .
+# baseherospeed：loader 已按角色速度点换算好像素/秒 .
 func BaseHeroSpeed() -> float:
 	return HeroSpeedPx if HeroSpeedPx > 0.0 else heroSpeedConst
 
 
-# buffedherospeed .
+# buffedherospeed：速度点里已含增益，这里不再重复乘 .
 func BuffedHeroSpeed() -> float:
-	var _speed := BaseHeroSpeed()
-	if MetaMgr.IsLive():
-		_speed *= 1.0 + float(MetaMgr.Instance.BuffMods().get("speedPct", 0.0))
-	return _speed
+	return BaseHeroSpeed()
 
 
 # 建主角移动控制器,模型来自英雄数据（没写=地面步行） .
 func SetupHeroLocomotion() -> void:
+	# 先按当前主控重算像素速度：换人后速度跟着角色走。
+	Call("refreshHeroSpeedPx")
 	var _model: Dictionary = LOCOMOTION_MODEL.FromUnit(HeroDef)
 	var _speed := BuffedHeroSpeed()
 	var _byMode: Dictionary = _model["byMode"]
@@ -1243,6 +1255,16 @@ func InputToggleQuestDetail() -> bool:
 # input打开选人 .
 func InputOpenCharacter() -> void:
 	Kernel.Events.Dispatch(Topics.CHARACTER_OPEN_REQUESTED)
+
+
+# input打开天赋 .
+func InputOpenTalent() -> void:
+	Kernel.Events.Dispatch(Topics.PANEL_OPEN_REQUESTED, {"panel": "talent"})
+
+
+# input打开心法 .
+func InputOpenHeartMethod() -> void:
+	Kernel.Events.Dispatch(Topics.PANEL_OPEN_REQUESTED, {"panel": "heartMethod"})
 
 
 # 1~0 快捷切队,与点编号槽同路 .

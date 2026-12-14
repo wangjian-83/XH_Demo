@@ -1713,7 +1713,8 @@ func AddUnit(raw: Variant, fallbackSide: String) -> void:
 		_unit["statuses"] = {}
 	if not (_unit.get("skills") is Array):
 		_unit["skills"] = []
-	_unit["move"] = int(_unit.get("move", clampi(2 + roundi(float(_unit["speed"]) / 8.0), 2, 5)))
+	# 移动格数 = 速度 ÷ 5（每 5 点 1 格，速度 20 → 4 格；每 +5 点 +1 格），至少 1 格。
+	_unit["move"] = int(_unit.get("move", maxi(1, floori(float(_unit["speed"]) / ConstDefine.BATTLE_SPEED_PER_CELL))))
 	_unit["sizeW"] = clampi(int(_unit.get("sizeW", 1)), 1, BattleModelDefine.COLS)
 	_unit["sizeH"] = clampi(int(_unit.get("sizeH", 1)), 1, BattleModelDefine.ROWS)
 	_unit["facing"] = 1 if fallbackSide == BattleModelDefine.SIDE_BLUE else -1

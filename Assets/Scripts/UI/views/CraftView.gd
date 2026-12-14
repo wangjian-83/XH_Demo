@@ -845,7 +845,7 @@ func GeneratedMetaText(recipeData: Dictionary) -> String:
 		var _names: Array = []
 		for _raw in _pool:
 			_names.append(str(_raw))
-		_parts.append("词条池：%s" % ("全部词条" if _names.is_empty() else "、".join(_names)))
+		_parts.append("词条池：%s" % ("全部散装词条" if _names.is_empty() else "、".join(_names)))
 	else:
 		_parts.append("类型：%s" % str(GENERATED_CATEGORY_NAMES.get(_category, _category)))
 	return "\n".join(_parts)
@@ -982,7 +982,7 @@ func FillEnchantDetail(recipeData: Dictionary) -> void:
 	enchantRow.visible = true
 	progress.visible = false
 	var _enchantId := str(recipeData.get("output", ""))
-	var _enchantDef: Dictionary = data.Enchantment(_enchantId)
+	var _enchantDef: Dictionary = data.Affix(_enchantId)
 	detailIcon.texture = Kernel.Assets.LoadIcon(str(_enchantDef.get("icon", "")))
 	detailName.text = "%s · %s" % [EnchantSlotName(_enchantDef), EnchantTypeName(_enchantDef)]
 	var _desc := str(_enchantDef.get("desc", recipeData.get("desc", ""))).strip_edges()
@@ -1156,7 +1156,7 @@ func OnEnchantTargetPicked(equipmentUid: String) -> void:
 	if _characterView != null and _characterView.has_method("EndEnchantTargetPick"):
 		_characterView.EndEnchantTargetPick()
 	var _instance: Dictionary = MetaMgr.Instance.EquipmentInstance(equipmentUid)
-	var _enchantDef: Dictionary = data.Enchantment(str(recipe.get("output", "")))
+	var _enchantDef: Dictionary = data.Affix(str(recipe.get("output", "")))
 	if str(_enchantDef.get("slot", "")) != str(_instance.get("slot", "")):
 		pendingEnchantUid = ""
 		hint.text = "附魔部位与装备不匹配"
@@ -1251,7 +1251,7 @@ func RecipeTag(recipeData: Dictionary) -> String:
 # 配方列表行文字 .
 func RecipeLabel(recipeData: Dictionary) -> String:
 	if CRAFT_RULES.IsEnchantRecipe(recipeData):
-		var _enchantDef: Dictionary = data.Enchantment(str(recipeData.get("output", "")))
+		var _enchantDef: Dictionary = data.Affix(str(recipeData.get("output", "")))
 		return "%s · %s" % [EnchantSlotName(_enchantDef), EnchantTypeName(_enchantDef)]
 	var _outputs := CRAFT_RULES.OutputEntries(recipeData)
 	return OutputText(_outputs) if not _outputs.is_empty() else str(recipeData.get("name", "配方"))
@@ -1271,7 +1271,7 @@ func EnchantTypeName(enchantDef: Dictionary) -> String:
 
 # 附魔排序键, 按槽位再按类型 .
 func EnchantSortKey(recipeData: Dictionary) -> String:
-	var _enchantDef: Dictionary = data.Enchantment(str(recipeData.get("output", "")))
+	var _enchantDef: Dictionary = data.Affix(str(recipeData.get("output", "")))
 	var _slot := str(_enchantDef.get("slot", ""))
 	var _slotIndex := maxi(0, MetaModelDefine.EQUIP_SLOTS.find(_slot))
 	var _skills: Variant = _enchantDef.get("skills", [])

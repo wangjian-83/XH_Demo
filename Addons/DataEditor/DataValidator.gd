@@ -91,8 +91,10 @@ static func Validate(tables: Dictionary, baseDir: String = "res://Assets/Config/
 				ValidateArtifacts(_data as Array, _findings)
 			"heartMethods":
 				ValidateHeartMethods(_data as Array, _findings)
-			"enchantments":
-				ValidateEnchantments(_data as Array, _indexes, _findings)
+			"talentTrees":
+				ValidateTalentTrees(_data as Array, _aliases, _findings)
+			"affixes":
+				ValidateAffixes(_data as Array, _indexes, _findings)
 			"enchantRecipes":
 				ValidateRecipes(_data as Array, _findings)
 			"herbNodes", "woodNodes":
@@ -832,6 +834,49 @@ static func ValidateHeartMethods(rows: Array, findings: Array) -> void:
 				Add(findings, LEVEL_ERROR, "heartMethods", _heartId, "nodePool", "节点 value 不是数字")
 
 
+static func ValidateTalentTrees(rows: Array, aliases: Dictionary, findings: Array) -> void:
+	var _table := SCHEMA.GetTable("talentTrees")
+	var _nodeKeys: Dictionary = aliases.get("talentNodes", {})
+	for _row in rows:
+		if not (_row is Dictionary):
+			continue
+		var _tree: Dictionary = _row
+		var _treeId := SCHEMA.RowId(_table, _tree)
+		var _nodes: Variant = _tree.get("nodes", [])
+		if not (_nodes is Array):
+			continue
+		var _levels: Dictionary = {}
+		for _raw in (_nodes as Array):
+			if not (_raw is Dictionary):
+				Add(findings, LEVEL_ERROR, "talentTrees", _treeId, "nodes", "档位行应为对象")
+				continue
+			var _tier: Dictionary = _raw
+			var _level := int(_tier.get("level", 0))
+			if _level < 1:
+				Add(findings, LEVEL_ERROR, "talentTrees", _treeId, "nodes", "激活等级应为正整数")
+			if _levels.has(_level):
+				Add(findings, LEVEL_WARNING, "talentTrees", _treeId, "nodes", "激活等级重复：%d" % _level)
+			_levels[_level] = true
+			var _ids: Variant = _tier.get("nodeIds", [])
+			if not (_ids is Array):
+				Add(findings, LEVEL_ERROR, "talentTrees", _treeId, "nodes", "nodeIds 应为数组")
+				continue
+			if (_ids as Array).size() > 5:
+				Add(findings, LEVEL_WARNING, "talentTrees", _treeId, "nodes", "一行超过 5 个节点")
+			var _seen: Dictionary = {}
+			for _rawId in (_ids as Array):
+				var _nodeId := SCHEMA.IdText(_rawId)
+				if _nodeId.is_empty():
+					Add(findings, LEVEL_ERROR, "talentTrees", _treeId, "nodes", "存在空节点 ID")
+					continue
+				if _seen.has(_nodeId):
+					Add(findings, LEVEL_WARNING, "talentTrees", _treeId, "nodes", "同一档重复节点：" + _nodeId)
+					continue
+				_seen[_nodeId] = true
+				if not _nodeKeys.has(_nodeId):
+					Add(findings, LEVEL_ERROR, "talentTrees", _treeId, "nodes", "节点不存在：talentNodes / " + _nodeId)
+
+
 static func ValidateGatherNodes(tableId: String, rows: Array, indexes: Dictionary, findings: Array) -> void:
 	for _row in rows:
 		if not (_row is Dictionary):
@@ -862,46 +907,47 @@ static func ValidateGatherNodes(tableId: String, rows: Array, indexes: Dictionar
 				Add(findings, LEVEL_ERROR, tableId, _rowId, "outputs", "数量范围应满足 1 <= 最小 <= 最大")
 
 
-static func ValidateEnchantments(rows: Array, indexes: Dictionary, findings: Array) -> void:
+static func ValidateAffixes(rows: Array, indexes: Dictionary, findings: Array) -> void:
 	var _skills: Dictionary = indexes.get("skills", {})
 	for _row in rows:
 		if not (_row is Dictionary):
 			continue
-		var _enchant: Dictionary = _row
-		var _enchantId := str(_enchant.get("id", ""))
-		var _triggerVariant: Variant = _enchant.get("trigger", "")
+		var _affix: Dictionary = _row
+		var _affixId := str(_affix.get("id", ""))
+		var _triggerVariant: Variant = _affix.get("trigger", "")
 		if not (_triggerVariant is String):
-			Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "trigger", "触发时机应为字符串")
+			Add(findings, LEVEL_ERROR, "affixes", _affixId, "trigger", "触发时机应为字符串")
 			continue
 		var _trigger := str(_triggerVariant).strip_edges()
-		var _skillsVariant: Variant = _enchant.get("skills", [])
+		var _skillsVariant: Variant = _affix.get("skills", [])
 		if not (_skillsVariant is Array):
-			Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "skills", "附加技能应为列表")
+			Add(findings, LEVEL_ERROR, "affixes", _affixId, "skills", "附加技能应为列表")
 			continue
 		var _skillRows: Array = _skillsVariant
-		var _mods: Dictionary = _enchant.get("mods", {}) as Dictionary
+		var _mods: Dictionary = _affix.get("mods", {}) as Dictionary
 		if _skillRows.is_empty() and _mods.is_empty():
-			Add(findings, LEVEL_WARNING, "enchantments", _enchantId, "mods", "附魔没有属性词条也没有附加技能")
+			Add(findings, LEVEL_WARNING, "affixes", _affixId, "mods", "词条没有属性加成也没有附加技能")
 		for _rawSkill in _skillRows:
 			if not (_rawSkill is Dictionary):
-				Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "skills", "附加技能行应为对象")
+				Add(findings, LEVEL_ERROR, "affixes", _affixId, "skills", "附加技能行应为对象")
 				continue
 			var _skillRow: Dictionary = _rawSkill
 			var _skillId := SCHEMA.IdText(_skillRow.get("skillId", ""))
 			if _skillId.is_empty():
-				Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "skills", "附加技能缺少 skillId")
+				Add(findings, LEVEL_ERROR, "affixes", _affixId, "skills", "附加技能缺少 skillId")
 			elif not _skills.has(_skillId):
-				Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "skills", "技能引用不存在：" + _skillId)
+				Add(findings, LEVEL_ERROR, "affixes", _affixId, "skills", "技能引用不存在：" + _skillId)
 			if _skillRow.has("chance") and IsNumber(_skillRow["chance"]):
 				var _skillChance := float(_skillRow["chance"])
 				if _skillChance < 0.0 or _skillChance > 1.0:
-					Add(findings, LEVEL_WARNING, "enchantments", _enchantId, "skills", "技能触发几率应在 0~1：" + str(_skillChance))
+					Add(findings, LEVEL_WARNING, "affixes", _affixId, "skills", "技能触发几率应在 0~1：" + str(_skillChance))
 		if not _skillRows.is_empty() and not KNOWN_TRIGGER_TYPES.has(_trigger):
-			Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "trigger", "有附加技能时触发时机应为 attack 或 hit")
-		var _slot := str(_enchant.get("slot", "")).strip_edges()
-		if not ENCHANT_SLOTS.has(_slot):
-			Add(findings, LEVEL_ERROR, "enchantments", _enchantId, "slot", "附魔必须配置单一有效装备部位")
-
+			Add(findings, LEVEL_ERROR, "affixes", _affixId, "trigger", "有附加技能时触发时机应为 attack 或 hit")
+		var _slot := str(_affix.get("slot", "")).strip_edges()
+		if not _slot.is_empty() and not ENCHANT_SLOTS.has(_slot):
+			Add(findings, LEVEL_ERROR, "affixes", _affixId, "slot", "装备部位无效")
+		if _slot.is_empty() and not _trigger.is_empty():
+			Add(findings, LEVEL_WARNING, "affixes", _affixId, "trigger", "散装词条不绑定部位，触发时机只在附魔用法下生效")
 
 
 

@@ -197,7 +197,7 @@ func ApplyLiveSpeed(_pxPerSecond: float) -> void:
 
 func ProjectCell(_cell: Vector2i) -> Vector2:
 	if cellToPx.is_valid():
-		return cellToPx.call(cell)
+		return cellToPx.call(_cell)
 	return Vector2.ZERO
 
 

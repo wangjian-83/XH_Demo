@@ -366,6 +366,16 @@ func Talent(talentId: String) -> Dictionary:
 
 
 
+func TalentTree(talentTreeId: String) -> Dictionary:
+	return indexes["talentTrees"].get(IdText(talentTreeId), {}) as Dictionary
+
+
+
+func TalentNode(talentNodeId: String) -> Dictionary:
+	return indexes["talentNodes"].get(IdText(talentNodeId), {}) as Dictionary
+
+
+
 func HeartMethod(heartId: String) -> Dictionary:
 	return indexes["heartMethods"].get(IdText(heartId), {}) as Dictionary
 
@@ -373,11 +383,6 @@ func HeartMethod(heartId: String) -> Dictionary:
 
 func Affix(affixId: String) -> Dictionary:
 	return indexes["affixes"].get(IdText(affixId), {}) as Dictionary
-
-
-
-func Enchantment(enchantId: String) -> Dictionary:
-	return indexes["enchantments"].get(IdText(enchantId), {}) as Dictionary
 
 
 

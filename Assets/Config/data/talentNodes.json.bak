@@ -1,0 +1,1287 @@
+[
+  {
+    "id": 1,
+    "name": "破军之法",
+    "desc": "习得 水龙卷 Lv.3，习得 暗影弹 Lv.1",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "水龙卷",
+        "level": 3
+      },
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "坚韧之躯",
+    "desc": "习得 冰霜新星 Lv.1",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "灵巧之躯",
+    "desc": "习得 十字斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "灵巧之意",
+    "desc": "暴击 +4%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.04
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "疾风之意",
+    "desc": "习得 十字斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "幽影之心",
+    "desc": "速度 +4",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "沉稳之意",
+    "desc": "生命 +18，习得 蚀魂咒 Lv.1",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 18
+      },
+      {
+        "type": "skill",
+        "skillId": "蚀魂咒",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "锋锐之法",
+    "desc": "法力 +10",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "逐风之躯",
+    "desc": "习得 引雷诀 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "引雷诀",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "寒霜之魂",
+    "desc": "习得 旋风斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "旋风斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "迅捷之技",
+    "desc": "速度 +6，技能伤害 +18%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 6
+      },
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.18
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "疾风之魂",
+    "desc": "反伤 +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "铁壁之法",
+    "desc": "习得 流星火雨 Lv.3，生命 +35",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "流星火雨",
+        "level": 3
+      },
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 35
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "迅捷之息",
+    "desc": "攻击 +6，习得 蚀魂咒 Lv.1",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 6
+      },
+      {
+        "type": "skill",
+        "skillId": "蚀魂咒",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "坚韧之意",
+    "desc": "暴击 +5%，暴击 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.05
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "迅捷之躯",
+    "desc": "反伤 +11%，攻击 +10",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.11
+      },
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "逐风之息",
+    "desc": "暴伤 +0.30",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.3
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "逐风之技",
+    "desc": "习得 寒冰箭 Lv.2，攻击 +5",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 2
+      },
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 5
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "破军之息",
+    "desc": "暴击 +3%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.03
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "坚韧之势",
+    "desc": "习得 烈焰斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "烈焰斩",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "狂暴之魂",
+    "desc": "速度% +9%，法力 +22",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.09
+      },
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 22
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "洞察之法",
+    "desc": "习得 寒冰箭 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "寒霜之息",
+    "desc": "习得 撕咬 Lv.1，防御% +11%",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "撕咬",
+        "level": 1
+      },
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "炽烈之息",
+    "desc": "习得 回春诀 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "逐风之心",
+    "desc": "习得 普通攻击 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "普通攻击",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "玄冰之技",
+    "desc": "速度 +2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "守护之心",
+    "desc": "法力 +10",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "雷霆之息",
+    "desc": "暴伤 +0.26，法力 +20",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.26
+      },
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "灵巧之息",
+    "desc": "习得 寒冰箭 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "疾风之势",
+    "desc": "速度 +6，暴伤 +0.26",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 6
+      },
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.26
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "惊雷之意",
+    "desc": "习得 横扫千军 Lv.1，习得 暗影弹 Lv.1",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "横扫千军",
+        "level": 1
+      },
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "沉稳之势",
+    "desc": "习得 寒冰箭 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "坚韧之法",
+    "desc": "习得 横扫千军 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "横扫千军",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "灵巧之技",
+    "desc": "习得 撕咬 Lv.2，习得 暗影弹 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "撕咬",
+        "level": 2
+      },
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "守护之躯",
+    "desc": "暴击 +3%，暴击 +3%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.03
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.03
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "灵巧之势",
+    "desc": "习得 蚀魂咒 Lv.1，暴伤 +0.23",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "蚀魂咒",
+        "level": 1
+      },
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.23
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "寒霜之法",
+    "desc": "习得 冰霜新星 Lv.1",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "雷霆之躯",
+    "desc": "法力 +9",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 9
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "幽影之魂",
+    "desc": "生命% +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "迅捷之魂",
+    "desc": "暴伤 +0.26",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.26
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "锋锐之势",
+    "desc": "习得 冰霜新星 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "烈阳之躯",
+    "desc": "习得 回春诀 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "惊雷之势",
+    "desc": "习得 暗影弹 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "暗影弹",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "沉重之心",
+    "desc": "攻击 +10，习得 普通攻击 Lv.2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 10
+      },
+      {
+        "type": "skill",
+        "skillId": "普通攻击",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "守护之意",
+    "desc": "习得 崩山击 Lv.1，生命 +43",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 1
+      },
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 43
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "疾风之技",
+    "desc": "技能伤害 +9%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.09
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "狂暴之技",
+    "desc": "速度% +9%，速度 +3",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speedPct",
+        "value": 0.09
+      },
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "逐风之法",
+    "desc": "法力 +18，生命% +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxMp",
+        "value": 18
+      },
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "雷霆之技",
+    "desc": "习得 回春诀 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "雷霆之势",
+    "desc": "生命 +84",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 84
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "洞察之技",
+    "desc": "防御% +14%，生命% +16%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.14
+      },
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.16
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "狂暴之躯",
+    "desc": "习得 横扫千军 Lv.3，习得 旋风斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "横扫千军",
+        "level": 3
+      },
+      {
+        "type": "skill",
+        "skillId": "旋风斩",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "洞察之意",
+    "desc": "反伤 +8%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.08
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "洞察之魂",
+    "desc": "反伤 +6%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.06
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "狂暴之势",
+    "desc": "暴击 +4%，防御% +6%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.04
+      },
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.06
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "破军之意",
+    "desc": "习得 崩山击 Lv.1，习得 冰霜新星 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 1
+      },
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "炽烈之技",
+    "desc": "习得 引雷诀 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "引雷诀",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "铁壁之势",
+    "desc": "习得 十字斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "惊雷之法",
+    "desc": "暴伤 +0.53，攻击% +14%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.53
+      },
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.14
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "惊雷之躯",
+    "desc": "攻击% +14%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.14
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "铁壁之技",
+    "desc": "闪避 +1%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.01
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "守护之息",
+    "desc": "习得 引雷诀 Lv.1，习得 崩山击 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "引雷诀",
+        "level": 1
+      },
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "灵巧之魂",
+    "desc": "习得 回春诀 Lv.1，习得 撕咬 Lv.1",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 1
+      },
+      {
+        "type": "skill",
+        "skillId": "撕咬",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "幽影之息",
+    "desc": "防御 +1，攻击 +3",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 1
+      },
+      {
+        "type": "attr",
+        "key": "atk",
+        "value": 3
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "name": "破军之势",
+    "desc": "速度 +4，习得 回春诀 Lv.2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "speed",
+        "value": 4
+      },
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "name": "锋锐之意",
+    "desc": "习得 寒冰箭 Lv.2，习得 普通攻击 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 2
+      },
+      {
+        "type": "skill",
+        "skillId": "普通攻击",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "name": "铁壁之心",
+    "desc": "习得 崩山击 Lv.2，习得 撕咬 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 2
+      },
+      {
+        "type": "skill",
+        "skillId": "撕咬",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "name": "破军之技",
+    "desc": "暴击 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "name": "炽烈之意",
+    "desc": "防御 +1，暴击 +2%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 1
+      },
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.02
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "name": "坚韧之魂",
+    "desc": "防御 +12",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "name": "锋锐之技",
+    "desc": "习得 冰霜新星 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "冰霜新星",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "name": "玄冰之躯",
+    "desc": "闪避 +5%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "dodge",
+        "value": 0.05
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "name": "锋锐之魂",
+    "desc": "暴伤 +0.29",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "critDamage",
+        "value": 0.29
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "name": "炽烈之魂",
+    "desc": "习得 连环闪电 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "连环闪电",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "name": "玄冰之息",
+    "desc": "习得 寒冰箭 Lv.3，防御% +7%",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 3
+      },
+      {
+        "type": "attr",
+        "key": "defPct",
+        "value": 0.07
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "name": "沉重之技",
+    "desc": "反伤 +7%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.07
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "name": "疾风之法",
+    "desc": "生命% +10%，习得 寒冰箭 Lv.2",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.1
+      },
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "name": "玄冰之心",
+    "desc": "习得 连环闪电 Lv.3，反伤 +12%",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "连环闪电",
+        "level": 3
+      },
+      {
+        "type": "attr",
+        "key": "thorns",
+        "value": 0.12
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "name": "守护之魂",
+    "desc": "习得 流星火雨 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "流星火雨",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "惊雷之息",
+    "desc": "生命% +19%，防御 +4",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "maxHpPct",
+        "value": 0.19
+      },
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "破军之心",
+    "desc": "习得 崩山击 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "崩山击",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "烈阳之心",
+    "desc": "习得 寒冰箭 Lv.1，习得 蚀魂咒 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "寒冰箭",
+        "level": 1
+      },
+      {
+        "type": "skill",
+        "skillId": "蚀魂咒",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "坚韧之技",
+    "desc": "暴击 +2%，技能伤害 +11%",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "crit",
+        "value": 0.02
+      },
+      {
+        "type": "attr",
+        "key": "skillDamage",
+        "value": 0.11
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "name": "疾风之躯",
+    "desc": "习得 横扫千军 Lv.3，习得 流星火雨 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "横扫千军",
+        "level": 3
+      },
+      {
+        "type": "skill",
+        "skillId": "流星火雨",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "name": "雷霆之魂",
+    "desc": "习得 水龙卷 Lv.2，防御 +4",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "水龙卷",
+        "level": 2
+      },
+      {
+        "type": "attr",
+        "key": "def",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "name": "逐风之势",
+    "desc": "习得 回春诀 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "回春诀",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "name": "沉稳之躯",
+    "desc": "攻击% +10%，生命 +10",
+    "bonuses": [
+      {
+        "type": "attr",
+        "key": "atkPct",
+        "value": 0.1
+      },
+      {
+        "type": "attr",
+        "key": "maxHp",
+        "value": 10
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "name": "铁壁之魂",
+    "desc": "习得 十字斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 3
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "name": "沉稳之魂",
+    "desc": "习得 十字斩 Lv.2",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "十字斩",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "寒霜之心",
+    "desc": "习得 烈焰斩 Lv.3",
+    "bonuses": [
+      {
+        "type": "skill",
+        "skillId": "烈焰斩",
+        "level": 3
+      }
+    ]
+  }
+]

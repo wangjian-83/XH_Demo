@@ -18,6 +18,7 @@ const GATHEROUTPUTSEDITOR = preload("res://Addons/DataEditor/GatherOutputsEditor
 const CRAFTCOMPONENTSEDITOR = preload("res://Addons/DataEditor/CraftComponentsEditor.gd")
 const QUESTENTRIESEDITOR = preload("res://Addons/DataEditor/QuestEntriesEditor.gd")
 const STRUCTEDITOR = preload("res://Addons/DataEditor/StructEditor.gd")
+const TALENTGRIDEDITOR = preload("res://Addons/DataEditor/TalentGridEditor.gd")
 
 const COLOR_ERROR := Color("d95c52")
 const COLOR_WARNING := Color("d8a657")
@@ -1158,6 +1159,8 @@ func BuildField(table: Dictionary, row: Dictionary, field: Dictionary) -> void:
 			BuildStructField(row, field)
 		"structList":
 			BuildStructListField(row, field)
+		"talentGrid":
+			BuildTalentGridField(row, field)
 		"questObjectives":
 			BuildQuestEntriesField(row, field, QUESTENTRIESEDITOR.MODE_OBJECTIVES)
 		"questConditions":
@@ -2246,6 +2249,20 @@ func BuildStructField(row: Dictionary, field: Dictionary) -> void:
 		"mode": "single",
 		"candidates": StructCandidates(_specs),
 	})
+	_editor.Changed.connect(func(value: Variant) -> void:
+		if not binding:
+			SetFieldValue(row, _key, value))
+	fieldControls[_key] = _editor
+	AddStackedRow(field, _editor)
+
+
+## 天赋节点网格：一行一个激活等级 + 5 格节点，右侧添加/删除。
+func BuildTalentGridField(row: Dictionary, field: Dictionary) -> void:
+	var _key := str(field.get("key", ""))
+	var _editor := TALENTGRIDEDITOR.new()
+	var _candidates := PickerCandidates(str(field.get("ref", "talentNodes")), {}, str(field.get("refKey", "")))
+	var _levels: Array = field.get("levels", []) if field.get("levels") is Array else []
+	_editor.Setup(row.get(_key, []), _candidates, _levels)
 	_editor.Changed.connect(func(value: Variant) -> void:
 		if not binding:
 			SetFieldValue(row, _key, value))

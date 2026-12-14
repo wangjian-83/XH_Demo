@@ -11,7 +11,6 @@ extends Node
 
 const PANEL_SCENE := "res://Addons/RandomMapEditor/MapEditorPanel.tscn"
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
-const BIRD_BRAIN := preload("res://Assets/Scripts/Adventure/BirdBrain.gd")
 
 var passCount := 0
 var fail := 0
@@ -48,36 +47,32 @@ func CheckEditor() -> void:
 	_panel.call("ApplyTuning", {})
 	var _defaults: Dictionary = _panel.call("CollectTuning")
 	print("PROBE editor defaults=%s" % str(_defaults))
-	Check(float(_defaults.get("heroSpeed", 0.0)) == 300.0, "a2DefaultHeroSpeed",
-		"默认角色速度 %s" % str(_defaults.get("heroSpeed")))
+	Check(absf(float(_defaults.get("heroSpeed", 0.0)) - 1.0) < 0.001, "a2DefaultHeroSpeed",
+		"默认角色速度倍率 %s" % str(_defaults.get("heroSpeed")))
 	Check(int(_defaults.get("revealRadius", 0)) == 6, "a3DefaultReveal",
 		"默认视野 %s" % str(_defaults.get("revealRadius")))
 	# 改成非默认值，确认能读回来（并且小数位按约定截断）。
-	(_panel.get_node("%HeroSpeedSpin") as SpinBox).value = 437.0
+	(_panel.get_node("%HeroSpeedSpin") as SpinBox).value = 1.4
 	(_panel.get_node("%RevealRadiusSpin") as SpinBox).value = 9
-	(_panel.get_node("%BirdSpeedSpin") as SpinBox).value = 1.35
 	(_panel.get_node("%WindLightSpin") as SpinBox).value = 1.8
 	(_panel.get_node("%WindModerateSpin") as SpinBox).value = 3.4
 	var _tuned: Dictionary = _panel.call("CollectTuning")
 	print("PROBE editor tuned=%s" % str(_tuned))
-	Check(float(_tuned.get("heroSpeed", 0.0)) == 437.0, "a4CollectHero",
+	Check(absf(float(_tuned.get("heroSpeed", 0.0)) - 1.4) < 0.001, "a4CollectHero",
 		"%s" % str(_tuned.get("heroSpeed")))
 	Check(int(_tuned.get("revealRadius", 0)) == 9, "a5CollectReveal",
 		"%s" % str(_tuned.get("revealRadius")))
-	Check(absf(float(_tuned.get("birdSpeed", 0.0)) - 1.35) < 0.001, "a6CollectBird",
-		"%s" % str(_tuned.get("birdSpeed")))
 	Check(absf(float(_tuned.get("windSpeedLight", 0.0)) - 1.8) < 0.001, "a7CollectWindLight",
 		"%s" % str(_tuned.get("windSpeedLight")))
 	Check(absf(float(_tuned.get("windSpeedModerate", 0.0)) - 3.4) < 0.001,
 		"a7bCollectWindModerate", "%s" % str(_tuned.get("windSpeedModerate")))
 	# 反向：从字典填回控件。
-	_panel.call("ApplyTuning", {"heroSpeed": 210.0, "revealRadius": 4,
-		"birdSpeed": 0.8, "windSpeedLight": 1.6, "windSpeedModerate": 2.4})
+	_panel.call("ApplyTuning", {"heroSpeed": 1.2, "revealRadius": 4,
+		"windSpeedLight": 1.6, "windSpeedModerate": 2.4})
 	var _back: Dictionary = _panel.call("CollectTuning")
 	print("PROBE editor applied=%s" % str(_back))
-	Check(float(_back.get("heroSpeed", 0.0)) == 210.0, "a8ApplyHero", str(_back))
+	Check(absf(float(_back.get("heroSpeed", 0.0)) - 1.2) < 0.001, "a8ApplyHero", str(_back))
 	Check(int(_back.get("revealRadius", 0)) == 4, "a9ApplyReveal", str(_back))
-	Check(absf(float(_back.get("birdSpeed", 1.0)) - 0.8) < 0.001, "a10ApplyBird", str(_back))
 	Check(absf(float(_back.get("windSpeedLight", 1.0)) - 1.6) < 0.001, "a11ApplyWindLight",
 		str(_back))
 	Check(absf(float(_back.get("windSpeedModerate", 1.0)) - 2.4) < 0.001,
@@ -103,7 +98,7 @@ func CheckRuntime() -> void:
 	if _view == null:
 		return
 	var _tuning := {
-		"heroSpeed": 260.0,
+		"heroSpeed": 1.3,
 		"revealRadius": 9,
 		"birdSpeed": 1.5,
 		"windSpeedLight": 1.8,
@@ -111,18 +106,24 @@ func CheckRuntime() -> void:
 	}
 	_view.get("loader").set("mapTuning", _tuning)
 	_view.get("loader").call("ApplyTuning")
-	var _heroSpeed := float(_view.get("loader").get("heroSpeedPx"))
-	var _fog = _view.get("_fogLayer")
+	var _heroSpeed := float(_view.get("loader").get("HeroSpeedPx"))
+	# 角色跑速 = 角色速度点 × 换算系数 × 倍率 1.3。
+	var _points := 0.0
+	if MetaMgr.IsLive():
+		var _id := str(_view.get("team").get("ControlledId"))
+		if _id.is_empty():
+			_id = str(MetaMgr.Instance.CaptainId())
+		_points = float(MetaMgr.Instance.HeroSpeedPoints(_id))
+	var _expectHero := _points * ConstDefine.WORLD_PX_PER_SPEED * 1.3
+	var _fog = _view.get("FogLayer")
 	var _reveal := int(_fog.call("RevealRadius"))
-	var _birdScale := float(BIRD_BRAIN.SpeedScale)
 	var _weather = _view.get("WeatherLayer")
 	var _windLight := float(_weather.get("windScaleLight"))
 	var _windModerate := float(_weather.get("windScaleModerate"))
-	print("PROBE runtime hero=%.0f reveal=%d bird=%.2f wind_light=%.2f wind_moderate=%.2f" % [
-		_heroSpeed, _reveal, _birdScale, _windLight, _windModerate])
-	Check(absf(_heroSpeed - 260.0) < 0.01, "c2HeroSpeed", "%.1f" % _heroSpeed)
+	print("PROBE runtime hero=%.1f points=%.1f reveal=%d wind_light=%.2f wind_moderate=%.2f" % [
+		_heroSpeed, _points, _reveal, _windLight, _windModerate])
+	Check(absf(_heroSpeed - _expectHero) < 0.01, "c2HeroSpeed", "%.1f (expect %.1f)" % [_heroSpeed, _expectHero])
 	Check(_reveal == 9, "c3RevealRadius", "%d" % _reveal)
-	Check(absf(_birdScale - 1.5) < 0.001, "c4BirdSpeed", "%.3f" % _birdScale)
 	Check(absf(_windLight - 1.8) < 0.001, "c5WindSpeedLight", "%.3f" % _windLight)
 	Check(absf(_windModerate - 3.2) < 0.001, "c5bWindSpeedModerate", "%.3f" % _windModerate)
 	# 视野半径真的换成了 9 格：正侧方伸展约 9×98=882 像素。

@@ -62,5 +62,368 @@
     "mods": {
       "skillDamage": 0.05
     }
+  },
+  {
+    "id": 9,
+    "name": "主手武器·触发效果",
+    "icon": "fire",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "weapon",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "2",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "副手武器·触发效果",
+    "icon": "crystal-ball",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "weaponOff",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "3",
+        "chance": 0.25
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "头盔·触发效果",
+    "icon": "heart-key",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "helmet",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "6",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "左肩甲·触发效果",
+    "icon": "lightning-arc",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "shoulderL",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "8",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "左手套·属性附魔",
+    "icon": "feather",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "gloveL",
+    "trigger": "attack",
+    "mods": {
+      "atk": 3
+    },
+    "skills": []
+  },
+  {
+    "id": 14,
+    "name": "胸甲·触发效果",
+    "icon": "heart-key",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "armor",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "5",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "靴子·触发效果",
+    "icon": "crystal-ball",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "boots",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "9",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "腰带·属性附魔",
+    "icon": "lightning-arc",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "belt",
+    "trigger": "attack",
+    "mods": {
+      "speed": 3
+    },
+    "skills": []
+  },
+  {
+    "id": 17,
+    "name": "主手武器·属性附魔",
+    "icon": "fire",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "weapon",
+    "trigger": "attack",
+    "mods": {
+      "atk": 4
+    },
+    "skills": []
+  },
+  {
+    "id": 18,
+    "name": "副手武器·属性附魔",
+    "icon": "crystal-ball",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "weaponOff",
+    "trigger": "attack",
+    "mods": {
+      "crit": 0.02
+    },
+    "skills": []
+  },
+  {
+    "id": 19,
+    "name": "头盔·属性附魔",
+    "icon": "heart-key",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "helmet",
+    "trigger": "attack",
+    "mods": {
+      "maxHp": 20
+    },
+    "skills": []
+  },
+  {
+    "id": 20,
+    "name": "左肩甲·属性附魔",
+    "icon": "lightning-arc",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "shoulderL",
+    "trigger": "attack",
+    "mods": {
+      "atk": 3
+    },
+    "skills": []
+  },
+  {
+    "id": 21,
+    "name": "右肩甲·属性附魔",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "shoulderR",
+    "trigger": "attack",
+    "mods": {
+      "def": 3
+    },
+    "skills": []
+  },
+  {
+    "id": 22,
+    "name": "右肩甲·触发效果",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "shoulderR",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "10",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "胸甲·属性附魔",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "armor",
+    "trigger": "attack",
+    "mods": {
+      "maxHp": 30
+    },
+    "skills": []
+  },
+  {
+    "id": 24,
+    "name": "左手套·触发效果",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "gloveL",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "11",
+        "chance": 0.2
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "右手套·属性附魔",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "gloveR",
+    "trigger": "attack",
+    "mods": {
+      "atk": 2
+    },
+    "skills": []
+  },
+  {
+    "id": 26,
+    "name": "右手套·触发效果",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "gloveR",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "12",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "腰带·触发效果",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "belt",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "13",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "裤子·属性附魔",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "legs",
+    "trigger": "attack",
+    "mods": {
+      "maxHp": 20
+    },
+    "skills": []
+  },
+  {
+    "id": 29,
+    "name": "裤子·触发效果",
+    "icon": "",
+    "desc": "临时测试用触发效果附魔，数值以后在数据编辑器调整。",
+    "slot": "legs",
+    "trigger": "attack",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "15",
+        "chance": 0.2
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "靴子·属性附魔",
+    "icon": "",
+    "desc": "临时测试用属性附魔，数值以后在数据编辑器调整。",
+    "slot": "boots",
+    "trigger": "attack",
+    "mods": {
+      "speed": 3
+    },
+    "skills": []
+  },
+  {
+    "id": 31,
+    "name": "项链·属性附魔",
+    "icon": "heart-key",
+    "desc": "占位饰品附魔，数值以后在数据编辑器调整。",
+    "slot": "necklace",
+    "trigger": "attack",
+    "mods": {
+      "maxHp": 20
+    },
+    "skills": []
+  },
+  {
+    "id": 32,
+    "name": "戒指·属性附魔",
+    "icon": "ring",
+    "desc": "占位饰品附魔，数值以后在数据编辑器调整。",
+    "slot": "ring",
+    "trigger": "attack",
+    "mods": {
+      "atk": 2
+    },
+    "skills": []
+  },
+  {
+    "id": 33,
+    "name": "手镯·属性附魔",
+    "icon": "lightning-arc",
+    "desc": "占位饰品附魔，数值以后在数据编辑器调整。",
+    "slot": "bracelet",
+    "trigger": "attack",
+    "mods": {
+      "crit": 0.02
+    },
+    "skills": []
+  },
+  {
+    "id": 34,
+    "name": "头盔·受击效果",
+    "icon": "heart-key",
+    "desc": "受击触发：对攻击来源释放烈焰斩（反击）。",
+    "slot": "helmet",
+    "trigger": "hit",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "2",
+        "chance": 0.3
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "戒指·受击回复",
+    "icon": "ring",
+    "desc": "受击触发：释放回春诀回复自身。",
+    "slot": "ring",
+    "trigger": "hit",
+    "mods": {},
+    "skills": [
+      {
+        "skillId": "4",
+        "chance": 0.3
+      }
+    ]
   }
 ]

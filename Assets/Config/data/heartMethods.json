@@ -4,7 +4,7 @@
     "name": "焚心心法",
     "icon": "lotus-flower",
     "desc": "强化火焰类技能，并提升暴击。",
-    "maxNodes": 2,
+    "maxNodes": 2.0,
     "skillTag": "flame",
     "nodePool": [
       {
@@ -27,7 +27,7 @@
     "name": "玄水心法",
     "icon": "yin-yang",
     "desc": "强化治疗与生命。",
-    "maxNodes": 2,
+    "maxNodes": 2.0,
     "skillTag": "heal",
     "nodePool": [
       {
@@ -50,7 +50,7 @@
     "name": "金刚心法",
     "icon": "heart-key",
     "desc": "强化防御与最大生命。",
-    "maxNodes": 2,
+    "maxNodes": 2.0,
     "skillTag": "",
     "nodePool": [
       {
@@ -66,5 +66,148 @@
         "value": 0.08
       }
     ]
+  },
+  {
+    "id": 4,
+    "name": "流云心法",
+    "icon": "feather",
+    "desc": "流云心法：身法迅捷，强化暴击与攻击。",
+    "maxNodes": 2,
+    "skillTag": "",
+    "nodePool": [
+      {
+        "effect": "crit",
+        "value": 0.05
+      },
+      {
+        "effect": "atkPct",
+        "value": 0.08
+      },
+      {
+        "effect": "skillDamage",
+        "tag": "attack",
+        "value": 0.1
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": 5,
+    "name": "碧木心法",
+    "icon": "lotus-flower",
+    "desc": "碧木心法：生机与木灵，强化生命与防御。",
+    "maxNodes": 2,
+    "skillTag": "",
+    "nodePool": [
+      {
+        "effect": "maxHpPct",
+        "value": 0.08
+      },
+      {
+        "effect": "defPct",
+        "value": 0.06
+      },
+      {
+        "effect": "skillDamage",
+        "tag": "heal",
+        "value": 0.15
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": 6,
+    "name": "裂石心法",
+    "icon": "muscle-up",
+    "desc": "裂石心法：厚土坚壁，强化防御与反伤。",
+    "maxNodes": 2,
+    "skillTag": "",
+    "nodePool": [
+      {
+        "effect": "defPct",
+        "value": 0.1
+      },
+      {
+        "effect": "maxHpPct",
+        "value": 0.08
+      },
+      {
+        "effect": "thorns",
+        "value": 0.06
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": 7,
+    "name": "雷鸣心法",
+    "icon": "lightning-arc",
+    "desc": "雷鸣心法：雷霆之威，强化雷系技能与暴击。",
+    "maxNodes": 2,
+    "skillTag": "thunder",
+    "nodePool": [
+      {
+        "effect": "skillDamage",
+        "tag": "thunder",
+        "value": 0.15
+      },
+      {
+        "effect": "crit",
+        "value": 0.05
+      },
+      {
+        "effect": "atkPct",
+        "value": 0.06
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": 8,
+    "name": "阴阳心法",
+    "icon": "yin-yang",
+    "desc": "阴阳心法：阴阳调和，强化暗系技能与暴击。",
+    "maxNodes": 2,
+    "skillTag": "dark",
+    "nodePool": [
+      {
+        "effect": "skillDamage",
+        "tag": "dark",
+        "value": 0.15
+      },
+      {
+        "effect": "crit",
+        "value": 0.04
+      },
+      {
+        "effect": "maxHpPct",
+        "value": 0.06
+      }
+    ],
+    "tag": ""
+  },
+  {
+    "id": 9,
+    "name": "星陨心法",
+    "icon": "crystal-ball",
+    "desc": "星陨心法：星辰之力，强化技能伤害与攻击。",
+    "maxNodes": 2,
+    "skillTag": "",
+    "nodePool": [
+      {
+        "effect": "skillDamage",
+        "tag": "",
+        "value": 0.12
+      },
+      {
+        "effect": "atkPct",
+        "value": 0.06
+      },
+      {
+        "effect": "maxHpPct",
+        "value": 0.06
+      }
+    ],
+    "tag": ""
   }
 ]

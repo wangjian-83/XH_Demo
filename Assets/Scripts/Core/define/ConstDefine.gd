@@ -112,7 +112,16 @@ const FIELD_NIGHT_MINUTES := "nightMinutes"
 
 const FIELD_TUNING := "tuning"
 
+## 地图 tuning 里的角色跑速倍率：1.0 = 按角色速度换算出的基准跑速，单张图可微调。
 const FIELD_HERO_SPEED := "heroSpeed"
+
+## 大世界等距格相邻中心距（像素）：TILE 176×88 的斜邻 = √(88²+44²) ≈ 98.39。
+const WORLD_CELL_STEP_PX := 98.39
+## 战场：每 5 点速度 = 1 格移动范围（速度 20 → 4 格；每 +5 点 +1 格）。
+const BATTLE_SPEED_PER_CELL := 5.0
+## 速度点 → 大世界像素/秒 = 15。锚点：剑客基准 20 点 = 300 像素/秒 = 100%。
+## 即每 +1 点速度 = +15 像素/秒 = 基准的 5%（每 +5 点 = +1 战场格）。
+const WORLD_PX_PER_SPEED := 15.0
 
 const FIELD_REVEAL_RADIUS := "revealRadius"
 

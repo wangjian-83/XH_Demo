@@ -49,7 +49,7 @@ func _initialize() -> void:
 	var _itemsSaved: Dictionary = _store.SaveTable("items")
 	print("ITEMS ", _itemsSaved)
 
-	var _enchantments: Array = _store.GetData("enchantments")
+	var _enchantments: Array = _store.GetData("affixes")
 	var _modsByTag := {
 		"enchantFlame": {"atk": 4},
 		"enchantFrost": {"crit": 0.02},
@@ -63,7 +63,7 @@ func _initialize() -> void:
 		var _tag := str(_row.get("tag", ""))
 		if _modsByTag.has(_tag):
 			_row["mods"] = (_modsByTag[_tag] as Dictionary).duplicate(true)
-	var _enchSaved: Dictionary = _store.SaveTable("enchantments")
+	var _enchSaved: Dictionary = _store.SaveTable("affixes")
 	print("ENCHANTMENTS ", _enchSaved)
 
 	var _recipes: Array = _store.GetData("enchantRecipes")

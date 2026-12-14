@@ -90,5 +90,29 @@
     "ai": "城镇日常Bt",
     "personality": "kind",
     "artFace": "left"
+  },
+  {
+    "id": "npcHeartGrant",
+    "name": "传功长老·玄尘",
+    "desc": "身负绝学的传功长老，愿意直接把心法传予有缘人。",
+    "personality": "kind",
+    "portrait": "art/units/dizang.webp",
+    "artFace": "left",
+    "dialogue": "npcHeartGrant",
+    "directTrigger": "",
+    "ai": "城镇日常Bt",
+    "tag": ""
+  },
+  {
+    "id": "npcHeartTeach",
+    "name": "武学师父·青岚",
+    "desc": "开馆授徒的武学师父，心法只亲自传给本队队长。",
+    "personality": "default",
+    "portrait": "art/units/tangseng.webp",
+    "artFace": "left",
+    "dialogue": "npcHeartTeach",
+    "directTrigger": "",
+    "ai": "城镇日常Bt",
+    "tag": ""
   }
 ]

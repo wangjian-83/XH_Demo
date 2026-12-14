@@ -1,0 +1,17 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS 附魔编辑器使用单一装备部位字段
+  PASS 附魔可同时配置属性与附加技能（无类型互斥）
+  PASS 旧的多部位数组已迁移为单部位
+  PASS 附魔行部位有效且至少有属性或附加技能（坏行 0）
+  PASS NPC 八个测试附魔覆盖八个不同部位（实际 8）
+  PASS NPC 测试附魔不再全是武器
+  PASS 敏捷测试附魔绑定左手套属性
+  PASS 左手套可以附敏捷属性
+  PASS 左手套附魔不能附到胸甲
+  PASS 触发测试附魔绑定胸甲触发效果
+  PASS 胸甲可以附触发效果
+RESULT: 11 passed, 0 failed
