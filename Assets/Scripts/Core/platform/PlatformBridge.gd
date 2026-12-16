@@ -1,8 +1,8 @@
-# 平台桥 , 按配置选一个平台后端并对业务层收口 .
+# 平台桥。按配置选一个平台后端，业务层只跟它打交道。
 class_name PlatformBridge
 extends RefCounted
 
-# 平台登录结束回执 .
+# 平台登录结束信号。
 signal LoginFinished(result: Dictionary)
 
 # 平台后端注册表 .
@@ -33,8 +33,9 @@ static func UsesTouchControls() -> bool:
 	return DisplayServer.is_touchscreen_available()
 
 
-# 装配平台桥与后端 .
+# 设置平台桥和后端。
 func Setup(configRef: Dictionary) -> void:
+	# 读取平台配置和登录开关 .
 	gameConfig = configRef
 	config = configRef.get("platform", {}) as Dictionary
 	mockLogin = bool(config.get("mockLogin", true))
@@ -42,6 +43,7 @@ func Setup(configRef: Dictionary) -> void:
 	backendName = str(config.get("backend", DEFAULT_BACKEND)).strip_edges()
 	if backendName.is_empty():
 		backendName = DEFAULT_BACKEND
+	# 按平台名创建平台后端并初始化 .
 	backend = REGISTRY.Create(backendName)
 	if backend != null and backend.has_method("Setup"):
 		backend.Setup(config)
@@ -72,18 +74,22 @@ func IsMock() -> bool:
 # 平台登录 .
 func Login() -> Dictionary:
 	if backend == null:
+		# 平台后端缺失结果 .
 		var _missing := {"ok": false, "error": "platformBackendUnavailable"}
 		LoginFinished.emit(_missing)
 		return _missing
 	if not forceMockLogin and IsNative():
+		# 平台登录结果 .
 		var _result: Variant = await backend.call("Login")
 		if _result is Dictionary:
 			LoginFinished.emit(_result)
 			return _result
 	if mockLogin or forceMockLogin:
+		# 桌面模拟登录结果 .
 		var _mock := {"ok": true, "mock": true, "openid": "devOpenid", "nickname": "寻渊者"}
 		LoginFinished.emit(_mock)
 		return _mock
+	# 后端不可用结果 .
 	var _failed := {"ok": false, "error": "platformBackendUnavailable"}
 	LoginFinished.emit(_failed)
 	return _failed
@@ -108,6 +114,7 @@ func SetSidebarHidden(hidden: bool) -> void:
 
 # 取 CDN 根地址 .
 func GetCdnBaseUrl() -> String:
+	# CDN 基础地址 .
 	var _url := str(config.get("cdnBaseUrl", ""))
 	if _url.is_empty():
 		_url = str(gameConfig.get("cdnBaseUrl", ""))

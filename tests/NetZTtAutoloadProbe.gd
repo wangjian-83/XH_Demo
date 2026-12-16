@@ -2,7 +2,7 @@ extends Node
 
 ## 主管装配探针：tt 自动加载单例必须真的实例化。
 ## 官方 ttsdk 的 plugin.gd 用小写 res://addons 注册，与全局类缓存的 res://Addons 撞成两份路径，
-## 会让 class_name TT 解析失败、autoload 静默不实例化（真机上登录/广告全走 mock）。
+## 会让 class_name TT 解析失败，autoload 静默不实例化（真机上登录/广告全走 mock）。
 
 var passCount := 0
 var fail := 0

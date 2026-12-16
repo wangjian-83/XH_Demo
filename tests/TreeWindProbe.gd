@@ -175,7 +175,7 @@ func Run() -> void:
 		stream._process(0.25)
 	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0), "大风快档权重淡到 1")
 	Check(_nearSprite.material == _mat and _farSprite.material == null,
-		"换档不改变范围：圈内仍挂、圈外仍不挂")
+		"换档不改变范围：圈内仍挂，圈外仍不挂")
 
 	Kernel.Events.Dispatch(Topics.WEATHER_WIND, {"zones": [], "moderate": false, "dir": -1.0})
 	# 停风按最后一档的满档时长收（大风 3.0 → 0.4/3.0 每秒，7.5 秒收完）。

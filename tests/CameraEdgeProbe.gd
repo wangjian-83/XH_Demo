@@ -3,7 +3,7 @@ extends Node
 ## 一次性探针（只读）：地图右上角相机抖动。
 ## 英雄瞬移到右上角（等距图 y=0 顶边靠右，镜头 x 已经顶到 clamp 下界），
 ## 先静止 30 帧，再沿边连走/连点，逐帧记录 map_root.position：
-## 打印相邻帧最大位移、x 方向翻转次数、停走后的回弹。
+## 打印相邻帧最大位移，x 方向翻转次数，停走后的回弹。
 ## 抖动来源预期：走动 tween 的目标是没钳过的 WorldLogic.CameraPos，
 ## 靠边时每步把地图拖出边界，走完又被 _process 的钳位拽回来（一步一跳）。
 
@@ -125,7 +125,7 @@ func Run() -> void:
 	get_tree().quit(0)
 
 
-## 顶边靠右找一段连续可走的横排（等距图 y 固定、x 递减），整段都落在镜头 x 越界区。
+## 顶边靠右找一段连续可走的横排（等距图 y 固定，x 递减），整段都落在镜头 x 越界区。
 ## 先找 10 格长的，找不到退到 3 格；实在没有就返回空（那角本来就是水/石头，抖动看不到）。
 func FindCornerRun(grid: AStarGrid2D, mapW: int, mapH: int, cornerSpan: int) -> Array:
 	for _want in [10, 3]:

@@ -12,7 +12,7 @@ var rewardedAd: Node = null
 var interstitialAd: Node = null
 # 横幅节点 .
 var bannerAd: Node = null
-# 是否等展示回执 .
+# 是否等展示结束信号。
 var pending := false
 # 展示序号 .
 var seq := 0
@@ -60,6 +60,7 @@ func PreloadInterstitial(unit: String) -> void:
 
 # 展示横幅 .
 func ShowBanner(unit: String) -> Dictionary:
+	# 横幅广告对象 .
 	var _ad := EnsureAd("banner", unit)
 	if _ad == null:
 		return {"ok": false, "error": "adCreateFailed"}
@@ -75,11 +76,12 @@ func HideBanner() -> void:
 		bannerAd.call("hide")
 
 
-# 展示一个广告并等回执 .
+# 展示一个广告并等结束信号。
 func ShowAd(kind: String, unit: String) -> void:
 	if pending:
 		Shown.emit({"ok": false, "error": "adBusy"})
 		return
+	# 激励视频广告对象 .
 	var _ad := EnsureAd(kind, unit)
 	if _ad == null:
 		Shown.emit({"ok": false, "error": "adCreateFailed"})
@@ -89,7 +91,9 @@ func ShowAd(kind: String, unit: String) -> void:
 		return
 	pending = true
 	seq += 1
+	# 回调序号 .
 	var _seq := seq
+	# 主场景树 .
 	var _tree := Engine.get_main_loop() as SceneTree
 	if _tree != null:
 		_tree.create_timer(timeoutSeconds).timeout.connect(OnTimeout.bind(_seq), CONNECT_ONE_SHOT)
@@ -98,10 +102,12 @@ func ShowAd(kind: String, unit: String) -> void:
 
 # 预加载一个广告 .
 func PreloadAd(kind: String, unit: String) -> void:
+	# 插屏广告对象 .
 	var _ad := EnsureAd(kind, unit)
 	if _ad == null:
 		LoadState.emit({"ok": false, "error": "adCreateFailed"})
 		return
+	# 已经加载过就不再重复加载 .
 	if loaded.get(kind, false):
 		LoadState.emit({"ok": true, "loaded": true})
 		return
@@ -111,7 +117,7 @@ func PreloadAd(kind: String, unit: String) -> void:
 	_ad.call("load")
 
 
-# 收口一次展示结果 .
+# 统一处理一次展示结果。
 func Finish(outcome: Dictionary) -> void:
 	if not pending:
 		return
@@ -144,6 +150,7 @@ func OnError(kind: String, input: Variant) -> void:
 	if kind == "rewarded":
 		if rewardedAd != null and is_instance_valid(rewardedAd) and rewardedAd.has_method("load"):
 			rewardedAd.call("load")
+		# 错误文本 .
 		var _errText := ErrorText(input)
 		print("[AD] rewarded error=%s raw=%s" % [_errText, str(input)])
 		Finish({"ok": false, "error": _errText})
@@ -161,12 +168,15 @@ func OnLoad(kind: String) -> void:
 
 # 按类型取或创建广告节点 .
 func EnsureAd(kind: String, unit: String) -> Node:
+	# 先准备 tt 节点 .
 	if tt == null:
 		tt = ResolveTt()
 	if tt == null:
 		return null
+	# 按广告类型分别创建或复用广告节点 .
 	match kind:
 		"rewarded":
+			# 激励视频已有可用节点时直接复用 .
 			if rewardedAd != null and is_instance_valid(rewardedAd):
 				return rewardedAd
 			if not tt.has_method("create_rewarded_video_ad"):
@@ -174,6 +184,7 @@ func EnsureAd(kind: String, unit: String) -> Node:
 			rewardedAd = tt.call("create_rewarded_video_ad", {"adUnitId": unit}) as Node
 			if rewardedAd == null:
 				return null
+			# 绑定激励视频的关闭，错误和加载事件 .
 			if rewardedAd.has_signal("on_close"):
 				rewardedAd.connect("on_close", OnClose.bind("rewarded"))
 			if rewardedAd.has_signal("on_error"):
@@ -182,6 +193,7 @@ func EnsureAd(kind: String, unit: String) -> Node:
 				rewardedAd.connect("on_load", OnLoad.bind("rewarded"))
 			return rewardedAd
 		"interstitial":
+			# 插屏已有可用节点时直接复用 .
 			if interstitialAd != null and is_instance_valid(interstitialAd):
 				return interstitialAd
 			if not tt.has_method("create_interstitial_ad"):
@@ -189,6 +201,7 @@ func EnsureAd(kind: String, unit: String) -> Node:
 			interstitialAd = tt.call("create_interstitial_ad", {"adUnitId": unit}) as Node
 			if interstitialAd == null:
 				return null
+			# 绑定插屏的关闭，错误和加载事件 .
 			if interstitialAd.has_signal("on_close"):
 				interstitialAd.connect("on_close", OnClose.bind("interstitial"))
 			if interstitialAd.has_signal("on_error"):
@@ -197,6 +210,7 @@ func EnsureAd(kind: String, unit: String) -> Node:
 				interstitialAd.connect("on_load", OnLoad.bind("interstitial"))
 			return interstitialAd
 		"banner":
+			# 横幅已有可用节点时直接复用 .
 			if bannerAd != null and is_instance_valid(bannerAd):
 				return bannerAd
 			if not tt.has_method("create_banner_ad"):
@@ -204,6 +218,7 @@ func EnsureAd(kind: String, unit: String) -> Node:
 			bannerAd = tt.call("create_banner_ad", {"adUnitId": unit}) as Node
 			if bannerAd == null:
 				return null
+			# 绑定横幅的错误和加载事件 .
 			if bannerAd.has_signal("on_error"):
 				bannerAd.connect("on_error", OnError.bind("banner"))
 			if bannerAd.has_signal("on_load"):
@@ -215,13 +230,18 @@ func EnsureAd(kind: String, unit: String) -> Node:
 # 把平台错误整理成错误码 .
 func ErrorText(input: Variant) -> String:
 	if input is String:
+		# 去空白后的文本 .
 		var _text := (input as String).strip_edges()
 		return _text if not _text.is_empty() else "adError"
 	if input is int or input is float:
 		return "code_%s" % str(input)
+	# 错误码字段 .
 	var _code: Variant = ReadValue(input, ["err_code", "errCode", "code"])
+	# 错误消息字段 .
 	var _msg: Variant = ReadValue(input, ["err_msg", "errMsg", "message", "msg"])
+	# 错误码文本 .
 	var _codeText := "" if _code == null else str(_code).strip_edges()
+	# 错误消息文本 .
 	var _msgText := "" if _msg == null else str(_msg).strip_edges()
 	if _codeText != "" and _msgText != "":
 		return "%s: %s" % [_codeText, _msgText]
@@ -234,12 +254,14 @@ func ErrorText(input: Variant) -> String:
 
 # 从回调数据里读布尔 .
 func ReadBool(source: Variant, keys: Array) -> bool:
+	# 读到的字段值 .
 	var _value: Variant = ReadValue(source, keys)
 	return false if _value == null else bool(_value)
 
 
 # 从回调数据里读字符串 .
 func ReadString(source: Variant, keys: Array, fallback: String) -> String:
+	# 读到的字段值 .
 	var _value: Variant = ReadValue(source, keys)
 	return fallback if _value == null else str(_value)
 
@@ -247,12 +269,15 @@ func ReadString(source: Variant, keys: Array, fallback: String) -> String:
 # 从字典或对象里按候选键取值 .
 func ReadValue(source: Variant, keys: Array) -> Variant:
 	if source is Dictionary:
+		# 逐个候选键查找 .
 		for _key in keys:
 			if (source as Dictionary).has(_key):
 				return (source as Dictionary)[_key]
 		return null
 	if source is Object:
+		# 逐个候选键查找 .
 		for _key in keys:
+			# 字段值 .
 			var _value: Variant = (source as Object).get(_key)
 			if _value != null:
 				return _value
@@ -261,6 +286,7 @@ func ReadValue(source: Variant, keys: Array) -> Variant:
 
 # 取 autoload 的 tt 节点 .
 func ResolveTt() -> Node:
+	# 主循环对象 .
 	var _main := Engine.get_main_loop()
 	if _main is SceneTree:
 		return (_main as SceneTree).root.get_node_or_null("tt") as Node

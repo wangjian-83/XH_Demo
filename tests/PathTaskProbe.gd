@@ -1,6 +1,6 @@
 extends Node
 
-## 通用寻路任务（path_task.gd）的验收：起终点、动态生成、手画路线、平滑、沿路取样。
+## 通用寻路任务（path_task.gd）的验收：起终点，动态生成，手画路线，平滑，沿路取样。
 ## 全部是纯几何，不需要加载世界，也不需要起鸟。
 ##
 ## 用法：Godot --headless --path . res://tests/PathTaskProbe.tscn
@@ -50,7 +50,7 @@ func CheckBetween() -> void:
 	Check(_maxOff <= 300.0 + 0.5, "f_between_within_maxBow", "偏移 %.1f 超过上限 300" % _maxOff)
 
 
-## 动态生成：从给定起点出发、形状对、点列不空。
+## 动态生成：从给定起点出发，形状对，点列不空。
 func CheckLeg() -> void:
 	var _start := Vector2(2000.0, 1200.0)
 	var _task = PATH_TASK.new()
@@ -64,7 +64,7 @@ func CheckLeg() -> void:
 	Check(SHAPES.KINDS.has(_task.Shape), "kLegShapeKnown", str(_task.Shape))
 
 
-## 平滑：端点不动、拐角变钝、点距均匀。
+## 平滑：端点不动，拐角变钝，点距均匀。
 func CheckSmoothing() -> void:
 	# 一个直角：手画路线的典型样子。
 	var _raw := PackedVector2Array([
@@ -91,7 +91,7 @@ func CheckSmoothing() -> void:
 		"strength=0 也把角揉圆了（%.1f°）" % MaxAngle(_rawPts))
 
 
-## 手画路线：points 一出现就走 preset，source、端点和点列都要对。
+## 手画路线：points 一出现就走 preset，source，端点和点列都要对。
 func CheckPreset() -> void:
 	var _raw := [[100.0, 100.0], [500.0, 300.0], [900.0, 100.0]]
 	var _spec: Dictionary = PATH_TASK.ParseSpec({

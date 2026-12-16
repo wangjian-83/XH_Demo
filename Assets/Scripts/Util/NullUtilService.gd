@@ -1,9 +1,9 @@
 class_name NullUtilService
 extends RefCounted
 
-# util 模块没装载时的空执行块：方法集对准调用点，签名与 UtilService 完全一致。
+# util 模块没装载时的空实现：方法集对准调用方，签名与 UtilService 完全一致。
 # 六个转换口（to_int / to_float / to_bool / to_text / to_bytes / from_bytes）是纯计算，
-# 这里照真服务给同样的结果，调用点不必为"模块关掉"分叉。
+# 这里照真服务给同样的结果，调用方不必为"模块关掉"分叉。
 # 中文大写两条目前只有 tests/SocketProbe.gd 会问，给空返回。
 
 
@@ -16,6 +16,7 @@ func ToInt(value: Variant, fallback: int = 0) -> int:
 		return int(value)
 	if value is bool:
 		return 1 if value else 0
+	# 去空白后的文本 .
 	var _text := str(value).strip_edges()
 	if _text.is_valid_int():
 		return int(_text)
@@ -34,6 +35,7 @@ func ToFloat(value: Variant, fallback: float = 0.0) -> float:
 		return float(value)
 	if value is bool:
 		return 1.0 if value else 0.0
+	# 去空白后的文本 .
 	var _text := str(value).strip_edges()
 	if _text.is_valid_float():
 		return float(_text)
@@ -50,6 +52,7 @@ func ToBool(value: Variant, fallback: bool = false) -> bool:
 		return value != 0
 	if value is float:
 		return not is_zero_approx(value)
+	# 文本形式识别常见真假值 .
 	match str(value).strip_edges().to_lower():
 		"true", "1", "yes", "on", "是":
 			return true

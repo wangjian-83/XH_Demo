@@ -1,6 +1,6 @@
 extends Node
 
-## 编辑器面板自测：脚本与 tscn 能解析、三档与清单节点在、清单能逐条添加并按等级区间写回。
+## 编辑器面板自测：脚本与 tscn 能解析，三档与清单节点在，清单能逐条添加并按等级区间写回。
 ## 不启动 Godot 编辑器；只做资源加载与节点检查。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/EditorPanelProbe.tscn
 
@@ -110,7 +110,7 @@ func Run() -> void:
 	for _child in _list.get_children():
 		_list.remove_child(_child)
 		_child.queue_free()
-	# 真实「+ 必刷怪」按钮：加一行，行内下拉从怪物数据表拉数据、可加多条。
+	# 真实「+ 必刷怪」按钮：加一行，行内下拉从怪物数据表拉数据，可加多条。
 	_addButton.pressed.emit()
 	await get_tree().process_frame
 	Check(_list.get_child_count() == 1, "必刷怪按钮加一行")
@@ -217,7 +217,7 @@ func Run() -> void:
 		Check(is_equal_approx(float(_densityMap.get("monsterDensity", -1.0)), 1.5),
 			"写盘字段 monster_density")
 
-	# 矿洞两个参数：面板控件存在、默认值、写盘键 mine_per_zone / mine_spacing。
+	# 矿洞两个参数：面板控件存在，默认值，写盘键 mine_per_zone / mine_spacing。
 	var _mineCount := _panel.get_node_or_null("%MinePerZoneSpin") as SpinBox
 	var _mineGap := _panel.get_node_or_null("%MineSpacingSpin") as SpinBox
 	Check(_mineCount != null, "每区矿数控件存在")

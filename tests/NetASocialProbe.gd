@@ -1,8 +1,8 @@
 extends Node
 
-## A 路五服务插座探针：八个接口逐个调用，断言默认全关时返回 disabled / 空、零建连零发包。
+## A 路五服务插座探针：八个接口逐个调用，断言默认全关时返回 disabled / 空，零建连零发包。
 ## 底座级服务：探针自行 new + setup(kernel, game_config) + 注册 &"social"，不依赖 Kernel.Boot()。
-## 另用一份假 game 配置把开关全开，断言执行块占位返回 not_implemented、订阅频道本地可记。
+## 另用一份假 game 配置把开关全开，断言执行块占位返回 not_implemented，订阅频道本地可记。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NetASocialProbe.tscn
 
 const SOCIAL_SERVICE_SCRIPT := preload("res://Assets/Scripts/Net/SocialService.gd")

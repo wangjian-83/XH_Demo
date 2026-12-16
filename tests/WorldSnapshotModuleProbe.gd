@@ -1,6 +1,6 @@
 extends Node
 
-## world_snapshot 模块自测：fake host + fake store 验证装载门、读取、事件写盘与结束局行为。
+## world_snapshot 模块自测：fake host + fake store 验证装载门，读取，事件写盘与结束局行为。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/WorldSnapshotModuleProbe.tscn
 
 const WORLD_SNAPSHOT := preload("res://Assets/Scripts/Adventure/WorldSnapshot.gd")
@@ -92,7 +92,8 @@ func TestDisabledWithoutProbeFlag() -> void:
 
 func TestTakeAndRestore() -> void:
 	var _store := FakeStore.new()
-	_store.data = {"v": 1, "uid": 7, "map": {"tiles": [], "objects": []}}
+	_store.data = {"v": 1, "uid": 7, "templateSig": WORLD_SNAPSHOT.TemplateSignature(),
+		"map": {"tiles": [], "objects": []}}
 	var _module = NewModule(_store)
 	Check(not _module.Take().is_empty(), "同账号快照可读回")
 	Check(_module.IsRestored(), "读回后标记为已恢复")
@@ -102,8 +103,17 @@ func TestTakeAndRestore() -> void:
 	Check(_moduleOther.Take().is_empty(), "异账号快照作废")
 	Check(_other.cleared == 1, "异账号快照被清掉")
 	Check(_other.data.is_empty(), "清除后存储为空")
+	# 模板保存后签名变化: 旧跑局快照作废并清掉, 让世界按新模板重新生成.
+	var _stale := FakeStore.new()
+	_stale.data = {"v": 1, "uid": 7, "templateSig": "old-template",
+		"map": {"tiles": [], "objects": []}}
+	var _moduleStale = NewModule(_stale)
+	Check(_moduleStale.Take().is_empty(), "模板变化后旧快照作废")
+	Check(_stale.cleared == 1, "模板变化的旧快照被清掉")
+	Check(not _moduleStale.IsRestored(), "模板变化的旧快照不标记恢复")
 	_module.queue_free()
 	_moduleOther.queue_free()
+	_moduleStale.queue_free()
 
 
 func TestEventWrites() -> void:

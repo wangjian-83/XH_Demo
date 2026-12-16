@@ -1,207 +1,207 @@
 class_name WorldSimModel
 extends RefCounted
 
-# WorldSim 协议常量（E2-S1）,世界专属命令,事件,状态键,错误码与 RNG 流 .
+# 世界模拟用到的常量：命令，事件，状态键，错误码和随机流名称。
 
-# 常量: protocol .
+# 预加载公共常量脚本，复用里面的通用命令名和状态键。
 const PROTOCOL := preload("res://Assets/Scripts/Core/authority/AuthorityModel.gd")
 
-# 状态文档版本（与 B4 RunSnapshot 的 v=1 对齐） .
+# 状态数据的版本号，固定是 1。
 const STATE_VERSION := 1
 
 
-# 世界专属命令 kinds（视图 → 权威） .
+# 世界专属命令类型, 由视图发给权威 .
 const WCMD_HERO_STEP := "heroStep"
-# 常量: wcmd英雄settle .
+# 英雄落地结算命令 .
 const WCMD_HERO_SETTLE := "heroSettle"
-# 常量: wcmd英雄teleport .
+# 英雄瞬移命令 .
 const WCMD_HERO_TELEPORT := "heroTeleport"
-# 常量: wcmd控制切换 .
+# 切换当前操控角色的命令 .
 const WCMD_CONTROL_SWITCH := "controlSwitch"
-# 常量: wcmdmemberai .
+# 设置队员自动行动开关的命令 .
 const WCMD_MEMBER_AI := "memberAi"
-# S4,分离队员走一步上报（跟随件由视图控制器推进，落格归 sim） .
+# S4 分离队员走一步上报, 跟随件由视图控制器推进, 落格由 sim 决定 .
 const WCMD_MEMBER_STEP := "memberStep"
-# 常量: wcmd挖掘 .
+# 挖掘命令 .
 const WCMD_DIG := "dig"
-# 常量: wcmdgathercancel .
+# 取消采集命令 .
 const WCMD_GATHER_CANCEL := "gatherCancel"
-# 常量: wcmddialogue .
+# 对话交互命令 .
 const WCMD_DIALOGUE := "dialogue"
-# 常量: wcmdemotion .
+# 表情动作命令 .
 const WCMD_EMOTION := "emotion"
-# 常量: wcmdspawn .
+# 生成物件命令 .
 const WCMD_SPAWN := "spawn"
-# 常量: wcmddespawn .
+# 移除物件命令 .
 const WCMD_DESPAWN := "despawn"
-# 常量: wcmdtrigger天灾 .
+# 触发天灾命令 .
 const WCMD_TRIGGER_DISASTER := "triggerDisaster"
-# 常量: wcmd设置天气 .
+# 设置天气命令 .
 const WCMD_SET_WEATHER := "setWeather"
-# 常量: wcmd战斗finished .
+# 战斗结束回传命令 .
 const WCMD_BATTLE_FINISHED := "battleFinished"
-# 常量: wcmdquery移动范围 .
+# 查询可移动范围命令 .
 const WCMD_QUERY_MOVE_RANGE := "queryMoveRange"
-# 常量: wcmdquery路径 .
+# 查询寻路路径命令 .
 const WCMD_QUERY_PATH := "queryPath"
-# 常量: wcmd快照 .
+# 请求当前世界快照命令 .
 const WCMD_SNAPSHOT := "snapshot"
-# 常量: wcmd加载checkpoint .
+# 加载存档检查点命令 .
 const WCMD_LOAD_CHECKPOINT := "loadCheckpoint"
-# S3,雾/时钟命令（视图与探针的显式入口 .
+# 揭雾和时钟相关的命令，是界面和测试用的入口。
 const WCMD_REVEAL := "reveal"
-# 常量: wcmd揭示buildings .
+# 揭示建筑的命令 .
 const WCMD_REVEAL_BUILDINGS := "revealBuildings"
-# 常量: wcmd时钟控制 .
+# 控制时钟暂停和继续的命令 .
 const WCMD_CLOCK_CONTROL := "clockControl"
-# 常量: wcmd制造capability .
+# 上报制作能力的命令 .
 const WCMD_CRAFT_CAPABILITY := "craftCapability"
 
 
-# 事件 kinds（权威 → 视图） .
+# 事件类型, 由权威发给视图 .
 const WEVT_OBJECT_ADDED := "objectAdded"
-# 常量: wevt物件removed .
+# 物件被移除的事件 .
 const WEVT_OBJECT_REMOVED := "objectRemoved"
-# 常量: wevt物件moved .
+# 物件位置变化的事件 .
 const WEVT_OBJECT_MOVED := "objectMoved"
-# 常量: wevt占地changed .
+# 物件占地范围变化的事件 .
 const WEVT_FOOTPRINT_CHANGED := "footprintChanged"
-# 常量: wevt英雄moved .
+# 英雄移动的事件 .
 const WEVT_HERO_MOVED := "heroMoved"
-# 常量: wevt英雄路径started .
+# 英雄开始沿路径行走的事件 .
 const WEVT_HERO_PATH_STARTED := "heroPathStarted"
-# 常量: wevt英雄路径finished .
+# 英雄沿路径行走结束的事件 .
 const WEVT_HERO_PATH_FINISHED := "heroPathFinished"
-# 常量: wevt英雄受阻 .
+# 英雄移动受阻的事件 .
 const WEVT_HERO_BLOCKED := "heroBlocked"
-# 常量: wevtmembermoved .
+# 队员移动的事件 .
 const WEVT_MEMBER_MOVED := "memberMoved"
-# 常量: wevt英雄眩晕开始 .
+# 英雄开始眩晕的事件 .
 const WEVT_HERO_STUN_START := "heroStunStart"
-# 常量: wevt英雄眩晕end .
+# 英雄眩晕结束的事件 .
 const WEVT_HERO_STUN_END := "heroStunEnd"
-# 常量: wevtunitstunned .
+# 单位被眩晕的事件 .
 const WEVT_UNIT_STUNNED := "unitStunned"
-# 常量: wevt怪物步进 .
+# 怪物移动一步的事件 .
 const WEVT_MONSTER_STEP := "monsterStep"
-# 常量: wevtNPC步进 .
+# NPC 移动一步的事件 .
 const WEVT_NPC_STEP := "npcStep"
-# 常量: wevtNPC朝向 .
+# NPC 朝向变化的事件 .
 const WEVT_NPC_FACING := "npcFacing"
-# 常量: wevt迷雾revealed .
+# 迷雾格子被揭示的事件 .
 const WEVT_FOG_REVEALED := "fogRevealed"
-# 常量: wevtinteraction结果 .
+# 交互请求返回结果的事件 .
 const WEVT_INTERACTION_RESULT := "interactionResult"
-# 常量: wevtinteractiontimed开始 .
+# 计时交互开始的事件 .
 const WEVT_INTERACTION_TIMED_BEGIN := "interactionTimedBegin"
-# 常量: wevtinteractiontimedend .
+# 计时交互结束的事件 .
 const WEVT_INTERACTION_TIMED_END := "interactionTimedEnd"
-# 常量: wevt战斗request .
+# 请求进入战斗的事件 .
 const WEVT_BATTLE_REQUEST := "battleRequest"
-# 常量: wevt怪物died .
+# 怪物死亡的事件 .
 const WEVT_MONSTER_DIED := "monsterDied"
-# 常量: wevtNPCtalk .
+# NPC 发起对话的事件 .
 const WEVT_NPC_TALK := "npcTalk"
-# 常量: wevtemotion .
+# 单位表情动作的事件 .
 const WEVT_EMOTION := "emotion"
-# 常量: wevtresourcegathered .
+# 资源采集完成的事件 .
 const WEVT_RESOURCE_GATHERED := "resourceGathered"
-# 常量: wevt世界event文本 .
+# 世界事件文字提示的事件 .
 const WEVT_WORLD_EVENT_TEXT := "worldEventText"
-# 常量: wevt时钟daychanged .
+# 时钟跨天的事件 .
 const WEVT_CLOCK_DAY_CHANGED := "clockDayChanged"
-# 常量: wevt时钟分钟changed .
+# 时钟分钟变化的事件 .
 const WEVT_CLOCK_MINUTE_CHANGED := "clockMinuteChanged"
-# 常量: wevt时钟runningchanged .
+# 时钟运行状态变化的事件 .
 const WEVT_CLOCK_RUNNING_CHANGED := "clockRunningChanged"
-# 常量: wevt天气changed .
+# 天气变化的事件 .
 const WEVT_WEATHER_CHANGED := "weatherChanged"
-# 常量: wevt天灾started .
+# 天灾开始的事件 .
 const WEVT_DISASTER_STARTED := "disasterStarted"
-# 常量: wevt天灾ended .
+# 天灾结束的事件 .
 const WEVT_DISASTER_ENDED := "disasterEnded"
-# 常量: wevtrespawned .
+# 怪物重新刷出的事件 .
 const WEVT_RESPAWNED := "respawned"
-# 常量: wevtnotice .
+# 通用提示通知的事件 .
 const WEVT_NOTICE := "notice"
 
 
-# 状态键（hero / objects / clock / fog 用 E1 的 Protocol.STATE_*） .
+# 状态数据里的键名，hero，objects，clock，fog 沿用公共常量里的 STATE 系列。
 const WKEY_V := "v"
-# 常量: wkeyrun .
+# 跑局基础信息键 .
 const WKEY_RUN := "run"
-# 常量: wkeyconfig .
+# 世界配置键 .
 const WKEY_CONFIG := "config"
-# 常量: wkey地图 .
+# 地图数据键 .
 const WKEY_MAP := "map"
-# 常量: wkeyparty .
+# 队伍数据键 .
 const WKEY_PARTY := "party"
-# 常量: wkeyNPC .
+# NPC 列表键 .
 const WKEY_NPCS := "npcs"
-# 常量: wkeymonsters .
+# 怪物列表键 .
 const WKEY_MONSTERS := "monsters"
-# 常量: wkeyresources .
+# 资源点列表键 .
 const WKEY_RESOURCES := "resources"
-# 常量: wkey天气 .
+# 天气状态键 .
 const WKEY_WEATHER := "weather"
-# 常量: wkeydisasters .
+# 天灾列表键 .
 const WKEY_DISASTERS := "disasters"
-# 常量: wkey世界events .
+# 世界事件列表键 .
 const WKEY_WORLD_EVENTS := "worldEvents"
-# 常量: wkey遭遇 .
+# 遭遇战数据键 .
 const WKEY_ENCOUNTER := "encounter"
-# 常量: wkeyflags .
+# 世界标记位键 .
 const WKEY_FLAGS := "flags"
-# 常量: wkey制造capabilities .
+# 制作能力列表键 .
 const WKEY_CRAFT_CAPABILITIES := "craftCapabilities"
-# 常量: wkeyrng .
+# RNG 状态键 .
 const WKEY_RNG := "rng"
 
 
-# 揭雾半径（S3）,默认每步 6 格,开局那一次 4 格 .
+# 揭雾半径 S3, 每步默认揭示 6 格, 开局那一次 4 格 .
 const WREVEAL_RADIUS_DEFAULT := 6
-# 常量: wreveal开始radius .
+# 开局揭雾的半径 .
 const WREVEAL_START_RADIUS := 4
 
 
-# 行走网格分帧阶段（S2）,规则与游标都在 sim，视图只按阶段配读条文字 .
+# 行走网格分帧阶段 S2, 规则和游标都在 sim 里, 视图只按阶段显示读条文字 .
 const WGRID_STAGE_IDLE := "idle"
-# 常量: wgridstage水 .
+# 水面分帧阶段 .
 const WGRID_STAGE_WATER := "water"
-# 常量: wgridstage地形 .
+# 地形分帧阶段 .
 const WGRID_STAGE_TERRAIN := "terrain"
-# 常量: wgridstage物件 .
+# 物件分帧阶段 .
 const WGRID_STAGE_OBJECTS := "objects"
-# 常量: wgridstageroads .
+# 道路分帧阶段 .
 const WGRID_STAGE_ROADS := "roads"
-# 常量: wgridstagedone .
+# 分帧全部完成阶段 .
 const WGRID_STAGE_DONE := "done"
 
 
-# 命令错误码固定（plan §3.3） .
+# 命令错误码固定字符串。
 const ERR_BAD_COMMAND := "badCommand"
-# 常量: errnotloaded .
+# 错误码, 世界还未装载 .
 const ERR_NOT_LOADED := "notLoaded"
-# 常量: errout的范围 .
+# 错误码, 参数超出范围 .
 const ERR_OUT_OF_RANGE := "outOfRange"
-# 常量: err受阻 .
+# 错误码, 目标被阻挡 .
 const ERR_BLOCKED := "blocked"
-# 常量: errno路径 .
+# 错误码, 找不到可达路径 .
 const ERR_NO_PATH := "noPath"
-# 常量: errno目标 .
+# 错误码, 找不到目标 .
 const ERR_NO_TARGET := "noTarget"
-# 常量: errbusy .
+# 错误码, 世界正忙 .
 const ERR_BUSY := "busy"
-# 常量: err战斗busy .
+# 错误码, 战斗进行中不能执行 .
 const ERR_BATTLE_BUSY := "battleBusy"
-# 常量: errstalerev .
+# 错误码, 版本号过期需要重读状态 .
 const ERR_STALE_REV := "staleRev"
-# 常量: errnotowner .
+# 错误码, 不是该单位的所有者 .
 const ERR_NOT_OWNER := "notOwner"
-# 常量: errnotimplemented .
+# 错误码, 命令认识但尚未实现 .
 const ERR_NOT_IMPLEMENTED := "notImplemented"
 
-# 错误码 → 稳定数字（返回字典的 code 字段） .
+# 错误码到稳定数字的映射, 用作返回字典里的 code 字段 .
 const ERROR_CODE := {
 	"": 0,
 	"badCommand": 1,
@@ -209,6 +209,7 @@ const ERROR_CODE := {
 	"outOfRange": 3,
 	"blocked": 4,
 	"noPath": 5,
+	# 各项错误码依次映射到数字, 未知错误码由调用方按负一处理 .
 	"noTarget": 6,
 	"busy": 7,
 	"battleBusy": 8,
@@ -218,17 +219,17 @@ const ERROR_CODE := {
 }
 
 
-# RNG 流,seed 由 run seed 派生，tick / 命令一律不用全局随机 .
+# RNG 流名称, seed 由跑局 seed 派生, tick 和命令一律不使用全局随机 .
 const RNG_MAP := "map"
-# 常量: rngai .
+# 怪物 AI 专用的随机流 .
 const RNG_AI := "ai"
-# 常量: rngevents .
+# 世界事件用的随机流 .
 const RNG_EVENTS := "events"
-# 常量: rng天灾 .
+# 天灾用的随机流 .
 const RNG_DISASTER := "disaster"
-# 常量: rngstreams .
+# 全部 RNG 流的名称列表 .
 const RNG_STREAMS := ["map", "ai", "events", "disaster"]
-# 派生偏移固定写死,同 run seed 在任何机器/进程都得同一条流 .
+# 派生偏移固定写死, 同一个跑局 seed 在任何机器和进程都要得到同一条流 .
 const RNG_SEED_OFFSETS := {
 	"map": 0x51ED270B,
 	"ai": 0x9E3779B9,
@@ -237,18 +238,19 @@ const RNG_SEED_OFFSETS := {
 }
 
 
-# code的 .
+# 把错误码字符串转成稳定数字, 未知错误码返回负一 .
 static func CodeOf(err: String) -> int:
 	return int(ERROR_CODE.get(err, -1))
 
 
-# 已知命令全集（E1 + 世界专属）,用于区分 bad_command（不认识）与 not_implemented（认识未实现） .
+# 已知命令全集, 含 E1 通用命令和世界专属命令, 用来区分不认识的 badCommand 和认识但未实现的 notImplemented .
 static func KnownCmdKinds() -> Array:
 	return [
 		PROTOCOL.CMD_MOVE, PROTOCOL.CMD_INTERACT, PROTOCOL.CMD_USE_SKILL, PROTOCOL.CMD_TICK,
 		WCMD_HERO_STEP, WCMD_HERO_SETTLE, WCMD_HERO_TELEPORT,
 		WCMD_CONTROL_SWITCH, WCMD_MEMBER_AI, WCMD_MEMBER_STEP,
 		WCMD_DIG, WCMD_GATHER_CANCEL,
+		# 世界专属命令按名称逐个列出, 顺序不影响判断结果 .
 		WCMD_DIALOGUE, WCMD_EMOTION, WCMD_SPAWN, WCMD_DESPAWN,
 		WCMD_TRIGGER_DISASTER, WCMD_SET_WEATHER, WCMD_BATTLE_FINISHED,
 		WCMD_QUERY_MOVE_RANGE, WCMD_QUERY_PATH,
@@ -258,6 +260,6 @@ static func KnownCmdKinds() -> Array:
 	]
 
 
-# 是否knowncmd .
+# 判断命令类型是否属于已知命令 .
 static func IsKnownCmd(kind: String) -> bool:
 	return kind in KnownCmdKinds()

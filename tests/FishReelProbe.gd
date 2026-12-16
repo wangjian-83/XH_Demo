@@ -1,11 +1,11 @@
 extends Node
 
 ## 收线流程探针（面板级，不加载世界，秒级）：
-##   A) 打开：未甩杆、收线禁用；
-##   B) 甩杆：触发 on_cast、上钩时刻一次算定落在 2~10 秒、收线解锁；
-##   C) 未咬钩收线：不上鱼、触发 on_reel、按钮复位；
-##   D) 咬钩（on_bite 开）→ 窗口内收线：要么走飞鱼过场后入篓（落篓才 +1）、要么脱钩；
-##   E) 咬钩窗口超时：鱼跑（on_bite 关）、进入 ESCAPED、不再二咬；收线复位这竿落空；
+##   A) 打开：未甩杆，收线禁用；
+##   B) 甩杆：触发 on_cast，上钩时刻一次算定落在 2~10 秒，收线解锁；
+##   C) 未咬钩收线：不上鱼，触发 on_reel，按钮复位；
+##   D) 咬钩（on_bite 开）→ 窗口内收线：要么走飞鱼过场后入篓（落篓才 +1），要么脱钩；
+##   E) 咬钩窗口超时：鱼跑（on_bite 关），进入 ESCAPED，不再二咬；收线复位这竿落空；
 ##   F) 鱼篓上限：满 20 后不再增加；
 ##   G) 面板自动 _process 在跑（等待倒计时真实递减）。
 ## 面板 _process 手动驱动（set_process(false)），时间线完全确定。
@@ -70,7 +70,7 @@ func Run() -> void:
 	Check(_rod.disabled, "bRodDisabled")
 	Check(_banner.text.contains("甩杆"), "bBannerCast", _banner.text)
 	Check(_bar.visible and _bar.value == 0.0, "bBarShown", "v=%f" % _bar.value)
-	# C 未咬钩收线：空收、回站立、可再甩
+	# C 未咬钩收线：空收，回站立，可再甩
 	_panel.call("OnReelPressed")
 	Check(reelN == 1, "cReelCalled")
 	Check(int(_panel.get("phase")) == 0, "cIdle")

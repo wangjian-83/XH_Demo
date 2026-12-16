@@ -1,6 +1,6 @@
 extends Node
 
-## B 面板物品交互探针：分离对话框、数量按钮、确定写回、拖拽同类合并、Shift 触发。
+## B 面板物品交互探针：分离对话框，数量按钮，确定写回，拖拽同类合并，Shift 触发。
 
 var passCount := 0
 var fail := 0
@@ -56,7 +56,7 @@ func _ready() -> void:
 			await get_tree().process_frame
 			await get_tree().process_frame
 	var _potions := StacksOf(_data, "小血瓶")
-	Check(_potions.size() == 2 and TotalQty(_potions) == 5, "确定后分离成两堆、总数不变")
+	Check(_potions.size() == 2 and TotalQty(_potions) == 5, "确定后分离成两堆，总数不变")
 	Check(not UIMgr.Instance.IsViewOpen(&"splitItem"), "确定后对话框关闭")
 
 	# 再把分离出来的那堆拖回原堆：直接调用面板的落点处理，等价于真实拖拽的 drop。
@@ -123,7 +123,7 @@ func _ready() -> void:
 	for _i in range(4):
 		_sortedIds.append(str((_sortedSlots[_i] as Dictionary).get("defId", "")))
 	Check(_sortedIds == ["剑客残片", "铁盔", "木材", "小血瓶"], "整理后前四格顺序正确（%s）" % str(_sortedIds))
-	Check((_sortedSlots[4] as Dictionary).is_empty(), "整理后物品压实、没有空洞")
+	Check((_sortedSlots[4] as Dictionary).is_empty(), "整理后物品压实，没有空洞")
 	Check(int(view.get("bagSelectedSlot")) == -1, "整理后清空选中")
 	var _emptyCell := (view.get("bagCells") as Array)[5] as Button
 	Check(_emptyCell.get_theme_stylebox("pressed") == _emptyCell.get_theme_stylebox("normal"), "空格子没有残留的按下金色描边")
@@ -148,7 +148,7 @@ func _ready() -> void:
 		Input.parse_input_event(_shift)
 		UIMgr.Instance.CloseTop()
 
-	# 分离后手持跟鼠标、点格放置。
+	# 分离后手持跟鼠标，点格放置。
 	var _holdUid := ""
 	for _raw in _data.Board():
 		if str((_raw as Dictionary).get("defId", "")) == "小血瓶" and int((_raw as Dictionary).get("qty", 0)) > 1:

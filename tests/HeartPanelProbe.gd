@@ -1,6 +1,6 @@
 extends Node
 
-## 心法面板探针：列表/节点树可滚动、点左侧切换右侧树、关闭键可点、无布局容器。
+## 心法面板探针：列表/节点树可滚动，点左侧切换右侧树，关闭键可点，无布局容器。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --path . res://tests/HeartPanelProbe.tscn
 
 var fail := 0
@@ -126,7 +126,7 @@ func Run() -> void:
 	await CloseChecks()
 
 
-# 按住节点出描述框、抬起隐藏、按内容自适应 .
+# 按住节点出描述框，抬起隐藏，按内容自适应 .
 func DescChecks() -> void:
 	var _rows: Array = view.get("rows")
 	await ClickAt((_rows[0] as Button).get_global_rect().get_center())
@@ -156,7 +156,7 @@ func DescChecks() -> void:
 	Check(absf(_rectShort.end.x - (_node2.x - 40.0)) <= 1.0, "描述框贴在按下节点左侧 12px（框右 %.1f vs 节点左 %.1f）" % [_rectShort.end.x, _node2.x - 28.0])
 	Check(absf(_rectShort.get_center().y - _node2.y) <= 12.0, "描述框纵向跟随按下的节点（框中 %.1f vs 节点 %.1f）" % [_rectShort.get_center().y, _node2.y])
 	Check(_rightRect.encloses(_rectShort), "描述框在节点树视口内")
-	# 按住更靠下、文本更长的未解锁节点 9：框应下移且变宽
+	# 按住更靠下，文本更长的未解锁节点 9：框应下移且变宽
 	var _pos9 := NodeScreenPos(canvas, 9)
 	InputReleaseAt(_pos)
 	await get_tree().process_frame
@@ -188,7 +188,7 @@ func DescChecks() -> void:
 
 	# 超长文本：自动换行并缩字号，整框仍在视口内
 	var _oldText := _text.text
-	_text.text = "这是一段非常非常长的节点描述文本，用来验证描述框在内容很长的时候会自动换行、必要时缩小字号，并且整块描述框始终完整地落在节点树视口范围内，不会超出屏幕下边或者右边而被裁掉。为了测试换行，再补上一大段文字，让这一行远远超过节点树视口的可用宽度，看看描述框是不是会折行并保持完整可见，而不是被裁掉右半边。"
+	_text.text = "这是一段非常非常长的节点描述文本，用来验证描述框在内容很长的时候会自动换行，必要时缩小字号，并且整块描述框始终完整地落在节点树视口范围内，不会超出屏幕下边或者右边而被裁掉。为了测试换行，再补上一大段文字，让这一行远远超过节点树视口的可用宽度，看看描述框是不是会折行并保持完整可见，而不是被裁掉右半边。"
 	view.call("LayoutDescPanel", 16)
 	await get_tree().process_frame
 	var _rectLongText := _desc.get_global_rect()

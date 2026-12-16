@@ -1,6 +1,6 @@
 extends Node
 
-## 风对雾、云的影响量测：雾浓度淡出/恢复曲线 + 云生成间隔。
+## 风对雾，云的影响量测：雾浓度淡出/恢复曲线 + 云生成间隔。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/WindFogProbe.tscn
 
 

@@ -30,6 +30,7 @@ func BindEvents(events: EventBus) -> void:
 
 # 把事件翻译成动作并交给对应处理器 .
 func HandleInput(event: InputEvent) -> bool:
+	# 事件翻译出的动作 .
 	var _action := INPUT_MODEL.ActionOf(event)
 	if _action == &"":
 		return false
@@ -39,22 +40,26 @@ func HandleInput(event: InputEvent) -> bool:
 # 按动作分发到具体处理器 .
 func OnAction(action: StringName, event: InputEvent) -> bool:
 	match action:
+		# 取消，地图和角色面板动作 .
 		INPUT_MODEL.ACTION_CANCEL:
 			return OnCancel(event)
 		INPUT_MODEL.ACTION_MAP:
 			return OnMap(event)
 		INPUT_MODEL.ACTION_CHARACTER:
 			return OnCharacter(event)
+		# 队伍编辑和队伍槽位切换 .
 		INPUT_MODEL.ACTION_TEAM_EDIT:
 			return OnTeamEdit(event)
 		INPUT_MODEL.ACTION_TEAM_SLOT:
 			return OnTeamSlot(event)
+		# 交互，移动范围和确认动作 .
 		INPUT_MODEL.ACTION_INTERACT:
 			return OnInteract(event)
 		INPUT_MODEL.ACTION_MOVE_RANGE:
 			return OnMoveRange(event)
 		INPUT_MODEL.ACTION_CONFIRM:
 			return OnConfirm(event)
+		# 任务，天赋和心法面板动作 .
 		INPUT_MODEL.ACTION_QUEST:
 			return OnQuest(event)
 		INPUT_MODEL.ACTION_TALENT:

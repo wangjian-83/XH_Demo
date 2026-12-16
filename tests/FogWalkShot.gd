@@ -88,7 +88,7 @@ func Capture(name: String) -> void:
 	print("PROBE shot %s" % _path)
 
 
-## 打印：脚下格、是否已探索、角色屏幕位置、画面里他周围 3 格的 alpha（按 shader 同口径估算）。
+## 打印：脚下格，是否已探索，角色屏幕位置，画面里他周围 3 格的 alpha（按 shader 同口径估算）。
 func Report(frame: int) -> void:
 	var _fog = view.get("_fogLayer")
 	var _tile: Vector2 = view.get("TILE")

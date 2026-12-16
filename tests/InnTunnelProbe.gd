@@ -7,7 +7,7 @@ extends Node
 ##   · 从建筑后方一侧能否一步步走进内部（隧道核验）
 ## 运行：
 ##   godot --headless --path <项目> res://tests/InnTunnelProbe.tscn
-## 只读，不写盘、不移动英雄。
+## 只读，不写盘，不移动英雄。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 const SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")

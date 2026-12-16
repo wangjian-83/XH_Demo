@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 2026-12-03 清理：合成图纸不需要学习（面板全列、只看材料），
+## 2026-12-03 清理：合成图纸不需要学习（面板全列，只看材料），
 ## 上一轮为四条合成盒配方新建的图纸物品作废，从物品表删除。
 ## 运行：godot --headless --path . --script res://tests/CleanupSynthBlueprints20261203.gd
 

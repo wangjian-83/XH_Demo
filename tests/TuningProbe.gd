@@ -2,9 +2,9 @@ extends Node
 
 ## 手感参数探针：Editor 四个参数条 → 地图 JSON 的 tuning 段 → 进游戏真的生效。
 ##
-##   a) 编辑器：改 SpinBox → _collect_tuning() 读得出来（一位/两位小数、视野取整）；
+##   a) 编辑器：改 SpinBox → _collect_tuning() 读得出来（一位/两位小数，视野取整）；
 ##   b) 编辑器：_apply_tuning() 能把 JSON 里的值填回 SpinBox；
-##   c) 运行时：读地图 tuning → 角色移速、视野半径、鸟速倍率、风速倍率四个件都变了。
+##   c) 运行时：读地图 tuning → 角色移速，视野半径，鸟速倍率，风速倍率四个件都变了。
 ##
 ## 用法：
 ##   Godot --headless --path . res://tests/TuningProbe.tscn

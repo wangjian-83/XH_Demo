@@ -1,6 +1,6 @@
 extends Node
 
-## 环境桥模块自测：fake host 直接 setup，不拉世界场景——证明只靠注入就能建、能收。
+## 环境桥模块自测：fake host 直接 setup，不拉世界场景——证明只靠注入就能建，能收。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/WorldEnvModuleProbe.tscn
 
 const WORLD_ENV_BRIDGE := preload("res://Assets/Scripts/Adventure/WorldEnvBridge.gd")

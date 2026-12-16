@@ -1,6 +1,6 @@
 extends Node
 
-## 真实战斗物品数据探针：验证 GDEditor 保存的投掷武器、灵符和 NPC 商店条目可被运行时读取。
+## 真实战斗物品数据探针：验证 GDEditor 保存的投掷武器，灵符和 NPC 商店条目可被运行时读取。
 
 var passCount := 0
 var fail := 0

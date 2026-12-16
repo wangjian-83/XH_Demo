@@ -1,6 +1,6 @@
 extends Node
 
-## 逐帧打点：路径点数、胡萝卜下标、真实位移与真实耗时。
+## 逐帧打点：路径点数，胡萝卜下标，真实位移与真实耗时。
 ## 用法：Godot --headless --path . res://tests/BirdFrameProbe.tscn
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"

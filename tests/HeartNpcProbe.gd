@@ -86,7 +86,7 @@ func CheckRuntime() -> void:
 	_host.call("RunTrigger", _grantDoc, "grantHeart")
 	await get_tree().process_frame
 	Check((_meta.HeroHeartMethods("剑客") as Array).has("流云心法"), "与传功长老对话后队伍队长（剑客）学会流云心法")
-	# 重复学习被拒、不崩溃
+	# 重复学习被拒，不崩溃
 	_host.set("ControlledId", "狐灵")
 	_host.call("RunTrigger", _teachDoc, "teachHeart")
 	await get_tree().process_frame

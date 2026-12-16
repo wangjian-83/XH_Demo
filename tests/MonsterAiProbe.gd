@@ -156,7 +156,7 @@ func TestEnemyHeroTree() -> void:
 	var _backGuard: Dictionary = Intent("probe:hero:1", 9999.0, 0.0, 6.0, 0.0, HERO_TREE)
 	Check(str(_backGuard.get("state", "")) == "guard", "heroEWorkGuard",
 		str(_backGuard.get("state")))
-	# 第二只：待机→巡逻→工作，工作中进关注圈警戒、进仇恨圈追、起点超 14 回家。
+	# 第二只：待机→巡逻→工作，工作中进关注圈警戒，进仇恨圈追，起点超 14 回家。
 	Intent("probe:hero:2", 9999.0, 0.0, 0.0, 0.0, HERO_TREE)
 	Intent("probe:hero:2", 9999.0, 0.0, 3.0, 0.0, HERO_TREE)
 	var _h2Work: Dictionary = Intent("probe:hero:2", 9999.0, 0.0, 7.0, 0.0, HERO_TREE)

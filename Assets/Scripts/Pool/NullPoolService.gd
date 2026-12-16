@@ -1,4 +1,4 @@
-# 池模块的空执行块 , 不建池、不缓存、拿不到节点 .
+# 池模块的空实现 , 不建池，不缓存，拿不到节点 .
 class_name NullPoolService
 extends RefCounted
 

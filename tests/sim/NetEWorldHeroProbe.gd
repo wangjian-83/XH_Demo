@@ -1,10 +1,10 @@
 extends Node
 
-## E2-S4 探针：WorldSim 接管 主角/队伍逻辑格 + 寻路命令 后的语义、确定性与夺权守卫。
-## 覆盖：200 组随机起终点路径与旧 WorldLogic 相等、点怪接近格/顶怪判定、A 范围 cells/edges、
-## hero_step 幂等、control_switch / member_ai / member_step、分帧窗口 A* 与取消、
-## 视图无直写守卫、sim 三件源码禁词。
-## 不跑世界场景、不 boot Kernel；写好不跑，由主会话统一执行。
+## E2-S4 探针：WorldSim 接管 主角/队伍逻辑格 + 寻路命令 后的语义，确定性与夺权守卫。
+## 覆盖：200 组随机起终点路径与旧 WorldLogic 相等，点怪接近格/顶怪判定，A 范围 cells/edges，
+## hero_step 幂等，control_switch / member_ai / member_step，分帧窗口 A* 与取消，
+## 视图无直写守卫，sim 三件源码禁词。
+## 不跑世界场景，不 boot Kernel；写好不跑，由主会话统一执行。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldHeroProbe.tscn
 
 const SIM_SCRIPT = preload("res://Assets/Scripts/Adventure/sim/WorldSim.gd")
@@ -163,7 +163,7 @@ func TestMonsterApproachAndBump() -> void:
 	_sim.SpawnObject(&"monster", _boxed, {"enemyId": "白泽", "name": "狼"})
 	_sim.SetHeroCell(_boxed + Vector2i(3, 0))
 	Check(_sim.MonsterApproachCell(_boxed) == Vector2i(-1, -1), "四邻全封死的怪格 → (-1,-1)")
-	# 顶怪：刷一只贴在英雄右侧的怪（bump 只看八方邻格），朝右顶得到、朝左顶不到。
+	# 顶怪：刷一只贴在英雄右侧的怪（bump 只看八方邻格），朝右顶得到，朝左顶不到。
 	_sim.SetHeroCell(_hero)
 	var _bumpCell := _hero + Vector2i(1, 0)
 	Check(not _grid.is_point_solid(_bumpCell), "顶怪用例的贴身格可走")
@@ -364,7 +364,7 @@ func TestWindowPathJob() -> void:
 	Check(_startedPath.size() > 0 and (_startedPath[0] as Array) == [SPAWN.x, SPAWN.y], "路径首格 = 英雄格")
 	Check(_startedPath.size() > 0 and (_startedPath[_startedPath.size() - 1] as Array) == [_target.x, _target.y],
 		"路径末格 = 点击格")
-	# 与全图 A* 同长（同一套迈步规则、同一代价）。
+	# 与全图 A* 同长（同一套迈步规则，同一代价）。
 	var _full: Array = _sim.QueryPath(SPAWN, _target)
 	var _legacyWindow := WORLD_LOGIC.WindowSearchBegin(SPAWN, _target, _grid, _sim.GatePairs(),
 		_sim.WorldMap(), MAP_W, MAP_H, _window, TILE)
@@ -478,7 +478,7 @@ func BuildGrid(sim: Variant) -> AStarGrid2D:
 	return sim.Grid()
 
 
-## 48×48 平地：对角一条水带、右侧一带山体封格，用来让路径有绕行。
+## 48×48 平地：对角一条水带，右侧一带山体封格，用来让路径有绕行。
 func TinyMap() -> Dictionary:
 	var _tiles: Array = []
 	for _y in range(MAP_H):

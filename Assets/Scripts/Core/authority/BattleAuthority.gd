@@ -1,11 +1,11 @@
-# 战斗权威插座 , 视图只认开始、取状态与结束信号 .
+# 战斗权威接口。界面只认开始，取状态和战斗结束信号。
 class_name BattleAuthority
 extends RefCounted
 
-# 权威协议常量 .
+# 公共常量。
 const PROTOCOL := preload("res://Assets/Scripts/Core/authority/AuthorityModel.gd")
 
-# 战斗结束回执 .
+# 战斗结束时发出。
 signal Finished(result: Dictionary)
 
 # 战斗状态 .
@@ -22,6 +22,6 @@ func GetState() -> Dictionary:
 	return state
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_LOCAL

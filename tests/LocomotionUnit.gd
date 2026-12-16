@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Locomotion 模块独立单测：不加载场景、不碰 Kernel。
+## Locomotion 模块独立单测：不加载场景，不碰 Kernel。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> --script res://tests/LocomotionUnit.gd
 
 const MODEL := preload("res://Assets/Scripts/Locomotion/LocomotionModel.gd")
@@ -68,7 +68,7 @@ func TestModel() -> void:
 	Check(MODEL.SetActive(_m, "water") == false, "没声明的介质不能切")
 
 	var _declared := MODEL.Parse({"modes": ["ground", "air"]})
-	Check(MODEL.Modes(_declared) == ["ground", "air"], "只声明能力、不写参数也能解析")
+	Check(MODEL.Modes(_declared) == ["ground", "air"], "只声明能力，不写参数也能解析")
 	Check(is_equal_approx(float(MODEL.Tier(_declared, "air")["speed"]), 420.0), "air 参数全走缺省")
 
 	var _asText := MODEL.Parse("{\"modes\":[\"ground\"],\"tiers\":{\"walk\":{\"speed\":333}}}")

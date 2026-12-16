@@ -1,8 +1,8 @@
-# 远端战斗执行块 , 供三期 PVP 使用 .
+# 远端战斗实现，以后做 PVP 时用。
 class_name RemoteBattleAuthority
 extends "res://Assets/Scripts/Core/authority/BattleAuthority.gd"
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_REMOTE

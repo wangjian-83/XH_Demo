@@ -1,10 +1,10 @@
 extends SceneTree
 
 ## 怪执行器（monster_brain.gd）冒烟：假世界 + 假 AI 服务，锁"按 JSON 动作执行"这一层——
-##   巡（wander 在出生格半径内走）/ 追（chase 贴到英雄身边停、不踩英雄格）/
+##   巡（wander 在出生格半径内走）/ 追（chase 贴到英雄身边停，不踩英雄格）/
 ##   打（engage 贴上只发一次）/ 回家（home 走回出生格）/ 待机（wait 不动）/
-##   世界侧闸门（战斗进行中、定身、无落脚点都不动）/ token 按格插值。
-## 只跑逻辑，不碰真地图、不读盘；阶段切换另有 _monster_ai_probe 锁。
+##   世界侧闸门（战斗进行中，定身，无落脚点都不动）/ token 按格插值。
+## 只跑逻辑，不碰真地图，不读盘；阶段切换另有 _monster_ai_probe 锁。
 ##
 ## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/MonsterBrainProbe.gd
 
@@ -33,7 +33,7 @@ class Spawn extends RefCounted:
 	var obj: Dictionary = {}
 
 
-## 假世界：格坐标 + 封格/占位表，挪格跟真世界同口径（旧的放开、新的封上）。
+## 假世界：格坐标 + 封格/占位表，挪格跟真世界同口径（旧的放开，新的封上）。
 ## 可变值放 state 字典里（lambda 捕获同一个引用，计数/日志跨调用都看得到）。
 class FakeWorld extends RefCounted:
 	const WORLD_LOGIC_REF := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
@@ -309,7 +309,7 @@ func TestFlee() -> void:
 	Check(not _touchedHero, "flee: 没踩过主角格")
 
 
-## 跟随：跟到主角身边保持距离，不往身上挤、不开战。
+## 跟随：跟到主角身边保持距离，不往身上挤，不开战。
 func TestFollow() -> void:
 	var _world := FakeWorld.new()
 	_world.state["hero"] = Vector2i(20, 10)

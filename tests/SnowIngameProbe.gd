@@ -7,7 +7,7 @@ extends Node
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --path <项目> res://tests/SnowIngameProbe.tscn
 
 const VIEW := Vector2i(1280, 720)
-## 屏上漂移的采样窗口：避开左侧测试列、顶栏、底栏和小地图。
+## 屏上漂移的采样窗口：避开左侧测试列，顶栏，底栏和小地图。
 const CROP := Rect2i(200, 80, 800, 520)
 
 var host: Control
@@ -76,14 +76,14 @@ func Run() -> void:
 		str(mat.get_shader_parameter("map_screen_origin")),
 		str((view.get("MapRoot") as Node2D).position)])
 	var _drift := await ScreenDrift(3.0)
-	print("SNOWP screen drift=%.1fpx/s（wind=1.5、系数 0.016 → 约 30.7px/s）" % _drift)
+	print("SNOWP screen drift=%.1fpx/s（wind=1.5，系数 0.016 → 约 30.7px/s）" % _drift)
 	var _img := get_viewport().get_texture().get_image()
 	_img.save_png("user://snowIngameSteady.png")
 	print("SNOWP_DONE")
 	get_tree().quit(0)
 
 
-## 屏上横漂：裁掉 HUD 区域，列亮度曲线找平移，3 秒基线足够大、能压过雪摆噪声。
+## 屏上横漂：裁掉 HUD 区域，列亮度曲线找平移，3 秒基线足够大，能压过雪摆噪声。
 func ScreenDrift(seconds: float) -> float:
 	var _prev := Cols(get_viewport().get_texture().get_image())
 	var _t0 := Time.get_ticks_msec()
@@ -141,7 +141,7 @@ func Cost(a: PackedFloat32Array, b: PackedFloat32Array, shift: int) -> float:
 
 
 ## 雪在屏上的位移 = wind_time × 0.010 屏宽（shader 侧已由 _snow_wind_probe 量过），
-## 世界侧只要确认 wind_time 的增速等于当前平滑风值即可：起风/停风只改速度，不回绕、不跳。
+## 世界侧只要确认 wind_time 的增速等于当前平滑风值即可：起风/停风只改速度，不回绕，不跳。
 func WindTimeRate(seconds: float) -> float:
 	var _a := float(mat.get_shader_parameter("wind_time"))
 	var _t0 := Time.get_ticks_msec()

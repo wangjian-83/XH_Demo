@@ -52,6 +52,7 @@ func Ids() -> Array:
 
 # 清空全部服务 .
 func Clear() -> void:
+	# 遍历已登记服务 .
 	for _id in services.keys():
 		ServiceRemoved.emit(_id)
 	services.clear()

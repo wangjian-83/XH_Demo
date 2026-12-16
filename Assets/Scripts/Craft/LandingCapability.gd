@@ -4,6 +4,7 @@ extends "res://Assets/Scripts/Craft/RecipeExecutor.gd"
 
 
 func Settle(_data, recipe: Dictionary, _context: Dictionary = {}) -> Dictionary:
+	# 要开启的本场能力 id .
 	var _capability := str(recipe.get("capability", "")).strip_edges()
 	if _capability.is_empty():
 		return {"ok": false, "error": "capabilityMissing", "message": "这张配方没有配本场能力"}

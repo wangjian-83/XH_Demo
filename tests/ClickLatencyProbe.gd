@@ -1,6 +1,6 @@
 extends Node
 
-## 点击起步延迟探针：静止点击、移动中点击，各量"点击到 _moving=true"的帧数与毫秒数。
+## 点击起步延迟探针：静止点击，移动中点击，各量"点击到 _moving=true"的帧数与毫秒数。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 

@@ -2,11 +2,11 @@ extends SceneTree
 
 ## NPC 社交动作探针（2026-11-15 社交场景）：
 ##   1) 条件词表 npcNear / npcAngryNear / propNear 的 ctx 语义（缺失自然落空）；
-##   2) 执行器三个动作的消费端：挑衅（insult+taunt）、安抚（soothe）、搞破坏（attacked 目击）、
+##   2) 执行器三个动作的消费端：挑衅（insult+taunt），安抚（soothe），搞破坏（attacked 目击），
 ##      同状态只发一次；躲藏（回家隐藏 / 离状态显形）；
 ##   3) ctx 社交距离快照（最近 NPC / 最近发怒 NPC / 最近可破坏物）；
-##   4) 三张真图走真 AiService：泼皮 idle→provoke、贤妻 calm→angry→hiding→angry、商贩 idle→soothe。
-## 全部假世界 + 真门面类 + 真 emotions.json / ai/*.json；不写存档、不碰真实地图。
+##   4) 三张真图走真 AiService：泼皮 idle→provoke，贤妻 calm→angry→hiding→angry，商贩 idle→soothe。
+## 全部假世界 + 真门面类 + 真 emotions.json / ai/*.json；不写存档，不碰真实地图。
 ## 运行：godot --headless --path . --script res://tests/NpcSocialProbe.gd，退出码 0 = 全绿。
 
 const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
@@ -177,7 +177,7 @@ func TestSocialActions() -> void:
 
 # ------------------------------------------------------------------ 3) ctx 距离快照
 
-## npc_brain 配对：follow 分支、动作 speed 写回模型、天气 ctx。
+## npc_brain 配对：follow 分支，动作 speed 写回模型，天气 ctx。
 func TestFollowAndSpeed() -> void:
 	var _world = MakeWorld()
 	_world.inRain = func(_cell: Vector2i) -> bool: return true

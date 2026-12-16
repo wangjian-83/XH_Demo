@@ -1,6 +1,6 @@
 extends Node
 
-## 启动检查：audio 真的经插座装载、注册了服务、AudioMgr 绑定，且一句话调用生效。
+## 启动检查：audio 真的经插座装载，注册了服务，AudioMgr 绑定，且一句话调用生效。
 
 func _ready() -> void:
 	var _ok: bool = await Kernel.Boot()

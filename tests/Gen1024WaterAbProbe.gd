@@ -1,6 +1,6 @@
 extends Node
 
-## 临时探针：同一进程内先跑 27% 水、再跑 0.2% 水（同 seed、同其余参数），
+## 临时探针：同一进程内先跑 27% 水，再跑 0.2% 水（同 seed，同其余参数），
 ## 抵消跨进程的机器负载差，量「水域额度」对总耗时和各阶段的影响。
 
 const MAP_GEN_JOB := preload("res://Assets/Scripts/Adventure/MapGenJob.gd")

@@ -12,12 +12,15 @@ const BACKENDS := {
 
 # 按平台名创建一个后端 .
 static func Create(name: String) -> RefCounted:
+	# 后端脚本路径 .
 	var _path := str(BACKENDS.get(name, ""))
 	if _path.is_empty():
 		return null
+	# 后端脚本资源 .
 	var _script := load(_path)
 	if _script == null:
 		return null
+	# 平台后端实例 .
 	var _backend: Variant = _script.new()
 	return _backend if _backend != null else null
 

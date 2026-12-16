@@ -1,7 +1,7 @@
 extends Node
 
 ## 合成品质/词条定型探针：
-##  1) 词条条数按品质：白 0、绿/蓝 2、紫/橙 3、红 4、金 5；
+##  1) 词条条数按品质：白 0，绿/蓝 2，紫/橙 3，红 4，金 5；
 ##  2) 实例创建时从词条池一次抽定（配方池可覆盖物品定义池），穿脱不再重抽；
 ##  3) 合成门成功率 = 品质点数 vs 阈值：命中 100%，不足线性升，超额快速衰减；
 ##  4) 制作产出的装备直接进实例库（不落背包堆叠），穿戴只绑定不重roll。
@@ -142,7 +142,7 @@ func ProbeComponents(data) -> void:
 		{"kind": "stack", "uid": _swordUid, "defId": "青锋剑", "quality": 1},
 	]
 	var _analysis: Dictionary = RULES.AnalyzeCube(data, _recipe, _picks)
-	Check(bool(_analysis.get("ok", false)), "合成：两格类型齐、全部命中")
+	Check(bool(_analysis.get("ok", false)), "合成：两格类型齐，全部命中")
 	Check(is_equal_approx(float(_analysis.get("chance", 0.0)), 1.0),
 		"合成：两格各 100%%，相加封顶 100%%（实测 %.2f）" % float(_analysis.get("chance", 0.0)))
 	Check(str(RULES.AnalyzeCube(data, _recipe, [_picks[0]]).get("error", "")) == "slotEmpty",

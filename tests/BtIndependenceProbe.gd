@@ -2,7 +2,7 @@ extends SceneTree
 
 ## 七张 BT 图的结构与对外状态名锁（2026-11-17 状态机整套移除后重写）。
 ##
-## 做法：直接用真实 json 建图，喂一组输入断言每张图都能出动作、能上报状态名；
+## 做法：直接用真实 json 建图，喂一组输入断言每张图都能出动作，能上报状态名；
 ## 状态机已不存在，本探针只锁 BT 自身的完整性与对白依赖的状态名全集。
 ##
 ## 另含：stateName 元属性不透传给执行器的动作字典；
@@ -91,7 +91,7 @@ func Run() -> void:
 	Finish()
 
 
-## 每张图：跑一串输入，确认能出动作、能上报状态名、且状态名不泄漏进动作参数。
+## 每张图：跑一串输入，确认能出动作，能上报状态名，且状态名不泄漏进动作参数。
 func CheckGraphCore(graphId: String) -> void:
 	var _definition: Dictionary = assets.trees[graphId]
 	var _actor := {"uid": "indep:%s" % graphId, "name": "p", "side": "enemy",
@@ -143,7 +143,7 @@ func CheckGraphCore(graphId: String) -> void:
 		if not _seenStates.has(str(_name)):
 			_missing.append(str(_name))
 	Check(_missing.is_empty(), "%s 对外状态名覆盖原 FSM 全部状态（缺：%s）"
-		% [graphId, "、".join(_missing)])
+		% [graphId, " / ".join(_missing)])
 
 
 ## 每张图的输入脚本：要能走到它的每个阶段，否则“状态名覆盖”断言会假红。
@@ -167,7 +167,7 @@ func InputFrames(graphId: String) -> Array:
 				for _i in range(6):
 					_frames.append({"round": _r})
 		"小翠Bt":
-			# 涨到过线切走、再降回低线切回：四个阶段都要真的经过。
+			# 涨到过线切走，再降回低线切回：四个阶段都要真的经过。
 			for _step in [["calm", 0.0, 0.0, 0.0], ["angry", 70.0, 0.0, 0.0],
 					["angry", 35.0, 0.0, 0.0], ["moved", 0.0, 60.0, 0.0],
 					["moved", 0.0, 25.0, 0.0], ["happy", 0.0, 0.0, 60.0],

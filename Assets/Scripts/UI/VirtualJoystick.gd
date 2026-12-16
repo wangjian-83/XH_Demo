@@ -27,7 +27,9 @@ func _ready() -> void:
 
 # 在屏幕坐标按下, 底座居中, 先不产生方向 .
 func BeginAt(viewportPos: Vector2) -> void:
+	# 取视口尺寸并把按下点夹在屏幕内
 	var _view := get_viewport_rect().size
+	# 底座中心落在按下点, 限制在视口范围
 	var _center := Vector2(
 		clampf(viewportPos.x, 0.0, _view.x),
 		clampf(viewportPos.y, 0.0, _view.y))
@@ -42,7 +44,9 @@ func BeginAt(viewportPos: Vector2) -> void:
 func UpdatePointer(viewportPos: Vector2) -> void:
 	if not active:
 		return
+	# 指针相对摇杆中心的偏移
 	var _offset := viewportPos - (position + size * 0.5)
+	# 偏移长度, 超过半径就拉回边缘
 	var _distance := _offset.length()
 	if _distance > RADIUS:
 		_offset = _offset / _distance * RADIUS

@@ -2,7 +2,7 @@ extends Node
 
 ## 临时探针：雾浓度进编辑器的整条链（面板两格 → world_events.fog → 每片雾摇值 → 推给 shader）。
 ## 三段取证：
-##   A) 随机地图面板的「雾」那一块控件齐全，填的区间能存、存了能读回来、缺段不清控件。
+##   A) 随机地图面板的「雾」那一块控件齐全，填的区间能存，存了能读回来，缺段不清控件。
 ##   B) 排班件给每片雾挂一个落在区间里的浓度；同一个 seed 重开摇出同一个值；别的天气不带上这一项。
 ##   C) 天气件不再写死 0.62：推给雾层材质的就是这个摇出来的值（× 玩家深浅 × 风淡出）。
 ## 用法：Godot --headless --path . res://tests/FogDensityProbe.tscn
@@ -51,7 +51,7 @@ func Run() -> void:
 
 # ------------------------------------------------------------------ A) 面板
 
-## 面板那一块：控件在不在、默认值、区间填反对调、存→读→存守恒、旧图缺段不动控件。
+## 面板那一块：控件在不在，默认值，区间填反对调，存→读→存守恒，旧图缺段不动控件。
 func ProbePanel() -> void:
 	var _host := Control.new()
 	_host.size = Vector2(560.0, 900.0)
@@ -100,7 +100,7 @@ func ProbePanel() -> void:
 	Check(Flat(_again) == Flat(_edited), "p7RoundTrip",
 		"存→读→存 变了\n     存 %s\n     读 %s" % [Flat(_edited), Flat(_again)])
 
-	# 两格填反：下限填 70、上限填 20，写盘要自己对调成 0.2 / 0.7。
+	# 两格填反：下限填 70，上限填 20，写盘要自己对调成 0.2 / 0.7。
 	_minSpin.value = 70.0
 	_maxSpin.value = 20.0
 	var _swapped: Dictionary = _panel.call("CollectFog")
@@ -134,7 +134,7 @@ func ProbeSchedule() -> void:
 	Check(is_equal_approx(_rolled, _sameSeed), "s2SeedReproducible",
 		"同 seed 两次摇出 %.3f / %.3f" % [_rolled, _sameSeed])
 
-	# 另一个种子应当摇到别的值（同区间、不同 seed）。
+	# 另一个种子应当摇到别的值（同区间，不同 seed）。
 	var _otherSeed := FogDensityOf(4242, {
 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.3,
 		ConstDefine.FIELD_FOG_DENSITY_MAX: 0.9,
@@ -177,7 +177,7 @@ func ProbeSchedule() -> void:
 
 # ------------------------------------------------------------------ C) 天气件真链路
 
-## 天气件推给雾层材质的值：等于这片雾摇出来的浓度（玩家在雾心=深浅满档、无风=淡出满档）。
+## 天气件推给雾层材质的值：等于这片雾摇出来的浓度（玩家在雾心=深浅满档，无风=淡出满档）。
 func ProbeWeatherLayer() -> void:
 	var _section := {
 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.25,
@@ -218,8 +218,8 @@ func ProbeWeatherLayer() -> void:
 
 # ------------------------------------------------------------------ D) 雾贴世界，不贴屏幕
 
-## 雾层收到的范围与换算数必须是世界像素：雾心=雾场格心、半径=格数×一格斜长、
-## 羽化按世界像素传（不再乘镜头缩放）、origin_screen 跟着相机挪。
+## 雾层收到的范围与换算数必须是世界像素：雾心=雾场格心，半径=格数×一格斜长，
+## 羽化按世界像素传（不再乘镜头缩放），origin_screen 跟着相机挪。
 func ProbeFogWorldAnchor() -> void:
 	var _events := MakeEvents(808, {
 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.7,
@@ -372,7 +372,7 @@ func ProbeFogWindCycle() -> void:
 	_events.queue_free()
 
 
-## 建一个排班件、钉一片雾在 (16,16)，读它摇到的浓度，再把件拆掉。
+## 建一个排班件，钉一片雾在 (16,16)，读它摇到的浓度，再把件拆掉。
 func FogDensityOf(seed: int, fogSection: Dictionary) -> float:
 	var _events := MakeEvents(seed, fogSection)
 	_events.DebugSetWeather("fog", Vector2i(16, 16))

@@ -44,6 +44,7 @@ func InputActive() -> bool:
 func HandleInput(event: InputEvent) -> bool:
 	if not (event is InputEventKey):
 		return false
+	# 按键事件本体 .
 	var _key := event as InputEventKey
 	if not _key.pressed or _key.echo:
 		return false

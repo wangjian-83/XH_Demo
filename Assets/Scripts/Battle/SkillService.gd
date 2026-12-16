@@ -16,8 +16,10 @@ func Setup(module: Node) -> bool:
 	if not DataMgr.IsLive():
 		return false
 	skills.clear()
+	# 逐行索引技能表 .
 	for _row in data.Table("skills"):
 		if _row is Dictionary:
+			# 优先用 tag 作键 .
 			var _key := str(_row.get("tag", "")).strip_edges()
 			if _key.is_empty():
 				_key = str(_row.get("name", "")).strip_edges()
@@ -44,6 +46,7 @@ func CooldownFor(skillId: String) -> int:
 
 # 单位剩余冷却 .
 func CooldownLeft(unit: Dictionary, skillId: String) -> int:
+	# 单位冷却表 .
 	var _cooldowns: Dictionary = unit.get("cooldowns", {})
 	return int(_cooldowns.get(ConstDefine.IdText(skillId), 0))
 
@@ -55,13 +58,17 @@ func CanUse(unit: Dictionary, skillId: String) -> bool:
 
 # 技能伤害词条加成倍率 .
 func SkillDamageModifier(unit: Dictionary, skill: Dictionary) -> float:
+	# 初始倍率 .
 	var _modifier := 1.0
+	# 技能标签列表 .
 	var _tags: Array = skill.get("tags", [])
+	# 累加匹配的心法词条 .
 	for _entry in unit.get("skillMods", []):
 		if not (_entry is Dictionary):
 			continue
 		if str(_entry.get("type", "")) != "skillDamage":
 			continue
+		# 词条限定标签 .
 		var _tag := str(_entry.get("tag", ""))
 		if _tag.is_empty() or _tags.has(_tag):
 			_modifier += float(_entry.get("value", 0.0))
@@ -70,5 +77,6 @@ func SkillDamageModifier(unit: Dictionary, skill: Dictionary) -> float:
 
 # 技能描述文本 .
 func Describe(skillId: String) -> String:
+	# 技能定义 .
 	var _skill := GetSkill(skillId)
 	return str(_skill.get("desc", ""))

@@ -45,11 +45,14 @@ func _process(delta: float) -> void:
 	if not flying:
 		return
 	elapsedT += delta / FLY_TIME
+	# 当前飞行进度 0 到 1 .
 	var _u := clampf(elapsedT, 0.0, 1.0)
 	# 抛物弧, 弦上线性插值加正弦拱起 .
 	var _chord := startPoint.distance_to(endPoint)
+	# 弦上插值位置 .
 	var _pos := startPoint.lerp(endPoint, _u)
 	_pos.y -= sin(_u * PI) * (ARC_LIFT_BASE + _chord * ARC_LIFT_RATIO)
+	# 起点到终点的方向向量 .
 	var _dir := endPoint - startPoint
 	angle = _dir.angle() if _dir.length() > 1.0 else 0.0
 	position = _pos

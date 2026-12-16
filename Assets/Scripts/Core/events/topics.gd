@@ -56,7 +56,7 @@ const BATTLE_TURN := &"battle.turn"
 const BATTLE_LOG := &"battle.log"
 # 事件话题：battle.finished。
 const BATTLE_FINISHED := &"battle.finished"
-# 战斗界面真正关掉、人已回到世界场景之后才发（payload = 结算结果）。
+# 战斗界面真正关掉，人已回到世界场景之后才发（payload = 结算结果）。
 # 与 BATTLE_FINISHED 的区别：FINISHED 是"结果算出来了"（结算面板还开着），
 # CLOSED 是"战斗场景已经离开"——跨场景的音频域切换只认这条，保证先换场景再换音乐。
 const BATTLE_CLOSED := &"battle.closed"
@@ -95,9 +95,9 @@ const GROUND_DUG := &"interact.groundDug"
 # 事件话题：interact.done。
 const INTERACTION_DONE := &"interact.done"
 
-# 对话生命周期：开面板发 STARTED、关面板（走完 / Esc / 触发器关）发 ENDED；
+# 对话生命周期：开面板发 STARTED，关面板（走完 / Esc / 触发器关）发 ENDED；
 # payload 是 {npc_id, object}，object 为交互事件传来的 NPC 物件字典。
-# 世界侧据此暂停 / 恢复该 NPC 的游走 AI，中控不直调世界。
+# 世界侧收到后暂停或恢复这只 NPC 的游走 AI，中控不直接调世界。
 # 事件触发「打开功能面板」：payload {panel: 面板编号, args: 字典}，UI 层按编号开视图。
 const PANEL_OPEN_REQUESTED := &"ui.panelOpenRequested"
 # 事件触发「传送」：payload {cell: Vector2i}，世界视图接。
@@ -109,7 +109,7 @@ const DIALOGUE_ENDED := &"dialogue.ended"
 # 事件话题：dialogue.effect。
 const DIALOGUE_EFFECT := &"dialogue.effect"
 # NPC 交谈请求：payload 是 {npc_id, dialogue, name, portrait, object}。
-# 只负责"点到了谁、要开哪段对话"；对话树推进/触发由后续逻辑层接。
+# 只说明点到了谁，要开哪段对话。对话怎么往下走由逻辑层处理。
 const NPC_TALK_REQUESTED := &"npc.talkRequested"
 
 # 事件话题：network.state。
@@ -118,11 +118,12 @@ const NETWORK_STATE := &"network.state"
 const NETWORK_ERROR := &"network.error"
 
 # 怪物死亡（世界侧）：payload = {id, enemy_id, level, cell:[x,y], group?}。
-# 战斗结算处发；账本接手——记死亡天并按 despawn_object 口径从仓库拆件。重复消息幂等。
+# 战斗结算时发。账本收到后记下死亡时间，并按 despawn_object 的规则从仓库里拆掉对应的件。同一条消息重复收到也不会重复处理。
 const MONSTER_DIED := &"monster.died"
 # 怪物视野：英雄进入/离开某只怪的感知半径。payload = {id, object}。
 # 遭遇检测模块据此唤醒/休眠，不再让 AI 思考来驱动开战。
 const MONSTER_SIGHT_ENTER := &"monster.sightEnter"
+# 怪物失去视野事件 .
 const MONSTER_SIGHT_EXIT := &"monster.sightExit"
 
 # 事件话题：clock.DayChanged。
@@ -138,6 +139,6 @@ const CLOCK_RUNNING_CHANGED := &"clock.RunningChanged"
 #     zones 为空 = 风停。接收方按每棵树自己的格子算距离衰减，摆动动画由树自己管。
 const WEATHER_WIND := &"weather.wind"
 
-# 情绪事件（世界侧以后可发）：payload = {actor: {...}, event: "reunion"}。
+# 情绪事件，以后世界侧可以发。数据格式：{actor: {...}, event: "reunion"}。
 # 情绪层是唯一写情绪的地方；行为节点只发事件，不直接改分。
 const EMOTION_EVENT := &"emotion.event"

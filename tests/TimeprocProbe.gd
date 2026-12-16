@@ -1,7 +1,7 @@
 extends Node
 
 ## Performance.TIME_PROCESS 语义标定（A3 主指标前置验证）。
-## 现象：runtime_bench_probe 的 floor 段（场上只有探针、零业务）报 proc_avg=321ms，
+## 现象：runtime_bench_probe 的 floor 段（场上只有探针，零业务）报 proc_avg=321ms，
 ## 而同期帧墙钟只有 16.7ms——proc 比 wall 大 19 倍，物理上不可能。
 ## 本探针用受控空转标定：_process 里精确烧 0 / 1000 / 3000us，
 ## 看 TIME_PROCESS 是否逐帧反映该燃烧量（是则口径正确，floor 异常另有原因）。

@@ -3,16 +3,16 @@ extends Node
 ## 组编辑面板探针（组库全量落组版）：headless 实例化 MapEditorPanel.tscn，验证
 ##   1) 组块节点齐全（遮挡块默认收起；占地一行字接线；「本图引用」UI 已撤）；
 ##   2) 组库装载 → 下拉/成员行，元素归一化（旧 dx/dy/fixed/width/height 剥掉）；
-##   3) 盒子语义 UI：占地随成员自动算（加成员变大、删成员缩回），随机落位写进文案；
+##   3) 盒子语义 UI：占地随成员自动算（加成员变大，删成员缩回），随机落位写进文案；
 ##   4) 固定位置开关：勾上显示 X/Y 并写 def.fixed/x/y，取消抹掉并隐藏；
-##   5) 建筑行附加NPC下拉：首项（无附加）、选定写 element.npc、切 NPC 行重置；
-##   6) 加/删成员行与 elements 同步、新建/删除组全程不崩；
-##   7) 成员级定位：行内「定位」开关勾上写 element.x/y（组框内局部坐标）、X/Y 显示并可改，
+##   5) 建筑行附加NPC下拉：首项（无附加），选定写 element.npc，切 NPC 行重置；
+##   6) 加/删成员行与 elements 同步，新建/删除组全程不崩；
+##   7) 成员级定位：行内「定位」开关勾上写 element.x/y（组框内局部坐标），X/Y 显示并可改，
 ##      取消抹掉隐藏——不勾 = 生成时盒内随机。
 
 const PANEL_SCENE := preload("res://Addons/RandomMapEditor/MapEditorPanel.tscn")
 ## 组容量行尾的村庄规则提示（2026-11-24，面板常量的一部分）。
-const CAPACITY_TAIL := "\n≥3 栋主建筑 = 村庄，盒内不刷野怪、怪物成员不刷；3 栋以下的野外组可带附加怪。"
+const CAPACITY_TAIL := "\n≥3 栋主建筑 = 村庄，盒内不刷野怪，怪物成员不刷；3 栋以下的野外组可带附加怪。"
 
 var passCount := 0
 var fail := 0
@@ -60,7 +60,7 @@ func Run() -> void:
 	Check(_panel.groupCapacity != null
 		and _panel.groupCapacity.get_parent() != null
 		and _panel.groupCapacity.get_index() == _panel.groupElementList.get_index() - 1,
-		"占地一行字由代码接进面板、插在成员列表上方")
+		"占地一行字由代码接进面板，插在成员列表上方")
 	Check(_panel.get_node_or_null("%GroupWidthSpin") == null
 		and _panel.get_node_or_null("%GroupHeightSpin") == null,
 		"宽高输入框已撤（尺寸自动算）")
@@ -101,7 +101,7 @@ func Run() -> void:
 	_fixCheck.button_pressed = true
 	await get_tree().process_frame
 	Check(bool(_def.get("fixed", false)) and _fixX.visible and _fixY.visible,
-		"勾固定位置 → X/Y 显示、def.fixed=true")
+		"勾固定位置 → X/Y 显示，def.fixed=true")
 	_fixX.value = 12.0
 	_fixY.value = 34.0
 	await get_tree().process_frame
@@ -109,9 +109,9 @@ func Run() -> void:
 	_fixCheck.button_pressed = false
 	await get_tree().process_frame
 	Check(not bool(_def.get("fixed", false)) and not _def.has("x") and not _def.has("y")
-		and not _fixX.visible and not _fixY.visible, "取消固定 → x/y 抹掉、X/Y 隐藏")
+		and not _fixX.visible and not _fixY.visible, "取消固定 → x/y 抹掉，X/Y 隐藏")
 
-	# 加/删成员：加 → elements 与行各 +1、占地一行字跟着变大；删 → 全部缩回。
+	# 加/删成员：加 → elements 与行各 +1，占地一行字跟着变大；删 → 全部缩回。
 	var _members0 := _elements.size()
 	_panel.AddGroupElementMember()
 	await get_tree().process_frame
@@ -146,11 +146,11 @@ func Run() -> void:
 	Check(_elements.size() == _members0
 		and str(_panel.groupCapacity.text)
 			== ("成员 %d · 占地 %d×%d（随成员自动；定位成员按组框内局部坐标落位，其余盒内随机）" % [_elements.size(), _box0.x, _box0.y]) + CAPACITY_TAIL,
-		"删成员 → elements 回落、占地缩回（%s）" % str(_panel.groupCapacity.text))
+		"删成员 → elements 回落，占地缩回（%s）" % str(_panel.groupCapacity.text))
 
 	# 附加NPC + 房间（建筑行专属）：建筑行四个下拉（种类/对象/附加NPC/房间），首项都读数据；
-	# 选附加写 element.npc、子行出现并可定位（npc_x/npc_y）；取消附加 → 定位抹掉、子行收起；
-	# 选房间写 element.scene_id、回首项抹掉。切 NPC 行时对象重置为「任意」、不继承附加与房间。
+	# 选附加写 element.npc，子行出现并可定位（npc_x/npc_y）；取消附加 → 定位抹掉，子行收起；
+	# 选房间写 element.scene_id，回首项抹掉。切 NPC 行时对象重置为「任意」，不继承附加与房间。
 	_panel.AddGroupElementMember()
 	await get_tree().process_frame
 	var _newIndex := _elements.size() - 1
@@ -189,7 +189,7 @@ func Run() -> void:
 							_aSpins.append(_sc)
 					Check(_aFix != null and _aSpins.size() == 2, "附加定位子行带开关与 X/Y")
 					Check(_aFix != null and not bool(_aFix.button_pressed)
-						and not (_aSpins[0] as Control).visible, "附加NPC默认贴建筑（不勾、X/Y 隐藏）")
+						and not (_aSpins[0] as Control).visible, "附加NPC默认贴建筑（不勾，X/Y 隐藏）")
 					_aFix.button_pressed = true
 					await get_tree().process_frame
 					Check(_elements[_newIndex].has("npcX") and _elements[_newIndex].has("npcY")
@@ -200,14 +200,14 @@ func Run() -> void:
 					Check(int(_elements[_newIndex].get("npcX", -1)) == 6
 						and int(_elements[_newIndex].get("npcY", -1)) == 1,
 						"附加局部坐标写进元素（6,1）")
-					# 取消附加：定位字段一并抹掉、子行收起。
+					# 取消附加：定位字段一并抹掉，子行收起。
 					_attachOpt.select(0)
 					_attachOpt.item_selected.emit(0)
 					await get_tree().process_frame
 					var _cleared: Dictionary = _elements[_newIndex]
 					Check(not _cleared.has("npc") and not _cleared.has("npcX")
 						and not _cleared.has("npcY") and _subRow.visible == false,
-						"取消附加 → npc/npc_x/npc_y 抹掉、子行收起")
+						"取消附加 → npc/npc_x/npc_y 抹掉，子行收起")
 			if _roomOpt.item_count > 1:
 				_roomOpt.select(1)
 				_roomOpt.item_selected.emit(1)
@@ -224,7 +224,7 @@ func Run() -> void:
 		var _flipped: Dictionary = _elements[_newIndex]
 		Check(str(_flipped.get("kind", "")) == "npc" and str(_flipped.get("npc", "")) == ""
 			and not _flipped.has("variant") and not _flipped.has("sceneId"),
-			"建筑→NPC：对象重置为「任意」、不继承附加与房间")
+			"建筑→NPC：对象重置为「任意」，不继承附加与房间")
 		var _npcRow := FindElementRow(_panel, _newIndex)
 		var _npcOpts: Array = []
 		if _npcRow != null:
@@ -236,9 +236,9 @@ func Run() -> void:
 			var _aiOpt: OptionButton = _npcOpts[2]
 			var _dlgOpt: OptionButton = _npcOpts[3]
 			Check(_aiOpt.item_count >= 1 and str(_aiOpt.get_item_metadata(0)) == ""
-				and _aiOpt.item_count > 1, "AI 下拉首项（读角色数据）、有树可选")
+				and _aiOpt.item_count > 1, "AI 下拉首项（读角色数据），有树可选")
 			Check(_dlgOpt.item_count >= 1 and str(_dlgOpt.get_item_metadata(0)) == ""
-				and _dlgOpt.item_count > 1, "事件下拉首项（读角色数据）、有对话可选")
+				and _dlgOpt.item_count > 1, "事件下拉首项（读角色数据），有对话可选")
 			_aiOpt.select(1)
 			_aiOpt.item_selected.emit(1)
 			_dlgOpt.select(1)
@@ -258,8 +258,8 @@ func Run() -> void:
 	await get_tree().process_frame
 	Check(_elements.size() == _members0, "附加NPC测试成员已删，elements 回落")
 
-	# 成员级定位（组框内局部坐标）：新行默认不勾（盒内随机、X/Y 隐藏）；
-	# 勾上 → element 写 x/y、X/Y 显示；改 X → 写进元素；取消 → x/y 抹掉、X/Y 隐藏。
+	# 成员级定位（组框内局部坐标）：新行默认不勾（盒内随机，X/Y 隐藏）；
+	# 勾上 → element 写 x/y，X/Y 显示；改 X → 写进元素；取消 → x/y 抹掉，X/Y 隐藏。
 	_panel.AddGroupElementMember()
 	await get_tree().process_frame
 	var _localIndex := _elements.size() - 1
@@ -278,13 +278,13 @@ func Run() -> void:
 		Check(_fixBtn != null and _spins.size() == 2, "成员行带定位开关与 X/Y 输入框")
 		Check(_fixBtn != null and not bool(_fixBtn.button_pressed)
 			and (_spins[0] as Control).visible == false and (_spins[1] as Control).visible == false,
-			"新成员默认盒内随机（不勾、X/Y 隐藏）")
+			"新成员默认盒内随机（不勾，X/Y 隐藏）")
 		if _fixBtn != null and _spins.size() == 2:
 			_fixBtn.button_pressed = true
 			await get_tree().process_frame
 			var _lelem: Dictionary = _elements[_localIndex]
 			Check(_lelem.has("x") and _lelem.has("y") and (_spins[0] as Control).visible
-				and (_spins[1] as Control).visible, "勾定位 → element 写 x/y、X/Y 显示")
+				and (_spins[1] as Control).visible, "勾定位 → element 写 x/y，X/Y 显示")
 			(_spins[0] as SpinBox).value = 3.0
 			(_spins[1] as SpinBox).value = 5.0
 			await get_tree().process_frame
@@ -295,12 +295,12 @@ func Run() -> void:
 			var _lelem2: Dictionary = _elements[_localIndex]
 			Check(not _lelem2.has("x") and not _lelem2.has("y")
 				and not (_spins[0] as Control).visible and not (_spins[1] as Control).visible,
-				"取消定位 → x/y 抹掉、X/Y 隐藏（回到盒内随机）")
+				"取消定位 → x/y 抹掉，X/Y 隐藏（回到盒内随机）")
 	_panel.RemoveGroupElement(_localIndex)
 	await get_tree().process_frame
 	Check(_elements.size() == _members0, "局部定位测试成员已删，elements 回落")
 
-	# 新建组：id 唯一、自动选中、成员清空；删除后回原组。
+	# 新建组：id 唯一，自动选中，成员清空；删除后回原组。
 	_panel.OnGroupNew()
 	await get_tree().process_frame
 	var _newId: String = _panel.SelectedGroupId()

@@ -108,7 +108,7 @@ func Run() -> void:
 		"主动精英按距离取近（玩家更近=%s，实际选玩家=%s）" % [str(_heroNearer), str(_activeIsPlayer)])
 	if _heroNearer:
 		Check(_activeTeam.is_empty() and _activeCell == _adjacent,
-			"主动精英近身玩家：目标格=玩家格、不发无头请求")
+			"主动精英近身玩家：目标格=玩家格，不发无头请求")
 	else:
 		Check(_activeTeam == _nearestTeam and _activeCell == _ledger.LeaderCell(_nearestTeam),
 			"主动精英敌队更近：仍打敌队")

@@ -1,7 +1,7 @@
 extends Node
 
 ## 客栈门口站立点实机截图 + 触发方式验收：
-## 1) 落点=门格、可走；
+## 1) 落点=门格，可走；
 ## 2) 确定触发：走到门格不自动开门；站在门格上点击才开；
 ## 3) 门直接触发：走到门格那一拍自动开。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --path <项目> res://tests/InnDoorShotProbe.tscn
@@ -84,7 +84,7 @@ func Run() -> void:
 	var _contactFired: bool = (_interaction.get("enterInside") as Dictionary).has(_id)
 	_interaction.call("UpdateHeroCell", _stand + Vector2i(3, 3), false)
 	print("INN_DOOR_PROBE contact_fired=%s (confirm 模式应为 false：门不直接触发)" % str(_contactFired))
-	# 设置开「门直接触发」：走位落点变成接触触发——进→记账、离开→清、再进→再触发。
+	# 设置开「门直接触发」：走位落点变成接触触发——进→记账，离开→清，再进→再触发。
 	_interaction.call("SetDoorAutoTrigger", true)
 	_interaction.call("UpdateHeroCell", _stand, false)
 	var _autoFired: bool = (_interaction.get("enterInside") as Dictionary).has(_id)

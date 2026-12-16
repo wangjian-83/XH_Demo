@@ -126,7 +126,7 @@ func Run() -> void:
 	Finish()
 
 
-## b/c/d：逐个窝格检查（水、离岸 2..4、鱼数 3..4）；失败只报第一条差异。
+## b/c/d：逐个窝格检查（水，离岸 2..4，鱼数 3..4）；失败只报第一条差异。
 func CheckSpots(map: Dictionary, mapW: int, mapH: int, spots: Array) -> void:
 	var _waterBad := ""
 	var _shoreBad := ""
@@ -163,7 +163,7 @@ func CheckSpots(map: Dictionary, mapW: int, mapH: int, spots: Array) -> void:
 	Check(_countBad.is_empty(), "cFishPerSpot", _countBad)
 	Check(_fxBad.is_empty(), "cFishNodes", _fxBad)
 
-	# d) 任意两窝欧氏距离 > SPOT_FLOOR（产品判近用 Vector2.length() <= limit：自动窝 3、保底窝 2）。
+	# d) 任意两窝欧氏距离 > SPOT_FLOOR（产品判近用 Vector2.length() <= limit：自动窝 3，保底窝 2）。
 	var _spacingBad := ""
 	for _i in range(spots.size()):
 		if not _spacingBad.is_empty():
@@ -179,7 +179,7 @@ func CheckSpots(map: Dictionary, mapW: int, mapH: int, spots: Array) -> void:
 	Check(_spacingBad.is_empty(), "dSpotSpacing", _spacingBad)
 
 
-## e) 3 秒稳定性：每帧查窝格仍在水、鱼数仍 3..4；结束时全量复核离岸带。
+## e) 3 秒稳定性：每帧查窝格仍在水，鱼数仍 3..4；结束时全量复核离岸带。
 func CheckStability(fish: Variant, map: Dictionary, mapW: int, mapH: int) -> void:
 	var _start := Time.get_ticks_msec()
 	var _frames := 0

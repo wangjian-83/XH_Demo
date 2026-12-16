@@ -13,7 +13,7 @@ extends Node
 ##
 ## 运行：
 ##   godot --headless --path <项目> res://tests/BuildingGridProbe.tscn
-## 只读存档与内存，不写盘、不移动英雄。全过 0，失败 1。
+## 只读存档与内存，不写盘，不移动英雄。全过 0，失败 1。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 const SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")

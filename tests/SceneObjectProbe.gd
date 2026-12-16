@@ -1,6 +1,6 @@
 extends Node
 
-## 场景物体表探针：山脉/山丘/石堆/单石四档的键口径、画布预览尺寸，
+## 场景物体表探针：山脉/山丘/石堆/单石四档的键口径，画布预览尺寸，
 ## 以及「编辑器手画红格 -> 运行时占地 -> 生成期刷山岩」这条链是否真的贯通。
 ## 只读不改：全部断言按 res 里当前的表来，跑一次不会动他的数据。
 ## 运行：godot --headless --path <项目> res://tests/SceneObjectProbe.tscn
@@ -33,7 +33,7 @@ func Run() -> void:
 	Check(not SCHEMA.GetTable("sceneObjects").is_empty(), "数据编辑器有「场景物体」这张表")
 	Check(SHAPES.LoadRows(REAL_SCENE).size() >= 4, "表里至少 4 行山石")
 
-	# —— 键口径：行 -> 世界键、运行时物件 -> 世界键，两边必须撞在一起 ——
+	# —— 键口径：行 -> 世界键，运行时物件 -> 世界键，两边必须撞在一起 ——
 	Check(SHAPES.WorldKeyForRow("sceneObjects", {"worldKey": "mountain:big"}) == "mountain:big",
 		"场景物体行 -> mountain:big")
 	Check(SHAPES.KeyOf({"type": "mountain", "variant": "big"}) == "mountain:big"
@@ -141,7 +141,7 @@ func Run() -> void:
 	_stream.free()
 
 	# —— 端到端：用当前这张表生成地图，占地格应当刷成山岩 ——
-	# 山口开凿、湖沉岛、城镇压格都会把少数山岩改写掉，所以这里只要求
+	# 山口开凿，湖沉岛，城镇压格都会把少数山岩改写掉，所以这里只要求
 	# 「至少有一台山整块占地全是山岩」+「整体漏格率不超过 25%」，抓的是链路断掉的粗错。
 	var _map: Dictionary = GEN.Generate({"width": SIZE, "height": SIZE, "seed": 7})
 	var _tiles: Array = _map.get("tiles", [])

@@ -1,6 +1,6 @@
 extends Node
 
-## audio 模块探针：验证一句话调用、多路并发、3D 距离衰减、暂停/继续/停止、音乐切换、音量与静音。
+## audio 模块探针：验证一句话调用，多路并发，3D 距离衰减，暂停/继续/停止，音乐切换，音量与静音。
 ## 音频资源在运行时现造（写 WAV 到 user://audio/），不依赖美术素材。
 
 const TONE_RATE := 22050
@@ -21,7 +21,7 @@ func _ready() -> void:
 	MakeTone("probeMusicA", 0.60, 220.0)
 	MakeTone("probeMusicB", 0.60, 330.0)
 	MakeTone("probeVoice", 0.25, 880.0)
-	Expect(AudioMgr.IsLive(), "模块已装载、AudioMgr 已绑定")
+	Expect(AudioMgr.IsLive(), "模块已装载，AudioMgr 已绑定")
 	await TestFlatSfx()
 	await TestConcurrency()
 	await TestPauseResume()

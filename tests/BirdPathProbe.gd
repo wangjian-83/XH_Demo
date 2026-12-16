@@ -1,16 +1,16 @@
 extends Node
 
-## 飞鸟轨迹探针（机械验证，不渲染、不加载世界）。
+## 飞鸟轨迹探针（机械验证，不渲染，不加载世界）。
 ##
 ## 逐条检查 bird_path 造出来的九种轨迹，断言的都是“用户能看见的坏形状”对应的数值：
-##   a) 每条点列都够长、点之间等距（执行器按点走不会一顿一顿）；
+##   a) 每条点列都够长，点之间等距（执行器按点走不会一顿一顿）；
 ##   b) 曲率连续：相邻两段的转角变化有界，没有拐角；
 ##   c) 任何一步都不超过最小转弯半径对应的最大转角——这是“没有生硬折线”的硬保证；
 ##   d) 整条轨迹没有突然折返：任意相邻两步的方向夹角都小，且首尾方向的偏转不超过该轨迹
 ##      自己的总转角（滑行段 ≤ 100°）；
 ##   e) 八种滑行段不自己绕成圈：屏幕空间里的净转角小于一圈；
 ##   f) 两种盘旋确实绕了整圈（净转角 ≥ 一圈），螺旋的每圈半径递减；
-##   g) 越界截断：贴地图边出生时点列仍然连续、起点不动、且确实被截短了；
+##   g) 越界截断：贴地图边出生时点列仍然连续，起点不动，且确实被截短了；
 ##   h) 等距视角换算自洽：屏幕空间里的正圆换回世界坐标是 1:1 的椭圆，
 ##      朝向换算与屏幕方向换算互逆。
 ##
@@ -28,7 +28,7 @@ const MAX_CRUISE_TURN := 1.7453293  # deg_to_rad(100)
 const MAX_STEP_ANGLE := STEP / MIN_RADIUS * 1.01
 ## 相邻两步转角的差（曲率连续性）：比单步上限严一半，出现台阶就挂。
 const MAX_CURVATURE_JUMP := MAX_STEP_ANGLE * 0.5
-## 每种轨迹跑这么多遍随机（朝随机、长度随机），把随机分支都覆盖到。
+## 每种轨迹跑这么多遍随机（朝随机，长度随机），把随机分支都覆盖到。
 const RUNS_PER_KIND := 24
 const WORLD_LEN_MIN := 400.0
 const WORLD_LEN_MAX := 2600.0
@@ -55,7 +55,7 @@ func Run() -> void:
 	Finish()
 
 
-## 九种、两张草图的口径：滑行段七种 + 盘旋两种，且抽表里都在。
+## 九种，两张草图的口径：滑行段七种 + 盘旋两种，且抽表里都在。
 func CheckKindsTable() -> void:
 	Check(int(BIRD_PATH.CRUISE_KINDS.size()) == 7, "k1SevenCruiseKinds",
 		"滑行段有 %d 种，应为 7（图 1）" % int(BIRD_PATH.CRUISE_KINDS.size()))
@@ -72,7 +72,7 @@ func CheckKindsTable() -> void:
 		"抽表里应有全部九种，实际 %d 种" % int(BIRD_PATH.KINDS.size()))
 
 
-## 每种滑行段跑多遍：等距、曲率连续、无折返、总偏转受限。
+## 每种滑行段跑多遍：等距，曲率连续，无折返，总偏转受限。
 func CheckEachKind() -> void:
 	for _kind in BIRD_PATH.CRUISE_KINDS:
 		var _worstStep := 0.0
@@ -210,7 +210,7 @@ func CheckSpaceTransform() -> void:
 		"屏幕 +v 在世界里是 %s，应为 (0.5, 0.5)" % str(_vStep))
 
 
-## 走一遍点列，量：每步转角、相邻步转角差、累计与净转角、点距偏差、方向反转次数。
+## 走一遍点列，量：每步转角，相邻步转角差，累计与净转角，点距偏差，方向反转次数。
 func Walk(pts: PackedVector2Array) -> Dictionary:
 	var _maxStepAngle := 0.0
 	var _maxJump := 0.0

@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 临时：验证立绘尺寸能写入表、运行时按表尺寸出 spec。
+## 临时：验证立绘尺寸能写入表，运行时按表尺寸出 spec。
 
 const SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")
 const STREAM_LAYER := preload("res://Assets/Scripts/Adventure/ObjectStreamLayer.gd")

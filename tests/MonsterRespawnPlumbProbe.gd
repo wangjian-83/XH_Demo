@@ -137,7 +137,7 @@ func Run() -> void:
 	Check(_fixedRows.size() == 2
 		and int((_fixedRows[0] as Dictionary).get("respawnDays", -1)) == 3
 		and int((_fixedRows[1] as Dictionary).get("respawnDays", -1)) == 0,
-		"normalize_fixed 保留行覆盖、缺省补 0")
+		"normalize_fixed 保留行覆盖，缺省补 0")
 	var _rosterRows: Array = MAP_DOC.NormalizeRoster([
 		{"enemyId": "麒麟", "levelMin": 1, "levelMax": 2,
 			"countMin": 1, "countMax": 1, "respawnDays": 6},
@@ -157,7 +157,7 @@ func Run() -> void:
 		and int(MAP_DOC.NormalizeBase("2")) == 2
 		and int(MAP_DOC.NormalizeBase(4)) == 4
 		and int(MAP_DOC.NormalizeBase(2.8)) == 2,
-		"normalize_base：负数按 0、非法按 2、浮点取整")
+		"normalize_base：负数按 0，非法按 2，浮点取整")
 	var _doc: RefCounted = MAP_DOC.new()
 	_doc.Map = {"width": 64, "height": 64, "monsterRespawnDays": 6, "monsterBase": 7,
 		"monsterBattleRounds": 4}
@@ -187,8 +187,8 @@ func Monsters(map: Dictionary) -> Array:
 	return _result
 
 
-## 怪落点干净审计（2026-11-14 他要求）：不压物件锚点、不在山石立绘足迹上、
-## 不在森林树格上、两怪不同格。返回问题清单（空 = 干净）。
+## 怪落点干净审计（2026-11-14 他要求）：不压物件锚点，不在山石立绘足迹上，
+## 不在森林树格上，两怪不同格。返回问题清单（空 = 干净）。
 func MonsterSpotProblems(map: Dictionary) -> Array:
 	var _problems: Array = []
 	var _anchors: Dictionary = {}

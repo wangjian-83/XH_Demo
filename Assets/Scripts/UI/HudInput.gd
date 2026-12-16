@@ -29,6 +29,7 @@ func InputPriority() -> int:
 # 回车快速打开聊天, 其余交给基类 .
 func HandleInput(event: InputEvent) -> bool:
 	if event is InputEventKey:
+		# 按键事件本体 .
 		var _key := event as InputEventKey
 		if _key.pressed and not _key.echo \
 				and (_key.keycode == KEY_ENTER or _key.keycode == KEY_KP_ENTER):

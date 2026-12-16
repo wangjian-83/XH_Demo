@@ -2,16 +2,16 @@
 class_name AdBackend
 extends RefCounted
 
-# 广告展示回执 .
+# 广告展示完成信号。
 signal Shown(result: Dictionary)
-# 广告加载状态回执 .
+# 广告加载完成信号。
 signal LoadState(result: Dictionary)
 
 # 后端配置 .
 var Config: Dictionary = {}
 
 
-# 装配广告配置 .
+# 设置广告配置。
 func Setup(adConfig: Dictionary) -> void:
 	Config = adConfig
 

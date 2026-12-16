@@ -1,7 +1,7 @@
 extends Node
 
 ## 实时探针：不解冻世界，让 NPC 自己散步，直接观察头顶气泡在真实帧里的状态。
-## 1) 出生点附近：哪些 NPC 的 id 在 in_range 里、气泡是什么；2) 传送到远处后再看一遍。
+## 1) 出生点附近：哪些 NPC 的 id 在 in_range 里，气泡是什么；2) 传送到远处后再看一遍。
 
 const SAVE_SLOT := "npcMarkerLiveProbeSlot"
 const SAVE_PATH := "user://saves/npcMarkerLiveProbeSlot.json"

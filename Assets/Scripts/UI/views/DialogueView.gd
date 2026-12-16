@@ -39,6 +39,7 @@ var allowClose := true
 func OnOpen() -> void:
 	allowClose = bool(Args.get("allowClose", true))
 	gui_input.connect(OnRootInput)
+	# 按参数原地渲染首段对话 .
 	Render(
 		str(Args.get("speaker", "")),
 		str(Args.get("text", "")),
@@ -54,12 +55,16 @@ func Render(speaker: String, text: String, optionList: Array, portraitSide: Stri
 	textLabel.text = text
 	options = optionList
 	ApplyPortrait(portraitSide, portraitPath)
+	# 清掉旧的选项按钮 .
 	for _child in optionsBox.get_children():
 		# 不在按钮自己的回调里 free, 先摘出容器再 queue_free .
 		optionsBox.remove_child(_child)
 		_child.queue_free()
+	# 按选项数量复制按钮 .
 	for _index in range(optionList.size()):
+		# 取当前选项配置 .
 		var _option: Dictionary = optionList[_index]
+		# 复制选项按钮模板 .
 		var _button := optionTemplate.duplicate() as Button
 		_button.visible = true
 		_button.text = str(_option.get("text", "选项"))
@@ -73,11 +78,13 @@ func Render(speaker: String, text: String, optionList: Array, portraitSide: Stri
 
 # 切换左右立绘并填贴图 .
 func ApplyPortrait(side: String, portraitPath: String) -> void:
+	# 判断立绘放左侧还是右侧 .
 	var _showRight := side == "right"
 	portraitLeft.visible = not _showRight
 	portraitRight.visible = _showRight
 	if portraitPath.is_empty():
 		return
+	# 加载立绘贴图 .
 	var _texture: Texture2D = load(portraitPath) as Texture2D
 	if _texture == null:
 		return

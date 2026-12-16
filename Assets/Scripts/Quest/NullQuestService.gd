@@ -1,7 +1,7 @@
 class_name NullQuestService
 extends RefCounted
 
-# 任务模块没装载时的空执行块: 不挂面板、不消费按键 .
+# 任务模块没装载时使用的空实现 , 不挂面板也不消费按键 .
 # 故意不 extends QuestService, 模块目录整个删掉也能编译 .
 
 

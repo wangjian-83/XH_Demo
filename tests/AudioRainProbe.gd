@@ -3,7 +3,7 @@ extends Node
 ## 雨声/空间音效探针：
 ## 1) 雨声用平面播放器 + 模块空间衰减：主角离雨区中心越远 volume_db 越低；
 ## 2) 任意 play_sfx 带 position 也遵循近大远小；不带 position 的 UI 音效不受影响；
-## 3) 雨停渐隐、退树清理；
+## 3) 雨停渐隐，退树清理；
 ## 4) 实测 tick 每帧开销（含两帧节流）。
 
 var view: Node = null
@@ -101,7 +101,7 @@ func Run() -> void:
 	var _avgUs := float(Time.get_ticks_usec() - _t0) / 600.0
 	for _h in _perfHandles:
 		AudioMgr.Stop(int(_h))
-	print("[RAIN] tick 平均 %.3f µs/帧（8 条空间音效、两帧节流）" % _avgUs)
+	print("[RAIN] tick 平均 %.3f µs/帧（8 条空间音效，两帧节流）" % _avgUs)
 
 	# 雨停渐隐 + 退树清理
 	view.get("_env").call("OnDebugWeather", "clear")

@@ -1,6 +1,6 @@
 extends GameModule
 
-# 任务模块: 独立读任务表、独立挂两块面板, 世界只经 QuestMgr 一条线调用 .
+# 任务模块 , 独立读取任务表并挂载两块面板 , 外部统一通过 QuestMgr 调用 .
 # 依赖 data, 面板热更只需替换 Quest 目录下的独立 tscn .
 
 # 任务服务 .

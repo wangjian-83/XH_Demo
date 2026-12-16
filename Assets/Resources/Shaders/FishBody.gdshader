@@ -14,7 +14,7 @@ instance uniform float bend_px = 0.0;
 varying float submerge;
 
 void vertex() {
-	// 图顶端是头、底端是尾：以头为轴，越往尾弯得越多。
+	// 图顶端是头，底端是尾：以头为轴，越往尾弯得越多。
 	float down = UV.y;
 	VERTEX.x += bend_px * down * down;
 	vec2 world = (MODEL_MATRIX * vec4(VERTEX.xy, 0.0, 1.0)).xy;

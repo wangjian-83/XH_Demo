@@ -1,6 +1,6 @@
 extends Node
 
-## 方格战旗内核自测：站位、移动范围、路径、行动序、技能、反击、治疗、AI 自动战、胜负。
+## 方格战旗内核自测：站位，移动范围，路径，行动序，技能，反击，治疗，AI 自动战，胜负。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/Grid.tscn
 
 const GRID_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")

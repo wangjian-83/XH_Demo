@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## 纯单元：采集 provider 的完成/中断口径（不起世界，秒出结果）。
-## ① 中断 → remove_object 不调用、不发奖；② 完成 → remove_object 调一次、发奖一次。
+## ① 中断 → remove_object 不调用，不发奖；② 完成 → remove_object 调一次，发奖一次。
 
 const GATHER_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/GatherProvider.gd")
 

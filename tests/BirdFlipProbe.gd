@@ -1,6 +1,6 @@
 extends Node
 
-## 飞鸟"左右乱颤 / 像两个头"探针（机械验证，不渲染、不加载世界）。
+## 飞鸟"左右乱颤 / 像两个头"探针（机械验证，不渲染，不加载世界）。
 ##
 ## 直接 new 一个 bird_fly_fx，按 bird_brain 的调用顺序逐帧推
 ## （move_toward_point -> face_toward(目标点 - 脚点) -> _process），
@@ -35,7 +35,7 @@ const FACE_FLIP_GAP := 0.35
 const OLD_FACE_MIN_DX := 8.0
 ## 三张鸟图都是这个画布尺寸（bird_flap_up / spread / down）。
 const ART_SIZE := Vector2(28.0, 41.0)
-## 盘旋模拟参数（与 bird_brain 的公式同口径）：半径 70、速度 320、CIRCLE_LEAD 1.25。
+## 盘旋模拟参数（与 bird_brain 的公式同口径）：半径 70，速度 320，CIRCLE_LEAD 1.25。
 const CIRCLE_R := 70.0
 const CIRCLE_OMEGA := 320.0 / 70.0 * 1.25
 ## 一圈有几个翻转（切向经过屏幕竖直时换边，一圈两次）。
@@ -101,7 +101,7 @@ func Run() -> void:
 	Check(int((_dead["flips"] as Array).size()) == 0, "bDeadzoneNoFlip",
 		"120 帧里翻了 %d 次（%s）" % [(_dead["flips"] as Array).size(), str(_dead["flips"])])
 
-	# c) 同样的比例、航程拉到四千像素：横向差 380 像素，旧实现会逐帧翻。
+	# c) 同样的比例，航程拉到四千像素：横向差 380 像素，旧实现会逐帧翻。
 	var _far := Fresh(_fx, 120, MODE_LONG_WOBBLE)
 	_bad += int(_far["badHeading"])
 	_mismatch += int(_far["mismatch"])
@@ -165,7 +165,7 @@ func Run() -> void:
 	Finish()
 
 
-## 立绘几何：只有一层、绕翻转轴对称、画布横向正中。
+## 立绘几何：只有一层，绕翻转轴对称，画布横向正中。
 func CheckSpriteGeometry(fx: Node2D, spr: Sprite2D) -> void:
 	var _layers := 0
 	for _child in fx.get_children():

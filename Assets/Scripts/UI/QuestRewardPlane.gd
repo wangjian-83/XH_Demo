@@ -26,16 +26,20 @@ var accum := Vector2.ZERO
 # 处理滚轮与拖拽 .
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
+		# 鼠标按键事件 .
 		var _button := event as InputEventMouseButton
 		match _button.button_index:
+			# 滚轮上滚一行 .
 			MOUSE_BUTTON_WHEEL_UP:
 				if _button.pressed:
 					Scrolled.emit(-WheelStep)
 					accept_event()
+			# 滚轮下滚一行 .
 			MOUSE_BUTTON_WHEEL_DOWN:
 				if _button.pressed:
 					Scrolled.emit(WheelStep)
 					accept_event()
+			# 左键按下记起点, 松开清按下标记 .
 			MOUSE_BUTTON_LEFT:
 				if _button.pressed:
 					pressing = true
@@ -45,6 +49,7 @@ func _gui_input(event: InputEvent) -> void:
 					pressing = false
 				accept_event()
 	elif event is InputEventMouseMotion and pressing:
+		# 鼠标移动事件 .
 		var _motion := event as InputEventMouseMotion
 		accum += _motion.relative
 		if not dragging and accum.length() > DRAG_THRESHOLD:

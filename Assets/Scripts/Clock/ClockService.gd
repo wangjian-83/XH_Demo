@@ -1,8 +1,7 @@
-# 世界时钟 , 计时状态、昼夜换算与信号 .
+# 世界时钟 , 计时状态，昼夜换算与信号 .
 class_name ClockService
 extends Node
 
-# 时钟纯计算 .
 # 时钟纯计算 .
 const CLOCK_LOGIC := preload("res://Assets/Scripts/Clock/ClockLogic.gd")
 
@@ -77,6 +76,7 @@ func BindSim(sim) -> void:
 # 断开世界模拟并保存时间状态 .
 func UnbindSim() -> void:
 	if worldSim != null:
+		# 导出的时钟状态原始值 .
 		var _carried: Variant = worldSim.ExportClockState()
 		carryState = _carried if _carried is Dictionary else {}
 		carryState["running"] = bool(worldSim.ClockRunning())
@@ -117,10 +117,13 @@ func HourSeconds() -> float:
 func _process(delta: float) -> void:
 	if worldSim != null:
 		return
+	# 性能看门狗 .
 	var _perf: Variant = Kernel.Perf
+	# 没有性能统计时直接推进一拍 .
 	if _perf == null:
 		Tick(delta)
 		return
+	# 计时起点 .
 	var _started := Time.get_ticks_usec()
 	Tick(delta)
 	_perf.call("NoteSpan", "时钟拍", Time.get_ticks_usec() - _started)
@@ -131,11 +134,15 @@ func Tick(delta: float) -> void:
 	if not clockRunning or pausedForBattle:
 		return
 	totalSeconds += delta
+	# 当前完整天数 .
 	var _day := DaysElapsed()
+	# 天数变化时发出日期变化信号 .
 	if _day != gameDays:
 		gameDays = _day
 		DayChanged.emit(_day)
+	# 当前游戏分钟序号 .
 	var _minute := int(totalSeconds / secondsPerHour * 60.0)
+	# 分钟变化时发出分钟变化信号 .
 	if _minute != gameMinute:
 		gameMinute = _minute
 		MinuteChanged.emit(TimeHours())
@@ -147,9 +154,11 @@ func StartRun() -> void:
 		worldSim.StartClock(SystemHours())
 		shellMinute = int(worldSim.GameMinute())
 		return
+	# 首次运行时按系统时间同步时间 .
 	if not initialized:
 		initialized = true
 		SyncRealTime()
+	# 已经在走表就不重复广播 .
 	if clockRunning:
 		return
 	clockRunning = true
@@ -158,6 +167,7 @@ func StartRun() -> void:
 
 # 玩家当前系统时间折算成小数小时 .
 func SystemHours() -> float:
+	# 当前系统时间字典 .
 	var _now := Time.get_time_dict_from_system()
 	return float(_now.get("hour", 0)) + float(_now.get("minute", 0)) / 60.0 \
 		+ float(_now.get("second", 0)) / 3600.0
@@ -234,18 +244,22 @@ func DateText() -> String:
 func NotifyFromSim(kind: String, day: int = 0) -> void:
 	if worldSim == null:
 		return
+	# 日期变化消息 .
 	if kind == "day":
 		gameDays = day if day > 0 else int(worldSim.DaysElapsed())
 		DayChanged.emit(gameDays)
 		gameMinute = int(worldSim.GameMinute())
 		shellMinute = gameMinute
 		MinuteChanged.emit(TimeHours())
+	# 分钟变化消息 .
 	elif kind == "minute":
+		# 世界模拟里的当前分钟序号 .
 		var _minute := int(worldSim.GameMinute())
 		if _minute == shellMinute:
 			return
 		shellMinute = _minute
 		MinuteChanged.emit(TimeHours())
+	# 走停变化消息 .
 	elif kind == "running":
 		RunningChanged.emit(bool(worldSim.ClockRunning()))
 
@@ -253,8 +267,11 @@ func NotifyFromSim(kind: String, day: int = 0) -> void:
 # 导出时间三件套 .
 func ExportState() -> Dictionary:
 	if worldSim != null:
+		# 导出的时钟状态原始值 .
 		var _value: Variant = worldSim.ExportClockState()
+		# 时钟状态字典 .
 		var _state: Dictionary = _value if _value is Dictionary else {}
+		# 补上日历起始时间后返回 .
 		_state["startDateUnix"] = startDateUnix
 		return _state
 	return {
@@ -269,11 +286,13 @@ func ImportState(state: Dictionary) -> void:
 	if state.is_empty():
 		return
 	startDateUnix = int(state.get("startDateUnix", startDateUnix))
+	# 接入世界模拟时把状态交给模拟对象 .
 	if worldSim != null:
 		worldSim.ImportClockState(state)
 		shellMinute = int(worldSim.GameMinute())
 		MinuteChanged.emit(TimeHours())
 		return
+	# 没有世界模拟时直接恢复本地累计秒 .
 	totalSeconds = maxf(float(state.get("totalSeconds", totalSeconds)), 0.0)
 	RefreshCycle()
 	gameDays = int(state.get("days", DaysElapsed()))

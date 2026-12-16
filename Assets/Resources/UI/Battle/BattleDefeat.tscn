@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://Assets/Resources/UI/Battle/BattleDefeat.gd" id="1_defeat"]
+[ext_resource type="Script" path="res://Assets/Scripts/UI/views/BattleDefeat.gd" id="1_defeat"]
 
 [node name="BattleDefeat" type="Control"]
 layout_mode = 3

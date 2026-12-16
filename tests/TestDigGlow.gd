@@ -37,7 +37,7 @@ func _initialize() -> void:
 	Check(not bool(_glow.visible), "未开透视层不可见")
 
 	_glow.SetGoods(_cells)
-	Check(_glow.GlowCount() == 0, "只给数据、未开透视仍不亮")
+	Check(_glow.GlowCount() == 0, "只给数据，未开透视仍不亮")
 
 	_glow.SetReveal(true)
 	Check(bool(_glow.visible), "开透视后层可见")
@@ -78,7 +78,7 @@ func _initialize() -> void:
 	Check(_keepId >= 0 and _keepAfterId == _keepId, "移除一格不重建另一格光晕")
 
 	_glow.SetReveal(false)
-	Check(_glow.GlowCount() == 1 and not bool(_glow.visible), "关透视只隐藏、不重算")
+	Check(_glow.GlowCount() == 1 and not bool(_glow.visible), "关透视只隐藏，不重算")
 
 	print("\nRESULT: %d passed, %d failed" % [passCount, fail])
 	quit(0 if fail == 0 else 1)

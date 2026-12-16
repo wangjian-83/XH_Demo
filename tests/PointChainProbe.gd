@@ -36,7 +36,7 @@ func _initialize() -> void:
 		Finish()
 		return
 	var _row: Dictionary = page.call("CurrentRow")
-	# 保存后表单会重建、画布被释放；先把这次预览用的立绘尺寸记下来。
+	# 保存后表单会重建，画布被释放；先把这次预览用的立绘尺寸记下来。
 	var _artSize: Vector2 = _canvas.ArtDisplaySize()
 	_canvas.SetMode(0)  # 点模式，不走通道/障碍
 	_canvas.SetPoint(Vector2(3.25, -2.5), "point")
@@ -119,7 +119,7 @@ func MakeArtRect(size: Vector2) -> Callable:
 		return Rect2(_center - Vector2(size.x * 0.5, size.y), size)
 
 
-## 测试用等距投影：map_h=0、格子 176×88，与游戏 WorldLogic.CellCenter 同口径。
+## 测试用等距投影：map_h=0，格子 176×88，与游戏 WorldLogic.CellCenter 同口径。
 func CellCenter(cell: Vector2) -> Vector2:
 	return Vector2((cell.x - cell.y) * 88.0, (cell.x + cell.y) * 44.0 + 44.0)
 

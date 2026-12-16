@@ -80,7 +80,7 @@ func Run() -> void:
 	print("PROBE start=%s" % str(_start))
 
 	# ---- B 速度一致：正交路线与斜路线各走一遍，按"每帧位移 ÷ 该帧真实耗时"量屏幕速度。
-	# 按格定时长时正交步 98px、横向斜步 176px 却一样时长，速度差近一倍；
+	# 按格定时长时正交步 98px，横向斜步 176px 却一样时长，速度差近一倍；
 	# 改成按像素时长后两条路线的速度应当一致，且都等于 HERO_SPEED_PX。
 	var _speeds: Array = []
 	for _delta in [Vector2i(8, 0), Vector2i(8, 8), Vector2i(0, -8)]:
@@ -106,7 +106,7 @@ func Run() -> void:
 	Check(_okB, "B屏幕匀速", _detail.strip_edges())
 
 	# ---- A 打断不回头：走两格的中途改点垂直方向。
-	# 若从"出发格"起算新路径，第一步必然往回走、离起点骤降；从脚下格起算就只往侧向走。
+	# 若从"出发格"起算新路径，第一步必然往回走，离起点骤降；从脚下格起算就只往侧向走。
 	view.get("inputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	var _far := LineTarget(_start, Vector2i(6, 0), _grid, _mapW, _mapH)

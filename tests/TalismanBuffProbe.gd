@@ -56,7 +56,7 @@ func Run() -> void:
 	Finish()
 
 
-## 走表归模块节点：不进世界、不进战斗也照走（只有不出帧才停）。
+## 走表归模块节点：不进世界，不进战斗也照走（只有不出帧才停）。
 func CheckBuffDrivenByModule(meta) -> void:
 	var _world = get_tree().get_first_node_in_group("WorldView")
 	Check(_world == null, "本探针不在世界场景里（验证场景无关）")

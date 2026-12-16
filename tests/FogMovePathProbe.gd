@@ -1,8 +1,8 @@
 extends Node
 
-## 一次性对照探针（只读）：同一张图、同一出发格、同一目标格，
+## 一次性对照探针（只读）：同一张图，同一出发格，同一目标格，
 ## 分别用「不按 A 直接点地」和「按 A 开范围后点地」两条入口走一遍，
-## 比每一批 cells_revealed 的格数顺序、到达用时、走完后的已探索格总数。
+## 比每一批 cells_revealed 的格数顺序，到达用时，走完后的已探索格总数。
 ##
 ## 用法：Godot --headless --path . res://tests/FogMovePathProbe.tscn
 

@@ -144,7 +144,7 @@ func Run() -> void:
 	Finish()
 
 
-## 做一次：补料、学图纸、压短读条、必成；返回 craft.Start 的结果（含"ok"）。
+## 做一次：补料，学图纸，压短读条，必成；返回 craft.Start 的结果（含"ok"）。
 func CraftOnce(craft, data, recipe: Dictionary) -> Dictionary:
 	for _entry in CRAFT_RULES_SCRIPT.MaterialEntries(recipe):
 		data.AddItem(str(_entry.get("id", "")), int(_entry.get("qty", 0)) + 2)
@@ -163,7 +163,7 @@ func CraftOnce(craft, data, recipe: Dictionary) -> Dictionary:
 	return {"ok": true}
 
 
-## 找一条能直接跑的配方：落点在背包、非合成盒、材料与产物都能在物品表里解析。
+## 找一条能直接跑的配方：落点在背包，非合成盒，材料与产物都能在物品表里解析。
 func PickRecipe(data, door: String) -> Dictionary:
 	for _raw in CRAFT_RULES_SCRIPT.Recipes(data, door):
 		if not (_raw is Dictionary):

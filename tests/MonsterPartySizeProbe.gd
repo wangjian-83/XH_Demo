@@ -26,7 +26,7 @@ func Run() -> void:
 		if _raw is Dictionary and str((_raw as Dictionary).get("kind", "")) == "monster":
 			_candidateCount += 1
 	Check(_candidateCount == 4 and int(_testGroup.get("battleCountMin", 0)) == 2
-		and int(_testGroup.get("battleCountMax", 0)) == 4, "地图Editor已保存4候选、2~4出战")
+		and int(_testGroup.get("battleCountMax", 0)) == 4, "地图Editor已保存4候选，2~4出战")
 	var _counts := {}
 	for _seed in range(1, 21):
 		var _rng := RandomNumberGenerator.new()

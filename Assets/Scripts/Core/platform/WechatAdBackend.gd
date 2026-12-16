@@ -24,6 +24,7 @@ func IsNative() -> bool:
 
 # 展示激励视频 .
 func ShowRewarded(unit: String) -> void:
+	# 激励视频广告对象 .
 	var _ad := EnsureAd(unit)
 	if _ad == null:
 		Shown.emit({"ok": false, "error": "adCreateFailed"})
@@ -46,9 +47,11 @@ func ShowBanner(_unit: String) -> Dictionary:
 func EnsureAd(unit: String) -> Variant:
 	if ads.has(unit):
 		return ads[unit]
+	# 微信接口对象 .
 	var _wx := WxInterface()
 	if _wx == null:
 		return null
+	# 激励视频广告对象 .
 	var _ad: Variant = _wx.createRewardedVideoAd({"adUnitId": unit})
 	if _ad == null:
 		return null
@@ -61,12 +64,17 @@ func BindEvents(unit: String, ad: Variant) -> void:
 	if bound.has(unit):
 		return
 	bound[unit] = true
+	# 关闭回调 .
 	var _closeCb := JavaScriptBridge.create_callback(func(args: Array) -> void:
+		# 回调结果对象 .
 		var _res: Variant = args[0] if args.size() > 0 else null
+		# 是否完整看完 .
 		var _ended := ReadBool(_res, ["isEnded", "is_ended"])
 		Shown.emit({"ok": true, "rewarded": _ended, "closed": true, "unit": unit})
 	)
+	# 错误回调 .
 	var _errorCb := JavaScriptBridge.create_callback(func(args: Array) -> void:
+		# 回调结果对象 .
 		var _res: Variant = args[0] if args.size() > 0 else null
 		Shown.emit({"ok": false, "error": ReadString(_res, ["errMsg", "err_msg"], "adError"), "unit": unit})
 	)
@@ -80,9 +88,11 @@ func WxInterface() -> JavaScriptObject:
 		return wx
 	if not Engine.has_singleton("JavaScriptBridge"):
 		return null
+	# JavaScriptBridge 单例 .
 	var _bridge: Object = Engine.get_singleton("JavaScriptBridge")
 	if _bridge == null:
 		return null
+	# 微信接口对象 .
 	var _js: Variant = _bridge.call("get_interface", "wx")
 	if _js is JavaScriptObject:
 		wx = _js
@@ -92,11 +102,14 @@ func WxInterface() -> JavaScriptObject:
 # 从回调数据里读布尔 .
 func ReadBool(source: Variant, keys: Array) -> bool:
 	if source is Dictionary:
+		# 逐个候选键查找 .
 		for _key in keys:
 			if (source as Dictionary).has(_key):
 				return bool((source as Dictionary)[_key])
 	if source is Object:
+		# 逐个候选键查找 .
 		for _key in keys:
+			# 字段值 .
 			var _value: Variant = (source as Object).get(_key)
 			if _value != null:
 				return bool(_value)
@@ -106,11 +119,14 @@ func ReadBool(source: Variant, keys: Array) -> bool:
 # 从回调数据里读字符串 .
 func ReadString(source: Variant, keys: Array, fallback: String) -> String:
 	if source is Dictionary:
+		# 逐个候选键查找 .
 		for _key in keys:
 			if (source as Dictionary).has(_key):
 				return str((source as Dictionary)[_key])
 	if source is Object:
+		# 逐个候选键查找 .
 		for _key in keys:
+			# 字段值 .
 			var _value: Variant = (source as Object).get(_key)
 			if _value != null:
 				return str(_value)

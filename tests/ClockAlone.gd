@@ -1,6 +1,6 @@
 extends Node
 
-## 验证：battle 模块被关掉时，clock 照样装得上、走得动，且不报错。
+## 验证：battle 模块被关掉时，clock 照样装得上，走得动，且不报错。
 ## 玩法上等于"没有战斗模块也能进世界看时间"。
 ## 关模块靠 modules.json 的 disabled；本用例自己读配置判断，不硬编码期望。
 

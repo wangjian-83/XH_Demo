@@ -2,18 +2,18 @@ extends Node
 
 ## 组 + NPC 冒烟探针（组库全量落组版）：
 ##   1) 组库里的组生成时全部落图（组库即配置，不再有 per-map 引用），每个实例成员一件不少
-##      （整组必现）、全部落在自动盒内（盒子大小 = Gen.GroupBoxSize 按成员算，成员各自随机挑格）；
+##      （整组必现），全部落在自动盒内（盒子大小 = Gen.GroupBoxSize 按成员算，成员各自随机挑格）；
 ##   2) 组元素不落路面/水/岩，也不压已占格；
 ##   3) interaction_service 认得 npc 类型，交互抛 NPC_TALK_REQUESTED，payload 带对话 id；
 ##   4) 空对象成员（variant/npc 为 null）= 只定种类，落组时同表随机挑一个，一件不少；
 ##   5) 建筑元素的附加NPC（element.npc）刷在建筑脚印旁（切比雪夫距离 ≤ 1）；
-##   6) fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除、地形抹草）、
+##   6) fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除，地形抹草），
 ##      整盒进占用/预约，后续随机流避让；
 ##   7) 成员级局部定位（三层结构的第三层定位）：元素带 x/y = 组框内局部坐标，落位 =
 ##      组锚点 + 局部坐标（刚性布局随组走），盒子自动撑到罩住它；不带 x/y 的成员照旧盒内随机；
-##      局部坐标互相冲突时宽容降级（被占的退回盒内随机），组不散、不重格。
+##      局部坐标互相冲突时宽容降级（被占的退回盒内随机），组不散，不重格。
 ##   8) 附加NPC可定位：带 npc_x/npc_y 按组框内固定位置刷（没定位仍贴建筑）；固定位压进
-##      建筑脚印时宽容降级贴建筑。NPC 行 ai/dialogue、建筑行 scene_id = 覆盖字段：
+##      建筑脚印时宽容降级贴建筑。NPC 行 ai/dialogue，建筑行 scene_id = 覆盖字段：
 ##      填了抄到物件上（运行时优先于表行），不填物件不带键（读角色/建筑数据）；
 ##      交互服务对对话覆盖与房间覆盖都认。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/NpcGroupProbe.tscn
@@ -127,7 +127,7 @@ func CheckGroupsData() -> String:
 	var _row: Dictionary = GEN.NpcOf(_npcs, "npcXingjiao")
 	Check(not _row.is_empty() and not str(_row.get("dialogue", "")).is_empty(),
 		"NPC 行带对话 id")
-	# 盒子自动尺寸单测（纯函数、虚数据，不依赖样例库）：装得越多盒越大，正方形。
+	# 盒子自动尺寸单测（纯函数，虚数据，不依赖样例库）：装得越多盒越大，正方形。
 	Check(GEN.GroupBoxSize({}).x == 2, "空组 → 盒子 2×2")
 	Check(GEN.GroupBoxSize({"elements": [{"kind": "npc", "npc": "a"}]}).x == 2,
 		"1 NPC → 盒子 2×2")
@@ -331,7 +331,7 @@ func CheckNpcInteraction() -> void:
 		Check(str(_payload.get("ai", "")) == "城镇日常Bt"
 			and str(_payload.get("quest", ""))
 				== str((INTERACTION_SERVICE.TEST_TALK_BINDINGS.get("npcXingjiao", {}) as Dictionary).get("quest", "")),
-			"AI 走 NPC 表、任务走写死的测试绑定（表里没有 quest）")
+			"AI 走 NPC 表，任务走写死的测试绑定（表里没有 quest）")
 	# 没配交互点的 NPC 也要认 E：范围更新后按一次键应直接触发同一段对话。
 	_service.UpdateHeroCell(Vector2i(5, 4), true)
 	# update_hero_cell 自己会发 range_entered，先清掉再数 E 的对话事件。
@@ -522,7 +522,7 @@ func CheckAttachNpc() -> void:
 # —— 5b) 附加NPC定位 + AI/事件/房间覆盖 ——
 
 ## 附加NPC带 npc_x/npc_y（组框内局部坐标）：按组点+局部坐标固定位置刷（不贴建筑）；
-## 固定位压进建筑脚印（数据冲突）→ 宽容降级贴建筑。NPC 行 ai/dialogue、建筑行 scene_id：
+## 固定位压进建筑脚印（数据冲突）→ 宽容降级贴建筑。NPC 行 ai/dialogue，建筑行 scene_id：
 ## 元素上填了才抄到物件上（运行时覆盖表行），不填物件不带键（读角色/建筑数据）。
 func CheckAttachLocalAndOverrides() -> void:
 	var _shapes := GEN.INTERACT_SHAPES.LoadShapes()
@@ -633,8 +633,8 @@ func CheckAttachLocalAndOverrides() -> void:
 
 # —— 6) 固定位置：指定落点 + 清场 + 避让 ——
 
-## fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除、地形抹草、
-## 占用/预约释放）、落组、整盒进占用/预约——后续随机流查重过不去。
+## fixed=true 的组按 def.x/def.y 指定落位：盒区清场（零散随机物件移除，地形抹草，
+## 占用/预约释放），落组，整盒进占用/预约——后续随机流查重过不去。
 func CheckFixedGroup() -> void:
 	var _size := 30
 	var _tiles: Array = []
@@ -643,7 +643,7 @@ func CheckFixedGroup() -> void:
 		for _x in range(_size):
 			_row.append(ADVENTURE_MODEL_DEFINE.GRASS)
 		_tiles.append(_row)
-	# 固定点上摆一片水、压一棵树、占一个 occupied/reserved：清场必须全抹掉。
+	# 固定点上摆一片水，压一棵树，占一个 occupied/reserved：清场必须全抹掉。
 	_tiles[10][12] = ADVENTURE_MODEL_DEFINE.WATER
 	var _objects: Array = [
 		{"id": "tree1", "type": "prop", "variant": "tree", "x": 13, "y": 11},
@@ -691,7 +691,7 @@ func CheckFixedGroup() -> void:
 	var _ids := {}
 	for _raw in _objects:
 		_ids[str((_raw as Dictionary).get("id", ""))] = true
-	Check(not _ids.has("tree1") and _ids.has("treeFar"), "盒内随机物件被清场移除、盒外不受影响")
+	Check(not _ids.has("tree1") and _ids.has("treeFar"), "盒内随机物件被清场移除，盒外不受影响")
 	# 清场后组会重新占用部分格子，所以查「旧物件的占用/预约引用不再悬挂」，不是格子必须为空。
 	var _staleRef := false
 	for _key in _occupied.keys():
@@ -713,7 +713,7 @@ func CheckFixedGroup() -> void:
 
 ## 元素带 x/y = 组框内局部坐标（0 基）：落位 = 组锚点 + 局部坐标（刚性布局，随组走）；
 ## 盒子自动撑到罩住它（含建筑负向画格）；不带 x/y 的成员照旧盒内随机；
-## 局部坐标冲突宽容降级（被占的退回盒内随机），组不散、不重格。
+## 局部坐标冲突宽容降级（被占的退回盒内随机），组不散，不重格。
 func CheckLocalMembers() -> void:
 	# 盒子撑大：NPC@(5,3) → 6×6；建筑（无形状表）@(2,2) → 3×3。
 	Check(GEN.GroupBoxSize({"elements": [{"kind": "npc", "npc": "a", "x": 5, "y": 3}]}).x == 6,
@@ -762,7 +762,7 @@ func CheckLocalMembers() -> void:
 				_near = true
 				break
 		Check(_near, "建筑带局部坐标时附加NPC仍贴建筑脚印")
-	# 局部坐标冲突（两个成员同格）：宽容降级——组仍落齐、不重格。
+	# 局部坐标冲突（两个成员同格）：宽容降级——组仍落齐，不重格。
 	var _clash := {
 		"id": "probeClashGroup",
 		"elements": [

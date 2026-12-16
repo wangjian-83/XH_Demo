@@ -4,7 +4,7 @@ extends Node
 ##  1) 模块只挂在玩家角色 token 上；怪的视野消息唤醒它，没有监视者就休眠；
 ##  2) 模块每 0.1 秒按格子判定：玩家与监视者贴上（同格或共享一条边）即开战，斜角/隔一格不算；
 ##  3) 集成：先站 2 格外（不触发），再走到贴身格，模块发 BATTLE_REQUESTED（trigger=monsterEngage）；
-##  4) AI 只追到贴身停步、不发起玩家战斗（MonsterBrainProbe 覆盖）。
+##  4) AI 只追到贴身停步，不发起玩家战斗（MonsterBrainProbe 覆盖）。
 ## 无头跑；120 秒看门狗。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/MonsterEncounterProbe.tscn
 
@@ -138,7 +138,7 @@ func Run() -> void:
 			break
 		if not _targetId.is_empty():
 			break
-	Check(not _targetId.is_empty(), "找到可贴身的怪、贴身格与 2 格外空格")
+	Check(not _targetId.is_empty(), "找到可贴身的怪，贴身格与 2 格外空格")
 	if _targetId.is_empty():
 		Finish()
 		return
@@ -219,7 +219,7 @@ func Run() -> void:
 	Finish()
 
 
-# 可站立格：界内、网格不封、本格与四邻没有怪（避免站着就被别的怪贴脸开战） .
+# 可站立格：界内，网格不封，本格与四邻没有怪（避免站着就被别的怪贴脸开战） .
 func StandableCell(cell: Vector2i, simRef, gridRef, mapW: int, mapH: int) -> bool:
 	if not WORLD_LOGIC.InBounds(cell, mapW, mapH):
 		return false

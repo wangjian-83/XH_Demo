@@ -106,7 +106,7 @@ func TestExplicitTeams() -> void:
 	var _reversed: Dictionary = _service.call("ResolveRequestTeams", _reverse, _meta)
 	Check((_reversed.get("party", []) as Array).size() == 1
 		and (_reversed.get("enemies", []) as Array).size() == 1,
-		"怪物先攻击时玩家仍映射蓝方、怪物仍映射红方")
+		"怪物先攻击时玩家仍映射蓝方，怪物仍映射红方")
 
 
 func TestLegacyRequest() -> void:

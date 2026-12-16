@@ -142,7 +142,7 @@ func MeasureWindTiers() -> void:
 		"w3WeatherIgnoresTier", "微风 %s 中风 %s" % [str(_lightRead), str(_moderateRead)])
 	Check(absf(float(_moderateRead["rain"]) - float(_lightRead["rain"])) < 0.02,
 		"w3bWeatherIgnoresTier", "微风 %s 中风 %s" % [str(_lightRead), str(_moderateRead)])
-	# 树：微风吃微风格、摆速照旧；中风吃中风格、摆速加快。
+	# 树：微风吃微风格，摆速照旧；中风吃中风格，摆速加快。
 	Check(absf(float(_lightRead["tree"]) - _light) < 0.02, "w4LightTree", str(_lightRead))
 	Check(absf(float(_moderateRead["tree"]) - _moderate) < 0.02, "w5ModerateTree",
 		str(_moderateRead))
@@ -265,7 +265,7 @@ func MeasureFog() -> void:
 			if _prev != null:
 				_revealLag.append(_frames - int(_prev))
 				_enterFrame[_cell] = null
-		# 到最近未探索格的"世界像素"距离（不是格数：等距格横向一格 176 像素、纵向 88）。
+		# 到最近未探索格的"世界像素"距离（不是格数：等距格横向一格 176 像素，纵向 88）。
 		var _front := 1.0e9
 		for _ring in range(1, 9):
 			for _dy in range(-_ring, _ring + 1):
@@ -300,7 +300,7 @@ func MeasureFog() -> void:
 
 
 ## 走一半改点别的方向：被打断后落脚的那几格也必须揭。
-## 实机最像"走进黑雾"的就是这种：连续点地、每段只走一两格。
+## 实机最像"走进黑雾"的就是这种：连续点地，每段只走一两格。
 func MeasureInterruptedMove() -> void:
 	var _grid: AStarGrid2D = view.get("loader").get("_grid")
 	var _mapW := int(view.get("loader").get("_mapW"))
@@ -374,7 +374,7 @@ func MeasureFogProfile() -> void:
 		"脚下这一格黑雾不透明度 %.2f（应为 0）" % _feet)
 
 
-## 与 shader 同口径：九点采样（中心 0.36、四正 0.08、四斜 0.08），再走 0.18~0.62 的 smoothstep。
+## 与 shader 同口径：九点采样（中心 0.36，四正 0.08，四斜 0.08），再走 0.18~0.62 的 smoothstep。
 func FogAlpha(image: Image, cell: Vector2) -> float:
 	var _taps := [
 		[Vector2(0.0, 0.0), 0.36],
@@ -412,7 +412,7 @@ func Red(image: Image, x: int, y: int, w: int, h: int) -> float:
 	return image.get_pixel(x, y).r
 
 
-## 逐帧量“整个身体”有没有压进黑雾：取样头上、脚下、左右手，按 shader 同一套权重算 alpha。
+## 逐帧量“整个身体”有没有压进黑雾：取样头上，脚下，左右手，按 shader 同一套权重算 alpha。
 ## 这一步回答的是"角色是不是真的走进了雾里"，不是只看脚下那一格。
 func MeasureBodyInFog() -> void:
 	var _grid: AStarGrid2D = view.get("loader").get("_grid")

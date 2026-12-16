@@ -1,10 +1,10 @@
 extends Node
 
-## 建筑管线通用性探针（B11）：不管哪张图、哪种建筑变体，都必须满足
+## 建筑管线通用性探针（B11）：不管哪张图，哪种建筑变体，都必须满足
 ##   ① 数据驱动：建筑表里的每一行都算"建筑"（新加变体自动生效，不靠代码白名单）；
 ##   ② 占地：手画红格优先；没画红格的建筑按立绘落地采样自动封格；
 ##   ③ 显示：立绘缺失时留可见占位（有障碍必须看得见）；
-##   ④ 实测：真世界里每栋建筑的占地都封、树不长在占地格上。
+##   ④ 实测：真世界里每栋建筑的占地都封，树不长在占地格上。
 
 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
 const INTERACT_SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")
@@ -174,7 +174,7 @@ func ProbeFootprintRules(stream, liveShapes: Dictionary) -> void:
 	var _okData := _dataFp.size() == 3 and _dataFp.has(Vector2i(0, 0)) \
 		and _dataFp.has(Vector2i(1, 0)) and _dataFp.has(Vector2i(0, 1))
 	Check(_okData, "unitDataBlockedWins", str(_dataFp))
-	# 缺图：占位可见、path 清空
+	# 缺图：占位可见，path 清空
 	var _placeholderSpec: Dictionary = stream.ObjectSpec(
 		{"type": "prop", "variant": "noSuchVariantProbe", "block": true, "x": 0, "y": 0})
 	var _badge: Dictionary = _placeholderSpec.get("badge", {})

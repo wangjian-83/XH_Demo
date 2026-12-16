@@ -1,13 +1,13 @@
-# 世界权威插座 , 视图只认命令、状态、推进与两个信号 .
+# 世界权威接口。界面只认命令，状态，推进和两个信号。
 class_name WorldAuthority
 extends RefCounted
 
-# 权威协议常量 .
+# 公共常量。
 const PROTOCOL := preload("res://Assets/Scripts/Core/authority/AuthorityModel.gd")
 
-# 权威向视图广播的事件 .
+# 发给界面的事件。
 signal EventsOut(events: Array)
-# 权威向视图广播的状态 .
+# 状态变化时发给界面。
 signal StateChanged(state: Dictionary)
 
 
@@ -26,6 +26,6 @@ func Tick(_dt: float) -> Array:
 	return []
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_LOCAL

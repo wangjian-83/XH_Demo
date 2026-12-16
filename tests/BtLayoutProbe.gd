@@ -95,7 +95,7 @@ func Verify(tid: String) -> void:
 				_overlaps += 1
 	Check(_overlaps == 0, "%s 有 %d 处卡片重叠" % [tid, _overlaps])
 
-	# 3) 父在上、孩子在下一行
+	# 3) 父在上，孩子在下一行
 	var _parentAbove := true
 	for _pid in _children.keys():
 		var _kids: Array = _children[_pid]

@@ -1,190 +1,190 @@
 extends Node
 
-# NPC 视图（WorldView 模块化第 8 块）,NPC 单位/立绘/遮挡/气泡/对话暂停/感知与世界标记 .
+# NPC 视图, WorldView 模块化的第 8 块, 负责 NPC 单位/立绘/遮挡/气泡/对话暂停/感知与世界标记
 
 @warning_ignore("shadowed_global_identifier")
-# 常量: 冒险模型定义 .
+# 冒险模型定义脚本预加载, 提供物件高度等静态配置
 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
 @warning_ignore("shadowed_global_identifier")
-# 常量: 世界逻辑 .
+# 世界逻辑脚本预加载, 提供可见区域与格子换算等纯函数
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
-# 常量: tilew .
+# 地图单格宽度像素
 const TILE_W := 176.0
-# 常量: tileh .
+# 地图单格高度像素
 const TILE_H := 88.0
-# 常量: tile .
+# 单格尺寸向量
 const TILE := Vector2(TILE_W, TILE_H)
-# 常量: 镜头缩放 .
+# 默认镜头缩放
 const CAMERA_ZOOM := 0.50
-# 常量: 镜头缩放min .
+# 镜头最小缩放
 const CAMERA_ZOOM_MIN := 0.30
-# 常量: 镜头缩放最大 .
+# 镜头最大缩放
 const CAMERA_ZOOM_MAX := 0.90
-# 常量: 镜头缩放步进 .
+# 每次缩放镜头的步进倍数
 const CAMERA_ZOOM_STEP := 1.10
-# 常量: 视图margin .
+# 可见区域判定的外扩边距像素
 const VIEW_MARGIN := 8
-# 常量: poolttl .
+# 对象池条目的保留时长, 单位秒
 const POOL_TTL := 300.0
-# 常量: 移动范围 .
+# 默认移动范围格数
 const MOVE_RANGE := 10
-# 常量: shallow水最大格 .
+# 浅水区域的格数上限
 const SHALLOW_WATER_MAX_CELLS := 4
-# 常量: 世界逻辑seconds .
+# 世界逻辑刷新间隔秒
 const WORLD_LOGIC_SECONDS := 1.0
-# 常量: lightning眩晕gameminutes .
+# 雷击眩晕持续的游戏内分钟数
 const LIGHTNING_STUN_GAME_MINUTES := 5
-# 常量: lightning眩晕radius .
+# 雷击眩晕的作用半径格数
 const LIGHTNING_STUN_RADIUS := 1
-# 常量: 路径窗口margin .
+# 路径窗口外扩边距格数
 const PATH_WINDOW_MARGIN := 5
-# 常量: 路径步进budgetus .
+# 单帧路径步进计算的耗时预算, 单位微秒
 const PATH_STEP_BUDGET_US := 3500
-# 常量: 路径同步budgetus .
+# 单帧路径同步计算的耗时预算, 单位微秒
 const PATH_SYNC_BUDGET_US := 4000
-# 常量: 加载sliceus .
+# 加载时单帧切片处理的耗时预算, 单位微秒
 const LOAD_SLICE_US := 8000
-# 常量: 加载地图share .
+# 加载阶段地图生成占用的时间比例
 const LOAD_MAP_SHARE := 0.78
-# 常量: 英雄光晕margin .
+# 英雄光晕的外扩边距像素
 const HERO_GLOW_MARGIN := 6.0
-# 常量: 英雄光晕width .
+# 英雄光晕描边宽度像素
 const HERO_GLOW_WIDTH := 3.0
-# 常量: 英雄透视z .
+# 英雄透视环显示的层级值
 const HERO_XRAY_Z := 4096
-# 常量: NPC光晕color .
+# NPC 黄色透视环的光晕颜色
 const NPC_GLOW_COLOR := Color(1.0, 0.82, 0.28, 1.0)
-# 常量: NPCocclusioninterval .
+# NPC 遮挡检测的间隔秒数
 const NPC_OCCLUSION_INTERVAL := 0.1
-# 常量: 地图索引 .
+# 地图索引配置的路径常量
 const MAP_INDEX := ConstDefine.MAP_INDEX_PATH
-# 常量: 生成 .
+# 地图生成器脚本预加载
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
-# 常量: NPCbrain .
+# NPC 行为大脑脚本预加载
 const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
-# 常量: NPC世界 .
+# NPC 世界门面脚本预加载
 const NPC_WORLD := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
-# 常量: 世界标记 .
+# 世界标记脚本预加载
 const WORLD_MARKERS := preload("res://Assets/Scripts/Adventure/WorldMarkers.gd")
-# 常量: NPCspeech .
+# NPC 对白层脚本预加载
 const NPC_SPEECH := preload("res://Assets/Scripts/Adventure/NpcSpeech.gd")
 @warning_ignore("shadowed_global_identifier")
-# 常量: locomotion模型 .
+# 移动模型脚本预加载
 const LOCOMOTION_MODEL := preload("res://Assets/Scripts/Locomotion/LocomotionModel.gd")
-# 常量: click控制 .
+# 点击移动控制器脚本预加载
 const CLICK_CONTROL := preload("res://Assets/Scripts/Locomotion/ClickControl.gd")
-# 常量: medium地面 .
+# 地面介质模型脚本预加载
 const MEDIUM_GROUND := preload("res://Assets/Scripts/Locomotion/MediumGround.gd")
-# 常量: 世界HUD场景 .
+# 世界 HUD 场景路径
 const WORLD_HUD_SCENE := "res://Assets/Resources/UI/World/WorldHud.tscn"
-# 常量: 世界loading场景 .
+# 世界加载界面场景路径
 const WORLD_LOADING_SCENE := "res://Assets/Resources/UI/World/WorldLoading.tscn"
-# 常量: gatherloading场景 .
+# 采集加载界面场景路径
 const GATHER_LOADING_SCENE := "res://Assets/Resources/UI/World/GatherLoading.tscn"
-# 常量: 视图战斗 .
+# 战斗界面的场景标识
 const VIEW_BATTLE := &"battle"
-# 常量: followleash .
+# 跟随模式下与目标的距离上限格数
 const FOLLOW_LEASH := 1
-# 常量: followrepathseconds .
+# 跟随模式重新寻路的间隔秒数
 const FOLLOW_REPATH_SECONDS := 0.25
-# 常量: propheights .
+# 各类物件的显示高度表
 const PROP_HEIGHTS := ADVENTURE_MODEL_DEFINE.PROP_HEIGHTS
-# 常量: 英雄size .
+# 英雄棋子的逻辑尺寸
 const HERO_SIZE := Vector2(150, 176)
-# 常量: 英雄artscale .
+# 英雄立绘的缩放比例
 const HERO_ART_SCALE := 0.8
-# 常量: 英雄骨架方向 .
+# 英雄骨架贴图所在目录
 const HERO_RIG_DIR := "art/units/rig/"
-# 常量: 英雄胯部uvy .
+# 英雄胯部在贴图上的纵向位置比例
 const HERO_HIP_UV_Y := 0.62
-# 常量: 英雄速度像素 .
+# 英雄移动速度, 单位像素每秒
 const HERO_SPEED_PX := 300.0
-# 常量: NPC行走速度scale .
+# NPC 行走速度相对英雄速度的比例
 const NPC_WALK_SPEED_SCALE := 0.35
-# 常量: 怪物aidefault .
+# 怪物默认使用的 AI 行为图编号
 const MONSTER_AI_DEFAULT := "monsterGuardBt"
-# 常量: 怪物ai同步seconds .
+# 怪物 AI 状态的同步间隔秒数
 const MONSTER_AI_SYNC_SECONDS := 0.5
-# 常量: NPCai恢复buffer .
+# NPC 对话结束后恢复 AI 前的等待缓冲秒数
 const NPC_AI_RESUME_BUFFER := 5.0
-# 玩家离 NPC 多远才算"脱离",切比雪夫格数，与 interaction_service 的 NPC 交互半径同口径（3 格） .
+# 玩家离开 NPC 多远才算脱离, 单位格, 与交互服务的 NPC 交互半径一致, 取 3 格
 const NPC_PLAYER_HOLD_RANGE := 3
-# 常量: ai设置路径 .
+# AI 配置文件路径
 const AI_SETTINGS_PATH := "res://Assets/Config/data/aiSettings.json"
-# 常量: ailod开关default .
+# AI 细节档位开关的默认值
 const AI_LOD_ENABLED_DEFAULT := true
-# 常量: ailodnearintervaldefault .
+# 近档决策间隔的默认值秒
 const AI_LOD_NEAR_INTERVAL_DEFAULT := 0.0
-# 常量: ai怪物thinkbudgetms .
+# 怪物单帧思考耗时预算的默认值, 单位毫秒
 const AI_MONSTER_THINK_BUDGET_MS := 2.0
-# 常量: ai怪物路径nodebudget .
+# 怪物单次寻路的节点数预算默认值
 const AI_MONSTER_PATH_NODE_BUDGET := 400
-# 常量: ailodfarintervaldefault .
+# 远档决策间隔的默认值秒
 const AI_LOD_FAR_INTERVAL_DEFAULT := 1.0
-# 常量: ailodhysteresisdefault .
+# 视野档位滞回格数的默认值
 const AI_LOD_HYSTERESIS_DEFAULT := 2
-# 常量: aiperceiveradiusdefault .
+# 感知半径格数的默认值
 const AI_PERCEIVE_RADIUS_DEFAULT := 8
-# 常量: aidialogueeventttldefault .
+# 对话事件存活时长的默认值秒
 const AI_DIALOGUE_EVENT_TTL_DEFAULT := 5.0
-# 常量: aimodanger速度default .
+# 愤怒情绪移动速度加成的默认值
 const AI_MOD_ANGER_SPEED_DEFAULT := 0.5
-# 常量: aimodfear速度default .
+# 恐惧情绪移动速度加成的默认值
 const AI_MOD_FEAR_SPEED_DEFAULT := -0.2
-# 常量: aimodangerradiusdefault .
+# 愤怒情绪闲逛半径加成的默认值
 const AI_MOD_ANGER_RADIUS_DEFAULT := 1.0
-# 常量: touchmousegracems .
+# 触摸与鼠标事件的防抖宽限毫秒数
 const TOUCH_MOUSE_GRACE_MS := 350
-# 常量: 自由行走步进像素 .
+# 自由行走时每步移动的像素距离
 const FREE_WALK_STEP_PX := 98.0
-# 常量: 英雄腿摆动deg .
+# 英雄走路时腿部摆动角度
 const HERO_LEG_SWING_DEG := 6.0
-# 常量: 英雄腿抬起 .
+# 英雄走路时腿部抬起像素
 const HERO_LEG_LIFT := 2.0
-# 常量: 英雄身体起伏 .
+# 英雄走路时身体上下起伏像素
 const HERO_BODY_BOB := 1.0
-# 常量: hover色调 .
+# 悬停高亮时使用的色调
 const HOVER_TINT := Color(1.24, 1.21, 1.13, 1.0)
-# 常量: 到达eventgracems .
+# 到达事件后等待的宽限毫秒数
 const ARRIVAL_EVENT_GRACE_MS := 500
-# 常量: 摇杆dragthreshold .
+# 虚拟摇杆拖动的触发阈值像素
 const STICK_DRAG_THRESHOLD := 18.0
-# 常量: default揭示步进 .
+# 默认每次揭示迷雾的步进格数
 const DEFAULT_REVEAL_STEP := 3
-# 常量: spawn位移ring .
+# 出生点被占时向外偏移的环形半径格数
 const SPAWN_SHIFT_RING := 8
 
 
 
-# 窄 host,只认组合根递进来的读/写,依赖对象与动作，不拿整个 WorldView .
+# 窄接口宿主字典, 只接收组合根传入的读取/写入/依赖对象与动作回调, 不直接持有整个 WorldView
 var host: Dictionary = {}
-# refs .
+# 引用表, 存放组合根提供的模块获取回调
 var refs: Dictionary = {}
-# HUDmod .
+# HUD 模块, 通过引用表懒取
 var hudMod:
 	get: return Ref("hud")
-# 英雄mod .
+# 英雄模块, 通过引用表懒取
 var heroMod:
 	get: return Ref("hero")
-# 物件mod .
+# 物件模块, 通过引用表懒取
 var objectsMod:
 	get: return Ref("objects")
-# 怪物mod .
+# 怪物模块, 通过引用表懒取
 var monsterMod:
 	get: return Ref("monster")
-# 回调: 英雄位置 .
+# 回调, 取英雄所在位置的像素坐标
 var fnHeroPos := Callable()
-# 回调: interactart矩形 .
+# 回调, 取物件交互用的立绘矩形
 var fnInteractArtRect := Callable()
-# 回调: fit贴图 .
+# 回调, 按目标矩形适配贴图并返回实际绘制矩形
 var fnFitTexture := Callable()
-# 回调: find路径 .
+# 回调, 世界寻路
 var fnFindPath := Callable()
-# 回调: 格in雨 .
+# 回调, 判断某格是否在雨区
 var fnCellInRain := Callable()
 
 
-# 装配 .
+# 装配视图, 从宿主字典取出引用表与各项回调
 func Setup(host: Dictionary) -> void:
 	self.host = host
 	refs = self.host.get("refs", {})
@@ -195,47 +195,51 @@ func Setup(host: Dictionary) -> void:
 	fnCellInRain = self.host.get("fnCellInRain", Callable())
 
 
-# ref .
+# 从引用表取模块, 值是有效回调时调用取结果, 否则原样返回
 func Ref(name: String) -> Variant:
+	# 取出引用表里的回调或引用值
 	var _cb: Variant = refs.get(name)
 	return _cb.call() if _cb is Callable and (_cb as Callable).is_valid() else _cb
 
 
-# call .
+# 调用宿主里的回调, 无效时返回空
 func Call(name: String) -> Variant:
+	# 从宿主字典取出对应回调
 	var _cb: Variant = host.get(name)
 	return _cb.call() if _cb is Callable and (_cb as Callable).is_valid() else null
 
 
-# callarg .
+# 带一个参数调用宿主里的回调, 无效时返回空
 func CallArg(name: String, arg: Variant) -> Variant:
+	# 从宿主字典取出对应回调
 	var _cb: Variant = host.get(name)
 	return _cb.call(arg) if _cb is Callable and (_cb as Callable).is_valid() else null
 
 
-# 物件立绘矩形（标记件要的 Callable）,host 没接时给空矩形 .
+# 取物件的立绘矩形, 宿主未接回调时给空矩形
 func InteractArtRect(obj: Dictionary) -> Rect2:
+	# 调用宿主回调取立绘矩形
 	var _rect: Variant = fnInteractArtRect.call(obj)
 	return _rect if _rect is Rect2 else Rect2()
 
 
-# aiitemscache .
+# 背包计数缓存, 每秒由世界侧刷新
 var AiItemsCache = {}
 
 
-# ailod .
+# AI 细节档位设置缓存
 var aiLod: Dictionary = {}
 
 
-# ailodhysteresis .
+# 视野档位滞回的格数
 var aiLodHysteresis := 2
 
 
-# aiquestscache .
+# 任务状态缓存, 每秒由世界侧刷新
 var AiQuestsCache = {}
 
 
-# 镜头缩放 .
+# 镜头缩放, 转发到宿主读写
 var CameraZoom:
 	get:
 		return Call("get__camera_zoom")
@@ -243,7 +247,7 @@ var CameraZoom:
 		CallArg("set__camera_zoom", value)
 
 
-# 时钟 .
+# 顶部时钟, 转发到宿主读写
 var clock:
 	get:
 		return Call("get__clock")
@@ -251,7 +255,7 @@ var clock:
 		CallArg("set__clock", value)
 
 
-# 迷雾层 .
+# 迷雾层, 转发到宿主读写
 var FogLayer:
 	get:
 		return Call("get__fog_layer")
@@ -259,7 +263,7 @@ var FogLayer:
 		CallArg("set__fog_layer", value)
 
 
-# 网格 .
+# 地图网格, 转发到宿主读写
 var grid:
 	get:
 		return Call("get__grid")
@@ -267,7 +271,7 @@ var grid:
 		CallArg("set__grid", value)
 
 
-# 英雄格 .
+# 英雄当前格子, 转发到宿主读写
 var HeroCell:
 	get:
 		return Call("get__hero_cell")
@@ -275,7 +279,7 @@ var HeroCell:
 		CallArg("set__hero_cell", value)
 
 
-# 英雄速度像素 .
+# 英雄移动速度像素值, 转发到宿主读写
 var HeroSpeedPx:
 	get:
 		return Call("get__hero_speed_px")
@@ -283,7 +287,7 @@ var HeroSpeedPx:
 		CallArg("set__hero_speed_px", value)
 
 
-# interaction .
+# 交互服务, 转发到宿主读写
 var interaction:
 	get:
 		return Call("get__interaction")
@@ -291,7 +295,7 @@ var interaction:
 		CallArg("set__interaction", value)
 
 
-# loaded .
+# 地图是否已加载完成, 转发到宿主读写
 var loaded:
 	get:
 		return Call("get__loaded")
@@ -299,7 +303,7 @@ var loaded:
 		CallArg("set__loaded", value)
 
 
-# 地图h .
+# 地图高度格数, 转发到宿主读写
 var MapH:
 	get:
 		return Call("get__map_h")
@@ -307,7 +311,7 @@ var MapH:
 		CallArg("set__map_h", value)
 
 
-# 地图w .
+# 地图宽度格数, 转发到宿主读写
 var MapW:
 	get:
 		return Call("get__map_w")
@@ -315,43 +319,43 @@ var MapW:
 		CallArg("set__map_w", value)
 
 
-# NPCbrain .
+# NPC 行为大脑实例
 var npcBrain = null
 
 
-# NPC地面 .
+# NPC 行走使用的地面介质模型
 var npcGround = null
 
 
-# NPCocclusiontimer .
+# NPC 遮挡检测计时器
 var npcOcclusionTimer = 0.0
 
 
-# NPCpause当dialogue .
+# 对话期间是否暂停 NPC 行为
 var npcPauseOnDialogue = true
 
 
-# NPC恢复buffer .
+# NPC 恢复行为前的等待缓冲秒数
 var npcResumeBuffer = NPC_AI_RESUME_BUFFER
 
 
-# NPCrng .
+# NPC 专用随机数生成器, 与执行器共用
 var npcRng = RandomNumberGenerator.new()
 
 
-# NPCspeech .
+# NPC 对白层实例
 var npcSpeech = null
 
 
-# NPCunits .
+# NPC 单位表, 按对象编号索引
 var NpcUnits = {}
 
 
-# NPC行走scale .
+# NPC 行走速度比例
 var npcWalkScale = NPC_WALK_SPEED_SCALE
 
 
-# 物件仓库 .
+# 物件仓库, 转发到宿主读写
 var ObjectStore:
 	get:
 		return Call("get__object_store")
@@ -359,11 +363,11 @@ var ObjectStore:
 		CallArg("set__object_store", value)
 
 
-# 任务idscache .
+# 任务编号表缓存
 var questIdsCache = []
 
 
-# 模拟 .
+# 模拟层, 转发到宿主读写
 var sim:
 	get:
 		return Call("get__sim")
@@ -371,11 +375,11 @@ var sim:
 		CallArg("set__sim", value)
 
 
-# 世界标记 .
+# 世界标记实例
 var worldMarkers = null
 
 
-# 地面 .
+# 地面显示节点, 转发到宿主读写
 var Ground:
 	get:
 		return Call("getGround")
@@ -383,7 +387,7 @@ var Ground:
 		CallArg("setGround", value)
 
 
-# 地图clip .
+# 地图裁剪节点, 转发到宿主读写
 var MapClip:
 	get:
 		return Call("getMapClip")
@@ -391,7 +395,7 @@ var MapClip:
 		CallArg("setMapClip", value)
 
 
-# 地图root .
+# 地图根节点, 转发到宿主读写
 var MapRoot:
 	get:
 		return Call("getMapRoot")
@@ -399,7 +403,7 @@ var MapRoot:
 		CallArg("setMapRoot", value)
 
 
-# 物件层 .
+# 物件层节点, 转发到宿主读写
 var ObjectsLayer:
 	get:
 		return Call("getObjectsLayer")
@@ -407,17 +411,18 @@ var ObjectsLayer:
 		CallArg("setObjectsLayer", value)
 
 
-# aisettings .
+# 读取 AI 设置, 合并默认值与配置文件内容
 func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 	if not aiLod.is_empty():
 		return aiLod
+	# 合并默认值与配置文件后的 AI 设置
 	var _settings := {
 		"enabled": AI_LOD_ENABLED_DEFAULT,
 		"nearDecisionInterval": AI_LOD_NEAR_INTERVAL_DEFAULT,
 		"farDecisionInterval": AI_LOD_FAR_INTERVAL_DEFAULT,
 		"viewHysteresisCells": AI_LOD_HYSTERESIS_DEFAULT,
 		"perceiveRadiusCells": AI_PERCEIVE_RADIUS_DEFAULT,
-		# 怪物分帧：每帧思考预算（毫秒）与单次寻路节点预算（0 = 不限）。
+		# 怪物分帧处理, 单帧思考耗时预算毫秒与单次寻路节点预算, 0 表示不限
 		"monsterThinkBudgetMs": AI_MONSTER_THINK_BUDGET_MS,
 		"monsterPathNodeBudget": AI_MONSTER_PATH_NODE_BUDGET,
 		"npcWalkSpeedScale": NPC_WALK_SPEED_SCALE,
@@ -426,6 +431,7 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 		"npcDialogueResumeBuffer": NPC_AI_RESUME_BUFFER,
 		"npcDialogueEventTtl": AI_DIALOGUE_EVENT_TTL_DEFAULT,
 		"npcDefaultAi": "城镇日常Bt",
+		# 情绪调制配置段, 放置各项加成默认值
 		"modulation": {
 			"angerSpeedBonus": AI_MOD_ANGER_SPEED_DEFAULT,
 			"fearSpeedBonus": AI_MOD_FEAR_SPEED_DEFAULT,
@@ -433,11 +439,14 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 		},
 	}
 	if FileAccess.file_exists(path):
+		# 解析 AI 配置文件内容
 		var _raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if _raw is Dictionary:
+			# 配置内容转成字典使用
 			var _data: Dictionary = _raw
 			if _data.has("enabled") and (_data["enabled"] is bool):
 				_settings["enabled"] = _data["enabled"]
+			# 逐项同步配置里的数值型参数
 			for _key in ["nearDecisionInterval", "farDecisionInterval",
 					"viewHysteresisCells", "perceiveRadiusCells",
 					"monsterThinkBudgetMs", "monsterPathNodeBudget",
@@ -445,13 +454,17 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 					"npcDialogueEventTtl"]:
 				if _data.has(_key) and (_data[_key] is int or _data[_key] is float):
 					_settings[_key] = _data[_key]
+			# 对话暂停开关与默认行为图名称
 			if _data.has("npcPauseOnDialogue") and _data["npcPauseOnDialogue"] is bool:
 				_settings["npcPauseOnDialogue"] = _data["npcPauseOnDialogue"]
 			if _data.has("npcDefaultAi"):
 				_settings["npcDefaultAi"] = str(_data["npcDefaultAi"])
+			# 取出情绪调制配置段
 			var _mod: Variant = _data.get("modulation", null)
 			if _mod is Dictionary:
+				# 默认的情绪调制配置字典
 				var _target: Dictionary = _settings["modulation"]
+				# 逐项覆盖情绪调制配置
 				for _key in ["angerSpeedBonus", "fearSpeedBonus", "angerWanderRadiusBonus"]:
 					if (_mod as Dictionary).has(_key) \
 							and ((_mod as Dictionary)[_key] is int or (_mod as Dictionary)[_key] is float):
@@ -461,12 +474,13 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 	return aiLod
 
 
-# AI LOD 档位判定,0=视野内（近档每拍决策），1=视野外（远档降频） .
+# 判定 AI 细节档位, 返回 0 表示视野内按近档每拍决策, 返回 1 表示视野外按远档降频
 func AIViewTier(cell: Vector2i, wasNear: bool) -> int:
 	if cell.x < 0:
 		return 1
 	if MapRoot == null or MapClip == null:
 		return 0
+	# 判断格子是否在视口矩形或滞回外扩矩形内
 	if WORLD_LOGIC.VisibleCellRect(MapRoot.position, MapClip.size, MapW, MapH, TILE,
 			CameraZoom, 0).has_point(cell):
 		return 0
@@ -476,32 +490,35 @@ func AIViewTier(cell: Vector2i, wasNear: bool) -> int:
 	return 1
 
 
-# 感知 fear 事件源（2026-11-14 定案）,世界 1Hz 拍逐 NPC 做英雄接近的边缘检测 .
+# 感知恐惧事件源, 世界每秒一拍逐 NPC 做英雄接近的边缘检测
 func TickNpcPerception() -> void:
 	if npcBrain == null or NpcUnits.is_empty():
 		return
 	if sim != null:
 		sim.TickNpcPerception(NpcUnits)
 		return
+	# 逐个更新 NPC 的感知状态
 	for _key in NpcUnits.keys():
 		npcBrain.TickPerception(NpcUnits[_key])
 
 
-# 目睹开战（2026-11-14 定案）,开战位置取英雄格（战斗必在英雄身边开打，请求里没有坐标），, 感知半径内的 NPC 同样发一次 attacked .
+# 目睹开战事件, 开战位置取英雄所在格, 战斗总在英雄身边开始, 感知半径内的 NPC 同样触发一次被攻击情绪
 func NpcWitnessBattle() -> void:
 	if npcBrain == null or NpcUnits.is_empty():
 		return
+	# 以英雄所在格作为开战位置
 	var _at: Vector2i = HeroCell
 	if _at.x < 0:
 		return
 	if sim != null:
 		sim.NpcWitnessBattle(NpcUnits, _at)
 		return
+	# 逐个通知 NPC 感知开战事件
 	for _key in NpcUnits.keys():
 		npcBrain.PerceiveBattle(NpcUnits[_key], _at)
 
 
-# 收尾,退树时收走 AI 大脑与气泡（组合根按序调用，先于音频收尾） .
+# 收尾, 退出场景树时收走 AI 大脑与气泡, 由组合根按顺序调用, 先于音频收尾
 func Teardown() -> void:
 	if sim != null:
 		sim.DisposeNpcAI()
@@ -511,66 +528,78 @@ func Teardown() -> void:
 		npcSpeech = null
 
 
-# 装配NPCbrain .
+# 装配 NPC 行为大脑, 创建世界门面并注入各项回调
 func SetupNpcBrain() -> void:
+	# 读取 NPC 相关设置项
 	var _npcSettings := AISettings()
 	npcWalkScale = float(_npcSettings.get("npcWalkSpeedScale", NPC_WALK_SPEED_SCALE))
 	npcPauseOnDialogue = bool(_npcSettings.get("npcPauseOnDialogue", true))
 	npcResumeBuffer = float(_npcSettings.get("npcDialogueResumeBuffer", NPC_AI_RESUME_BUFFER))
+	# 创建 NPC 世界门面实例
 	var _world = NPC_WORLD.new()
 	_world.HeroCell = func() -> Vector2i:
 		return HeroCell
 	_world.path = func(fromCell: Vector2i, toCell: Vector2i) -> Array:
 		return fnFindPath.call(fromCell, toCell)
+	# 注入地形阻挡/占位与地图尺寸回调
 	_world.solid = func(cell: Vector2i) -> bool:
 		return grid.is_point_solid(cell)
 	_world.occupied = func(cell: Vector2i) -> bool:
 		return ObjectStore.Has(cell)
 	_world.MapSize = func() -> Vector2i:
 		return Vector2i(MapW, MapH)
-	# 时钟两条：顶部时钟的小数小时与昼夜判定；没接（表没活）按正午/白天兜底，
-	# 和拆件前 _npc_ctx 的缺省一致（怪门面同两条，缺省哨兵不同：那边 -1 表示没接）。
+	# 时钟回调两条, 顶部时钟的小数小时与昼夜判定, 未接入时按正午和白天兜底,
+	# 与拆件前 NPC 上下文默认值一致, 怪物门面的缺省值不同, 那边用负一表示未接入
 	_world.NowHour = func() -> float:
 		if not ClockMgr.IsLive() or clock == null:
 			return 12.0
 		return float(clock.TimeHours())
+	# 注入昼夜判定与雨区判断回调
 	_world.IsDay = func() -> bool:
 		if not ClockMgr.IsLive() or clock == null:
 			return true
 		return bool(clock.IsDay())
 	_world.InRain = func(cell: Vector2i) -> bool:
 		return fnCellInRain.call(cell)
-	# 数据缓存：世界每秒刷一份快照，执行器读缓存不扫仓库（与怪门面同口径）。
+	# 数据缓存, 世界每秒刷新一份快照, 执行器读缓存而不扫仓库, 与怪物门面保持一致
 	_world.items = func() -> Dictionary:
 		return AiItemsCache
 	_world.quests = func() -> Dictionary:
 		return AiQuestsCache
 	_world.QuestIds = func() -> Array:
 		return NpcQuestIds()
-	# 交谈请求发布：执行器只组 payload，Kernel.Events 只许视图碰（2026-11-14 lodfix 门面定案）。
+	# 交谈请求发布, 执行器只组装负载, 事件总线只允许视图访问
 	_world.talk = func(payload: Dictionary) -> void:
 		Kernel.Events.Dispatch(Topics.NPC_TALK_REQUESTED, payload)
-	# 社交近邻（2026-11-15）：执行器只做“最近谁/多远”，这里出快照；
-	# angry 走情绪层当前情绪（阈值仍由 emotions.json 定），隐藏中的 NPC 不进快照。
+	# 社交近邻快照, 执行器只判断最近是谁和距离多远, 这里负责产出快照,
+	# 是否愤怒取情绪层当前情绪, 阈值由情绪配置决定, 隐藏中的 NPC 不进入快照
 	_world.NpcScan = func(cell: Vector2i, radius: float) -> Array:
+		# 社交近邻快照结果列表
 		var _out: Array = []
 		if cell.x < 0:
 			return _out
+		# 逐个检查 NPC 单位是否在扫描半径内
 		for _rawKey in NpcUnits.keys():
+			# 当前遍历到的 NPC 单位
 			var _unit: Dictionary = NpcUnits[_rawKey]
 			if bool(_unit.get("hidden", false)):
 				continue
+			# NPC 当前所在格子
 			var _unitCell: Vector2i = _unit.get("cell", Vector2i(-1, -1))
 			if _unitCell.x < 0:
 				continue
+			# NPC 到扫描中心的距离
 			var _dist := Vector2(_unitCell - cell).length()
 			if _dist > radius:
 				continue
+			# 当前情绪是否为愤怒
 			var _angry := false
 			if AIMgr.IsLive() and AIMgr.Instance.has_method("CurrentEmotion"):
 				_angry = str(AIMgr.Instance.CurrentEmotion(NpcActor(_unit))) == "angry"
+			# NPC 对应的物件数据
 			var _obj: Dictionary = _unit.get("obj", {})
 			_out.append({
+				# 快照字段, 编号/变体/格子/距离/是否愤怒/名字
 				"id": str(_rawKey),
 				"variant": str(_obj.get("variant", "")),
 				"cell": _unitCell,
@@ -579,26 +608,35 @@ func SetupNpcBrain() -> void:
 				"name": str(_obj.get("name", "")),
 			})
 		return _out
-	# 可破坏物快照：只认仓库里的 prop（建筑/树/石灯都在内）；锚点距离，不展开占地。
+	# 可破坏物快照, 只认仓库里的物件, 建筑和树与石灯都算在内, 距离按锚点格计算, 不展开占地
 	_world.PropScan = func(cell: Vector2i, radius: float) -> Array:
+		# 可破坏物快照结果列表
 		var _out: Array = []
 		if cell.x < 0 or ObjectStore == null:
 			return _out
-		# 按格索引扫一个方框，不遍历整张图的物件表（每帧每个 NPC 都要取一次 ctx）。
+		# 按格索引扫描一个方框, 不遍历整张图的物件表, 每个 NPC 每帧都会取一次上下文
 		var _span := int(ceilf(radius))
+		# 按格索引的物件查询表
 		var _byCell: Dictionary = ObjectStore.ByCell()
+		# 纵向扫描方框内的格子
 		for _dy in range(-_span, _span + 1):
+			# 横向扫描方框内的格子
 			for _dx in range(-_span, _span + 1):
+				# 当前扫描到的格子坐标
 				var _objCell := cell + Vector2i(_dx, _dy)
+				# 取格子上的物件记录
 				var _raw: Variant = _byCell.get(_objCell, null)
 				if not (_raw is Dictionary):
 					continue
+				# 物件记录转成字典使用
 				var _obj: Dictionary = _raw
 				if str(_obj.get("type", "")) != "prop":
 					continue
+				# 物件到扫描中心的距离
 				var _dist := Vector2(_objCell - cell).length()
 				if _dist > radius:
 					continue
+				# 追加一条可破坏物快照字段
 				_out.append({
 					"id": str(_obj.get("id", "")),
 					"cell": _objCell,
@@ -606,34 +644,35 @@ func SetupNpcBrain() -> void:
 					"variant": str(_obj.get("variant", "")),
 				})
 		return _out
-	# 跨 NPC 情绪事件：执行器只组 payload，事件总线只许视图碰（EMOTION_EVENT 已有消费端）。
+	# 跨 NPC 情绪事件发布, 执行器只组装负载, 事件总线只允许视图访问
 	_world.EmotionEvent = func(payload: Dictionary) -> void:
 		Kernel.Events.Dispatch(Topics.EMOTION_EVENT, payload)
-	# 金币：数据模块没装/无接口按 0（执行器经门面 gold 取，DataMgr 只许视图碰）。
+	# 读取世界玩家金币, 数据模块未装载或无接口时返回 0, 执行器通过门面读取, 数据模块只允许视图访问
 	_world.gold = func() -> int:
 		if not DataMgr.IsLive():
 			return 0
+		# 取数据模块实例
 		var _data = DataMgr.Instance
 		if _data == null or not _data.has_method("GetCurrency"):
 			return 0
 		return int(_data.GetCurrency("gold"))
-	# 转向走视图私有口径：翻贴图还要同步黄环，执行器只发方向。
+	# 设置 NPC 转向, 需要翻转贴图并同步黄色透视环, 执行器只负责发方向
 	_world.SetFacing = func(_unit: Dictionary, direction: int) -> void:
 		SetNpcFacing(_unit, direction)
-	# 遮挡判定三件套：物件层子件 / 谁画在谁前面 / alpha 采样，全是视图的绘制私有算法。
+	# 遮挡判定三件套, 物件层子件/谁画在谁前面/透明度采样, 都是视图的绘制私有算法
 	_world.ObjectChildren = func() -> Array:
 		return objectsMod.ObjectChildrenFlat()
 	_world.DrawsInFront = func(occ: Control, token: Control) -> bool:
 		return DrawsInFront(occ, token)
 	_world.AlphaAt = func(texture: Texture2D, drawn: Rect2, local: Vector2) -> float:
 		return objectsMod.AlphaAt(texture, drawn, local)
-	# AI LOD 档位判定：执行器带上一拍档位进来，滞回（进=视口矩形/离=外扩矩形）在视图侧。
+	# AI 细节档位判定, 执行器带上一拍档位进来, 进退档位的滞回判断放在视图侧
 	_world.ViewTier = func(cell: Vector2i, wasNear: bool) -> int:
 		return AIViewTier(cell, wasNear)
-	# actor uid 的世界实例前缀与 token 逻辑尺寸：拆件前用 get_instance_id()/HERO_SIZE，值不变。
+	# actor 的 uid 世界实例前缀与棋子逻辑尺寸, 取值与拆件前保持一致
 	_world.ViewId = get_instance_id()
 	_world.HeroSize = HERO_SIZE
-	# 同一条随机序列：视图与执行器共用 _npc_rng，和拆件前完全一样。
+	# 视图与执行器共用同一条随机序列, 与拆件前完全一致
 	_world.rng = npcRng
 	if sim != null:
 		sim.SetupNpcAI(_world, AISettings())
@@ -642,7 +681,7 @@ func SetupNpcBrain() -> void:
 		npcBrain = NPC_BRAIN.new()
 		npcBrain.Setup(_world)
 		npcBrain.ApplySettings(AISettings())
-	# 对话事件投递由视图灌门面；TTL 走同一份配置（投递时记入黑板，逻辑拍只推时钟）。
+	# 对话事件投递回调由视图注入门面, 存活时长走同一份配置, 投递时记入黑板, 逻辑拍只推进时钟
 	var _dialogueTtl := maxf(float(AISettings().get(
 			"npcDialogueEventTtl", AI_DIALOGUE_EVENT_TTL_DEFAULT)), 0.0)
 	_world.DialogueEventTtl = _dialogueTtl
@@ -652,21 +691,22 @@ func SetupNpcBrain() -> void:
 			return false
 		return bool(AIMgr.Instance.DeliverEvent(targetActor, eventId, sourceActor,
 				targetActor, expectsResponse, _dialogueTtl))
-	# say 显示闭包：转调对白层按 ID 取词/显示；执行器只读返回的 expectsResponse。
+	# 台词显示闭包, 转调对白层按编号取词并显示, 执行器只读取返回的是否期待回应
 	_world.SayLine = func(speakerId: String, lineId: String, targetId: String) -> Dictionary:
 		return npcSpeech.SayLine(speakerId, lineId, targetId) if npcSpeech != null else {}
 	_world.ActorOfNpc = func(npcId: String) -> Dictionary:
+		# 按编号取目标 NPC 单位
 		var _targetUnit: Dictionary = NpcUnits.get(npcId, {})
 		if _targetUnit.is_empty():
 			return {}
 		return npcBrain.NpcActor(_targetUnit)
 	_world.NpcIdOfUid = func(uid: String) -> String:
-		# actor uid 形如 npc:<view_id>:<id>，取最后一段；不是本世界的 uid 给空。
+		# actor 的 uid 格式为 npc 加视图编号加对象编号, 取出最后一段, 不属于本世界的 uid 返回空串
 		var _prefix := "npc:%d:" % get_instance_id()
 		return uid.trim_prefix(_prefix) if uid.begins_with(_prefix) else ""
 
 
-# 装配NPCunits .
+# 装配 NPC 单位, 遍历仓库里的 NPC 物件并生成棋子与控制器
 func SetupNpcUnits() -> void:
 	NpcUnits.clear()
 	npcRng.randomize()
@@ -674,49 +714,60 @@ func SetupNpcUnits() -> void:
 		return
 	npcGround = MEDIUM_GROUND.new()
 	npcGround.Bind(grid, MapW, MapH)
+	# 读取 NPC 表配置
 	var _npcs := GEN.LoadNpcs()
+	# 遍历仓库里的全部物件
 	for _raw in ObjectStore.All():
 		if not (_raw is Dictionary):
 			continue
+		# 单个物件记录
 		var _obj: Dictionary = _raw
 		if str(_obj.get("type", "")) != "npc":
 			continue
+		# 按变体编号查 NPC 表行
 		var _row := GEN.NpcOf(_npcs, str(_obj.get("variant", "")))
 		if _row.is_empty():
 			continue
+		# 物件所在格子坐标
 		var _cell: Vector2i = ObjectStore.CellOf(_obj)
 		if _cell.x < 0:
 			continue
+		# 构建 NPC 棋子节点
 		var _token := BuildNpcToken(_row)
 		_token.position = fnHeroPos.call(_cell)
 		ObjectsLayer.add_child(_token)
+		# 创建 NPC 行走用的移动模型
 		var _model := LOCOMOTION_MODEL.FromUnit({})
+		# 取地面行走档位的速度配置
 		var _walk: Dictionary = _model["byMode"]["ground"]["tiers"]["walk"]
 		_walk["speed"] = (HeroSpeedPx if HeroSpeedPx > 0.0 else HERO_SPEED_PX) \
 			* npcWalkScale
+		# 创建点击移动控制器
 		var _control = CLICK_CONTROL.new()
 		_control.Setup(_model, {"ground": npcGround}, _cell,
 			func(c: Vector2i) -> Vector2: return fnHeroPos.call(c),
 			_token.position,
 			func(p: Vector2) -> Vector2i:
+				# 算出脚底位置的格坐标
 				var _feet := p + Vector2(HERO_SIZE.x * 0.5, HERO_SIZE.y - 6.0)
 				return WORLD_LOGIC.CellAt(_feet, MapW, MapH, TILE))
+		# 组装 NPC 单位数据字典
 		var _unit := {
 			"obj": _obj, "row": _row, "token": _token, "sprite": _token.get_meta("sprite", null),
 			"control": _control, "cell": _cell, "home": _cell, "facing": 0,
-			# 立绘朝向（NPC 表 art_face，缺省向左）：朝右画的图翻面方向要取反。
+			# 立绘朝向, 取自 NPC 表的 artFace 字段, 缺省向左, 朝右画的图翻转方向要取反
 			"facesRight": str(_row.get("artFace", "left")).strip_edges().to_lower() == "right",
 			"timer": npcRng.randf_range(0.6, 3.2), "walking": false,
 			"aiPaused": false,
-			# 交互按住：玩家在身边就一直站住，离开 resume_buffer 秒后才继续原 AI。
+			# 交互按住标记, 玩家在身边时一直站住, 离开并等待恢复缓冲秒数后才继续原 AI
 			"holdByPlayer": false, "holdWait": 0.0,
-			# 情绪调制走速的基准与模型引用：执行器每拍把 walk.speed 写回 基准×乘数。
+			# 情绪调制行走速度的基准值与模型引用, 执行器每拍按基准乘数写回行走速度
 			"model": _model, "walkSpeedBase": float(_walk["speed"]),
-			# LOD 档位（unit 带上一拍档位进来算滞回）与决策节拍累计。
+			# 细节档位标记, 进入时带上上一拍档位计算滞回, 附带决策节拍累计
 			"aiViewNear": false, "aiAskAcc": 0.0,
-			# 感知 fear 事件源的边缘状态：进入感知半径发一次，离开半径+2 格才复位。
+			# 感知恐惧事件源的边缘状态, 进入感知半径触发一次, 离开到半径外加两格才复位
 			"percepArmed": true,
-			# 日常 AI：图 id 与运行态（状态/时间/动作/停留/重算/目标点/随机值）
+			# 日常 AI 的行为图编号与运行状态, 包含状态/时间/动作/停留/重算/目标点/随机值
 			"ai": NpcAIIdOf(_obj, _row),
 			"aiState": "", "aiKind": "", "aiStateTime": 0.0,
 			"aiIdle": 0.0, "aiRepath": 0.0,
@@ -728,34 +779,42 @@ func SetupNpcUnits() -> void:
 		BuildNpcXray(_unit)
 
 
-# NPC 黄色透视环,和玩家白环共用同一份轮廓补齐算法，只换颜色与宿主 .
+# NPC 黄色透视环, 与玩家白环共用同一份轮廓补齐算法, 只更换颜色与宿主
 func BuildNpcXray(unit: Dictionary) -> void:
+	# 取出 NPC 立绘节点
 	var _sprite := unit.get("sprite") as TextureRect
+	# 取出 NPC 棋子节点
 	var _token := unit.get("token") as Control
 	if _sprite == null or _token == null or MapRoot == null:
 		return
-	# 敌对的“NPC 类型”也不给黄环：将来网络游戏的敌对玩家若走 npc 表，这里直接挡掉。
+	# 敌对的 NPC 类型也不给黄环, 将来网络游戏的敌对玩家若走 NPC 表, 这里直接挡掉
 	var _obj: Dictionary = unit.get("obj", {})
 	if bool(_obj.get("hostile", false)):
 		return
+	# 取出物件阵营标记
 	var _faction := str(_obj.get("faction", ""))
 	if _faction == "enemy" or _faction == "hostile":
 		return
+	# 立绘使用的贴图
 	var _texture := _sprite.texture
 	if _texture == null:
 		return
+	# 创建承载透视环的透明层
 	var _layer := Control.new()
 	_layer.name = "NpcXray"
 	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.size = _sprite.size
 	_layer.z_index = HERO_XRAY_Z
 	MapRoot.add_child(_layer)
+	# 生成轮廓补齐用的环贴图
 	var _ring: TextureRect = heroMod.MakeOutlineRect(_sprite.size, _texture)
+	# 生成透视环着色器材质
 	var _material: ShaderMaterial = heroMod.MakeOutlineMaterial(_ring.size)
 	_material.set_shader_parameter("glow_color", NPC_GLOW_COLOR)
 	_ring.material = _material
 	_ring.visible = false
 	_layer.add_child(_ring)
+	# 把透视环节点与材质记到 NPC 单位上
 	unit["xrayLayer"] = _layer
 	unit["xrayRing"] = _ring
 	unit["xrayMat"] = _material
@@ -764,16 +823,25 @@ func BuildNpcXray(unit: Dictionary) -> void:
 	SyncNpcXray(unit)
 
 
-# 和英雄一样按立绘实际绘制矩形取网格点，跳过透明像素 .
+# 与英雄一样按立绘实际绘制矩形取网格采样点, 跳过透明像素
 func BuildNpcPoints(sprite: TextureRect, texture: Texture2D) -> PackedVector2Array:
+	# 遮挡采样点集合
 	var _points := PackedVector2Array()
+	# 立绘实际绘制的矩形区域
 	var _drawn: Rect2 = fnFitTexture.call(sprite.size, texture, Vector2.ZERO)
+	# 立绘轴心偏移
 	var _pivot := sprite.pivot_offset
+	# 立绘缩放比例
 	var _artScale := sprite.scale
+	# 横向采样列数
 	var _cols := 3
+	# 纵向采样行数
 	var _rows := 4
+	# 逐行遍历采样网格
 	for _gy in range(_rows):
+		# 逐列遍历采样网格
 		for _gx in range(_cols):
+			# 当前采样点在立绘局部坐标系里的位置
 			var _local: Vector2 = _drawn.position + Vector2(
 				(float(_gx) + 0.5) / float(_cols), (float(_gy) + 0.5) / float(_rows)) * _drawn.size
 			if objectsMod.AlphaAt(texture, _drawn, _local) <= 0.35:
@@ -784,10 +852,13 @@ func BuildNpcPoints(sprite: TextureRect, texture: Texture2D) -> PackedVector2Arr
 	return _points
 
 
-# 环的位置/缩放/轴心/翻面每帧照 NPC 立绘抄一遍 .
+# 每帧把透视环的位置/缩放/轴心/翻面同步成 NPC 立绘的样子
 func SyncNpcXray(unit: Dictionary) -> void:
+	# 取出透视环透明层
 	var _layer := unit.get("xrayLayer") as Control
+	# 取出 NPC 棋子节点
 	var _token := unit.get("token") as Control
+	# 取出 NPC 立绘节点
 	var _sprite := unit.get("sprite") as TextureRect
 	if _layer == null or _token == null or _sprite == null:
 		return
@@ -796,50 +867,60 @@ func SyncNpcXray(unit: Dictionary) -> void:
 	_layer.position = _token.position + _sprite.position
 	_layer.scale = _sprite.scale
 	_layer.pivot_offset = _sprite.pivot_offset
+	# 取出透视环贴图节点
 	var _ring := unit.get("xrayRing") as TextureRect
 	if _ring != null:
 		_ring.flip_h = _sprite.flip_h
 
 
-# 只对 NPC 自己身上的采样点做遮挡判定 .
+# 只对 NPC 自己身上的采样点做遮挡判定
 func UpdateNpcOcclusion(unit: Dictionary) -> void:
 	SetNpcGlow(unit, NpcOccluded(unit))
 
 
-# 逻辑在 npc_brain.gd（拆件定案）,这里薄转发保住旧调用面（探针/黄环同步按名调） .
+# 逻辑在 NPC 行为大脑脚本里。这里做一层薄转发保留旧调用，测试和黄环同步按原名调。
 func NpcOccluded(unit: Dictionary) -> bool:
 	return npcBrain.NpcOccluded(unit)
 
 
-# 按当前像素下沿判断谁画在谁前面，和 _objects_mod.ResortSprites 的同一套口径 .
+# 按当前像素下沿判断谁画在谁前面, 与物件模块的层序规则一致
 func DrawsInFront(occ: Control, token: Control) -> bool:
+	# 遮挡物下沿纵坐标
 	var _occY := occ.position.y + occ.size.y
+	# NPC 棋子下沿纵坐标
 	var _npcY := token.position.y + token.size.y
 	if _occY < _npcY - 0.5:
 		return false
 	if _occY > _npcY + 0.5:
 		return true
+	# 遮挡物横向中心坐标
 	var _occX := occ.position.x + occ.size.x * 0.5
+	# NPC 棋子横向中心坐标
 	var _npcX := token.position.x + token.size.x * 0.5
 	return _occX <= _npcX
 
 
-# 设置NPC光晕 .
+# 开关 NPC 黄色光晕, 用补间动画渐变光晕强度并控制透视环显隐
 func SetNpcGlow(unit: Dictionary, on: bool) -> void:
+	# 取 NPC 透视环材质
 	var _material := unit.get("xrayMat") as ShaderMaterial
+	# 取 NPC 透视环贴图节点
 	var _ring := unit.get("xrayRing") as TextureRect
 	if _material == null or _ring == null:
 		return
 	if on == bool(unit.get("xrayOn", false)):
 		return
 	unit["xrayOn"] = on
+	# 取上一次的光晕补间动画
 	var _tween: Tween = unit.get("xrayTween")
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
+	# 当前光晕强度
 	var _current := float(_material.get_shader_parameter("strength"))
 	if on and is_instance_valid(_ring):
 		_ring.show()
 	_tween = create_tween()
+	# 补间渐变光晕强度, 关闭时结束后隐藏透视环
 	_tween.tween_method(
 		func(value: float) -> void: _material.set_shader_parameter("strength", value),
 		_current, 1.0 if on else 0.0, 0.18
@@ -849,11 +930,13 @@ func SetNpcGlow(unit: Dictionary, on: bool) -> void:
 	unit["xrayTween"] = _tween
 
 
-# 构建NPC棋子 .
+# 构建 NPC 棋子, 生成阴影与立绘层并挂到棋子节点上
 func BuildNpcToken(row: Dictionary) -> Control:
+	# 创建 NPC 棋子根节点
 	var _token := Control.new()
 	_token.size = HERO_SIZE
 	_token.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# 创建脚下阴影贴图节点
 	var _shadow := TextureRect.new()
 	_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_shadow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -863,12 +946,15 @@ func BuildNpcToken(row: Dictionary) -> Control:
 	_shadow.position = Vector2((HERO_SIZE.x - 80.0) * 0.5, 136.0)
 	_shadow.modulate = Color(1.0, 1.0, 1.0, 0.9)
 	_token.add_child(_shadow)
+	# NPC 立绘贴图
 	var _texture: Texture2D = null
+	# NPC 表里配置的立绘路径
 	var _path := str(row.get("portrait", ""))
 	if not _path.is_empty():
 		_texture = Kernel.Assets.LoadTexture(_path)
 	if _texture == null:
 		_texture = Kernel.Assets.LoadIcon("knight-banner")
+	# 生成立绘层节点
 	var _sprite: TextureRect = heroMod.MakeHeroLayer(_texture, Vector2(4, 2),
 		Vector2(HERO_SIZE.x - 8, HERO_SIZE.y - 22))
 	_sprite.pivot_offset = Vector2(_sprite.size.x * 0.5, _sprite.size.y)
@@ -878,17 +964,22 @@ func BuildNpcToken(row: Dictionary) -> Control:
 	return _token
 
 
-# 每帧,控制器先走，token 跟像素位置 .
+# 每帧推进, 先更新控制器再让棋子跟随像素位置, 并处理遮挡/交互按住/移动与 AI
 func TickNpcUnits(delta: float) -> void:
 	if not loaded or NpcUnits.is_empty():
 		return
 	npcOcclusionTimer -= delta
+	# 本帧是否需要更新遮挡判定
 	var _checkOcclusion: bool = npcOcclusionTimer <= 0.0
 	if _checkOcclusion:
 		npcOcclusionTimer = NPC_OCCLUSION_INTERVAL
+	# 逐个更新 NPC 的移动与行为
 	for _key in NpcUnits.keys():
+		# 当前遍历到的 NPC 单位
 		var _unit: Dictionary = NpcUnits[_key]
+		# 当前 NPC 的移动控制器
 		var _control = _unit["control"]
+		# 当前 NPC 的棋子节点
 		var _token := _unit["token"] as Control
 		if _control == null or _token == null or not is_instance_valid(_token):
 			continue
@@ -897,19 +988,24 @@ func TickNpcUnits(delta: float) -> void:
 		SyncNpcXray(_unit)
 		if _checkOcclusion:
 			UpdateNpcOcclusion(_unit)
-		# 交互开着：默认硬暂停（aiSettings.npcPauseOnDialogue）；关掉后由行为图的
-		# dialogueActive 分支决定对话中做什么，对话状态只作 ctx 输入。
-		# 交互按住：玩家在 NPC_PLAYER_HOLD_RANGE 格内就一直站住；
-		# 离开后数满 resume_buffer 秒才恢复原 AI（ai_state 未清，继续之前的日常图）。
+		# 交互状态处理, 默认硬暂停 NPC 行为, 关闭暂停后由行为图的对话分支决定对话中做什么,
+		# 对话状态只作为行为图上下文输入
+		# 交互按住, 玩家在交互保持范围内就一直站住,
+		# 离开后数满恢复缓冲秒数才恢复原 AI, AI 状态不清空, 继续之前的日常行为图
 		if bool(_unit.get("holdByPlayer", false)):
+			# 英雄当前所在格子
 			var _heroCell: Vector2i = self.HeroCell
+			# NPC 当前所在格子
 			var _unitCell: Vector2i = _unit.get("cell", Vector2i(-1, -1))
+			# 判断英雄与 NPC 的格子距离是否在保持范围内
 			var _near: bool = _heroCell.x >= 0 and _unitCell.x >= 0 \
 				and maxi(absi(_heroCell.x - _unitCell.x), absi(_heroCell.y - _unitCell.y)) \
 					<= NPC_PLAYER_HOLD_RANGE
+			# 玩家仍在保持范围内, 重新填满等待时间
 			if _near:
 				_unit["holdWait"] = npcResumeBuffer
 			else:
+				# 玩家已离开, 倒计时结束后解除按住并恢复行为
 				_unit["holdWait"] = float(_unit.get("holdWait", npcResumeBuffer)) - delta
 				if float(_unit["holdWait"]) <= 0.0:
 					_unit["holdByPlayer"] = false
@@ -917,27 +1013,33 @@ func TickNpcUnits(delta: float) -> void:
 					_unit["aiPaused"] = false
 					_unit["walking"] = false
 					_unit["timer"] = 0.0
+		# 对话暂停开启时, 被暂停的 NPC 原地站住不移动
 		if bool(_unit.get("aiPaused", false)) and npcPauseOnDialogue:
 			_unit["walking"] = false
 			continue
+		# 当前 NPC 是否正在移动
 		var _moving: bool = _control.IsMoving()
 		if _moving:
+			# 取出当前移动路段的起点与终点格
 			var _seg: Dictionary = _control.SegmentCells()
 			if not _seg.is_empty():
 				SetNpcFacing(_unit, WORLD_LOGIC.FacingDir(_seg["from"], _seg["to"]))
 		elif bool(_unit.get("walking", false)):
 			_unit["walking"] = false
 			_unit["timer"] = npcRng.randf_range(1.2, 3.8)
-			# 闲逛走到点后歇一下（时长由动作的 pause 参数定）。
+			# 闲逛走到目标点后歇一下, 时长由动作的 pause 参数决定
 			if str(_unit.get("aiKind", "")) == "wander":
 				_unit["aiIdle"] = NpcPauseOf(_unit)
 		_unit["walking"] = _moving
+		# 控制器当前所在格子
 		var _cell: Vector2i = _control.CurrentCell()
 		if _cell != _unit["cell"]:
+			# 移动前的旧格子
 			var _oldCell: Vector2i = _unit["cell"]
-			# 只推进逻辑格；推不动（压到建筑/别的 NPC）就中止这条路回原格，
-			# 绝不能把 old_cell 上的建筑当成 NPC 搬走。NPC 挪格不封格（seal=false）。
+			# 只推进逻辑格, 推不动时比如压到建筑或别的 NPC 就中止这条路并回到原格,
+			# 绝不能把原格上的建筑当成 NPC 搬走, NPC 挪格不封格
 			if not sim.MoveObject(_unit["obj"], _oldCell, _cell, false):
+				# 旧格子对应的像素位置
 				var _backPos: Vector2 = fnHeroPos.call(_oldCell)
 				_control.Abort()
 				_control.Adopt(_backPos, _oldCell)
@@ -946,58 +1048,73 @@ func TickNpcUnits(delta: float) -> void:
 				_unit["walking"] = false
 				continue
 			_unit["cell"] = _cell
-			# 不为 NPC 每步整层重排 z：物件件的层序缓存和视图全排序交替写会把
-			# 建筑/树的层序反复顶回旧值，看起来像建筑在飘/闪。NPC token 的下沿 z
-			# 留到下一次正常 _objects_mod.ResortSprites（英雄换格等）一起校准。
+			# 不为 NPC 每步做整层重排 z, 物件层序缓存与视图全排序交替写会把
+			# 建筑和树的层序反复顶回旧值, 看起来像建筑在飘或闪, NPC 棋子的下沿 z
+			# 留到下一次正常的物件重排时一起校准
 		if _moving:
 			continue
 		TickNpcAI(_unit, delta)
-	# NPC 之间的层序：每帧按脚下位置做局部交换（不是整层重排），避免两个人交错时
-	# 互相当对方是空气；与 NPC 每步不整层重排的定案兼容。
+	# NPC 之间的层序, 每帧按脚下位置做局部交换, 不是整层重排, 避免两个人交错时
+	# 互相当对方是空气, 与 NPC 每步不整层重排的做法兼容
 	SortNpcZ()
 
 
-# NPC token 之间按位置校正 z,下沿 Y 大的在前 .
+# 按位置校正 NPC 棋子之间的 z 值, 下沿纵坐标大的在前
 func SortNpcZ() -> void:
+	# 待排序的 NPC 棋子列表
 	var _tokens: Array = []
+	# 收集所有可见的 NPC 棋子
 	for _rawKey in NpcUnits.keys():
+		# 当前遍历到的 NPC 单位
 		var _unit: Dictionary = NpcUnits[_rawKey]
 		if bool(_unit.get("hidden", false)):
 			continue
+		# 当前 NPC 的棋子节点
 		var _token := _unit.get("token") as Control
 		if _token != null and is_instance_valid(_token) and _token.visible:
 			_tokens.append(_token)
 	if _tokens.size() < 2:
 		return
+	# 外层遍历棋子列表
 	for _i in range(_tokens.size()):
+		# 内层遍历后续棋子做两两比较
 		for _j in range(_i + 1, _tokens.size()):
+			# 参与比较的第一个棋子
 			var _a := _tokens[_i] as Control
+			# 参与比较的第二个棋子
 			var _b := _tokens[_j] as Control
+			# 第一个棋子的下沿纵坐标
 			var _aY := _a.position.y + _a.size.y
+			# 第二个棋子的下沿纵坐标
 			var _bY := _b.position.y + _b.size.y
+			# 第一个棋子是否应该显示在前面
 			var _aFront := false
 			if _aY > _bY + 0.5:
 				_aFront = true
 			elif absf(_aY - _bY) <= 0.5:
+				# 第一个棋子的横向中心坐标
 				var _aX := _a.position.x + _a.size.x * 0.5
+				# 第二个棋子的横向中心坐标
 				var _bX := _b.position.x + _b.size.x * 0.5
 				_aFront = _aX <= _bX
 			if _aFront and _a.z_index < _b.z_index:
+				# 暂存第一个棋子的层级值
 				var _tmp := _a.z_index
 				_a.z_index = _b.z_index
 				_b.z_index = _tmp
 			elif not _aFront and _a.z_index > _b.z_index:
+				# 暂存第一个棋子的层级值用于交换
 				var _tmp2 := _a.z_index
 				_a.z_index = _b.z_index
 				_b.z_index = _tmp2
 
 
-# NPC 的 AI 图 id,物件 ai > NPC 表行 ai > 默认日常图（逻辑在 npc_brain.gd，薄转发） .
+# 取 NPC 的 AI 行为图编号, 优先物件配置, 其次 NPC 表行, 最后默认日常图, 逻辑在行为大脑脚本里
 func NpcAIIdOf(obj: Dictionary, row: Dictionary) -> String:
 	return npcBrain.NpcAIIdOf(obj, row)
 
 
-# 每拍向 AI 服务要一次意图，把动作翻成挑目标格 -> 现有 ClickControl 寻路 .
+# 每拍向 AI 服务要一次意图, 把动作翻成挑目标格并交给点击移动控制器寻路
 func TickNpcAI(unit: Dictionary, delta: float) -> void:
 	if sim != null:
 		sim.TickNpcAI(unit, delta)
@@ -1005,7 +1122,7 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 	npcBrain.TickNpcAI(unit, delta)
 
 
-# 没有 AI 结果时的旧行为,计时到就在出生格 3 格内挑一格（保证 NPC 照样活着） .
+# 没有 AI 结果时的兜底旧行为, 计时到就在出生格附近三格内挑一格走
 func NpcAIFallback(unit: Dictionary, delta: float) -> void:
 	if sim != null:
 		sim.NpcAIFallback(unit, delta)
@@ -1013,43 +1130,48 @@ func NpcAIFallback(unit: Dictionary, delta: float) -> void:
 	npcBrain.NpcAIFallback(unit, delta)
 
 
-# 让控制器走一条到目标格的路 .
+# 让 NPC 控制器走一条到目标格的路
 func NpcWalkTo(unit: Dictionary, target: Vector2i) -> bool:
 	return npcBrain.NpcWalkTo(unit, target)
 
 
-# 日常 AI 的 actor,uid 带世界实例前缀，行为树进度按 uid 记账 .
+# 取日常 AI 的 actor, uid 带世界实例前缀, 行为树进度按 uid 记录
 func NpcActor(unit: Dictionary) -> Dictionary:
 	return npcBrain.NpcActor(unit)
 
 
-# 日常 AI 的 ctx,距离按格（欧氏），时钟走顶部时钟，dialogue 记正在对话 .
+# 取日常 AI 的上下文, 距离按格计算, 时钟取顶部时钟, 对话状态记录是否正在对话
 func NpcCtx(unit: Dictionary) -> Dictionary:
 	return npcBrain.NpcCtx(unit)
 
 
-# NPCaction点 .
+# 取动作配置里的目标点坐标
 func NpcActionPoint(action: Dictionary) -> Vector2i:
 	return npcBrain.NpcActionPoint(action)
 
 
-# NPC ctx.gold,世界玩家的金币（数据模块没装/无接口按 0） .
+# 取上下文里的金币数, 即世界玩家的金币, 数据模块未装载或无接口时返回 0
 func NpcGold() -> int:
 	return npcBrain.NpcGold()
 
 
-# 背包计数快照,def_id -> qty（DataMgr 没装给空字典） .
+# 生成背包计数快照, 键为物品定义编号, 值为数量, 数据模块未装载时返回空字典
 func BuildItemCounts() -> Dictionary:
+	# 背包计数结果字典
 	var _out: Dictionary = {}
 	if not DataMgr.IsLive():
 		return _out
+	# 取数据模块实例
 	var _data = DataMgr.Instance
 	if _data == null or not _data.has_method("AllStacks"):
 		return _out
+	# 遍历全部背包堆叠记录
 	for _raw in _data.AllStacks():
 		if not (_raw is Dictionary):
 			continue
+		# 单条背包堆叠记录
 		var _stack: Dictionary = _raw
+		# 堆叠的物品定义编号
 		var _defId := str(_stack.get("defId", "")).strip_edges()
 		if _defId.is_empty():
 			continue
@@ -1057,11 +1179,15 @@ func BuildItemCounts() -> Dictionary:
 	return _out
 
 
-# 任务状态快照,quest_id -> 0 未接 / 1 可接 / 2 已完成（QuestMgr 只许视图碰，同上搬回） .
+# 生成任务状态快照, 键为任务编号, 值为 0 未接 1 可接 2 已完成, 任务管理只允许视图访问
 func BuildQuestStates() -> Dictionary:
+	# 任务状态结果字典
 	var _out: Dictionary = {}
+	# 逐个读取任务编号
 	for _rawId in NpcQuestIds():
+		# 当前任务编号
 		var _questId := str(_rawId)
+		# 当前任务状态, 默认未接
 		var _state := 0
 		if QuestMgr.QuestComplete(_questId):
 			_state = 2
@@ -1071,108 +1197,113 @@ func BuildQuestStates() -> Dictionary:
 	return _out
 
 
-# 任务 ID 表懒加载（原 _build_quest_states 的缓存口径原样保留）,缓存空才读盘，, 读一次随世界常驻 .
+# 懒加载任务编号表, 缓存为空时才读盘, 读一次后随世界常驻
 func NpcQuestIds() -> Array:
 	if questIdsCache.is_empty():
 		questIdsCache = LoadQuestIds()
 	return questIdsCache
 
 
-# 任务 ID 表只读一次（内容表随包走 .
+# 读取任务编号表, 数据随包发布, 读取失败时返回空数组
 func LoadQuestIds() -> Array:
+	# 任务编号结果数组
 	var _out: Array = []
+	# 任务配置文件路径
 	var _path := "res://Assets/Config/data/quests.json"
 	if not FileAccess.file_exists(_path):
 		return _out
+	# 解析任务配置文件内容
 	var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_path))
 	if not (_parsed is Array):
 		return _out
+	# 逐条读取任务配置
 	for _row in _parsed:
 		if _row is Dictionary:
+			# 任务配置里的任务编号
 			var _questId := str((_row as Dictionary).get("id", "")).strip_edges()
 			if not _questId.is_empty():
 				_out.append(_questId)
 	return _out
 
 
-# NPCnum .
+# 把配置值转成数字, 无效时用备用值
 func NpcNum(raw: Variant, fallback: float) -> float:
 	return npcBrain.NpcNum(raw, fallback)
 
 
-# 闲逛的停留时长,动作 pause 参数（[min,max] 或数字），缺省 1.2–3.2 秒 .
+# 取闲逛的停留时长, 读取动作的 pause 参数, 支持区间或数字, 缺省在 1.2 到 3.2 秒之间随机
 func NpcPauseOf(unit: Dictionary) -> float:
 	return npcBrain.NpcPauseOf(unit)
 
 
-# 多点巡逻,按点列循环走，每到一个点歇 wait 秒 .
+# 多点巡逻, 按点列循环行走, 每到一个点歇 wait 秒
 func TickNpcPatrol(unit: Dictionary) -> void:
 	npcBrain.TickNpcPatrol(unit)
 
 
-# 驻点,走到点位站住 .
+# 驻点行为, 走到点位后站住
 func TickNpcGuard(unit: Dictionary) -> void:
 	npcBrain.TickNpcGuard(unit)
 
 
-# 转向,指定点/主角 .
+# 转向行为, 面向指定点或主角
 func TickNpcFace(unit: Dictionary) -> void:
 	npcBrain.TickNpcFace(unit)
 
 
-# 定时生活动作（坐/睡/工作/吃/用物件）,可选点位先走，站住计时，计时到重来一轮 .
+# 定时生活动作, 坐/睡/工作/吃/用物件, 有可选点位就先走过去, 站住计时, 时间到重来一轮
 func TickNpcTimed(unit: Dictionary, fallback: Vector2) -> void:
 	npcBrain.TickNpcTimed(unit, fallback)
 
 
-# 进入生活动作,头顶动作字 Label + 睡觉暗化 .
+# 进入生活动作, 显示头顶动作文字与睡觉暗化
 func NpcLifeVisualEnter(unit: Dictionary, kind: String) -> void:
 	npcBrain.NpcLifeVisualEnter(unit, kind)
 
 
-# 离开生活动作,清动作字,恢复明暗 .
+# 离开生活动作, 清除头顶动作文字并恢复明暗
 func NpcLifeVisualExit(unit: Dictionary) -> void:
 	npcBrain.NpcLifeVisualExit(unit)
 
 
-# 交谈,主角在 dist 内发一次 NPC_TALK_REQUESTED .
+# 交谈行为, 主角在交互距离内时发一次 NPC 对话请求
 func TickNpcTalk(unit: Dictionary) -> void:
 	npcBrain.TickNpcTalk(unit)
 
 
-# NPCface到 .
+# 让 NPC 面向指定格子
 func NpcFaceTo(unit: Dictionary, target: Vector2i) -> void:
 	npcBrain.NpcFaceTo(unit, target)
 
 
-# props 里的格子坐标 .
+# 取动作配置里的格子坐标
 func NpcPoint(action: Dictionary) -> Vector2i:
 	return npcBrain.NpcPoint(action)
 
 
-# props 里的点列,[[x,y],...] 或 [{x,y},...] .
+# 取动作配置里的点列, 支持坐标数组或坐标字典数组
 func NpcPoints(action: Dictionary) -> Array:
 	return npcBrain.NpcPoints(action)
 
 
-# 动作的时长,duration 数字或 [min,max]，缺省在 fallback 区间里摇 .
+# 取动作时长, 支持数字或区间, 缺失时在备用区间里随机
 func NpcDuration(action: Dictionary, fallback: Vector2) -> float:
 	return npcBrain.NpcDuration(action, fallback)
 
 
-# 区间/数字抽值,数字原样，[min,max] 摇一枪，缺失用 fallback 区间 .
+# 从区间或数字里抽值, 数字原样返回, 区间则随机取一个, 缺失时用备用区间
 func NpcRange(raw: Variant, fallback: Vector2) -> float:
 	return npcBrain.NpcRange(raw, fallback)
 
 
-# NPCpick目标 .
+# 为 NPC 挑选随机目标格
 func NpcPickTarget(unit: Dictionary, radius := 3) -> Vector2i:
 	return npcBrain.NpcPickTarget(unit, radius)
 
 
-# ------------------------------------------------------------------ 怪物世界 AI（按 JSON 执行）
+# 怪物世界 AI 分区, 按 JSON 配置执行
 
-# 执行器共用的世界门面,怪执行器不认视图，只走这里的 Callable .
+# 执行器共用的世界门面, 怪物执行器不认视图, 只通过这里的回调访问世界
 func HoldNpcForPlayer(unit: Dictionary) -> void:
 	if unit.is_empty() or not npcPauseOnDialogue:
 		return
@@ -1181,28 +1312,32 @@ func HoldNpcForPlayer(unit: Dictionary) -> void:
 	unit["holdWait"] = npcResumeBuffer
 	unit["walking"] = false
 	unit["timer"] = 0.0
+	# 取 NPC 的移动控制器
 	var _control = unit.get("control")
 	if _control != null and _control.IsMoving():
 		_control.Abort()
 
 
-# 任何 NPC 交互请求（对话 / 直接触发商店·传授 / NPC 主动搭话）都先按住,, 面板开着时不许走，玩家离开后 5 秒再继续原 AI .
+# 任何 NPC 交互请求都先按住 NPC, 对话/直接触发商店或传授/主动搭话都算, 面板开着时不许移动, 玩家离开后五秒再继续原 AI
 func OnNpcTalkRequested(payload: Variant = null) -> void:
 	HoldNpcForPlayer(NpcUnitFromPayload(payload))
 
 
-# 当dialoguestarted .
+# 对话开始时的处理, 按住 NPC 并记录情绪层事件
 func OnDialogueStarted(payload: Variant = null) -> void:
+	# 从消息负载解析 NPC 单位
 	var _unit := NpcUnitFromPayload(payload)
 	if _unit.is_empty():
 		return
 	HoldNpcForPlayer(_unit)
-	# 情绪层事件源（2026-11-14 定案）：
-	# 久别重逢——上次对话隔了 reunion_days 个游戏天再开口，先记一次“重逢”再记“交谈”；
-	# 首次见面（没记过天）不算重逢。天数记在 NPC 单位上，跟世界实例走。
+	# 情绪层事件源, 记录久别重逢与交谈情绪,
+	# 上次对话隔了重逢天数个游戏天再开口, 先记一次重逢再记交谈,
+	# 首次见面没有上次对话天数不算重逢, 天数记在 NPC 单位上, 跟随世界实例
 	var _today := WorldDay()
+	# 上次与该 NPC 对话的游戏天
 	var _lastDay := int(_unit.get("lastTalkDay", -1))
 	if AIMgr.IsLive() and AIMgr.Instance.has_method("ApplyEmotionEvent"):
+		# 取该 NPC 对应的 actor
 		var _actor := NpcActor(_unit)
 		if _today >= 0 and _lastDay >= 0 and _today - _lastDay >= ReunionDays():
 			AIMgr.Instance.ApplyEmotionEvent(_actor, "reunion")
@@ -1211,34 +1346,39 @@ func OnDialogueStarted(payload: Variant = null) -> void:
 		_unit["lastTalkDay"] = _today
 
 
-# 当dialogueended .
+# 对话结束时的处理, 面板关闭不等于放行, 玩家还在身边就继续按住
 func OnDialogueEnded(payload: Variant = null) -> void:
+	# 从消息负载解析 NPC 单位
 	var _unit := NpcUnitFromPayload(payload)
 	if _unit.is_empty():
 		return
-	# 面板关掉不等于放行：玩家还在身边就继续站住，离开后再等 resume_buffer 秒才恢复原 AI。
+	# 面板关掉不等于放行, 玩家还在身边就继续站住, 离开后再等恢复缓冲秒数才恢复原 AI
 	HoldNpcForPlayer(_unit)
 
 
-# 事件传送,payload {cell: Vector2i} .
+# 情绪事件处理, 负载里带事件编号与对象信息
 func OnEmotionEvent(payload: Variant = null) -> void:
 	if not (payload is Dictionary):
 		return
+	# 负载里的事件编号
 	var _eventId := str((payload as Dictionary).get("event", "")).strip_edges()
 	if _eventId.is_empty():
 		return
+	# 从消息负载解析 NPC 单位
 	var _unit := NpcUnitFromPayload(payload)
 	if _unit.is_empty():
-		# object 没带 / 不是同一份引用时按 npcId 兜底（_npc_units 以 object id 为键）。
+		# 对象没带或不是同一份引用时按 NPC 编号兜底, 单位表以对象编号为键
 		var _npcId := str((payload as Dictionary).get("npcId", "")).strip_edges()
 		if not _npcId.is_empty() and NpcUnits.has(_npcId):
 			_unit = NpcUnits[_npcId] as Dictionary
 	if _unit.is_empty() or not AIMgr.IsLive() or not AIMgr.Instance.has_method("ApplyEmotionEvent"):
 		return
 	AIMgr.Instance.ApplyEmotionEvent(NpcActor(_unit), _eventId)
-	# 被搭话/被安抚：记下说话方，执行器停住并面向对方（对话不是各说各话）。
+	# 被搭话或被安抚时记下说话方, 执行器停住并面向对方, 对话不是各说各话
 	if payload is Dictionary:
+		# 说话方编号
 		var _sourceId := str((payload as Dictionary).get("sourceId", "")).strip_edges()
+		# 面向对方的持续秒数
 		var _focus := float((payload as Dictionary).get("focusSeconds", 0.0))
 		if not _sourceId.is_empty() and _focus > 0.0:
 			_unit["socialPartner"] = _sourceId
@@ -1246,63 +1386,70 @@ func OnEmotionEvent(payload: Variant = null) -> void:
 			_unit["socialRole"] = "listener"
 
 
-# 当前游戏天（时钟服务的天数） .
+# 取当前游戏天, 来自时钟服务的累计天数
 func WorldDay() -> int:
 	if not ClockMgr.IsLive() or clock == null or not clock.has_method("DaysElapsed"):
 		return -1
 	return int(clock.DaysElapsed())
 
 
-# 久别重逢阈值（emotions.json reunion_days） .
+# 取久别重逢阈值天数, 来自情绪配置
 func ReunionDays() -> int:
 	if not AIMgr.IsLive() or not AIMgr.Instance.has_method("EmotionReunionDays"):
 		return 0
 	return int(AIMgr.Instance.EmotionReunionDays())
 
 
-# 消息 payload → NPC 单位 .
+# 把消息负载转成 NPC 单位
 func NpcUnitFromPayload(payload: Variant) -> Dictionary:
 	if not (payload is Dictionary):
 		return {}
+	# 负载里的对象数据
 	var _objV: Variant = (payload as Dictionary).get("object", null)
 	if not (_objV is Dictionary):
 		return {}
 	return NpcUnitOf(_objV)
 
 
-# object 字典 → NPC 单位 .
+# 把对象字典转成 NPC 单位
 func NpcUnitOf(obj: Dictionary) -> Dictionary:
+	# 对象编号
 	var _key := str(obj.get("id", ""))
 	if not _key.is_empty() and NpcUnits.has(_key):
+		# 按编号取出的 NPC 单位
 		var _unit: Dictionary = NpcUnits[_key]
 		if _unit.get("obj") == obj:
 			return _unit
+	# 编号不匹配时遍历单位表按引用查找
 	for _unitKey in NpcUnits.keys():
+		# 当前遍历到的 NPC 单位
 		var _unit: Dictionary = NpcUnits[_unitKey]
 		if _unit.get("obj") == obj:
 			return _unit
 	return {}
 
 
-# 设置NPC朝向 .
+# 设置 NPC 朝向, 更新朝向标记并翻转立绘与透视环
 func SetNpcFacing(unit: Dictionary, direction: int) -> void:
 	if direction == 0 or direction == int(unit.get("facing", 0)):
 		return
 	unit["facing"] = direction
+	# 取 NPC 立绘节点
 	var _sprite := unit.get("sprite") as TextureRect
 	if _sprite != null:
-		# 绝大多数立绘默认朝左（往右走才镜像）；art_face=right 的图整条反过来。
+		# 绝大多数立绘默认朝左, 往右走才镜像, 标记为朝右的图则整条反过来
 		_sprite.flip_h = (direction > 0) != bool(unit.get("facesRight", false))
 	SyncNpcXray(unit)
 
 
-# 世界头顶气泡层,NPC 的!/...跟 token 走，静态目标进范围补... .
+# 装配世界头顶气泡层, NPC 的感叹号等标记跟随棋子, 静态目标进入范围后补显示
 func SetupWorldMarkers() -> void:
 	if interaction == null or FogLayer == null or MapRoot == null:
 		return
 	if worldMarkers != null:
 		worldMarkers.clear()
 	worldMarkers = WORLD_MARKERS.new()
+	# 传入位置/任务/迷雾/镜头等回调与标记尺寸
 	worldMarkers.Setup(MapRoot, NpcUnits, Callable(self, "InteractArtRect"),
 		func(cell: Vector2i) -> Vector2: return fnHeroPos.call(cell),
 		func(obj: Dictionary) -> String: return interaction.NpcQuestId(obj),
@@ -1312,23 +1459,25 @@ func SetupWorldMarkers() -> void:
 		HERO_SIZE, HERO_XRAY_Z)
 
 
-# tick世界标记 .
+# 推进世界头顶气泡层的动画与显示
 func TickWorldMarkers(delta: float) -> void:
 	if worldMarkers == null or interaction == null:
 		return
 	worldMarkers.Tick(delta, interaction.InRangeObjects())
 
 
-# 对白层装配（2026-11-16 ID 驱动定案）,台词表在 data/npcSpeech.json 的 lines 段 .
+# 装配 NPC 对白层, 台词表来自 data/npcSpeech.json 的 lines 段
 func SetupNpcSpeech() -> void:
 	if npcSpeech != null:
 		npcSpeech.clear()
 		npcSpeech = null
 	if NpcUnits.is_empty() or worldMarkers == null:
 		return
+	# 读取 NPC 台词配置
 	var _data: Variant = Kernel.Assets.LoadJson("data/npcSpeech.json", {})
 	if not (_data is Dictionary) or (_data as Dictionary).is_empty():
 		return
+	# 台词表配置
 	var _lines: Variant = (_data as Dictionary).get("lines", {})
 	print("NPC_SPEECH active lines=%d" % (
 			(_lines as Dictionary).size() if _lines is Dictionary else 0))
@@ -1338,12 +1487,12 @@ func SetupNpcSpeech() -> void:
 				speakerName: String, targetName: String) -> void:
 			if worldMarkers != null:
 				worldMarkers.Say(npcId, text, seconds, tone)
-			# NPC 对白同时进底栏聊天框：说话人[对谁]：内容；channel=world。
+			# NPC 对白同时写入底栏聊天框, 格式为说话人对谁说加内容, 频道为世界
 			var _who := speakerName if not speakerName.is_empty() else npcId
 			if not targetName.is_empty():
 				_who += "对" + targetName
 			hudMod.PushChat(_who + "：" + text, "world"))
 
 
-## 物件事件接线（S2）：封格/解封/占地规则已在 sim 里做完再外发；
-## 视图只订阅 sim 事件做流式/鸟/交互覆盖，不再直接连仓库信号。
+## 物件事件接线, 封格与解封和占地规则已在模拟层处理完再外发,
+## 视图只订阅模拟层事件做流式显示和交互覆盖, 不再直接连接仓库信号

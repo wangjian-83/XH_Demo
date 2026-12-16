@@ -117,6 +117,7 @@ var fpsAccum := 0.0
 
 # 每半秒刷一次格信息与帧率 .
 func _process(delta: float) -> void:
+	# 帧内起始时间戳, 用于统计耗时 .
 	var _started := Time.get_ticks_usec()
 	fpsAccum += delta
 	if fpsAccum < 0.5:
@@ -129,6 +130,7 @@ func _process(delta: float) -> void:
 
 # 上报一次 HUD 耗时 .
 func NoteSpan(started: int) -> void:
+	# 性能统计服务 .
 	var _perf: Variant = Kernel.Perf
 	if _perf != null:
 		_perf.call("NoteSpan", "HUD拍", Time.get_ticks_usec() - started)
@@ -137,13 +139,16 @@ func NoteSpan(started: int) -> void:
 # 接按钮并建拖拽件与交互订阅 .
 func _ready() -> void:
 	eventScroll.custom_minimum_size = Vector2(0, EVENT_LINES * EVENT_LINE_H + (EVENT_LINES - 1) * EVENT_LINE_SEP)
+	# 底栏专有输入单元 .
 	var _inputUnit := HUD_INPUT.new()
 	_inputUnit.name = "HudInput"
 	add_child(_inputUnit)
+	# 接聊天发送与弹窗开关按钮 .
 	chatSend.pressed.connect(SendChat)
 	chatInput.gui_input.connect(OnChatInputGuiInput)
 	chatToggle.pressed.connect(ToggleChatPanel)
 	chatPopupClose.pressed.connect(ToggleChatPanel)
+	# 接四个频道切换按钮 .
 	channelWorld.pressed.connect(SetChatChannel.bind(CHANNEL_WORLD))
 	channelPrivate.pressed.connect(SetChatChannel.bind(CHANNEL_PRIVATE))
 	channelTeam.pressed.connect(SetChatChannel.bind(CHANNEL_TEAM))
@@ -154,6 +159,7 @@ func _ready() -> void:
 	chatDrag = PANEL_DRAG.new()
 	chatPopup.add_child(chatDrag)
 	chatDrag.Setup(chatPopup, chatPopup, chatPopup.get_parent() as Control, [chatPopupTitle])
+	# 内核节点, 用于订阅交互事件 .
 	var _kernel := get_node_or_null("/root/Kernel")
 	if _kernel != null and _kernel.Events != null:
 		_kernel.Events.Subscribe(Topics.INTERACT_RANGE_ENTERED, OnInteractEntered, 0, false, self)
@@ -167,6 +173,7 @@ func ApplyMouseFilters() -> void:
 
 # 递归设置鼠标穿透 .
 func MakeClickThrough(node: Node) -> void:
+	# 递归处理子节点 .
 	for _child in node.get_children():
 		if _child == chatRoot:
 			continue
@@ -181,12 +188,14 @@ func MakeClickThrough(node: Node) -> void:
 func PushEvent(text: String) -> void:
 	if eventLog == null:
 		return
+	# 新事件行标签 .
 	var _label := Label.new()
 	_label.text = text
 	_label.add_theme_font_size_override("font_size", 13)
 	_label.add_theme_color_override("font_color", Color(0.86, 0.82, 0.70))
 	eventLog.add_child(_label)
 	while eventLog.get_child_count() > EVENT_LINES:
+		# 超出可见行数的旧行 .
 		var _oldest := eventLog.get_child(0)
 		eventLog.remove_child(_oldest)
 		_oldest.queue_free()
@@ -200,6 +209,7 @@ func PushChat(text: String, channel: String = "", subchannel: String = "") -> vo
 	chatHistory.append({"text": text, "channel": channel, "subchannel": subchannel})
 	while chatHistory.size() > 60:
 		chatHistory.pop_front()
+	# 追加到底栏聊天日志 .
 	AppendChatLine(chatLog, text)
 	if chatPopup != null and chatPopup.visible and EntryShows({"channel": channel, "subchannel": subchannel}):
 		AppendChatLine(popupLog, text)
@@ -226,12 +236,14 @@ func RefreshChatBody() -> void:
 
 # 判断一条历史是否在当前频道显示 .
 func EntryShows(entry: Dictionary) -> bool:
+	# 条目的主频道 .
 	var _channel := str(entry.get("channel", ""))
 	if _channel.is_empty():
 		# 系统消息进世界/队伍/工会, 密语是一对一不混播 .
 		return chatChannel != CHANNEL_PRIVATE
 	if _channel != chatChannel:
 		return false
+	# 按主频道分派匹配规则 .
 	match chatChannel:
 		CHANNEL_WORLD:
 			return str(entry.get("subchannel", "")) == worldSubchannel
@@ -245,9 +257,11 @@ func EntryShows(entry: Dictionary) -> bool:
 func RebuildPopupLog() -> void:
 	if popupLog == null:
 		return
+	# 清空旧弹窗历史行 .
 	for _child in popupLog.get_children():
 		popupLog.remove_child(_child)
 		_child.queue_free()
+	# 重放符合当前频道的历史 .
 	for _entry in chatHistory:
 		if EntryShows(_entry):
 			AppendChatLine(popupLog, str(_entry.get("text", "")))
@@ -257,31 +271,37 @@ func RebuildPopupLog() -> void:
 func RebuildSidebar() -> void:
 	if sidebarList == null:
 		return
+	# 清空旧侧栏按钮 .
 	for _child in sidebarList.get_children():
 		sidebarList.remove_child(_child)
 		_child.queue_free()
+	# 仅世界与私聊需要侧栏 .
 	var _showSidebar := chatChannel == CHANNEL_WORLD or chatChannel == CHANNEL_PRIVATE
 	if sidebarScroll != null:
 		sidebarScroll.visible = _showSidebar
 	if not _showSidebar:
 		return
 	if chatChannel == CHANNEL_WORLD:
+		# 世界频道列子频道按钮 .
 		for _name in WORLD_SUBCHANNELS:
 			AddSidebarButton(_name, _name == worldSubchannel, OnWorldSubchannelPressed.bind(_name))
 		return
 	if whisperTargets.is_empty():
+		# 无密语对象时的占位提示 .
 		var _empty := Label.new()
 		_empty.text = "暂无密语"
 		_empty.add_theme_font_size_override("font_size", 13)
 		_empty.add_theme_color_override("font_color", Color(0.55, 0.52, 0.45))
 		sidebarList.add_child(_empty)
 		return
+	# 私聊频道列密语对象按钮 .
 	for _name in whisperTargets:
 		AddSidebarButton(_name, _name == whisperTarget, OnWhisperTargetPressed.bind(_name))
 
 
 # 加一个侧栏按钮 .
 func AddSidebarButton(text: String, active: bool, callback: Callable) -> void:
+	# 侧栏按钮本体 .
 	var _button := Button.new()
 	_button.text = text
 	_button.toggle_mode = true
@@ -334,12 +354,14 @@ func UpdateChatHint() -> void:
 func AppendChatLine(log: VBoxContainer, text: String) -> void:
 	if log == null:
 		return
+	# 新聊天行标签 .
 	var _label := Label.new()
 	_label.text = text
 	_label.add_theme_font_size_override("font_size", 13)
 	_label.add_theme_color_override("font_color", Color(0.80, 0.86, 0.95))
 	log.add_child(_label)
 	while log.get_child_count() > 60:
+		# 超出上限的最旧行 .
 		var _oldest := log.get_child(0)
 		log.remove_child(_oldest)
 		_oldest.queue_free()
@@ -360,7 +382,9 @@ func SetCellInfo(text: String) -> void:
 func RefreshCellInfo() -> void:
 	if infoLabel == null:
 		return
+	# 当前帧率 .
 	var _fps := Engine.get_frames_per_second()
+	# 去掉首尾空白的格信息 .
 	var _base := cellInfoText.strip_edges()
 	infoLabel.text = ("%s · %d FPS" % [_base, _fps]) if not _base.is_empty() else ("%d FPS" % _fps)
 
@@ -379,7 +403,9 @@ func AppendHint(text: String) -> void:
 func OnInteractEntered(payload: Variant) -> void:
 	if not (payload is Dictionary):
 		return
+	# 交互事件数据 .
 	var _data: Dictionary = payload
+	# 物件 id .
 	var _id := str(_data.get("id", ""))
 	if _id.is_empty():
 		return
@@ -393,6 +419,7 @@ func OnInteractEntered(payload: Variant) -> void:
 func OnInteractExited(payload: Variant) -> void:
 	if not (payload is Dictionary):
 		return
+	# 离开物件的 id .
 	var _id := str((payload as Dictionary).get("id", ""))
 	if _id.is_empty():
 		return
@@ -405,9 +432,11 @@ func OnInteractExited(payload: Variant) -> void:
 
 # 刷新可交互提示 .
 func RefreshInteractHint() -> void:
+	# 取第一个有效物件显示 .
 	for _raw in interactTargets.values():
 		if not (_raw is Dictionary):
 			continue
+		# 物件显示名 .
 		var _name := str((_raw as Dictionary).get("name", ""))
 		if _name.is_empty():
 			_name = "物件"
@@ -419,15 +448,19 @@ func RefreshInteractHint() -> void:
 func OnChatInputGuiInput(event: InputEvent) -> void:
 	if not (event is InputEventKey):
 		return
+	# 按键事件本体 .
 	var _key := event as InputEventKey
 	if not _key.pressed or _key.echo:
 		return
+	# Esc 收起聊天弹窗 .
 	if _key.keycode == KEY_ESCAPE:
 		ToggleChatPanel()
 		chatInput.accept_event()
 		return
+	# 非回车键忽略 .
 	if _key.keycode != KEY_ENTER and _key.keycode != KEY_KP_ENTER:
 		return
+	# Shift 加回车插入换行 .
 	if _key.shift_pressed:
 		chatInput.insert_text_at_caret("\n")
 		chatInput.accept_event()
@@ -440,6 +473,7 @@ func OnChatInputGuiInput(event: InputEvent) -> void:
 
 # 发送聊天行 .
 func SendChat() -> void:
+	# 去掉首尾空白的输入文本 .
 	var _line := chatInput.text.strip_edges()
 	if _line.is_empty():
 		return
@@ -487,6 +521,7 @@ func ApplyChatInputMode() -> void:
 		return
 	chatScroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	offset_top = -float(BAR_H_NORMAL)
+	# 聊天列各级都穿透鼠标 .
 	for _node in [chatRoot, chatMargin, chatBox, chatScroll]:
 		(_node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chatLog.mouse_filter = Control.MOUSE_FILTER_IGNORE

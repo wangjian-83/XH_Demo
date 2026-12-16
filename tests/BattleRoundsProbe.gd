@@ -1,8 +1,8 @@
 extends Node
 
 ## 战斗核心回合探针（纯数据，手动驱动，不依赖 AI 规划）：
-##  1) 走位回合不算死局：第 1 回合只有移动没有掉血 → 必须推进到第 2 回合、不判平（2026-11-14 回归）；
-##  2) 真死局仍能收场：双方连续等待、无血无位移动 → 下一回合判 stalemate（终止保险还在）；
+##  1) 走位回合不算死局：第 1 回合只有移动没有掉血 → 必须推进到第 2 回合，不判平（2026-11-14 回归）；
+##  2) 真死局仍能收场：双方连续等待，无血无位移动 → 下一回合判 stalemate（终止保险还在）；
 ##  3) set_max_rounds(1)：打满 1 回合即超时，结算回合数记 1（不是 2）；
 ##  4) 规则表 combat_rules.max_rounds 同样生效；
 ##  5) 射程 9 的对轰：打到分胜负，不以超时/死局收场。
@@ -29,7 +29,7 @@ func Run() -> void:
 	Check(not _walkBattle.IsFinished(), "走位回合（没掉血）不判死局")
 	Check(int(_walkBattle.get("Round")) == 2, "推进到第 2 回合（round=%d）" % int(_walkBattle.get("Round")))
 
-	# 2) 真死局：此后双方连续等待、不血不动 → 下一回合判 stalemate（终止保险仍有效）。
+	# 2) 真死局：此后双方连续等待，不血不动 → 下一回合判 stalemate（终止保险仍有效）。
 	var _staleGuard := 0
 	while not _walkBattle.IsFinished() and _staleGuard < 20:
 		_staleGuard += 1
@@ -59,7 +59,7 @@ func Run() -> void:
 	var _rulesResult: Dictionary = _rulesBattle.GetResult()
 	Check(str(_rulesResult.get("reason", "")) == "timeout", "规则表 max_rounds=1 → 超时收场")
 
-	# 5) 射程 9 对轰：每回合双方互射，打到分胜负（不是超时、不是死局）。
+	# 5) 射程 9 对轰：每回合双方互射，打到分胜负（不是超时，不是死局）。
 	var _duel = MakeBattle({}, 9)
 	_duel.Start()
 	var _duelGuard := 0

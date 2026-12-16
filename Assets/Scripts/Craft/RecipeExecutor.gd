@@ -11,27 +11,34 @@ func Run(data, recipe: Dictionary, capabilities: Array = [], context: Dictionary
 		verdict: Dictionary = {}) -> Dictionary:
 	# 合成门：空格由玩家填（context.synthPicks），成功率按这些空格里的物品品质算。
 	var _picks: Array = context.get("synthPicks", []) if context.get("synthPicks") is Array else []
+	# 配方校验结果 .
 	var _check := CRAFT_RULES.Check(data, recipe, capabilities, _picks)
 	if not bool(_check.get("ok", false)):
 		# 合成盒投放时物品已提前收走（preRemoved）：校验没过要把投入物原样退回，不能吞料。
 		if bool(context.get("preRemoved", false)) and CRAFT_RULES.IsComponentRecipe(recipe):
+			# 生成退回用的消耗记录 .
 			var _held: Variant = PicksAsConsumed(_picks)
 			if _held != null:
 				CollectBack(data, _held)
 		return _check
+	# 本次成功率 .
 	var _chance := float(verdict.get("chance", SuccessChance(data, recipe, _picks)))
 	# 合成盒面板在投放时就把物品收进盒子了（preRemoved），这里不再重复扣料。
 	var _preRemoved := bool(context.get("preRemoved", false)) and CRAFT_RULES.IsComponentRecipe(recipe)
+	# 本次扣料记录 .
 	var _consumed: Variant = PicksAsConsumed(_picks) if _preRemoved else Consume(data, recipe, _picks)
 	if _consumed == null:
 		return {"ok": false, "error": "materialShort", "message": "材料不足"}
+	# 本次是否成功 .
 	var _success: bool = bool(verdict["success"]) if verdict.has("success") else Roll(_chance)
 	if not _success:
 		if IsSynthCube(recipe):
+			# 失败损失件数 .
 			var _lost := ApplyFailPenalty(data, recipe, _consumed)
 			return {"ok": false, "error": "craftFailed", "message": "合成失败", "lost": _lost}
 		Refund(data, recipe, _consumed, float(recipe.get("refundRatio", 1.0)))
 		return {"ok": false, "error": "craftFailed", "message": "制作失败"}
+	# 产出结算结果 .
 	var _result := Settle(data, recipe, context)
 	if bool(_result.get("ok", false)):
 		return _result
@@ -71,11 +78,16 @@ func Roll(chance: float) -> bool:
 func ConsumeMaterials(data, recipe: Dictionary, picks: Array = []) -> Variant:
 	if CRAFT_RULES.IsComponentRecipe(recipe):
 		return ConsumeSlotPicks(data, recipe, picks)
+	# 已扣材料记录 .
 	var _consumed: Array = []
+	# 逐项扣配方材料 .
 	for _entry in CRAFT_RULES.MaterialEntries(recipe):
+		# 材料物品 id .
 		var _itemId := str(_entry.get("id", ""))
+		# 材料数量 .
 		var _qty := int(_entry.get("qty", 0))
 		if not data.TakeItem(_itemId, _qty):
+			# 回滚已扣材料 .
 			for _done in _consumed:
 				data.AddItem(str(_done.get("id", "")), int(_done.get("qty", 0)))
 			return null
@@ -88,9 +100,13 @@ func ConsumeMaterials(data, recipe: Dictionary, picks: Array = []) -> Variant:
 func ConsumeSlotPicks(data, _recipe: Dictionary, picks: Array) -> Variant:
 	if picks.is_empty():
 		return null
+	# 已扣投入记录 .
 	var _consumed: Array = []
+	# 逐个处理投放物 .
 	for _rawPick in picks:
+		# 当前投放物字典 .
 		var _pick: Dictionary = _rawPick if _rawPick is Dictionary else {}
+		# 投放物 uid .
 		var _uid := str(_pick.get("uid", ""))
 		if _uid.is_empty():
 			CollectBack(data, _consumed)
@@ -99,20 +115,24 @@ func ConsumeSlotPicks(data, _recipe: Dictionary, picks: Array) -> Variant:
 			if not MetaMgr.IsLive():
 				CollectBack(data, _consumed)
 				return null
+			# 装备实例 .
 			var _instance: Dictionary = MetaMgr.Instance.EquipmentInstance(_uid)
 			if _instance.is_empty() or not str(MetaMgr.Instance.EquipmentOwner(_uid)).is_empty():
 				CollectBack(data, _consumed)
 				return null
+			# 装备实例快照 .
 			var _snapshot: Dictionary = _instance.duplicate(true)
 			if not MetaMgr.Instance.ConsumeEquipmentInstance(_uid):
 				CollectBack(data, _consumed)
 				return null
 			_consumed.append({"id": str(_snapshot.get("defId", "")), "qty": 1, "instance": _snapshot})
 			continue
+		# 背包堆叠 .
 		var _stack: Dictionary = data.StackByUid(_uid)
 		if _stack.is_empty():
 			CollectBack(data, _consumed)
 			return null
+		# 扣料记录条目 .
 		var _entry := {"id": str(_stack.get("defId", "")), "qty": 1}
 		if _stack.get("equip") is Dictionary and not (_stack.get("equip") as Dictionary).is_empty():
 			_entry["equip"] = (_stack.get("equip") as Dictionary).duplicate(true)
@@ -130,18 +150,26 @@ func IsSynthCube(recipe: Dictionary) -> bool:
 
 # 合成失败惩罚：投入物品按 failPenalty 随机删掉，其余原样退回。
 func ApplyFailPenalty(data, recipe: Dictionary, consumed: Array) -> int:
+	# 投入物总数 .
 	var _total := consumed.size()
+	# 失败惩罚比例 .
 	var _penalty := clampf(float(recipe.get("failPenalty", 0.3)), 0.0, 1.0)
+	# 应损失件数 .
 	var _lost := 0
 	if _total > 0 and _penalty > 0.0:
 		_lost = clampi(int(round(float(_total) * _penalty)), 0, _total)
+	# 随机顺序下标表 .
 	var _order: Array = []
+	# 生成下标序列 .
 	for _i in range(_total):
 		_order.append(_i)
 	_order.shuffle()
+	# 损失下标集合 .
 	var _lostSet: Dictionary = {}
+	# 标记损失项 .
 	for _i in range(_lost):
 		_lostSet[int(_order[_i])] = true
+	# 退回未损失项 .
 	for _i in range(_total):
 		if not _lostSet.has(_i):
 			RestoreConsumed(data, consumed[_i])
@@ -152,11 +180,15 @@ func ApplyFailPenalty(data, recipe: Dictionary, consumed: Array) -> int:
 func PicksAsConsumed(picks: Array) -> Variant:
 	if picks.is_empty():
 		return null
+	# 生成的消耗记录 .
 	var _consumed: Array = []
+	# 逐个处理投放物 .
 	for _rawPick in picks:
+		# 当前投放物字典 .
 		var _pick: Dictionary = _rawPick if _rawPick is Dictionary else {}
 		if _pick.is_empty():
 			return null
+		# 消耗记录条目 .
 		var _entry := {"id": str(_pick.get("defId", "")), "qty": 1}
 		if _pick.get("equip") is Dictionary and not (_pick.get("equip") as Dictionary).is_empty():
 			_entry["equip"] = (_pick.get("equip") as Dictionary).duplicate(true)
@@ -168,6 +200,7 @@ func PicksAsConsumed(picks: Array) -> Variant:
 
 # 把已收走的投入物原样退回 .
 func CollectBack(data, consumed: Array) -> void:
+	# 逐件退回 .
 	for _done in consumed:
 		RestoreConsumed(data, _done)
 
@@ -188,9 +221,13 @@ func RestoreConsumed(data, done: Dictionary) -> void:
 func RefundMaterials(data, recipe: Dictionary, consumed: Array, ratio: float) -> void:
 	if consumed.is_empty():
 		return
+	# 返还比例 .
 	var _refundRatio := clampf(ratio, 0.0, 1.0)
+	# 逐项按比例返还 .
 	for _done in consumed:
+		# 原扣数量 .
 		var _qty := int(_done.get("qty", 0))
+		# 应退数量 .
 		var _refund := int(floor(_qty * _refundRatio + 0.0001))
 		if _refund <= 0:
 			continue

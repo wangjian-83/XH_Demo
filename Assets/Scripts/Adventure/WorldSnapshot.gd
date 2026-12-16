@@ -1,30 +1,32 @@
 extends Node
 
-# 跑局快照模块（WorldView 模块化重构第一块）,持有快照状态 .
+# 跑局快照模块, 属于 WorldView 模块化重构第一块, 负责持有快照相关状态 .
 
 @warning_ignore("shadowed_global_identifier")
-# 常量: 世界逻辑 .
+# 预加载世界逻辑脚本, 用于边界判断和森林树哈希 .
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
-# 常量: run快照 .
+# 预加载跑局快照脚本, 用于快照读写和迷雾打包 .
 const RUN_SNAPSHOT := preload("res://Assets/Scripts/Adventure/RunSnapshot.gd")
+# 全局常量脚本, 读取地图索引路径 .
+const CONST_DEFINE := preload("res://Assets/Scripts/Core/define/ConstDefine.gd")
 
-# host .
+# 宿主回调字典, 里面是各个取状态用的可调用对象 .
 var host: Dictionary = {}
-# 仓库 .
+# 快照存储对象, 为空时在 Setup 里新建跑局快照对象 .
 var store = null
-# 快照开关 .
+# 快照总开关, 关闭时不读也不写 .
 var snapshotEnabled := false
-# restored .
+# 本次装载是否从快照恢复过 .
 var restored := false
-# runended .
+# 本局是否已经结束 .
 var runEnded := false
-# 关窗通知已经落过一次盘,随后的退树不再重复写 .
+# 关窗通知已经落过一次盘, 后面的退树不再重复写入 .
 var closeWritten := false
-# 激活时存住切后台订阅源,退树已离树，不能再走绝对路径取节点 .
+# 激活时存住切后台的信号源, 退树时节点已离树, 不能再走绝对路径取 .
 var tt = null
 
 
-# 构造阶段,只建状态,登记自己 .
+# 构造阶段, 只建状态并登记宿主, 需要时新建快照存储 .
 func Setup(host: Dictionary, store: Variant = null, probeEnabled := false) -> void:
 	self.host = host
 	self.store = store
@@ -35,7 +37,7 @@ func Setup(host: Dictionary, store: Variant = null, probeEnabled := false) -> vo
 	snapshotEnabled = true
 
 
-# 就绪阶段,装载完成后订阅切后台 .
+# 就绪阶段, 装载完成后订阅切后台信号 .
 func Activate() -> void:
 	if not snapshotEnabled:
 		return
@@ -44,7 +46,7 @@ func Activate() -> void:
 		tt.connect("on_hide", OnAppHide)
 
 
-# 退树,补写一次盘（此时物件/雾/树还能取到），再断订阅 .
+# 退树阶段, 趁物件, 迷雾和树还能取到补写一次盘, 再断开订阅并清空引用 .
 func Teardown() -> void:
 	if not runEnded and not closeWritten:
 		WriteSnapshot()
@@ -56,21 +58,47 @@ func Teardown() -> void:
 	host = {}
 
 
-# 是否restored .
+# 是否已经通过快照恢复了状态 .
 func IsRestored() -> bool:
 	return restored
 
 
-# 装载开头取快照,版本/账号/地图形状任一不符都按空快照处理，不留旧文件 .
+# 当前地图模板签名: 索引指向的模板路径/保存时刻/文件修改时间与大小, 读不到时为空串 .
+static func TemplateSignature() -> String:
+	if not FileAccess.file_exists(CONST_DEFINE.MAP_INDEX_PATH):
+		return ""
+	var _indexParsed: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string(CONST_DEFINE.MAP_INDEX_PATH))
+	if not (_indexParsed is Dictionary):
+		return ""
+	var _path := str((_indexParsed as Dictionary).get("path", ""))
+	if _path.is_empty() or not FileAccess.file_exists(_path):
+		return ""
+	var _file := FileAccess.open(_path, FileAccess.READ)
+	var _size := _file.get_length() if _file != null else 0
+	if _file != null:
+		_file.close()
+	return "%s|%s|%d|%d" % [
+		_path, str((_indexParsed as Dictionary).get("savedAt", "")),
+		FileAccess.get_modified_time(_path), _size]
+
+
+# 装载开头取快照, 版本, 账号或地图形状任一不符都按空快照处理, 账号不符时清掉旧文件 .
 func Take() -> Dictionary:
 	if not snapshotEnabled or store == null:
 		return {}
+	# 从存储对象读出快照字典 .
 	var _snap: Dictionary = store.Load()
 	if _snap.is_empty() or int(_snap.get("v", 0)) != RUN_SNAPSHOT.VERSION:
 		return {}
 	if int(_snap.get("uid", 0)) != AccountUid():
 		store.Clear()
 		return {}
+	# 地图模板在编辑器保存过(签名变化)就作废旧跑局快照, 回世界按新模板重新生成 .
+	if str(_snap.get("templateSig", "")) != TemplateSignature():
+		store.Clear()
+		return {}
+	# 取出地图字段, 不是字典时按空快照处理 .
 	var _savedMap: Variant = _snap.get("map", null)
 	if not (_savedMap is Dictionary) or (_savedMap as Dictionary).is_empty():
 		return {}
@@ -80,29 +108,41 @@ func Take() -> Dictionary:
 	return _snap
 
 
-# 快照恢复的雾/树/压暗,在揭雾与首轮流式之前灌回 .
+# 恢复快照里的迷雾, 树, 压暗格, 制作能力和挖掘状态, 返回迷雾是否导入成功 .
 func Apply(snap: Dictionary) -> bool:
+	# 取地图尺寸用于校验迷雾尺寸 .
 	var _size := MapSize()
+	# 记录迷雾是否导入成功 .
 	var _fogOk := false
+	# 读出快照里的迷雾宽度 .
 	var _fogW := int(snap.get("fogW", 0))
+	# 读出快照里的迷雾高度 .
 	var _fogH := int(snap.get("fogH", 0))
+	# 取迷雾层, 为空时跳过迷雾恢复 .
 	var _fog = Call("fogLayer")
 	if _fog != null and _fogW == _size.x and _fogH == _size.y:
+		# 取出打包好的迷雾位图 .
 		var _packed := str(snap.get("fog", ""))
 		if not _packed.is_empty():
 			_fog.ImportExplored(RUN_SNAPSHOT.UnpackFog(_packed, _fogW, _fogH))
 			_fogOk = true
+	# 取物件流, 用于把已被移除的树补删回去 .
 	var _stream = Call("objectStream")
 	if _stream != null and is_instance_valid(_stream):
+		# 逐个处理快照里已移除的树格 .
 		for _raw in snap.get("trees", []):
+			# 把原始数据解析成格子 .
 			var _treeCell := SnapshotCell(_raw)
 			if _treeCell.x >= 0 and WORLD_LOGIC.InBounds(_treeCell, _size.x, _size.y):
 				_stream.RemoveTreeAt(_treeCell)
+	# 取天灾层, 为空时跳过压暗格恢复 .
 	var _disaster = Call("disasterLayer")
 	if _disaster != null:
-		# 压暗表在装载期被 ResetForMap 清过；这里灌回，之后挂 token 时按格压色。
+		# 压暗表在装载期被 ResetForMap 清过, 这里灌回去, 后续挂 token 时按格压色 .
 		var _scorched: Dictionary = _disaster.Scorched()
+		# 逐个处理快照里的压暗格 .
 		for _raw in snap.get("scorched", []):
+			# 把原始数据解析成格子 .
 			var _cell := SnapshotCell(_raw)
 			if _cell.x >= 0 and WORLD_LOGIC.InBounds(_cell, _size.x, _size.y):
 				_scorched[_cell] = true
@@ -113,102 +153,122 @@ func Apply(snap: Dictionary) -> bool:
 	return _fogOk
 
 
-# 结束本局,作废快照 .
+# 结束本局, 标记本局结束并清掉快照文件 .
 func EndRun() -> void:
 	runEnded = true
 	if snapshotEnabled and store != null:
 		store.Clear()
 
 
-# 读出的快照不可用（地图自检失败）,删掉旧图,退回没有快照，让本局重新生成 .
+# 读出的快照不可用, 例如地图自检失败时调用, 删掉旧图并退回没有快照, 让本局重新生成 .
 func Invalidate() -> void:
 	if snapshotEnabled and store != null:
 		store.Clear()
 	restored = false
 
 
-# 装载门,房间迷你世界/试玩图（pending map）/固定种子（--seed 临时测试）不读不写 .
+# 判断快照是否禁用, 房间迷你世界, 试玩地图和带 seed 启动参数的临时测试都不读不写 .
 func SnapshotDisabled() -> bool:
 	if RoomMode():
 		return true
+	# 逐个检查命令行参数 .
 	for _rawArg in OS.get_cmdline_args():
-		# 探针直接跑 tests/ 下的场景：不吃玩家的跑局快照，探针状态可复现。
+		# 测试直接跑 tests/ 下的场景，不吃玩家的跑局快照，保证每次测试状态都能复现。
 		if str(_rawArg).begins_with("res://tests/"):
 			return true
+	# 逐个检查用户命令行参数 .
 	for _rawArg in OS.get_cmdline_user_args():
 		if str(_rawArg).begins_with("--seed="):
 			return true
+	# 取宿主提供的待开地图路径回调 .
 	var _takePending: Variant = host.get("takePendingMapPath", null)
 	if not (_takePending is Callable) or not (_takePending as Callable).is_valid():
 		return false
+	# 调用回调拿到当前待开地图路径 .
 	var _pending := str((_takePending as Callable).call())
 	if _pending.is_empty():
 		return false
+	# 取宿主提供的恢复待开地图回调 .
 	var _restore: Variant = host.get("restorePendingMapPath", null)
 	if _restore is Callable and (_restore as Callable).is_valid():
 		(_restore as Callable).call(_pending)
-	# 运行时场景配置（user://scenes/ 下）是正式跑局，照常记快照；
-	# res:// 待开地图是编辑器试玩图，不算跑局。
+	# 运行时场景配置放在 user 目录的 scenes 子目录下, 属于正式跑局, 照常记快照 .
+	# res 目录下的待开地图是编辑器试玩图, 不算跑局 .
 	return not _pending.begins_with("user://scenes/")
 
 
-# 切后台（tt.on_hide）,不等别的信号，直接落一次盘 .
+# 切后台回调, 收到 tt 的隐藏信号后不等别的信号, 直接落一次盘 .
 func OnAppHide() -> void:
 	WriteSnapshot()
 
 
-# notification .
+# 处理窗口关闭通知, 关窗时先写一次快照并记下已写 .
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		WriteSnapshot()
 		closeWritten = true
 
 
-# write快照 .
+# 写入当前跑局快照, 未启用, 本局已结束, 房间模式或地图为空时都不写 .
 func WriteSnapshot() -> void:
 	if not snapshotEnabled or store == null or not IsLoaded():
 		return
+	# 取当前地图, 为空时直接返回 .
 	var _map := Map()
 	if runEnded or RoomMode() or _map.is_empty():
 		return
+	# 打包当前跑局数据 .
 	var _data := CaptureSnapshot()
 	if _data.is_empty():
 		return
-	# 快照绑定账号：恢复时校验 uid，防多账号串进度。
+	# 快照绑定账号, 恢复时会校验 uid, 防止多个账号串进度 .
 	_data["uid"] = AccountUid()
 	store.Save(_data)
 
 
-# 打包当前跑局,map（活物件替换进 objects 引用）+ 主角格 + 探雾位图 + 时间 + 树/灾害状态 + 本场能力 .
+# 打包当前跑局, 包含地图, 主角格, 探雾位图, 时钟, 已移除树, 压暗格, 制作能力和挖掘状态 .
 func CaptureSnapshot() -> Dictionary:
+	# 先取地图字典, 为空时返回空字典 .
 	var _map := Map()
 	if _map.is_empty():
 		return {}
+	# 默认用地图里记录的物件列表 .
 	var _liveObjects: Array = _map.get("objects", [])
+	# 有物件仓库时改用仓库里的实时物件 .
 	var _store = Call("objectStore")
 	if _store != null:
 		_liveObjects = _store.All()
+	# 浅拷贝地图, 只替换物件字段 .
 	var _mapCopy: Dictionary = _map.duplicate(false)
 	_mapCopy["objects"] = _liveObjects
+	# 探索格集合默认为空 .
 	var _explored: Dictionary = {}
+	# 取迷雾层, 有则导出探索格 .
 	var _fog = Call("fogLayer")
 	if _fog != null:
+		# 导出当前已探索的格子集合 .
 		var _exported: Variant = _fog.ExportExplored()
 		if _exported is Dictionary:
 			_explored = _exported
+	# 时钟状态默认为空字典 .
 	var _clockState: Dictionary = {}
+	# 取时钟对象, 支持导出时读出状态 .
 	var _clock = Call("clock")
 	if _clock != null and _clock.has_method("ExportState"):
 		_clockState = _clock.ExportState()
+	# 取地图尺寸用于打包迷雾 .
 	var _size := MapSize()
+	# 取英雄当前所在格 .
 	var _hero := HeroCell()
 	return {
 		"v": RUN_SNAPSHOT.VERSION,
+		"templateSig": TemplateSignature(),
 		"map": _mapCopy,
 		"hero": [_hero.x, _hero.y],
 		"fog": RUN_SNAPSHOT.PackFog(_explored, _size.x, _size.y),
 		"fogW": _size.x,
 		"fogH": _size.y,
+		# 时钟状态和后续各项按字段依次写进快照 .
 		"clock": _clockState,
 		"craftCapabilities": Call("craftCapabilities", []),
 		"dig": Call("digState", []),
@@ -218,92 +278,107 @@ func CaptureSnapshot() -> Dictionary:
 	}
 
 
-# 树不进球仓库,被采/被台风卷走的树格 = 森林树哈希命中但当前没树 .
+# 收集被采走或被台风卷走的树格, 条件是森林树哈希命中但当前位置没有树 .
 func RemovedTreeCells(explored: Dictionary, map: Dictionary, _size: Vector2i) -> Array:
+	# 新建输出数组 .
 	var _out: Array = []
+	# 取物件流, 取不到时直接返回空数组 .
 	var _stream = Call("objectStream")
 	if _stream == null or not is_instance_valid(_stream):
 		return _out
+	# 逐个检查已探索的格子 .
 	for _rawCell in explored.keys():
 		if not (_rawCell is Vector2i):
 			continue
+		# 取出格子类型的键 .
 		var _cell: Vector2i = _rawCell
 		if WORLD_LOGIC.ForestTreeHash(map, _cell) >= 0 and not _stream.HasTreeAt(_cell):
 			_out.append([_cell.x, _cell.y])
 	return _out
 
 
-# scorched格 .
+# 收集所有压暗格, 输出成两元素数组列表方便写进快照 .
 func ScorchedCells() -> Array:
+	# 新建输出数组 .
 	var _out: Array = []
+	# 取天灾层, 取不到时直接返回空数组 .
 	var _disaster = Call("disasterLayer")
 	if _disaster == null:
 		return _out
+	# 逐个处理压暗表里的格子 .
 	for _rawCell in _disaster.Scorched().keys():
 		if _rawCell is Vector2i:
+			# 取出格子类型的键 .
 			var _cell: Vector2i = _rawCell
 			_out.append([_cell.x, _cell.y])
 	return _out
 
 
-# 快照格 .
+# 把快照里的两元素数组还原成格子, 其他输入返回非法格 .
 func SnapshotCell(raw: Variant) -> Vector2i:
 	if raw is Array and (raw as Array).size() >= 2:
+		# 取出数组后读前两个元素作为坐标 .
 		var _arr: Array = raw
 		return Vector2i(int(_arr[0]), int(_arr[1]))
 	return Vector2i(-1, -1)
 
 
-# call .
+# 调用宿主字典里的回调, 不存在或无效时返回备用值 .
 func Call(name: String, fallback: Variant = null) -> Variant:
+	# 从宿主字典里取对应回调 .
 	var _fn: Variant = host.get(name, null)
 	if _fn is Callable and (_fn as Callable).is_valid():
 		return (_fn as Callable).call()
 	return fallback
 
 
-# 恢复制造capabilities .
+# 把快照里的制作能力列表交给宿主恢复 .
 func RestoreCraftCapabilities(values: Variant) -> void:
+	# 从宿主字典里取制作能力恢复回调 .
 	var _fn: Variant = host.get("restoreCraftCapabilities", null)
 	if _fn is Callable and (_fn as Callable).is_valid():
 		(_fn as Callable).call(values)
 
 
-# 恢复挖掘state .
+# 把快照里的挖掘状态交给宿主恢复 .
 func RestoreDigState(values: Variant) -> void:
+	# 从宿主字典里取挖掘状态恢复回调 .
 	var _fn: Variant = host.get("restoreDigState", null)
 	if _fn is Callable and (_fn as Callable).is_valid():
 		(_fn as Callable).call(values)
 
 
-# 房间模式 .
+# 是否处于房间迷你世界模式 .
 func RoomMode() -> bool:
 	return bool(Call("roomMode", false))
 
 
-# 是否loaded .
+# 世界是否已经装载完成 .
 func IsLoaded() -> bool:
 	return bool(Call("isLoaded", false))
 
 
-# 地图 .
+# 取当前地图字典, 不是字典时返回空字典 .
 func Map() -> Dictionary:
+	# 取地图回调结果, 不是字典时返回空字典 .
 	var _raw: Variant = Call("map", {})
 	return _raw if _raw is Dictionary else {}
 
 
-# 地图size .
+# 取地图格子尺寸, 取不到时返回零向量 .
 func MapSize() -> Vector2i:
+	# 取地图尺寸回调结果, 不是向量时返回零向量 .
 	var _raw: Variant = Call("mapSize", Vector2i.ZERO)
 	return _raw if _raw is Vector2i else Vector2i.ZERO
 
 
-# 英雄格 .
+# 取英雄当前所在格, 取不到时返回零向量 .
 func HeroCell() -> Vector2i:
+	# 取英雄格回调结果, 不是向量时返回零向量 .
 	var _raw: Variant = Call("heroCell", Vector2i.ZERO)
 	return _raw if _raw is Vector2i else Vector2i.ZERO
 
 
-# accountuid .
+# 取当前账号 uid, 取不到时返回 0 .
 func AccountUid() -> int:
 	return int(Call("accountUid", 0))

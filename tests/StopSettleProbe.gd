@@ -1,7 +1,7 @@
 extends Node
 
 ## 停下后残余运动探针：走完最后一步之后的 20 帧里，
-## 角色/镜头是否还在动、腿的摆动量衰减多少。看完即删。
+## 角色/镜头是否还在动，腿的摆动量衰减多少。看完即删。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 

@@ -2,7 +2,7 @@ extends SceneTree
 
 ## 记忆空壳探针（2026-11-14 定案）：MemoryMgr 插座 + apply_emotion_event 情绪缝线。
 ## 空装（NullMemoryService）时 gift×3 → happy 精确 60（与缝线前逐位一致）；
-## 绑上偏置 2.0 后 gift×3 → 20×2×3 = 120 封顶 100、remember 计数 3；
+## 绑上偏置 2.0 后 gift×3 → 20×2×3 = 120 封顶 100，remember 计数 3；
 ## unbind 拔掉后新 actor gift×3 → 回到 60（拔插往返；旧 actor 已封顶 100，用新 actor 从零验证）。
 ## 另测 MemoryService 空壳自身契约：setup 校验 / bias 恒 1.0 / remember 内存表 / snapshot。
 ## 用真实 emotions.json 与小翠Bt 图（res://Assets/Config），假 module/assets 喂 AIService。
@@ -40,7 +40,7 @@ class FakeModule extends RefCounted:
 		return assetsRef
 
 
-## 测试用偏置实现：bias 恒 2.0（挂在 MemoryMgr 上验证缝线真实生效）、remember 计数。
+## 测试用偏置实现：bias 恒 2.0（挂在 MemoryMgr 上验证缝线真实生效），remember 计数。
 class BiasMemoryService extends RefCounted:
 	var rememberCount := 0
 	var lastSource := ""
@@ -77,7 +77,7 @@ func Run() -> void:
 	Finish()
 
 
-## 插座初始态：模块没装时 Instance 是空执行块，bias 恒 1.0、snapshot 空。
+## 插座初始态：模块没装时 Instance 是空执行块，bias 恒 1.0，snapshot 空。
 func TestSocketDefault() -> void:
 	Check(not MEMORY_MGR_SCRIPT.IsLive(), "初始未装：is_live false")
 	Check(MEMORY_MGR_SCRIPT.Instance.get_script() == NULL_MEMORY_SERVICE_SCRIPT,
@@ -124,8 +124,8 @@ func TestPlugRoundtrip() -> void:
 	Check(_impl.rememberCount == 3, "③ 拔掉后事件不再进记忆层（计数仍 3）", str(_impl.rememberCount))
 
 
-## MemoryService 空壳自身契约：setup 校验 module.assets、bias 恒 1.0、
-## remember 只进内存表（权重累加 + 次数）、snapshot 深拷贝、不写任何存档。
+## MemoryService 空壳自身契约：setup 校验 module.assets，bias 恒 1.0，
+## remember 只进内存表（权重累加 + 次数），snapshot 深拷贝，不写任何存档。
 func TestMemoryShell() -> void:
 	var _badNull = MEMORY_SERVICE_SCRIPT.new()
 	Check(_badNull.setup(null) == false, "空壳 setup(null) → false")

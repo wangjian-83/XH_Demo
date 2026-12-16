@@ -1,7 +1,7 @@
 extends Node
 
 ## 符文探针：真实物品表的雷符（单体）/风符（圆形 AOE）/毒雾符（AOE+中毒）
-## 进池、面板数据、按形状结算、扣池与战后扣背包。
+## 进池，面板数据，按形状结算，扣池与战后扣背包。
 
 const GRID_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")
 

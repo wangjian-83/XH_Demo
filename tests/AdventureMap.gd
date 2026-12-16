@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 冒险地图生成器自测：尺寸、连通、物件可达、同种子复现、存读一致。
+## 冒险地图生成器自测：尺寸，连通，物件可达，同种子复现，存读一致。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> --script res://tests/AdventureMap.gd
 
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
@@ -176,7 +176,7 @@ func TestLargeMap() -> void:
 	print("  INFO 48x48 生成耗时 %d ms" % _elapsed)
 
 
-## 128/256 两种大图：能生成、山脉连成一条长岭（8 邻接连通）。
+## 128/256 两种大图：能生成，山脉连成一条长岭（8 邻接连通）。
 func TestBigMaps() -> void:
 	for _side in [128, 256]:
 		var _started := Time.get_ticks_msec()
@@ -294,7 +294,7 @@ func WalkableComponentCount(tiles: Array, width: int, height: int) -> int:
 	return _count
 
 
-## 不挨水也不挨图边、只被山岩围住的可行走小块（玩家走不进去的死角）。
+## 不挨水也不挨图边，只被山岩围住的可行走小块（玩家走不进去的死角）。
 func DryRingPockets(tiles: Array, side: int) -> int:
 	var _comp := {}
 	var _cellsBy: Array = []

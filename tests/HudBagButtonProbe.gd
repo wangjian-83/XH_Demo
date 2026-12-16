@@ -74,7 +74,7 @@ func Run() -> void:
 			"%s 仍在原位（%s，期望 %s）" % [_nm, str(_rel), str(_want)])
 	Check(is_equal_approx(_craft.offset_left, _bag.offset_left),
 		"制作/包裹占据原竖长按钮的一列")
-	# 两格同行相邻，不重叠、不压底栏
+	# 两格同行相邻，不重叠，不压底栏
 	var _bagRect := Rect2(_bag.offset_left, _bag.offset_top, _bagW, _bagH)
 	var _craftRect := Rect2(_craft.offset_left, _craft.offset_top, _craftW, _craftH)
 	Check(not _bagRect.intersects(_craftRect), "包裹与制作不重叠")

@@ -3,8 +3,8 @@ extends Node
 ## 日切补刷探针（施工清单第 5 步）：respawn_due(day) 全链路。
 ## 补刷桩完全复刻 spawn_object → spawner.spawn 口径（边界拒收/占格拒收/显式 id 落库/data 键抄写），
 ## 拆件桩复刻 despawn_object（= 仓库 remove_at）。验证：
-## 到期口径（今天-死亡天>=频率）、整批同刷、同 id 回场不重复槽、出生格被占找最近空格、
-## 半径内全满顺延、频率 0 永不补、名字/等级/频率原样带回、死亡拆件按当前格。
+## 到期口径（今天-死亡天>=频率），整批同刷，同 id 回场不重复槽，出生格被占找最近空格，
+## 半径内全满顺延，频率 0 永不补，名字/等级/频率原样带回，死亡拆件按当前格。
 ## 全程内存，不写任何存档文件。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/MonsterRespawnDailyProbe.tscn
 
@@ -101,7 +101,7 @@ func Run() -> void:
 		and int(_backA.get("respawnDays", -1)) == 2,
 		"敌人/等级/名字/频率原样带回")
 	Check(_ledger.Total() == 3 and _ledger.AliveCount() == 3,
-		"补回后总量仍 3、全部存活")
+		"补回后总量仍 3，全部存活")
 
 	# T2 单只：第 5 天杀 A，第 6 天差 1 天不补，第 7 天补回出生格。
 	_dayHolder["day"] = 5
@@ -117,7 +117,7 @@ func Run() -> void:
 	Check(_ledger.RespawnDue(15) == 1, "山魈第 15 天差 7 天到期补回")
 	Check(not _store.At(_cellBandit).is_empty(), "山魈回出生格")
 
-	# T5 顺延（A、山魈都活着，唯一死槽是 B）：第 17 天杀 B，半径 8 内全部塞满，
+	# T5 顺延（A，山魈都活着，唯一死槽是 B）：第 17 天杀 B，半径 8 内全部塞满，
 	# 第 19 天不补；空出一格后第 20 天补到那一格。
 	_dayHolder["day"] = 17
 	Check(_ledger.HandleDeath({"id": _idB}), "杀 B（第 17 天）")
@@ -176,7 +176,7 @@ func Run() -> void:
 	# 第 25 天把 A 补回来收尾，别让它的到期日撞进 T6 的计数断言。
 	Check(_ledger.RespawnDue(25) == 1, "第 25 天补回 A（场景收尾）")
 
-	# T6 频率 0 = 不补；频率 1 隔天回、名字原样带回。
+	# T6 频率 0 = 不补；频率 1 隔天回，名字原样带回。
 	var _free := FreeCells(_map, 2)
 	var _stayDead := {"type": "monster", "x": _free[0].x, "y": _free[0].y,
 		"enemyId": "无面剑主", "level": 9, "respawnDays": 0, "name": "不补怪"}

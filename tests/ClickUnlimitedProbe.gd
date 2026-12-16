@@ -3,7 +3,7 @@ extends Node
 ## 一次性探针（只读）：验证点击移动的新口径。
 ##   A 不按 A 点 10 格外的可走格 → 出发并走到（不再受 10 格限制）；
 ##   B 点在红格（实心）上 → 走到离它最近的可行走格；
-##   C 按 A 时仍只认 10 格范围：范围外不动、绿格走一次收手。
+##   C 按 A 时仍只认 10 格范围：范围外不动，绿格走一次收手。
 ##
 ## 用法：Godot --headless --path . res://tests/ClickUnlimitedProbe.tscn
 
@@ -145,7 +145,7 @@ func Run() -> void:
 	get_tree().quit(0 if failed == 0 else 1)
 
 
-## 找一块够大的空地：远处点得到、A 范围也画得开。
+## 找一块够大的空地：远处点得到，A 范围也画得开。
 func PickStart(grid: AStarGrid2D, mapW: int, mapH: int) -> Vector2i:
 	for _margin in [22, 16, 12]:
 		for _y in range(_margin, mapH - _margin):
@@ -164,7 +164,7 @@ func PickStart(grid: AStarGrid2D, mapW: int, mapH: int) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-## 10 格开外、走得到的一格。
+## 10 格开外，走得到的一格。
 func FarWalkable(grid: AStarGrid2D, start: Vector2i, mapW: int, mapH: int) -> Vector2i:
 	for _radius in [FAR_RING, FAR_RING + 2]:
 		for _dx in range(-_radius, _radius + 1):
@@ -179,7 +179,7 @@ func FarWalkable(grid: AStarGrid2D, start: Vector2i, mapW: int, mapH: int) -> Ve
 	return Vector2i(-1, -1)
 
 
-## 附近一个实心格，且它旁边有一格可达、且比出发格更接近点击点。
+## 附近一个实心格，且它旁边有一格可达，且比出发格更接近点击点。
 ## 起点是半径 8 的空地，所以从 8 圈外开始找；13 圈内保证落在视野窗口里。
 func SolidWithReachableNeighbor(grid: AStarGrid2D, start: Vector2i, mapW: int,
 		mapH: int, reach: Dictionary) -> Vector2i:
@@ -208,7 +208,7 @@ func Closer(cell: Vector2i, click: Vector2i, from: Vector2i, mapH: int) -> bool:
 	return _cellPx.distance_to(_clickPx) < _fromPx.distance_to(_clickPx)
 
 
-## 10 格范围外、可走的一格。
+## 10 格范围外，可走的一格。
 func OutsideRange(grid: AStarGrid2D, cells: Dictionary, start: Vector2i,
 		mapW: int, mapH: int) -> Vector2i:
 	for _radius in [11, 12]:

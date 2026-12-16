@@ -1,9 +1,9 @@
 extends Node
 
-## 飞鸟夜间规则探针（机械验证，不渲染世界、不改系统时间）。
+## 飞鸟夜间规则探针（机械验证，不渲染世界，不改系统时间）。
 ##
 ## 规则（11-03 改成"收工请求"这一套）：ClockMgr.IsLive() 且 not isDay() 时——
-##   a) 不再生成新鸟、待生成计时清 0；
+##   a) 不再生成新鸟，待生成计时清 0；
 ##   b) 场上每只鸟只在"白天→黑夜"那一次边沿各发一次收工请求，不每帧重发；
 ##   c) 请求那一刻问一次视野：已经到"视野外两格"这条回收线就回池（走对象池那条原路，
 ##      不靠 visible=false），还在画面里就绝不消失，改以当前点为新起点重摇一条航线继续飞；
@@ -13,7 +13,7 @@ extends Node
 ## 注入开关 set_night_override()：headless 里改不了时钟时分，不碰产品路径。
 ##
 ## 鸟的执行器用假鸟（同一个方法集）驱动，world 侧用真的 bird_layer，
-## 视野用真的 map_root/Control 摆出 1280×720、zoom 0.5（世界矩形 2560×1440）。
+## 视野用真的 map_root/Control 摆出 1280×720，zoom 0.5（世界矩形 2560×1440）。
 ##
 ## 用法：
 ##   Godot --headless --path . res://tests/BirdNightProbe.tscn
@@ -103,7 +103,7 @@ class FakeFog:
 		return true
 
 
-## 假对象池：只记录 release，谁被收、收了几次都看得见。
+## 假对象池：只记录 release，谁被收，收了几次都看得见。
 class FakePool:
 
 	var released: Array = []
@@ -184,7 +184,7 @@ func CheckPureRule() -> void:
 
 ## 回收线：视野边界外两格（≈197 像素），画面里一律 false，贴线即算到线。
 ## 航线终点 B 就画在这条线上，判据若不含线上这段，鸟到 B 会被算成"还在画面里"，
-## 于是每趟都续飞、永远不回池（11-03 实测过 7 趟 0 回收），所以这条必须单独钉住。
+## 于是每趟都续飞，永远不回池（11-03 实测过 7 趟 0 回收），所以这条必须单独钉住。
 func CheckReleaseLine(layer: Node, view: Rect2) -> void:
 	var _center := view.get_center()
 	var _inView := Vector2(view.position.x + 10.0, _center.y)
@@ -204,7 +204,7 @@ func CheckReleaseLine(layer: Node, view: Rect2) -> void:
 		"上边贴线同样要算到线（四条边一个口径）")
 
 
-## 夜里：计时清 0、一只都不刷。
+## 夜里：计时清 0，一只都不刷。
 func CheckNightSuppression(layer: Node) -> void:
 	layer.call("SetNightOverride", 1)
 	layer.set("birdTimer", 0.0)
@@ -218,7 +218,7 @@ func CheckNightSuppression(layer: Node) -> void:
 
 
 ## 夜里已在场（还停在树上）的一只鸟：入夜那一下发一次收工请求；它还在画面里 ⇒
-## 起飞、就地以当前点重摇一条新航线继续飞（不瞬移、绝不在画面里被收），
+## 起飞，就地以当前点重摇一条新航线继续飞（不瞬移，绝不在画面里被收），
 ## 一路飞到回收线才回池，回收那一帧必须已经在线上/线外。
 func CheckExistingBird(layer: Node, root: Node2D, view: Rect2) -> void:
 	var _bird := FakeBird.new()
@@ -273,7 +273,7 @@ func CheckExistingBird(layer: Node, root: Node2D, view: Rect2) -> void:
 		"nightReleaseOnLine",
 		"回收那一帧脚点 %s 还在回收线以内" % str(_releaseGround))
 	Check(_releaseFrame >= 0 and _releaseGround.x > view.end.x, "nightReleaseDirection",
-		"贴左边、画面里的鸟应横穿画面后从右侧出屏，回收点 %s" % str(_releaseGround))
+		"贴左边，画面里的鸟应横穿画面后从右侧出屏，回收点 %s" % str(_releaseGround))
 	Check(_bird.visible, "nightReleaseNotHidden",
 		"回收不是靠 visible=false：可见性被谁直接关了")
 	Check(int(layer.get("birdsActive")) == 0, "nightActiveDec",

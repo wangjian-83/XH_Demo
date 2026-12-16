@@ -1,6 +1,6 @@
 extends Node
 
-## 死亡入口探针（施工清单第 4 步）：Topics.MONSTER_DIED 主题在、账本 handle_death 全链路。
+## 死亡入口探针（施工清单第 4 步）：Topics.MONSTER_DIED 主题在，账本 handle_death 全链路。
 ## 拆件桩完全复刻 WorldView.despawn_object 口径（= 仓库 remove_at），验证：
 ## 记死 → 拆件 → 仓库信号回流不二次记；重复消息幂等；未知 id 拒；绕过消息直拆也翻死槽。
 ## 全程内存，不写任何存档文件。
@@ -75,9 +75,9 @@ func Run() -> void:
 	Check(_despawned == [_wolf0Cell], "拆件按出生格执行（despawn_object 口径）")
 	Check(_store.At(_wolf0Cell).is_empty(), "物件已从仓库拆掉")
 	Check(_ledger.Total() == 3 and _ledger.AliveCount() == 2 and _ledger.DeadCount() == 1,
-		"信号回流不二次记（总量 3、存活 2、死亡 1）")
+		"信号回流不二次记（总量 3，存活 2，死亡 1）")
 
-	# 2) 幂等：同一只再发一条死亡消息，拒掉、不二次拆。
+	# 2) 幂等：同一只再发一条死亡消息，拒掉，不二次拆。
 	Check(not _ledger.HandleDeath({"id": str(_wolf0["id"])}), "重复死亡消息被拒")
 	Check(_despawned.size() == 1, "重复消息不二次拆件")
 
@@ -103,7 +103,7 @@ func Run() -> void:
 	Check(_ledger.Total() == 3 and _ledger.AliveCount() == 0 and _ledger.DeadCount() == 3,
 		"三只全灭：总量 3 不变（槽位守恒）")
 
-	# 6) 复活链路仍通：补回同 id → 槽复活、再发死亡消息又能接手。
+	# 6) 复活链路仍通：补回同 id → 槽复活，再发死亡消息又能接手。
 	var _back := {
 		"id": str(_wolf0["id"]), "type": "monster",
 		"x": int(_wolf0["x"]), "y": int(_wolf0["y"]),

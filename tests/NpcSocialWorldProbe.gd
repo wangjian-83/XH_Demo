@@ -7,7 +7,7 @@ extends Node
 ##   4) 真事件链路：taunt ×4 → 泼皮 angry → 商贩行为树切 soothe；
 ##       insult ×4 → 贤妻行为树切 hiding → hide 动作把她藏起来（token 不可见），
 ##       把状态时间顶到 31 秒 → 先探头并显形，再顶 4 秒 → 回 angry。
-## 只改探针内存（单位字典 / 情绪值），不写存档、不改地图文件。
+## 只改探针内存（单位字典 / 情绪值），不写存档，不改地图文件。
 ## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NpcSocialWorldProbe.tscn
 
 const GROUP_ID := "grp_ai_test3"
@@ -119,7 +119,7 @@ func Run() -> void:
 	Check(_smoothState,
 		"商贩行为树：附近有怒者 → ai_state == soothe（实测 %s）" % str(_vendorUnit.get("aiState", "")))
 
-	# ---- 4b) 贤妻躲藏：放回贤妻、摘掉商贩，insult ×4 → hiding → hide（token 不可见）。
+	# ---- 4b) 贤妻躲藏：放回贤妻，摘掉商贩，insult ×4 → hiding → hide（token 不可见）。
 	_units[str(_wife["key"])] = _wifeUnit
 	_units.erase(str(_vendor["key"]))
 	for _i in range(4):

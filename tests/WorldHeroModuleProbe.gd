@@ -37,7 +37,7 @@ func Check(ok: bool, label: String) -> void:
 		print("  FAIL ", label)
 
 
-## 假的旧 host：还带着已迁走的英雄状态键，模块必须无视它们、用自己的字段。
+## 假的旧 host：还带着已迁走的英雄状态键，模块必须无视它们，用自己的字段。
 func Host(state: Dictionary) -> Dictionary:
 	return {
 		"get__hero_cell": func() -> Variant: return Vector2i(5, 6),

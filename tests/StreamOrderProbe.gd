@@ -3,17 +3,17 @@ extends Node
 ## b-stream 流式层序 / 取还配对探针（机械验证，不跑断言库）：
 ## 启动 Kernel → 加载 WorldView.tscn → 等 _loaded → 把英雄沿 8 个方向移动 10 次，每次停稳后断言：
 ##  1) objects_layer 里参与层序的节点（Control 立绘 + fish_fx 鱼跳）按 z_index 升序后，
-##     逐对比较 _resort_sprites 同一把键（下沿 Y 升序、同 Y 中心 X 降序），且 z 允许 i+2 连续；
-##  2) 取还配对：流式矩形内 _stream_cells 与 stream_rect() 一致；_cell_tokens 只落在矩形内、
-##     属于 _stream_cells；已探索且有 spec/debris/树 的格必须有 token；Control token 父层正确、
-##     无孤儿、无重复。
+##     逐对比较 _resort_sprites 同一把键（下沿 Y 升序，同 Y 中心 X 降序），且 z 允许 i+2 连续；
+##  2) 取还配对：流式矩形内 _stream_cells 与 stream_rect() 一致；_cell_tokens 只落在矩形内，
+##     属于 _stream_cells；已探索且有 spec/debris/树 的格必须有 token；Control token 父层正确，
+##     无孤儿，无重复。
 ## 移动 10 次都通过才算 PASS。120 秒看门狗，结束时 quit。用法：
 ##   Godot --headless --path . res://tests/StreamOrderProbe.tscn
 ## 2026-11-14 口径更新（刷怪定案第 6 步拆雾 + 分组世界适配）：
 ##   层序枚举改走流式件 order_children()（token 在 grp_<type> 容器里）；父层断言接受类型组；
 ##   未探索锚点允许挂 token 但必须不可见；z 不再要求 i+2 连续（不可见 token 占 z），改验单调。
 ## 已知历史欠账（用 git stash 基线复核过，与刷怪改动无关，待专项排查）：
-##   1) 孤儿 Control：hero 尺寸、随英雄移动、不在 _cell_tokens/_follower_units——疑似队员
+##   1) 孤儿 Control：hero 尺寸，随英雄移动，不在 _cell_tokens/_follower_units——疑似队员
 ##      token 或旧英雄 token 泄漏；
 ##   2) 键顺序错：英雄横穿等 Y 下沿物件时，增量重排的脏键检测出现错位。
 ## 这两条让 ten_moves 保持红——不要为了让它变绿而弱化断言。
@@ -138,7 +138,7 @@ func Run() -> void:
 	Finish()
 
 
-## 选一个 1..6 格内、A* 能走到的目标：方向按 move_index 轮转，距离优先 2..4。
+## 选一个 1..6 格内，A* 能走到的目标：方向按 move_index 轮转，距离优先 2..4。
 func FindTarget(view: Node, moveIndex: int) -> Vector2i:
 	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	var _mapW := int(view.get("loader").get("MapW"))
@@ -210,7 +210,7 @@ func WaitStreamIdle(stream: Variant) -> void:
 		await get_tree().process_frame
 
 
-## 层序：按 z 升序排好后检查键单调（下沿 Y 升序、同 Y 中心 X 降序）。
+## 层序：按 z 升序排好后检查键单调（下沿 Y 升序，同 Y 中心 X 降序）。
 ## 活跃窗拆雾（刷怪定案第 6 步）后未探索 token 也占 z（挂着不可见），可见子集的 z
 ## 不再从 2 连续，所以不再验 z=i+2 连续，改验：z 在 [base, cap] 内 + 键单调。
 func CheckOrder(view: Node) -> String:
@@ -276,7 +276,7 @@ func KeyBefore(a: Vector2, b: Vector2) -> bool:
 
 
 ## 取还配对：stream_cells == rect；token 只落在 rect 内且属于 stream_cells；有内容必挂 token；
-## token 父层正确、无孤儿。返回 {ok, detail}。
+## token 父层正确，无孤儿。返回 {ok, detail}。
 func CheckPairing(view: Node) -> Dictionary:
 	var _stream: Variant = view.get("loader").get("ObjectStream")
 	var _fog: Variant = view.get("FogLayer")
@@ -309,7 +309,7 @@ func CheckPairing(view: Node) -> Dictionary:
 
 	# 新规则：token 仍挂在锚点，但锚点未探索时，只要它 footprint 内任一格已探索，
 	# 就允许挂（山体露出已探索区的那一角）。所以 token 可以在矩形外/未探索锚点，
-	# 但必须有“矩形内、已探索”的占地格撑着；完全没露出的仍不许挂。
+	# 但必须有“矩形内，已探索”的占地格撑着；完全没露出的仍不许挂。
 	var _cover: Dictionary = _stream.get("coverAnchors")
 	var _anchorExposed: Dictionary = {}
 	var _anchorCoverInRect: Dictionary = {}
@@ -325,7 +325,7 @@ func CheckPairing(view: Node) -> Dictionary:
 	for _rawCell in _tokens.keys():
 		var _cell: Vector2i = _rawCell
 		# 拆雾口径（刷怪定案第 6 步）：token 由窗口驱动挂着，雾只决定可见——
-		# 不可见的 token 可以在窗外、可以未探索；**可见**的才必须有已探索依据。
+		# 不可见的 token 可以在窗外，可以未探索；**可见**的才必须有已探索依据。
 		var _anyVisible := TokenCellVisible(_tokens, _cell)
 		if not _rectCells.has(_cell):
 			if _anyVisible and not (_anchorExposed.has(_cell) and _anchorCoverInRect.has(_cell)):

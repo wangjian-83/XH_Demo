@@ -41,7 +41,7 @@ func Run() -> void:
 	var _mapH := int(view.get("loader").get("_mapH"))
 	var _grid: AStarGrid2D = view.get("loader").get("_grid")
 	print("TREE_LAZY %s" % str(stream.get("lazyTrees")))
-	# 找一片有树、旁边有可走格的森林。
+	# 找一片有树，旁边有可走格的森林。
 	var _target := Vector2i(-1, -1)
 	var _stand := Vector2i(-1, -1)
 	var _start: Vector2i = view.get("heroView").get("_heroCell")

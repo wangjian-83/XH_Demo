@@ -3,7 +3,7 @@ extends Node
 ## 鱼窝停跳/静默/咬钩翻腾探针（真世界加载）：
 ##   A) 世界里能铺出鱼窝；
 ##   B) hold_spot：这窝 held=true，鱼跳计时冻结（把计时强制拨到点也照样不跳）；
-##   C) release_hold：held=false、进入 10 秒静默，静默里强制到点也不跳；
+##   C) release_hold：held=false，进入 10 秒静默，静默里强制到点也不跳；
 ##   D) 静默清零后：强制到点，鱼恢复起跳排程（next 被推到未来）；
 ##   E) set_bite(true/false)：鱼点标记的翻腾开关。
 ## 用法：Godot --headless --path . res://tests/FishHoldProbe.tscn
@@ -108,7 +108,7 @@ func ForceDue(spot: Dictionary) -> void:
 		(_raw as Dictionary)["next"] = -1.0
 
 
-## 全部计时是否仍停在“已到点”未动（=这窝被冻结、一条都没起跳）。
+## 全部计时是否仍停在“已到点”未动（=这窝被冻结，一条都没起跳）。
 func AllDue(spot: Dictionary) -> bool:
 	for _raw in spot["fish"]:
 		if float((_raw as Dictionary)["next"]) > 0.0:

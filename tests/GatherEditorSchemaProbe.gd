@@ -1,6 +1,6 @@
 extends Node
 
-## 采药/伐木编辑器探针：两张独立表、产出列表编辑器、数量模式与上下限。
+## 采药/伐木编辑器探针：两张独立表，产出列表编辑器，数量模式与上下限。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/GatherEditorSchemaProbe.tscn
 
 const SCHEMA := preload("res://Addons/DataEditor/DataSchema.gd")

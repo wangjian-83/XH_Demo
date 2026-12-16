@@ -10,9 +10,11 @@ func Available() -> bool:
 
 # 拉远端存档 .
 func LoadRemote() -> Dictionary:
+	# 网络服务 .
 	var _net: Variant = ResolveNet()
 	if _net == null:
 		return {"ok": false, "error": "offline"}
+	# 拉档响应 .
 	var _resp: Variant = await _net.GetSave()
 	if not (_resp is Dictionary):
 		return {"ok": false, "error": "badResponse"}
@@ -21,9 +23,11 @@ func LoadRemote() -> Dictionary:
 
 # 上传存档 .
 func Upload(rev: int, body: Dictionary) -> Dictionary:
+	# 网络服务 .
 	var _net: Variant = ResolveNet()
 	if _net == null:
 		return {"ok": false, "error": "offline"}
+	# 推档响应 .
 	var _resp: Variant = await _net.PutSave(rev, body)
 	if not (_resp is Dictionary):
 		return {"ok": false, "error": "badResponse"}
@@ -34,9 +38,11 @@ func Upload(rev: int, body: Dictionary) -> Dictionary:
 func ResolveNet() -> Variant:
 	if not is_instance_valid(Kernel):
 		return null
+	# 服务注册表 .
 	var _registry: ServiceRegistry = Kernel.Services
 	if _registry == null or not _registry.Has(ConstDefine.SERVICE_NET):
 		return null
+	# 网络服务实例 .
 	var _service: Variant = _registry.Require(ConstDefine.SERVICE_NET)
 	if _service == null:
 		return null

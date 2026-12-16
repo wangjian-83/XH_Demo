@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 挖掘数据层自测：类型只有宝藏/遗珍两类，各等级产出在等级表里、可被运行时索引。
+## 挖掘数据层自测：类型只有宝藏/遗珍两类，各等级产出在等级表里，可被运行时索引。
 ## 运行：godot --headless --path <项目> --script res://tests/TestDigTable.gd
 
 const SCHEMA := preload("res://Addons/DataEditor/DataSchema.gd")

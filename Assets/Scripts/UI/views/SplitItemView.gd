@@ -39,13 +39,16 @@ func OnOpen() -> void:
 	bag = int(Args.get("bag", -1))
 	maxQty = maxi(1, int(Args.get("maxQty", 1)))
 	qty = 1
+	# 取数据服务 .
 	var _data = DataMgr.Instance
+	# 按 uid 查当前物品堆叠 .
 	var _stack: Dictionary = _data.StackByUid(uid)
 	if _stack.is_empty():
 		itemNameLabel.text = "物件不存在"
 		hintLabel.text = "它可能已经被移动或消耗。"
 		confirmButton.disabled = true
 	else:
+		# 取物品定义填名称与图标 .
 		var _def: Dictionary = _data.Item(str(_stack.get("defId", "")))
 		itemNameLabel.text = "%s ×%d" % [str(_def.get("name", "")), int(_stack.get("qty", 1))]
 		icon.texture = HERO_PORTRAIT.ItemTexture(Kernel.Assets, _data, _def)
@@ -72,10 +75,12 @@ func Refresh() -> void:
 
 # 确认分离并回调 .
 func OnConfirm() -> void:
+	# 调用数据服务分离堆叠 .
 	var _result: Dictionary = DataMgr.Instance.SplitStack(uid, qty, bag)
 	if not bool(_result.get("ok", false)):
 		hintLabel.text = str(_result.get("message", "分离失败"))
 		return
+	# 取成功后的回调 .
 	var _callback: Variant = Args.get("onDone")
 	if _callback is Callable and (_callback as Callable).is_valid():
 		_callback.call(_result)

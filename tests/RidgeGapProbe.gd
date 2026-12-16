@@ -1,7 +1,7 @@
 extends Node
 
 ## 山脉断档诊断（只读）：拿当前 world.json 的山体，重跑一遍缝合，
-## 看不同「山脉缝合」间距能补上多少座山、还剩多少窄缝。不写回任何文件。
+## 看不同「山脉缝合」间距能补上多少座山，还剩多少窄缝。不写回任何文件。
 ## 运行：godot --headless --path <项目> res://tests/RidgeGapProbe.tscn
 
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")

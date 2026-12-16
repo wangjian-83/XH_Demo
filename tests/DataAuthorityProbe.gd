@@ -3,7 +3,7 @@ extends Node
 ## 数据权威插座探针（节 1）：
 ## 1. feature_flags 有 economyAuthority 且默认 local；
 ## 2. DataService 当前走本地块，货币/物品行为与拆分前逐字一致；
-## 3. 远端块形状存在（remote 模式、未实现返回），随时可填。
+## 3. 远端块形状存在（remote 模式，未实现返回），随时可填。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/DataAuthorityProbe.tscn
 
 const REMOTE_AUTHORITY_SCRIPT := preload("res://Assets/Scripts/Core/authority/RemoteDataAuthority.gd")
@@ -44,13 +44,13 @@ func Run() -> void:
 	Check("itemUid", not _uid.is_empty())
 	Check("itemRemove", DataMgr.Instance.RemoveUid(_uid, 1))
 	Check("itemRemoveOverFalse", not DataMgr.Instance.RemoveUid(_uid, 5))
-	# 远端块：形状在、未实现
+	# 远端块：形状在，未实现
 	var _remote: Variant = REMOTE_AUTHORITY_SCRIPT.new()
 	Check("remoteMode", str(_remote.call("AuthorityMode")) == "remote")
 	Check("remoteSpendFalse", not bool(_remote.call("SpendCurrency", DataMgr.Instance, "feather", 1)))
 	var _stub: Dictionary = _remote.call("GrantItem", DataMgr.Instance, "17", 1, -1)
 	Check("remoteGrantStub", str(_stub.get("error", "")) == "notImplemented")
-	# 变更通知插座：标脏回调、清空后不再回调
+	# 变更通知插座：标脏回调，清空后不再回调
 	var _sinkHits := [0]
 	Kernel.Saves.ChangeSink = func() -> void:
 		_sinkHits[0] += 1

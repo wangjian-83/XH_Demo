@@ -97,7 +97,7 @@ func Run() -> void:
 		talkEvents.clear()
 	var _inputUnit: Node = view.find_child("WorldInput", true, false)
 	Check(_inputUnit != null, "世界输入单元存在")
-	# 诊断：第一次交谈会弹对话窗——确认窗是开的、模态守卫/pause 状态，
+	# 诊断：第一次交谈会弹对话窗——确认窗是开的，模态守卫/pause 状态，
 	# 以及第二次直接调 input_interact 是否还能触发（区分“守卫挡住”vs“键路断了”）。
 	await get_tree().process_frame
 	print("PROBE diag modal=%s paused=%s" % [str(UIMgr.Instance.IsModalBlocking()), str(get_tree().paused)])

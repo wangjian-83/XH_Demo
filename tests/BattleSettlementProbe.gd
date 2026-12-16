@@ -94,8 +94,8 @@ func Run() -> void:
 	Check(str(_plainResult.get("outcome", "")) == "victory", "非世界遭遇：胜利照常")
 	Check(deaths.size() == 1, "非世界遭遇：不发 MONSTER_DIED")
 
-	# 4) 超时（打满回合）：即使蓝方血量占优、核心 winner=blue，也必须归"超时"——
-	#    不算胜利、不发奖励、不判世界怪死亡。这就是"必须输/必须打满回合"契约的关键口径。
+	# 4) 超时（打满回合）：即使蓝方血量占优，核心 winner=blue，也必须归"超时"——
+	#    不算胜利，不发奖励，不判世界怪死亡。这就是"必须输/必须打满回合"契约的关键口径。
 	var _timeoutService = MakeService({"worldMonsterId": "monster9",
 		"title": "遭遇", "level": 1, "source": "worldMonster"}, "blue", "timeout")
 	var _timeoutResult: Dictionary = _timeoutService.PrepareResult()

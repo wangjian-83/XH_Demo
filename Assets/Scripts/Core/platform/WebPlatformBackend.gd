@@ -1,9 +1,9 @@
 # 网页与抖音后端 , 经官方 tt 节点拿登录凭据与广告 .
 extends RefCounted
 
-# 平台登录结束回执 .
+# 平台登录结束信号。
 signal LoginFinished(result: Dictionary)
-# 激励视频结束回执 .
+# 激励视频结束信号。
 signal RewardAdFinished(result: Dictionary)
 
 # 登录超时秒数 .
@@ -33,13 +33,14 @@ var lastAdResult: Dictionary = {}
 var rewardAd: Node = null
 
 
-# 装配平台配置 .
+# 设置平台配置。
 func Setup(configRef: Dictionary) -> void:
 	config = configRef
 
 
 # 当前环境能否走 tt .
 func IsAvailable() -> bool:
+	# 抖音 tt 节点 .
 	var _ttNode := ResolveTt()
 	if _ttNode != null and _ttNode.has_method("is_run_in_tt"):
 		return bool(_ttNode.call("is_run_in_tt"))
@@ -50,6 +51,7 @@ func IsAvailable() -> bool:
 func ResolveTt() -> Node:
 	if ttNode != null and is_instance_valid(ttNode):
 		return ttNode
+	# 主循环对象 .
 	var _main := Engine.get_main_loop()
 	if _main is SceneTree:
 		ttNode = (_main as SceneTree).root.get_node_or_null("tt") as Node
@@ -60,16 +62,20 @@ func ResolveTt() -> Node:
 func Login() -> Dictionary:
 	if loginPending:
 		return {"ok": false, "error": "loginInFlight"}
+	# 抖音 tt 节点 .
 	var _ttNode := ResolveTt()
 	if _ttNode == null or not _ttNode.has_method("login_async"):
 		return {"ok": false, "error": "ttUnavailable"}
+	# 异步登录任务 .
 	var _task: Variant = _ttNode.call("login_async")
 	if _task == null or not (_task is Object):
 		return {"ok": false, "error": "ttUnavailable"}
+	# 标记登录中并启动超时计时 .
 	loginPending = true
 	loginSeq += 1
 	lastLoginResult = {}
 	StartTimeout(LOGIN_TIMEOUT_SECONDS, OnLoginTimeout.bind(loginSeq))
+	# 绑定登录成功和失败回调 .
 	if (_task as Object).has_signal("success"):
 		(_task as Object).connect("success", OnTtLoginSuccess, CONNECT_ONE_SHOT)
 	if (_task as Object).has_signal("fail"):
@@ -77,7 +83,7 @@ func Login() -> Dictionary:
 	if not (_task as Object).has_method("invoke"):
 		loginPending = false
 		return {"ok": false, "error": "ttUnavailable"}
-	# 不 await invoke , 结果经 success/fail 信号收口 .
+	# 这里不 await invoke，结果通过 success/fail 信号返回。
 	(_task as Object).call("invoke")
 	if not loginPending:
 		return lastLoginResult
@@ -89,6 +95,7 @@ func OnTtLoginSuccess(res: Variant) -> void:
 	if not loginPending:
 		return
 	loginPending = false
+	# 读取平台返回的授权码并发出登录完成信号 .
 	lastLoginResult = {
 		"ok": true,
 		"code": ReadString(res, ["code"], ""),
@@ -119,28 +126,35 @@ func OnLoginTimeout(seq: int) -> void:
 func ShowRewardAd(adUnitId: String = "") -> Dictionary:
 	if adPending:
 		return {"ok": false, "error": "adBusy"}
+	# 广告位 id .
 	var _unit := adUnitId
 	if _unit.is_empty():
 		_unit = str(config.get("rewardAdUnitId", ""))
 	if _unit.is_empty():
 		return {"ok": false, "error": "missingAdUnit"}
+	# 抖音 tt 节点 .
 	var _ttNode := ResolveTt()
 	if _ttNode == null or not _ttNode.has_method("create_rewarded_video_ad"):
 		return {"ok": false, "error": "ttUnavailable"}
+	# 激励视频广告对象 .
 	var _ad: Variant = _ttNode.call("create_rewarded_video_ad", {"adUnitId": _unit})
+	# 确认广告节点和广告位编号可用 .
 	if _ad == null or not (_ad is Node):
 		return {"ok": false, "error": "adCreateFailed"}
+	# 保存广告节点并开始展示流程 .
 	rewardAd = _ad as Node
 	adPending = true
 	adSeq += 1
 	lastAdResult = {}
 	StartTimeout(AD_TIMEOUT_SECONDS, OnRewardAdTimeout.bind(adSeq))
+	# 绑定广告加载，关闭和错误回调 .
 	if rewardAd.has_signal("on_load"):
 		rewardAd.connect("on_load", OnRewardAdLoad, CONNECT_ONE_SHOT)
 	if rewardAd.has_signal("on_close"):
 		rewardAd.connect("on_close", OnRewardAdClose)
 	if rewardAd.has_signal("on_error"):
 		rewardAd.connect("on_error", OnRewardAdError)
+	# 有加载步骤时先加载 , 否则直接展示 .
 	if rewardAd.has_signal("on_load") and rewardAd.has_method("load"):
 		rewardAd.call("load")
 	else:
@@ -198,6 +212,7 @@ func OnRewardAdTimeout(seq: int) -> void:
 
 # 起一个一次性的超时计时器 .
 func StartTimeout(seconds: float, callback: Callable) -> void:
+	# 主循环对象 .
 	var _main := Engine.get_main_loop()
 	if _main is SceneTree:
 		(_main as SceneTree).create_timer(seconds).timeout.connect(callback, CONNECT_ONE_SHOT)
@@ -205,6 +220,7 @@ func StartTimeout(seconds: float, callback: Callable) -> void:
 
 # 短震动 .
 func VibrateShort() -> void:
+	# 脚本桥接口 .
 	var _js := JsInterface()
 	if _js != null:
 		_js.vibrateShort({})
@@ -212,6 +228,7 @@ func VibrateShort() -> void:
 
 # 显示或隐藏侧边栏 .
 func SetSidebarHidden(hidden: bool) -> void:
+	# 脚本桥接口 .
 	var _js := JsInterface()
 	if _js != null and _js.has_method("setSidebarHidden"):
 		_js.setSidebarHidden({"hidden": hidden})
@@ -220,6 +237,7 @@ func SetSidebarHidden(hidden: bool) -> void:
 # 取 tt 的 JavaScript 接口 .
 func JsInterface() -> JavaScriptObject:
 	if ttJs == null and Engine.has_singleton("JavaScriptBridge"):
+		# JavaScriptBridge 单例 .
 		var _bridge: Object = Engine.get_singleton("JavaScriptBridge")
 		if _bridge != null and _bridge.has_method("get_interface"):
 			ttJs = _bridge.call("get_interface", "tt")
@@ -228,12 +246,14 @@ func JsInterface() -> JavaScriptObject:
 
 # 从回调数据里读布尔 .
 func ReadBool(source: Variant, keys: Array) -> bool:
+	# 读到的字段值 .
 	var _value: Variant = ReadValue(source, keys)
 	return false if _value == null else bool(_value)
 
 
 # 从回调数据里读字符串 .
 func ReadString(source: Variant, keys: Array, fallback: String) -> String:
+	# 读到的字段值 .
 	var _value: Variant = ReadValue(source, keys)
 	return fallback if _value == null else str(_value)
 
@@ -241,12 +261,15 @@ func ReadString(source: Variant, keys: Array, fallback: String) -> String:
 # 从字典或对象里按候选键取值 .
 func ReadValue(source: Variant, keys: Array) -> Variant:
 	if source is Dictionary:
+		# 逐个候选键查找 .
 		for _key in keys:
 			if (source as Dictionary).has(_key):
 				return (source as Dictionary)[_key]
 		return null
 	if source is Object:
+		# 逐个候选键查找 .
 		for _key in keys:
+			# 字段值 .
 			var _value: Variant = (source as Object).get(_key)
 			if _value != null:
 				return _value

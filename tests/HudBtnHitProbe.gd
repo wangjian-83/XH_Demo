@@ -1,7 +1,7 @@
 extends Node
 
 ## 临时探针：不同窗口尺寸下右侧按钮组的矩形与点击归属。
-## 用法： --resolution 720x1280 等；打印 shop/dig 矩形、重叠、点 shop 谁收到。
+## 用法： --resolution 720x1280 等；打印 shop/dig 矩形，重叠，点 shop 谁收到。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 

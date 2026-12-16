@@ -1,7 +1,7 @@
 extends Node
 
 ## 复现：快照地图 seed 2048524636 / 1024² 重新生成后，starts 引用的 town_0 是否还在 objects 里。
-## 逐拍监视 town_0 出现在哪一拍、何时消失。
+## 逐拍监视 town_0 出现在哪一拍，何时消失。
 
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
 const MAP_DOCUMENT := preload("res://Assets/Scripts/Adventure/MapDocument.gd")

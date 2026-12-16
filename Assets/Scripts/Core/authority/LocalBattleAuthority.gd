@@ -11,15 +11,16 @@ func Bind(serviceRef) -> void:
 	service = serviceRef
 
 
-# 开始战斗 , 服务缺失时返回未实现 .
+# 开始战斗。战斗服务没绑定时返回未实现错误。
 func Start(request: Dictionary) -> Dictionary:
 	if service == null or not service.has_method("StartBattle"):
 		return {"ok": false, "error": "notImplemented"}
+	# 开战结果 .
 	var _result: Dictionary = service.StartBattle(request)
 	state = {"request": request, "result": _result}
 	return _result
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_LOCAL

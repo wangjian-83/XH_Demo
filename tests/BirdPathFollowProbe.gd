@@ -1,6 +1,6 @@
 extends Node
 
-## 飞鸟路径执行器探针（机械验证，不渲染、不加载世界）。
+## 飞鸟路径执行器探针（机械验证，不渲染，不加载世界）。
 ##
 ## 用户 11-02 的规则：
 ##   1) 刷出时立刻算好整条轨迹，之后整段飞完之前不换目标；
@@ -299,7 +299,7 @@ func CheckCircleLeg() -> void:
 	_bird.queue_free()
 
 
-## 每只鸟的速度倍率：落在区间里、且确实有差别。
+## 每只鸟的速度倍率：落在区间里，且确实有差别。
 func CheckSpeedVary() -> void:
 	var _world := FakeWorld.new()
 	var _lo := 1.0e9

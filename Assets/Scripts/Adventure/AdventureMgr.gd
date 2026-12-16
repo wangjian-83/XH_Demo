@@ -2,12 +2,12 @@ class_name AdventureMgr
 extends RefCounted
 
 # adventure 模块固定入口 .
-# 常量: 空服务 .
+# 空服务脚本 , 模块未装载时使用 .
 const NULL_SERVICE := preload("res://Assets/Scripts/Adventure/NullAdventureService.gd")
 
-# 实例 .
+# 当前冒险服务实例 .
 static var Instance = null
-# 运行 .
+# 模块是否已经装载并激活 .
 static var live := false
 
 # 启动时先挂空服务 .
@@ -16,19 +16,19 @@ static func _static_init() -> void:
 	live = false
 
 
-# 绑定实现块, 标记已装载 .
+# 绑定真实服务并标记为已装载 .
 static func Bind(service) -> void:
 	Instance = service
 	live = true
 
 
-# 解绑实现块, 换回空服务 .
+# 解绑真实服务并换回空服务 .
 static func Unbind(service) -> void:
 	if Instance == service:
 		Instance = NULL_SERVICE.new()
 		live = false
 
 
-# is运行 .
+# 当前是否已经挂上真实冒险服务 .
 static func IsLive() -> bool:
 	return live

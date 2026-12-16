@@ -4,7 +4,7 @@ extends Node
 ##   1) 世界装好后，活跃窗里的怪都能挂上执行器（monster_guard）；
 ##   2) 怪脚下那格是封死的（怪禁止穿越）；
 ##   3) 把英雄传到一只怪附近（视野内）→ 行为树给出状态，怪真的在走（格表或迈步变化）；
-##   4) 英雄走远后执行器不报错、AI 进度还在。
+##   4) 英雄走远后执行器不报错，AI 进度还在。
 ## 战斗触发不在这里测（_monster_brain_probe 已锁"贴上只开一枪"），免得战斗视图干扰。
 ##
 ## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/MonsterWorldProbe.tscn
@@ -52,7 +52,7 @@ func Run() -> void:
 	var _hero: Vector2i = view.get("heroView").get("_heroCell")
 	var _slots: Dictionary = _ledger._slots()
 	Check(not _slots.is_empty(), "地图上有怪（%d 只）" % _slots.size())
-	# 选一只离英雄不远、旁边找得到 3 格站位的活怪
+	# 选一只离英雄不远，旁边找得到 3 格站位的活怪
 	var _pickedId := ""
 	var _pickedCell := Vector2i(-1, -1)
 	var _stand := Vector2i(-1, -1)
@@ -94,7 +94,7 @@ func Run() -> void:
 	var _after: Vector2i = _ledger._slot(_pickedId).get("atCell", _pickedCell)
 	Check(_after != _before or bool(_brain.IsMoving()),
 		"怪在按图走（%s -> %s，moving=%s）" % [str(_before), str(_after), str(_brain.IsMoving())])
-	# 4) 英雄走远：执行器不炸、AI 仍可用
+	# 4) 英雄走远：执行器不炸，AI 仍可用
 	view.get("inputView").call("TeleportHero", FarCell(_hero))
 	await get_tree().create_timer(0.7).timeout
 	Check(is_instance_valid(view), "英雄走远后世界正常")

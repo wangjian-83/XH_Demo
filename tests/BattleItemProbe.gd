@@ -1,9 +1,9 @@
 extends Node
 
-## 棋战道具探针（2026-11-14 定案第 1 项）：阵营道具池初始化、useItem 真实结算
-## （消耗 / 效果 / 目标合法非法）、AI useItem 真实计划（有 / 无道具、指定 / 自动挑、
-## has_item 棋战 ctx）、红方自带道具、托管出招来源断言（定案第 2 项）。
-## 用假 module/assets 喂图定义，不读盘（roleWarrior 例外：真图原文直接驱动）、不依赖 Kernel。
+## 棋战道具探针（2026-11-14 定案第 1 项）：阵营道具池初始化，useItem 真实结算
+## （消耗 / 效果 / 目标合法非法），AI useItem 真实计划（有 / 无道具，指定 / 自动挑，
+## has_item 棋战 ctx），红方自带道具，托管出招来源断言（定案第 2 项）。
+## 用假 module/assets 喂图定义，不读盘（roleWarrior 例外：真图原文直接驱动），不依赖 Kernel。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/BattleItemProbe.tscn
 
 const AISERVICE_SCRIPT := preload("res://Assets/Scripts/AI/AIService.gd")
@@ -77,7 +77,7 @@ const TREE_RED := {
 }
 
 
-## 假资产 / 假模块：图定义喂内存，不读盘、不依赖 Kernel（与 AiGraphsProbe 同一套）。
+## 假资产 / 假模块：图定义喂内存，不读盘，不依赖 Kernel（与 AiGraphsProbe 同一套）。
 class FakeAssets extends RefCounted:
 	var trees: Dictionary = {}
 
@@ -128,7 +128,7 @@ func Run() -> void:
 
 
 ## 造一场布好的战斗：蓝一(b1, 100/300, t_hit) / 蓝二(b2, 50/300) / 红一(r1, 400/400)。
-## b1(5,4)、b2(5,3)、r1(6,4) 手动落位（与 _battle_ctx_probe 同一套摆法）。
+## b1(5,4)，b2(5,3)，r1(6,4) 手动落位（与 _battle_ctx_probe 同一套摆法）。
 func MakeBattle(battleItems: Dictionary, enemyItems: Dictionary,
 		itemDefs: Dictionary, blueAi: String) -> GridBattle:
 	var _blue := {

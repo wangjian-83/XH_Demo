@@ -58,8 +58,11 @@ func ApplyState(_running: bool = false) -> void:
 
 # 重读时间并在分钟变化时重绘 .
 func Refresh() -> void:
+	# 当前游戏小时 .
 	var _hours: float = clock.TimeHours()
+	# 当前是否白天 .
 	var _day: bool = clock.IsDay()
+	# 当前游戏总分钟数 .
 	var _minute := int(floor(_hours * 60.0))
 	if _minute == shownMinute and _day == day:
 		return
@@ -72,19 +75,30 @@ func Refresh() -> void:
 
 # 绘制表盘, 刻度与指针 .
 func _draw() -> void:
+	# 表盘圆心 .
 	var _center := Vector2(size.x * 0.5, DIAL_CENTER_Y)
+	# 外圈颜色随昼夜切换 .
 	var _ring := DAY_RING if day else NIGHT_RING
 	draw_circle(_center, DIAL_RADIUS, DIAL_BG)
 	draw_arc(_center, DIAL_RADIUS, 0.0, TAU, 64, _ring, 2.0, true)
+	# 画十二个刻度 .
 	for _i in 12:
+		# 刻度方向角 .
 		var _angle := TAU * float(_i) / 12.0 - PI * 0.5
+		# 刻度单位方向 .
 		var _dir := Vector2(cos(_angle), sin(_angle))
+		# 每三格一个长刻度 .
 		var _longTick := _i % 3 == 0
+		# 刻度内端半径 .
 		var _inner := DIAL_RADIUS - (8.0 if _longTick else 6.0)
 		draw_line(_center + _dir * _inner, _center + _dir * (DIAL_RADIUS - 3.0), TICK_COLOR, 1.6 if _longTick else 1.0, true)
+	# 时针角度 .
 	var _hourAngle := TAU * fmod(hours, 12.0) / 12.0 - PI * 0.5
+	# 分针角度 .
 	var _minuteAngle := TAU * fmod(hours, 1.0) - PI * 0.5
+	# 时针方向 .
 	var _hourDir := Vector2(cos(_hourAngle), sin(_hourAngle))
+	# 分针方向 .
 	var _minuteDir := Vector2(cos(_minuteAngle), sin(_minuteAngle))
 	draw_line(_center, _center + _hourDir * 11.0, HAND_COLOR, 2.6, true)
 	draw_line(_center, _center + _minuteDir * 17.0, HAND_COLOR, 1.6, true)

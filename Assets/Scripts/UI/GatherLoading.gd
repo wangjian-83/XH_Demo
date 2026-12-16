@@ -47,6 +47,7 @@ func Begin(durationSeconds: float, label: String = "采集中") -> void:
 	duration = maxf(durationSeconds, 0.01)
 	elapsed = 0.0
 	running = true
+	# 重置标题与进度显示 .
 	titleLabel.text = label
 	progress.value = 0.0
 	percentLabel.text = "0%"
@@ -74,12 +75,14 @@ func ShowResult(success: bool, text: String, hold: float = RESULT_HOLD) -> void:
 	running = false
 	set_process(false)
 	KillResultTween()
+	# 收起读条控件只显示结果 .
 	progress.visible = false
 	percentLabel.visible = false
 	cancelButton.visible = false
 	resultLabel.visible = true
 	resultLabel.text = text
 	resultLabel.add_theme_color_override("font_color", ConstDefine.COLOR_GREEN if success else ConstDefine.COLOR_RED)
+	# 结果停留后自动收起 .
 	visible = true
 	resultTween = create_tween()
 	resultTween.tween_interval(maxf(hold, 0.0))
@@ -103,6 +106,7 @@ func _process(delta: float) -> void:
 	if not running:
 		return
 	elapsed += delta
+	# 把进度限制在 0 到 1 之间 .
 	var _t := clampf(elapsed / duration, 0.0, 1.0)
 	progress.value = _t * 100.0
 	percentLabel.text = "%d%%" % int(round(_t * 100.0))

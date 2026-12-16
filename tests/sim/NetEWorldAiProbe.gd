@@ -1,7 +1,7 @@
 extends Node
 
 ## E2-S5 探针（2026-12-11 按现 WorldSim 重写）：
-## 测 WorldSim 现役 AI 契约——装配/释放、调度器、脑生命周期、模型常量、
+## 测 WorldSim 现役 AI 契约——装配/释放，调度器，脑生命周期，模型常量，
 ## sim 源码禁词与视图委托口径。NPC/怪的单位与表现归视图所有，sim 只持有脑与调度器
 ## 并对外 tick，因此旧版"sim 自管单位演化"的用例已随架构迁移移出本探针。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldAiProbe.tscn

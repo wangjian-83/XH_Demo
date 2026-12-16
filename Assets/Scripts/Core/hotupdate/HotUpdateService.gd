@@ -17,7 +17,7 @@ var gameConfig: Dictionary = {}
 var running := false
 
 
-# 装配底座依赖 .
+# 保存底座相关对象。
 func Setup(kernelRef: Node, assetsRef: AssetGateway, platformRef: PlatformBridge, configRef: Dictionary) -> void:
 	kernel = kernelRef
 	assets = assetsRef
@@ -32,10 +32,13 @@ func IsEnabled() -> bool:
 
 # 当前已安装内容版本 .
 func CurrentVersion() -> String:
+	# 当前内容版本记录路径 .
 	var _path := "user://content/current.json"
 	if not FileAccess.file_exists(_path):
 		return ""
+	# 版本记录文本 .
 	var _text := FileAccess.get_file_as_string(_path)
+	# JSON 解析器 .
 	var _parser := JSON.new()
 	if _parser.parse(_text) != OK or not (_parser.data is Dictionary):
 		return ""
@@ -49,7 +52,9 @@ func CheckAndDownload() -> Dictionary:
 	if not IsEnabled():
 		return {"ok": true, "skipped": true, "reason": "disabled"}
 	running = true
+	# 远端清单地址 .
 	var _manifestUrl := str((gameConfig.get("update", {}) as Dictionary).get("manifestUrl", ""))
+	# 平台 CDN 基础地址 .
 	var _baseUrl := platform.GetCdnBaseUrl()
 	if _baseUrl.is_empty():
 		_baseUrl = str(gameConfig.get("cdnBaseUrl", ""))
@@ -59,15 +64,19 @@ func CheckAndDownload() -> Dictionary:
 		running = false
 		return {"ok": false, "error": "missingManifestUrl"}
 	Progress.emit(0, 1, "检查更新")
+	# 清单请求响应 .
 	var _response: Dictionary = await HttpUtil.RequestJson(self, _manifestUrl, HTTPClient.METHOD_GET, "", PackedStringArray(), 20.0)
 	if not bool(_response.get("ok", false)):
 		running = false
 		return {"ok": false, "error": str(_response.get("error", "manifestFailed"))}
+	# 清单数据 .
 	var _manifest: Variant = _response.get("data", {})
 	if not (_manifest is Dictionary):
 		running = false
 		return {"ok": false, "error": "manifestInvalid"}
+	# 清单字典 .
 	var _manifestDict := _manifest as Dictionary
+	# 远端内容版本号 .
 	var _version := str(_manifestDict.get("version", ""))
 	if _version.is_empty():
 		running = false
@@ -76,27 +85,39 @@ func CheckAndDownload() -> Dictionary:
 		running = false
 		Progress.emit(1, 1, "内容已是最新")
 		return {"ok": true, "skipped": true, "version": _version}
+	# 清单文件列表 .
 	var _files: Array = _manifestDict.get("files", [])
+	# 新版本安装目录 .
 	var _installRoot := "user://content/" + _version
 	if not EnsureDir(_installRoot):
 		running = false
 		return {"ok": false, "error": "mkdirFailed"}
+	# 旧版本目录 .
 	var _previousRoot := ""
+	# 当前已安装版本 .
 	var _installedVersion := CurrentVersion()
 	if not _installedVersion.is_empty() and _installedVersion != _version:
 		_previousRoot = "user://content/" + _installedVersion
+	# 待下载文件数 .
 	var _total := _files.size()
+	# 下载失败记录 .
 	var _failures: Array = []
+	# 逐个下载清单文件 .
 	for _i in range(_files.size()):
+		# 当前文件条目 .
 		var _entry: Variant = _files[_i]
 		if not (_entry is Dictionary):
 			continue
+		# 文件条目字典 .
 		var _fileInfo := _entry as Dictionary
+		# 去前导斜杠的相对路径 .
 		var _rel := str(_fileInfo.get("path", "")).trim_prefix("/")
 		if _rel.is_empty() or _rel.contains(".."):
 			_failures.append("invalidPath")
 			continue
+		# 期望的 sha256 值 .
 		var _expectedSha := str(_fileInfo.get("sha256", ""))
+		# 目标文件路径 .
 		var _target := _installRoot.path_join(_rel)
 		if FileMatches(_target, _expectedSha):
 			Progress.emit(_i + 1, _total, "已存在 " + _rel)
@@ -105,14 +126,17 @@ func CheckAndDownload() -> Dictionary:
 			_failures.append("mkdir:" + _rel)
 			continue
 		if not _previousRoot.is_empty():
+			# 旧版本里的源文件路径 .
 			var _source := _previousRoot.path_join(_rel)
 			if FileMatches(_source, _expectedSha) and CopyFile(_source, _target):
 				Progress.emit(_i + 1, _total, "复用 " + _rel)
 				continue
+		# 文件下载地址 .
 		var _fileUrl := str(_fileInfo.get("url", ""))
 		if _fileUrl.is_empty():
 			_fileUrl = _baseUrl.trim_suffix("/") + "/" + _rel
 		Progress.emit(_i, _total, "下载 " + _rel)
+		# 下载结果 .
 		var _downloaded := await DownloadWithRetry(_fileUrl, _target, _expectedSha)
 		if not bool(_downloaded.get("ok", false)):
 			_failures.append(_rel + ":" + str(_downloaded.get("error", "downloadFailed")))
@@ -121,15 +145,18 @@ func CheckAndDownload() -> Dictionary:
 	if not _failures.is_empty():
 		running = false
 		return {"ok": false, "error": _failures[0], "failures": _failures}
+	# 新版版本记录内容 .
 	var _current := {
 		"version": _version,
 		"installedAt": Time.get_unix_time_from_system(),
 		"files": _files,
 	}
+	# 写入新版本记录并清理旧版本 .
 	if not WriteTextAtomic("user://content/current.json", JSON.stringify(_current, "\t")):
 		running = false
 		return {"ok": false, "error": "manifestWriteFailed"}
 	CleanupOldVersions(_version)
+	# 让资源网关刷新到新版本 .
 	assets.Refresh()
 	running = false
 	Progress.emit(_total, _total, "更新完成")
@@ -138,16 +165,21 @@ func CheckAndDownload() -> Dictionary:
 
 # 带重试下载单个文件 , 并校验哈希 .
 func DownloadWithRetry(url: String, target: String, expectedSha256: String, attempts: int = 3) -> Dictionary:
+	# 临时分片文件路径 .
 	var _part := target + ".part"
+	# 最近一次下载错误 .
 	var _lastError := ""
+	# 按次数重试下载 .
 	for _attempt in range(attempts):
 		if FileAccess.file_exists(_part):
 			DirAccess.remove_absolute(_part)
+		# 本次下载结果 .
 		var _result: Dictionary = await HttpUtil.DownloadFile(self, url, _part, 90.0)
 		if not bool(_result.get("ok", false)):
 			_lastError = str(_result.get("error", "downloadFailed"))
 			continue
 		if not expectedSha256.is_empty():
+			# 实际文件 sha256 值 .
 			var _actual := Sha256File(_part)
 			if _actual.to_lower() != expectedSha256.to_lower():
 				_lastError = "sha256Mismatch"
@@ -155,9 +187,12 @@ func DownloadWithRetry(url: String, target: String, expectedSha256: String, atte
 				continue
 		if FileAccess.file_exists(target):
 			DirAccess.remove_absolute(target)
+		# 重命名结果 .
 		var _renamed := DirAccess.rename_absolute(_part, target)
 		if _renamed != OK:
+			# 分片文件字节 .
 			var _data := FileAccess.get_file_as_bytes(_part)
+			# 目标写入文件 .
 			var _out := FileAccess.open(target, FileAccess.WRITE)
 			if _out == null:
 				_lastError = "renameFailed"
@@ -171,9 +206,11 @@ func DownloadWithRetry(url: String, target: String, expectedSha256: String, atte
 
 # 清掉除当前版本外的旧内容目录 .
 func CleanupOldVersions(keep: String) -> void:
+	# 内容目录句柄 .
 	var _dir := DirAccess.open("user://content")
 	if _dir == null:
 		return
+	# 遍历内容子目录 .
 	for _name in _dir.get_directories():
 		if str(_name) == keep:
 			continue
@@ -182,11 +219,14 @@ func CleanupOldVersions(keep: String) -> void:
 
 # 递归删目录 .
 func RemoveDirRecursive(path: String) -> void:
+	# 目标目录句柄 .
 	var _dir := DirAccess.open(path)
 	if _dir == null:
 		return
+	# 遍历目录文件 .
 	for _name in _dir.get_files():
 		_dir.remove(_name)
+	# 遍历子目录 .
 	for _sub in _dir.get_directories():
 		RemoveDirRecursive(path.path_join(str(_sub)))
 	DirAccess.remove_absolute(path)
@@ -203,11 +243,14 @@ func FileMatches(path: String, expectedSha256: String) -> bool:
 
 # 复制文件 .
 func CopyFile(source: String, target: String) -> bool:
+	# 源文件读取句柄 .
 	var _input := FileAccess.open(source, FileAccess.READ)
 	if _input == null:
 		return false
+	# 源文件字节 .
 	var _data := _input.get_buffer(int(_input.get_length()))
 	_input.close()
+	# 目标写入文件 .
 	var _out := FileAccess.open(target, FileAccess.WRITE)
 	if _out == null:
 		return false
@@ -218,9 +261,11 @@ func CopyFile(source: String, target: String) -> bool:
 
 # 计算文件 sha256 .
 func Sha256File(path: String) -> String:
+	# 待校验文件句柄 .
 	var _file := FileAccess.open(path, FileAccess.READ)
 	if _file == null:
 		return ""
+	# 哈希计算上下文 .
 	var _context := HashingContext.new()
 	_context.start(HashingContext.HASH_SHA256)
 	while not _file.eof_reached():
@@ -238,7 +283,9 @@ func EnsureDir(path: String) -> bool:
 
 # 先写临时文件再替换 , 避免半截文件 .
 func WriteTextAtomic(path: String, text: String) -> bool:
+	# 临时写入路径 .
 	var _tmp := path + ".tmp"
+	# 临时文件写入句柄 .
 	var _file := FileAccess.open(_tmp, FileAccess.WRITE)
 	if _file == null:
 		return false
@@ -248,6 +295,7 @@ func WriteTextAtomic(path: String, text: String) -> bool:
 		DirAccess.remove_absolute(path)
 	if DirAccess.rename_absolute(_tmp, path) == OK:
 		return true
+	# 回退写入文件 .
 	var _fallback := FileAccess.open(path, FileAccess.WRITE)
 	if _fallback == null:
 		return false

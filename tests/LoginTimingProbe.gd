@@ -3,7 +3,7 @@ extends Node
 ## 登录时序探针：冷启动装模块 → 拉档 → PLAYER_LOADED 重放（新手包 / 自定义键位）。
 ## 判据：
 ## 1. Kernel.Boot() 后（拉档前）不写存档：dirty == false（防 20 秒防抖打未鉴权上传→自动重登）；
-## 2. 假服务器返回空档：load_remote 后新手包落进新档（flag=true、board 非空、dirty=true）；
+## 2. 假服务器返回空档：load_remote 后新手包落进新档（flag=true，board 非空，dirty=true）；
 ## 3. 服务器档带自定义键位：load_remote 后 InputMap 生效；
 ## 4. PLAYER_LOADED 幂等：二次派发不再重复发新手包。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/LoginTimingProbe.tscn

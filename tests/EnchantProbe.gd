@@ -5,7 +5,7 @@ extends Node
 ##  2) 附魔带触发：触发时机（攻击/受击）+ 技能编辑器里已有的附加技能；
 ##     范围技能对每个敌方目标独立结算附魔；受击触发即反击。
 ##  3) 只认已学会图纸；一件装备一个附魔位；重附覆盖旧附魔。
-##  4) 制作面板附魔页：列出已学会配方、选已穿戴目标、完成附魔。
+##  4) 制作面板附魔页：列出已学会配方，选已穿戴目标，完成附魔。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/EnchantProbe.tscn
 
 const GRID_BATTLE_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")
@@ -284,7 +284,7 @@ func ProbeCounterSkill() -> void:
 			int(_core.ByUid["enemy:q"].get("hp", 0.0)), int(_core.ByUid["hero:p"].get("hp", 0.0))])
 
 
-## 范围技能：每个敌方目标各自独立结算一次附魔（不合并、不重复范围放大）。
+## 范围技能：每个敌方目标各自独立结算一次附魔（不合并，不重复范围放大）。
 func ProbeAttackPerTarget() -> void:
 	var _core = GRID_BATTLE_SCRIPT.new()
 	var _hero := {
@@ -415,7 +415,7 @@ func ProbeRealBattleChain() -> void:
 				and not _seenEnchant:
 			_attackBeforeEnchant = true
 	Check(_hasEnchantEvent, "实战：战斗事件流带附魔标识")
-	Check(_attackBeforeEnchant, "实战：普通攻击伤害先结算、附魔后触发")
+	Check(_attackBeforeEnchant, "实战：普通攻击伤害先结算，附魔后触发")
 	var _logFound := false
 	for _line in _runtime.battleLog:
 		if str(_line).contains("触发「烈焰斩」"):

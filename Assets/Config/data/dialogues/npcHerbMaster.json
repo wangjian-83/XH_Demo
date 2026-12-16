@@ -54,7 +54,7 @@
       "Id": "openTeach",
       "Type": "panel",
       "Name": "打开传授列表",
-      "PanelId": "learn_list",
+      "PanelId": "learnList",
       "PanelArgs": {
         "teach": "百草堂 · 传授"
       },

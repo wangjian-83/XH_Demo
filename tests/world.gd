@@ -1,6 +1,6 @@
 extends Node
 
-## 世界场景自测：64x64 地图加载、物件/英雄生成、A* 走位。
+## 世界场景自测：64x64 地图加载，物件/英雄生成，A* 走位。
 
 const SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
@@ -245,7 +245,7 @@ func Run() -> void:
 					_deepCells += 1
 					if not _grid.is_point_solid(_waterCell2):
 						_waterBad += 1
-	Check(_waterBad == 0, "小水洼能走、成片水域挡路（浅%d/深%d，错%d）" % [_shallowCells, _deepCells, _waterBad])
+	Check(_waterBad == 0, "小水洼能走，成片水域挡路（浅%d/深%d，错%d）" % [_shallowCells, _deepCells, _waterBad])
 	var _start: Vector2i = _view.get("HeroView").get("HeroCell")
 	var _explored: Dictionary = _view.get("FogLayer").get("explored")
 	var _exploredBefore: int = _explored.size()
@@ -458,7 +458,7 @@ func FindWalkable(grid: AStarGrid2D, start: Vector2i) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-## 10 格开外、能走通的一格：用来验「不按 A 不限格数」。
+## 10 格开外，能走通的一格：用来验「不按 A 不限格数」。
 func FindFarWalkable(grid: AStarGrid2D, start: Vector2i, viewNode: Node) -> Vector2i:
 	var _region := grid.region.size
 	for _radius in [11, 12, 13]:

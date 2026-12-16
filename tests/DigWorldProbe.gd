@@ -127,7 +127,7 @@ func Run() -> void:
 			Check(DataMgr.Instance.GetCurrency("gold") == _gold2 and ItemCount() == _items2,
 				"空格挖掘不产出")
 
-		# HUD 真实入口：站在有货格上、面朝空地，按挖掘也要挖到脚下这格。
+		# HUD 真实入口：站在有货格上，面朝空地，按挖掘也要挖到脚下这格。
 		_ledger.setup([_firstRow], Callable(_sim, "DayNow"))
 		view.get("inputView").call("TeleportHero", _cell)
 		await get_tree().process_frame
@@ -214,7 +214,7 @@ func DigRowsFor(template: Dictionary, count: int) -> Array:
 	return _map.get("digCells", [])
 
 
-## 当前地图里找一格可走地面（非水非山、无物件）。
+## 当前地图里找一格可走地面（非水非山，无物件）。
 func OpenCell() -> Vector2i:
 	var _map: Dictionary = view.get("loader").get("map")
 	var _store = view.get("loader").get("objectStore")

@@ -2,7 +2,7 @@ extends Node
 
 ## 相机边缘抖动探针（只读产品代码，不改 WorldView/world_logic）。
 ## 覆盖矩阵：
-##   a) 四边中点 + 四角（网格坐标 x=0 / x=W-1 / y=0 / y=H-1、四角）；
+##   a) 四边中点 + 四角（网格坐标 x=0 / x=W-1 / y=0 / y=H-1，四角）；
 ##   b) 每档三种驱动：静止 / 朝边缘外走（含越界点击空操作）/ 沿边逐格横走；
 ##   c) 真实地图（256×512 > 视口）+ 逻辑地图尺寸改为 接近视口 / 单轴小于视口 / 双轴挤压；
 ##      最后再模拟一次窗口尺寸变化（看 map_clip.size 是否被 HUD/窗口改变）。
@@ -227,7 +227,7 @@ func CaseAlong(siteLabel: String, site: Dictionary, edgeCell: Vector2i) -> void:
 			s["idle"] = 0
 			return
 		# 停稳后至少留一帧让 _process 把镜头钳回去，且确认已经回到钳位框内，再点下一格；
-		# 否则会盖住钳位帧、复现不出用户看到的抖动。
+		# 否则会盖住钳位帧，复现不出用户看到的抖动。
 		var _idleFrames: int = int(s.get("idle", 0)) + 1
 		s["idle"] = _idleFrames
 		if _idleFrames < 3:
@@ -305,7 +305,7 @@ func CaseSizes() -> void:
 	await Settle(0.05)
 
 
-## 模拟窗口/HUD 改变 MapClip 尺寸：看相机是否只平移一次、还是逐帧来回。
+## 模拟窗口/HUD 改变 MapClip 尺寸：看相机是否只平移一次，还是逐帧来回。
 func CaseResize() -> void:
 	var _targetCell := Vector2i(mapW - 1, 0)
 	var _cell := NearestOpen(_targetCell, OPEN_SEARCH_RADIUS)
@@ -356,7 +356,7 @@ func RunCase(label: String, seconds: float, driver: Callable,
 	var _overMax := 0.0
 	var _firstFlipAt := -1
 	var _samples: Array = []
-	# 驱动状态必须由调用方给的这一份：along_* 靠它带 path/index，内部新建会把路径丢掉、用例空跑。
+	# 驱动状态必须由调用方给的这一份：along_* 靠它带 path/index，内部新建会把路径丢掉，用例空跑。
 	var _state: Dictionary = initialState
 	while Time.get_ticks_msec() - _start < _duration:
 		if driver.is_valid():

@@ -1,6 +1,6 @@
 extends Node
 
-## 三中心拆分自检（2026-11-10）：world_hud / world_loading 两个新 UI 场景可独立装载、薄句柄齐全。
+## 三中心拆分自检（2026-11-10）：world_hud / world_loading 两个新 UI 场景可独立装载，薄句柄齐全。
 ## 用法：Godot --headless --path . res://tests/UiSplitLoadProbe.tscn
 
 const HUD_SCENE := "res://Assets/Resources/UI/World/WorldHud.tscn"

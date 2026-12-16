@@ -1,6 +1,6 @@
 extends Node
 
-## 背包双击入口探针：面板里点两下符，增益真挂上、物品真扣掉、提示栏有反馈。
+## 背包双击入口探针：面板里点两下符，增益真挂上，物品真扣掉，提示栏有反馈。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/TalismanDblclickProbe.tscn --quit-after 900
 
 var passCount := 0

@@ -3,8 +3,8 @@ extends Node
 ## 实景里的"飞鸟"按钮探针：走产品同一条路（debug_panel.bird_requested → WorldView._on_debug_bird）。
 ## 只断言"点了之后屏幕上能不能真的看到鸟在动"：
 ##   a) 每次调用都成功（返回空串），且 _birds 里真的多出一条；
-##   b) 鸟出生在当前画面外、画面缓冲带以内；
-##   c) 连续计入 8 秒，它至少有 1 秒是"在画面里且可绘制（visible、fog_on）"的；
+##   b) 鸟出生在当前画面外，画面缓冲带以内；
+##   c) 连续计入 8 秒，它至少有 1 秒是"在画面里且可绘制（visible，fog_on）"的；
 ##   d) 玩家移动镜头之后，再点一次仍然能刷到画面里。
 ##
 ## 用法：
@@ -72,7 +72,7 @@ func Run() -> void:
 		str(_errors), _outsideOk, str(_layer.get("birdsActive") if _layer != null else -1)])
 	Check(_errors.is_empty(), "aClickAddsBird", str(_errors))
 	Check(_outsideOk >= 3, "bSpawnOutsideButNear",
-		"%d/4 次出生点既在画面外、又在缓冲范围内" % _outsideOk)
+		"%d/4 次出生点既在画面外，又在缓冲范围内" % _outsideOk)
 
 	# c) 盯住最后一只 8 秒：在画面里且可绘制。
 	var _birds: Array = _layer.get("birds")

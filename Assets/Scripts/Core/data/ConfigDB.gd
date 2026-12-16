@@ -12,10 +12,13 @@ func LoadJson(path: String, fallback: Variant = null) -> Variant:
 		return cache[path]
 	if not FileAccess.file_exists(path):
 		return fallback
+	# 配置文本 .
 	var _text := FileAccess.get_file_as_string(path)
 	if _text.is_empty():
 		return fallback
+	# JSON 解析器 .
 	var _parser := JSON.new()
+	# 解析返回码 .
 	var _err := _parser.parse(_text)
 	if _err != OK:
 		push_error("JSON 解析失败 %s:%d %s" % [path, _parser.get_error_line(), _parser.get_error_message()])
@@ -26,12 +29,16 @@ func LoadJson(path: String, fallback: Variant = null) -> Variant:
 
 # 读游戏主配置 , 并按平台覆盖对应段 .
 func Config() -> Dictionary:
+	# 基础配置副本 .
 	var _base: Dictionary = (LoadJson("res://Assets/Config/game.json", {}) as Dictionary).duplicate(true)
+	# 平台标识 .
 	var _platformId := str(_base.get("platformId", "desktop")).strip_edges()
 	if _platformId.is_empty():
 		_platformId = "desktop"
+	# 平台覆盖配置 .
 	var _overlay: Variant = LoadJson("res://Assets/Config/platform/%s.json" % _platformId, {})
 	if _overlay is Dictionary:
+		# 合并后的平台配置 .
 		var _merged: Dictionary = _base.get("platform", {})
 		_merged.merge(_overlay as Dictionary, true)
 		_base["platform"] = _merged

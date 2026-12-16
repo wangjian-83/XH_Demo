@@ -1,6 +1,6 @@
 extends Node
 
-## 临时探针：随机地图编辑器的"飞鸟"那一块面板——控件齐全、填的值能存、存了能读回来。
+## 临时探针：随机地图编辑器的"飞鸟"那一块面板——控件齐全，填的值能存，存了能读回来。
 ## 用法：Godot --headless --path . res://tests/BirdPanelProbe.tscn
 
 const PANEL_SCENE := "res://Addons/RandomMapEditor/MapEditorPanel.tscn"

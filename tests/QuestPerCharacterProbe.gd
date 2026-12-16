@@ -4,7 +4,7 @@ extends Node
 ## 1. 当前角色只认已存在的角色 id；
 ## 2. 进度写进角色自己的条目（meta/characters[i].quests），两个角色互不影响；
 ## 3. 进度随 meta 一起上传（upload_body 里带得走）；
-## 4. 没有当前角色时读空、写被拒绝。
+## 4. 没有当前角色时读空，写被拒绝。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/QuestPerCharacterProbe.tscn
 
 var passCount := 0
@@ -32,7 +32,7 @@ func _ready() -> void:
 func Run() -> void:
 	var _bootOk: bool = await Kernel.Boot()
 	Check("bootOk", _bootOk)
-	# 服务器档：两个角色，没有当前角色、没有任务进度
+	# 服务器档：两个角色，没有当前角色，没有任务进度
 	var _fake := FakeBackend.new()
 	_fake.cloud = {
 		"version": 3,

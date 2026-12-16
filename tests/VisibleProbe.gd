@@ -1,6 +1,6 @@
 extends Node
 
-## 现场探针：山脉 token 是否真的可见、HUD 挖掘按钮真实路径能否出货。
+## 现场探针：山脉 token 是否真的可见，HUD 挖掘按钮真实路径能否出货。
 ## 运行：Godot --headless --path <项目> res://tests/VisibleProbe.tscn --quit-after 8000
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"

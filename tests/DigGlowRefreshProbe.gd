@@ -1,6 +1,6 @@
 extends Node
 
-## 透视范围（屏幕视野）、跨格刷新、挖空与刷新回来的光晕差量更新。
+## 透视范围（屏幕视野），跨格刷新，挖空与刷新回来的光晕差量更新。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 

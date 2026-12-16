@@ -1,6 +1,6 @@
 extends Node
 
-## 树姿探针：只有秋树带回正参数（约 -20°、轴心在树干落地点 13%）。
+## 树姿探针：只有秋树带回正参数（约 -20°，轴心在树干落地点 13%）。
 ## 只读。运行：godot --headless --path <项目> res://tests/TreeTiltProbe.tscn
 
 const STREAM_SCRIPT := preload("res://Assets/Scripts/Adventure/ObjectStreamLayer.gd")

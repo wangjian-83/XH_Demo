@@ -1,6 +1,6 @@
 extends Node
 
-## 独立性检查：--disable-modules=audio 启动，AudioMgr 应退化为空执行块，调用一律无效返回、绝不报错。
+## 独立性检查：--disable-modules=audio 启动，AudioMgr 应退化为空执行块，调用一律无效返回，绝不报错。
 
 func _ready() -> void:
 	var _ok: bool = await Kernel.Boot()

@@ -1,7 +1,7 @@
 extends GameModule
 
-# 存档形状清理与新手包按 flag 幂等补发。登录页流程下模块先于拉档装载，
-# 所以不能在 Setup 里动存档（会被随后拉到的服务器档整包覆盖），改由 PLAYER_LOADED 驱动。
+# 清理存档数据，按 flag 补发新手包。新手包只发一次，重复触发不会重复发。
+# 登录时模块先装好，存档后拉，所以不能在 Setup 里改（会被服务器存档整个覆盖），改由 PLAYER_LOADED 触发。
 
 const CRAFT_SERVICE := preload("res://Assets/Scripts/Craft/CraftService.gd")
 
@@ -13,14 +13,16 @@ var Craft: Node
 var playerLoaded := -1
 
 
-# 装配数据服务、制作服务并登记 .
+# 装配数据服务，制作服务并登记 .
 func Setup() -> bool:
 	Service = DataService.new()
+	# 初始化数据服务并登记服务 .
 	if not Service.Setup(self):
 		push_error("DataService 初始化失败")
 		return false
 	RegisterService(ConstDefine.SERVICE_DATA, Service)
 	DataMgr.Bind(Service)
+	# 创建制作服务并绑定数据服务 .
 	Craft = CRAFT_SERVICE.new()
 	Craft.name = "CraftService"
 	add_child(Craft)

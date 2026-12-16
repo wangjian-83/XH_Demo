@@ -6,28 +6,28 @@ extends SceneTree
 ## 运行：在工程根执行
 ##   Godot_v4.5.2_console.exe --headless --script tools/CheckHardMetrics.gd
 ## 性质：只读。仅用 DirAccess 与 FileAccess 扫描 Assets/Scripts 下全部 .gd，
-##   不写、不改工程内任何文件；逐项给出通过与否，退出码 0 全过、1 有失败。
+##   不写，不改工程内任何文件；逐项给出通过与否，退出码 0 全过，1 有失败。
 ## 判据来源（docs 优先，各行报告内已标注）：
-##   一、资源前缀字面量：docs/结构优化清单_2026-11-01.md 块一5（底座 Core 与
+##   一，资源前缀字面量：docs/结构优化清单_2026-11-01.md 块一5（底座 Core 与
 ##       Autoload 应当持有；业务模块里剩下的只允许出现在 ModuleCatalog 与
-##       ConstDefine）＋ docs/施工单_disaster_layer、docs/施工单_bird_layer
+##       ConstDefine）＋ docs/施工单_disaster_layer，docs/施工单_bird_layer
 ##       自检口径（范式允许的逻辑脚本 preload 才可豁免）。
-##   二、类型注册声明：docs/施工单_bird_layer、docs/施工单_disaster_layer
+##   二，类型注册声明：docs/施工单_bird_layer，docs/施工单_disaster_layer
 ##       自检口径（新件范式禁用），全树期望为零。
-##   三、业务脚本内核引用：施工单自检口径（Kernel 代码行零命中，仅注释可提及）；
-##       业务范围＝九大模块目录，Core、Autoload、Boot 为底座件不计。
-##   四、前导空格缩进：施工单自检口径（全文制表符，行首空格零命中）。
-##   五、两大常量源漂移：docs/结构优化清单_2026-11-01.md 块一6（跨边界字段
+##   三，业务脚本内核引用：施工单自检口径（Kernel 代码行零命中，仅注释可提及）；
+##       业务范围＝九大模块目录，Core，Autoload，Boot 为底座件不计。
+##   四，前导空格缩进：施工单自检口径（全文制表符，行首空格零命中）。
+##   五，两大常量源漂移：docs/结构优化清单_2026-11-01.md 块一6（跨边界字段
 ##       只许 ConstDefine 一份）；同名即列明细，同名不同值即失败。
-##   六、单文件超长：阈值 3000 行为派发单指定（WorldView 瘦身验收线）。
+##   六，单文件超长：阈值 3000 行为派发单指定（WorldView 瘦身验收线）。
 ##   另注：docs/助手工作清单_2026-11-01.md 阶段 11.3 另有一套六项结构验收硬
-##   指标（实现类引用、跨模块 preload、回叫字符串、直连信号、判空守卫、无订
+##   指标（实现类引用，跨模块 preload，回叫字符串，直连信号，判空守卫，无订
 ##   阅消息），与本脚本六项口径不同，不在本脚本范围内。
 ## 自查纪律：全制表符缩进；无类型注册声明；源码零资源前缀字面量（前缀串与
 ##   关键字模式均由常量拼接而成，便于字面量级自查）。
 ## ====================================================================
 
-## 范式允许的逻辑脚本 preload 目标文件名（同模块装配件、逻辑件、词表件）。
+## 范式允许的逻辑脚本 preload 目标文件名（同模块装配件，逻辑件，词表件）。
 ## 新增脚本 preload 必须先在此登记，未登记者按违规计数。
 const PRELOAD_WHITELIST: Array[String] = [
 	"AdventureModelDefine.gd", "AILogic.gd", "BattleBoardLogic.gd",
@@ -65,7 +65,7 @@ func _init() -> void:
 	quit(_code)
 
 
-## 主流程：收集脚本、跑六项检查、汇总输出、落退出码。
+## 主流程：收集脚本，跑六项检查，汇总输出，落退出码。
 func Run() -> int:
 	preloadRegex = RegEx.create_from_string(
 		"preload\\s*\\(\\s*\"" + SCHEME + "([^\"]+)\"\\s*\\)")
@@ -81,8 +81,8 @@ func Run() -> int:
 		_texts[_rel] = _lines
 		_totalLines += _lines.size()
 	print("==== 六项硬指标只读复核 ====")
-	print("扫描根：", SCAN_ROOT, "；.gd 共 ", _files.size(), " 个、", _totalLines, " 行")
-	print("判据来源：docs/结构优化清单_2026-11-01.md 块一5、块一6；docs/施工单_bird_layer_2026-11-01.md 与 docs/施工单_disaster_layer_2026-11-01.md 自检口径；超长阈值 3000 行为派发单指定。")
+	print("扫描根：", SCAN_ROOT, "；.gd 共 ", _files.size(), " 个，", _totalLines, " 行")
+	print("判据来源：docs/结构优化清单_2026-11-01.md 块一5，块一6；docs/施工单_bird_layer_2026-11-01.md 与 docs/施工单_disaster_layer_2026-11-01.md 自检口径；超长阈值 3000 行为派发单指定。")
 	print("另注：docs/助手工作清单_2026-11-01.md 阶段 11.3 另有一套结构验收硬指标，不在本脚本口径内。")
 	print("")
 	var _rows: Array[String] = []
@@ -178,7 +178,7 @@ func CheckSchemeLiterals(files: Array[String], texts: Dictionary) -> String:
 	_head += " ＝ 底座豁免 " + str(_baseHits)
 	_head += " ＋ 范式 preload 豁免 " + str(_preloadHits)
 	_head += " ＋ 业务件违规 " + str(_total - _baseHits - _preloadHits) + "）"
-	_head += "\n　　口径：底座（Core、Autoload）豁免（结构清单块一5）；其余仅「逻辑脚本 preload」且目标名在白名单（现 "
+	_head += "\n　　口径：底座（Core，Autoload）豁免（结构清单块一5）；其余仅「逻辑脚本 preload」且目标名在白名单（现 "
 	_head += str(PRELOAD_WHITELIST.size())
 	_head += " 个）内可豁免（施工单范式）。"
 	if _bad.is_empty():
@@ -221,7 +221,7 @@ func CheckClassDecl(files: Array[String], texts: Dictionary) -> String:
 				_total += 1
 		if not _lnos.is_empty():
 			_filesWith += 1
-			_detail += "\n　　· " + _rel + "：L" + "、L".join(_lnos)
+			_detail += "\n　　· " + _rel + "：L" + "，L".join(_lnos)
 	var _head := "② 类型注册声明计数：" + ("PASS" if _total == 0 else "FAIL")
 	_head += "（" + str(_total) + " 处，分布在 " + str(_filesWith) + " 个文件）"
 	_head += "\n　　口径：全树期望 0（新件范式禁用，存量件待收口）。"
@@ -248,10 +248,10 @@ func CheckKernelRefs(files: Array[String], texts: Dictionary) -> String:
 				_total += 1
 		if not _lnos.is_empty():
 			_filesWith += 1
-			_detail += "\n　　· " + _rel + "：L" + "、L".join(_lnos)
+			_detail += "\n　　· " + _rel + "：L" + "，L".join(_lnos)
 	var _head := "③ 业务脚本 Kernel 代码行引用计数：" + ("PASS" if _total == 0 else "FAIL")
 	_head += "（" + str(_total) + " 行，分布在 " + str(_filesWith) + " 个文件）"
-	_head += "\n　　口径：九大模块目录为业务件；Core、Autoload、Boot 为底座不计；整行注释不计（施工单自检口径：代码零命中，注释可提及）。"
+	_head += "\n　　口径：九大模块目录为业务件；Core，Autoload，Boot 为底座不计；整行注释不计（施工单自检口径：代码零命中，注释可提及）。"
 	if _total == 0:
 		return _head
 	failTotal += 1
@@ -272,7 +272,7 @@ func CheckSpaceIndent(files: Array[String], texts: Dictionary) -> String:
 				_total += 1
 		if not _lnos.is_empty():
 			_filesWith += 1
-			_detail += "\n　　· " + _rel + "：L" + "、L".join(_lnos)
+			_detail += "\n　　· " + _rel + "：L" + "，L".join(_lnos)
 	var _head := "④ 前导空格缩进行计数：" + ("PASS" if _total == 0 else "FAIL")
 	_head += "（" + str(_total) + " 行，分布在 " + str(_filesWith) + " 个文件）"
 	_head += "\n　　口径：行首空白（制表符或空格）中出现空格即命中；全文制表符缩进为施工单自检口径。"
@@ -308,7 +308,7 @@ func CheckConstDrift(texts: Dictionary) -> String:
 		_detail += "\n　　· " + _cname + "：" + ("同名同值" if _va == _vb else "同名不同值")
 		_detail += "｜ConstDefine=" + Clip(_va) + "｜AdventureModelDefine=" + Clip(_vb)
 	var _head := "⑤ 两大常量源漂移：" + ("PASS" if _drift == 0 else "FAIL")
-	_head += "（ConstDefine " + str(_defsA.size()) + " 个、AdventureModelDefine " + str(_defsB.size()) + " 个；同名 " + str(_sameCount + _drift) + "，其中不同值 " + str(_drift) + "）"
+	_head += "（ConstDefine " + str(_defsA.size()) + " 个，AdventureModelDefine " + str(_defsB.size()) + " 个；同名 " + str(_sameCount + _drift) + "，其中不同值 " + str(_drift) + "）"
 	_head += "\n　　口径：同名即漂移风险列入明细；同名不同值即失败（结构清单块一6：跨边界字段只许 ConstDefine 一份）。"
 	if _detail == "":
 		_head += "\n　　两源无同名常量。"
@@ -354,7 +354,7 @@ func ValueAfterAssign(text: String) -> String:
 	return text.substr(_cut).strip_edges()
 
 
-## 括号配平计数：()、[]、{}；字符串字面量内不计，支持反斜杠转义。
+## 括号配平计数：()，[]，{}；字符串字面量内不计，支持反斜杠转义。
 func BracketBalance(text: String) -> int:
 	var _n := 0
 	var _inStr := false

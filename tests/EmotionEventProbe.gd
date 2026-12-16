@@ -3,7 +3,7 @@ extends SceneTree
 ## 情绪事件源探针（2026-11-14 定案第 3 项）：gift / reunion / attacked 三事件
 ## → 情绪加减 → 小翠Bt 切分支（happy 支线）→ 衰减回落。
 ## 消费端接线（世界侧订阅 / 送礼 dispatch）在 WorldView，此处锁
-## 数据 + 情绪层语义：事件表存在、阈值判定、性格系数、reunion_days 读取。
+## 数据 + 情绪层语义：事件表存在，阈值判定，性格系数，reunion_days 读取。
 ## 用真实情绪数据/图文件（res://Assets/Config），假 module/assets 喂 AIService，不依赖 Kernel。
 ## 另锁情绪阈值一致性（2026-11-14 追加）：小翠Bt 各情绪守卫的 bb_gt 阈值
 ## 必须与 emotions.json thresholds 对账（阈值改一边不改另一边 → 换不成分支）。

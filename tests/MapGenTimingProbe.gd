@@ -6,7 +6,7 @@ extends Node
 ## 2) 世界搭建分段计时 —— 按 WorldView.LoadWorld 的顺序复刻五段：
 ##    _setup_ground / _setup_layers / _setup_minimap / 树 specs 预建 / A* 网格。
 ##    搭建侧能 new 真件的用真件（FogMinimapLayer / ObjectStreamLayer + Kernel.Assets），
-##    specs 段绕开 build_objects_staged 的 await 分帧、直接按行调 _collect_tree_row 与
+##    specs 段绕开 build_objects_staged 的 await 分帧，直接按行调 _collect_tree_row 与
 ##    collect_map_object，量纯 CPU；像素循环按 WorldView 原样复刻。
 ## 产品代码零改动；输出 JSON 到 res://tests/mapGenTimingResults.json 供报告引用。
 
@@ -396,7 +396,7 @@ func DummyAspect() -> AspectRatioContainer:
 	return AspectRatioContainer.new()
 
 
-## 照抄 WorldView._alpha_image：首见贴图取原图、解压、缩到 96×96 后按实例 id 缓存。
+## 照抄 WorldView._alpha_image：首见贴图取原图，解压，缩到 96×96 后按实例 id 缓存。
 func ProbeAlphaImage(texture: Texture2D) -> Image:
 	var _key := texture.get_instance_id()
 	if alphaImages.has(_key):

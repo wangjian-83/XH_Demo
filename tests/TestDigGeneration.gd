@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 挖掘生成自测：固定数量精确、密度随区域、类型等级与区域怪物匹配、只存有货格。
+## 挖掘生成自测：固定数量精确，密度随区域，类型等级与区域怪物匹配，只存有货格。
 ## 运行：godot --headless --path <项目> --script res://tests/TestDigGeneration.gd
 
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")

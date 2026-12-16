@@ -1,10 +1,10 @@
 class_name QuestMgr
 extends RefCounted
 
-# quest 模块固定入口; 实现块由模块 setup 挂上、teardown 摘掉 .
-# 没装载时挂空执行块: Instance 恒不为 null, 调用点拿到的永远是同方法集对象 .
+# 任务模块固定入口 , 实现块由模块 setup 挂上 , teardown 摘掉 .
+# 没装载时挂空实现 , Instance 永不为 null , 调用方拿到的永远是同方法集对象 .
 
-# 空执行块 .
+# 空实现 .
 const NULL_SERVICE := preload("res://Assets/Scripts/Quest/NullQuestService.gd")
 
 # 当前实现块 .
@@ -13,7 +13,7 @@ static var Instance = null
 static var live := false
 
 
-# 启动先挂空执行块 .
+# 启动先挂空实现 .
 static func _static_init() -> void:
 	Instance = NULL_SERVICE.new()
 	live = false
@@ -25,7 +25,7 @@ static func Bind(service) -> void:
 	live = true
 
 
-# 解绑实现块, 换回空执行块 .
+# 解绑实现块, 换回空实现 .
 static func Unbind(service) -> void:
 	if Instance == service:
 		Instance = NULL_SERVICE.new()
@@ -37,19 +37,21 @@ static func IsLive() -> bool:
 	return live
 
 
-# 头顶“!”只问这一句: 任务能不能接 .
+# 头顶感叹号只问这一句 , 判断任务能不能接 .
 static func QuestAvailable(questId: String) -> bool:
 	return bool(Instance.QuestAvailable(questId))
 
 
 # 接取任务并挂材料爆率 .
 static func AcceptQuest(questId: String, lootBonus: float = 1.0) -> Dictionary:
+	# 接取任务返回结果 .
 	var _result: Variant = Instance.AcceptQuest(questId, lootBonus)
 	return _result if _result is Dictionary else {"ok": false, "message": "任务模块未就绪"}
 
 
-# 放弃任务: 清进度与材料爆率 .
+# 放弃任务 , 清空进度与材料爆率 .
 static func AbandonQuest(questId: String) -> Dictionary:
+	# 放弃任务返回结果 .
 	var _result: Variant = Instance.AbandonQuest(questId)
 	return _result if _result is Dictionary else {"ok": false, "message": "任务模块未就绪"}
 
@@ -71,6 +73,7 @@ static func AdvanceCollect(questId: String, itemId: String, qty: int) -> int:
 
 # 收集目标清单 .
 static func CollectRequirements(questId: String) -> Array:
+	# 收集目标查询结果 .
 	var _result: Variant = Instance.CollectRequirements(questId)
 	return _result if _result is Array else []
 
@@ -87,5 +90,6 @@ static func CanTurnIn(questId: String) -> bool:
 
 # 结算奖励, 返回中文文案行 .
 static func ClaimRewards(questId: String) -> Array:
+	# 奖励结算结果 .
 	var _result: Variant = Instance.ClaimRewards(questId)
 	return _result if _result is Array else []

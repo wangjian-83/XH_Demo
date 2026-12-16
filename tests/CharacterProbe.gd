@@ -1,6 +1,6 @@
 extends Node
 
-## 角色面板探针：场景能否加载、四块结构齐不齐、换包与换人有没有把显示刷对。
+## 角色面板探针：场景能否加载，四块结构齐不齐，换包与换人有没有把显示刷对。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/CharacterProbe.tscn --quit-after 900
 
 var passCount := 0
@@ -43,7 +43,7 @@ func Run() -> void:
 	Finish()
 
 
-## 宽度、贴右、整块在屏内。
+## 宽度，贴右，整块在屏内。
 func CheckPlacement(view: Control) -> void:
 	var _frame := view.find_child("Board", true, false) as Control
 	if _frame == null:
@@ -131,7 +131,7 @@ func CheckCategoryAndHint(view: Control) -> void:
 					_hasManual = true
 				if str(_child.text) == "技能" or str(_child.text) == "天赋" or str(_child.text) == "心法":
 					_banned += 1
-		Check(_banned == 0, "分类栏已去掉技能、天赋和旧称心法")
+		Check(_banned == 0, "分类栏已去掉技能，天赋和旧称心法")
 		Check(_hasManual, "分类栏显示秘籍")
 	var _scroll := view.find_child("HintScroll", true, false) as ScrollContainer
 	var _hint := view.find_child("Hint", true, false) as Label
@@ -237,7 +237,7 @@ func CheckDrag(view: Control) -> void:
 	Check(_frame.position.x + _frame.size.x <= view.size.x, "拖完仍在屏内 x=%.0f" % _frame.position.x)
 
 
-## 关闭按钮在屏内、点得掉。
+## 关闭按钮在屏内，点得掉。
 func CheckClose(view: Control) -> void:
 	var _button := view.find_child("CloseButton", true, false) as Button
 	if _button == null:

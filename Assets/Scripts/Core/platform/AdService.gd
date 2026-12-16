@@ -1,4 +1,4 @@
-# 广告服务 , 负责发奖闸门、重试、超时与存档刷新 .
+# 广告服务 , 负责发奖闸门，重试，超时与存档刷新 .
 extends Node
 
 # 发奖成功通知 .
@@ -27,17 +27,19 @@ var backendKind := "mock"
 var rewardHandler: Callable
 # 已发奖请求表 .
 var granted: Dictionary = {}
-# 是否暂停接广告 .
+# 是否暂停接广告。
 var paused := false
 # 是否正在展示 .
 var busy := false
 
 
-# 装配广告后端 .
+# 设置广告后端。
 func Setup(kernelRef: Node, gameConfig: Dictionary) -> void:
 	kernel = kernelRef
+	# 平台配置 .
 	var _platformValue: Variant = gameConfig.get("platform", {})
 	platformConfig = _platformValue if _platformValue is Dictionary else {}
+	# 指定广告后端名 .
 	var _backendName := str(platformConfig.get("backend", "")).strip_edges()
 	if _backendName.is_empty():
 		_backendName = "mock"
@@ -53,11 +55,13 @@ func Setup(kernelRef: Node, gameConfig: Dictionary) -> void:
 func GrantReward(requestId: String) -> Dictionary:
 	if requestId.is_empty():
 		return {"ok": false, "error": "missingRequestId"}
+	# 同一个请求编号只发一次奖励 .
 	if granted.has(requestId):
 		return {"ok": true, "granted": false, "duplicate": true, "requestId": requestId}
 	if granted.size() >= MAX_GRANTED:
 		granted.erase(granted.keys()[0])
 	granted[requestId] = true
+	# 记录已发奖并通知回调 .
 	if rewardHandler.is_valid():
 		rewardHandler.call(requestId)
 	RewardGranted.emit(requestId)
@@ -91,6 +95,7 @@ func ShowInterstitial(requestId: String = "") -> Dictionary:
 
 # 展示横幅 .
 func ShowBanner() -> Dictionary:
+	# 横幅广告位 id .
 	var _unit := UnitFor("banner")
 	if _unit.is_empty():
 		return {"ok": false, "kind": "banner", "error": "missingAdUnit"}
@@ -99,6 +104,7 @@ func ShowBanner() -> Dictionary:
 	if backend == null:
 		return {"ok": false, "kind": "banner", "error": "adBackendUnavailable"}
 	FlushSave()
+	# 展示横幅结果 .
 	var _result: Dictionary = backend.ShowBanner(_unit)
 	FlushSave()
 	_result["kind"] = "banner"
@@ -112,7 +118,7 @@ func HideBanner() -> void:
 		backend.HideBanner()
 
 
-# 暂停接广告 .
+# 暂停接广告。
 func Pause() -> void:
 	paused = true
 
@@ -122,7 +128,7 @@ func Resume() -> void:
 	paused = false
 
 
-# 当前是否暂停 .
+# 当前是否暂停。
 func IsPaused() -> bool:
 	return paused
 
@@ -138,8 +144,9 @@ func SetMockResponses(entries: Array) -> void:
 		backend.set("Responses", entries.duplicate())
 
 
-# 展示广告主流程：重试、超时、发奖 .
+# 展示广告主流程：重试，超时，发奖 .
 func ShowAd(kind: String, requestId: String) -> Dictionary:
+	# 广告位 id .
 	var _unit := UnitFor(kind)
 	if _unit.is_empty():
 		return {"ok": false, "kind": kind, "error": "missingAdUnit", "requestId": requestId}
@@ -152,10 +159,13 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 	# 后端在本机不可用时直接报错 , 不让调用方空等 .
 	if backend.has_method("IsAvailable") and not bool(backend.call("IsAvailable")):
 		return {"ok": false, "kind": kind, "error": "adBackendUnavailable", "requestId": requestId}
+	# 请求标识 .
 	var _rid := requestId if not requestId.is_empty() else MakeRequestId(kind)
 	busy = true
 	FlushSave()
+	# 已尝试次数 .
 	var _attempts := 0
+	# 广告结果字典 .
 	var _outcome: Dictionary = {"ok": false, "error": "notStarted"}
 	while _attempts < DEFAULT_MAX_ATTEMPTS:
 		_attempts += 1
@@ -166,6 +176,7 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 		if IsTerminalError(str(_outcome.get("error", ""))):
 			break
 	busy = false
+	# 返回结果 .
 	var _result := {
 		"ok": bool(_outcome.get("ok", false)),
 		"kind": kind,
@@ -174,16 +185,19 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 		"mode": "native" if IsNative() else "mock",
 		"backend": backendKind,
 	}
+	# 失败时记录错误并通知失败事件 .
 	if not bool(_result.get("ok", false)):
 		_result["error"] = str(_outcome.get("error", "adFailed"))
 		AdFailed.emit(kind, str(_result["error"]))
 		FlushSave()
 		return _result
 	if kind == "rewarded":
+		# 是否应发奖励 .
 		var _rewarded := bool(_outcome.get("rewarded", false))
 		_result["rewarded"] = _rewarded
 		_result["granted"] = false
 		if _rewarded:
+			# 发奖结果 .
 			var _grant := GrantReward(_rid)
 			_result["granted"] = bool(_grant.get("granted", false))
 			_result["duplicate"] = bool(_grant.get("duplicate", false))
@@ -197,12 +211,14 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 func IsTerminalError(error: String) -> bool:
 	if error.begins_with("missingAdUnit"):
 		return true
+	# 后端不可用或插件缺失时不再重试 .
 	if error.begins_with("adBackendUnavailable"):
 		return true
 	if error.begins_with("pluginMissing"):
 		return true
 	if error.begins_with("sdkInitFailed"):
 		return true
+	# 配置缺失或用户未看完视频也不需要重试 .
 	if error.begins_with("appIdEmpty"):
 		return true
 	if error.begins_with("notRewarded"):
@@ -210,20 +226,25 @@ func IsTerminalError(error: String) -> bool:
 	return false
 
 
-# 展示一次并等后端回执 .
+# 展示一次广告，等后端返回结果。
 func ShowOnce(kind: String, unit: String) -> Dictionary:
+	# 完成标记盒 .
 	var _done := [false]
+	# 结果回填盒 .
 	var _box := [{}]
+	# 展示成功回调 .
 	var _onShown := func(value: Dictionary) -> void:
 		if _done[0]:
 			return
 		_done[0] = true
 		_box[0] = value.duplicate(true)
+	# 监听后端展示结果 , 只接收一次 .
 	backend.Shown.connect(_onShown, CONNECT_ONE_SHOT)
 	if kind == "rewarded":
 		backend.ShowRewarded(unit)
 	else:
 		backend.ShowInterstitial(unit)
+	# 已等待秒数 .
 	var _waited := 0.0
 	while not _done[0]:
 		await get_tree().process_frame
@@ -237,8 +258,9 @@ func ShowOnce(kind: String, unit: String) -> Dictionary:
 	return _box[0]
 
 
-# 预加载一次并等后端回执 .
+# 预加载一次，等后端返回结果。
 func Preload(kind: String) -> Dictionary:
+	# 广告位 id .
 	var _unit := UnitFor(kind)
 	if _unit.is_empty():
 		return {"ok": false, "kind": kind, "error": "missingAdUnit"}
@@ -246,31 +268,39 @@ func Preload(kind: String) -> Dictionary:
 		return {"ok": false, "kind": kind, "error": "adPaused"}
 	if backend == null:
 		return {"ok": false, "kind": kind, "error": "adBackendUnavailable"}
+	# 完成标记盒 .
 	var _done := [false]
+	# 状态回填盒 .
 	var _box := [{"ok": true, "loaded": true}]
+	# 状态回调 .
 	var _onState := func(value: Dictionary) -> void:
 		if _done[0]:
 			return
 		_done[0] = true
 		_box[0] = value.duplicate(true)
+	# 超时回调 .
 	var _onTimeout := func() -> void:
 		if _done[0]:
 			return
 		_done[0] = true
 		_box[0] = {"ok": false, "error": "adLoadTimeout"}
 	backend.LoadState.connect(_onState, CONNECT_ONE_SHOT)
+	# 超时计时器 .
 	var _timer := get_tree().create_timer(AD_TIMEOUT_SECONDS)
 	_timer.timeout.connect(_onTimeout, CONNECT_ONE_SHOT)
+	# 按广告类型开始预加载 .
 	if kind == "rewarded":
 		backend.PreloadRewarded(_unit)
 	else:
 		backend.PreloadInterstitial(_unit)
 	while not _done[0]:
 		await get_tree().process_frame
+	# 等待预加载结束并清理信号和计时器 .
 	if backend.LoadState.is_connected(_onState):
 		backend.LoadState.disconnect(_onState)
 	if _timer.timeout.is_connected(_onTimeout):
 		_timer.timeout.disconnect(_onTimeout)
+	# 加载状态结果 .
 	var _state: Dictionary = _box[0]
 	_state["kind"] = kind
 	return _state
@@ -283,7 +313,9 @@ func IsNative() -> bool:
 
 # 取某类广告的广告位 id .
 func UnitFor(kind: String) -> String:
+	# 预热广告位 id .
 	var _unit := ""
+	# 按广告类型读取配置里的广告位编号 .
 	match kind:
 		"rewarded":
 			_unit = str(platformConfig.get("rewardAdUnitId", ""))
@@ -291,6 +323,7 @@ func UnitFor(kind: String) -> String:
 			_unit = str(platformConfig.get("interstitialAdUnitId", ""))
 		"banner":
 			_unit = str(platformConfig.get("bannerAdUnitId", ""))
+	# 不是原生平台，又允许降级时，用模拟广告位。
 	if _unit.is_empty() and not IsNative() and ReadBool(platformConfig, ["adMockFallback"]):
 		return "mockUnit"
 	return _unit
@@ -300,6 +333,7 @@ func UnitFor(kind: String) -> String:
 func FlushSave() -> void:
 	if kernel == null:
 		return
+	# 存档仓库 .
 	var _saves: Variant = kernel.get("Saves")
 	if _saves is Object and is_instance_valid(_saves) and (_saves as Object).has_method("Flush"):
 		(_saves as Object).call("Flush")
@@ -312,6 +346,7 @@ func MakeRequestId(kind: String) -> String:
 
 # 从字典或对象里读布尔 .
 func ReadBool(source: Variant, keys: Array) -> bool:
+	# 读到的字段值 .
 	var _value: Variant = ReadValue(source, keys)
 	return false if _value == null else bool(_value)
 
@@ -319,12 +354,15 @@ func ReadBool(source: Variant, keys: Array) -> bool:
 # 从字典或对象里按候选键取值 .
 func ReadValue(source: Variant, keys: Array) -> Variant:
 	if source is Dictionary:
+		# 逐个候选键查找 .
 		for _key in keys:
 			if (source as Dictionary).has(_key):
 				return (source as Dictionary)[_key]
 		return null
 	if source is Object:
+		# 逐个候选键查找 .
 		for _key in keys:
+			# 字段值 .
 			var _value: Variant = (source as Object).get(_key)
 			if _value != null:
 				return _value

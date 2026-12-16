@@ -1,6 +1,6 @@
 extends Node
 
-## 输入路由单测：顺位、未覆写落空、通道隔离、inactive 跳过、注销、释放剔除、动作翻译。
+## 输入路由单测：顺位，未覆写落空，通道隔离，inactive 跳过，注销，释放剔除，动作翻译。
 
 const INPUT_SERVICE_SCRIPT := preload("res://Assets/Scripts/Input/InputService.gd")
 const INPUT_MODEL := preload("res://Assets/Scripts/Input/InputModel.gd")

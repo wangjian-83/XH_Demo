@@ -13,11 +13,13 @@ var warmAssets: Array = []
 # 装配技能与战斗服务 .
 func Setup() -> bool:
 	Skills = SkillService.new()
+	# 技能服务初始化失败就中止 .
 	if not Skills.Setup(self):
 		push_error("SkillService 初始化失败")
 		return false
 	RegisterService(ConstDefine.SERVICE_SKILLS, Skills)
 	Battles = BattleService.new()
+	# 战斗服务初始化失败就中止 .
 	if not Battles.Setup(self):
 		push_error("BattleService 初始化失败")
 		return false
@@ -28,6 +30,7 @@ func Setup() -> bool:
 
 # 登记战斗界面并订阅开战请求 .
 func Activate() -> bool:
+	# 界面管理器 .
 	var _ui = UIMgr.Instance
 	if _ui != null:
 		_ui.RegisterView(&"battle", "res://Assets/Resources/UI/Battle/TacticsView.tscn")
@@ -40,10 +43,12 @@ func Activate() -> bool:
 # 预热战斗核与界面场景, 避免首战卡顿 .
 func WarmBattleAssets() -> void:
 	warmAssets.append(load(BattleService.RUNTIME_PATH))
+	# 战斗界面场景 .
 	var _packed := load("res://Assets/Resources/UI/Battle/TacticsView.tscn") as PackedScene
 	if _packed == null:
 		return
 	warmAssets.append(_packed)
+	# 预热实例 .
 	var _warm: Node = _packed.instantiate()
 	if _warm != null:
 		_warm.free()
@@ -51,6 +56,7 @@ func WarmBattleAssets() -> void:
 
 # 收到开战请求就开战 .
 func OnBattleRequested(payload: Variant) -> void:
+	# 开战请求参数 .
 	var _request: Dictionary = payload if payload is Dictionary else {}
 	if _request.is_empty() or Battles == null:
 		return

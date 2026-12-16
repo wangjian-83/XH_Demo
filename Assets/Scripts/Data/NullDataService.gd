@@ -1,18 +1,16 @@
 class_name NullDataService
 extends RefCounted
 
-# data 模块没装载时的空执行块：方法集对准调用点，读给空结构，写什么也不做。
+# data 模块没装载时的空实现：方法集对准调用方，读给空结构，写什么也不做。
 # 故意不 extends DataService：模块目录整个删掉时这里照样能编译。
 # 方法名/参数/返回类型与 DataService.gd 的公开业务口一一对应；参数名带下划线前缀只为消掉未使用告警。
 
 # ------------------------------------------------------------------ tables
 
-# 调用点：UI/views/SettingsView.gd（重置存档后补初始数据）
 func SeedStarterIfNeeded() -> void:
 	pass
 
 
-# 调用点：Battle/BattleService.gd（items）、Battle/SkillService.gd（skills）、Battle/BattleUnitToken.gd（statuses）、Meta/MetaService.gd（affixes/equipBases）、Adventure/InteractionService.gd（resources）、Adventure/interactions/ChestProvider.gd（chests）、UI/CharacterSelectView.gd（heroes/scenes）
 func Table(_tableName: String) -> Variant:
 	return []
 
@@ -22,17 +20,14 @@ func CraftTable(_tableName: String) -> Variant:
 	return []
 
 
-# 调用点：Battle/TacticsView.gd（战利品名字）、Meta/MetaService.gd（材料定义）
 func Item(_defId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Adventure/WorldHeroView.gd（主角造型）、Meta/MetaService.gd（英雄底牌）
 func Hero(_heroId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（战利品技能名/队伍技能存在性）、AI/AIService.gd（技能行）
 func Skill(_skillId: String) -> Dictionary:
 	return {}
 
@@ -42,17 +37,14 @@ func Status(_statusId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（BuildEnemy 的底牌）
 func Enemy(_enemyId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（战利品法器名、器灵效果）
 func Artifact(_artifactId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（天赋名与属性修正）
 func Talent(_talentId: String) -> Dictionary:
 	return {}
 
@@ -67,17 +59,14 @@ func TalentNode(_talentNodeId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（装配心法）
 func HeartMethod(_heartId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（装备词条修正）
 func Affix(_affixId: String) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（附魔配方校验）
 func EnchantRecipe(_recipeId: String) -> Dictionary:
 	return {}
 
@@ -154,7 +143,6 @@ func StackAt(_slot: int) -> Dictionary:
 	return {}
 
 
-# 调用点：Meta/MetaService.gd（按 uid 找堆叠）
 func StackByUid(_uid: String) -> Dictionary:
 	return {}
 
@@ -268,7 +256,6 @@ func NewItemUids() -> Array:
 	return []
 
 
-# 调用点：Meta/MetaService.gd（按 uid 扣材料）；false = 没扣到
 func RemoveUid(_uid: String, _qty: int = 1) -> bool:
 	return false
 
@@ -278,7 +265,7 @@ func RemoveSlot(_slot: int, _qty: int = 1) -> bool:
 	return false
 
 
-# 用途：按物品数总数（读）；空执行块恒 0
+# 用途：按物品数总数（读）；空实现恒 0
 func CountItem(_defId: String) -> int:
 	return 0
 
@@ -305,7 +292,6 @@ func MergeHint(_slot: int) -> String:
 
 # ------------------------------------------------------------------ loot
 
-# 调用点：Battle/BattleService.gd（战后战利品）；空数组 = 这一局什么也没掉
 func GrantLoot(_poolKey: String, _count: int = 1, _rng: RandomNumberGenerator = null) -> Array:
 	return []
 
@@ -349,22 +335,18 @@ func ClearLootBonus() -> void:
 
 # ------------------------------------------------------------------ currencies
 
-# 调用点：UI/views/CharacterView.gd、CraftView.gd、LearnListView.gd、NpcShopView.gd、ShopView.gd（金币等货币）、Adventure/MonsterWorld.gd、NpcWorld.gd、WorldMonsterBridge.gd、WorldNpcView.gd、Craft/CraftRules.gd（货币余额）
 func GetCurrency(_key: String) -> int:
 	return 0
 
 
-# 调用点：Battle/BattleService.gd（战后金币与附魔尘）
 func AddCurrency(_key: String, _amount: int) -> void:
 	pass
 
 
-# 调用点：Craft/LandingEnchant.gd、UI/views/LearnListView.gd、NpcShopView.gd、ShopView.gd（扣费）；false = 没扣成
 func SpendCurrency(_key: String, _amount: int) -> bool:
 	return false
 
 
-# 调用点：Battle/BattleService.gd（胜场/总场统计）
 func AddStat(_key: String, _amount: int = 1) -> void:
 	pass
 

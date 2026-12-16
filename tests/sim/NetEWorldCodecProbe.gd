@@ -1,8 +1,8 @@
 extends Node
 
-## E2-S1 codec 探针：to_wire / from_wire 往返（Vector2i、格键字典、嵌套文档）
+## E2-S1 codec 探针：to_wire / from_wire 往返（Vector2i，格键字典，嵌套文档）
 ## + 迷雾位图（与 B4 RunSnapshot.pack_fog 同格式）+ RNG state 整数归一。
-## 不跑世界场景、不 boot Kernel；写好不跑，由主会话统一执行。
+## 不跑世界场景，不 boot Kernel；写好不跑，由主会话统一执行。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldCodecProbe.tscn
 
 const CODEC = preload("res://Assets/Scripts/Adventure/sim/WorldSimCodec.gd")
@@ -51,7 +51,7 @@ func TestCellMaps() -> void:
 	var _back: Dictionary = CODEC.CellsFromWire(_wire)
 	Check(Canon(_back) == Canon(_cells), "格键字典往返相等")
 	var _mixed: Dictionary = CODEC.CellsFromWire({"npc1": 1, "2,3": true})
-	Check(str(_mixed.get("npc1", "")) == "1" and bool(_mixed.get(Vector2i(2, 3), false)), "非格键保留、格键还原")
+	Check(str(_mixed.get("npc1", "")) == "1" and bool(_mixed.get(Vector2i(2, 3), false)), "非格键保留，格键还原")
 
 
 ## ---- 用例 3：嵌套文档往返 ----

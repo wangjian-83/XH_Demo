@@ -1,6 +1,6 @@
 extends Node
 
-## 刷怪入口自测：一条代码在指定格刷/拆，检查仓库、立绘规格、token、寻路封格。
+## 刷怪入口自测：一条代码在指定格刷/拆，检查仓库，立绘规格，token，寻路封格。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/SpawnProbe.tscn
 
 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")

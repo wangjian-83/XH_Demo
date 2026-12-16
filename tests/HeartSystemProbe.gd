@@ -1,6 +1,6 @@
 extends Node
 
-## 心法系统探针：节点定义效果、旧存档迁移、修炼结算（按角色）、面板切角色、废弃按钮确认删除。
+## 心法系统探针：节点定义效果，旧存档迁移，修炼结算（按角色），面板切角色，废弃按钮确认删除。
 ## 运行：godot --headless --path . res://tests/HeartSystemProbe.tscn
 
 const HEART_DEFINE := preload("res://Assets/Scripts/Data/HeartMethodDefine.gd")
@@ -135,7 +135,7 @@ func CheckPanel(meta) -> void:
 	var _canvas: Control = _view.get("canvas")
 	Check(int(_canvas.call("LevelOf", 2)) == 1, "剑客焚心节点 2 已修炼 1 层")
 
-	# 切换角色到蚌精：未掌握任何心法 → 列表为空、不显示未掌握条目、右侧清空
+	# 切换角色到蚌精：未掌握任何心法 → 列表为空，不显示未掌握条目，右侧清空
 	_view.call("OnHeroPressed")
 	await get_tree().process_frame
 	Check(str(_view.get("heroId")) == "蚌精", "点角色按钮切到蚌精")
@@ -159,7 +159,7 @@ func CheckPanel(meta) -> void:
 	Check(int(_canvas.call("LevelOf", 2)) == 1, "剑客自己的修炼层数保留")
 	Check(StateText(_rows, 0) == "已激活 2 / 17", "剑客行状态恢复已激活")
 
-	# 废弃按钮：弹确认框，确定后该心法从列表消失、清进度、腾出名额
+	# 废弃按钮：弹确认框，确定后该心法从列表消失，清进度，腾出名额
 	var _abandon: Button = _view.find_child("AbandonButton", true, false)
 	Check(_abandon != null and not _abandon.disabled, "已掌握时废弃按钮可用")
 	_view.call("OnAbandonPressed")

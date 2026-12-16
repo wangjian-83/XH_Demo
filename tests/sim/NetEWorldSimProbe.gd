@@ -1,7 +1,7 @@
 extends Node
 
 ## E2-S1 sim 探针：WorldSim 骨架/状态文档/命令错误码/时钟落账/同 seed 确定性 + 静态禁词守卫。
-## 不跑世界场景、不 boot Kernel、不读存档；写好不跑，由主会话统一执行。
+## 不跑世界场景，不 boot Kernel，不读存档；写好不跑，由主会话统一执行。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldSimProbe.tscn
 
 const SIM_SCRIPT = preload("res://Assets/Scripts/Adventure/sim/WorldSim.gd")
@@ -112,9 +112,9 @@ func TestStateDocument() -> void:
 	Check((_hero.get("path", [1]) as Array).is_empty(), "hero.path 为空")
 	Check(int(_hero.get("pathI", -1)) == 0 and is_equal_approx(float(_hero.get("stepT", 1.0)), 0.0), "hero.path_i / step_t 初值")
 	var _party: Dictionary = _st.get(MODEL.WKEY_PARTY, {})
-	Check(str(_party.get("controlledId", "")) == "1" and (_party.get("members", {}) as Dictionary).is_empty(), "party 控制 1 号、成员空")
+	Check(str(_party.get("controlledId", "")) == "1" and (_party.get("members", {}) as Dictionary).is_empty(), "party 控制 1 号，成员空")
 	var _fog: Dictionary = _st.get(PROTOCOL.STATE_FOG, {})
-	Check(int(_fog.get("w", 0)) == 32 and int(_fog.get("h", 0)) == 32 and str(_fog.get("bits", "x")) == "", "fog 尺寸对齐、位图空")
+	Check(int(_fog.get("w", 0)) == 32 and int(_fog.get("h", 0)) == 32 and str(_fog.get("bits", "x")) == "", "fog 尺寸对齐，位图空")
 	var _flags: Dictionary = _st.get(MODEL.WKEY_FLAGS, {})
 	Check(not bool(_flags.get("battleActive", true)) and int(_flags.get("gridRev", -1)) == 0, "flags 初值")
 	Check((_st.get(PROTOCOL.STATE_OBJECTS, [0]) as Array).is_empty(), "objects 空")

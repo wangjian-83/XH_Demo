@@ -1,7 +1,7 @@
 extends Node
 
 ## B2 网络提示探针：真 EventBus + FakeKernel，验证 NETWORK_STATE/NETWORK_ERROR → UI_TOAST
-## 的文案、kind、状态去重与跳过口径。
+## 的文案，kind，状态去重与跳过口径。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NetANotifierProbe.tscn
 
 const NETWORK_NOTIFIER_SCRIPT = preload("res://Assets/Scripts/Net/NetworkNotifier.gd")

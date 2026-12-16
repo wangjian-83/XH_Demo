@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## 六张图 BT 原生结构·行为探针（2026-11-16）
-##   1) 结构：根必须是选择器、没有黑板阶段变量、没有 set/add 阶段写入；
+##   1) 结构：根必须是选择器，没有黑板阶段变量，没有 set/add 阶段写入；
 ##   2) 行为：按 §16.4 的优先级，用直接喂 ctx 的方式验证每张图的守卫顺序与产出；
 ##   3) 对话：事件 ID 能命中各自的回应支线（say 动作只带 ID）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/BtNativeProbe.gd
@@ -78,7 +78,7 @@ func Run() -> void:
 		var _writes: Array = []
 		CollectWrites(_root, _writes)
 		Check(_writes.is_empty(), "%s 没有 set/add 阶段写入（发现：%s）"
-			% [_id, "、".join(_writes) if not _writes.is_empty() else "无"])
+			% [_id, " / ".join(_writes) if not _writes.is_empty() else "无"])
 		Check(not JSON.stringify(_graph).contains("advanceThenBody")
 			and not JSON.stringify(_graph).contains("fallbackUnknownMode"),
 			"%s 没有 advance_then_body / fallback_unknown_mode 旧骨架" % _id)

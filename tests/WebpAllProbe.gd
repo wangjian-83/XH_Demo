@@ -1,6 +1,6 @@
 extends Node
 
-## 一次性探针：全项目图片改走 WebP 后，两套内容是否等价、所有键是否取得到图、世界是否照常挂出物件。
+## 一次性探针：全项目图片改走 WebP 后，两套内容是否等价，所有键是否取得到图，世界是否照常挂出物件。
 
 
 const GRID := 96
@@ -160,7 +160,7 @@ func CheckTableKeys() -> void:
 		print("DIR %-9s webp=%d 取不到=%d" % [_dirName, _keys.size(), _bad])
 
 
-## 世界实例内部：主角三层、已登记物件贴图路径全部 .webp 且贴图非空
+## 世界实例内部：主角三层，已登记物件贴图路径全部 .webp 且贴图非空
 func CheckWorld() -> void:
 	var _upper: TextureRect = view.get("heroView").get("heroUpper")
 	var _legL: TextureRect = view.get("heroView").get("heroLegL")

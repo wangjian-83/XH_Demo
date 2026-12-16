@@ -25,6 +25,7 @@ func Activate() -> bool:
 	Ui.RegisterView(&"character", "res://Assets/Resources/UI/Views/CharacterView.tscn")
 	Ui.RegisterView(&"splitItem", "res://Assets/Resources/UI/Views/SplitItemView.tscn")
 	Ui.RegisterView(&"dialogue", "res://Assets/Resources/UI/Views/DialogueView.tscn")
+	# 商店, 制作, 钓鱼与功能面板场景 .
 	Ui.RegisterView(&"shop", "res://Assets/Resources/UI/Shop/ShopView.tscn")
 	Ui.RegisterView(&"craft", "res://Assets/Resources/UI/Craft/CraftView.tscn")
 	Ui.RegisterView(&"fishing", "res://Assets/Resources/UI/Fishing/FishingPanel.tscn")
@@ -33,6 +34,7 @@ func Activate() -> bool:
 	Ui.RegisterView(&"battleItems", "res://Assets/Resources/UI/Battle/BattleItemPanel.tscn")
 	Ui.RegisterView(&"talent", "res://Assets/Resources/UI/Meta/TalentView.tscn")
 	Ui.RegisterView(&"heartMethod", "res://Assets/Resources/UI/Meta/HeartMethodView.tscn")
+	# 订阅打开角色与设置请求 .
 	Events().Subscribe(Topics.CHARACTER_OPEN_REQUESTED, OnCharacterRequested, 0, false, self)
 	Events().Subscribe(Topics.SETTINGS_OPEN_REQUESTED, OnSettingsRequested, 0, false, self)
 	# 事件触发打开功能面板 .
@@ -46,6 +48,7 @@ func Activate() -> bool:
 func OnCraftFinished(payload: Variant) -> void:
 	if not (payload is Dictionary):
 		return
+	# 去掉首尾空白的提示文本 .
 	var _message := str((payload as Dictionary).get("message", "")).strip_edges()
 	if _message.is_empty():
 		return
@@ -72,17 +75,23 @@ func OnSettingsRequested(_payload: Variant) -> void:
 func OnPanelOpenRequested(payload: Variant) -> void:
 	if not (payload is Dictionary):
 		return
+	# 事件数据 .
 	var _data: Dictionary = payload
+	# 目标面板编号 .
 	var _panel := str(_data.get("panel", "")).strip_edges()
+	# 原始参数 .
 	var _rawArgs: Variant = _data.get("args", {})
+	# 规整为字典的参数 .
 	var _viewArgs: Dictionary = _rawArgs if _rawArgs is Dictionary else {}
 	match _panel:
+		# 按面板编号分派打开或提示未知 .
 		"npcShop":
 			OpenPanelOnce(&"npcShop", _viewArgs)
 		"learnList":
 			OpenPanelOnce(&"learnList", _viewArgs)
 		"craft":
 			OpenCraftFeature(_viewArgs)
+		# 天赋与心法共用直接打开 .
 		"talent", "heartMethod":
 			OpenPanelOnce(_panel, _viewArgs)
 		_:
@@ -93,7 +102,9 @@ func OnPanelOpenRequested(payload: Variant) -> void:
 func OpenCraftFeature(viewArgs: Dictionary) -> void:
 	if Ui.IsViewOpen(&"craft"):
 		Ui.CloseView(&"craft")
+	# 制作入口标识 .
 	var _door := str(viewArgs.get("door", "")).strip_edges()
+	# 复制后传给面板的参数 .
 	var _args := viewArgs.duplicate(true)
 	if not _door.is_empty():
 		_args["door"] = _door

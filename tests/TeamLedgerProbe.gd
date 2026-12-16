@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 世界队伍账本冒烟：单怪默认一队、team_id 多成员、挪格、移除、换队长、NPC 中立。
+## 世界队伍账本冒烟：单怪默认一队，team_id 多成员，挪格，移除，换队长，NPC 中立。
 ## 只跑数据，不碰真地图/节点/战斗。
 ##
 ## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/TeamLedgerProbe.gd

@@ -1,7 +1,7 @@
 extends Node
 
-## A2 通用鉴权请求出口探针：桩 NetService + FakeTransport/FakeKernel，验证 request() 透传壳、
-## 未鉴权拦截、body 透传、online/offline 状态机与"通用口不派发 NETWORK_ERROR"口径。
+## A2 通用鉴权请求出口探针：桩 NetService + FakeTransport/FakeKernel，验证 request() 透传壳，
+## 未鉴权拦截，body 透传，online/offline 状态机与"通用口不派发 NETWORK_ERROR"口径。
 ## 探针自行 new + setup + 注入假 transport，不需要真服务器；login/get_save/put_save 只做回归。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NetAGenericRequestProbe.tscn
 

@@ -1,6 +1,6 @@
 extends Control
 
-## 商城入口探针：世界 HUD 右侧按钮组的商城按钮——存在、在挖掘左侧同一行、点击打开 shop 视图。
+## 商城入口探针：世界 HUD 右侧按钮组的商城按钮——存在，在挖掘左侧同一行，点击打开 shop 视图。
 
 var passCount := 0
 var fail := 0

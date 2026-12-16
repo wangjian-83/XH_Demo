@@ -1,7 +1,7 @@
 extends Node
 
 ## 临时诊断探针（B11 回归排查）：只读解剖 user://world_cache/world.bin，
-## 核对 城镇/村庄包围区里的怪、建筑 block 与红格。不改任何数据。
+## 核对 城镇/村庄包围区里的怪，建筑 block 与红格。不改任何数据。
 
 const RUN_SNAPSHOT := preload("res://Assets/Scripts/Adventure/RunSnapshot.gd")
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")

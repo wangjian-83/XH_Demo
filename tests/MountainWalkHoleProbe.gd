@@ -5,7 +5,7 @@ extends Node
 ##   · 山/石 footprint 来自 object_stream_layer._mass_footprint（立绘 alpha 采样）；
 ##   · 寻路网格来自 WorldView.BuildGridStaged；
 ##   · 蓝格来自 interact_shapes（通道 + 交互点/点击点）。
-## 扫描全图：footprint 属于 mountain/rock、但 _grid 里不是 solid 的格 = 洞。
+## 扫描全图：footprint 属于 mountain/rock，但 _grid 里不是 solid 的格 = 洞。
 ## 每个洞标注放行来源：blue（某物件的蓝格）/ road（路地形兜底放行）/ other。
 ## 同时从出生点做八方向 BFS，标注洞是否真的走得到。
 
@@ -121,7 +121,7 @@ func Run() -> void:
 			_holes[_at] = true
 
 	# 从英雄实际落点 BFS：洞到底走不走得到。出生格被建筑压住时视图会挪到最近空地，
-	# 直接拿 map.starts 会在实心格起步、BFS 全空。
+	# 直接拿 map.starts 会在实心格起步，BFS 全空。
 	var _startCell: Vector2i = view.get("heroView").get("_heroCell")
 	if _startCell.x < 0 or _grid.is_point_solid(_startCell):
 		var _starts: Array = _map.get("starts", [])

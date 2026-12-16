@@ -135,7 +135,7 @@ func CheckDefaults() -> void:
 		"区间填反了没对调：%s~%s" % [str(_swapped.x), str(_swapped.y)])
 
 
-## B：一波固定 4 只、每只隔 2 秒放、这一波放完再隔 3 秒开下一波。
+## B：一波固定 4 只，每只隔 2 秒放，这一波放完再隔 3 秒开下一波。
 func CheckWaveAndGap() -> void:
 	layer.call("ConfigureFlight", {
 		"waveMin": 4, "waveMax": 4, "gapMin": 2.0, "gapMax": 2.0,
@@ -144,7 +144,7 @@ func CheckWaveAndGap() -> void:
 	var _count := Drive(20.0)
 	print("PROBE B 出生时刻 %s" % TimesText())
 	Check(_count >= 8, "b1WaveFlowed",
-		"20 秒里只刷出 %d 只（按 4 只一波、波间 3 秒应 >=8）" % _count)
+		"20 秒里只刷出 %d 只（按 4 只一波，波间 3 秒应 >=8）" % _count)
 	var _firstGaps := GapsBetween(born.slice(0, 4))
 	var _okWave := true
 	for _gap in _firstGaps:
@@ -180,7 +180,7 @@ func CheckPoolScales() -> void:
 	pool.registers = 0
 	layer.call("ConfigureFlight", {"maxActive": 8, "waveMin": 1, "waveMax": 1,
 		"gapMin": 0.0, "gapMax": 0.0, "restMin": 1.0, "restMax": 1.0})
-	# 开波那一帧只摇名额、不放鸟：驱动要超过"等待 + 一帧"才真取到节点、才登记池子。
+	# 开波那一帧只摇名额，不放鸟：驱动要超过"等待 + 一帧"才真取到节点，才登记池子。
 	Drive(1.5)
 	Check(int(pool.resident) == 8 and int(pool.limit) == 16, "d1PoolScaled",
 		"同屏 8 只时池子登记的是常驻 %d / 上限 %d，应为 8 / 16"
@@ -219,7 +219,7 @@ func CheckNightGate() -> void:
 		"勾了夜晚刷鸟，夜里 8 秒只刷出 %d 只（应 >=2）" % _allowed)
 
 
-## F：雨天刷鸟开关。雨圈圆心放在视野正中、半径 400 世界像素，肯定压住出生带。
+## F：雨天刷鸟开关。雨圈圆心放在视野正中，半径 400 世界像素，肯定压住出生带。
 func CheckRainGate() -> void:
 	SetRain(true, mapCenter, 400.0)
 	layer.call("ReleaseAllBirds")
@@ -238,12 +238,12 @@ func CheckRainGate() -> void:
 	# 雨再挪走：不压出生带时，取消勾选也照样能刷。
 	SetRain(false, mapCenter, 400.0)
 	Check(_blocked == 0, "f1RainClosed",
-		"取消雨天刷鸟、雨圈压住视野时，6 秒还是刷出 %d 只" % _blocked)
+		"取消雨天刷鸟，雨圈压住视野时，6 秒还是刷出 %d 只" % _blocked)
 	Check(_allowed >= 2, "f2RainOpen",
 		"勾着雨天刷鸟（默认），雨里 6 秒只刷出 %d 只" % _allowed)
 
 
-## G：轨迹勾选。只勾"短跳"→ 抽一百次全是短跳；全取消 → 摇不出航线、也不刷鸟。
+## G：轨迹勾选。只勾"短跳"→ 抽一百次全是短跳；全取消 → 摇不出航线，也不刷鸟。
 func CheckShapeWhitelist() -> void:
 	CenterCamera()
 	layer.call("ConfigureFlight", {"shapes": ["hop"]})

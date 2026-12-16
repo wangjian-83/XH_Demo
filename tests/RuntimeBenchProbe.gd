@@ -9,7 +9,7 @@ extends Node
 ## 每 60 帧一桶。轮间差值 = 该系统的每帧开销（同图同位置，干净对比）。
 ## 摘除法：只 remove_child，不 free；再按字段的空指针安全性决定是否置 null
 ## （见 NULL_SAFE_FIELDS）。产品代码零改动。
-## 采样前先跑一段丢弃的 warmup（默认 25 秒）：首段 full 被进场活动（节点入场、
+## 采样前先跑一段丢弃的 warmup（默认 25 秒）：首段 full 被进场活动（节点入场，
 ## 建图后残留的预热帧）抬到 1208us，后段只有 ~300us，不丢会把 bird 的差值算歪。
 ## 选 warmup 而不是"full 跑两遍"：只占一轮时长，且与后续轮同样落在稳定期。
 ## 另有 --mode=single：只跑一轮全新 boot 的全开，用于量跨图方差。
@@ -20,7 +20,7 @@ extends Node
 const RUN_SECONDS := 60.0
 const BUCKET_FRAMES := 60
 const SETTLE_SECONDS := 3.0
-## 第一次 settle 之后、正式采样之前丢弃的秒数：熬过进场活动的余温，full 首轮才贴稳定值。
+## 第一次 settle 之后，正式采样之前丢弃的秒数：熬过进场活动的余温，full 首轮才贴稳定值。
 const WARMUP_SECONDS := 25.0
 const FLOOR_FRAMES := 300
 const LOAD_DEADLINE_MS := 60000
@@ -30,12 +30,12 @@ const SPIKE_US := 20000.0
 ## 折算成现实时间只有十来秒，60 秒轮里大半是静默）。
 const DISASTER_TEST_HOURS := 1000.0
 ## remove_child 之后允许再置 null 的装配字段：视图里每一次直调都有 null / is_instance_valid
-## 守卫（_process 里的 bird/fish、_tick_world_events、_area_has_liftable 的空判补丁）。
-## 不放 _disaster_layer：它在视图里被直调（_is_wind_liftable、_trigger_disaster、
+## 守卫（_process 里的 bird/fish，_tick_world_events，_area_has_liftable 的空判补丁）。
+## 不放 _disaster_layer：它在视图里被直调（_is_wind_liftable，_trigger_disaster，
 ## DISASTER_TEST_RADIUS），且每帧成本挂在视图 _process 的 weather.RenderTick 闸门后面，
 ## remove_child 也停不掉，置 null 只会打一串报错。
 ## 不放 weather_layer：视图 pick_weather_cell(rng) 直调件，排班落天气就会撞 null；
-## 改先调件自身 teardown（_torn_down 置真、render_tick 恒返 0）再 remove_child。
+## 改先调件自身 teardown（_torn_down 置真，render_tick 恒返 0）再 remove_child。
 const NULL_SAFE_FIELDS := ["birdLayer", "fishLayer", "objectStream", "_worldEvents"]
 
 var runSeconds := RUN_SECONDS
@@ -72,7 +72,7 @@ func Run() -> void:
 		get_tree().quit(2)
 		return
 
-	# 不限帧、不省电：避免 sleep 污染采样。
+	# 不限帧，不省电：避免 sleep 污染采样。
 	# 注意：headless 下帧墙钟有引擎空闲节拍下限（空场景实测 ~6850us/帧），
 	# 逻辑开销低于该下限时墙钟差值恒为 0，所以主指标取 Performance.TIME_PROCESS。
 	Engine.max_fps = 0
@@ -193,9 +193,9 @@ func MeasureFloor() -> void:
 		FLOOR_FRAMES, _sumWall / float(FLOOR_FRAMES), _maxWall, _sumProc / float(FLOOR_FRAMES), _maxProc])
 
 
-## 丢弃的 warmup：settle 之后进场活动还有余温（节点入场、建图残留的预热帧、首用的
+## 丢弃的 warmup：settle 之后进场活动还有余温（节点入场，建图残留的预热帧，首用的
 ## 寻路/贴图），实测首轮 full 1208us 而后段只要 ~300us，不丢会把 bird 的差值算成负的。
-## 这里只等帧不采样、不计入任何 BENCH round；--warmup=N 可调，0 关掉。
+## 这里只等帧不采样，不计入任何 BENCH round；--warmup=N 可调，0 关掉。
 func Warmup() -> void:
 	var _start := Time.get_ticks_usec()
 	var _deadline := _start + int(warmupSeconds * 1000000.0)
@@ -224,7 +224,7 @@ func Detach(view: Node, field: String, key: String) -> void:
 		return
 	var _teardown := false
 	if field == "WeatherLayer":
-		# 天气件自带摘件闸门：teardown 后 render_tick 恒返 0、各天气更新早退，且实例仍可被
+		# 天气件自带摘件闸门：teardown 后 render_tick 恒返 0，各天气更新早退，且实例仍可被
 		# 视图 pick_weather_cell 直调（不会撞 null）。
 		_target.call("Teardown")
 		_teardown = true

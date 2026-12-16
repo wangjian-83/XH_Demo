@@ -1,7 +1,7 @@
 extends Node
 
 ## NPC 对白泡泡·真世界联动探针（2026-11-15）：
-## 真地图、真 AI：泼皮自己走到最近的 NPC 身边挑衅；对白层只读行为状态/情绪，
+## 真地图，真 AI：泼皮自己走到最近的 NPC 身边挑衅；对白层只读行为状态/情绪，
 ## 从 npc_speech.json 取台词，用头顶泡泡显示。断言真实运行中至少出现一句对白，
 ## 且句子的所有权（npc id → 台词表）正确，不是动作名。
 ## 用法：godot --headless --path . res://tests/NpcSpeechLiveProbe.tscn

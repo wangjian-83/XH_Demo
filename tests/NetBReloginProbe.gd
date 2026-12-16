@@ -95,7 +95,7 @@ func Run() -> void:
 	get_tree().quit(0 if fail == 0 else 1)
 
 
-## 首次上传 invalid_token/not_authed → 自动重登一次 → 第二次上传成功、dirty 清。
+## 首次上传 invalid_token/not_authed → 自动重登一次 → 第二次上传成功，dirty 清。
 func CaseReloginRetry(errorCode: String) -> void:
 	Reset()
 	saves.SetValue("flags/relogin", errorCode)
@@ -117,7 +117,7 @@ func CaseReloginRetry(errorCode: String) -> void:
 	Check("relogin_%s_written" % errorCode, written.has(SaveStore.REMOTE_PATH))
 
 
-## 重登失败：只试一次登录、不再传第二次，错误口径回到 invalid_token。
+## 重登失败：只试一次登录，不再传第二次，错误口径回到 invalid_token。
 func CaseReloginLoginFail() -> void:
 	Reset()
 	saves.SetValue("flags/relogin_fail", 1)
@@ -133,7 +133,7 @@ func CaseReloginLoginFail() -> void:
 	Check("reloginFailNoReloggedFlag", not _result.has("relogged"))
 
 
-## rev_conflict 原行为：回拉云档覆盖本地、不触发重登。
+## rev_conflict 原行为：回拉云档覆盖本地，不触发重登。
 func CaseRevConflictKept() -> void:
 	Reset()
 	saves.SetValue("profile/name", "loser")
@@ -151,7 +151,7 @@ func CaseRevConflictKept() -> void:
 	Check("conflictOnePut", backend.uploadCalls == 1)
 
 
-## rate_limited 原行为：queued 标记、dirty 保留、不触发重登。
+## rate_limited 原行为：queued 标记，dirty 保留，不触发重登。
 func CaseRateLimitedKept() -> void:
 	Reset()
 	saves.SetValue("flags/rate", 1)

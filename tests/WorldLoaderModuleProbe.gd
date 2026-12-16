@@ -1,6 +1,6 @@
 extends Node
 
-## 装载器模块自测：fake host + fake 世界层，证明层装配、层装配收尾与网格判定只走注入。
+## 装载器模块自测：fake host + fake 世界层，证明层装配，层装配收尾与网格判定只走注入。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/WorldLoaderModuleProbe.tscn
 
 const WORLD_LOADER := preload("res://Assets/Scripts/Adventure/WorldLoader.gd")

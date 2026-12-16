@@ -78,10 +78,10 @@ func TestSocialReadsGateway() -> void:
 	var _service: Node = SOCIAL_SERVICE_SCRIPT.new()
 	add_child(_service)
 	_service.call("Setup", Kernel, {})
-	Check(bool(_service.call("IsEnabled", "chat")) == false, "game_config 空、真 Kernel → chat 关")
-	Check(bool(_service.call("IsEnabled", "rank")) == false, "game_config 空、真 Kernel → rank 关")
-	Check(bool(_service.call("IsEnabled", "mail")) == false, "game_config 空、真 Kernel → mail 关")
-	Check(bool(_service.call("IsEnabled", "achievementOnline")) == false, "game_config 空、真 Kernel → achievement_online 关")
+	Check(bool(_service.call("IsEnabled", "chat")) == false, "game_config 空，真 Kernel → chat 关")
+	Check(bool(_service.call("IsEnabled", "rank")) == false, "game_config 空，真 Kernel → rank 关")
+	Check(bool(_service.call("IsEnabled", "mail")) == false, "game_config 空，真 Kernel → mail 关")
+	Check(bool(_service.call("IsEnabled", "achievementOnline")) == false, "game_config 空，真 Kernel → achievement_online 关")
 	_service.queue_free()
 
 

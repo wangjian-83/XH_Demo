@@ -1,17 +1,17 @@
 extends Node
 
-## E2-S2 返工 round 1 探针：走路路由的确定性对照（固定 seed，不跑世界场景、不 boot Kernel）。
+## E2-S2 返工 round 1 探针：走路路由的确定性对照（固定 seed，不跑世界场景，不 boot Kernel）。
 ##
 ## 目的：把 tests/World.gd「不限格数走到 / 英雄到达目标」两条断言的偶发来源钉死：
 ##   1) 同一张固定 seed 图上，窗口 A*（_request_hero_move 用的那条）与全图 A*
-##      （move_hero_to / 旧探针用的 _find_path）都必须给出"起点=英雄格、终点=点击格"的完整路；
+##      （move_hero_to / 旧探针用的 _find_path）都必须给出"起点=英雄格，终点=点击格"的完整路；
 ##   2) 用真实 ClickControl 逐帧把这条路走完，终格必须等于目标 —— 若这里过，
 ##      说明行走链路本身与 S2 无关，world.tscn 的失败只能来自运行期干预；
 ##   3) 复刻两种运行期干预并量化其后果（这正是 world.tscn 随机图下会碰到的）：
-##      a. 怪走到英雄前方路径格并封格（_move_monster seal=true）→ 英雄仍在走、不重新校验；
+##      a. 怪走到英雄前方路径格并封格（_move_monster seal=true）→ 英雄仍在走，不重新校验；
 ##      b. 怪贴身触发 RequestMonsterBattle 的"先停步"分支 → 行走被中止，end≠target。
 ##
-## 反复建图/建路都在同一进程内做，不依赖帧率、不依赖怪物 AI；图固定 RUN_SEED。
+## 反复建图/建路都在同一进程内做，不依赖帧率，不依赖怪物 AI；图固定 RUN_SEED。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . \
 ##        res://tests/sim/NetEWalkDeterminismProbe.tscn
 
@@ -80,7 +80,7 @@ func Run() -> void:
 			_monsterUnsolid += 1
 	Check(_monsterUnsolid == 0, "实况图 %d 只怪的格子全部封死（未封 %d）" % [
 		_monsters, _monsterUnsolid])
-	notes.append("实况图怪 %d 只且格子全封死；行走用例改用同地形、密度 0 的图，"
+	notes.append("实况图怪 %d 只且格子全封死；行走用例改用同地形，密度 0 的图，"
 		% _monsters + "只验『图+寻路+控制器』这一段。")
 
 	var _shapes: Dictionary = SHAPE_SCRIPT.LoadShapes()
@@ -228,7 +228,7 @@ func TestWindowRoute(sim, map: Dictionary, from: Vector2i) -> void:
 	Check(bool(_blockedStats.get("fallback", false)), "目标被占时窗口走回退分支")
 	Check(_blockedPath.size() >= 2
 			and (_blockedPath[_blockedPath.size() - 1] as Vector2i) != _blocker,
-		"回退终点是最近可达格、不等于被占目标（%d 步，终点 %s）" % [
+		"回退终点是最近可达格，不等于被占目标（%d 步，终点 %s）" % [
 			_blockedPath.size(),
 			str(_blockedPath[_blockedPath.size() - 1]) if not _blockedPath.is_empty() else "<空>"])
 
@@ -329,7 +329,7 @@ func TestMonsterMoveIntervention(map: Dictionary, from: Vector2i) -> void:
 func TestEngageAbortIntervention() -> void:
 	# 逐字复刻 WorldView.RequestMonsterBattle 的停步段（两版相同，pre-S2 亦然）：
 	#   if _moving: _hero_controller.Abort(); _moving = false
-	# 怪在英雄走路时贴到 ENGAGE_RADIUS 内就会走到这里，行走被中止、终点停在当时的格。
+	# 怪在英雄走路时贴到 ENGAGE_RADIUS 内就会走到这里，行走被中止，终点停在当时的格。
 	var _map: Dictionary = GEN.Generate({"seed": RUN_SEED, "width": MAP_W, "height": MAP_H})
 	var _shapes: Dictionary = SHAPE_SCRIPT.LoadShapes()
 	var _sim = MakeSim(_map, _shapes)
@@ -442,7 +442,7 @@ func ClampedCameraPos(pos: Vector2, mapSize: Vector2) -> Vector2:
 		_out.y = clampf(_out.y, VIEW_CLIP.y - _scaled.y, 0.0)
 	return _out
 
-## 与 tests/World.gd 的 _find_far_walkable 同算法（窗口环形、窗口 A* 有路）。
+## 与 tests/World.gd 的 _find_far_walkable 同算法（窗口环形，窗口 A* 有路）。
 func FarWalkable(sim, map: Dictionary, from: Vector2i, minRadius: int) -> Vector2i:
 	for _radius in [minRadius, minRadius + 1, minRadius + 2]:
 		for _dx in range(-_radius, _radius + 1):

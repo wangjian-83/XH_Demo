@@ -1,6 +1,6 @@
 extends Node
 
-## 队伍视图模块自测：fake host 读写状态、fake 队员控制器，证明切人与跟随清理只走注入。
+## 队伍视图模块自测：fake host 读写状态，fake 队员控制器，证明切人与跟随清理只走注入。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/WorldTeamModuleProbe.tscn
 
 const WORLD_TEAM_VIEW := preload("res://Assets/Scripts/Adventure/WorldTeamView.gd")

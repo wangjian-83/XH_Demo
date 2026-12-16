@@ -3,8 +3,8 @@ shader_type canvas_item;
 // 闪电：屏幕整体一白 + 一道从天而降的折线闪电。
 // 事件驱动：不再按 TIME/period 自己起闪。天气件每渲染拍推 strike_time
 // （距这次闪电事件起点的秒数，<0 = 没有事件）；三连闪的节奏全部由这一次事件决定。
-// bolt_x 是实际落点格的屏幕 x（UV 0..1，<0 = 这次只闪不劈）：闪电画面、落雷、焦土
-// 共用同一次事件、同一格，镜头移动时由天气件每拍重算，bolt 始终贴住那一格。
+// bolt_x 是实际落点格的屏幕 x（UV 0..1，<0 = 这次只闪不劈）：闪电画面，落雷，焦土
+// 共用同一次事件，同一格，镜头移动时由天气件每拍重算，bolt 始终贴住那一格。
 uniform vec4 flash_color : source_color = vec4(0.86, 0.92, 1.0, 1.0);
 uniform float strength : hint_range(0.0, 1.0) = 0.75;
 uniform float bolt_width = 0.0022;
@@ -91,7 +91,7 @@ void fragment() {
 				bolts += bolt_line(UV, bolt_seed + 3.3, bolt_x + 0.07, 11.0, bolt_width * 0.6, bolt_bottom * 0.72) * 0.5;
 				bolts = clamp(bolts, 0.0, 1.0) * flicker;
 			}
-			// 落地这一击：地面亮斑 + 冲击环，和折线同一事件、同一落点。
+			// 落地这一击：地面亮斑 + 冲击环，和折线同一事件，同一落点。
 			bolts = clamp(bolts + impact_burst(UV, bolt_x, bolt_bottom, strike_time), 0.0, 1.0);
 		}
 		vec3 color = mix(flash_color.rgb, vec3(1.0), bolts);

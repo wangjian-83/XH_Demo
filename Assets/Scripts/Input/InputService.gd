@@ -16,7 +16,7 @@ var units: Array[Dictionary] = []
 var seq := 0
 
 
-# 装配事件总线、键位与两条输入通道 .
+# 装配事件总线，键位与两条输入通道 .
 func Setup(eventsRef: EventBus, saves: SaveStore = null) -> void:
 	# 设置面板会暂停游戏树 , 输入路由必须常驻 .
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -33,9 +33,11 @@ func Register(unit: Node, priority: int = -1) -> void:
 		return
 	if not unit.has_method("HandleInput"):
 		return
+	# 查重已注册单元 .
 	for _entry in units:
 		if _entry["unit"] == unit:
 			return
+	# 最终顺位 .
 	var _rank := priority
 	if _rank < 0 and unit.has_method("InputPriority"):
 		_rank = int(unit.call("InputPriority"))
@@ -48,6 +50,7 @@ func Register(unit: Node, priority: int = -1) -> void:
 
 # 注销一个输入单元 .
 func Unregister(unit: Node) -> void:
+	# 倒序遍历查找 .
 	for _i in range(units.size() - 1, -1, -1):
 		if units[_i]["unit"] == unit:
 			units.remove_at(_i)
@@ -55,6 +58,7 @@ func Unregister(unit: Node) -> void:
 
 # 判断单元是否已注册 .
 func IsRegistered(unit: Node) -> bool:
+	# 查找已注册单元 .
 	for _entry in units:
 		if _entry["unit"] == unit:
 			return true
@@ -64,6 +68,7 @@ func IsRegistered(unit: Node) -> bool:
 # 取某动作某槽的显示键名 .
 func KeyText(action: StringName, slot: int) -> String:
 	if bindings == null:
+		# 默认键位列表 .
 		var _keys: Array = INPUT_MODEL.DEFAULT_KEYS.get(action, [])
 		if slot >= 0 and slot < _keys.size():
 			return INPUT_MODEL.KeyLabel(int(_keys[slot]))
@@ -118,8 +123,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func DispatchEvent(event: InputEvent, stage: int) -> void:
 	if units.is_empty():
 		return
+	# 已失效的单元条目 .
 	var _stale: Array[Dictionary] = []
+	# 遍历已注册单元 .
 	for _entry in units:
+		# 输入单元节点 .
 		var _unit: Variant = _entry["unit"]
 		if _unit == null or not is_instance_valid(_unit):
 			_stale.append(_entry)
@@ -132,9 +140,11 @@ func DispatchEvent(event: InputEvent, stage: int) -> void:
 		if _unit is Node and not (_unit as Node).can_process():
 			continue
 		if bool(_unit.call("HandleInput", event)):
+			# 当前视口 .
 			var _viewport := get_viewport()
 			if _viewport != null:
 				_viewport.set_input_as_handled()
 			return
+	# 清掉失效单元 .
 	for _entry in _stale:
 		units.erase(_entry)

@@ -2,7 +2,7 @@ extends Node
 
 ## 任务系统回归实测（MVC 拆分后）：模型 quest_store + 控制器 quest_service + 渲染 tracker/detail + HUD 壳锚点装配。
 ## 只加载真实资源（quests.json / 模块 / 三个 tscn / world_hud / keybind_view），断言全部可机器判定；
-## 视觉落点（右侧小地图下方、行高观感）留给人在游戏里验收。
+## 视觉落点（右侧小地图下方，行高观感）留给人在游戏里验收。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/TestQuestPanel.tscn
 
 const QUEST_MODULE := preload("res://Assets/Scripts/Quest/Module.gd")
@@ -155,7 +155,7 @@ func Run() -> void:
 	Check(str((_cells3[0] as Dictionary).get("description", "")).contains("木材 ×10"), "quest3 首格说明含 木材 ×10")
 
 	print("---- 控制器：奖励堆叠合并 / 数量累加 / 数值合并 / 顺序保留 / 不回写 ----")
-	# 内存合成（不改 quests.json）：81 出现两次（2+3）、82 一次、金币两次（10+5），且 81 的第二条排在 82 之后。
+	# 内存合成（不改 quests.json）：81 出现两次（2+3），82 一次，金币两次（10+5），且 81 的第二条排在 82 之后。
 	var _qmerge := {
 		"id": "93", "name": "合成堆叠任务", "description": "", "objectives": [], "conditions": [],
 		"rewards": [

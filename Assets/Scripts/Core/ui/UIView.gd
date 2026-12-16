@@ -2,7 +2,7 @@
 class_name UIView
 extends Control
 
-# 视图关闭回执 .
+# 视图关闭信号。
 signal Closed(view: UIView, result: Dictionary)
 
 # 打开参数 .
@@ -21,6 +21,7 @@ func Open(viewArgs: Dictionary, uiRef: Variant) -> void:
 	OnOpen()
 	show()
 	modulate = Color(1, 1, 1, 0)
+	# 淡入动画 .
 	var _tween := create_tween()
 	_tween.tween_property(self, "modulate:a", 1.0, 0.14)
 

@@ -5,7 +5,7 @@ extends SceneTree
 ##   - 真实数据校验 0 错误
 ##   - JSON 序列化往返不丢结构
 ##   - 临时目录保存 / .bak 备份 / 回读
-##   - 负例：重复 ID、坏引用、坏掉落项都能被校验抓到
+##   - 负例：重复 ID，坏引用，坏掉落项都能被校验抓到
 ## 运行：godot --headless --path <项目> --script res://tests/TestDataEditor.gd
 
 const SCHEMA := preload("res://Addons/DataEditor/DataSchema.gd")

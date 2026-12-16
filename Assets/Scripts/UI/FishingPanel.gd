@@ -70,13 +70,16 @@ func OnOpen() -> void:
 	reelButton.pressed.connect(OnReelPressed)
 	quitButton.pressed.connect(OnQuitPressed)
 	reelButton.disabled = true
+	# 读入世界传入的表现回调 .
 	onCast = Args.get("onCast", Callable())
 	onReel = Args.get("onReel", Callable())
 	onBite = Args.get("onBite", Callable())
 	spotScreen = Args.get("spotScreenPos", Callable())
 	statusLabel.text = "未甩杆"
+	# 原始鱼点坐标参数 .
 	var _spot: Variant = Args.get("spot", null)
 	if _spot is Array and (_spot as Array).size() >= 2:
+		# 转成数组读取 .
 		var _arr: Array = _spot
 		spotLabel.text = "鱼点 (%d, %d)" % [int(_arr[0]) + 1, int(_arr[1]) + 1]
 	else:
@@ -94,6 +97,7 @@ func _process(delta: float) -> void:
 	countdown -= delta
 	if countdown > 0.0:
 		return
+	# 倒计时归零后进入咬钩窗口 .
 	if phase == Phase.WAITING:
 		phase = Phase.BITE
 		countdown = BITE_WINDOW_SEC
@@ -120,6 +124,7 @@ func OnRodPressed() -> void:
 	waitElapsed = 0.0
 	waitBar.value = 0.0
 	waitBar.visible = true
+	# 切换按钮状态与提示文本 .
 	rodButton.disabled = true
 	rodButton.text = "已甩杆"
 	reelButton.disabled = false
@@ -133,7 +138,9 @@ func OnRodPressed() -> void:
 func OnReelPressed() -> void:
 	if phase == Phase.IDLE:
 		return
+	# 是否处于咬钩窗口 .
 	var _hooked: bool = phase == Phase.BITE
+	# 是否已错过咬钩窗口 .
 	var _escaped: bool = phase == Phase.ESCAPED
 	phase = Phase.IDLE
 	countdown = 0.0
@@ -146,6 +153,7 @@ func OnReelPressed() -> void:
 		if onBite.is_valid():
 			onBite.call(false)
 		LandCatch()
+	# 空竿与未咬钩的提示分支 .
 	elif _escaped:
 		SetStatus("收线了，这竿空了", ConstDefine.COLOR_BLUE)
 		ShowBanner("收线了，这竿空了", ConstDefine.COLOR_BLUE, 1.6)
@@ -158,11 +166,13 @@ func OnReelPressed() -> void:
 
 # 掷鱼结算, 成功走飞鱼过场, 落篓才加一 .
 func LandCatch() -> void:
+	# 掷出的鱼名, 空为脱钩 .
 	var _fish := FISHING_RULES.RollCatch()
 	if _fish.is_empty():
 		SetStatus("鱼脱钩了…", ConstDefine.COLOR_BLUE)
 		ShowBanner("鱼脱钩了…", ConstDefine.COLOR_BLUE)
 		return
+	# 鱼篓满时提示放回 .
 	if basket.size() >= BASKET_CAP:
 		SetStatus("鱼篓满了，%s 只能放回去" % _fish, ConstDefine.COLOR_BLUE)
 		ShowBanner("鱼篓满了，%s 只能放回去" % _fish, ConstDefine.COLOR_BLUE)
@@ -173,8 +183,10 @@ func LandCatch() -> void:
 
 # 小鱼从鱼点飞到鱼篓, 落点加一 .
 func FlyToBasket(fish: String) -> void:
+	# 过场起飞点, 面板局部坐标 .
 	var _from := Vector2.ZERO
 	if spotScreen.is_valid():
+		# 鱼点屏幕坐标 .
 		var _screen: Variant = spotScreen.call()
 		if _screen is Vector2:
 			_from = ToPanelLocal(_screen)
@@ -182,8 +194,10 @@ func FlyToBasket(fish: String) -> void:
 		# 拿不到鱼点屏幕位, 直接落篓不演过场 .
 		CommitCatch(fish)
 		return
+	# 鱼飞过场节点 .
 	var _fly := FLY_FISH.new()
 	add_child(_fly)
+	# 鱼篓标题处的落点 .
 	var _to := ToPanelLocal(basketTitle.get_global_rect().get_center())
 	_fly.Fly(_from, _to)
 	_fly.connect(&"Arrived", func() -> void: CommitCatch(fish))
@@ -230,10 +244,13 @@ func SetStatus(text: String, color: Color) -> void:
 # 重建鱼篓与背包格子, 新鱼标金色 .
 func RefreshBasket(fresh := "") -> void:
 	basketTitle.text = "鱼篓 %d/%d" % [basket.size(), BASKET_CAP]
+	# 清空两处格子 .
 	for _grid in [bagGrid, basketGrid]:
+		# 逐个子节点释放 .
 		for _child in _grid.get_children():
 			_grid.remove_child(_child)
 			_child.queue_free()
+	# 每条鱼在背包与鱼篓各占一格 .
 	for _fishName in basket:
 		bagGrid.add_child(MakeFishCell(_fishName, _fishName == fresh))
 		basketGrid.add_child(MakeFishCell(_fishName, _fishName == fresh))
@@ -241,6 +258,7 @@ func RefreshBasket(fresh := "") -> void:
 
 # 造一个鱼名格子 .
 func MakeFishCell(fishName: String, fresh: bool) -> Label:
+	# 鱼名标签格 .
 	var _cell := Label.new()
 	_cell.text = fishName
 	_cell.add_theme_font_size_override("font_size", 12)

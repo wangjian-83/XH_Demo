@@ -8,12 +8,15 @@ const PORTRAIT_DEFINE := preload("res://Assets/Scripts/UI/CharacterSelect/Portra
 
 # 按表现参数填立绘与遮罩, 空字典留空占位 .
 func Setup(portrait: Dictionary) -> void:
+	# 取立绘贴图节点 .
 	var _art := $Art as TextureRect
 	if portrait.is_empty():
 		return
+	# 贴立绘贴图 .
 	var _texturePath: String = str(portrait.get("tex", ""))
 	if not _texturePath.is_empty():
 		_art.texture = load(_texturePath)
+	# 套立绘偏移量 .
 	var _offsets: Vector4 = portrait.get("offsets", Vector4.ZERO)
 	_art.offset_left = _offsets.x
 	_art.offset_top = _offsets.y

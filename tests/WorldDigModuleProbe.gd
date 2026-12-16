@@ -110,7 +110,7 @@ func TestTickAndDiff() -> void:
 	Check(_glow.revealCalls == 1 and _glow.revealOn == false,
 		"没透视：第一拍就把光晕层关掉")
 	Check(_glow.setupCalls == 0 and _glow.goodsCalls == 0,
-		"没透视：不建光晕层、不灌货格")
+		"没透视：不建光晕层，不灌货格")
 
 	_dig.Tick()
 	Check(_glow.revealCalls == 1, "状态没变：第二拍不再调光晕层（差量）")

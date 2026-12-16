@@ -94,7 +94,7 @@ func _initialize() -> void:
 		and str((_merged[0] as Dictionary).get("Id", "")) == "石料"
 		and int((_merged[0] as Dictionary).get("Value", 0)) == 4, "矿洞：地图旧产出行被忽略，只用数据行")
 
-	# 3d) 只有地图旧行、没有数据行：无产出（旧通道已删）。
+	# 3d) 只有地图旧行，没有数据行：无产出（旧通道已删）。
 	var _service3d = MakeService([])
 	_service3d.set("interactables", {"resources": [{
 		"source": "mine", "output_item": "铁矿石", "amount": 9,

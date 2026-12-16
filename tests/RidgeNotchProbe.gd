@@ -1,11 +1,11 @@
 extends Node
 
 ## 山脉缝合探针：山按 8 连通归团后，两团最近距离落在 2~N 格（N = 面板"山脉缝合"）就是
-## 画面上那种"看着连、其实一道窄缝"的口子——两张山图之间只差半个格子边，人却过不去。
+## 画面上那种"看着连，其实一道窄缝"的口子——两张山图之间只差半个格子边，人却过不去。
 ## 本探针只看生成结果的结构（不加载纹理）：
 ##   山团   —— 8 连通的山锚点连成一片算一团
 ##   近邻对 —— 两团最近距离在 2~N 格的对数，验收必须为 0
-## 同时报山数、路格数、面积，方便对照缝合的代价。
+## 同时报山数，路格数，面积，方便对照缝合的代价。
 ## 用法（headless）：Godot --headless --path . res://tests/RidgeNotchProbe.tscn
 ##   可选（-- 之后）：--sizes=256x256,256x512 --seeds=11,22,33 --gap=2
 
@@ -93,13 +93,13 @@ func Measure(map: Dictionary, label: String, wallSeconds: float, gap: int) -> vo
 		_bucket.append(_cell)
 		_groups[int(_groupOf[_cell])] = _bucket
 	var _near := NearPairs(_groups, gap)
-	# 近邻对里，缝中间那一格是"裸地"（没水、没路、没物件）才算真断口；
+	# 近邻对里，缝中间那一格是"裸地"（没水，没路，没物件）才算真断口；
 	# 中间本来就有水/路/别的物件挡着的，不算——那是有东西在那儿，不是假缝。
 	var _byCell: Dictionary = {}
 	for _raw in _objects:
 		if _raw is Dictionary:
 			_byCell[Vector2i(int((_raw as Dictionary).get("x", -1)), int((_raw as Dictionary).get("y", -1)))] = _raw
-	# 净空要按生产口径算：矿山门前的净空、手画占地都算"这儿本来就有安排"，不算假缝。
+	# 净空要按生产口径算：矿山门前的净空，手画占地都算"这儿本来就有安排"，不算假缝。
 	var _keepClear: Dictionary = GEN.RidgeSealKeepClear(_tiles, _w, _h, map.get("starts", []),
 		_objects, INTERACT_SHAPES.LoadShapes())
 	# 裸缝的判定直接问生产用的那条补山路径：生成完之后还能补上，才算"缝合漏了"。

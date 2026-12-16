@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 挖掘账本自测：多次挖掘、挖空、刷新、空格、快照往返。
+## 挖掘账本自测：多次挖掘，挖空，刷新，空格，快照往返。
 ## 运行：godot --headless --path <项目> --script res://tests/TestDigLedger.gd
 
 const LEDGER := preload("res://Assets/Scripts/Adventure/WorldDigLedger.gd")
@@ -49,7 +49,7 @@ func _initialize() -> void:
 	Check(bool(_shallowResult.get("done", false)), "浅坑一次出货")
 	Check(_ledger.dig(_empty).get("done", false) == false, "空格照常挖但没有产出")
 
-	# 空格不占快照、不占行
+	# 空格不占快照，不占行
 	Check(_ledger.ExportState().size() == 1, "快照只保留刷新中的深坑（实测 %d）" % _ledger.ExportState().size())
 
 	# 刷新：深坑 respawn 2 天，空格 respawn 0 已删

@@ -1,6 +1,6 @@
 extends Node
 
-## 一只鸟从出生到离开画面，逐帧记录：屏幕位置、速度、路径剩余点。
+## 一只鸟从出生到离开画面，逐帧记录：屏幕位置，速度，路径剩余点。
 ## 只读。用法：
 ##   Godot --headless --path . res://tests/BirdSpeedProbe.tscn
 

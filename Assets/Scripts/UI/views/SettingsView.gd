@@ -50,16 +50,21 @@ var panelDrag = null
 
 # 填信息并接按钮 .
 func OnOpen() -> void:
+	# 读游戏配置版本信息 .
 	var _gameConfig: Dictionary = Kernel.Config.Config()
+	# 读远程内容版本 .
 	var _contentVersion := Kernel.Assets.RemoteVersion()
 	if _contentVersion.is_empty():
 		_contentVersion = "内置"
+	# 拼版本 , 内容与节点信息 .
 	infoLabel.text = "版本 %s  /  内容 %s\n节点：%s" % [
 		str(_gameConfig.get("version", "0.0.0")),
 		_contentVersion,
 		OS.get_name(),
 	]
+	# 列出已装载模块 .
 	modulesLabel.text = "已装载模块\n" + "  /  ".join(Kernel.ActiveModules())
+	# 接关闭与各设置按钮 .
 	closeButton.pressed.connect(func() -> void: Close())
 	resetButton.pressed.connect(OnResetPressed)
 	moveDirectButton.pressed.connect(OnMoveDirectPressed)
@@ -67,15 +72,19 @@ func OnOpen() -> void:
 	keybindButton.pressed.connect(OnKeybindPressed)
 	doorAutoButton.pressed.connect(OnDoorAutoPressed)
 	doorConfirmButton.pressed.connect(OnDoorConfirmPressed)
+	# 接音量滑条回显 .
 	musicSlider.value_changed.connect(OnMusicVolumeChanged)
 	sfxSlider.value_changed.connect(OnSfxVolumeChanged)
 	RefreshAudio()
+	# 挂可拖动面板拖拽件 .
 	panelDrag = PANEL_DRAG.new()
 	add_child(panelDrag)
 	panelDrag.Setup(center, panelFrame, self, dragStrips)
 	RefreshMoveMode()
 	RefreshDoorTrigger()
+	# 判断是否触屏操作 .
 	var _touch := PlatformBridge.UsesTouchControls()
+	# 按设备拼操作提示 .
 	var _controlHint := " · 触屏（按住画面任意处出摇杆）"
 	if not _touch:
 		_controlHint = " · 键盘（WASD / 方向键）"
@@ -93,6 +102,7 @@ func OnResetPressed() -> void:
 			Kernel.Saves.Reset()
 			if INPUT_MGR_SCRIPT.IsLive():
 				INPUT_MGR_SCRIPT.Instance.ResetBindings()
+			# 重置后补发初始数据 .
 			var _data = DataMgr.Instance
 			if _data != null:
 				_data.SeedStarterIfNeeded()
@@ -130,6 +140,7 @@ func SetMoveMode(mode: String) -> void:
 
 # 读当前移动方式 .
 func CurrentMoveMode() -> String:
+	# 读存档里的移动方式 .
 	var _mode := str(Kernel.Saves.GetValue(
 		ConstDefine.FIELD_MOVE_MODE, ConstDefine.MOVE_MODE_CLICK))
 	return _mode if _mode == ConstDefine.MOVE_MODE_DIRECT else ConstDefine.MOVE_MODE_CLICK
@@ -137,6 +148,7 @@ func CurrentMoveMode() -> String:
 
 # 刷新移动方式按钮 .
 func RefreshMoveMode() -> void:
+	# 取当前移动方式 .
 	var _mode := CurrentMoveMode()
 	moveDirectButton.button_pressed = _mode == ConstDefine.MOVE_MODE_DIRECT
 	moveClickButton.button_pressed = _mode == ConstDefine.MOVE_MODE_CLICK
@@ -163,6 +175,7 @@ func SetDoorTrigger(mode: String) -> void:
 
 # 读当前门触发方式 .
 func CurrentDoorTrigger() -> String:
+	# 读存档里的门触发方式 .
 	var _mode := str(Kernel.Saves.GetValue(
 		ConstDefine.FIELD_DOOR_TRIGGER, ConstDefine.DOOR_TRIGGER_CONFIRM))
 	return _mode if _mode == ConstDefine.DOOR_TRIGGER_AUTO else ConstDefine.DOOR_TRIGGER_CONFIRM
@@ -170,6 +183,7 @@ func CurrentDoorTrigger() -> String:
 
 # 刷新门触发按钮 .
 func RefreshDoorTrigger() -> void:
+	# 取当前门触发方式 .
 	var _mode := CurrentDoorTrigger()
 	doorAutoButton.button_pressed = _mode == ConstDefine.DOOR_TRIGGER_AUTO
 	doorConfirmButton.button_pressed = _mode == ConstDefine.DOOR_TRIGGER_CONFIRM

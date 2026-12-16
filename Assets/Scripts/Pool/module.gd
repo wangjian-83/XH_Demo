@@ -20,10 +20,12 @@ func Setup() -> bool:
 
 # 每帧累积清扫计时 .
 func _process(delta: float) -> void:
+	# 性能看门狗 .
 	var _perf: Variant = Kernel.Perf
 	if _perf == null:
 		Tick(delta)
 		return
+	# 计时起点 .
 	var _started := Time.get_ticks_usec()
 	Tick(delta)
 	_perf.call("NoteSpan", "池清扫拍", Time.get_ticks_usec() - _started)

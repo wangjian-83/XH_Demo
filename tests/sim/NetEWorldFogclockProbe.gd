@@ -1,9 +1,9 @@
 extends Node
 
-## E2-S3 探针：WorldSim 接管 雾/时钟/世界事件排班 后的语义、往返与确定性。
-## 覆盖：fog 揭示逐格/位图往返、clock 推进/暂停/日切/导出导入、排班同 seed 序列相等、
-## 灾落点确定性、视图不再写 _explored/clock、sim 三件源码禁词。
-## 不跑世界场景、不 boot Kernel；写好不跑，由主会话统一执行。
+## E2-S3 探针：WorldSim 接管 雾/时钟/世界事件排班 后的语义，往返与确定性。
+## 覆盖：fog 揭示逐格/位图往返，clock 推进/暂停/日切/导出导入，排班同 seed 序列相等，
+## 灾落点确定性，视图不再写 _explored/clock，sim 三件源码禁词。
+## 不跑世界场景，不 boot Kernel；写好不跑，由主会话统一执行。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldFogclockProbe.tscn
 
 const SIM_SCRIPT = preload("res://Assets/Scripts/Adventure/sim/WorldSim.gd")

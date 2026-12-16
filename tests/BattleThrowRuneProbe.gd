@@ -1,6 +1,6 @@
 extends Node
 
-## 战斗投掷与灵符探针：消耗背包武器/符文、造成攻击、受射程限制、消耗一次行动。
+## 战斗投掷与灵符探针：消耗背包武器/符文，造成攻击，受射程限制，消耗一次行动。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/BattleThrowRuneProbe.tscn
 
 const GRID_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")

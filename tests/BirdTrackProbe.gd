@@ -1,6 +1,6 @@
 extends Node
 
-## 鸟的进场路径取证：出生点、终结点、屏幕坐标、路径逐点是否落在已探索区。
+## 鸟的进场路径取证：出生点，终结点，屏幕坐标，路径逐点是否落在已探索区。
 ## 只读，不改产品逻辑。用法：
 ##   Godot --headless --path . res://tests/BirdTrackProbe.tscn
 
@@ -122,7 +122,7 @@ func Run() -> void:
 				var _c := WorldLogic.CellAt(_g, _mapW, _mapH, _tile)
 				if _c.x >= 0 and bool(_fog.call("IsExplored", _c)):
 					_exploredFrames += 1
-		# 出生点到出画面用了多久、这一段路上速度多快
+		# 出生点到出画面用了多久，这一段路上速度多快
 		var _firstView := -1
 		var _lastView := -1
 		print("PROBE run frames=%d in_view=%d(%.0f%%) explored_visible=%d(%.0f%%)" % [

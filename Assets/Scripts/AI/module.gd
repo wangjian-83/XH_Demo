@@ -2,11 +2,11 @@ extends GameModule
 
 # AI 模块：向战斗层暴露 AIService，运行时只读取 Assets/Config/ai 下的 JSON 图。
 
-# 记忆插座：预载同名入口，不依赖编辑器的 global class 缓存。
+# 预先加载记忆服务入口，避免依赖编辑器里的全局类缓存。
 @warning_ignore("shadowed_global_identifier")
 # 记忆入口 .
 const MEMORY_MGR := preload("res://Assets/Scripts/AI/MemoryMgr.gd")
-# 记忆分支真实现（空壳期）：记忆是 AI 之上的独立分支，setup 失败只保持拔出，不拖垮模块。
+# 记忆服务（现在是空实现）：记忆是 AI 之上的独立分支，setup 失败就保持关闭，不影响整个模块。
 @warning_ignore("shadowed_global_identifier")
 # 记忆服务 .
 const MEMORY_SERVICE := preload("res://Assets/Scripts/AI/MemoryService.gd")
@@ -17,7 +17,7 @@ var Service: AIService
 var Memory = null
 
 
-# 装配 AI 服务与记忆分支 .
+# 初始化 AI 服务和记忆服务。
 func Setup() -> bool:
 	Service = AIService.new()
 	if not Service.Setup(self):

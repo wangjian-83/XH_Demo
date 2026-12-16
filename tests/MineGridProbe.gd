@@ -2,11 +2,11 @@ extends Node
 
 ## 一次性探针（只读）：矿洞封路核对。
 ## 世界场景正常加载后，把 view 的地图换成 MapData/world.json（seed 614417 那张老图），
-## 用产品自己的物件件重建登记、用产品自己的 _build_grid_staged 重建寻路网格，再遍历所有 mine：
+## 用产品自己的物件件重建登记，用产品自己的 _build_grid_staged 重建寻路网格，再遍历所有 mine：
 ##   · mine 立绘盖住的格（山体画面）是否 solid —— 不 solid 就是能从矿洞里穿过去；
 ##   · “矿洞正前方两排”五格（map_gen_job.CollectRidgeMineSpots 同款偏移）的
 ##     tile / object / footprint / grid solid —— 找“门口空地判红”的来源。
-## 只改探针自己的进程状态：不存盘、不改地图文件、不改格子。
+## 只改探针自己的进程状态：不存盘，不改地图文件，不改格子。
 
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
 @warning_ignore("shadowed_global_identifier")
@@ -87,7 +87,7 @@ func Run() -> void:
 	for _raw in _allObjects:
 		if _raw is Dictionary:
 			_stream.call("CollectMapObject", _raw)
-	# _build_grid_staged 是分帧协程：_grid 开头就换新、bind_walkability 在最后才绑。
+	# _build_grid_staged 是分帧协程：_grid 开头就换新，bind_walkability 在最后才绑。
 	# 用它当完成哨兵，等灾件拿到同一个新网格再开扫。
 	view.get("loader").call("BuildGridStaged")
 	var _deadline := Time.get_ticks_msec() + 120000
@@ -127,7 +127,7 @@ func Scan(saved: Dictionary, mapW: int, mapH: int, stream, grid: AStarGrid2D,
 		var _off: Vector2i = _rawOff
 		print("PROBE front offset %s -> 屏幕(%d,%d)" % [
 			str(_off), (_off.x - _off.y) * 88, (_off.x + _off.y) * 44])
-	# 计数：mine 锚点（门洞前的空地）、mine 立绘盖住却可走的格、门口两类红。
+	# 计数：mine 锚点（门洞前的空地），mine 立绘盖住却可走的格，门口两类红。
 	var _anchorSolid := 0
 	var _bodyTotal := 0
 	var _bodyOpen := 0

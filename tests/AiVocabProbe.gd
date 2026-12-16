@@ -19,7 +19,7 @@ const AI_SERVICE_PATH := "res://Assets/Scripts/AI/AIService.gd"
 const MONSTER_BRAIN_PATH := "res://Assets/Scripts/Adventure/MonsterBrain.gd"
 const NPC_BRAIN_PATH := "res://Assets/Scripts/Adventure/NpcBrain.gd"
 
-## 特殊动作豁免表：这些动作不进 WORLD_ACTIONS/BATTLE_ACTIONS、也不在世界侧 match 里，但合法。
+## 特殊动作豁免表：这些动作不进 WORLD_ACTIONS/BATTLE_ACTIONS，也不在世界侧 match 里，但合法。
 ## 键 = 动作名，值 = 豁免理由（面板删掉某个动作后这里会过期，探针里有反查断言盯着）。
 const ACTION_EXEMPTS := {
 	"cast": "AI 层自己消费：ai_service._run_action_node 走技能表解析成 cast 意图，不透传执行器",
@@ -130,18 +130,18 @@ func Run() -> void:
 	Check(_brainKinds.size() >= 10, "提取: monster_brain 动作分支 ≥10（实际 %d）" % _brainKinds.size())
 	Check(_worldKinds.size() >= 10, "提取: npc_brain 动作分支 ≥10（实际 %d）" % _worldKinds.size())
 
-	# ================================================== 一、面板条件词表 vs 运行时白名单
+	# ================================================== 一，面板条件词表 vs 运行时白名单
 	var _missingChecks: Array = []
 	for _check in _conditionChecks:
 		if not _registered.has(str(_check)):
 			_missingChecks.append(str(_check))
 	for _check in _missingChecks:
-		ReportMiss("框架条件 [%s]：node_catalog 没登记实现 → 面板能选、运行时不认识"
+		ReportMiss("框架条件 [%s]：node_catalog 没登记实现 → 面板能选，运行时不认识"
 			% str(_check))
 	Check(_missingChecks.is_empty(),
-		"一、参数表条件 ⊆ 框架条件注册表（%d 个全部有实现）" % _conditionChecks.size())
+		"一，参数表条件 ⊆ 框架条件注册表（%d 个全部有实现）" % _conditionChecks.size())
 
-	# 业务条件表和注册表必须一一对应（谁少一条都是“界面能加、运行时不动”）。
+	# 业务条件表和注册表必须一一对应（谁少一条都是“界面能加，运行时不动”）。
 	var _bizText := ReadText(BUSINESS_PATH)
 	var _bizIds: Array = []
 	var _bizJson := JSON.new()
@@ -154,19 +154,19 @@ func Run() -> void:
 	for _bid in _bizIds:
 		if not _business.has(_bid):
 			_missingBiz.append(_bid)
-	Check(_missingBiz.is_empty(), "一、业务条件表 ⊆ 业务条件注册表（缺实现：%s）" % str(_missingBiz))
+	Check(_missingBiz.is_empty(), "一，业务条件表 ⊆ 业务条件注册表（缺实现：%s）" % str(_missingBiz))
 	var _orphanBiz: Array = []
 	for _key in _business.keys():
 		if not _bizIds.has(str(_key)):
 			_orphanBiz.append(str(_key))
-	Check(_orphanBiz.is_empty(), "一（反）、业务条件注册表没有表外的死实现（%s）" % str(_orphanBiz))
+	Check(_orphanBiz.is_empty(), "一（反），业务条件注册表没有表外的死实现（%s）" % str(_orphanBiz))
 
 	# 两边不许混：业务条件不能出现在框架 checks 里。
 	var _mixed: Array = []
 	for _bid in _bizIds:
 		if _conditionChecks.has(_bid):
 			_mixed.append(_bid)
-	Check(_mixed.is_empty(), "一（分家）、业务条件不在框架 checks 里（%s）" % str(_mixed))
+	Check(_mixed.is_empty(), "一（分家），业务条件不在框架 checks 里（%s）" % str(_mixed))
 
 	# 实现文件必须真的在磁盘上。
 	for _key in _registered.keys():
@@ -178,10 +178,10 @@ func Run() -> void:
 
 	# 别名（true/false/never）仍在注册表里。
 	for _key in CHECK_ALIASES.keys():
-		Check(_registered.has(str(_key)), "一（附）、别名 [%s] 仍在注册表（别名表未过期）" % str(_key))
+		Check(_registered.has(str(_key)), "一（附），别名 [%s] 仍在注册表（别名表未过期）" % str(_key))
 
 	# 反查（只提示不判失败）：运行时认识但面板选不到的（别名除外）。
-	# 面板先行、运行时后接是项目既定节奏，临时死条件合法，所以这里不红只 INFO。
+	# 面板先行，运行时后接是项目既定节奏，临时死条件合法，所以这里不红只 INFO。
 	var _orphanChecks: Array = []
 	for _check in _logicWhitelist:
 		if not _conditionChecks.has(str(_check)) and not CHECK_ALIASES.has(str(_check)):
@@ -189,7 +189,7 @@ func Run() -> void:
 	for _check in _orphanChecks:
 		print("  INFO  ai_logic 白名单 [%s] 面板 CONDITION_CHECKS 未登记 → 编辑器选不到（若非临时死条件应补登记）" % str(_check))
 
-	# ================================================== 二、动作词表消费端归属
+	# ================================================== 二，动作词表消费端归属
 	var _consumerSet := {}
 	for _kind in _brainKinds:
 		_consumerSet[str(_kind)] = true
@@ -211,12 +211,12 @@ func Run() -> void:
 	for _miss in _missingActions:
 		ReportMiss(_miss)
 	Check(_missingActions.is_empty(),
-		"二、ACTION_KINDS 全部有消费端归属（%d 个动作：WORLD/BATTLE/世界侧 match/豁免表）" % _actionKinds.size())
+		"二，ACTION_KINDS 全部有消费端归属（%d 个动作：WORLD/BATTLE/世界侧 match/豁免表）" % _actionKinds.size())
 
 
 	# 豁免表反查：面板删了动作但豁免没删 → 过期豁免要清掉。
 	for _key in ACTION_EXEMPTS.keys():
-		Check(_dedup.has(str(_key)), "二（附）、豁免动作 [%s] 仍在面板词表（豁免表未过期）" % str(_key))
+		Check(_dedup.has(str(_key)), "二（附），豁免动作 [%s] 仍在面板词表（豁免表未过期）" % str(_key))
 
 	# 反查（只提示不判失败）：运行时在消费但面板永远出不了的动作。
 	var _orphanActions: Array = []
@@ -229,7 +229,7 @@ func Run() -> void:
 	for _entry in _orphanActions:
 		print("  INFO  运行时 %s 面板词表没有 → 编辑器永远出不了这个动作（若非遗留应补登记）" % str(_entry))
 
-	# ================================================== 三、WHEN_VALUE_DEFAULTS 键 ⊆ 面板条件词表
+	# ================================================== 三，WHEN_VALUE_DEFAULTS 键 ⊆ 面板条件词表
 	var _missingWhen: Array = []
 	for _key in _whenDefaults:
 		if not _conditionChecks.has(str(_key)):
@@ -238,9 +238,9 @@ func Run() -> void:
 		ReportMiss("WHEN_VALUE_DEFAULTS 键 [%s] 不在面板 CONDITION_CHECKS 里 → 给一个已下架的条件预填默认值"
 			% str(_key))
 	Check(_missingWhen.is_empty(),
-		"三、WHEN_VALUE_DEFAULTS 键 ⊆ 面板条件词表（%d 个默认值键全部有效）" % _whenDefaults.size())
+		"三，WHEN_VALUE_DEFAULTS 键 ⊆ 面板条件词表（%d 个默认值键全部有效）" % _whenDefaults.size())
 
-	# ================================================== 四、显示标签覆盖
+	# ================================================== 四，显示标签覆盖
 	var _missingKindLabels: Array = []
 	for _kind in _dedup.keys():
 		if not _kindLabels.has(str(_kind)):
@@ -248,7 +248,7 @@ func Run() -> void:
 	for _kind in _missingKindLabels:
 		ReportMiss("动作 [%s] 在 KIND_LABELS 没有中文标签 → 下拉里显示英文原名" % str(_kind))
 	Check(_missingKindLabels.is_empty(),
-		"四、KIND_LABELS 覆盖全部动作词表（ACTION_KINDS，%d 个）" % _dedup.size())
+		"四，KIND_LABELS 覆盖全部动作词表（ACTION_KINDS，%d 个）" % _dedup.size())
 
 	var _allTypes := _btTypes
 	var _missingTypeLabels: Array = []
@@ -258,7 +258,7 @@ func Run() -> void:
 	for _typeId in _missingTypeLabels:
 		ReportMiss("结构节点类型 [%s] 在 TYPE_LABELS 没有标签 → 建节点菜单显示英文原名" % str(_typeId))
 	Check(_missingTypeLabels.is_empty(),
-		"四、TYPE_LABELS 覆盖全部结构节点类型（BT_TYPES，%d 个）" % _allTypes.size())
+		"四，TYPE_LABELS 覆盖全部结构节点类型（BT_TYPES，%d 个）" % _allTypes.size())
 
 	var _missingCheckLabels: Array = []
 	for _check in _conditionChecks:
@@ -267,7 +267,7 @@ func Run() -> void:
 	for _check in _missingCheckLabels:
 		ReportMiss("条件 [%s] 在 CHECK_LABELS 没有中文标签 → 过渡条件下拉显示英文原名" % str(_check))
 	Check(_missingCheckLabels.is_empty(),
-		"四、CHECK_LABELS 覆盖面板条件词表（%d 个）" % _conditionChecks.size())
+		"四，CHECK_LABELS 覆盖面板条件词表（%d 个）" % _conditionChecks.size())
 
 	Finish()
 
@@ -281,7 +281,7 @@ func ActionOwnerMiss(kind: String, worldActions: Array, battleActions: Array,
 		return ""
 	if ACTION_EXEMPTS.has(kind):
 		return ""
-	return "面板动作 [%s] 无消费端归属：不在 WORLD_ACTIONS/BATTLE_ACTIONS、世界侧 match、豁免表 → 图里选了会静默落空" % kind
+	return "面板动作 [%s] 无消费端归属：不在 WORLD_ACTIONS/BATTLE_ACTIONS，世界侧 match，豁免表 → 图里选了会静默落空" % kind
 
 
 # ------------------------------------------------------------------ 文本提取

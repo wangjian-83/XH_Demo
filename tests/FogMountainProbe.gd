@@ -1,18 +1,18 @@
 extends Node
 
-## 一次性探针（只读产品代码）：迷雾边界上“地面一片红格、山体立绘迟迟不显示”的复现与定位。
+## 一次性探针（只读产品代码）：迷雾边界上“地面一片红格，山体立绘迟迟不显示”的复现与定位。
 ##
 ## 现象假设：寻路/占地已经把山体算成障碍（_grid solid），但山体 token 没挂出来。
 ## 本探针要证实三件事：
 ##   a) 山体 token 到底挂在哪个格上（产品口径：立绘 token 只挂在物件锚点格 obj.x/obj.y）；
-##   b) 锚点格未探索、但 footprint 内已有格被揭雾（= 屏幕上看得见红格）时，token 是否仍为空；
+##   b) 锚点格未探索，但 footprint 内已有格被揭雾（= 屏幕上看得见红格）时，token 是否仍为空；
 ##   c) 若 b 为真而 a 为假，打印最小复现（锚点格 / hero 格 / footprint 偏移 / 已探索格）。
 ##
-## 做法（不改产品代码、不存盘、不改地图文件）：
+## 做法（不改产品代码，不存盘，不改地图文件）：
 ##   1. 正常加载世界场景（只为拿到物件池 / 立绘父层 / 迷雾件 / 贴图装载器）；
 ##   2. 把 view 的 map/_map_w/_map_h 换成 MapData/world.json（seed 614417，256×512），
-##      用产品自己的 collect_map_object 重收登记、用产品自己的 _build_grid_staged 重建网格；
-##   3. 扫所有 mountain，取 footprint 格数 > 1 的，找一个“站得住、且与锚点切比雪夫距离 > 3”的
+##      用产品自己的 collect_map_object 重收登记，用产品自己的 _build_grid_staged 重建网格；
+##   3. 扫所有 mountain，取 footprint 格数 > 1 的，找一个“站得住，且与锚点切比雪夫距离 > 3”的
 ##      hero 格——它紧贴山体某一格 footprint（切比雪夫 3 的揭雾方块照不到锚点）；
 ##   4. 迷雾清空后，按真实顺序驱动产品路径：_center_on(hero)（流式铺开）→ _on_hero_step(hero)
 ##      （_reveal_around → cells_revealed → _reveal_tokens），再断言 a / b。
@@ -137,7 +137,7 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 	print("PROBE registry objects=%d footprints=%d" % [byCell.size(), footprints.size()])
-	# 扫一遍真实地图：多格 footprint 的山里，有多少座能构造出“锚点未探索、footprint 有格被揭”的站位。
+	# 扫一遍真实地图：多格 footprint 的山里，有多少座能构造出“锚点未探索，footprint 有格被揭”的站位。
 	var _mountains: Array = []
 	for _raw in _objects:
 		if _raw is Dictionary and str((_raw as Dictionary).get("type", "")) == "mountain":
@@ -209,7 +209,7 @@ func RunInjected(objects: Array) -> void:
 	var _found: Dictionary = PickCase(_anchor, _fp)
 	if _found.is_empty():
 		# 揭雾半径 6（11-02）之后，big 山 footprint 最多外扩 3 格，整座山必然在视野里，
-		# "覆盖格已揭、锚点仍在雾里"的用例在几何上不存在；这不是产品回归。
+		# "覆盖格已揭，锚点仍在雾里"的用例在几何上不存在；这不是产品回归。
 		print("PROBE SKIP footprint 外扩 ≤3 格，半径 %d 已全覆盖，用例不再存在" % REVEAL_RADIUS)
 		skips += 1
 		skipped += 1
@@ -356,7 +356,7 @@ func PickCase(anchor: Vector2i, fp: Array) -> Dictionary:
 	return _best
 
 
-## 受控复现找点：9×9 全是陆地、无物件、无 footprint、网格不 solid。
+## 受控复现找点：9×9 全是陆地，无物件，无 footprint，网格不 solid。
 func FindInjectionAnchor() -> Vector2i:
 	for _y in range(20, mapH - 20, 3):
 		for _x in range(20, mapW - 20, 3):

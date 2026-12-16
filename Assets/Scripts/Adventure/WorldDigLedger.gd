@@ -1,82 +1,94 @@
 extends RefCounted
 
-# 挖掘账本（世界实例级，只存有货格）,地图生成结果进这里，挖一次记一次 .
+# 挖掘账本 , 世界实例级 , 只存有货格 . 地图生成结果进入这里 , 每次挖掘都会记录 .
 
-# 每格,cell -> {type, level, hits, hitsDone, loot, loot_count, respawn_days, emptyDay} .
+# 每格的挖掘状态 , 键为格子坐标 , 值包含类型 , 等级 , 需要次数 , 已挖次数 , 掉落 , 刷新天数和挖空日期等字段 .
 var cells: Dictionary = {}
-# day .
+# 获取当前天数的回调 .
 var day: Callable
-# 数据变更回调,挖一下/日切恢复后各触发一次 .
+# 数据变更回调 , 挖掘或日切恢复后各触发一次 .
 var Changed := Callable()
-# 变更版本号,每次挖/刷新 +1，供外部做廉价比对 .
+# 变更版本号 , 每次挖掘或刷新后加 1 , 供外部判断数据是否变化 .
 var Version := 0
 
 
-# 装配 .
+# 用地图生成结果初始化挖掘账本 .
 func Setup(rows: Array, dayNow: Callable = Callable()) -> void:
 	day = dayNow
 	cells.clear()
+	# 逐条读取地图生成给出的资源格 .
 	for _raw in rows:
 		if not (_raw is Dictionary):
 			continue
+		# 当前资源格数据 .
 		var _row: Dictionary = _raw
+		# 当前格子坐标 .
 		var _cell := Vector2i(int(_row.get("x", -1)), int(_row.get("y", -1)))
 		if _cell.x < 0:
 			continue
+		# 整理成挖掘账本需要的记录格式 .
 		cells[_cell] = {
 			"type": str(_row.get("type", "")),
 			"level": maxi(1, int(_row.get("level", 1))),
 			"hits": maxi(1, int(_row.get("hits", 1))),
+			# 读取需要次数和已挖次数 .
 			"hitsDone": maxi(0, int(_row.get("hitsDone", 0))),
 			"loot": str(_row.get("loot", "")),
 			"lootCount": maxi(0, int(_row.get("lootCount", 0))),
 			"outputMode": str(_row.get("outputMode", "fixed")),
+			# 读取产出模式和产出列表 .
 			"outputs": (_row.get("outputs", []) as Array).duplicate(true) if _row.get("outputs", []) is Array else [],
 			"quality": clampi(int(_row.get("quality", 1)), 1, 7),
 			"respawnDays": maxi(0, int(_row.get("respawnDays", 0))),
+			# 读取刷新天数和挖空日期 .
 			"emptyDay": int(_row.get("emptyDay", -1)),
 			"glowColor": str(_row.get("glowColor", "ffffff")),
 		}
 	NotifyChanged()
 
 
-# notifychanged .
+# 通知数据已经变化 .
 func NotifyChanged() -> void:
 	Version += 1
 	if Changed.is_valid():
 		Changed.call()
 
 
-# 有货格数（不复制数据） .
+# 统计当前有货格数量 , 不复制数据 .
 func GoodsCount() -> int:
+	# 有货格数量 .
 	var _total := 0
+	# 遍历全部记录的格子 .
 	for _cell in cells.keys():
 		if HasGoods(_cell):
 			_total += 1
 	return _total
 
 
-# 当前挖空格数（含没到刷新天的） .
+# 统计当前挖空但仍保留记录的格子数 .
 func EmptyCells() -> int:
+	# 已挖空格数量 .
 	var _total := 0
+	# 遍历全部格子记录 .
 	for _row in cells.values():
 		if int((_row as Dictionary).get("emptyDay", -1)) >= 0:
 			_total += 1
 	return _total
 
 
-# 这格有没有货,挖空且没到刷新天 = 没货 .
+# 判断某格当前是否有货 , 已挖空且还没到刷新天时视为没货 .
 func HasGoods(cell: Vector2i) -> bool:
+	# 当前格子的挖掘记录 .
 	var _row: Dictionary = cells.get(cell, {})
 	if _row.is_empty():
 		return false
 	if int(_row.get("emptyDay", -1)) < 0:
 		return true
-	# 到了刷新天就视为已恢复（refresh_due 会正式清掉挖空标记）。
+	# 到了刷新天就视为已经恢复 , 刷新时会正式清掉挖空标记 .
 	return RefreshDay(_row) >= 0
 
 
-# 这格当前是否有货格的类型/等级（透视与提示用） .
+# 取某格当前的有货信息 , 供透视和提示使用 .
 func GoodsAt(cell: Vector2i) -> Dictionary:
 	if not HasGoods(cell):
 		return {}
@@ -85,23 +97,32 @@ func GoodsAt(cell: Vector2i) -> Dictionary:
 
 # 只返回中心半径内的有货格 .
 func GoodsWithin(center: Vector2i, radius: int) -> Dictionary:
+	# 范围内的有货格字典 .
 	var _result: Dictionary = {}
+	# 修正后的搜索半径 .
 	var _rangeCells := maxi(0, radius)
+	# 圆形范围的平方半径上限 .
 	var _limit := float(_rangeCells * _rangeCells)
+	# 遍历纵向偏移 .
 	for _dy in range(-_rangeCells, _rangeCells + 1):
+		# 遍历横向偏移 .
 		for _dx in range(-_rangeCells, _rangeCells + 1):
 			if _dx * _dx + _dy * _dy > _limit:
 				continue
+			# 当前候选格子坐标 .
 			var _cell := center + Vector2i(_dx, _dy)
 			if HasGoods(_cell):
 				_result[_cell] = (cells[_cell] as Dictionary).duplicate(true)
 	return _result
 
 
-# 只返回矩形范围内的有货格（透视按屏幕视野取格） .
+# 只返回矩形范围内的有货格 , 透视时按屏幕视野取格 .
 func GoodsInRect(rect: Rect2i) -> Dictionary:
+	# 矩形范围内的有货格字典 .
 	var _result: Dictionary = {}
+	# 遍历全部记录的格子 .
 	for _rawCell in cells.keys():
+		# 当前格子坐标 .
 		var _cell: Vector2i = _rawCell
 		if not rect.has_point(_cell):
 			continue
@@ -110,15 +131,17 @@ func GoodsInRect(rect: Rect2i) -> Dictionary:
 	return _result
 
 
-# 挖一下,返回 {ok, done, text, loot, loot_count} .
+# 挖一下 , 返回是否成功 , 是否挖完 , 提示文字 , 掉落物和掉落数量 .
 func Dig(cell: Vector2i) -> Dictionary:
 	if not cells.has(cell):
 		return {"ok": true, "done": false, "text": "什么也没有", "loot": "", "lootCount": 0}
+	# 当前格子的挖掘记录 .
 	var _row: Dictionary = cells[cell]
 	if not HasGoods(cell):
 		return {"ok": true, "done": false, "text": "这里已经挖空了", "loot": "", "lootCount": 0}
 	_row["hitsDone"] = int(_row.get("hitsDone", 0)) + 1
 	NotifyChanged()
+	# 挖开这格需要的总次数 .
 	var _need := maxi(1, int(_row.get("hits", 1)))
 	if int(_row["hitsDone"]) < _need:
 		return {"ok": true, "done": false, "text": "还在挖（%d/%d）" % [int(_row["hitsDone"]), _need],
@@ -126,7 +149,7 @@ func Dig(cell: Vector2i) -> Dictionary:
 	_row["hitsDone"] = 0
 	_row["emptyDay"] = DayNow()
 	if int(_row.get("respawnDays", 0)) <= 0:
-		# respawn 0 = 不刷新：直接删掉这行，避免长期占着“有货格”的记录。
+		# 刷新天数为 0 表示永不刷新 , 直接删掉这条记录 , 避免长期占着有货格的名单 .
 		cells.erase(cell)
 	return {"ok": true, "done": true, "text": "挖到了",
 		"loot": str(_row.get("loot", "")), "lootCount": int(_row.get("lootCount", 0)),
@@ -135,53 +158,67 @@ func Dig(cell: Vector2i) -> Dictionary:
 		"quality": int(_row.get("quality", 1))}
 
 
-# 日切,把到期的挖空格恢复 .
+# 日切时把到达刷新时间的挖空格恢复 .
 func RefreshDue(day: int) -> int:
+	# 本次恢复的格子数 .
 	var _refreshed := 0
+	# 遍历全部记录的格子 .
 	for _rawCell in cells.keys():
+		# 当前格子坐标 .
 		var _cell: Vector2i = _rawCell
+		# 当前格子的挖掘记录 .
 		var _row: Dictionary = cells[_cell]
 		if int(_row.get("emptyDay", -1)) < 0:
 			continue
+		# 到达刷新天时清掉挖空标记和已挖次数 .
 		if RefreshDay(_row, day) >= 0:
 			_row["emptyDay"] = -1
 			_row["hitsDone"] = 0
 			_refreshed += 1
+	# 有恢复时通知数据变化 .
 	if _refreshed > 0:
 		NotifyChanged()
 	return _refreshed
 
 
-# 挖空那天 + 刷新天数 .
+# 计算挖空日期加上刷新天数后的到期日 .
 func RefreshDay(row: Dictionary, now: int = -1) -> int:
+	# 判断使用的当前天数 .
 	var _current := now if now >= 0 else DayNow()
+	# 挖空当天日期 .
 	var _emptyDay := int(row.get("emptyDay", -1))
 	if _emptyDay < 0 or int(row.get("respawnDays", 0)) <= 0:
 		return -1
+	# 下次可刷新的日期 .
 	var _due := _emptyDay + int(row.get("respawnDays", 0))
 	return _due if _current >= _due else -1
 
 
-# daynow .
+# 读取当前天数 , 回调无效时返回 0 .
 func DayNow() -> int:
 	if day.is_valid():
 		return maxi(0, int(day.call()))
 	return 0
 
 
-# 当前所有有货格（只读快照）,给透视/调试用 .
+# 取当前全部有货格的只读副本 , 供透视和调试使用 .
 func GoodsCells() -> Dictionary:
+	# 有货格快照字典 .
 	var _result: Dictionary = {}
+	# 遍历全部记录的格子 .
 	for _cell in cells.keys():
 		if HasGoods(_cell):
 			_result[_cell] = (cells[_cell] as Dictionary).duplicate(true)
 	return _result
 
 
-# 跑局快照,只导出有货格的全部状态（含挖空天,已挖次数） .
+# 导出跑局快照 , 包含全部格子的状态 , 包括挖空日期和已挖次数 .
 func ExportState() -> Array:
+	# 导出的行列表 .
 	var _rows: Array = []
+	# 遍历全部记录的格子 .
 	for _cell in cells.keys():
+		# 当前格子的导出副本 .
 		var _row: Dictionary = (cells[_cell] as Dictionary).duplicate(true)
 		_row["x"] = (_cell as Vector2i).x
 		_row["y"] = (_cell as Vector2i).y
@@ -189,6 +226,6 @@ func ExportState() -> Array:
 	return _rows
 
 
-# 清空 .
+# 清空全部挖掘记录 .
 func Clear() -> void:
 	cells.clear()

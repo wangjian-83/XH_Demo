@@ -1,6 +1,6 @@
 extends Node
 
-## 轨迹预设编辑器的数据层验收：格坐标、默认起终点（视野外 N 格）、每段弯曲、平滑、
+## 轨迹预设编辑器的数据层验收：格坐标，默认起终点（视野外 N 格），每段弯曲，平滑，
 ## 以及运行时把一条手画路线换回世界坐标。窗口本身是 UI，headless 只验脚本能不能加载。
 ##
 ## 用法：Godot --headless --path . res://tests/PathEditorProbe.tscn
@@ -164,7 +164,7 @@ func CheckRuntimeAnchor() -> void:
 	Check(absf(_first.x + _viewHalf) < 0.5, "yAnchorEdgeX", "%.1f" % _first.x)
 
 
-## 窗口本身冒烟：能建起来、画布能吃进一条路线、默认两点。
+## 窗口本身冒烟：能建起来，画布能吃进一条路线，默认两点。
 ## 真正点鼠标只能在编辑器里做，这里保证脚本一打开不会炸。
 func CheckWindowBuilds() -> void:
 	var _window = PATH_WINDOW.new()
@@ -178,7 +178,7 @@ func CheckWindowBuilds() -> void:
 			"画布点数 %d" % (_canvas.get("points") as Array).size())
 		Check(int(_canvas.get("selectedPoint")) == -1, "abWindowNoStaleSelection",
 			str(_canvas.get("selectedPoint")))
-		# 画布的增点 / 选中 / 删除 / 平滑：直接调交互函数，等价于右键、点选、按钮。
+		# 画布的增点 / 选中 / 删除 / 平滑：直接调交互函数，等价于右键，点选，按钮。
 		_canvas.size = Vector2(800, 600)
 		_window.set("routes", [_route])
 		_canvas.call("AddPointAt", Vector2(400.0, 200.0))
@@ -211,8 +211,8 @@ func CheckWindowBuilds() -> void:
 	_window.queue_free()
 
 
-## 记录层（用户 11-03：原来只能做一条）：老数据合成一条、新建 N 条、
-## 下拉浏览切换、删除下限、写回载荷带 records + active。
+## 记录层（用户 11-03：原来只能做一条）：老数据合成一条，新建 N 条，
+## 下拉浏览切换，删除下限，写回载荷带 records + active。
 func CheckRecordLayer() -> void:
 	var _window = PATH_WINDOW.new()
 	add_child(_window)
@@ -241,7 +241,7 @@ func CheckRecordLayer() -> void:
 		str(_newRoute))
 	Check(VecClose(_cur.get("view", Vector2.ZERO), Vector2(1600, 900)),
 		"cgRecordInheritsView", str(_cur.get("view", "")))
-	# 切回第 1 条（浏览以往记录）：路线、视野参数跟着整套装载。
+	# 切回第 1 条（浏览以往记录）：路线，视野参数跟着整套装载。
 	_window.call("OnRecordSelected", 0)
 	Check(int(_window.get("record")) == 0, "chSwitchRecord", str(_window.get("record")))
 	Check((_window.get("routes") as Array).size() == 1, "ciSwitchLoadsRoutes", "")
@@ -279,7 +279,7 @@ func VecClose(value: Variant, want: Vector2) -> bool:
 	return false
 
 
-## 面板接线冒烟：AiGraph 面板要能建起来，并且“轨迹预设…”按钮只在侧栏、默认隐藏。
+## 面板接线冒烟：AiGraph 面板要能建起来，并且“轨迹预设…”按钮只在侧栏，默认隐藏。
 ## 轨迹预设不是公共功能：顶栏没有这个按钮，它只属于 Path（轨迹预设）节点。
 func CheckPanelWiring() -> void:
 	var _script: Script = load("res://Addons/AiGraph/AiGraphPanel.gd")
@@ -381,7 +381,7 @@ func CheckStructuredEditing() -> void:
 	# 画布标题是节点类型，摘要里才是具体动作（中文口径）。
 	Check(_title.contains("动作"), "awCanvasTitleFollowsType", _title)
 	Check(_summary.contains("轨迹"), "aw2CanvasSummaryFollowsAction", _summary)
-	# 画条路线，再换成别的动作、换回来：路线不丢（同一动作重复选择保留已调参数）。
+	# 画条路线，再换成别的动作，换回来：路线不丢（同一动作重复选择保留已调参数）。
 	_panel.call("OnPathPresetApplied", {
 		"records": [{"name": "记录 1", "view": [1920.0, 1080.0], "zoom": 0.5,
 			"margin": 2.0, "pick": "random",

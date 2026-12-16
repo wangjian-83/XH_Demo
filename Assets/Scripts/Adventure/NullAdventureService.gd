@@ -1,8 +1,8 @@
 class_name NullAdventureService
 extends RefCounted
 
-# adventure 模块没装载时的空执行块,登录分流照常走，没有可恢复的跑局 .
-# hasrunsnapshot .
+# 冒险模块未装载时使用的空服务 , 登录流程照常运行 , 但没有可恢复的跑局 .
+# 空服务没有可恢复的跑局快照 .
 func HasRunSnapshot() -> bool:
 	return false
 
@@ -17,26 +17,26 @@ func TakePendingMapPath() -> String:
 	return ""
 
 
-# 制造能力 .
+# 空服务的制作能力列表为空 .
 func CraftCapabilities() -> Array:
 	return []
 
 
-# has制造能力 .
+# 空服务不提供制作能力 .
 func HasCraftCapability(_capability: String) -> bool:
 	return false
 
 
-# add制造能力 .
+# 空服务无法添加制作能力 .
 func AddCraftCapability(_capability: String) -> bool:
 	return false
 
 
-# remove制造能力 .
+# 空服务无法移除制作能力 .
 func RemoveCraftCapability(_capability: String) -> bool:
 	return false
 
 
-# clear制造能力 .
+# 空服务无法清空制作能力 .
 func ClearCraftCapabilities() -> bool:
 	return false

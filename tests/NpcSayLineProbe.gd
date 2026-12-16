@@ -1,8 +1,8 @@
 extends Node
 
 ## say 显示链路·真世界探针（2026-11-16，第 2 步）：
-## 真地图装好 NPC 后，直接调门面 say_line：断言指定 NPC 头顶出泡泡、文本来自
-## 台词行 ID 的数据池、聊天框出现同一句；再断言 expects_response 行经 deliver_event
+## 真地图装好 NPC 后，直接调门面 say_line：断言指定 NPC 头顶出泡泡，文本来自
+## 台词行 ID 的数据池，聊天框出现同一句；再断言 expects_response 行经 deliver_event
 ## 投递后目标黑板能读到 event.id，AI 动作字典全程不带文本。
 ## 本探针只验第 2 步显示与事件入口，BT 事件支线（第 5 步）另有探针。
 ## 用法：godot --headless --path . res://tests/NpcSayLineProbe.tscn

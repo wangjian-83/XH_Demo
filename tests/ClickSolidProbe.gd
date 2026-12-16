@@ -117,7 +117,7 @@ func WaitFinished(limitMs := 60000) -> void:
 	await get_tree().process_frame
 
 
-## 找一个红格：它旁边有一格可达、且比英雄更接近点击点。
+## 找一个红格：它旁边有一格可达，且比英雄更接近点击点。
 func PickSolid(grid: AStarGrid2D, hero: Vector2i, w: int, h: int,
 		reach: Dictionary) -> Vector2i:
 	for _ring in range(3, 9):

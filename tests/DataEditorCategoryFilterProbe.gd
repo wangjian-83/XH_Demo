@@ -1,6 +1,6 @@
 extends Node
 
-## 物品类别筛选探针：顶部下拉、类别过滤、搜索叠加、新建/复制继承类别。
+## 物品类别筛选探针：顶部下拉，类别过滤，搜索叠加，新建/复制继承类别。
 
 const PAGE_SCRIPT := preload("res://Addons/DataEditor/DataEditorPage.gd")
 const SCHEMA := preload("res://Addons/DataEditor/DataSchema.gd")

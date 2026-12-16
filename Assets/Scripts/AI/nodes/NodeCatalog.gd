@@ -16,6 +16,7 @@ const CONDITION_SCRIPTS := {
 	"lte": "Lte.gd",
 	"eq": "Eq.gd",
 	"neq": "Neq.gd",
+	# 存在判断与 always 别名映射
 	"exists": "Exists.gd",
 	"always": "Always.gd",
 	"true": "Always.gd",
@@ -32,6 +33,7 @@ const BUSINESS_SCRIPTS := {
 	"inRain": "InRain.gd",
 	"rainFar": "RainFar.gd",
 	"perchNear": "PerchNear.gd",
+	# 栖息与位置类业务条件, 包括家 / 点位 / 昼夜 / NPC 附近
 	"perched": "Perched.gd",
 	"airborne": "Airborne.gd",
 	"homeNear": "HomeNear.gd",
@@ -40,6 +42,7 @@ const BUSINESS_SCRIPTS := {
 	"isNight": "IsNight.gd",
 	"npcNear": "NpcNear.gd",
 	"npcAngryNear": "NpcAngryNear.gd",
+	# 可破坏物 / 对话 / 敌人类型 / 随机概率等业务条件
 	"propNear": "PropNear.gd",
 	"dialogueActive": "DialogueActive.gd",
 	"enemyTypeBoss": "EnemyTypeBoss.gd",
@@ -56,10 +59,12 @@ static var businessNodes: Dictionary = {}
 
 # 按 id 取框架条件 .
 static func Condition(id: String) -> RefCounted:
+	# 按 id 查实现文件名, 没有注册时返回 null
 	var _fileName := str(CONDITION_SCRIPTS.get(id, ""))
 	if _fileName.is_empty():
 		return null
 	if not conditions.has(id):
+		# 首次使用时加载脚本并创建实例, 缓存到 conditions
 		var _script: GDScript = load(CONDITION_DIR + _fileName)
 		if _script == null:
 			return null
@@ -69,10 +74,12 @@ static func Condition(id: String) -> RefCounted:
 
 # 业务条件节点：按节点类型 id 取实现；不是业务节点返回 null。
 static func Business(id: String) -> RefCounted:
+	# 按 id 查业务条件文件名, 没有注册时返回 null
 	var _fileName := str(BUSINESS_SCRIPTS.get(id, ""))
 	if _fileName.is_empty():
 		return null
 	if not businessNodes.has(id):
+		# 首次使用时加载脚本并创建实例, 缓存到 businessNodes
 		var _script: GDScript = load(BUSINESS_DIR + _fileName)
 		if _script == null:
 			return null

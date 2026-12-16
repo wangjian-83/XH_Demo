@@ -2,11 +2,11 @@ extends Node
 
 ## 近大远小档位探针（机械验证，不渲染）。
 ##
-## 用户 11-03 定的口径：把画面 X、Y 轴中分，离焦点越近越大、越远越小；焦点不在正中央，
+## 用户 11-03 定的口径：把画面 X，Y 轴中分，离焦点越近越大，越远越小；焦点不在正中央，
 ## 在正中偏下（屏幕高的 3/4——先按他圈的 1/4 做过，实机看透视反了，镜像到下方）；
 ## 停在树上的鸟不跟着缩（它站的那棵树不缩）。
 ## 这里断言三件事：
-##   A) 表现层：焦点 1.25×、半程 0.925×、贴边 0.6×；出画面夹到两端；
+##   A) 表现层：焦点 1.25×，半程 0.925×，贴边 0.6×；出画面夹到两端；
 ##      高度本身不再改变大小，只在贴地那 60 像素里把档位平滑收回固定大小。
 ##   B) 鸟件：脚点 → 离焦点档位 的换算，四个方向各按"到那一侧屏幕边"归一后取直线距离。
 ##   C) 产品链路：真刷一只鸟，走 tick()，它拿到的档位与它脚点的位置一致。
@@ -96,12 +96,12 @@ func RunFxChecks(root: Node) -> void:
 		[1.0, FULL_ALT * 0.5, BASE * (1.0 + FAR) * 0.5, "a7HalfwayBlend"],
 	]:
 		await CheckFxScale(root, float(_spec[0]), float(_spec[1]), float(_spec[2]), str(_spec[3]))
-	# 高度不再单独决定大小：同一档位、两个高度，必须一样大。
+	# 高度不再单独决定大小：同一档位，两个高度，必须一样大。
 	var _sLow: float = await ReadScale(root, 0.5, 120.0)
 	var _sHigh: float = await ReadScale(root, 0.5, 190.0)
 	Check(absf(_sLow - _sHigh) < TOL, "a8AltitudeAloneDoesNotShrink",
 		"高度 120 与 190 的大小分别是 %.4f / %.4f" % [_sLow, _sHigh])
-	# 停在树上：脚点固定、档位再远也回到固定大小。
+	# 停在树上：脚点固定，档位再远也回到固定大小。
 	var _perch := BIRD_FX.new()
 	root.add_child(_perch)
 	await get_tree().process_frame
@@ -159,7 +159,7 @@ func RunWiringChecks(root: Node) -> void:
 	await get_tree().process_frame
 
 	var _view := Rect2(-_mapRoot.position / ZOOM, VIEW_SIZE / ZOOM)
-	# 焦点比例直接从 bird_layer 的常量读，免得探针和代码各写一份、改了不报错。
+	# 焦点比例直接从 bird_layer 的常量读，免得探针和代码各写一份，改了不报错。
 	# （必须走实例的 get_script()：在类本身上调 get_script_constant_map() 编译就不过。）
 	var _consts: Dictionary = _layer.get_script().get_script_constant_map()
 	var _fxRatio := float(_consts.get("BIRD_FOCUS_X_RATIO", 0.5))
@@ -182,7 +182,7 @@ func RunWiringChecks(root: Node) -> void:
 		[_focus + Vector2(0.0, _down * 0.5), 0.5, "b7HalfWayDown"],
 		[_focus + Vector2(_halfX * 0.6, _down * 0.6), sqrt(0.72), "b8QuarterDiagonal"],
 		[_focus + Vector2(_halfX * 3.0, 0.0), 1.0, "b9FarOutsideClamped"],
-		# 同样的像素偏移：往下已过半程、往上才刚起步，必须按各自那侧的边距归一。
+		# 同样的像素偏移：往下已过半程，往上才刚起步，必须按各自那侧的边距归一。
 		[_focus - Vector2(0.0, _down * 0.5), _down * 0.5 / _up, "b10SamePixelsUpIsNear"],
 	]
 	var _fakeBirds: Array = []
@@ -206,7 +206,7 @@ func RunWiringChecks(root: Node) -> void:
 		_fake.queue_free()
 
 	# C) 产品链路：真鸟走 tick()，档位必须跟着脚点变
-	# 先把节拍闸拉上：当白天、名额 1 只、下一波等很久，免得 tick 里又刷出别的鸟来。
+	# 先把节拍闸拉上：当白天，名额 1 只，下一波等很久，免得 tick 里又刷出别的鸟来。
 	_layer.call("SetNightOverride", 0)
 	_layer.set("maxActive", 1)
 	_layer.set("birdTimer", 9999.0)
@@ -236,7 +236,7 @@ func RunWiringChecks(root: Node) -> void:
 		"摆到焦点后档位 %.4f" % float(_node.DepthT))
 	Check(absf(float(_node.scale.x) - BASE * NEAR) < TOL, "c5FocusScaleMatchesBand",
 		"焦点大小 %.4f（要求 %.4f）" % [float(_node.scale.x), BASE * NEAR])
-	# 左右与上下同档：横向偏半个屏幕、纵向偏到下半程的一半，必须一样大。
+	# 左右与上下同档：横向偏半个屏幕，纵向偏到下半程的一半，必须一样大。
 	_node.set("ground", _focus + Vector2(_halfX * 0.5, 0.0))
 	_layer.call("Tick", DT, Vector2i(32, 32))
 	_node.call("_process", DT)

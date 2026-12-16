@@ -78,7 +78,7 @@ func Run() -> void:
 		and absf(_tint.b - STUN_TINT.b) < 0.01, "heroDarkened",
 		"tint=%s expected=%s" % [str(_tint), str(STUN_TINT)])
 
-	# —— 2) 定身期间不能点地走、不能开 A 范围 ——
+	# —— 2) 定身期间不能点地走，不能开 A 范围 ——
 	var _movingBefore: bool = view.get("HeroView").get("moving")
 	var _dest := FindWalkableNeighbor(_hero)
 	view.call("MoveHeroTo", _dest)

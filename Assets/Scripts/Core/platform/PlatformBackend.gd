@@ -2,11 +2,11 @@
 class_name PlatformBackend
 extends RefCounted
 
-# 平台登录结束回执 .
+# 平台登录结束信号。
 signal LoginFinished(result: Dictionary)
 
 
-# 装配后端配置 , 基类不处理 .
+# 设置后端配置，基类不处理。
 func Setup(_config: Dictionary) -> void:
 	pass
 

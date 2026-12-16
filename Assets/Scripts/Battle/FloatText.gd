@@ -13,6 +13,7 @@ func Play(text: String, color: Color, critical: bool = false) -> void:
 	add_theme_font_size_override("font_size", 34 if critical else 26)
 	modulate.a = 1.0
 	scale = Vector2.ONE
+	# 创建飘字动画 .
 	var _tween := create_tween()
 	_tween.set_parallel(true)
 	_tween.tween_property(self, "position:y", position.y - 78.0, 0.72).set_ease(Tween.EASE_OUT)

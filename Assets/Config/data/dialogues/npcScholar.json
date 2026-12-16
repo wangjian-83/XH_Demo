@@ -48,7 +48,7 @@
       "Id": "openShop",
       "Type": "panel",
       "Name": "打开图纸商店",
-      "PanelId": "npc_shop",
+      "PanelId": "npcShop",
       "PanelArgs": {
         "shop": "行脚商人的货担"
       },
@@ -63,7 +63,7 @@
       "Id": "openTeach",
       "Type": "panel",
       "Name": "打开传授列表",
-      "PanelId": "learn_list",
+      "PanelId": "learnList",
       "PanelArgs": {
         "teach": "百草堂 · 传授"
       },

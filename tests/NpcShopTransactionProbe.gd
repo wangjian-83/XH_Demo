@@ -1,7 +1,7 @@
 extends Node
 
 ## NPC 商店事务探针：有效购买扣钱发货并刷新；无效物品/满包不扣钱；失败不发背包消息。
-## 另外覆盖「每种商品货币独立」：schema 无统一货币、商品行价格+货币同一行、按商品自己的货币扣费与显示。
+## 另外覆盖「每种商品货币独立」：schema 无统一货币，商品行价格+货币同一行，按商品自己的货币扣费与显示。
 
 const SHOP_VIEW_SCRIPT := preload("res://Assets/Scripts/UI/views/NpcShopView.gd")
 const TOPICS := preload("res://Assets/Scripts/Core/events/Topics.gd")

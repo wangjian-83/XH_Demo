@@ -3,7 +3,7 @@ extends Node
 ## 敌方经验开关探针（十四节第三步验收）：
 ##  1) 地图编辑器保存参数时保留 options 里其它键（growth_enabled 不再被覆盖丢失）。
 ##  2) 地图文档能读回 enemy_exp_enabled / growth_enabled。
-##  3) 敌方成长开关：经验开关关闭时经验不涨、金币照涨；总开关关闭时整块不增长。
+##  3) 敌方成长开关：经验开关关闭时经验不涨，金币照涨；总开关关闭时整块不增长。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/EnemyGrowthSwitchProbe.tscn
 
 const EDITOR_SCENE := preload("res://Addons/RandomMapEditor/MapEditorPanel.tscn")

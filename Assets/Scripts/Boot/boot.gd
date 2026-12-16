@@ -1,4 +1,4 @@
-# 启动屏 , 负责热更闸门、底座装载与进入登录页 .
+# 启动屏。负责热更检查，装载底座，然后进登录页。
 extends Control
 
 # 服务端要求强制升级时返回的错误码 .
@@ -17,14 +17,16 @@ const UPGRADE_ERROR := "upgradeRequired"
 var running := false
 
 
-# Godot 就绪回调：限帧、接重试、显示版本并启动流程 .
+# Godot 就绪回调：限帧，接重试，显示版本并启动流程 .
 func _ready() -> void:
 	# 限 60 帧 , 避免高刷屏全速渲染全屏效果 .
 	Engine.max_fps = 60
 	retryButton.pressed.connect(Run)
 	retryButton.hide()
+	# 游戏配置 .
 	var _gameConfig: Dictionary = Kernel.Config.Config()
 	versionLabel.text = "v%s  /  主包启动器" % str(_gameConfig.get("version", "0.0.0"))
+	# 抖音 tt 节点 .
 	var _tt: Node = get_node_or_null("/root/tt")
 	if _tt != null and _tt.has_signal("on_hide"):
 		_tt.connect("on_hide", OnHideFlush)
@@ -44,6 +46,7 @@ func Run() -> void:
 	retryButton.hide()
 	statusLabel.remove_theme_color_override("font_color")
 	progressBar.value = 0
+	# 启动计时起点 .
 	var _started := Time.get_ticks_msec()
 	if not Kernel.HotUpdate.Progress.is_connected(OnUpdateProgress):
 		Kernel.HotUpdate.Progress.connect(OnUpdateProgress)
@@ -51,7 +54,7 @@ func Run() -> void:
 		Kernel.BootProgress.connect(OnBootProgress)
 	SetStatus("唤醒底座")
 	await get_tree().process_frame
-	# 编辑器与调试运行不连 CDN , 只有导出包才走热更 .
+	# 编辑器里不连 CDN，只有导出包才走热更。
 	var _updateResult: Dictionary = {"ok": true, "skipped": true, "reason": "localBuild"}
 	if AssetGateway.RemoteContentEnabled():
 		_updateResult = await Kernel.HotUpdate.CheckAndDownload()
@@ -67,11 +70,14 @@ func Run() -> void:
 	# 登录与拉档在登录页 , boot 只负责底座 .
 	SetStatus("装载功能模块")
 	progressBar.value = 15
+	# 底座启动结果 .
 	var _bootOk: bool = await Kernel.Boot()
 	if not _bootOk:
 		Fail("模块装载失败，请查看控制台")
 		return
+	# 最短启动展示毫秒数 .
 	var _minimumMs := int((Kernel.Config.Config().get("boot", {}) as Dictionary).get("minLoadMs", 350))
+	# 已耗时毫秒数 .
 	var _elapsed := Time.get_ticks_msec() - _started
 	if _elapsed < _minimumMs:
 		await get_tree().create_timer((_minimumMs - _elapsed) / 1000.0).timeout
@@ -83,6 +89,7 @@ func Run() -> void:
 
 # 热更进度回调 , 映射到进度条前 15% .
 func OnUpdateProgress(done: int, total: int, text: String) -> void:
+	# 进度比例 .
 	var _ratio := 0.0 if total <= 0 else float(done) / float(total)
 	progressBar.value = clampf(_ratio * 15.0, 0.0, 15.0)
 	SetStatus(text)
@@ -90,6 +97,7 @@ func OnUpdateProgress(done: int, total: int, text: String) -> void:
 
 # 底座装载进度回调 , 映射到进度条后 85% .
 func OnBootProgress(step: int, total: int, text: String) -> void:
+	# 分步进度比例 .
 	var _ratio := 0.0 if total <= 0 else float(step) / float(total)
 	progressBar.value = 15.0 + _ratio * 85.0
 	SetStatus(text)
@@ -110,6 +118,7 @@ func Fail(message: String) -> void:
 
 # 配置里是否要求本次必须升级 .
 func UpdateRequired() -> bool:
+	# 更新配置 .
 	var _updateConfig: Dictionary = Kernel.Config.Config().get("update", {})
 	return bool(_updateConfig.get("required", false))
 

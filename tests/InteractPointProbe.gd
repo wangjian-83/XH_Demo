@@ -32,7 +32,7 @@ func Run() -> void:
 	var _oldService = MakeService({})
 	Check(_oldService.Interact(Obj(), Vector2i(10, 8)), "旧逻辑：站背面贴占地格算在范围内")
 
-	# 像素口径：2.5 格半径 = 110px，够到相邻格(≈98px)、够不到隔一格(≈197px)。
+	# 像素口径：2.5 格半径 = 110px，够到相邻格(≈98px)，够不到隔一格(≈197px)。
 	var _tight := {"version": 1, "shapes": {
 		"prop:inn": {"point": [0, 2], "trigger": "mouse",
 			"interactRange": 2.5, "clickRange": 2.5},
@@ -185,7 +185,7 @@ func MakeService(shapes: Dictionary):
 	return _service
 
 
-## 测试用等距投影：map_h=0、格子 176×88，与游戏 WorldLogic.CellCenter 同口径。
+## 测试用等距投影：map_h=0，格子 176×88，与游戏 WorldLogic.CellCenter 同口径。
 func CellCenter(cell: Vector2) -> Vector2:
 	return Vector2((cell.x - cell.y) * 88.0, (cell.x + cell.y) * 44.0 + 44.0)
 

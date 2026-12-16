@@ -1,6 +1,6 @@
 extends Node
 
-## 背包武器直接投掷：真实物品表 + 真实存档，验证武器进战斗道具池、面板可见、可投掷消耗。
+## 背包武器直接投掷：真实物品表 + 真实存档，验证武器进战斗道具池，面板可见，可投掷消耗。
 
 const TACTICS_SCENE := preload("res://Assets/Resources/UI/Battle/TacticsView.tscn")
 const RULES := preload("res://Assets/Scripts/Battle/BattleItemRules.gd")

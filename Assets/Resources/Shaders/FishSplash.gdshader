@@ -5,7 +5,7 @@ shader_type canvas_item;
 //          水滴走完整抛物线（起点和终点都钉在水面线上），落回水面就收掉；
 //          因为每滴水的飞行时长不一样，后半段会密成往下淌的水帘。
 // mode 1 = 拖尾：鱼在空中一路往下掉水。每滴水记住自己是第几秒从鱼身上脱落的，
-//          再用鱼自己的抛物线反推那一刻鱼在哪，所以拖尾留在世界里、不会跟着鱼跑。
+//          再用鱼自己的抛物线反推那一刻鱼在哪，所以拖尾留在世界里，不会跟着鱼跑。
 
 const int DROPS = 30;
 // 入水之后往外推的涟漪圈数。
@@ -20,7 +20,7 @@ instance uniform float phase = 0.0;
 instance uniform float seed = 0.0;
 instance uniform float strength = 1.0;
 instance uniform vec2 origin_px = vec2(120.0, 168.0);
-// 下面这些是整套水花的固定口味，出场水花、拖尾、入水水花三块方子共用一份，
+// 下面这些是整套水花的固定口味，出场水花，拖尾，入水水花三块方子共用一份，
 // 所以走普通 uniform：Godot 一个 shader 最多 16 个 instance uniform，全塞进去编译直接报错。
 uniform float ring_max = 70.0;
 // 等距地面是 176x88，圆在这一层里本来就是 2:1 的椭圆。
@@ -28,11 +28,11 @@ uniform float iso_squash = 0.5;
 uniform float drop_speed = 150.0;
 uniform float spread = 1.15;
 uniform float trail_life = 0.5;
-// 涟漪串：后一圈比前一圈晚起多久、每一圈自己摊多久。
+// 涟漪串：后一圈比前一圈晚起多久，每一圈自己摊多久。
 uniform float ring_gap = 0.17;
 uniform float ring_span = 0.72;
 
-// 拖尾：鱼起跳的初速/重力/横向漂移、这一跳已经过几秒、一整跳几秒、鱼身半宽、一串水珠活几秒。
+// 拖尾：鱼起跳的初速/重力/横向漂移，这一跳已经过几秒，一整跳几秒，鱼身半宽，一串水珠活几秒。
 instance uniform float arc_v0 = 420.0;
 instance uniform float arc_g = 900.0;
 instance uniform float arc_vx = 0.0;
@@ -41,7 +41,7 @@ instance uniform float arc_dur = 1.05;
 // 鱼起跳前先在水下这么深，拖尾的起点要和脚本看到的鱼头对得上。
 instance uniform float emerge = 34.0;
 instance uniform float body_half_w = 11.0;
-// 水柱：最高能顶多高、根部多宽、往哪边歪（跟着鱼出水的那点横向速度）。
+// 水柱：最高能顶多高，根部多宽，往哪边歪（跟着鱼出水的那点横向速度）。
 instance uniform float col_h_max = 74.0;
 instance uniform float col_w = 9.0;
 instance uniform float col_lean = 0.10;
@@ -144,7 +144,7 @@ void fragment() {
 			acc += a * mix(0.55, 0.95, h2);
 		}
 	} else {
-		// 鱼落回水面之后往外推的涟漪：连着 RINGS 圈，从小扩到大、越推越弱。
+		// 鱼落回水面之后往外推的涟漪：连着 RINGS 圈，从小扩到大，越推越弱。
 		// 透视是 176x88 的等距格，地面上的圆到屏幕上就是 2:1 的椭圆，
 		// 这个比例由 iso_squash 压（实测渲染出来 2.02:1）。
 		// 但真水纹不是标准椭圆：同一圈的半径随角度起伏，圈和圈的间隔也不均匀，

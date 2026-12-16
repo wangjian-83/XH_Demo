@@ -3,7 +3,7 @@ extends Node
 ## E2-S2 所有权探针：WorldSim 接管 物件仓库/刷怪/账本/行走网格 后的语义与影子比对。
 ## 影子：同一张图（同 seed）/同一份 footprint 表，用旧 WorldView 算法算一份 solid 集合，
 ## 与 sim 的分帧建图逐格比对（solid + 林地权重 + 门缝边表），零差异才算过。
-## 不跑世界场景、不 boot Kernel；写好不跑，由主会话统一执行。
+## 不跑世界场景，不 boot Kernel；写好不跑，由主会话统一执行。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/sim/NetEWorldOwnershipProbe.tscn
 
 const SIM_SCRIPT = preload("res://Assets/Scripts/Adventure/sim/WorldSim.gd")
@@ -308,7 +308,7 @@ func TestLedger(map: Dictionary) -> void:
 	Check(int(_sim.Ledger().RespawnDue(4)) == 1, "到期补回一只")
 	var _back: Dictionary = _sim.Store().At(_birth)
 	Check(str(_back.get("id", "")) == _wolfId and str(_back.get("type", "")) == "monster",
-		"补刷回出生格、同 id")
+		"补刷回出生格，同 id")
 	Check(bool(_slot.get("alive", false)) and int(_slot.get("deathDay", 0)) == -1, "槽复活清死亡天")
 	Check(EventsEqual(_events, [MODEL.WEVT_OBJECT_ADDED]), "补刷事件 object_added")
 	# 出生格被占 → 最近空格

@@ -71,7 +71,7 @@ func Run() -> void:
 		return
 	var _n0 := _gns[0] as GraphNode
 	var _n1 := _gns[1] as GraphNode
-	# 端口在卡片左右边缘中点：右端口出、左端口进。
+	# 端口在卡片左右边缘中点：右端口出，左端口进。
 	var _p0: Vector2 = _n0.get_global_position() \
 		+ _n0.get_global_transform().basis_xform(_n0.get_output_port_position(0))
 	var _p1: Vector2 = _n1.get_global_position() \

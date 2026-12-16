@@ -12,6 +12,7 @@ const STATES := ["normal", "hover", "pressed", "focus"]
 
 # 物品阶外框色, 有品质取品质否则取阶位 .
 static func TierColor(itemDef: Dictionary) -> Color:
+	# 品质档位, 0 表示未设 .
 	var _quality := int(itemDef.get("quality", 0))
 	if _quality > 0:
 		return GRADE_DEFINE.ColorOf(_quality)
@@ -25,6 +26,7 @@ static func RarityColor(heroDef: Dictionary) -> Color:
 
 # 物品阶文字 .
 static func TierText(itemDef: Dictionary) -> String:
+	# 品质档位, 0 表示未设 .
 	var _quality := int(itemDef.get("quality", 0))
 	if _quality > 0:
 		return ["白色", "绿色", "蓝色", "紫色", "橙色", "红色", "金色"][_quality - 1]
@@ -38,6 +40,7 @@ static func RarityText(heroDef: Dictionary) -> String:
 
 # 物品阶文字颜色 .
 static func TierTextColor(itemDef: Dictionary) -> Color:
+	# 品质档位, 0 表示未设 .
 	var _quality := int(itemDef.get("quality", 0))
 	if _quality > 0:
 		return GRADE_DEFINE.TextColorOf(_quality)
@@ -46,13 +49,17 @@ static func TierTextColor(itemDef: Dictionary) -> Color:
 
 # 物品描述展示文本, 参数决定的时长在这里补上 .
 static func DescText(itemDef: Dictionary) -> String:
+	# 去掉首尾空白的原描述 .
 	var _desc := str(itemDef.get("desc", "")).strip_edges()
+	# 道具效果参数 .
 	var _grant: Dictionary = itemDef.get("grant", {}) if itemDef.get("grant") is Dictionary else {}
 	if str(_grant.get("type", "")) != "buff":
 		return _desc
+	# 增益持续秒数 .
 	var _seconds := int(round(float(_grant.get("durationSeconds", 0.0))))
 	if _seconds <= 0:
 		return _desc
+	# 拼好的持续时长文本 .
 	var _durationText := "持续 %d 秒" % _seconds
 	if _desc.is_empty():
 		return _durationText + "。"
@@ -61,10 +68,13 @@ static func DescText(itemDef: Dictionary) -> String:
 
 # 套按钮边框, 只改边框色不动背景圆角 .
 static func ApplyBorder(button: Control, color: Color) -> void:
+	# 逐个状态复制样式并改边色 .
 	for _state in STATES:
+		# 该状态原样式 .
 		var _base := button.get_theme_stylebox(_state)
 		if _base == null:
 			continue
+		# 复制出的独立样式 .
 		var _style := _base.duplicate() as StyleBoxFlat
 		if _style == null:
 			continue
@@ -74,15 +84,18 @@ static func ApplyBorder(button: Control, color: Color) -> void:
 
 # 还原按钮边框 .
 static func ResetBorder(button: Control) -> void:
+	# 逐个状态移除样式覆盖 .
 	for _state in STATES:
 		button.remove_theme_stylebox_override(_state)
 
 
 # 套面板边框 .
 static func ApplyPanelBorder(panel: Control, color: Color) -> void:
+	# 面板原样式 .
 	var _base := panel.get_theme_stylebox("panel")
 	if _base == null:
 		return
+	# 复制出的独立样式 .
 	var _style := _base.duplicate() as StyleBoxFlat
 	if _style == null:
 		return

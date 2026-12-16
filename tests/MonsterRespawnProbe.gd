@@ -26,7 +26,7 @@ func Run() -> void:
 	add_child(_panel)
 	await get_tree().process_frame
 
-	# 1) 模板级字段：节点在、默认 0 = 不补。
+	# 1) 模板级字段：节点在，默认 0 = 不补。
 	# 注意：面板打开会读当前地图模板（world.json 可能已带自定义值），
 	# 先按"空模板"回读一次，断言的才是字段默认口径。
 	_panel.call("ApplyContentModeData", {})

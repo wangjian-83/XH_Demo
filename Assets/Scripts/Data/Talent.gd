@@ -20,7 +20,9 @@ var Nodes: Array[TalentNode] = []
 
 # 某一激活等级上的所有节点（该档候选） .
 func NodesAtLevel(level: int) -> Array[TalentNode]:
+	# 匹配的节点列表 .
 	var _result: Array[TalentNode] = []
+	# 遍历全部节点 .
 	for _node in Nodes:
 		if _node.Level == level:
 			_result.append(_node)
@@ -29,7 +31,9 @@ func NodesAtLevel(level: int) -> Array[TalentNode]:
 
 # 已配置的最高激活等级（这套天赋的截断档） .
 func MaxLevel() -> int:
+	# 最高激活等级 .
 	var _max := 0
+	# 遍历全部节点 .
 	for _node in Nodes:
 		_max = maxi(_max, _node.Level)
 	return _max

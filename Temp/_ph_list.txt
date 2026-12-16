@@ -1,0 +1,462 @@
+8	# 常量: 生成 .
+11	# 常量: 冒险模型定义 .
+14	# 常量: 交互shapes .
+17	# 常量: 世界逻辑 .
+20	# 常量: enemies路径 .
+22	# 常量: 英雄路径 .
+24	# 常量: chests路径 .
+27	# 常量: pterrain .
+29	# 常量: p海setup .
+31	# 常量: p海rows .
+33	# 常量: p海sort .
+35	# 常量: p海apply .
+37	# 常量: psink .
+39	# 常量: pmountains .
+41	# 常量: plakes .
+43	# 常量: pconnect .
+45	# 常量: pcomponent .
+47	# 常量: p陆地set .
+49	# 常量: pseeds .
+51	# 常量: p区域地图 .
+53	# 常量: pplayer区域 .
+55	# 常量: pplayertowns .
+57	# 常量: p中立town .
+59	# 常量: pfallbacktowns .
+61	# 常量: pkinds .
+63	# 常量: proads .
+65	# 常量: ptownpaths .
+67	# 常量: pcorridors .
+69	# 常量: ppockets .
+71	# 常量: pmines .
+73	# 常量: pprops .
+75	# 常量: villagemargin .
+77	# 常量: pmonsters .
+79	# 常量: p组 .
+81	# 常量: p挖掘 .
+83	# 常量: pcounts .
+85	# 常量: pfinish .
+87	# 常量: connect最大passes .
+90	# 常量: fast最小格 .
+92	# 常量: minedoorclearrows .
+94	# 常量: minedoorclearaxis .
+96	# 常量: 区域chunk .
+98	# 常量: erasechunk .
+100	# 常量: fieldrows .
+102	# 常量: fieldbfschunk .
+104	# 常量: seedschunk .
+106	# 常量: pocket标签格 .
+108	# 常量: pocket填充格 .
+110	# 常量: corridorscanrows .
+112	# 常量: corridorbfs格 .
+114	# 常量: corridor物件 .
+116	# 常量: mountainwalksteps .
+118	# 常量: mountainrockchunk .
+120	# 常量: mountainclusterchunk .
+122	# 常量: passage标签格 .
+124	# 常量: passagebfs格 .
+126	# 常量: passagecarvechunk .
+128	# 常量: passage物件chunk .
+130	# 常量: connectbfs格 .
+132	# 常量: laketrychunk .
+134	# 常量: lake网格rows .
+136	# 常量: lakefilter物件 .
+138	# 常量: sink标签格 .
+140	# 常量: sink填充格 .
+142	# 常量: sinkrock格 .
+144	# 常量: component标签格 .
+146	# 常量: 陆地setchunk .
+148	# 常量: terrainrowchunk .
+150	# 常量: coastrowchunk .
+152	# 常量: rockbandchunk .
+154	# 常量: forestbandchunk .
+156	# 常量: dirtpatchchunk .
+158	# 常量: roadsrowchunk .
+160	# 常量: roads物件chunk .
+162	# 常量: player区域waterrows .
+165	# 每个阶段的相对耗时权重，只用于读条比例，不影响生成结果 .
+172	# 地图 .
+174	# done .
+176	# 进度 .
+178	# 状态 .
+181	# 选项 .
+183	# width .
+185	# height .
+187	# poiscale .
+189	# contentmode .
+191	# fixedmonsters .
+193	# 随机怪的密度倍率,1 为原公式，0 不出随机怪 .
+195	# 允许怪清单（部分随机档）,随机补足的怪只从这里挑 .
+197	# 模板级默认刷新频率（天）,0 = 不补 .
+199	# 动态等级基准,>0 时（运行时按所有上阵角色最高等级传入）所有怪等级 = 基准 ±2 .
+201	# 动态等级浮动值,等级 = 基准 ± 该值（默认 2） .
+203	# 模板级怪物等级区间（关闭动态等级时生效）,非 0 时覆盖各行的静态区间 .
+205	# 怪物等级最大 .
+207	# 单区公式怪基数（只/区）,每区数量 = 基数 × 区缩放 × 总量倍率 .
+209	# 怪物art受阻 .
+211	# 挖掘config .
+213	# 挖掘types .
+215	# 挖掘types已装载 .
+217	# 挖掘格 .
+219	# 村庄包围区（城镇建筑群 + 组村庄）,自动刷怪一律不落这里（2026-11-15 定案） .
+221	# 组 .
+223	# enemypool .
+225	# enemypool已装载 .
+227	# 选人table .
+229	# 选人table已装载 .
+231	# 宝箱,表行 + 模板「宝箱」交互行展开的放置队列 .
+233	# chestrows已装载 .
+235	# chestqueue .
+237	# templatechestconfigured .
+239	# 队伍rows .
+241	# 队伍rows已装载 .
+243	# 玩家 .
+245	# 区域目标 .
+247	# 一格区管多少格陆地,区数 = 陆地格数 ÷ 这个数（向上取整到最少 2 个），不设上限 .
+249	# 种子 .
+251	# rng .
+253	# tiles .
+255	# 海ratio .
+257	# 山物件 .
+259	# rockcover .
+261	# 陆地 .
+263	# 陆地set .
+265	# 区域种子 .
+267	# 区域的 .
+269	# 物件 .
+271	# occupied .
+273	# 编辑器画出的障碍格,不刷任何东西（这是物件本体） .
+275	# 编辑器画出的可走格,只挡会封路的物件，花草/资源/宝箱这类不挡路的可以留 .
+277	# 交互shapes .
+279	# shapesreserved .
+281	# 起点 .
+283	# playerowners .
+285	# playerzones .
+288	# 相位 .
+290	# 相位credit .
+292	# progressdone .
+294	# 进度总数 .
+297	# 海total .
+299	# 海target格 .
+301	# 海islands .
+303	# 海centers .
+305	# 海spans .
+307	# 海ca .
+309	# 海sa .
+311	# 海stretch .
+313	# 海噪声 .
+315	# 海row .
+317	# 海heights .
+319	# 海tab .
+321	# 海tab最小x .
+323	# 海tab最小y .
+325	# 海tabspany .
+327	# 海xidx .
+329	# 海xu .
+331	# 海yidx .
+333	# 海yv .
+335	# 海threshold .
+338	# connectpasses .
+341	# 索引 .
+343	# kind .
+345	# 区域 .
+347	# 水格 .
+349	# minesetupdone .
+351	# minemountains .
+353	# minespots .
+355	# mineterrainids .
+357	# mineplaced .
+359	# minechains .
+361	# 矿每区域 .
+363	# 每区矿洞座数（面板"每区矿数"，不乘区缩放）与矿洞最小间距（面板"矿洞间距"） .
+365	# 矿间距 .
+368	# fast .
+370	# 区域buckets .
+372	# 区域格位置 .
+374	# 区域stage .
+376	# 区域cursor .
+378	# 区域ids .
+380	# 区域keys .
+382	# 区域格按区域 .
+384	# 区域bucket位置 .
+386	# 区域bucketsstarted .
+388	# componentstage .
+390	# 陆地setindex .
+392	# seedsstage .
+394	# 种子陆地 .
+396	# wfdist .
+398	# wfqueue .
+400	# wfhead .
+402	# wftail .
+404	# wfrow .
+407	# terrainstage .
+409	# terrainrow .
+411	# rocktarget .
+413	# rockpainted .
+415	# rockguard .
+417	# 森林目标 .
+419	# forestpainted .
+421	# forestguard .
+423	# dirttotal .
+425	# dirtindex .
+428	# roadsstage .
+430	# roads网格 .
+432	# roadsrow .
+434	# roadsobjindex .
+436	# roadsanchors .
+438	# roadslinked .
+441	# pzstage .
+443	# pzusefield .
+445	# pzrow .
+447	# pzindex .
+449	# pzbest .
+451	# pzbestscore .
+453	# pzbestwater .
+455	# pzbest中心 .
+458	# pocketsstage .
+460	# pocketsstarted .
+462	# lab标签 .
+464	# lab组 .
+466	# labqueue .
+468	# labhead .
+470	# labtail .
+472	# labscan .
+474	# lab激活 .
+476	# lab格 .
+478	# labgid .
+480	# labmain .
+482	# lab组index .
+484	# lab格index .
+486	# corcleared .
+488	# cory .
+490	# corkeys .
+492	# corkeyindex .
+494	# corvisited .
+496	# cor组 .
+498	# corqueue .
+500	# corhead .
+502	# cortouches陆地 .
+504	# corscandone .
+506	# corbfsdone .
+508	# corobjindex .
+510	# corkept .
+512	# cor激活 .
+514	# corstage .
+516	# corsavedcleared .
+519	# mtstage .
+521	# mtresult .
+523	# mtpainted .
+525	# mtextent .
+527	# mtwalkable .
+529	# mtchaincount .
+531	# mtchainindex .
+533	# mtends .
+535	# mtstack .
+537	# mtrocktotal .
+539	# mtrockindex .
+541	# mtclustertotal .
+543	# mtclusterindex .
+545	# mtclustersteps .
+547	# mtclustercursor .
+549	# mtcluster激活 .
+551	# mpstage .
+553	# mpmain .
+555	# mpdist .
+557	# mpparent .
+559	# mpfrontier .
+561	# mpnext .
+563	# mphead .
+565	# mppocket .
+567	# mppocketkeys .
+569	# mpkeyindex .
+571	# mp格 .
+573	# mpguard .
+575	# mp激活 .
+577	# mpcleared .
+579	# mpkept .
+581	# mpobjindex .
+584	# connectstage .
+586	# cxmain .
+588	# cxabsorbed .
+590	# 架桥专用随机流,桥数随水域浮动，不能扰动主随机流（否则城镇/出生点会漂） .
+592	# cxdist .
+594	# cxparent .
+596	# cxfrontier .
+598	# cxhead .
+600	# cxtail .
+603	# sinkstage .
+605	# sinkvisited .
+607	# sinkqueue .
+609	# sinkscan .
+611	# sinkcluster .
+613	# sinkhead .
+615	# sinktail .
+617	# sinktouches .
+619	# sink激活 .
+621	# sinksinkindex .
+623	# sink组index .
+625	# sink格index .
+627	# sinkmain .
+630	# lakesstage .
+632	# lktarget .
+634	# lkchannelbudget .
+636	# lkpainted .
+638	# lkmisses .
+640	# lkcenters .
+642	# lkfilterindex .
+644	# lkkept .
+648	# init .
+690	# 推进一小段 .
+804	# 步进地形 .
+839	# terraintiles步进 .
+869	# terraincoast步进 .
+890	# terrainrock步进 .
+920	# terrainforest步进 .
+935	# terraindirt步进 .
+953	# 步进roads .
+975	# roadsbegin .
+996	# roads填充步进 .
+1015	# roads物件步进 .
+1035	# roadsanchors步进 .
+1059	# roads路径步进 .
+1091	# roadsfinish .
+1102	# 海水,岛心/朝向/噪声都先定好，逐行算高度场，读条按行推进 .
+1137	# build海tables .
+1216	# 海分形噪声table .
+1240	# 步进海rows .
+1287	# 海水高度场单格 .
+1323	# 海rowsworker .
+1335	# 步进海sort .
+1343	# 步进海apply .
+1353	# 步进connect .
+1363	# connectpass .
+1439	# bridgealong .
+1455	# 桥身铺格子,路径上的水改桥，随机 1~2 格宽 .
+1480	# 步进connectfast .
+1527	# connectbfschunk .
+1577	# 桥从索引 .
+1596	# 步进component .
+1626	# componentfallback .
+1635	# 步进陆地set .
+1653	# 标签begin .
+1670	# 标签步进 .
+1752	# sinkbegin .
+1770	# sinkfree .
+1784	# 推进一步沉岛 .
+1813	# sink组步进 .
+1842	# sinkrock步进 .
+1909	# sinkcluster步进 .
+1922	# 步进sinkfast .
+1934	# 步进lakesfast .
+1966	# lakestry步进 .
+1987	# lakesfilter步进 .
+2010	# 步进pocketsfast .
+2049	# pocketspickmain .
+2061	# pockets填充步进 .
+2085	# corridorscan步进 .
+2117	# corridorbfs步进 .
+2168	# corridor物件步进 .
+2191	# 步进corridorsfast .
+2225	# corridorbegin .
+2232	# corridorsdone .
+2239	# corridorreset .
+2259	# 步进mountains .
+2282	# mtinit .
+2306	# mtwalk步进 .
+2365	# mtpushframe .
+2384	# mtendframe .
+2395	# mtrock步进 .
+2417	# mtcluster步进 .
+2458	# 步进mountainpassages .
+2503	# mpbfs步进 .
+2547	# mpbfsfinish .
+2563	# mpcarve步进 .
+2602	# mpcarvefinish .
+2614	# mp物件步进 .
+2632	# mpfree .
+2645	# 步进seeds .
+2667	# 完成种子 .
+2676	# seedsfieldcollect .
+2701	# seedsfieldexpand .
+2732	# seedsscan .
+2751	# 步进区域地图 .
+2778	# 小步 1,给陆格算最近区种子（同序同数学） .
+2825	# 区域地图worker .
+2845	# 区域dictchunk .
+2858	# 区域erasechunk .
+2875	# 区域bucketsbuild .
+2900	# 区域bucketsassemble .
+2920	# 步进玩家区域 .
+2936	# player区域legacy .
+2985	# player区域begin .
+3017	# player区域water步进 .
+3032	# player区域score步进 .
+3085	# 生成期山/石立绘占地,格 -> 压着它的山/石锚点数组 .
+3117	# 步进playertowns .
+3144	# 步进中立town .
+3156	# 步进fallbacktowns .
+3171	# 必刷怪,种类/等级区间来自编辑器清单，落点仍随机 .
+3233	# normalizeroster .
+3263	# 步进kinds .
+3286	# 每偶数区一只宝箱,模板配了宝箱行就按队列逐个放 .
+3298	# 模板配的宝箱比偶数区多时，收尾把剩余的集中在最后一个区放完 .
+3304	# placechestone .
+3314	# expandchestplacements .
+3335	# assigndefaultchestdefs .
+3351	# applychest定义 .
+3365	# chestrowkey .
+3373	# chestrow的 .
+3381	# loadchestrows .
+3400	# 三档只在这里切怪，和面板上的显示口径一一对应,, 随机档=只按每区公式摇，两份清单都不参与（清单在面板上也只在部分随机/固定档露出） .
+3417	# buildvillage受阻 .
+3476	# 怪落点占地索引,山/石的立绘足迹（按品种的占地表展开） .
+3494	# 怪落点是否干净,不被物件锚点/预约红格占,不在山石立绘足迹上,不在森林树格上 .
+3511	# 按区公式摇怪,数量 = 单区基数 × 区缩放 × 总量倍率（基数默认 2，编辑器可调） .
+3554	# assignenemy .
+3564	# roll怪物level .
+3577	# enemypoolrows .
+3614	# 角色表原始行（怪物数据已从敌人表搬到这里） .
+3626	# 选人的 .
+3637	# enemy名字 .
+3642	# enemytablerows .
+3650	# 出图前的地形收尾,矿洞门前清山/裸岩改土,沾水山兜底清扫,山脉缝合 .
+3675	# 允许怪清单,每条自己带数量区间，先摇条目数量 .
+3726	# 队伍forleader .
+3734	# 队伍rowlist .
+3746	# 队伍row的 .
+3758	# resolveleadertag .
+3766	# 清单里的写法 → 队伍配置 .
+3781	# 制作roster怪物 .
+3799	# 步进mines .
+3885	# clearminedoors .
+3963	# 表里没有这一行返回空形状 .
+3969	# 形状格 .
+3980	# 物件blocks .
+3991	# 可走格 = 通道 + 交互点/点击点所在格,门点必须站得住，封路物件也不许刷进去 .
+4002	# 障碍格/可走格分别登记,障碍格谁都别刷 .
+4032	# reserveallshapes .
+4039	# 矿位整块占地都能用,在界内,不是水,没有被已放物件或两套预约格压住 .
+4047	# minespotfits .
+4071	# filterminespots .
+4089	# 尊重编辑器画的两套格,, · 红格（障碍）= 物件本体，任何其他物件压进来都删 .
+4156	# overlapsowners .
+4168	# passageremovable .
+4182	# 落组,一拍跑完（组数少,纯查表挑点，不值得拆状态机） .
+4207	# 清掉落在村庄组盒内的怪物,组在随机怪之后落，随机组不像固定组那样有清场，, 不补这一步就会在村口/配楼缝里留下野外怪 .
+4247	# 常量: 挖掘startradius .
+4249	# 常量: 挖掘start最小 .
+4251	# 品级固定色,白绿蓝紫橙红金 .
+4256	# 挖掘埋点,类型（宝藏/遗珍）与各等级产出都在数据编辑器配 .
+4314	# 保底,玩家出生点附近一定范围内也要有货，否则大图上密度按区摊开后，, 开局周围一格都看不到，透视符等于白用 .
+4354	# 挖掘levelrows .
+4363	# 挖掘类型键归一,数字行号 → 该行名称 .
+4387	# 挖掘typerows .
+4400	# 按类型 + 区域等级挑一行等级产出 .
+4416	# 挖掘entry .
+4435	# 区内怪物等级,中位数 .
+4469	# 挖掘点落点,空地,非预约红格,非村内,非山石立绘,非森林树格 .
+4485	# 步进counts .
+4523	# 步进完成 .
+4530	# 有货格数组,只导出埋了东西的格，空格不出行 .
+4546	# 相位进度 .
+4555	# next相位 .
+4565	# skipto .

@@ -34,11 +34,13 @@ func OnOpen() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	data = DataMgr.Instance
 	BuildPanel()
+	# 窗口尺寸变化时重排面板 .
 	resized.connect(PlaceBoard)
 	PlaceBoard()
 	if not DataMgr.IsLive():
 		hint.text = "数据模块没装载"
 		return
+	# 按传授 tag 读传授表 .
 	teach = data.NpcTeach(str(Args.get("teach", "")))
 	if teach.is_empty():
 		hint.text = "传授列表不存在：" + str(Args.get("teach", ""))
@@ -51,6 +53,7 @@ func OnOpen() -> void:
 func BuildPanel() -> void:
 	board = Panel.new()
 	board.name = "Board"
+	# 面板底板样式 .
 	var _style := StyleBoxFlat.new()
 	_style.bg_color = Color(0.078, 0.102, 0.149, 0.97)
 	_style.border_color = Color(ConstDefine.COLOR_GOLD, 0.6)
@@ -61,16 +64,20 @@ func BuildPanel() -> void:
 	board.add_theme_stylebox_override("panel", _style)
 	add_child(board)
 
+	# 面板内边距容器 .
 	var _margin := MarginContainer.new()
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# 四边统一留边距 .
 	for _side in ["left", "top", "right", "bottom"]:
 		_margin.add_theme_constant_override("margin_" + _side, 12)
 	board.add_child(_margin)
 
+	# 主纵向容器 .
 	var _column := VBoxContainer.new()
 	_column.add_theme_constant_override("separation", 8)
 	_margin.add_child(_column)
 
+	# 顶部标题行 .
 	var _header := HBoxContainer.new()
 	_header.add_theme_constant_override("separation", 8)
 	_column.add_child(_header)
@@ -79,6 +86,7 @@ func BuildPanel() -> void:
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", ConstDefine.COLOR_GOLD)
 	_header.add_child(title)
+	# 可伸展占位控件 .
 	var _grow := Control.new()
 	_grow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_grow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -87,6 +95,7 @@ func BuildPanel() -> void:
 	balance.add_theme_font_size_override("font_size", 13)
 	balance.add_theme_color_override("font_color", ConstDefine.COLOR_TEXT)
 	_header.add_child(balance)
+	# 右上角关闭按钮 .
 	var _closeButton := Button.new()
 	_closeButton.text = "×"
 	_closeButton.pressed.connect(func() -> void: Close())
@@ -94,6 +103,7 @@ func BuildPanel() -> void:
 
 	_column.add_child(HSeparator.new())
 
+	# 可纵向滚动的列表区 .
 	var _scroll := ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -114,7 +124,9 @@ func BuildPanel() -> void:
 func PlaceBoard() -> void:
 	if board == null:
 		return
+	# 按屏幕宽度夹取面板宽 .
 	var _w := minf(PANEL_WIDTH, maxf(320.0, size.x - EDGE_GAP * 2.0))
+	# 按屏幕高度夹取面板高 .
 	var _h := minf(PANEL_HEIGHT, maxf(320.0, size.y - EDGE_GAP * 2.0))
 	board.size = Vector2(_w, _h)
 	board.position = Vector2(maxf(EDGE_GAP, (size.x - _w) * 0.5), maxf(EDGE_GAP, (size.y - _h) * 0.5))
@@ -122,15 +134,19 @@ func PlaceBoard() -> void:
 
 # 重建可学列表 .
 func Refresh() -> void:
+	# 清空旧的行 .
 	for _child in rows.get_children():
 		rows.remove_child(_child)
 		_child.queue_free()
+	# 显示当前货币余额 .
 	var _currency := str(teach.get("currency", "gold"))
 	balance.text = "%s：%d" % [CurrencyName(_currency), int(data.GetCurrency(_currency))]
+	# 取可学条目列表 .
 	var _offers: Array = teach.get("offers", [])
 	if _offers.is_empty():
 		AddMuted("这位师傅暂时不教东西。")
 		return
+	# 逐条加可学配方行 .
 	for _raw in _offers:
 		if _raw is Dictionary:
 			AddOfferRow(_raw)
@@ -138,17 +154,23 @@ func Refresh() -> void:
 
 # 加一行可学配方 .
 func AddOfferRow(entry: Dictionary) -> void:
+	# 按配方 id 查配方 .
 	var _recipe: Dictionary = CRAFT_RULES.FindRecipe(data, str(entry.get("recipe", "")))
 	if _recipe.is_empty():
 		return
+	# 取配方图纸 id .
 	var _blueprint := str(_recipe.get("blueprint", "")).strip_edges()
 	# 没有图纸的配方学不了, 传授列表不列 .
 	if _blueprint.is_empty():
 		return
+	# 查询配方是否已学会 .
 	var _learned := bool(data.IsRecipeLearned(_blueprint))
+	# 价格下限归零 .
 	var _price := maxi(0, int(entry.get("price", 0)))
+	# 单行配方容器 .
 	var _row := HBoxContainer.new()
 	_row.add_theme_constant_override("separation", 8)
+	# 配方产物图标 .
 	var _icon := TextureRect.new()
 	_icon.custom_minimum_size = Vector2(28, 28)
 	_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -156,17 +178,20 @@ func AddOfferRow(entry: Dictionary) -> void:
 	_icon.texture = RecipeIcon(_recipe)
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_row.add_child(_icon)
+	# 配方名称 , 已学会置灰 .
 	var _nameLabel := Label.new()
 	_nameLabel.text = str(_recipe.get("name", str(entry.get("recipe", ""))))
 	_nameLabel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_nameLabel.add_theme_color_override("font_color",
 		ConstDefine.COLOR_MUTED if _learned else ConstDefine.COLOR_TEXT)
 	_row.add_child(_nameLabel)
+	# 价格或已学会标记 .
 	var _priceLabel := Label.new()
 	_priceLabel.text = "已学会" if _learned else "%d %s" % [_price, CurrencyName(str(teach.get("currency", "gold")))]
 	_priceLabel.add_theme_color_override("font_color",
 		ConstDefine.COLOR_GREEN if _learned else ConstDefine.COLOR_GOLD)
 	_row.add_child(_priceLabel)
+	# 学习按钮 .
 	var _learn := Button.new()
 	_learn.text = "已学会" if _learned else "学习"
 	_learn.focus_mode = Control.FOCUS_NONE
@@ -178,6 +203,7 @@ func AddOfferRow(entry: Dictionary) -> void:
 
 # 付货币学会一张配方 .
 func Learn(entry: Dictionary, recipe: Dictionary) -> void:
+	# 取配方图纸 id .
 	var _blueprint := str(recipe.get("blueprint", "")).strip_edges()
 	if _blueprint.is_empty():
 		hint.text = "这条配方没有配图纸"
@@ -186,7 +212,9 @@ func Learn(entry: Dictionary, recipe: Dictionary) -> void:
 		hint.text = "已经学会了"
 		Refresh()
 		return
+	# 价格下限归零 .
 	var _price := maxi(0, int(entry.get("price", 0)))
+	# 传授表指定的货币 .
 	var _currency := str(teach.get("currency", "gold"))
 	if not data.SpendCurrency(_currency, _price):
 		hint.text = CurrencyName(_currency) + "不足"
@@ -194,6 +222,7 @@ func Learn(entry: Dictionary, recipe: Dictionary) -> void:
 	if not data.LearnRecipe(_blueprint):
 		hint.text = "学习失败"
 		return
+	# 清空提示并广播背包变化 .
 	hint.text = ""
 	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "npcTeach", "tag": _blueprint})
 	Refresh()
@@ -201,6 +230,7 @@ func Learn(entry: Dictionary, recipe: Dictionary) -> void:
 
 # 取配方产物图标 .
 func RecipeIcon(recipe: Dictionary) -> Texture2D:
+	# 取配方产物条目 .
 	var _outputs := CRAFT_RULES.OutputEntries(recipe)
 	if _outputs.is_empty():
 		return null
@@ -210,6 +240,7 @@ func RecipeIcon(recipe: Dictionary) -> Texture2D:
 
 # 加一行弱化提示 .
 func AddMuted(text: String) -> void:
+	# 弱化提示标签 .
 	var _label := Label.new()
 	_label.text = text
 	_label.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)

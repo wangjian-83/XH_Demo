@@ -2,7 +2,7 @@ extends Node
 
 ## 九宫格探针（施工清单第 6 步）：32 格块归属 + 3×3 活跃窗口径。
 ## 期望集合全部由探针按「格坐标 >> 5 + 切比雪夫距离 ≤ 1」独立复算比对，不走被测代码。
-## 覆盖：登记归属、挪格重挂、死亡出索引、补回复活回索引、跨块排除、clear 清索引。
+## 覆盖：登记归属，挪格重挂，死亡出索引，补回复活回索引，跨块排除，clear 清索引。
 ## 用 128 宽图（64 宽只有两块，测不出"隔一块被排除"）。全程内存，不写任何存档文件。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/MonsterBlockWindowProbe.tscn
 
@@ -94,7 +94,7 @@ func Run() -> void:
 			_allOk = false
 	Check(_allOk, "六只怪块归属全部正确（32 格一块）")
 
-	# 2) 窗口口径：多个中心点（各怪所在格、块界两侧、图角）与独立复算的期望集合逐一比对。
+	# 2) 窗口口径：多个中心点（各怪所在格，块界两侧，图角）与独立复算的期望集合逐一比对。
 	var _centers: Array = [Vector2i(5, 5), Vector2i(31, 31), Vector2i(32, 32), Vector2i(70, 10),
 		Vector2i(0, 0), Vector2i(127, 127), Vector2i(63, 63), Vector2i(64, 64)]
 	for _rawCell in _centers:
@@ -146,7 +146,7 @@ func Run() -> void:
 	Finish()
 
 
-## 独立复算：中心格所在块 ± 1 的 3×3 窗内、仓库里现存的存活怪 id。
+## 独立复算：中心格所在块 ± 1 的 3×3 窗内，仓库里现存的存活怪 id。
 func ExpectWindow(store, centerCell: Vector2i) -> Array:
 	var _center := Vector2i(centerCell.x >> 5, centerCell.y >> 5)
 	var _out: Array = []
@@ -161,7 +161,7 @@ func ExpectWindow(store, centerCell: Vector2i) -> Array:
 	return _out
 
 
-## 找一个与 from 不同块、没被占的格（挪格测试用）。
+## 找一个与 from 不同块，没被占的格（挪格测试用）。
 func FarFreeCell(store, from: Vector2i) -> Vector2i:
 	var _fromBlock := Vector2i(from.x >> 5, from.y >> 5)
 	for _y in range(0, MAP_H, 7):

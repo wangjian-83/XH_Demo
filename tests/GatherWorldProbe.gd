@@ -1,7 +1,7 @@
 extends Node
 
 ## 采集读条世界探针：真实世界找树/石 → 传送到旁边 → input_interact → 读条出现 →
-## 读条结束物件被删、奖励入账。运行 headless。
+## 读条结束物件被删，奖励入账。运行 headless。
 ## Godot_v4.5.2... --headless --path <项目> res://tests/GatherWorldProbe.tscn
 
 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")

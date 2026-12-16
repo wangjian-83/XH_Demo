@@ -1,11 +1,11 @@
 extends RefCounted
 
-# 钓鱼规则（纯计算，不碰节点,不发放物品）,咬钩后收线的判定与鱼种抽取 .
+# 钓鱼规则 , 纯计算 , 不操作节点也不发放物品 , 负责收线判定和鱼种抽取 .
 
-# 上钩（咬钩窗口内）收线能真正钓上来的概率 .
+# 上钩窗口内收线成功钓到鱼的概率 .
 const CATCH_CHANCE := 0.7
 
-# 鱼种与权重,权重越大越常见 .
+# 鱼种与权重 , 权重越大越常见 .
 const SPECIES := [
 	{"name": "鲫鱼", "weight": 40},
 	{"name": "草鱼", "weight": 25},
@@ -15,14 +15,18 @@ const SPECIES := [
 ]
 
 
-# 掷一次收线结果,返回空串 = 脱钩 .
+# 掷一次收线结果 , 空字符串表示脱钩 .
 static func RollCatch() -> String:
 	if randf() > CATCH_CHANCE:
 		return ""
+	# 鱼种权重总和 .
 	var _total := 0
+	# 累加全部鱼种权重 .
 	for _entry in SPECIES:
 		_total += int(_entry["weight"])
+	# 随机抽取的权重落点 .
 	var _roll := randi_range(0, _total - 1)
+	# 按顺序扣除权重定位鱼种 .
 	for _entry in SPECIES:
 		_roll -= int(_entry["weight"])
 		if _roll < 0:

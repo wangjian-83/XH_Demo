@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-// 行走范围：同一套等距格坐标，只描菱形边、格内不染色；绿 = 可达，红 = 边界上的不可走格。
+// 行走范围：同一套等距格坐标，只描菱形边，格内不染色；绿 = 可达，红 = 边界上的不可走格。
 
 uniform sampler2D range_map : repeat_disable, filter_nearest;
 uniform vec2 map_size = vec2(64.0, 64.0);

@@ -2,7 +2,7 @@ extends Node
 
 ## 11.1 逐模块关停探针：本档关谁由命令行传 --disable-modules=<id>（Kernel 解析同一参数）。
 ## 断言三件事：boot 完成；被关模块与其下游连坐链全部不在 active_modules()；
-## 其余模块照常激活、进程不崩。全绿输出 PROBE ok，驱动脚本逐档跑。
+## 其余模块照常激活，进程不崩。全绿输出 PROBE ok，驱动脚本逐档跑。
 ## data 在 ModuleCatalog 标 required，驱动不关它。
 
 func _ready() -> void:

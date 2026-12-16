@@ -26,7 +26,7 @@ func Activate() -> bool:
 
 # 每帧推进日常增益倒计时 .
 func _process(delta: float) -> void:
-	# 日常增益按“在游戏里”的时长走表：世界、营地、战斗都算，关游戏/退到标题才算停。
+	# 日常增益按“在游戏里”的时长走表：世界，营地，战斗都算，关游戏/退到标题才算停。
 	# 挂在模块节点上而不是某个场景，就是为了不随场景切换断表。
 	if Service != null:
 		Service.TickBuffs(delta)

@@ -2,9 +2,9 @@ extends Node
 
 ## A 路传输探针：NetService + Transport 全链（底座级，探针自行 new + setup + 注册 &"net"），
 ## 请求 Callable 注入假响应。不依赖 Kernel.Boot()。
-## 断言：成功/401/404/409/413/429/超时/5xx、重试次数与退避（只 GET）、POST/PUT 不重试、
-## PUT 失败不入队（无隐藏补发）、状态派发次数、NETWORK_STATE/NETWORK_ERROR payload 形状、
-## 本地 256KB 护栏、无 base_url、clear_auth。
+## 断言：成功/401/404/409/413/429/超时/5xx，重试次数与退避（只 GET），POST/PUT 不重试，
+## PUT 失败不入队（无隐藏补发），状态派发次数，NETWORK_STATE/NETWORK_ERROR payload 形状，
+## 本地 256KB 护栏，无 base_url，clear_auth。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NetATransportProbe.tscn
 
 const NET_SERVICE_SCRIPT := preload("res://Assets/Scripts/Net/NetService.gd")

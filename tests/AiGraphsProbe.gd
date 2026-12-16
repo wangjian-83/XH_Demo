@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## AI 图机制冒烟：黑板（set/add/bb_*）+ 子树 + 结构节点。
-## 用假 module/assets 喂图定义，不读盘、不依赖 Kernel；只测 AIService 的图执行语义。
+## 用假 module/assets 喂图定义，不读盘，不依赖 Kernel；只测 AIService 的图执行语义。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/AiGraphsProbe.gd
 
 const AISERVICE_SCRIPT := preload("res://Assets/Scripts/AI/AIService.gd")

@@ -1,7 +1,7 @@
 class_name DataModelDefine
 extends RefCounted
 
-# 数据模型常量：背包格数、方块尺寸、堆叠上限、物品分类与必需内容表。
+# 数据模型常量：背包格数，方块尺寸，堆叠上限，物品分类与必需内容表。
 
 const BAG_COUNT := 8
 # 每行格子数 .
@@ -27,12 +27,14 @@ const CATEGORIES := [
 ]
 # 分类显示名 .
 const CATEGORY_NAMES := {
+	# 角色，装备，技能，法器和天赋等分类名称 .
 	"character": "角色",
 	"equipment": "装备",
 	"skill": "技能",
 	"artifact": "法器",
 	"talent": "天赋",
 	"heart": "心法",
+	# 材料，消耗品，符文和图纸分类名称 .
 	"material": "材料",
 	"consumable": "消耗品",
 	"rune": "符文",
@@ -67,11 +69,14 @@ const BATTLE_ITEM_TYPE_NAMES := {
 # 必需内容表清单 .
 const REQUIRED_TABLES := [
 	"items", "heroes", "skills", "statuses", "enemies", "artifacts", "talents", "talentTrees", "talentNodes",
+	# 角色，技能，地图与制作相关必需表 .
 	"heartMethods", "affixes", "enchantRecipes", "maps", "loot",
 	"graphMaps", "nodeTypes", "scenes",
 	"craftDoors", "craftRecipes",
+	# 各制作分类配方表 .
 	"alchemyRecipes", "forgeRecipes", "tailorRecipes", "talismanRecipes", "synthRecipes",
 	"equipBases",
+	# 资源，宝箱与 NPC 相关必需表 .
 	"resources", "chests",
 	"npcShops", "npcTeach", "digLevels",
 ]

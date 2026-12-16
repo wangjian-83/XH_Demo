@@ -1,17 +1,17 @@
 extends "res://Assets/Scripts/Input/InputBase.gd"
 
-# 世界地图的专有键位单元,M 大地图 / B 角色 / E 交互 / A 移动范围 / L 任务详情 / I 天赋 / J 心法 / Esc 关大地图 / 1~0 切队 .
-# 常量: inputmgrscript .
+# 世界地图的专有键位单元, M 大地图 / B 角色 / E 交互 / A 移动范围 / L 任务详情 / I 天赋 / J 心法 / Esc 关大地图 / 1 到 0 切队 .
+# 输入管理脚本资源, 用它的单例把本单元注册到输入管理器 .
 const INPUT_MGR_SCRIPT := preload("res://Assets/Scripts/Input/InputMgr.gd")
 
-# 视图 .
+# 世界地图视图节点, 所有按键都转发给它处理 .
 var view: Node = null
 
 
-# 就绪 .
+# 节点就绪时向上找到挂着脚本的视图节点, 并注册到输入管理器 .
 func _ready() -> void:
-	# 2026-11-11 四中心拆分：本件挂进 OtherCenter（layer=3），不再直挂场景根；
-	# 往上走到带脚本的场景根才认视图，挂哪层都不影响取 view。
+	# 2026年11月11日四中心拆分, 本件挂进 OtherCenter (layer 3), 不再直挂场景根;
+	# 往上走到带脚本的场景根才认视图, 挂哪层都不影响取 view .
 	view = get_parent()
 	while view != null and (view as Node).get_script() == null:
 		view = (view as Node).get_parent()
@@ -23,7 +23,7 @@ func _exit_tree() -> void:
 	INPUT_MGR_SCRIPT.Instance.Unregister(self)
 
 
-# inputpriority .
+# 输入优先级, 世界地图在输入模型里属于最低优先级那组 .
 func InputPriority() -> int:
 	return INPUT_MODEL.PRIORITY_WORLD
 
@@ -32,7 +32,7 @@ func InputPriority() -> int:
 func InputActive() -> bool:
 	if view == null or not is_instance_valid(view):
 		return false
-	# 聊天输入框开着：世界快捷键整组停用，按键交给输入框打字；Esc 仍由 HudInput 收。
+	# 聊天输入框开着时世界快捷键整组停用, 按键交给输入框打字; Esc 仍由 HudInput 收 .
 	if view.has_method("InputTextCaptured") and bool(view.call("InputTextCaptured")):
 		return false
 	return bool(view.call("InputReady"))
@@ -60,6 +60,7 @@ func OnTeamEdit(_event: InputEvent) -> bool:
 func OnTeamSlot(event: InputEvent) -> bool:
 	if view == null:
 		return false
+	# 按键对应的队伍槽位编号, 取不到返回负数 .
 	var _index := INPUT_MODEL.TeamSlotIndexOf(event)
 	if _index < 0:
 		return false

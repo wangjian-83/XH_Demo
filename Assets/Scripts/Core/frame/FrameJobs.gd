@@ -8,7 +8,7 @@ const SLOW_UNIT_US := 8000
 # 单元默认最晚帧数 .
 const DEFAULT_DEADLINE_FRAMES := 2
 
-# 性能看门狗 , 由 Kernel 装配 .
+# 性能看门狗，由 Kernel 创建。
 var Perf: Variant = null
 
 # 待跑队列 .
@@ -47,7 +47,7 @@ func Stats() -> Dictionary:
 	return {"runs": runs, "deferred": deferred, "overruns": overruns, "pending": queue.size()}
 
 
-# 立刻把队列跑空 , 只给探针与测试用 .
+# 立刻把队列跑完，只给测试用。
 func FlushNow() -> void:
 	while not queue.is_empty():
 		RunJob(TakeNext())
@@ -61,6 +61,7 @@ func _process(_delta: float) -> void:
 		while not queue.is_empty() and spentUs < SLICE_US:
 			RunJob(TakeNext())
 		return
+	# 帧耗时计时起点 .
 	var _started := Time.get_ticks_usec()
 	while not queue.is_empty() and spentUs < SLICE_US:
 		RunJob(TakeNext())
@@ -69,10 +70,13 @@ func _process(_delta: float) -> void:
 
 # 到期的最先出队 , 其余先进先出 .
 func TakeNext() -> Dictionary:
+	# 选中任务下标 .
 	var _pick := 0
+	# 找最接近截止的任务 .
 	for _i in range(1, queue.size()):
 		if int(queue[_i]["due"]) < int(queue[_pick]["due"]):
 			_pick = _i
+	# 选中的任务 .
 	var _job: Dictionary = queue[_pick]
 	queue.remove_at(_pick)
 	return _job
@@ -80,13 +84,18 @@ func TakeNext() -> Dictionary:
 
 # 执行一个单元并记账 .
 func RunJob(job: Dictionary) -> void:
+	# 任务回调 .
 	var _run: Callable = job["run"]
 	if not Enqueueable(_run):
 		return
+	# 任务标签 .
 	var _tag := str(job["tag"])
+	# 任务执行起点 .
 	var _started := Time.get_ticks_usec()
 	_run.call()
+	# 本次任务耗时微秒 .
 	var _cost := Time.get_ticks_usec() - _started
+	# 累计本帧耗时并记录执行统计 .
 	spentUs += _cost
 	runs += 1
 	if frame > int(job["due"]):
@@ -102,6 +111,7 @@ func RunJob(job: Dictionary) -> void:
 func Enqueueable(run: Callable) -> bool:
 	if not run.is_valid():
 		return false
+	# 回调绑定的目标对象 .
 	var _target: Variant = run.get_object()
 	if _target != null and not is_instance_valid(_target):
 		return false

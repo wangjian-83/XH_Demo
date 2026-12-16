@@ -2,7 +2,7 @@ extends Node
 
 ## 敌方装备探针（十四节第四步验收）：
 ##  1) 掉落展开成真实装备实例（uid/slot/stats/affixes/skill_ids/mods），直接上身。
-##  2) 自动穿最优：优先空槽、装备少的成员；同槽更好才替换，旧件丢弃（敌人没有背包）。
+##  2) 自动穿最优：优先空槽，装备少的成员；同槽更好才替换，旧件丢弃（敌人没有背包）。
 ##  3) 成员装备互不串槽；decorate_units 只带已穿戴；MetaService.build_enemy 应用属性与附带技能。
 ##  4) 非装备掉落直接丢弃；成长关闭不写入；clear 清空；玩家存档/背包零变化。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/EnemyEquipProbe.tscn
@@ -106,7 +106,7 @@ func ProbeRewards(meta, data) -> void:
 	Check(int(_unit1.get("level", 0)) == 3, "decorate_units：等级按队伍行")
 	Check(_equippedList.size() == 1, "decorate_units：只带已穿戴（%d）" % _equippedList.size())
 
-	# 属性进战斗：同一敌人带装备后攻击更高、附带技能出现。
+	# 属性进战斗：同一敌人带装备后攻击更高，附带技能出现。
 	var _baseUnit: Dictionary = meta.BuildEnemy("白泽", 3, "base", [])
 	var _armedUnit: Dictionary = meta.BuildEnemy("白泽", 3, "armed", _equippedList)
 	Check(float(_armedUnit.get("atk", 0.0)) > float(_baseUnit.get("atk", 0.0)),

@@ -3,7 +3,7 @@ extends SceneTree
 ## 怪物统一分帧调度探针（2026-11-15 主管定案）：
 ##   1) 列表统一遍历：移动每帧全跑，思考按时间预算轮转，游标不饿死；
 ##   2) 预算 0 也至少跑一只；空/坏脑子不炸；
-##   3) 真 MonsterBrain 拆分：tick_motion 不问 AI、tick_think 才问；
+##   3) 真 MonsterBrain 拆分：tick_motion 不问 AI，tick_think 才问；
 ##      被跳过帧的时间攒进 _think_delta，LOD 询问节拍不丢。
 ## 纯单元：假脑子 + 假门面，不读图/不写盘。
 ## 运行：godot --headless --path . --script res://tests/MonsterSchedulerProbe.gd
@@ -89,7 +89,7 @@ func TestBudgetZeroAndNull() -> void:
 	_scheduler2.SetBudgetMs(100.0)
 	_scheduler2.Tick(0.016)
 	Check(_scheduler2.Size() == 3 and (_withNull[1] as FakeBrain).thinkCount == 1,
-		"列表含 null：空位跳过、真脑子照想")
+		"列表含 null：空位跳过，真脑子照想")
 	# 重建列表游标取模，不清零。
 	var _scheduler3 = SCHEDULER_SCRIPT.new()
 	var _first: Array = [FakeBrain.new(), FakeBrain.new()]

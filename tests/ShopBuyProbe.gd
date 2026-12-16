@@ -1,6 +1,6 @@
 extends Node
 
-## 商城购买探针：有羽毛时点商品 → 扣羽毛、进背包；羽毛不足 / 未配置只提示不动账。
+## 商城购买探针：有羽毛时点商品 → 扣羽毛，进背包；羽毛不足 / 未配置只提示不动账。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/ShopBuyProbe.tscn
 
 var passCount := 0

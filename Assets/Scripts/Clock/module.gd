@@ -1,10 +1,10 @@
 extends GameModule
 
-# 时钟插座：时间状态挂在模块上，营地/世界来回切场景都不断。
+# 时钟模块入口。时间状态挂在模块上，切到营地或世界场景都不会丢。
 # 两层都挂在模块自建的 CanvasLayer 上，靠层号决定盖住谁：
 #   第 4 层 昼夜压色——盖住场景本体和世界 HUD，日夜整屏变暗；
 #   第 5 层 时钟表盘——在压色之上，始终清晰；
-# 战斗/弹窗/读条在 10 层以上，盖住这两层，所以进战斗看不到表盘、时间也同时停住。
+# 战斗/弹窗/读条在 10 层以上，盖住这两层，所以进战斗看不到表盘，时间也同时停住。
 
 const CLOCK_SERVICE := preload("res://Assets/Scripts/Clock/ClockService.gd")
 # 表盘场景 .
@@ -66,11 +66,14 @@ func OnBattleFinished(_payload: Variant) -> void:
 
 # 挂一层场景 .
 func AddLayer(layerName: String, layerIndex: int, scenePath: String) -> void:
+	# 层场景资源 .
 	var _packed := load(scenePath) as PackedScene
 	if _packed == null:
 		push_error("昼夜层场景不存在: " + scenePath)
 		return
+	# 新建的 CanvasLayer .
 	var _canvas := CanvasLayer.new()
+	# 设置层级节点名称和层号后挂到模块下 .
 	_canvas.name = layerName
 	_canvas.layer = layerIndex
 	add_child(_canvas)
@@ -79,6 +82,7 @@ func AddLayer(layerName: String, layerIndex: int, scenePath: String) -> void:
 
 # 摘掉订阅与时钟服务 .
 func Teardown() -> void:
+	# 退订战斗事件 .
 	for _handle in handles:
 		Events().Unsubscribe(Topics.BATTLE_STARTED, int(_handle))
 		Events().Unsubscribe(Topics.BATTLE_FINISHED, int(_handle))

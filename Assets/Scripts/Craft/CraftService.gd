@@ -68,10 +68,13 @@ func Start(recipe: Dictionary, capabilities: Array = [], context: Dictionary = {
 		return {"ok": false, "error": "craftBusy", "message": "已经在制作中"}
 	if recipe.is_empty():
 		return {"ok": false, "error": "recipeMissing", "message": "没有选中配方"}
+	# 本次投入物列表 .
 	var _picks: Array = context.get("synthPicks", []) if context.get("synthPicks") is Array else []
+	# 配方校验结果 .
 	var _check := CRAFT_RULES.Check(dataService, recipe, capabilities, _picks)
 	if not bool(_check.get("ok", false)):
 		return _check
+	# 校验通过后记录本次配方，能力和上下文 .
 	currentRecipe = recipe.duplicate(true)
 	currentCapabilities = capabilities.duplicate()
 	currentContext = context.duplicate(true)
@@ -100,9 +103,13 @@ func _process(delta: float) -> void:
 func Settle() -> void:
 	craftingActive = false
 	set_process(false)
+	# 本次配方副本 .
 	var _recipe := currentRecipe
+	# 本次已开启能力 .
 	var _capabilities := currentCapabilities
+	# 本次制作上下文 .
 	var _context := currentContext
+	# 本次投入物列表 .
 	var _picks: Array = _context.get("synthPicks", []) if _context.get("synthPicks") is Array else []
 	currentRecipe = {}
 	currentCapabilities = []
@@ -127,6 +134,7 @@ func OnPlayerLoaded(_payload: Variant) -> void:
 
 # 把进行中制作的投入物清单写进存档 .
 func PersistStash(picks: Array) -> void:
+	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return
@@ -136,6 +144,7 @@ func PersistStash(picks: Array) -> void:
 
 # 结算完成后清空未完成保护 .
 func ClearStash() -> void:
+	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return
@@ -145,13 +154,17 @@ func ClearStash() -> void:
 
 # 把未完成的投入物原样还回背包并广播库存变化 .
 func RecoverUnfinished() -> int:
+	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return 0
+	# 未完成投入物清单 .
 	var _stash: Variant = _saves.Data.get("craftCube", [])
 	if not (_stash is Array) or (_stash as Array).is_empty():
 		return 0
+	# 已退回件数 .
 	var _restored := 0
+	# 逐件退回投入物 .
 	for _raw in (_stash as Array):
 		if _raw is Dictionary and not (_raw as Dictionary).is_empty():
 			RestoreStashUnit(_raw as Dictionary)
@@ -179,20 +192,29 @@ func RestoreStashUnit(unit: Dictionary) -> void:
 func OnJudged(payload: Variant) -> void:
 	if not (payload is Dictionary):
 		return
+	# 判定结果数据。
 	var _messageData: Dictionary = payload
+	# 本次配方 .
 	var _recipe: Dictionary = _messageData.get("recipe", {}) if _messageData.get("recipe") is Dictionary else {}
 	if _recipe.is_empty():
 		return
+	# 本次已开启能力 .
 	var _capabilities: Array = _messageData.get("capabilities", []) if _messageData.get("capabilities") is Array else []
+	# 本次制作上下文 .
 	var _context: Dictionary = _messageData.get("context", {}) if _messageData.get("context") is Dictionary else {}
+	# 本次判定结果 .
 	var _verdict: Dictionary = _messageData.get("verdict", {}) if _messageData.get("verdict") is Dictionary else {}
+	# 是否附魔配方 .
 	var _enchant := CRAFT_RULES.IsEnchantRecipe(_recipe)
+	# 结算结果 .
 	var _result: Dictionary
 	if _enchant:
 		_result = LANDING_ENCHANT.new().Run(dataService, _recipe, _capabilities, _context, _verdict)
 	else:
 		_result = ExecutorFor(_recipe).Run(dataService, _recipe, _capabilities, _context, _verdict)
+	# 结果提示文案 .
 	var _message := str(_result.get("message", ""))
+	# 失败损失件数 .
 	var _lost := int(_result.get("lost", 0))
 	if not bool(_result.get("ok", false)) and _lost > 0 and str(_result.get("error", "")) == "craftFailed":
 		_message = "合成失败，损失 %d 件，其余已退回" % _lost
@@ -202,8 +224,10 @@ func OnJudged(payload: Variant) -> void:
 	var _newUids: Array = _result.get("newUids", []) if _result.get("newUids") is Array else []
 	if bool(_result.get("ok", false)) and not _newUids.is_empty() and dataService != null:
 		dataService.MarkNewItems(_newUids)
+	# 清理未完成保护并广播制作结果 .
 	ClearStash()
 	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "craft", "newUids": _newUids})
+	# 通知背包刷新和制作完成事件 .
 	Kernel.Events.Dispatch(Topics.CRAFT_FINISHED, {
 		"ok": bool(_result.get("ok", false)),
 		"message": _message,
@@ -215,6 +239,7 @@ func OnJudged(payload: Variant) -> void:
 
 # 按落点取执行器 .
 func ExecutorFor(recipe: Dictionary):
+	# 根据配方落点选择执行器 .
 	match str(recipe.get("landing", "bag")):
 		"meta":
 			return LANDING_META.new()

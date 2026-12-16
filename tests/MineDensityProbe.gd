@@ -35,7 +35,7 @@ func Trial(seedValue: int) -> void:
 		"zoneLandCells": GEN.ZONE_LAND_CELLS_DEFAULT,
 		"seed": seedValue,
 	}
-	# 旧口径（1+区缩放、无间距）已改成常量默认，这里只比"默认 / 放开间距 / 放开数量 / 关掉矿"几档。
+	# 旧口径（1+区缩放，无间距）已改成常量默认，这里只比"默认 / 放开间距 / 放开数量 / 关掉矿"几档。
 	var _defaultMap: Dictionary = GEN.Generate(_base)
 	var _looseMap: Dictionary = GEN.Generate(With(_base, "mineSpacing", 0))
 	var _wideMap: Dictionary = GEN.Generate(With(_base, "mineSpacing", 8))

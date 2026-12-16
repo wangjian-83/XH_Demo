@@ -76,6 +76,7 @@ func SetBuffProvider(providerCallable: Callable) -> void:
 # 取当前增益数组, 来源优先注入的数据源 .
 func Buffs() -> Array:
 	if provider.is_valid():
+		# 调数据源取原始增益数据 .
 		var _raw: Variant = provider.call()
 		return _raw if _raw is Array else []
 	if MetaMgr.Instance == null:
@@ -94,27 +95,36 @@ func _process(_delta: float) -> void:
 func Refresh() -> void:
 	if flow == null:
 		return
+	# 当前增益数组 .
 	var _buffs: Array = Buffs()
+	# 这一帧还活着的增益 id 集合。
 	var _alive: Dictionary = {}
+	# 遍历增益并维护槽位 .
 	for _raw in _buffs:
 		if not (_raw is Dictionary):
 			continue
+		# 当前增益数据 .
 		var _buff: Dictionary = _raw
+		# 增益 id .
 		var _buffId := str(_buff.get("id", ""))
 		if _buffId.is_empty():
 			continue
+		# 剩余秒数 .
 		var _remain := float(_buff.get("remain", 0.0))
 		if _remain <= 0.0:
 			continue
 		_alive[_buffId] = true
+		# 已有槽位或新建 .
 		var _slot: Control = slots.get(_buffId)
 		if _slot == null or not is_instance_valid(_slot):
 			_slot = MakeSlot(_buffId, _buff)
 			slots[_buffId] = _slot
 		UpdateSlot(_slot, _buff)
+	# 回收已到期的槽位 .
 	for _buffId in slots.keys():
 		if _alive.has(_buffId):
 			continue
+		# 待回收槽位节点 .
 		var _slot: Control = slots[_buffId]
 		if _slot != null and is_instance_valid(_slot):
 			_slot.free()
@@ -125,10 +135,12 @@ func Refresh() -> void:
 
 # 新建一个增益槽位 .
 func MakeSlot(buffId: String, buff: Dictionary) -> Control:
+	# 槽位面板本体 .
 	var _slot := PanelContainer.new()
 	_slot.name = "Buff_" + buffId
 	_slot.mouse_filter = Control.MOUSE_FILTER_STOP
 	_slot.custom_minimum_size = Vector2(ICON_SIZE, ICON_SIZE)
+	# 槽位边框与底色样式 .
 	var _style := StyleBoxFlat.new()
 	_style.bg_color = Color(0.05, 0.06, 0.09, 0.78)
 	_style.border_color = Color(0.42, 0.36, 0.22, 0.95)
@@ -139,6 +151,7 @@ func MakeSlot(buffId: String, buff: Dictionary) -> Control:
 	_slot.mouse_entered.connect(func() -> void: ShowDetail(buffId))
 	_slot.mouse_exited.connect(func() -> void: HideDetail())
 
+	# 槽位图标 .
 	var _icon := TextureRect.new()
 	_icon.name = "Icon"
 	_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -148,6 +161,7 @@ func MakeSlot(buffId: String, buff: Dictionary) -> Control:
 	_icon.texture = iconLoader.call(str(buff.get("icon", "")))
 	_slot.add_child(_icon)
 
+	# 槽位倒计时标签 .
 	var _time := Label.new()
 	_time.name = "Time"
 	_time.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,6 +169,7 @@ func MakeSlot(buffId: String, buff: Dictionary) -> Control:
 	_time.offset_top = -18.0
 	_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_time.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	# 倒计时用小号白字加描边 .
 	_time.add_theme_font_size_override("font_size", 12)
 	_time.add_theme_color_override("font_color", Color(1, 1, 1, 0.95))
 	_time.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
@@ -167,11 +182,14 @@ func MakeSlot(buffId: String, buff: Dictionary) -> Control:
 
 # 更新槽位图标与倒计时文本 .
 func UpdateSlot(slot: Control, buff: Dictionary) -> void:
+	# 槽位下的图标节点 .
 	var _icon := slot.get_node_or_null("Icon") as TextureRect
 	if _icon != null and _icon.texture == null:
+		# 迟到的图标贴图 .
 		var _loaded: Texture2D = iconLoader.call(str(buff.get("icon", "")))
 		if _loaded != null:
 			_icon.texture = _loaded
+	# 槽位下的倒计时标签 .
 	var _time := slot.get_node_or_null("Time") as Label
 	if _time != null:
 		_time.text = FormatRemain(float(buff.get("remain", 0.0)))
@@ -185,10 +203,12 @@ func BuildDetail() -> void:
 	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	detail.z_index = 4095
 	detail.custom_minimum_size = Vector2(DETAIL_WIDTH, DETAIL_MIN_HEIGHT)
+	# 详情框底色与边框 .
 	var _style := StyleBoxFlat.new()
 	_style.bg_color = Color(0.06, 0.07, 0.10, 0.96)
 	_style.border_color = Color(0.45, 0.39, 0.24, 0.95)
 	_style.set_border_width_all(1)
+	# 四周留出详情内边距 .
 	_style.content_margin_left = DETAIL_PADDING
 	_style.content_margin_top = DETAIL_PADDING
 	_style.content_margin_right = DETAIL_PADDING
@@ -196,6 +216,7 @@ func BuildDetail() -> void:
 	_style.set_corner_radius_all(6)
 	detail.add_theme_stylebox_override("panel", _style)
 
+	# 详情内容纵向容器 .
 	var _box := VBoxContainer.new()
 	_box.name = "Box"
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -233,17 +254,23 @@ func BuildDetail() -> void:
 func EnsureDetailHost() -> void:
 	if detail == null or detail.get_parent() != null:
 		return
+	# 带 WorldHud 的根节点 .
 	var _root := HudRoot()
 	if _root != null:
-		_root.add_child(detail)
+		if _root.is_node_ready():
+			_root.add_child(detail)
+		else:
+			_root.add_child.call_deferred(detail)
 	else:
 		add_child(detail)
 
 
 # 向上找带 WorldHud 脚本的 HUD 根, 找不到退回父级 .
 func HudRoot() -> Control:
+	# 从父级起逐层向上找 .
 	var _node: Node = get_parent()
 	while _node != null:
+		# 节点脚本 .
 		var _script: Variant = _node.get_script() if _node is Object else null
 		if _script is Script and (_script as Script).resource_path.ends_with("/WorldHud.gd"):
 			return _node as Control
@@ -257,6 +284,7 @@ func ShowDetail(buffId: String) -> void:
 		return
 	EnsureDetailHost()
 	hoverId = buffId
+	# 对应增益数据 .
 	var _buff := FindBuff(buffId)
 	if _buff.is_empty():
 		HideDetail()
@@ -275,6 +303,7 @@ func HideDetail() -> void:
 
 # 按 id 查找增益数据 .
 func FindBuff(buffId: String) -> Dictionary:
+	# 遍历增益匹配 id .
 	for _raw in Buffs():
 		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == buffId:
 			return _raw as Dictionary
@@ -285,7 +314,9 @@ func FindBuff(buffId: String) -> Dictionary:
 func UpdateDetail(buff: Dictionary) -> void:
 	if buff.is_empty() or detail == null:
 		return
+	# 增益显示名, 缺省用 id .
 	var _displayName := str(buff.get("name", buff.get("id", "")))
+	# 增益描述文本 .
 	var _desc := str(buff.get("desc", "")).strip_edges()
 	if _desc.is_empty():
 		_desc = "持续生效的增益效果。"
@@ -295,12 +326,16 @@ func UpdateDetail(buff: Dictionary) -> void:
 	detailDesc.text = _desc
 	# 高度随文本自适应, 最少两行 .
 	var _textWidth := DETAIL_WIDTH - DETAIL_PADDING * 2.0
+	# 描述字体 .
 	var _font := detailDesc.get_theme_font("font")
+	# 描述字号 .
 	var _fontSize := detailDesc.get_theme_font_size("font_size")
+	# 描述至少占两行高度 .
 	var _textHeight := DETAIL_LINE_HEIGHT * 2.0
 	if _font != null:
 		_textHeight = maxf(_textHeight, _font.get_multiline_string_size(
 			_desc, HORIZONTAL_ALIGNMENT_LEFT, _textWidth, _fontSize).y)
+	# 内边距加标题时间与描述总高 .
 	var _contentHeight := DETAIL_PADDING * 2.0 + 24.0 + 18.0 + 8.0 + _textHeight
 	detail.custom_minimum_size = Vector2(DETAIL_WIDTH, maxf(DETAIL_MIN_HEIGHT, _contentHeight))
 	detail.reset_size()
@@ -310,14 +345,18 @@ func UpdateDetail(buff: Dictionary) -> void:
 func PositionDetail() -> void:
 	if detail == null or flow == null:
 		return
+	# 当前悬停槽位 .
 	var _slot: Control = slots.get(hoverId)
 	if _slot == null or not is_instance_valid(_slot):
 		return
+	# 详情框挂载的宿主节点 .
 	var _host := detail.get_parent() as Control
 	if _host == null:
 		return
+	# 槽位相对宿主的坐标 .
 	var _origin := _slot.get_global_rect().position - _host.get_global_rect().position
 	_origin.y += _slot.size.y + 4.0
+	# 详情框左移的右边界 .
 	var _maxX := _host.size.x - DETAIL_WIDTH
 	_origin.x = clampf(_origin.x, 0.0, maxf(0.0, _maxX))
 	detail.position = _origin
@@ -325,7 +364,9 @@ func PositionDetail() -> void:
 
 # 倒计时文本, 60 秒以上用 m:ss, 否则 Ns, 向上取整 .
 static func FormatRemain(seconds: float) -> String:
+	# 向上取整且至少一秒 .
 	var _total := maxi(1, int(ceil(seconds)))
 	if _total >= 60:
+		@warning_ignore("integer_division")
 		return "%d:%02d" % [_total / 60, _total % 60]
 	return "%ds" % _total

@@ -1,10 +1,10 @@
 extends Node
 
 ## 真实世界接线探针（临时，跑完即删）：
-##  1) 世界装载完成后进 world 音频域、BGM 开播（默认曲）；
-##  2) 触发战斗开始 → 世界 BGM 停住、战斗 BGM（bgm_battle）开播、前台域 = battle；
+##  1) 世界装载完成后进 world 音频域，BGM 开播（默认曲）；
+##  2) 触发战斗开始 → 世界 BGM 停住，战斗 BGM（bgm_battle）开播，前台域 = battle；
 ##  3) 结算结果出来（BATTLE_FINISHED）→ 战斗 BGM 继续放，不提前切；
-##  4) 界面真正关闭（BATTLE_CLOSED）→ 战斗 BGM 收掉、世界 BGM 原位续播、前台域回 world。
+##  4) 界面真正关闭（BATTLE_CLOSED）→ 战斗 BGM 收掉，世界 BGM 原位续播，前台域回 world。
 ## 战斗用世界战斗桥的真实入口（_on_battle_started / _on_battle_finished），
 ## 不拉战斗服务，只验音频接线。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/WorldBattleAudioProbe.tscn

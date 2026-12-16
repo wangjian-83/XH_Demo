@@ -1,6 +1,6 @@
 extends Node
 
-## 采集产出列表探针：每条记录独立判定——固定模式必出、随机模式逐项按几率摇、数量可固定或按区间随机。
+## 采集产出列表探针：每条记录独立判定——固定模式必出，随机模式逐项按几率摇，数量可固定或按区间随机。
 ## 直接测生产路径共用的 GatherNodeStore.EvaluateOutputs（草药/伐木/矿洞/挖掘都走它）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/GatherNodeStoreProbe.tscn
 

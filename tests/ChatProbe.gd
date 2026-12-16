@@ -1,6 +1,6 @@
 extends Node
 
-## 一次性探针：聊天日志不截断、聊天输入是独立弹窗、世界事件框无滚动条且不接鼠标。
+## 一次性探针：聊天日志不截断，聊天输入是独立弹窗，世界事件框无滚动条且不接鼠标。
 
 
 var view: Node = null
@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.5).timeout
-	# 聊天/底栏这套 9.4 搬进 UI 件 hud_bar：输入框、日志、弹窗都从 _hud 取，不读视图里的旧字段。
+	# 聊天/底栏这套 9.4 搬进 UI 件 hud_bar：输入框，日志，弹窗都从 _hud 取，不读视图里的旧字段。
 	var _hud: Node = view.get("hudView").get("hud")
 	var _popup: PanelContainer = _hud.get("chatPopup")
 	var _input: TextEdit = _hud.get("chatInput")

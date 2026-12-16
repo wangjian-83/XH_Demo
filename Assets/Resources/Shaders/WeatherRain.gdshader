@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
-// 雨：按世界原点锚定的坐标画斜向雨丝，镜头跟人走时雨幕留在原地、不贴着屏幕滑。
-// wind_dir：+1 风向右吹、-1 风向左吹；slant 是满风时的倾斜量。
+// 雨：按世界原点锚定的坐标画斜向雨丝，镜头跟人走时雨幕留在原地，不贴着屏幕滑。
+// wind_dir：+1 风向右吹，-1 风向左吹；slant 是满风时的倾斜量。
 uniform float intensity : hint_range(0.0, 1.0) = 0.65;
 uniform float density : hint_range(10.0, 220.0) = 120.0;
 uniform float fall_speed = 2.2;
@@ -74,8 +74,8 @@ float explored_at(vec2 px) {
 }
 
 // 落地水花：以世界原点为基准按 44 像素分格，每格偶尔弹一颗极小的三叉水花——
-// 中间一束、两侧各一根短刺，向上顶 6 像素左右后淡掉。
-// 参与的格子比例跟雨强挂钩（小雨稀、大雨密），不是每根雨丝都配一朵，免得整屏白点。
+// 中间一束，两侧各一根短刺，向上顶 6 像素左右后淡掉。
+// 参与的格子比例跟雨强挂钩（小雨稀，大雨密），不是每根雨丝都配一朵，免得整屏白点。
 float splash_at(vec2 px) {
 	vec2 id = floor(px / 44.0);
 	float pick = hash11(id.x * 37.1 + id.y * 101.3);
@@ -107,14 +107,14 @@ void fragment() {
 	vec2 anchored = (screen_px - map_screen_origin) / rect_px;
 	// 正值 = 雨丝下端偏左；风向决定符号，风停为 0。
 	float lean = -wind_dir * wind * slant;
-	// 每一列一滴雨、列心固定在世界上，雨丝绕自己的中点倾斜。
+	// 每一列一滴雨，列心固定在世界上，雨丝绕自己的中点倾斜。
 	// 旧写法把 lean 乘进采样 x（整片按高度剪切），风一起/一停整片雨幕会左右滑；
 	// 现在风只改雨丝倾角，列和雨的相位都不动。雨丝最多横跨 ±4 列，逐列取最近的亮边。
 	float cell_w = rect_px.x / density;
 	float slope = lean * rect_px.x / rect_px.y;
 	float base_col = floor(anchored.x * density);
 	float streak_alpha = 0.0;
-	// 列窗按斜率收缩、只减不增，上限仍 ±4：可见段 |dy| ≤ streak_len(≤0.26)×0.5/1.4×rect_px.y，
+	// 列窗按斜率收缩，只减不增，上限仍 ±4：可见段 |dy| ≤ streak_len(≤0.26)×0.5/1.4×rect_px.y，
 	// 横向跨距 = |slope|×该值，亮边半宽 0.24×cell_w；列 k 有贡献需 |k+0.5-f|×cell_w < 跨距+半宽
 	// （f∈[0,1) 是像素在自己列内的位置），即 |k| < 0.74 + 跨距/列宽。斜率为 0 时只剩自己那列。
 	float reach_cols = abs(slope) * 0.0929 * rect_px.y / cell_w;

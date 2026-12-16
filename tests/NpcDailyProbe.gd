@@ -129,7 +129,7 @@ func Run() -> void:
 ##   c) 真视图档位：WorldView._ai_view_tier 真实现首次被断言（_ai_lod_probe :81 自认只是镜像语义）。
 ##   a) 感知真拍：英雄真传送（WorldView.TeleportHero，同步写 _hero_cell，感知闭包直接读），
 ##      等世界 1Hz 逻辑拍（WORLD_LOGIC_SECONDS=1.0，WorldView._tick_npc_perception →
-##      npc_brain.tick_perception），断言 fear 真上涨、出半径+2 一拍后 percep_armed 复位。
+##      npc_brain.tick_perception），断言 fear 真上涨，出半径+2 一拍后 percep_armed 复位。
 ##   b) 小翠Bt 换分支真跑：对挂 小翠Bt 的 NPC 真发 gift 事件（EMOTION_EVENT 主题真消费端）
 ##      直到 happy 过阈；等一拍让世界逐帧 _tick_npc_ai 真问 choose_intent，行为树真切到 happy 支线。
 ## 传送坐标最小侵入：直接复用 _teleport_hero（强制移动入口，不触发遭遇/采集）。
@@ -153,7 +153,7 @@ func ProbeRealIntegration(erasedKey: String, erasedUnit: Dictionary) -> void:
 	var _tierFar := int(view.call("AIViewTier", _far, false))
 	Check(_tierFar == 1, "真档位·远格 %s == 1（实测 %d）" % [str(_far), _tierFar])
 
-	# ---- a) 感知真拍（挑一个还在 _npc_units 里、能被世界拍 tick 的 NPC）
+	# ---- a) 感知真拍（挑一个还在 _npc_units 里，能被世界拍 tick 的 NPC）
 	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	var _targetKey := ""
 	for _key in _units.keys():
@@ -170,7 +170,7 @@ func ProbeRealIntegration(erasedKey: String, erasedUnit: Dictionary) -> void:
 		# 感知半径读真值（aiSettings.json 经 WorldNpcView.AISettings 缓存的同一份）。
 		var _radius := float((view.get("npc").call("AISettings") as Dictionary)
 			.get("perceiveRadiusCells", 8))
-		# 预武装：英雄可能开局就站在某 NPC 半径内（首拍已发过 attacked、armed 已落）。
+		# 预武装：英雄可能开局就站在某 NPC 半径内（首拍已发过 attacked，armed 已落）。
 		# 先传到离 NPC 最远的图角（≥ 半张图对角线 > 半径+2），等一拍把 percep_armed 顶回 true。
 		TeleportHeroFarFrom(_npcCell, _mapW, _mapH)
 		await get_tree().create_timer(1.5).timeout

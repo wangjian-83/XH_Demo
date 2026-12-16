@@ -2,8 +2,8 @@ extends SceneTree
 
 ## 情绪调参面板探针：面板 new + 手动塞数据，不依赖编辑器全局状态。
 ## 真实 emotions.json 全程只读；保存/备份语义用 user:// 临时副本验证。
-## 断言面：字段数量按数据自动生成、保存真写回且备份存在、gift×3 → happy 60 →
-## current=happy → 衰减回落、面板字段改动（阈值/衰减/冲量）立刻反映到模拟。
+## 断言面：字段数量按数据自动生成，保存真写回且备份存在，gift×3 → happy 60 →
+## current=happy → 衰减回落，面板字段改动（阈值/衰减/冲量）立刻反映到模拟。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/TestEmotionPanel.gd
 
 const PANEL_SCRIPT := preload("res://Addons/AiGraph/EmotionTuningPanel.gd")
@@ -162,7 +162,7 @@ func TestSaveAndBackup(page: Control, realText: String) -> void:
 	Check(typeof(_savedDict.get("decayPerMinute", null)) == TYPE_FLOAT,
 		"decay_per_minute 仍按浮点写盘")
 	# JSON.parse_string 看不出整数（4.5 把所有数字读成 float），类型保持直接断言写盘文本：
-	# 整数字段不带 .0、浮点字段保留 .0， untouched 字段的数字格式原样。
+	# 整数字段不带 .0，浮点字段保留 .0， untouched 字段的数字格式原样。
 	Check(_savedText.contains("\"reunion_days\": 3\n"), "reunion_days 写盘仍是整数 3（无 .0 漂移）")
 	Check(_savedText.contains("\"decay_per_minute\": 2.0"), "decay_per_minute 写盘仍是 2.0")
 	Check(_savedText.contains("\"angry\": 60,"), "thresholds 整数写盘不带 .0（angry 60）")

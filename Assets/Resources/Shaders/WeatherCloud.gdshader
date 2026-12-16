@@ -4,7 +4,7 @@ render_mode blend_mul;
 // 云影：铺在地图上的世界空间一层，位置由脚本维护（脚本让新云从玩家屏幕右侧生出来）。
 // cloudN = (x, y, 横向半长, 浓度)，x/y 是地图像素坐标；半长为 0 表示空位。
 // 形状用 12 张独立的 64×32 云剪影（灰度 WebP，只取 .r），每个槽位绑一张，出生时随机。
-// 世界矩形 = 2×半长 宽、半长 高；云在纹理中间 60% 的内容区，四周留白给形变，不会切边。
+// 世界矩形 = 2×半长 宽，半长 高；云在纹理中间 60% 的内容区，四周留白给形变，不会切边。
 uniform vec2 map_size = vec2(1.0);
 uniform sampler2D cloud_tex0 : repeat_disable, filter_linear;
 uniform sampler2D cloud_tex1 : repeat_disable, filter_linear;

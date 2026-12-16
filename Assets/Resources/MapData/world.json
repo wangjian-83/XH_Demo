@@ -51,7 +51,55 @@
 	],
 	"groups": [
 		{
-			"elements": [],
+			"elements": [
+				{
+					"kind": "building",
+					"npc": "npcXingjiao",
+					"variant": "inn",
+					"x": 63.0,
+					"y": 63.0
+				},
+				{
+					"kind": "building",
+					"npc": "npcDaoren",
+					"variant": "cottage"
+				},
+				{
+					"kind": "building",
+					"npc": "npcAiVendor",
+					"variant": "inn"
+				},
+				{
+					"kind": "building",
+					"npc": "npcHerbMaster",
+					"variant": "temple"
+				},
+				{
+					"kind": "building",
+					"npc": "npcAiRogue",
+					"variant": "watchtower"
+				},
+				{
+					"kind": "building",
+					"npc": "npcAiWife",
+					"variant": "tower"
+				},
+				{
+					"kind": "building",
+					"npc": "npcScholar",
+					"variant": "pavilion"
+				},
+				{
+					"kind": "building",
+					"npc": "npcHuxiaocui",
+					"variant": "cottage"
+				},
+				{
+					"kind": "building",
+					"npc": "npcMedicineMerchant",
+					"variant": "pavilion"
+				}
+			],
 			"id": "grp_63636",
 			"name": "新组"
 		},
@@ -102,7 +150,7 @@
 	"mineSpacing": 4,
 	"monsterBase": 5,
 	"monsterBattleRounds": 0,
-	"monsterDensity": 1.4,
+	"monsterDensity": 1.5,
 	"monsterDynamicLevel": false,
 	"monsterDynamicSpread": 2,
 	"monsterLevelMax": 90,
@@ -228,7 +276,7 @@
 		"minePerZone": 1.0,
 		"mineSpacing": 4.0,
 		"ridgeMergeGap": 2,
-		"rock": 0.07,
+		"rock": 0.08,
 		"sea": 0.01,
 		"showWeatherDebug": true,
 		"water": 0.11,

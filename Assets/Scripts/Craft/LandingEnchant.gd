@@ -4,10 +4,15 @@ extends "res://Assets/Scripts/Craft/RecipeExecutor.gd"
 
 
 func Consume(data, recipe: Dictionary, _picks: Array = []) -> Variant:
+	# 附魔货币成本 .
 	var _cost: Dictionary = recipe.get("cost", {})
+	# 已扣货币记录 .
 	var _consumed: Array = []
+	# 逐项扣货币 .
 	for _key in _cost.keys():
+		# 货币键 .
 		var _currency := str(_key)
+		# 扣除数量 .
 		var _qty := int(_cost[_key])
 		if _qty <= 0:
 			continue
@@ -20,8 +25,11 @@ func Consume(data, recipe: Dictionary, _picks: Array = []) -> Variant:
 
 # 附魔失败退回货币 .
 func Refund(data, _recipe: Dictionary, consumed: Array, ratio: float) -> void:
+	# 逐项退货币 .
 	for _done in consumed:
+		# 原扣数量 .
 		var _qty := int(_done.get("qty", 0))
+		# 应退数量 .
 		var _refund := int(floor(_qty * clampf(ratio, 0.0, 1.0) + 0.0001))
 		if _refund > 0:
 			data.AddCurrency(str(_done.get("currency", "")), _refund)
@@ -29,6 +37,7 @@ func Refund(data, _recipe: Dictionary, consumed: Array, ratio: float) -> void:
 
 # 把附魔写进选中的装备实例 .
 func Settle(_data, recipe: Dictionary, context: Dictionary = {}) -> Dictionary:
+	# 目标装备实例 uid .
 	var _equipmentUid := str(context.get("equipmentUid", "")).strip_edges()
 	if _equipmentUid.is_empty():
 		return {"ok": false, "error": "equipmentMissing", "message": "没有选中附魔目标"}

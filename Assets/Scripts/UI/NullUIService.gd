@@ -1,7 +1,7 @@
 class_name NullUIService
 extends RefCounted
 
-# ui 模块未装载时的空执行块, 所有动作空转, 打开类返回 null .
+# ui 模块未装载时的空实现, 所有动作空转, 打开类返回 null .
 # 不继承 UIService, 模块目录删掉也不影响编译 .
 
 

@@ -18,6 +18,7 @@ func OnOpen() -> void:
 	bodyLabel.text = str(Args.get("body", ""))
 	okButton.text = str(Args.get("okText", "确定"))
 	cancelButton.text = str(Args.get("cancelText", "取消"))
+	# 接确定与取消按钮 .
 	okButton.pressed.connect(OnOkPressed)
 	cancelButton.pressed.connect(OnCancelPressed)
 	if str(Args.get("cancelText", "取消")).is_empty():
@@ -28,6 +29,7 @@ func OnOpen() -> void:
 
 # 放到右侧面板上方, 避免盖住棋盘标记 .
 func PlaceRight() -> void:
+	# 定位居中容器到右侧 .
 	var _center := $Center as CenterContainer
 	_center.anchor_left = 0.735
 	_center.anchor_top = 0.04
@@ -35,14 +37,17 @@ func PlaceRight() -> void:
 	_center.anchor_bottom = 0.96
 	_center.offset_left = 0.0
 	_center.offset_right = -8.0
+	# 右侧面板固定最小宽 .
 	var _panel := $Center/Panel as PanelContainer
 	_panel.custom_minimum_size = Vector2(284, 0)
+	# 正文标签保留最小高度 .
 	var _body := $Center/Panel/Margin/VBox/Body as Label
 	_body.custom_minimum_size = Vector2(224, 80)
 
 
 # 确定并回调 .
 func OnOkPressed() -> void:
+	# 取确定回调 .
 	var _callback: Variant = Args.get("onOk")
 	Close({"ok": true})
 	if _callback is Callable and (_callback as Callable).is_valid():
@@ -51,6 +56,7 @@ func OnOkPressed() -> void:
 
 # 取消并回调 .
 func OnCancelPressed() -> void:
+	# 取取消回调 .
 	var _callback: Variant = Args.get("onCancel")
 	Close({"ok": false})
 	if _callback is Callable and (_callback as Callable).is_valid():

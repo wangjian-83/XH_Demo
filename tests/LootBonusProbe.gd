@@ -1,6 +1,6 @@
 extends Node
 
-## 任务物品爆率探针：逐任务倍率只作用于 collect 目标；概率相乘、其他物品不变、放弃撤销。
+## 任务物品爆率探针：逐任务倍率只作用于 collect 目标；概率相乘，其他物品不变，放弃撤销。
 
 var passCount := 0
 var fail := 0

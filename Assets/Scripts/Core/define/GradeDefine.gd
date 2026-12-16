@@ -4,6 +4,7 @@ extends RefCounted
 
 # 品阶枚举 .
 enum Grade {
+	# 八档品阶 , 数值越大境界越高 .
 	MORTAL = 1,
 	QI_REFINING = 2,
 	FOUNDATION = 3,
@@ -17,6 +18,7 @@ enum Grade {
 # 各品阶名称 .
 const NAMES := {
 	Grade.MORTAL: "普通人",
+	# 品阶名称与枚举值一一对应 .
 	Grade.QI_REFINING: "炼气",
 	Grade.FOUNDATION: "筑基",
 	Grade.CORE_FORMATION: "结丹",
@@ -29,6 +31,7 @@ const NAMES := {
 # 各品阶主色 .
 const COLORS := {
 	Grade.MORTAL: Color("e8e6df"),
+	# 每个品阶对应的主题颜色 .
 	Grade.QI_REFINING: Color("6cc38d"),
 	Grade.FOUNDATION: Color("77a9d8"),
 	Grade.CORE_FORMATION: Color("b58cf0"),

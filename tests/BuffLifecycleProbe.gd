@@ -28,7 +28,7 @@ func _ready() -> void:
 	Finish()
 
 
-## 1) MetaService.clear_buffs 本身：清空、可重复调用、无 buff 时安全。
+## 1) MetaService.clear_buffs 本身：清空，可重复调用，无 buff 时安全。
 func CaseMetaClear() -> void:
 	MetaMgr.Instance.ClearBuffs()
 	MetaMgr.Instance.AddBuff({"id": "reveal", "name": "透视", "icon": "crystal-eye",

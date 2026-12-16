@@ -1,6 +1,6 @@
 extends Node
 
-## 左列 HUD 与队伍编辑面板探针：开关只收队伍栏+天气、T 开关面板、三块面板拖拽。
+## 左列 HUD 与队伍编辑面板探针：开关只收队伍栏+天气，T 开关面板，三块面板拖拽。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 
@@ -50,7 +50,7 @@ func Run() -> void:
 		"天气面板两列")
 	var _weatherButton := _debugPanel.get_child(0) as Button
 	Check(_weatherButton != null and _weatherButton.size.y <= 36.0,
-		"天气按钮是窄条、无标题行：高 %.0f" % (_weatherButton.size.y if _weatherButton != null else 0.0))
+		"天气按钮是窄条，无标题行：高 %.0f" % (_weatherButton.size.y if _weatherButton != null else 0.0))
 	Check(_toggle.size.x <= 80.0 and _toggle.size.y <= 30.0,
 		"队伍开关缩小：%.0f×%.0f" % [_toggle.size.x, _toggle.size.y])
 	Check(_toggle.position.y + _toggle.size.y < _debugPanel.position.y, "队伍开关在天气按钮上方")
@@ -153,10 +153,10 @@ func Run() -> void:
 	await Press(KEY_T)
 	await get_tree().create_timer(0.2).timeout
 	Check(_teamEdit.visible == false and _bar.visible == false and _debugPanel.visible == true,
-		"天气态下关编辑：天气仍显示、队伍栏仍隐藏")
+		"天气态下关编辑：天气仍显示，队伍栏仍隐藏")
 	_toggle.pressed.emit()
 	await get_tree().create_timer(0.15).timeout
-	Check(_bar.visible and not _debugPanel.visible, "再点队伍按钮：队伍栏恢复、天气隐藏")
+	Check(_bar.visible and not _debugPanel.visible, "再点队伍按钮：队伍栏恢复，天气隐藏")
 
 	await Press(KEY_T)
 	await get_tree().create_timer(0.2).timeout

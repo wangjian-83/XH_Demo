@@ -2,7 +2,7 @@ extends Node
 
 ## 小地图底图配色/描边探针（11-10 大地图改版第 1 步）：
 ## 用 8×8 合成地形读回 mini_texture 像素，断言草/水/林/山/路/废墟/熔岩是新色，
-## 水域/森林/山岩的外圈是描边色、内部是填充色；再量一次 256×512 的构建耗时。
+## 水域/森林/山岩的外圈是描边色，内部是填充色；再量一次 256×512 的构建耗时。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/MinimapPaletteProbe.tscn
 
 const FOG_LAYER := preload("res://Assets/Scripts/Adventure/FogMinimapLayer.gd")

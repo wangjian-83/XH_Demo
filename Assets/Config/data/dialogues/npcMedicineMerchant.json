@@ -38,7 +38,7 @@
       "Id": "openShop",
       "Type": "panel",
       "Name": "打开图纸商店",
-      "PanelId": "npc_shop",
+      "PanelId": "npcShop",
       "PanelArgs": {
         "shop": "行脚商人的货担"
       },

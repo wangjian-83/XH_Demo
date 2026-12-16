@@ -1,6 +1,6 @@
 extends Node
 
-## 改键链路探针：InputMap 默认键、运行中改键、冲突清理、A 双绑、存档、面板监听。
+## 改键链路探针：InputMap 默认键，运行中改键，冲突清理，A 双绑，存档，面板监听。
 
 const INPUT_MODEL := preload("res://Assets/Scripts/Input/InputModel.gd")
 const KEYBIND_SCENE := "res://Assets/Resources/UI/Views/KeybindView.tscn"

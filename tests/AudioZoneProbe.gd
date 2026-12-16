@@ -1,8 +1,8 @@
 extends Node
 
 ## 音频域探针（临时，跑完即删）：世界域里放 BGM + 循环音效 + 全局音效，
-## 进战斗域 → 世界媒体冻结（音乐停、循环音效暂停）、全局音效照响；
-## 战斗里播战斗音效；销毁战斗域 → 世界音乐/循环音效复位续播、战斗音效停掉；
+## 进战斗域 → 世界媒体冻结（音乐停，循环音效暂停），全局音效照响；
+## 战斗里播战斗音效；销毁战斗域 → 世界音乐/循环音效复位续播，战斗音效停掉；
 ## 再进再出一次验证可重复；reset_zones 全清但 global 不动。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/AudioZoneProbe.tscn
 
@@ -30,7 +30,7 @@ func Run() -> void:
 	Check(AudioMgr.IsHandlePlaying(_rainHandle), "世界循环音效在播")
 	Check(AudioMgr.IsHandlePlaying(_globalHandle), "全局音效在播")
 
-	# —— 进战斗：世界冻结、global 不动 ——
+	# —— 进战斗：世界冻结，global 不动 ——
 	AudioMgr.EnterZone(ConstDefine.AUDIO_ZONE_BATTLE)
 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_BATTLE, "前台域 = battle")
 	Check(AudioMgr.MusicId() == "", "进战斗 → 世界 BGM 停住（等回来续播）")
@@ -41,7 +41,7 @@ func Run() -> void:
 	var _battleHandle := AudioMgr.PlaySfx("sfxRain", {"loop": true})
 	Check(AudioMgr.IsHandlePlaying(_battleHandle), "战斗里播的音效正常出声")
 
-	# —— 打完回世界：世界复位续播、战斗音效收掉 ——
+	# —— 打完回世界：世界复位续播，战斗音效收掉 ——
 	AudioMgr.DisposeZone(ConstDefine.AUDIO_ZONE_BATTLE)
 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "销毁战斗域 → 前台回到 world")
 	Check(AudioMgr.MusicId() == "bgmDaoshu" and AudioMgr.IsMusicPlaying(),

@@ -1,8 +1,8 @@
-# 数据变更权威插座 , 货币与物品加减的唯一执行位置 .
+# 数据变更接口。加钱，扣钱，加减物品都从这里走。
 class_name DataAuthority
 extends RefCounted
 
-# 权威协议常量 .
+# 公共常量。
 const PROTOCOL := preload("res://Assets/Scripts/Core/authority/AuthorityModel.gd")
 
 
@@ -31,6 +31,6 @@ func GrantInstance(_data: Variant, _instance: Dictionary, _targetSlot: int) -> D
 	return {"ok": false, "error": "notImplemented"}
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_LOCAL

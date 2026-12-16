@@ -8,7 +8,7 @@ shader_type canvas_item;
 //   COLOR.r = 0     台顶 / 坡面 / 石阶面         UV = (fx, fy) 格坐标
 //   COLOR.r = 0.25  崖沿窄带                    UV = 取台顶颜色用的格坐标
 //          COLOR.g = 0 贴着崖沿 … 1 带的另一头
-//          COLOR.b = 0   台顶内侧的深色边，外缘带墨线（背面、看不见崖壁的崖沿）
+//          COLOR.b = 0   台顶内侧的深色边，外缘带墨线（背面，看不见崖壁的崖沿）
 //                   0.5 台顶内侧的深色边，不带墨线（正面，墨线画在草皮上）
 //                   1   悬挑在崖壁上方的草皮，外缘一条起伏的墨线
 //   COLOR.r = 0.5   崖壁 / 崖脚投影带           UV = (受光系数, 崖高 / 2048)
@@ -18,7 +18,7 @@ shader_type canvas_item;
 // 每个深度条带一个 MeshInstance2D，条带节点的 y 就是排序键，节点 x 恒为 0，
 // 所以片元的局部 x 减去原点偏移就是世界 x。
 //
-// 崖沿不是笔直的格边：TerrainRelief.gd 把每条格边细分后按噪声摆动，凸角切圆、凹角补圆。
+// 崖沿不是笔直的格边：TerrainRelief.gd 把每条格边细分后按噪声摆动，凸角切圆，凹角补圆。
 // 这里的着色只跟着传进来的顶点走，不假设崖沿是直线。
 //
 // 台顶的地表观感从项目现有的 Assets/Resources/Shaders/IsoGround.gdshader 移植，
@@ -324,7 +324,7 @@ vec3 stair_color(float t, int r, vec2 p) {
 	return col;
 }
 
-// 山坡：地表色按朝向受光，加顺坡短笔触、坡顶亮边、坡脚暗线。
+// 山坡：地表色按朝向受光，加顺坡短笔触，坡顶亮边，坡脚暗线。
 vec3 slope_color(vec2 p, vec2 c, vec2 l, float t, int r) {
 	float shade = slope_shade_ny;
 	if (r == 1) {
@@ -407,7 +407,7 @@ vec3 wall_sample(float u, float dep, float h) {
 	return col;
 }
 
-// 崖沿窄带。mode 0 = 台顶内侧的深色边，外缘带墨线（背面、看不见崖壁的崖沿）
+// 崖沿窄带。mode 0 = 台顶内侧的深色边，外缘带墨线（背面，看不见崖壁的崖沿）
 //               1 = 台顶内侧的深色边，不带墨线（正面，墨线画在草皮上）
 //               2 = 悬挑在崖壁上方的草皮，外缘附近一条起伏的墨线
 // v：0 贴着崖沿 … 1 带的另一头

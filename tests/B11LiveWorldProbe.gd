@@ -1,7 +1,7 @@
 extends Node
 
 ## 临时诊断探针（B11 回归排查）：真起一个 WorldView，装载后核对
-## ① 怪 AI 是否建脑、是否挪格；② 建筑是否封格、立绘 token 是否存在。
+## ① 怪 AI 是否建脑，是否挪格；② 建筑是否封格，立绘 token 是否存在。
 ## 走 tests/ 场景 → world_snapshot 自动禁用，不读不写玩家跑局快照。
 
 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")

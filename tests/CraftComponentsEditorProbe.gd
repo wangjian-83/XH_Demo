@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 合成盒类型格控件自检：增删组、换类型清子类、序列化保持结构。
+## 合成盒类型格控件自检：增删组，换类型清子类，序列化保持结构。
 ## 运行：godot --headless --path . --script res://tests/CraftComponentsEditorProbe.gd
 
 const COMPONENTS_EDITOR := preload("res://Addons/DataEditor/CraftComponentsEditor.gd")

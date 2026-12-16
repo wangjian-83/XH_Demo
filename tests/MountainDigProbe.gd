@@ -1,6 +1,6 @@
 extends Node
 
-## 山脉/挖掘点运行时探针（只读）：进真实世界后统计山脉对象与 token、挖掘账本与光晕。
+## 山脉/挖掘点运行时探针（只读）：进真实世界后统计山脉对象与 token，挖掘账本与光晕。
 ## 运行：Godot --headless --path <项目> res://tests/MountainDigProbe.tscn --quit-after 8000
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"

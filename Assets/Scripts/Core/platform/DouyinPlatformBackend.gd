@@ -5,8 +5,9 @@ extends "PlatformBackend.gd"
 var web: RefCounted = null
 
 
-# 创建并装配网页后端 .
+# 创建并初始化网页后端。
 func Setup(config: Dictionary) -> void:
+	# Web 平台后端脚本 .
 	var _script := load("res://Assets/Scripts/Core/platform/WebPlatformBackend.gd")
 	if _script != null:
 		web = _script.new()
@@ -30,6 +31,7 @@ func IsNative() -> bool:
 func Login() -> Dictionary:
 	if web == null:
 		return {"ok": false, "error": "ttUnavailable"}
+	# Web 登录结果 .
 	var _result: Variant = await web.call("Login")
 	return _result if _result is Dictionary else {"ok": false, "error": "ttUnavailable"}
 

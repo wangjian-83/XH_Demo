@@ -2,9 +2,9 @@ extends Node
 
 ## B4 跑局快照探针（写好不跑，主会话统一跑）：
 ##  A) run_snapshot.save → load 整份逐项相等（含地图 Vector2i 城格的存档口径）
-##  B) 迷雾位图 pack/unpack 往返（四角边界格、越界键、空集、截断、JSON 往返）
-##  C) clear 后 has()==false、load()=={}；损坏/空文件 load 返回 {}
-##  D) 真实 fog_minimap_layer 实例 export/import 往返（越界跳过、二次导入先清空、像素刷新）
+##  B) 迷雾位图 pack/unpack 往返（四角边界格，越界键，空集，截断，JSON 往返）
+##  C) clear 后 has()==false，load()=={}；损坏/空文件 load 返回 {}
+##  D) 真实 fog_minimap_layer 实例 export/import 往返（越界跳过，二次导入先清空，像素刷新）
 ##  E) 真实 clock_service 实例 export/import 往返 + start_run 不覆盖恢复时间
 ##
 ## 运行（主会话统一跑；本探针会先清掉 user://world_cache/world.bin 再自建数据）：

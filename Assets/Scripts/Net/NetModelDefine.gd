@@ -1,41 +1,55 @@
 extends RefCounted
 
-## 网络模块常量收口：状态词、重试/超时、契约护栏数值、协议路径与版本号。
-## 数值出处：docs/网络模块设计.md（上线硬约束/存档护栏：256KB / 5 秒 / 7 天 / 超时 15）。
-## 别在 Transport / NetService 里散写字面量。
+## 网络模块用到的常量：状态词，超时，重试，协议版本和接口路径。
+## 相关数值：存档上限 256KB，防抖 5 秒，保留 7 天，超时 15 秒。
+## 别在 Transport 和 NetService 里直接写死数字，统一放这里。
 
-## 五服务频道数（§5.3：channelId = hash(uid) % 64）。
+## 聊天频道数量。频道号 = hash(uid) % 64。
 const CHANNEL_COUNT := 64
 
-## NETWORK_STATE 的三种合法状态（§5.2）。
+## 网络状态只有三种。
 const STATE_OFFLINE := "offline"
+# 已连上服务器，但还没登录。
 const STATE_ONLINE := "online"
+# 已登录，token 有效。
 const STATE_AUTHED := "authed"
+# 三种状态按离线到已登录排列。
 const STATES := [STATE_OFFLINE, STATE_ONLINE, STATE_AUTHED]
 
-## 请求超时（game.json network.requestTimeout 缺省时的兜底）。
+## 请求超时默认 15 秒（game.json 的 network.requestTimeout 没配时用这个）。
 const DEFAULT_TIMEOUT := 15.0
-## 失败重试：指数退避，最多 3 次，只对幂等 GET（§5.2 修订：PUT 在 rev 语义下不幂等，不许重试）。
+## GET 失败最多重试 3 次，每次等待时间翻倍（1 秒，2 秒，4 秒）。
 const RETRY_MAX := 3
+# 第一次重试前等多久。
 const RETRY_BASE_DELAY := 1.0
+# 每重试一次，等待时间乘多少。
 const RETRY_FACTOR := 2.0
 
-## 上传体上限收口在 ConstDefine.SAVE_BODY_LIMIT（B 路预检与 A 路信封复查共用一份）。
+## 上传请求体大小上限统一放在 ConstDefine 里，存档上传和预检都用这一份。
 
-## 协议（§4.1 请求体 apiVersion、§4.3 请求体 schemaVersion）。
+## 协议版本，请求体里带 apiVersion 和 schemaVersion。
 const API_VERSION := 1
+# 上传存档用的数据格式版本。
 const SCHEMA_VERSION := 1
 
+# 平台授权码登录接口。
 const PATH_LOGIN := "/login"
+# 读存档和写存档共用的接口。
 const PATH_SAVE := "/save"
 
-## 账号体系（注册 / 三种登录 / 绑定 / 实名 / 概况）：
-## register / loginPassword / loginPhone 与 /login 同壳（uid+token+存档+实名概况）；
-## sms/send 未鉴权（开发态回显 devCode）；bindPhone / realname / me 需 Bearer token。
+## 账号相关接口。
+## register，loginPassword，loginPhone 和 /login 返回结构一样：uid，token，存档与实名概况。
+## sms/send 不用登录（开发环境会回显 devCode）。bindPhone，realname，me 要带 Bearer token。
 const PATH_REGISTER := "/register"
+# 账号密码登录接口。
 const PATH_LOGIN_PASSWORD := "/loginPassword"
+# 发送短信验证码接口。
 const PATH_SMS_SEND := "/sms/send"
+# 手机验证码登录接口。
 const PATH_LOGIN_PHONE := "/loginPhone"
+# 绑定手机号接口。
 const PATH_BIND_PHONE := "/bindPhone"
+# 提交实名信息接口。
 const PATH_REALNAME := "/realname"
+# 查当前账号概况接口。
 const PATH_ME := "/me"

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 // 地下透视角落光晕：不依赖贴图，按格子画一圈很淡的径向柔光。
-// 颜色与强度由运行时按挖掘等级写入；alpha 中心最高、边缘归零，不遮地面。
+// 颜色与强度由运行时按挖掘等级写入；alpha 中心最高，边缘归零，不遮地面。
 
 uniform vec4 glow_color : source_color = vec4(1.0, 0.86, 0.48, 1.0);
 uniform float intensity : hint_range(0.0, 1.0) = 0.55;

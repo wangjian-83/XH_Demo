@@ -1,6 +1,6 @@
 extends Control
 
-## 队伍面板拖拽探针：真场景、假 Meta，模拟鼠标把卡池第 3 人拖到当前队伍第 3 格。
+## 队伍面板拖拽探针：真场景，假 Meta，模拟鼠标把卡池第 3 人拖到当前队伍第 3 格。
 
 const PANEL_SCENE := preload("res://Assets/Resources/UI/Team/TeamEditPanel.tscn")
 

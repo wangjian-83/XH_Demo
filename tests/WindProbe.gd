@@ -1,6 +1,6 @@
 extends Node
 
-## 风方向量测：雨、雪在 wind=1 下的实际运动方向。
+## 风方向量测：雨，雪在 wind=1 下的实际运动方向。
 ## 运行：Godot_v4.5.2-stable_win64.exe --path <项目> res://tests/WindProbe.tscn
 
 const RAIN_SHADER := preload("res://Assets/Resources/Shaders/WeatherRain.gdshader")

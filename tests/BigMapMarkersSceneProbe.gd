@@ -1,7 +1,7 @@
 extends Node
 
 ## 大地图标记层场景探针（11-10 大地图改版第 2 步）：
-## 加载 BigMap.tscn，断言 %BigMapMarkers 存在、顺序在 BigMapImage 之后 / BigMapHero 之前、
+## 加载 BigMap.tscn，断言 %BigMapMarkers 存在，顺序在 BigMapImage 之后 / BigMapHero 之前，
 ## 铺满 Stage；灌几条假标记不报错。运行：
 ## Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/BigMapMarkersSceneProbe.tscn
 

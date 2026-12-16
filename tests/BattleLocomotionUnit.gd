@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 战斗内核的移动介质接线单测：地面单位照常、air 没接入就不能移动。
+## 战斗内核的移动介质接线单测：地面单位照常，air 没接入就不能移动。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> --script res://tests/BattleLocomotionUnit.gd
 
 const GRID_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")

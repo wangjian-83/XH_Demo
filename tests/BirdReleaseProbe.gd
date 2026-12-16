@@ -7,7 +7,7 @@ extends Node
 ## 断言：
 ##   a) 视野判定次数：bird_in_view 全程 0，bird_out_of_view == 请求次数（每请求一次）；
 ##   b) 镜头固定：到 B 那一刻回池，且回池时鸟已在画面外；
-##   c) 镜头死跟（每帧把鸟钉在画面正中）：150 秒不回收、也不在画面里消失，
+##   c) 镜头死跟（每帧把鸟钉在画面正中）：150 秒不回收，也不在画面里消失，
 ##      每次到 B 都换一条新航线继续飞；
 ##   d) 入夜只在边沿发一次请求：画面里续飞，画面外回池；
 ##   e) 寿命到点同样只问一次，画面里就续飞。
@@ -132,7 +132,7 @@ func Run() -> void:
 		"bird_in_view 被问了 %d 次（新规则应为 0：只在收工那一刻问 out_of_view）"
 		% int(_fixedCase["inView"]))
 	Check(int(_fixedCase["outView"]) == int(_fixedCase["requests"]),
-		"a2OneAskPerRequest", "bird_out_of_view %d 次、请求 %d 次"
+		"a2OneAskPerRequest", "bird_out_of_view %d 次，请求 %d 次"
 		% [int(_fixedCase["outView"]), int(_fixedCase["requests"])])
 	Check(bool(_fixedCase["released"]), "b1FixedCameraReleased",
 		"镜头固定时鸟到 B 没回池（跑了 %.1f 秒）" % float(_fixedCase["t"]))
@@ -181,7 +181,7 @@ func Run() -> void:
 		"寿命到点后 %d 帧问了 %d 次视野（只许那一次）"
 		% [int(_life["frames"]), int(_life["outView"])])
 	Check(int(_life["relaunch"]) == 1, "e2LifetimeRelaunch",
-		"寿命到点、鸟在画面里：续飞 %d 次（应为 1）" % int(_life["relaunch"]))
+		"寿命到点，鸟在画面里：续飞 %d 次（应为 1）" % int(_life["relaunch"]))
 	Check(not bool(_life["popped"]) and not bool(_life["released"]),
 		"e3LifetimeNoPop", "寿命到点时鸟在画面里被回收")
 	Finish()

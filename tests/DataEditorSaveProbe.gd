@@ -18,8 +18,8 @@ func _initialize() -> void:
 	for _file in DirAccess.get_files_at(SRC_DIR):
 		if _file.ends_with(".json") and not _file.ends_with(".bak"):
 			DirAccess.copy_absolute(SRC_DIR.path_join(_file), TMP_DIR.path_join(_file))
-	# 造一条“老格点 + 已存立绘尺寸、没有 UV”的行：加载时必须先套 600x420 再读点，
-	# 否则点会按自动尺寸反推 UV、再被 600 的图拽走（用户 11-05 的复报）。
+	# 造一条“老格点 + 已存立绘尺寸，没有 UV”的行：加载时必须先套 600x420 再读点，
+	# 否则点会按自动尺寸反推 UV，再被 600 的图拽走（用户 11-05 的复报）。
 	var _seedRows := ReadRows(TMP_DIR.path_join("buildings.json"))
 	for _raw in _seedRows:
 		if _raw is Dictionary and str((_raw as Dictionary).get("tag", "")) == "temple":

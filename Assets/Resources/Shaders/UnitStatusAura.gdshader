@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode blend_add, unshaded;
 
 // 轮廓外的动效层：同一立绘放大一圈，在“身体轮廓与放大轮廓之间的环带”里画火舌 / 火星 / 电光 / 冰碴。
-// halo = 放大层自己的 alpha 有值、而按比例缩回去采样到的身体 alpha 为空的区域。
+// halo = 放大层自己的 alpha 有值，而按比例缩回去采样到的身体 alpha 为空的区域。
 
 uniform int fx_mask = 0;
 uniform float phase = 0.0;

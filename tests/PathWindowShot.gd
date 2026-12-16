@@ -1,6 +1,6 @@
 extends Node
 
-## 轨迹预设窗口的截图探针：把窗口建起来、载入默认路线、截一张图。
+## 轨迹预设窗口的截图探针：把窗口建起来，载入默认路线，截一张图。
 ## 用法（要真窗口，不能加 --headless）：
 ##   Godot --path . res://tests/PathWindowShot.tscn
 

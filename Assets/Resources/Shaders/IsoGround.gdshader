@@ -164,7 +164,7 @@ void fragment() {
 	vec3 acc = vec3(0.0);
 	float sum_w = 0.0;
 	float water_weight = 0.0;
-	// 3×3 与 5×5 逐位等价：base 取 floor(sp+0.5)，±2 偏移的格距恒 ≥1.5 > blend_radius 1.45，权重恒 0、从不参与累计。
+	// 3×3 与 5×5 逐位等价：base 取 floor(sp+0.5)，±2 偏移的格距恒 ≥1.5 > blend_radius 1.45，权重恒 0，从不参与累计。
 	for (int dx = -1; dx <= 1; dx++) {
 		for (int dy = -1; dy <= 1; dy++) {
 			vec2 neighbor = base + vec2(float(dx), float(dy));

@@ -1,8 +1,8 @@
 extends SceneTree
 
 ## AI 行为图编辑器冒烟：
-##   - 新建 BT：加节点、连线、校验、保存到临时目录、重新打开读回
-##   - 新建 FSM：加状态与过渡、校验、保存、读回
+##   - 新建 BT：加节点，连线，校验，保存到临时目录，重新打开读回
+##   - 新建 FSM：加状态与过渡，校验，保存，读回
 ##   - 现有 content/ai 四份图只读打开后校验通过
 ## 只在 user:// 临时目录写盘，不碰真实内容。
 ## 运行：godot --headless --path <项目> --script res://tests/TestAiEditor.gd
@@ -109,7 +109,7 @@ func TestBtRoundtrip() -> void:
 	Check(page.DebugValidate().is_empty(), "读回后校验通过")
 
 
-## BT 结构化：条件节点「检查条件 + 数值」、动作节点「动作」下拉，存盘仍是英文值。
+## BT 结构化：条件节点「检查条件 + 数值」，动作节点「动作」下拉，存盘仍是英文值。
 func TestBtStructuredControls() -> void:
 	print("-- BT 条件 / 动作结构化下拉（参数表生成的控件）")
 	page.call("OnNewBt")
@@ -263,7 +263,7 @@ func TestFirstBatchLifestyle() -> void:
 
 ## 第二批条件（AI节点总表 §二对话 + §三战斗条件，面板先行）：
 ##   - dialogueActive/mp_below/status_count_gt/enemyTypeBoss 进条件词表，中文标签；
-##   - mp_below 预填 30、status_count_gt 预填 0；
+##   - mp_below 预填 30，status_count_gt 预填 0；
 ##   - dialogueActive/enemyTypeBoss 不带数值，条件数值框自动置灰。
 func TestSecondBatchConditions() -> void:
 	print("-- 第二批条件")
@@ -333,7 +333,7 @@ func TestFullVocabulary() -> void:
 	Check(page.DebugKindLabel("provoke") == "挑衅", "provoke 标签「挑衅」")
 	Check(page.DebugKindLabel("hide") == "躲藏", "hide 标签「躲藏」")
 	var _allChecks: Array = page.DebugAllChecks()
-	# 2026-11-17 定案：比较类条件收成算子（大于/小于/等于/存在），不再有 bb_gt、has_status 这类名字。
+	# 2026-11-17 定案：比较类条件收成算子（大于/小于/等于/存在），不再有 bb_gt，has_status 这类名字。
 	for _check in ["gt", "lt", "eq", "exists", "always"]:
 		Check(_allChecks.has(_check), "框架条件词表包含 " + _check)
 	var _allTypes: Array = page.DebugTypes("behaviorTree")
@@ -650,7 +650,7 @@ func TestChineseFieldsAndPathEditor() -> void:
 ## 可视化改版验收：
 ##   · 图名 / AI 图 / 引用图 / NPC / 状态 / 道具全走中文显示，存盘仍是英文 id；
 ##   · 参数由参数表生成控件，面板上不再有「属性 JSON」输入框；
-##   · 黑板页签：图中用到的键能列出来、能一键登记，变量表随图存盘读回。
+##   · 黑板页签：图中用到的键能列出来，能一键登记，变量表随图存盘读回。
 func TestVisualParamsAndBlackboard() -> void:
 	print("-- 可视化参数 / 中文显示 / 黑板页签")
 	page.set("aiDir", REAL_DIR)
@@ -721,7 +721,7 @@ func TestVisualParamsAndBlackboard() -> void:
 	Check(page.DebugBlackboard().is_empty(), "「从图中收集」不把系统键登记成用户变量")
 	var _bbList := page.get("bbList") as VBoxContainer
 	Check(_bbList != null and _bbList.get_child_count() > 0, "黑板页签列出了系统键/使用处")
-	# 用户变量随图存盘、读回。
+	# 用户变量随图存盘，读回。
 	page.DebugBlackboardAdd({"key": "hunger", "name": "饥饿", "type": "number", "default": 5})
 	page.set("aiDir", TEMP_DIR)
 	var _bbPath := TEMP_DIR + "/bb_graph.json"
@@ -895,7 +895,7 @@ func TestDropdownOnlyEditing() -> void:
 	Check(_healLabel == "治疗", "技能标签显示中文名「治疗」（%s）" % _healLabel)
 
 
-## 框架补全验收：消费端过滤、状态多动作、条件组、任意来源、优先级、引用过滤、内容键。
+## 框架补全验收：消费端过滤，状态多动作，条件组，任意来源，优先级，引用过滤，内容键。
 func TestFrameworkCapabilities() -> void:
 	print("-- 框架消费端 / 条件组 / 引用")
 	page.set("aiDir", REAL_DIR)
@@ -920,7 +920,7 @@ func TestFrameworkCapabilities() -> void:
 	Check(page.DebugActions().has("cast") and page.DebugActions().has("useItem"),
 		"棋战词表含 cast/useItem")
 	Check(page.DebugChecks().has("lt") and not (page.get("addTypeValues") as Array).has("inRain"),
-		"棋战图条件含算子、添加菜单不含日常业务节点")
+		"棋战图条件含算子，添加菜单不含日常业务节点")
 	page.DebugSetUnit("daily")
 	# 轨迹已从"状态机状态专属"改成普通动作叶子（见 14.2），走 DebugActions 就够。
 	Check(page.DebugActions().has("cruise") and page.DebugActions().has("path"),
@@ -1040,7 +1040,7 @@ func TestBtLayout() -> void:
 			var _p: Vector2 = (_nodes[_id] as Dictionary).get("pos", Vector2.ZERO)
 			Check(is_equal_approx(_p.y, _rootPos.y + _rootCard.y + 30.0),
 				"子节点层距 = 根卡片高度 + 30（%s %.0f / 期望 %.0f）" % [_id, _p.y, _rootPos.y + _rootCard.y + 30.0])
-	# 用实测卡片尺寸逐对检查：上下层、同层都不允许压在一起。
+	# 用实测卡片尺寸逐对检查：上下层，同层都不允许压在一起。
 	var _rects: Dictionary = {}
 	for _id in _nodes.keys():
 		var _p: Vector2 = (_nodes[_id] as Dictionary).get("pos", Vector2.ZERO)
@@ -1052,7 +1052,7 @@ func TestBtLayout() -> void:
 		for _j in range(_i + 1, _ids.size()):
 			if (_rects[_ids[_i]] as Rect2).intersects(_rects[_ids[_j]] as Rect2):
 				_overlapping.append("%s×%s" % [_ids[_i], _ids[_j]])
-	Check(_overlapping.is_empty(), "卡片按真实高度排开、互不重叠（%s）"
+	Check(_overlapping.is_empty(), "卡片按真实高度排开，互不重叠（%s）"
 		% (" / ".join(_overlapping) if not _overlapping.is_empty() else "无"))
 	# 手动拖动后保留位置；点整理布局恢复树形
 	var _graph := page.get("graph") as GraphEdit
@@ -1086,7 +1086,7 @@ func TestBtLayout() -> void:
 		"行为树连接数据完整（%d 条）" % (page.get("edges") as Array).size())
 
 
-## 折叠子树（画布隐藏、数据保留、随 editor.collapsed 存盘）+ 拖动父节点时子孙跟随。
+## 折叠子树（画布隐藏，数据保留，随 editor.collapsed 存盘）+ 拖动父节点时子孙跟随。
 func TestCollapseAndSubtreeDrag() -> void:
 	print("-- 折叠子树 / 拖动时子孙跟随")
 	page.call("OnNewBt")
@@ -1141,7 +1141,7 @@ func TestCollapseAndSubtreeDrag() -> void:
 			break
 	if _fold != null:
 		_fold.pressed.emit()
-	Check(not _condNode.visible and not _actNode.visible, "折叠后子、孙节点隐藏")
+	Check(not _condNode.visible and not _actNode.visible, "折叠后子，孙节点隐藏")
 	Check(_rootSummaryLabel != null and _rootSummaryLabel.visible,
 		"整支折叠只隐藏子孙，卡片正文仍在")
 	Check(bool((page.get("nodes") as Dictionary)["root"].get("collapsed", false)),
@@ -1199,7 +1199,7 @@ func TestCollapseAndSubtreeDrag() -> void:
 			if (_child as Label).text.begins_with("按顺序执行"):
 				_bodyHidden = not (_child as Label).visible
 	Check(_rootCard != null and _rootCard.title == "顺序" and _bodyHidden,
-		"卡片折叠只留标题、正文隐藏")
+		"卡片折叠只留标题，正文隐藏")
 	Check(_condCard != null and _condCard.visible and _actCard != null and _actCard.visible,
 		"卡片折叠不影响子节点显示")
 	var _exportedCard: Dictionary = page.DebugExport()
@@ -1278,7 +1278,7 @@ func TestGraphPickerOpensOnSelect() -> void:
 			"选中图列表项即打开，且类型是行为树")
 		Check(str(page.DebugState().get("treeId", "")) == "smokeBt",
 			"打开的是选中的 smoke_bt")
-	# 主列表只列能挂载的 AI：子流程（贤妻平静/生气、泼皮选目标）不并列。
+	# 主列表只列能挂载的 AI：子流程（贤妻平静/生气，泼皮选目标）不并列。
 	page.set("aiDir", REAL_DIR)
 	page.call("RefreshTreePicker")
 	_picker = page.get("treePicker") as OptionButton
@@ -1290,7 +1290,7 @@ func TestGraphPickerOpensOnSelect() -> void:
 				_mainIds.append(_mid)
 	Check(not _mainIds.has("贤妻平静Bt") and not _mainIds.has("贤妻生气Bt")
 			and not _mainIds.has("泼皮选目标Bt"),
-		"图列表不列子流程（贤妻平静/生气、泼皮选目标）：%s" % str(_mainIds))
+		"图列表不列子流程（贤妻平静/生气，泼皮选目标）：%s" % str(_mainIds))
 	Check(_mainIds.has("贤妻Bt") and _mainIds.has("泼皮Bt") and _mainIds.has("小翠Bt"),
 		"图列表仍列出主 AI（贤妻/泼皮/小翠）")
 	# 引用图下拉要能选到子流程（阶段体就是靠它挂的）。

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 // 雪：两层不同大小的雪片，缓慢向下飘，每片按自己的相位左右微微摆。
-// 风只把雪片往风向轻推一点：下坠速度不变、雪片不被拉成条（11-02 用户口径"风只是能轻微吹动雪"）。
+// 风只把雪片往风向轻推一点：下坠速度不变，雪片不被拉成条（11-02 用户口径"风只是能轻微吹动雪"）。
 uniform float intensity : hint_range(0.0, 1.0) = 0.85;
 uniform float wind : hint_range(0.0, 2.0) = 0.0;
 uniform float wind_dir = -1.0;

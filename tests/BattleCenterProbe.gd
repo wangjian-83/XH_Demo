@@ -1,6 +1,6 @@
 extends Node
 
-## 四中心拆分自检（2026-11-11）：结构、战斗宿主注册、战斗态显隐、Objects 类型分组。
+## 四中心拆分自检（2026-11-11）：结构，战斗宿主注册，战斗态显隐，Objects 类型分组。
 ## 用法：Godot --headless --path . res://tests/BattleCenterProbe.tscn
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
@@ -46,7 +46,7 @@ func Run() -> void:
 		Finish()
 		return
 
-	# 四中心结构：各中心在位、层号就位、UI/读条刷进了该去的地方。
+	# 四中心结构：各中心在位，层号就位，UI/读条刷进了该去的地方。
 	var _sceneCenter: Control = _view.get("SceneCenter")
 	var _battleCenter: CanvasLayer = _view.get("BattleCenter")
 	var _otherCenter: CanvasLayer = _view.get("OtherCenter")
@@ -79,7 +79,7 @@ func Run() -> void:
 	Check(_otherCenter != null and _otherCenter.visible, "战毕：OtherCenter 恢复")
 	Check(_uiCenter != null and _uiCenter.visible, "战毕：UIViewCenter 恢复")
 
-	# Objects 类型分组：有 grp_* 容器、Control token 全在组里、英雄 token 直挂层根。
+	# Objects 类型分组：有 grp_* 容器，Control token 全在组里，英雄 token 直挂层根。
 	var _objects: Node2D = _view.get("ObjectsLayer")
 	var _groups := 0
 	var _strayTokens := 0

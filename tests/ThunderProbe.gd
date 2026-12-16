@@ -1,30 +1,30 @@
 extends Node
 
-## 雷只认玩家脚下的雨（口径 2026-11-10，撤销 11-03 的"雷跟雨走、不跟玩家走"）：
+## 雷只认玩家脚下的雨（口径 2026-11-10，撤销 11-03 的"雷跟雨走，不跟玩家走"）：
 ## 1) 直接调灾害件 trigger_disaster_at(&"thunder", 可见陆地格, 2)：
-##    地面烧成焦土（tiles 变 RUIN、type_image/小地图跟着变）、落点立绘压暗；
+##    地面烧成焦土（tiles 变 RUIN，type_image/小地图跟着变），落点立绘压暗；
 ##    但 5×5 可走性一格不动——雷击效果要留，雷击区域必须能走（11-10 用户口径）；
 ##    把 token 收回再取回，重进视野也要是暗的。
 ##    另验火山：岩浆格必须全部封路（不在岩浆上的格子保持原样）。
-## 2) 晴天（排班里一片雨都没有、勾全 false）：flash 层 visible=false、area_on=0、
-##    _bolt_timer 归零、一次不 emit、地图上不多出一格焦土。
-## 3) 玩家淋着雨 + 该档勾 lightning / 不勾 thunder：flash 层可见、屏幕照闪，但一次都不劈
+## 2) 晴天（排班里一片雨都没有，勾全 false）：flash 层 visible=false，area_on=0，
+##    _bolt_timer 归零，一次不 emit，地图上不多出一格焦土。
+## 3) 玩家淋着雨 + 该档勾 lightning / 不勾 thunder：flash 层可见，屏幕照闪，但一次都不劈
 ##    （0 焦土），且 bolt_x=-1——闪屏是全屏白闪，天上不出现任何白光（11-02 用户口径）。
-##    遮罩钉在玩家正淋着的那片雨上（半径=那片雨、圆心跟着镜头），雨没覆盖的地方不亮。
+##    遮罩钉在玩家正淋着的那片雨上（半径=那片雨，圆心跟着镜头），雨没覆盖的地方不亮。
 ## 4) 玩家淋着雨 + 勾 thunder：闪电事件里按 Editor 的"触发几率"摇一次，摇中就在玩家
 ##    这片雨的圈内落一格，但一次闪电最多产出一个雷击效果。
-##    · 几率 1.0：第一次闪电就劈，白光画在同一格、镜头移动时仍贴住那一格；
+##    · 几率 1.0：第一次闪电就劈，白光画在同一格，镜头移动时仍贴住那一格；
 ##    · 几率 0.0：连闪几十次一刀不劈，但屏幕仍在闪（闪不依赖雷）；
 ##    · 几率 0.25：多次闪电的命中率落在二项分布的合理带内（不是"必劈"也不是"零劈"）。
 ##    落点只要求在雨圈内 + 在地图内，屏外照劈（11-03 撤掉"必须在屏内"那条）。
-## 5) 雨 + 两个勾选都 false：flash 不可见、area_on=0、计时 0、0 出手、0 焦土。
+## 5) 雨 + 两个勾选都 false：flash 不可见，area_on=0，计时 0，0 出手，0 焦土。
 ##    只勾 thunder 不勾 lightning 也算 false——没有闪电就没有摇骰时机。
 ## 6) 排班：weather_pool / weather_sets / 随机周期里都不再生成独立 thunder 天气；
 ##    _spawn_weather("thunder") 与 _fire("thunder") 也一次都不落灾，其余灾害照发。
 ##    另：thunder_chance() 必须读 random_params.thunder.chance，没配时 8%。
-## 7) 玩家在干地、雨在地图另一头：不闪、不劈、不报世界事件、闪层整层关；
+## 7) 玩家在干地，雨在地图另一头：不闪，不劈，不报世界事件，闪层整层关；
 ##    同一片雨挪到玩家脚下：闪与劈当场恢复。两片雨同时在时只有玩家淋着的那片有资格，
-##    远处那片即使勾满也不参与摇骰；每次闪电仍然最多一格、只报一条。
+##    远处那片即使勾满也不参与摇骰；每次闪电仍然最多一格，只报一条。
 ## 任何一条不过都打印 FIRST DIFF 并以退出码 1 结束。
 
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
@@ -411,7 +411,7 @@ func Run() -> void:
 	if not _weather.is_connected("LightningStrikeRequested", Callable(self, "OnStrike")):
 		_weather.connect("LightningStrikeRequested", OnStrike)
 
-	# 雨圈中心钉在英雄脚下、半径盖满整屏：只测门与链路，不测落点远近。
+	# 雨圈中心钉在英雄脚下，半径盖满整屏：只测门与链路，不测落点远近。
 	var _circleCenter := WORLD_LOGIC.CellCenter(_hero, _h, _tile)
 	var _circleRadius := 60.0 * WEATHER_LAYER.CELL_DIAGONAL
 	var _wetEffect := {
@@ -430,7 +430,7 @@ func Run() -> void:
 		"heavyRain": {"lightning": false, "thunder": false},
 	}
 
-	# —— 2) 晴天：排班里一片雨都没有 → 闪层关、不攒计时、不劈、不多焦土 ——
+	# —— 2) 晴天：排班里一片雨都没有 → 闪层关，不攒计时，不劈，不多焦土 ——
 	_stub.rain = _allOff
 	var _scorchedBefore := (_disaster.get("scorched") as Dictionary).size()
 	var _thunderOnly := {"thunder": _wetEffect}
@@ -590,7 +590,7 @@ func Run() -> void:
 		Check(_poolPatches.size() == 1 and _offView > 0, "strikePoolNotViewBound",
 			"patches=%d off_view=%d（名单应只有一片，且连抽要出屏外的格）" % [
 				_poolPatches.size(), _offView])
-		# 雷击落地：地面变焦土、记压暗；可走性不动。
+		# 雷击落地：地面变焦土，记压暗；可走性不动。
 		Check(_hitTerrain == ADVENTURE_MODEL_DEFINE.RUIN and _hitScorched.has(_hit),
 			"strikeLandsDisaster", "terrain=%d scorched=%s" % [
 				_hitTerrain, str(_hitScorched.has(_hit))])
@@ -761,7 +761,7 @@ func Run() -> void:
 	Check(_wetFlashVisible and _wetRainArea > 0.5, "wetFlashVisible",
 		"flash=%s area=%.3f 玩家在雨里，闪层必须亮" % [str(_wetFlashVisible), _wetRainArea])
 
-	# 两片雨同时在场：只有盖住玩家的那片有资格；远处那片即使勾满也不摇骰、不进闪层遮罩。
+	# 两片雨同时在场：只有盖住玩家的那片有资格；远处那片即使勾满也不摇骰，不进闪层遮罩。
 	_stub.rain = {
 		"lightRain": {"lightning": true, "thunder": true},
 		"moderateRain": {"lightning": true, "thunder": true},
@@ -799,7 +799,7 @@ func Run() -> void:
 		"有 %d 次闪电落了一格以上（一次闪电只许一个雷击效果）" % _multi)
 	Check(_nearHits == _twoEvents and _farHits == 0 and _stray == 0,
 		"onlyPlayerRainStrikes",
-		"near=%d far=%d stray=%d expected near=%d、其余 0（远处雨不参与摇骰）" % [
+		"near=%d far=%d stray=%d expected near=%d，其余 0（远处雨不参与摇骰）" % [
 			_nearHits, _farHits, _stray, _twoEvents])
 	Check(_stub.reported.size() == _twoEvents, "oneReportPerFlash",
 		"world_event=%d expected %d（一次闪电只报一条）" % [_stub.reported.size(), _twoEvents])

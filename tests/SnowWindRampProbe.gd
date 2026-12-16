@@ -2,9 +2,9 @@ extends Node
 
 ## 一次性探针：量「风值爬升期」的雪横漂，对照「风值稳住后」的横漂。
 ## 旧版 shader 写的是 TIME×wind：11-05 修复前实测（TIME=60s，风 0→1.5 用 3.8 秒）
-##   爬升期 163px/s、稳住 9.7px/s、停风 -168px/s —— TIME 越跑越大，换风就是整片横扫。
+##   爬升期 163px/s，稳住 9.7px/s，停风 -168px/s —— TIME 越跑越大，换风就是整片横扫。
 ## 修复后横漂改为 ∫wind dt（wind_time，由本探针按同样速率积分）：爬升期应≈稳值的一半，
-## 停风期应≈稳值的一半且仍为正（只减速、不反向）。
+## 停风期应≈稳值的一半且仍为正（只减速，不反向）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --path <项目> res://tests/SnowWindRampProbe.tscn
 
 const VIEW := Vector2i(640, 360)

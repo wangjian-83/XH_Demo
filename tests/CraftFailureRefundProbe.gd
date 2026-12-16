@@ -2,7 +2,7 @@ extends Node
 
 ## 制作健壮性探针：
 ## 1) 落点失败按配方配置比例退料；
-## 2) 背包放不下产物时不允许制作（不扣料、不开始）；
+## 2) 背包放不下产物时不允许制作（不扣料，不开始）；
 ## 3) 成功率字段生效：0% 必失败，100% 必成功。
 ## 运行：godot --headless --path . res://tests/CraftFailureRefundProbe.tscn
 
@@ -62,7 +62,7 @@ func Run() -> void:
 		"背包满时校验拦下（实测 %s）" % str(_checkFull.get("error", "")))
 	Check(int(_data.CountItem("铁矿石")) == 4, "拦下时不扣材料")
 
-	# 成功率 0 必失败、100 必成功
+	# 成功率 0 必失败，100 必成功
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	_data = Kernel.GetService("data")
 	_data.AddItem("铁矿石", 20)

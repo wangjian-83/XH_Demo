@@ -1,4 +1,4 @@
-# 输入词表 , 动作名、通道、顺位、InputMap 名字与默认键位 .
+# 输入词表 , 动作名，通道，顺位，InputMap 名字与默认键位 .
 extends RefCounted
 
 # 取消 / 返回 .
@@ -34,6 +34,7 @@ const ACTION_MOVE_DOWN := &"moveDown"
 
 # 动作到 InputMap 动作名的映射 .
 const INPUT_ACTION_NAMES := {
+	# 每个动作对应的输入映射名称 .
 	ACTION_CANCEL: &"gameCancel",
 	ACTION_MAP: &"gameMap",
 	ACTION_CHARACTER: &"gameCharacter",
@@ -41,6 +42,7 @@ const INPUT_ACTION_NAMES := {
 	ACTION_TEAM_SLOT: &"gameTeamSlot",
 	ACTION_INTERACT: &"gameInteract",
 	ACTION_MOVE_RANGE: &"gameMoveRange",
+	# 界面操作和方向键的输入映射名 .
 	ACTION_CONFIRM: &"gameConfirm",
 	ACTION_QUEST: &"gameQuest",
 	ACTION_TALENT: &"gameTalent",
@@ -69,6 +71,7 @@ const ACTION_ORDER := [
 
 # 动作到中文标签 .
 const ACTION_LABELS := {
+	# 动作在界面上的中文显示名 .
 	ACTION_CANCEL: "取消 / 返回",
 	ACTION_MAP: "大地图",
 	ACTION_CHARACTER: "角色",
@@ -77,6 +80,7 @@ const ACTION_LABELS := {
 	ACTION_INTERACT: "交互",
 	ACTION_MOVE_RANGE: "移动范围",
 	ACTION_CONFIRM: "攻击确认",
+	# 面板与移动动作的中文显示名 .
 	ACTION_QUEST: "任务详情",
 	ACTION_TALENT: "天赋",
 	ACTION_HEART_METHOD: "心法",
@@ -94,12 +98,14 @@ const DEFAULT_KEYS := {
 	ACTION_TEAM_EDIT: [KEY_T],
 	# 1~0 十个快捷槽，下标即队伍槽下标 .
 	ACTION_TEAM_SLOT: [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0],
+	# 交互，移动范围和面板动作的默认键位 .
 	ACTION_INTERACT: [KEY_E],
 	ACTION_MOVE_RANGE: [KEY_A],
 	ACTION_CONFIRM: [KEY_SPACE],
 	ACTION_QUEST: [KEY_L],
 	ACTION_TALENT: [KEY_I],
 	ACTION_HEART_METHOD: [KEY_J],
+	# 方向移动同时支持字母键和方向键 .
 	ACTION_MOVE_LEFT: [KEY_A, KEY_LEFT],
 	ACTION_MOVE_RIGHT: [KEY_D, KEY_RIGHT],
 	ACTION_MOVE_UP: [KEY_W, KEY_UP],
@@ -139,7 +145,9 @@ static func InputActionName(action: StringName) -> StringName:
 static func TeamSlotIndexOf(event: InputEvent) -> int:
 	if not (event is InputEventKey):
 		return -1
+	# 转成按键事件 .
 	var _key := event as InputEventKey
+	# 物理键码或逻辑键码 .
 	var _code := _key.physical_keycode if _key.physical_keycode != 0 else _key.keycode
 	return (DEFAULT_KEYS[ACTION_TEAM_SLOT] as Array).find(_code)
 
@@ -152,10 +160,12 @@ static func ActionLabel(action: StringName) -> String:
 # 把键码翻译成可读键名 .
 static func KeyLabel(code: int) -> String:
 	match code:
+		# 特殊键显示为常用符号名称 .
 		KEY_ESCAPE:
 			return "Esc"
 		KEY_SPACE:
 			return "空格"
+		# 方向键显示为箭头 .
 		KEY_LEFT:
 			return "←"
 		KEY_RIGHT:
@@ -176,6 +186,7 @@ static func DefaultSlotCount(action: StringName) -> int:
 static func AllowsSharedKey(action: StringName, other: StringName, keycode: int) -> bool:
 	if keycode != KEY_A:
 		return false
+	# 检查允许共享的键对 .
 	for _pair in ALLOWED_KEY_PAIRS:
 		if (_pair[0] == action and _pair[1] == other) or (_pair[0] == other and _pair[1] == action):
 			return true
@@ -186,10 +197,13 @@ static func AllowsSharedKey(action: StringName, other: StringName, keycode: int)
 static func ActionOf(event: InputEvent) -> StringName:
 	if not (event is InputEventKey):
 		return &""
+	# 转成按键事件 .
 	var _key := event as InputEventKey
 	if not _key.pressed or _key.echo:
 		return &""
+	# 遍历离散动作 .
 	for _action in DISCRETE_ACTIONS:
+		# 对应 InputMap 动作名 .
 		var _actionName := InputActionName(_action)
 		if InputMap.has_action(_actionName) and event.is_action_pressed(_actionName):
 			return _action

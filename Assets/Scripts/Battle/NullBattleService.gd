@@ -1,7 +1,7 @@
 class_name NullBattleService
 extends RefCounted
 
-# battle 模块未装载时的空执行块, 开不了战也不处于战斗中 .
+# battle 模块未装载时的空实现, 开不了战也不处于战斗中 .
 # StartBattle 直接返回不可用结果, 调用方 await 也不会卡住 .
 
 # 战斗结束信号, 空块保留但不发射 .
@@ -43,7 +43,7 @@ func PrepareResult() -> Dictionary:
 	return {}
 
 
-# 结算落盘, 空转 .
+# 结算存盘，空实现不做任何事。
 func CompleteBattle() -> void:
 	pass
 

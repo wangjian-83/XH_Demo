@@ -1,6 +1,6 @@
 extends Node
 
-## 临时测量探针（不断言，只报数）：一片雾到底活多久、走穿要多久、有风时满档占多少时间。
+## 临时测量探针（不断言，只报数）：一片雾到底活多久，走穿要多久，有风时满档占多少时间。
 ## 用法：Godot --headless --path . res://tests/FogLifeProbe.tscn
 
 const EVENT_RUNTIME := preload("res://Assets/Scripts/Adventure/WorldEventRuntime.gd")
@@ -68,7 +68,7 @@ func Run() -> void:
 	Done()
 
 
-## 风吹循环实测：满档、半淡、全空各占多少；一轮多长；顺便报一下重聚要几秒。
+## 风吹循环实测：满档，半淡，全空各占多少；一轮多长；顺便报一下重聚要几秒。
 func MeasureCycle(hourSeconds: float) -> void:
 	var _events: WorldEventRuntime = EVENT_RUNTIME.new()
 	_events.call("Setup", {"mode": "fixed", "seed": 12345,

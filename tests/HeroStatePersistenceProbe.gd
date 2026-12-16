@@ -1,6 +1,6 @@
 extends Node
 
-## 角色状态探针：HP/MP 跨战斗保留、战后写回、0 血不参战、法力药品日常恢复。
+## 角色状态探针：HP/MP 跨战斗保留，战后写回，0 血不参战，法力药品日常恢复。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/HeroStatePersistenceProbe.tscn
 
 const BATTLE_SERVICE_SCRIPT := preload("res://Assets/Scripts/Battle/BattleService.gd")

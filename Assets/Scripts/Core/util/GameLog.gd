@@ -1,4 +1,4 @@
-# 日志工具 , 统一 INFO、WARN、ERROR 三种输出 .
+# 日志工具 , 统一 INFO，WARN，ERROR 三种输出 .
 class_name GameLog
 extends RefCounted
 

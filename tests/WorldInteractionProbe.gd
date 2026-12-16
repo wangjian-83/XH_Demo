@@ -2,9 +2,9 @@ extends Node
 
 ## 交互分线世界探针：真实世界跑一遍
 ## 1) 认领表：树/石/建筑/NPC/宝箱各归哪个 provider；
-## 2) 建筑：配了室内场景的（客栈）能进；没配的（茅屋/瞭望塔/牌坊）不挂交互、点了不挖；
+## 2) 建筑：配了室内场景的（客栈）能进；没配的（茅屋/瞭望塔/牌坊）不挂交互，点了不挖；
 ## 3) 挖掘独立：E 不再挖地；挖掘按钮挖面前空地出石头（读条完整走完）；
-## 4) 采集映射：树出木材、石头出石料。
+## 4) 采集映射：树出木材，石头出石料。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/WorldInteractionProbe.tscn
 
 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
@@ -143,7 +143,7 @@ func Run() -> void:
 		print("PROBE 挖掘目标格=%s 地形=%d 有物件=%s" % [str(_face),
 			int(_interaction.call("TerrainAt", _face)), str(_store.Has(_face))])
 		var _stoneBefore := ItemQty("matStone")
-		# E 不再挖：站在四周 6 格无物件的空地上按 E，石头不变、也不发 GROUND_DUG。
+		# E 不再挖：站在四周 6 格无物件的空地上按 E，石头不变，也不发 GROUND_DUG。
 		dug.clear()
 		view.call("InputInteract")
 		await get_tree().create_timer(1.6).timeout

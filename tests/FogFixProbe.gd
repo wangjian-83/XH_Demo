@@ -11,16 +11,16 @@ extends Node
 ##
 ## 复现口径照 tests/FogMountainProbe.gd：拿 seed 614417 的 world.json（256×512 大图），
 ## 用产品自己的 collect_map_object 重收登记，挑一座"多格 footprint"的山，让英雄站到 footprint
-## 某一格旁边（切比雪夫距离 > 揭雾半径 3，所以只揭到那格、揭不到锚点），再断言 token 状态。
+## 某一格旁边（切比雪夫距离 > 揭雾半径 3，所以只揭到那格，揭不到锚点），再断言 token 状态。
 ##
-## 做法（不改产品代码、不存盘、不改地图文件）：
+## 做法（不改产品代码，不存盘，不改地图文件）：
 ##   1. 正常加载世界场景，只为拿到物件池 / 立绘父层 / 迷雾件 / 贴图装载器；
 ##   2. 把 view 的 map/_map_w/_map_h 换成 world.json，用产品 collect_map_object 重收登记；
 ##   3. headless 下 map_clip 可能为 0 尺寸（流式矩形退化成空），探针手工把观测格记进
 ##      流式集合（等价于"这些格落在可视矩形内"，即山体确实在屏幕里）；
-##   4. 断言 A：迷雾全清（全未探索）时锚点没有 token、覆盖索引每一格都能找回锚点；
+##   4. 断言 A：迷雾全清（全未探索）时锚点没有 token，覆盖索引每一格都能找回锚点；
 ##      断言 B：英雄踏到 hero 格（产品 _on_hero_step → 揭雾 → _reveal_tokens）后，
-##              覆盖格已探索、锚点仍未探索，轨迹上锚点 token 存在且 visible；
+##              覆盖格已探索，锚点仍未探索，轨迹上锚点 token 存在且 visible；
 ##      断言 C：同一格再走一次 _stream_acquire（等价于矩形挪动的下一帧）仍是同一份 token，
 ##              不会因为"只在揭雾时挂一次"而重复挂。
 ##
@@ -134,7 +134,7 @@ func Run() -> void:
 	var _found := FindCase(_objects)
 	if _found.is_empty():
 		# 揭雾半径 6（11-02）之后，山体 footprint 最多外扩 3 格，必然整体落在视野里：
-		# "覆盖格已揭、锚点还在雾里"这个用例在几何上不存在了，不是产品坏了。
+		# "覆盖格已揭，锚点还在雾里"这个用例在几何上不存在了，不是产品坏了。
 		print("PROBE SKIP no mountain case: footprint 外扩 ≤3 格，半径 %d 已全覆盖" % REVEAL_RADIUS)
 		print("PROBE RESULT PASS fails=0 (skipped: case no longer exists)")
 		get_tree().quit(0)
@@ -147,8 +147,8 @@ func Run() -> void:
 	get_tree().quit(1 if fails > 0 else 0)
 
 
-## 挑一座 footprint 多格的山：取一个非锚点的覆盖格，再找一个紧挨它的、站得住且离锚点
-## 超过揭雾半径的 hero 格（保证英雄揭雾只揭到覆盖格、揭不到锚点）。
+## 挑一座 footprint 多格的山：取一个非锚点的覆盖格，再找一个紧挨它的，站得住且离锚点
+## 超过揭雾半径的 hero 格（保证英雄揭雾只揭到覆盖格，揭不到锚点）。
 func FindCase(objects: Array) -> Dictionary:
 	for _raw in objects:
 		if not (_raw is Dictionary):
@@ -230,9 +230,9 @@ func RunCase(found: Dictionary) -> void:
 		print("PROBE INDEX cell=%s anchors=%s" % [str(_cell), str(_anchors)])
 	Check(_indexed == _fpCells.size(), "cover index missing anchor for %d/%d cells" % [
 		_fpCells.size() - _indexed, _fpCells.size()])
-	# —— 断言 B：英雄踏到 hero 格，产品揭雾链只揭到 cover、揭不到 anchor ——
+	# —— 断言 B：英雄踏到 hero 格，产品揭雾链只揭到 cover，揭不到 anchor ——
 	# 揭雾链是同步的（reveal_around → cells_revealed → _reveal_tokens → flush_order），
-	# 这里不 await 帧，免得 _process 先把镜头挪走、把观测格收出流式矩形。
+	# 这里不 await 帧，免得 _process 先把镜头挪走，把观测格收出流式矩形。
 	view.get("inputView").call("OnHeroStep", _hero)
 	var _anchorExplored: bool = fog.call("IsExplored", _anchor)
 	var _coverExplored: bool = fog.call("IsExplored", _cover)

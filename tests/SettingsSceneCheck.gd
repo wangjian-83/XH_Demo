@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 设置面板编译/节点自检：场景能加载、新加的触发方式按钮与脚本引用齐全。
+## 设置面板编译/节点自检：场景能加载，新加的触发方式按钮与脚本引用齐全。
 func _initialize() -> void:
 	var _ok := true
 	var _packed = load("res://Assets/Resources/UI/Views/SettingsView.tscn")

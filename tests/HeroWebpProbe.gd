@@ -52,7 +52,7 @@ func CheckAssets() -> void:
 		Expect(_tex != null and "webp" in _tex.resource_path, "rig slice from webp %s" % _key)
 
 
-## 世界实例内部：主角的四块画面各自非空、贴图确实来自 webp、三层尺寸与画布一致。
+## 世界实例内部：主角的四块画面各自非空，贴图确实来自 webp，三层尺寸与画布一致。
 func CheckWorldHero() -> void:
 	var _full: TextureRect = view.HeroView.get("heroSprite")
 	Expect(_full != null, "hero sprite node exists")

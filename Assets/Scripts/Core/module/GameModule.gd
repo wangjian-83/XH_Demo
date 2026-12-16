@@ -1,4 +1,4 @@
-# 功能模块基类 , 统一模块的装配、服务登记与生命周期 .
+# 功能模块基类，统一处理模块初始化，服务登记和销毁。
 class_name GameModule
 extends Node
 
@@ -47,6 +47,7 @@ func RegisterService(id: StringName, service: Variant) -> void:
 
 # 摘掉本模块登记过的全部服务 .
 func UnregisterServices() -> void:
+	# 遍历本模块登记的服务 .
 	for _id in registeredServices.keys():
 		KernelRef.Services.Unregister(_id)
 	registeredServices.clear()

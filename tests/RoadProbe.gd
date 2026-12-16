@@ -3,13 +3,13 @@ extends Node
 ## 只读探针：物件 footprint 不得把路格连带封死。
 ## 加载真实世界场景，等产品自己读完后：
 ##   1) 遍历全图，凡地形 ROAD..BRIDGE（土路/砖石路/石阶/石板地/石桥）：footprint 溢出的
-##      路格断言 _grid.is_point_solid(cell) == false；真有实体压着的格（物件锚点、瞭望塔
+##      路格断言 _grid.is_point_solid(cell) == false；真有实体压着的格（物件锚点，瞭望塔
 ##      塔基两格）断言仍为 true。失败时打印第一个违规格与压在它上面的 footprint 来源。
 ##   2) 用产品自己的 _compute_move_range 取英雄附近可达范围，检查范围层漏判的可走路格
 ##      （A* 能在 MOVE_RANGE 步内走到的路格却没进范围）。
-##   3) 若 MapData/world.json 存在，按 tests/_mine_grid_probe 的口径换图、用产品自己的
+##   3) 若 MapData/world.json 存在，按 tests/_mine_grid_probe 的口径换图，用产品自己的
 ##      _build_grid_staged 重建网格再验一遍（复现存档图）。
-## 不写死 seed / 坐标：尺寸、seed、英雄起点全部读当前世界或存档地图。
+## 不写死 seed / 坐标：尺寸，seed，英雄起点全部读当前世界或存档地图。
 ## 用法：Godot --headless --path . res://tests/RoadProbe.tscn
 
 @warning_ignore("shadowed_global_identifier")
@@ -84,7 +84,7 @@ func Run() -> void:
 	Finish()
 
 
-## 全图路径格：footprint 溢出的路格必须可走；路格上真有实体（物件锚点、城门塔基两格）
+## 全图路径格：footprint 溢出的路格必须可走；路格上真有实体（物件锚点，城门塔基两格）
 ## 仍按产品规则封死，单列计数并反向断言。第一个违规格连同 footprint 来源一起打出来。
 func ScanMap(label: String, map: Dictionary, mapW: int, mapH: int, grid: AStarGrid2D,
 		footprints: Dictionary, byCell: Dictionary) -> void:
@@ -151,7 +151,7 @@ func ScanMap(label: String, map: Dictionary, mapW: int, mapH: int, grid: AStarGr
 ## 与产品同判据；偏移不复制，塔基直接取 footprint 表里的值。
 func ExplicitBlocks(map: Dictionary, footprints: Dictionary, mapW: int, mapH: int) -> Dictionary:
 	var _cells: Dictionary = {}
-	# 城门兜底：牌坊那格、瞭望塔锚点与门缝格，产品规则里永不被占地封死（11-04 定案）。
+	# 城门兜底：牌坊那格，瞭望塔锚点与门缝格，产品规则里永不被占地封死（11-04 定案）。
 	var _gateOpen: Dictionary = {}
 	for _rawGate in map.get("objects", []):
 		if not (_rawGate is Dictionary):
@@ -209,7 +209,7 @@ func BlocksObject(obj: Dictionary) -> bool:
 	return _objectType == "mountain" or _objectType == "rock" or _objectType == "town" or _objectType == "mine"
 
 
-## 英雄附近的可达范围：产品范围层没包含、但 A* 能在 MOVE_RANGE 步内走到的路格算漏判
+## 英雄附近的可达范围：产品范围层没包含，但 A* 能在 MOVE_RANGE 步内走到的路格算漏判
 ## （= 范围层仍把路当障碍）；走不到的路格（隔水等）不算。
 func ScanRange(label: String, start: Vector2i, rangeCells: Dictionary) -> void:
 	var _map: Dictionary = view.get("loader").get("map")

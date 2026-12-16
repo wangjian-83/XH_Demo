@@ -1,5 +1,5 @@
 class_name NullWsTransport
 extends "res://Assets/Scripts/Net/WsTransport.gd"
 
-## 长连接空执行块：聊天/组队关闭时用，从不建连、从不发消息。
-## 继承基类的 NotImplemented 返回与 offline 状态；保留同名信号但从不发射。
+## 长连接的空实现。聊天和组队关着时用它，不连接也不发消息。
+## 状态一直是 offline；信号保留但不触发。

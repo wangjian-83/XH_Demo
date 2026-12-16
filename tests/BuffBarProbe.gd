@@ -20,7 +20,7 @@ func _ready() -> void:
 	Check(bar is ScrollContainer, "BuffBar 是 Godot 内置 ScrollContainer")
 	Check(bar.horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "横向不滚动")
 	Check(bar.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_SHOW_NEVER, "纵向可滚但不显示滚动条")
-	Check(bar.anchor_left == 0.5 and bar.anchor_right == 1.0, "左边界取屏幕中点、右边界贴右")
+	Check(bar.anchor_left == 0.5 and bar.anchor_right == 1.0, "左边界取屏幕中点，右边界贴右")
 	# 时钟在屏幕正中，表盘 + 数字横向约占 center±34；Buff 区必须从时钟右缘之外起。
 	var _viewW := float(get_viewport().get_visible_rect().size.x)
 	var _barLeft := _viewW * 0.5 + bar.offset_left
@@ -91,7 +91,7 @@ func _ready() -> void:
 	Check(bar.call("FormatRemain", 60.0) == "1:00", "格式 60s → 1:00")
 	Check(bar.call("FormatRemain", 0.2) == "1s", "格式 0.2s → 1s（不显示 0）")
 	Check(bar.call("FormatRemain", 125.0) == "2:05", "格式 125s → 2:05")
-	# 悬停详情：名字/描述/剩余时间，宽 400、至少两行高
+	# 悬停详情：名字/描述/剩余时间，宽 400，至少两行高
 	buffs = [{"id": "reveal", "name": "透视", "desc": "短时间内能看见地下埋藏的宝藏与遗珍，光晕颜色代表埋藏种类。",
 		"icon": "crystal-eye", "remain": 59.0, "total": 60.0}]
 	bar.call("Refresh")

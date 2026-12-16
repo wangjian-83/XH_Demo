@@ -1,7 +1,7 @@
 extends Node
 
 ## 只读：建筑遮挡半隐的前后口径验收。
-## ① 门前台阶：不半隐、不出描边；② 建筑后面：半隐 0.40 + 描边；③ 侧面：不半隐。
+## ① 门前台阶：不半隐，不出描边；② 建筑后面：半隐 0.40 + 描边；③ 侧面：不半隐。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 const FRAME_LIMIT := 40000

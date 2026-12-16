@@ -1,6 +1,6 @@
 extends Node
 
-## 战斗物品独立面板探针：药品/战斗道具两类、列表过滤、选择回调。
+## 战斗物品独立面板探针：药品/战斗道具两类，列表过滤，选择回调。
 
 const PANEL_SCENE := preload("res://Assets/Resources/UI/Battle/BattleItemPanel.tscn")
 

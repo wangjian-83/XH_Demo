@@ -1,6 +1,6 @@
 extends Control
 
-## T 面板非模态探针：面板开着时地图鼠标事件、WASD 直走照常，ESC 能关面板。
+## T 面板非模态探针：面板开着时地图鼠标事件，WASD 直走照常，ESC 能关面板。
 
 var checks := 0
 var failed := 0

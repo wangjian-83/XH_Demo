@@ -1,7 +1,7 @@
 extends Node
 
-## 平台后端探针：默认桌面、按配置选抖音/微信/安卓、未注册名字必须明确失败。
-## 不碰真机、不发网络请求，只验“换平台名就换后端”和“未接入不假装成功”。
+## 平台后端探针：默认桌面，按配置选抖音/微信/安卓，未注册名字必须明确失败。
+## 不碰真机，不发网络请求，只验“换平台名就换后端”和“未接入不假装成功”。
 
 const BRIDGE_SCRIPT = preload("res://Assets/Scripts/Core/platform/PlatformBridge.gd")
 const REGISTRY_SCRIPT = preload("res://Assets/Scripts/Core/platform/PlatformBackendRegistry.gd")

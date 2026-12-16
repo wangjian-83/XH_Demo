@@ -9,7 +9,7 @@ extends Node
 ##   - 地图走正常进图链路：写一张临时地图文档（只有尺寸/种子/密度）→ AdventureMgr.pending_map
 ##     → 实例化 WorldView.tscn → 生成器现场生成 → 完整搭建。
 ##   - 临时地图文档写在 res://tests/tmpMem<size>.json，跑完删除；不碰任何存档/数据表。
-##   - 基线 = Kernel.boot 完成、世界场景还没实例化；世界侧 UI/贴图属于进图成本，一并计入。
+##   - 基线 = Kernel.boot 完成，世界场景还没实例化；世界侧 UI/贴图属于进图成本，一并计入。
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
 const OUT_FMT := "res://tests/mapMem%d_%d.json"
@@ -88,7 +88,7 @@ func Run() -> void:
 		_peakTex = maxf(_peakTex, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED))
 	var _loadMs := Time.get_ticks_msec() - _tLoad
 	var _loaded := bool(_view.get("loaded"))
-	# 进图后再放几帧/一小段，等流式物件、天气、排班都落定。
+	# 进图后再放几帧/一小段，等流式物件，天气，排班都落定。
 	for _i in range(45):
 		await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout

@@ -1,7 +1,7 @@
 extends SceneTree
 
-## AI LOD 探针（2026-11-14 分级定案）：档位判定 / 决策降频 / 滞回不翻档 / enabled=false 回旧行为、
-## 感知 fear 注入与边缘复位、目睹开战、情绪调制乘区（走速 / 下限 / 闲逛半径）、
+## AI LOD 探针（2026-11-14 分级定案）：档位判定 / 决策降频 / 滞回不翻档 / enabled=false 回旧行为，
+## 感知 fear 注入与边缘复位，目睹开战，情绪调制乘区（走速 / 下限 / 闲逛半径），
 ## 无情绪层与旧行为一致。纯执行器层：假世界 + 真门面类（NpcWorld/MonsterWorld）+
 ## 真 AiService + 真 emotions.json。--script 无头跑（执行器 lodfix 后不引 autoload，可独立编译）：
 ## godot --headless --path . --script res://tests/AiLodProbe.gd，退出码 0 = 全绿。

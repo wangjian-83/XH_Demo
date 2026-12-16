@@ -1,10 +1,10 @@
-# 权威插座协议 , 统一命令、事件与状态键 .
+# 权威接口的公共定义。命令名，事件名和状态键统一写在这里。
 class_name AuthorityModel
 extends RefCounted
 
-# 本地权威模式 .
+# 本地模式。
 const AUTH_LOCAL := "local"
-# 远端权威模式 .
+# 远端模式。
 const AUTH_REMOTE := "remote"
 
 # 移动命令 .
@@ -33,8 +33,9 @@ const STATE_CLOCK := "clock"
 const STATE_FOG := "fog"
 
 
-# 从特性开关里读权威模式 , 缺省或非法值回本地 .
+# 从配置读模式，没配或值不对就按本地处理。
 static func ModeFromFlags(flags: Dictionary, key: String) -> String:
+	# 配置里的模式值。
 	var _value := str(flags.get(key, AUTH_LOCAL))
 	if _value == AUTH_REMOTE:
 		return AUTH_REMOTE

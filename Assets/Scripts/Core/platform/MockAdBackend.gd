@@ -12,9 +12,11 @@ func IsAvailable() -> bool:
 
 # 模拟展示激励视频 .
 func ShowRewarded(_unit: String) -> void:
+	# 模拟结果值 .
 	var _entry := "ok"
 	if not Responses.is_empty():
 		_entry = str(Responses.pop_front())
+	# 按模拟结果返回成功，错误或重复结果 .
 	if _entry == "error":
 		Shown.emit({"ok": false, "error": "mockAdError"})
 		return

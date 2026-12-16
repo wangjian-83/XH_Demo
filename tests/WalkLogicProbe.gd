@@ -18,7 +18,7 @@ func _initialize() -> void:
 
 
 func TestPickEquivalence() -> void:
-	# 1) 怪物口径（半径含负/零、全可站/部分可站/全不可站）
+	# 1) 怪物口径（半径含负/零，全可站/部分可站/全不可站）
 	for _radius in [1, 3, 4, 0]:
 		var _a := OldMonsterPick(_radius, 1234)
 		var _b := NewPick(_radius, 1234)
@@ -54,7 +54,7 @@ func TestPickEquivalence() -> void:
 
 
 func TestPauseEquivalence() -> void:
-	# 怪物旧实现 _duration("pause")：数字原样、数组 randf_range、缺省 randf_range
+	# 怪物旧实现 _duration("pause")：数字原样，数组 randf_range，缺省 randf_range
 	for _action in [{"pause": 0.0}, {"pause": 1.5}, {"pause": [1.2, 3.2]}, {}]:
 		var _a := OldMonsterPause(_action, 4242)
 		var _b := WALK_LOGIC.PauseSeconds(Rng(4242), _action, Vector2(1.2, 3.2), 0.0)
@@ -77,7 +77,7 @@ func NewPick(radius: int, seedValue: int) -> Vector2i:
 	return WALK_LOGIC.PickWanderCell(Rng(seedValue), Vector2i(5, 5), radius, _freeAll)
 
 
-## 旧怪物实现逐字复刻（半径、16 次、跳过零偏移、rng 调用顺序都一致）。
+## 旧怪物实现逐字复刻（半径，16 次，跳过零偏移，rng 调用顺序都一致）。
 func OldMonsterPick(radius: int, seedValue: int) -> Vector2i:
 	var _rng := Rng(seedValue)
 	for _attempt in range(16):

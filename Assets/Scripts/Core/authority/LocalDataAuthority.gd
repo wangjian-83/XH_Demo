@@ -33,6 +33,6 @@ func GrantInstance(data: Variant, instance: Dictionary, targetSlot: int) -> Dict
 	return data.call("ApplyGrantInstance", instance, targetSlot)
 
 
-# 当前权威模式 .
+# 当前是什么模式（本地还是远端）。
 func AuthorityMode() -> String:
 	return PROTOCOL.AUTH_LOCAL

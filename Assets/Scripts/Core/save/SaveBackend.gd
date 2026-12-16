@@ -1,4 +1,4 @@
-# 存档后端插座 , SaveStore 只认这三个方法 .
+# 存档后端接口。SaveStore 只认这三个方法。
 class_name SaveBackend
 extends RefCounted
 

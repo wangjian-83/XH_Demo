@@ -2,9 +2,9 @@ extends Node
 
 ## 钓鱼姿态切换探针：
 ##   A) rig 里能拿到 _fish_pose 图层（双手握竿整身图，默认隐藏）；
-##   B) set_fishing(true, 鱼点)：姿态图显示、upper/双腿隐藏、rig 只画线（draw_rod=false）、
+##   B) set_fishing(true, 鱼点)：姿态图显示，upper/双腿隐藏，rig 只画线（draw_rod=false），
 ##      竿梢锚点 = 姿态图竿梢 UV 换算位置；
-##   C) set_fishing(false)：姿态图收起、upper/双腿恢复、rig 移除；
+##   C) set_fishing(false)：姿态图收起，upper/双腿恢复，rig 移除；
 ##   D) 左右翻面：flip_h 后竿梢锚点横向镜像。
 ## 用法：Godot --headless --path . res://tests/FishPoseProbe.tscn
 

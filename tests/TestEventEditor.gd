@@ -280,7 +280,7 @@ func TestConstraints() -> void:
 	Check(_rootTotal == 1 and _legacyTotal == 1, "旧约束节点不会变成第二个初始节点")
 
 
-## 战斗元数据（统一结局契约）：Require/MaxRounds 存盘回读；非法 Require 归一为空、负数回合归一为 0。
+## 战斗元数据（统一结局契约）：Require/MaxRounds 存盘回读；非法 Require 归一为空，负数回合归一为 0。
 func TestBattleMeta() -> void:
 	var _graph: Dictionary = Fresh()
 	var _trigger: Dictionary = store.NewTrigger("t2", "battle", "必须输", [460, 520])
