@@ -2,14 +2,14 @@ extends Node
 
 ## 雷只认玩家脚下的雨（口径 2026-11-10，撤销 11-03 的"雷跟雨走，不跟玩家走"）：
 ## 1) 直接调灾害件 trigger_disaster_at(&"thunder", 可见陆地格, 2)：
-##    地面烧成焦土（tiles 变 RUIN，type_image/小地图跟着变），落点立绘压暗；
+##    陆地添加焦痕纹理，地形与水域保持原样，落点立绘压暗；
 ##    但 5×5 可走性一格不动——雷击效果要留，雷击区域必须能走（11-10 用户口径）；
 ##    把 token 收回再取回，重进视野也要是暗的。
 ##    另验火山：岩浆格必须全部封路（不在岩浆上的格子保持原样）。
-## 2) 晴天（排班里一片雨都没有，勾全 false）：flash 层 visible=false，area_on=0，
+## 2) 晴天（排班里一片雨都没有，勾全 false）：flash 层 visible=false，areaOn=0，
 ##    _bolt_timer 归零，一次不 emit，地图上不多出一格焦土。
 ## 3) 玩家淋着雨 + 该档勾 lightning / 不勾 thunder：flash 层可见，屏幕照闪，但一次都不劈
-##    （0 焦土），且 bolt_x=-1——闪屏是全屏白闪，天上不出现任何白光（11-02 用户口径）。
+##    （0 焦土），且 boltX=-1——闪屏是全屏白闪，天上不出现任何白光（11-02 用户口径）。
 ##    遮罩钉在玩家正淋着的那片雨上（半径=那片雨，圆心跟着镜头），雨没覆盖的地方不亮。
 ## 4) 玩家淋着雨 + 勾 thunder：闪电事件里按 Editor 的"触发几率"摇一次，摇中就在玩家
 ##    这片雨的圈内落一格，但一次闪电最多产出一个雷击效果。
@@ -17,7 +17,7 @@ extends Node
 ##    · 几率 0.0：连闪几十次一刀不劈，但屏幕仍在闪（闪不依赖雷）；
 ##    · 几率 0.25：多次闪电的命中率落在二项分布的合理带内（不是"必劈"也不是"零劈"）。
 ##    落点只要求在雨圈内 + 在地图内，屏外照劈（11-03 撤掉"必须在屏内"那条）。
-## 5) 雨 + 两个勾选都 false：flash 不可见，area_on=0，计时 0，0 出手，0 焦土。
+## 5) 雨 + 两个勾选都 false：flash 不可见，areaOn=0，计时 0，0 出手，0 焦土。
 ##    只勾 thunder 不勾 lightning 也算 false——没有闪电就没有摇骰时机。
 ## 6) 排班：weather_pool / weather_sets / 随机周期里都不再生成独立 thunder 天气；
 ##    _spawn_weather("thunder") 与 _fire("thunder") 也一次都不落灾，其余灾害照发。
@@ -132,7 +132,7 @@ func Check(ok: bool, label: String, detail: String) -> void:
 func ShaderFloat(layer: ColorRect, param: String) -> float:
 	if layer == null:
 		return INF
-	var _material := layer._material as ShaderMaterial
+	var _material := layer.material as ShaderMaterial
 	if _material == null:
 		return INF
 	var _value: Variant = _material.get_shader_parameter(param)
@@ -179,8 +179,8 @@ func Run() -> void:
 	var _w: int = int(_sim.get("MapW"))
 	var _h: int = int(_sim.get("MapH"))
 	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
-	var _disaster: Node = view.get("loader").get("DISASTER_LAYER")
-	var _weather: Node = view.get("WEATHER_LAYER")
+	var _disaster: Node = view.get("env").get("DisasterLayer")
+	var _weather: Node = view.get("env").get("WeatherLayer")
 	var _stream: Node = view.get("loader").get("ObjectStream")
 	var _root: Node2D = view.get("MapRoot")
 	var _clip: Control = view.get("MapClip")
@@ -229,7 +229,6 @@ func Run() -> void:
 
 	var _image: Image = _disaster.get("typeImage")
 	var _typeTexture: ImageTexture = _disaster.get("typeTexture")
-	var _miniTexture: TextureRect = view.get("HudView").get("MiniTexture")
 	var _ground: ColorRect = view.get("ground")
 	if _image == null:
 		print("FAIL type_image_null")
@@ -265,14 +264,13 @@ func Run() -> void:
 			_newlySolid += 1
 	print("PROBE after terrain=%d pixel=%s scorched_cells=%d has_target=%s newly_solid=%d" % [
 		_terrainAfter, str(_pixelAfter), _scorched.size(), str(_scorched.has(_target)), _newlySolid])
-	# 雷击效果要留：地面换成焦土（废墟）；但可走性一格不动（11-10 用户口径）。
-	Check(_terrainAfter == ADVENTURE_MODEL_DEFINE.RUIN, "tilesRuin",
-		"terrain=%d expected=%d（雷击地面要变焦土）" % [
-			_terrainAfter, ADVENTURE_MODEL_DEFINE.RUIN])
+	# 地形和可走性保持原样，焦痕单独写入贴图。
+	Check(_terrainAfter == _terrainBefore, "terrainUnchanged",
+		"terrain=%d before=%d" % [_terrainAfter, _terrainBefore])
 	Check(_scorched.has(_target), "scorchedRecord", "scorched_cells=%d" % _scorched.size())
-	Check(absf(_pixelAfter.r - 10.0 / 255.0) < 0.002 and _pixelAfter.g < 0.01
-		and _pixelAfter.b < 0.01, "typeImagePixel",
-		"after=%s expected_r=%.4f" % [str(_pixelAfter), 10.0 / 255.0])
+	Check(absf(_pixelAfter.r - _pixelBefore.r) < 0.002 and _pixelAfter.g > 0.99
+		and _pixelAfter.b < 0.01, "scorchPixel",
+		"before=%s after=%s" % [str(_pixelBefore), str(_pixelAfter)])
 	Check(_pixelAfter != _pixelBefore, "typeImageChanged",
 		"before=%s after=%s" % [str(_pixelBefore), str(_pixelAfter)])
 	Check(_newlySolid == 0, "thunderKeepsWalkable",
@@ -288,44 +286,19 @@ func Run() -> void:
 	else:
 		Check(false, "typeTexturePixel", "type_texture is null")
 
-	# 小地图色表：10 号 = 废墟（fog_minimap_layer.SetupMinimap 的 colors 第 11 项）。
-	var _fogText := FileAccess.get_file_as_string(
-		"res://Assets/Scripts/Adventure/FogMinimapLayer.gd")
-	Check(_fogText.contains("Color(\"787068\")"), "minimapColorTable",
-		"Color(\"787068\") missing for terrain 10")
-	var _miniMaterial: ShaderMaterial = null
-	if _miniTexture != null:
-		_miniMaterial = _miniTexture.material as ShaderMaterial
-	var _miniBase: Texture2D = null
-	if _miniMaterial != null:
-		_miniBase = _miniMaterial.get_shader_parameter("base_map") as Texture2D
-	if _miniBase != null:
-		var _miniImage := _miniBase.get_image()
-		if _miniImage != null and _miniImage.get_width() > 0:
-			# 雷击地面变焦土：小地图底图（shader 的 base_map）这一格要同步成废墟色。
-			var _miniPx := _miniImage.get_pixel(_target.x, _target.y)
-			var _ruinPx := Color("787068")
-			Check(absf(_miniPx.r - _ruinPx.r) < 0.01 and absf(_miniPx.g - _ruinPx.g) < 0.01
-					and absf(_miniPx.b - _ruinPx.b) < 0.01, "minimapRuinColor",
-				"minimap_pixel=%s expected=%s" % [str(_miniPx), str(_ruinPx)])
-		else:
-			print("SKIP minimap_ruin_color: 贴图回读为空（headless）")
-	else:
-		Check(false, "minimapColor", "mini_texture.material/base_map is null")
-
 	# 地面 shader 的废墟贴图必须真的挂上（雷击/地震换地表时用）。
 	var _groundMaterial: ShaderMaterial = null
 	if _ground != null:
 		_groundMaterial = _ground.material as ShaderMaterial
 	var _ruinTex: Variant = null
 	if _groundMaterial != null:
-		_ruinTex = _groundMaterial.get_shader_parameter("tex_ruin")
-	Check(_ruinTex is Texture2D, "groundTexRuin", "tex_ruin=%s" % str(_ruinTex))
+		_ruinTex = _groundMaterial.get_shader_parameter("texRuin")
+	Check(_ruinTex is Texture2D, "groundTexRuin", "texRuin=%s" % str(_ruinTex))
 	# 地形号 10 必须真的走到废墟分支，别落到 else 的泥土兜底。
 	var _shaderText := FileAccess.get_file_as_string(
 		"res://Assets/Resources/Shaders/IsoGround.gdshader")
-	Check(_shaderText.contains("t == 10") and _shaderText.contains("tex_ruin"),
-		"shaderRuinBranch", "t==10/tex_ruin missing")
+	Check(_shaderText.contains("t == 10") and _shaderText.contains("texRuin"),
+		"shaderRuinBranch", "t==10/texRuin missing")
 
 	# —— 火山：岩浆格必须封路（11-10 用户口径）；不在岩浆上的格子保持原样 ——
 	var _lavaCenter := Vector2i(-1, -1)
@@ -439,7 +412,7 @@ func Run() -> void:
 	Prime(_weather, _stub, [], _hero)
 	_weather.set("boltTimer", 0.0)
 	var _clearVisible: bool = _flash != null and _flash.visible
-	var _clearArea := ShaderFloat(_flash, "area_on")
+	var _clearArea := ShaderFloat(_flash, "areaOn")
 	var _clearKind := str(_weather.get("rainKind"))
 	for _i in IDLE_TICKS:
 		_weather.call("UpdateWeatherFrame", TICK_SECONDS)
@@ -452,7 +425,7 @@ func Run() -> void:
 	Check(not _clearVisible, "clearFlashHidden",
 		"flash.visible=%s expected=false" % str(_clearVisible))
 	Check(_clearArea <= 0.001, "clearFlashAreaOff",
-		"area_on=%.3f expected 0" % _clearArea)
+		"areaOn=%.3f expected 0" % _clearArea)
 	Check(_clearTimer == 0.0, "clearNoTimer",
 		"bolt_timer=%.2f expected=0" % _clearTimer)
 	Check(strikeHits == 0, "clearNoStrike", "strikes=%d expected=0" % strikeHits)
@@ -480,7 +453,7 @@ func Run() -> void:
 	_weather.call("StartLightningEvent")
 	_weather.call("PushFlashEvent")
 	var _wetVisible: bool = _flash != null and _flash.visible
-	var _wetArea := ShaderFloat(_flash, "area_on")
+	var _wetArea := ShaderFloat(_flash, "areaOn")
 	var _flashOnlyCell: Vector2i = _weather.get("boltCell")
 	var _flashOnlyBolt := ShaderFloat(_flash, "boltX")
 	var _flashOnlyStrikeTime := ShaderFloat(_flash, "strikeTime")
@@ -493,25 +466,25 @@ func Run() -> void:
 		_weather.call("UpdateWeatherFrame", TICK_SECONDS)
 	var _flashOnlyStrikes := strikeHits - _wetStrikesBefore
 	var _scorchedFlashOnly := (_disaster.get("scorched") as Dictionary).size()
-	print("PROBE flash_only visible=%s area=%.3f kind=%s strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s scorched=%d->%d" % [
+	print("PROBE flash_only visible=%s area=%.3f kind=%s strikes=%d strikeTime=%.3f boltX=%.3f cell=%s scorched=%d->%d" % [
 		str(_wetVisible), _wetArea, _wetRainKind, _flashOnlyStrikes,
 		_flashOnlyStrikeTime, _flashOnlyBolt, str(_flashOnlyCell),
 		_scorchedWet, _scorchedFlashOnly])
 	Check(_wetRainKind == _wetKind, "rainKindRecorded",
 		"rain_kind=%s expected=%s" % [_wetRainKind, _wetKind])
 	Check(_wetVisible, "rainFlashVisible", "flash.visible=false with rain+lightning")
-	Check(_wetArea > 0.5, "rainFlashAreaOn", "area_on=%.3f expected 1" % _wetArea)
+	Check(_wetArea > 0.5, "rainFlashAreaOn", "areaOn=%.3f expected 1" % _wetArea)
 	# 闪层钉在这次闪电的宿主雨片上：遮罩半径 = 那片雨的半径（换算到屏幕像素），
 	# 雨没覆盖的屏幕区域不许亮（11-03 口径）。
 	var _wantRadius := 60.0 * WEATHER_LAYER.CELL_DIAGONAL * _zoom
 	var _wantCenter := (_root.position
 		+ WORLD_LOGIC.CellCenter(_hero, _h, _tile) * _zoom)
-	var _flashCenter: Variant = (_flash.material as ShaderMaterial).get_shader_parameter("area_center")
+	var _flashCenter: Variant = (_flash.material as ShaderMaterial).get_shader_parameter("areaCenter")
 	var _centerOk := _flashCenter is Vector2 and (_flashCenter as Vector2).distance_to(_wantCenter) < 0.5
-	Check(absf(ShaderFloat(_flash, "area_radius") - _wantRadius) < 0.5 and _centerOk,
+	Check(absf(ShaderFloat(_flash, "areaRadius") - _wantRadius) < 0.5 and _centerOk,
 		"rainFlashMaskInRainCircle",
 		"radius=%.1f expected %.1f center=%s expected %s（闪只能亮在雨圈里）" % [
-			ShaderFloat(_flash, "area_radius"), _wantRadius, str(_flashCenter), str(_wantCenter)])
+			ShaderFloat(_flash, "areaRadius"), _wantRadius, str(_flashCenter), str(_wantCenter)])
 	# 雨门只管闪层：雨本身的显示不许被这一门连带关掉。
 	Check(_rainRect != null and _rainRect.visible, "rainLayerVisible",
 		"rain.visible=false with rain effect")
@@ -521,15 +494,15 @@ func Run() -> void:
 		"scorched %d->%d" % [_scorchedWet, _scorchedFlashOnly])
 	Check(_stub.reported.is_empty(), "flashOnlyNoWorldEvent",
 		"world_event=%s expected empty" % str(_stub.reported))
-	# 闪电-only：屏幕在闪（strike_time 有效），但白光必须关掉（bolt_x=-1）。
+	# 闪电-only：屏幕在闪（strikeTime 有效），但白光必须关掉（boltX=-1）。
 	Check(_flashOnlyStrikeTime >= 0.0, "flashOnlyStillFlashes",
-		"strike_time=%.3f expected >=0（闪电是屏幕闪烁，不依赖雷）" % _flashOnlyStrikeTime)
+		"strikeTime=%.3f expected >=0（闪电是屏幕闪烁，不依赖雷）" % _flashOnlyStrikeTime)
 	Check(_flashOnlyCell.x < 0, "flashOnlyNoCell",
 		"bolt_cell=%s 应为空（只闪不劈不选落点）" % str(_flashOnlyCell))
 	Check(_flashOnlyBolt < 0.0, "flashOnlyNoBolt",
-		"bolt_x=%.3f 应为 -1（闪电不许画白光，白光是落雷）" % _flashOnlyBolt)
+		"boltX=%.3f 应为 -1（闪电不许画白光，白光是落雷）" % _flashOnlyBolt)
 	Check(_movedBolt < 0.0, "flashOnlyBoltStaysOff",
-		"镜头移动后 bolt_x=%.3f 仍应为 -1" % _movedBolt)
+		"镜头移动后 boltX=%.3f 仍应为 -1" % _movedBolt)
 
 	# —— 4) 雨 + thunder=true：闪电事件里逐片摇几率，摇中的那片在自己圈内落一格 ——
 	var _bothOn: Dictionary = _allOff.duplicate(true)
@@ -543,6 +516,7 @@ func Run() -> void:
 	_weather.set("boltTimer", 0.0)
 	strikeHits = 0
 	strikeCells.clear()
+	var _beforeStrikeTiles: Array = (_map.get("tiles", []) as Array).duplicate(true)
 	var _attempts := 0
 	while strikeHits == 0 and _attempts < STRIKE_ATTEMPTS:
 		_attempts += 1
@@ -551,14 +525,14 @@ func Run() -> void:
 	var _strikeTime := ShaderFloat(_flash, "strikeTime")
 	var _boltX := ShaderFloat(_flash, "boltX")
 	var _boltCell: Vector2i = _weather.get("boltCell")
-	print("PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strike_time=%.3f bolt_x=%.4f" % [
+	print("PROBE rain_strike chance=1.0 attempts=%d strikes=%d cells=%s bolt_cell=%s strikeTime=%.3f boltX=%.4f" % [
 		_attempts, strikeHits, str(strikeCells), str(_boltCell), _strikeTime, _boltX])
 	Check(strikeHits > 0, "rainStrikeEmits", "attempts=%d strikes=0" % _attempts)
 	Check(_attempts == 1, "rainStrikeFirstBolt",
 		"attempts=%d expected 1 (几率 1.0 时第一道闪电就该劈)" % _attempts)
 	Check(_strikeVisible, "rainStrikeFlashVisible", "flash.visible=false with rain+thunder")
 	Check(_strikeTime >= 0.0, "rainStrikeSameEvent",
-		"strike_time=%.3f expected>=0 (闪与劈必须同一次事件)" % _strikeTime)
+		"strikeTime=%.3f expected>=0 (闪与劈必须同一次事件)" % _strikeTime)
 	Check(strikeHits > 0 and strikeCells[0] == _boltCell, "strikeCellMatchesBolt",
 		"strike=%s bolt_cell=%s (白光必须画在落灾那一格)" % [
 			str(strikeCells[0]) if strikeHits > 0 else "none", str(_boltCell)])
@@ -590,11 +564,12 @@ func Run() -> void:
 		Check(_poolPatches.size() == 1 and _offView > 0, "strikePoolNotViewBound",
 			"patches=%d off_view=%d（名单应只有一片，且连抽要出屏外的格）" % [
 				_poolPatches.size(), _offView])
-		# 雷击落地：地面变焦土，记压暗；可走性不动。
-		Check(_hitTerrain == ADVENTURE_MODEL_DEFINE.RUIN and _hitScorched.has(_hit),
-			"strikeLandsDisaster", "terrain=%d scorched=%s" % [
-				_hitTerrain, str(_hitScorched.has(_hit))])
-		# bolt_x 是 UV：落点格屏幕 x ÷ 天气层的 rect_px（与 shader 取同一个分母）。
+		# 雷击只给陆地加焦痕，地形编号保持原样。
+		var _original: int = int((_beforeStrikeTiles[_hit.y] as Array)[_hit.x])
+		Check(_hitTerrain == _original and (_hitScorched.has(_hit) == (_original != ADVENTURE_MODEL_DEFINE.WATER)),
+			"strikeLandsEffect", "terrain=%d before=%d scorched=%s" % [
+				_hitTerrain, _original, str(_hitScorched.has(_hit))])
+		# boltX 是 UV：落点格屏幕 x ÷ 天气层的 rectPx（与 shader 取同一个分母）。
 		var _rectW := 0.0
 		if _rainRect != null:
 			_rectW = _rainRect.size.x
@@ -604,7 +579,7 @@ func Run() -> void:
 			var _screenX := (_root.position + _hitCenter * _zoom).x
 			var _expectedUv := _screenX / _rectW
 			Check(absf(_boltX - _expectedUv) < 0.001, "strikeBoltX",
-				"bolt_x=%.5f expected=%.5f" % [_boltX, _expectedUv])
+				"boltX=%.5f expected=%.5f" % [_boltX, _expectedUv])
 			# 白光钉在世界格上：镜头平移 64，UV 必须跟着平移。
 			_root.position.x += 64.0
 			_weather.call("PushFlashEvent")
@@ -613,11 +588,11 @@ func Run() -> void:
 			_weather.call("PushFlashEvent")
 			Check(absf(_strikeMovedBolt - _expectedUv - 64.0 / _rectW) < 0.001,
 				"strikeBoltWorldAnchored",
-				"镜头平移后 bolt_x=%.5f，应随落点平移 %.5f" % [_strikeMovedBolt, 64.0 / _rectW])
+				"镜头平移后 boltX=%.5f，应随落点平移 %.5f" % [_strikeMovedBolt, 64.0 / _rectW])
 		else:
-			print("SKIP strike_bolt_x: rect width=0")
+			print("SKIP strike_boltX: rect width=0")
 	else:
-		print("SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_bolt_x: 没等到落雷")
+		print("SKIP strike_in_circle/strike_pool_not_view_bound/strike_lands_disaster/strike_boltX: 没等到落雷")
 
 	# 几率 0.0：连闪几十次一刀不劈；屏幕照闪（闪不依赖雷），但不画白光。
 	_stub.chance = 0.0
@@ -632,14 +607,14 @@ func Run() -> void:
 	var _zeroStrikeTime := ShaderFloat(_flash, "strikeTime")
 	var _zeroBolt := ShaderFloat(_flash, "boltX")
 	var _zeroBoltCell: Vector2i = _weather.get("boltCell")
-	print("PROBE chance_zero strikes=%d strike_time=%.3f bolt_x=%.3f cell=%s reported=%s" % [
+	print("PROBE chance_zero strikes=%d strikeTime=%.3f boltX=%.3f cell=%s reported=%s" % [
 		strikeHits, _zeroStrikeTime, _zeroBolt, str(_zeroBoltCell), str(_stub.reported)])
 	Check(strikeHits == 0, "chanceZeroNoStrike",
 		"strikes=%d expected 0 with chance 0" % strikeHits)
 	Check(_zeroStrikeTime >= 0.0, "chanceZeroStillFlashes",
-		"strike_time=%.3f expected>=0 (闪不依赖雷)" % _zeroStrikeTime)
+		"strikeTime=%.3f expected>=0 (闪不依赖雷)" % _zeroStrikeTime)
 	Check(_zeroBolt < 0.0 and _zeroBoltCell.x < 0, "chanceZeroNoBolt",
-		"bolt_x=%.3f cell=%s 应为空（没摇中就不许画白光）" % [_zeroBolt, str(_zeroBoltCell)])
+		"boltX=%.3f cell=%s 应为空（没摇中就不许画白光）" % [_zeroBolt, str(_zeroBoltCell)])
 	Check(_stub.reported.is_empty(), "chanceZeroNoWorldEvent",
 		"world_event=%s expected empty" % str(_stub.reported))
 
@@ -676,7 +651,7 @@ func Run() -> void:
 	Check(absf(float(_rtChance.call("ThunderChance")) - 0.08) < 0.0001,
 		"THUNDERCHANCEFALLBACK",
 		"chance=%.4f expected 0.08" % float(_rtChance.call("ThunderChance")))
-	_rtChance.free()
+	# _rtChance 是 RefCounted, 离开作用域自动释放, 不能手动 free.
 
 	# —— 5) 雨在下 + 两个勾选都 false：全零（名单有片，但门是勾选） ——
 	_stub.rain = _allOff
@@ -685,7 +660,7 @@ func Run() -> void:
 	Prime(_weather, _stub, [Patch(_wetKind, _hero, 60)], _hero)
 	_weather.set("boltTimer", 0.0)
 	var _offVisible: bool = _flash != null and _flash.visible
-	var _offArea := ShaderFloat(_flash, "area_on")
+	var _offArea := ShaderFloat(_flash, "areaOn")
 	var _offStrikesBefore := strikeHits
 	var _scorchedOff := (_disaster.get("scorched") as Dictionary).size()
 	for _i in IDLE_TICKS:
@@ -698,7 +673,7 @@ func Run() -> void:
 	Check(not _offVisible, "rainOffFlashHidden",
 		"flash.visible=%s expected=false" % str(_offVisible))
 	Check(_offArea <= 0.001, "rainOffFlashAreaOff",
-		"area_on=%.3f expected 0" % _offArea)
+		"areaOn=%.3f expected 0" % _offArea)
 	Check(_offTimer == 0.0, "rainOffNoTimer", "bolt_timer=%.2f expected=0" % _offTimer)
 	Check(strikeHits == _offStrikesBefore, "rainOffNoStrike",
 		"strikes=%d expected 0" % (strikeHits - _offStrikesBefore))
@@ -723,7 +698,7 @@ func Run() -> void:
 	for _i in IDLE_TICKS:
 		_weather.call("UpdateWeatherFrame", TICK_SECONDS)
 	var _dryFlashVisible: bool = _flash != null and _flash.visible
-	var _dryArea := ShaderFloat(_flash, "area_on")
+	var _dryArea := ShaderFloat(_flash, "areaOn")
 	var _dryTimer := float(_weather.get("boltTimer"))
 	print("PROBE dry hero=%s rain=%s strikes=%d cells=%s flash=%s area=%.3f timer=%.2f reported=%d" % [
 		str(_hero), str(_dryCell), strikeHits, str(strikeCells),
@@ -750,7 +725,7 @@ func Run() -> void:
 				> 60.0 * WEATHER_LAYER.CELL_DIAGONAL + 0.001:
 			_wetInCircle = false
 	var _wetFlashVisible: bool = _flash != null and _flash.visible
-	var _wetRainArea := ShaderFloat(_flash, "area_on")
+	var _wetRainArea := ShaderFloat(_flash, "areaOn")
 	print("PROBE wet hero=%s strikes=%d cells=%s flash=%s area=%.3f reported=%d" % [
 		str(_hero), strikeHits, str(strikeCells),
 		str(_wetFlashVisible), _wetRainArea, _stub.reported.size()])
@@ -804,16 +779,16 @@ func Run() -> void:
 	Check(_stub.reported.size() == _twoEvents, "oneReportPerFlash",
 		"world_event=%d expected %d（一次闪电只报一条）" % [_stub.reported.size(), _twoEvents])
 	# 闪层遮罩也只能钉在玩家这片雨上，不许用远处那片的圈。
-	var _maskCenter: Variant = (_flash.material as ShaderMaterial).get_shader_parameter("area_center")
+	var _maskCenter: Variant = (_flash.material as ShaderMaterial).get_shader_parameter("areaCenter")
 	var _wantMaskCenter := _root.position + _nearCenter * _zoom
 	var _wantMaskRadius := 40.0 * WEATHER_LAYER.CELL_DIAGONAL * _zoom
 	Check(_maskCenter is Vector2
 			and (_maskCenter as Vector2).distance_to(_wantMaskCenter) < 0.5
-			and absf(ShaderFloat(_flash, "area_radius") - _wantMaskRadius) < 0.5,
+			and absf(ShaderFloat(_flash, "areaRadius") - _wantMaskRadius) < 0.5,
 		"flashMasksPlayerRain",
 		"center=%s expected %s radius=%.1f expected %.1f" % [
 			str(_maskCenter), str(_wantMaskCenter),
-			ShaderFloat(_flash, "area_radius"), _wantMaskRadius])
+			ShaderFloat(_flash, "areaRadius"), _wantMaskRadius])
 
 	_stub.rain = {"moderateRain": {"lightning": false, "thunder": true}}
 	Prime(_weather, _stub, [Patch("moderateRain", _hero, 40)], _hero)
@@ -822,7 +797,7 @@ func Run() -> void:
 	_stub.reported.clear()
 	for _i in IDLE_TICKS:
 		_weather.call("UpdateWeatherFrame", TICK_SECONDS)
-	var _noLightArea := ShaderFloat(_flash, "area_on")
+	var _noLightArea := ShaderFloat(_flash, "areaOn")
 	var _noLightTimer := float(_weather.get("boltTimer"))
 	print("PROBE thunder_without_lightning strikes=%d area=%.3f timer=%.2f" % [
 		strikeHits, _noLightArea, _noLightTimer])
@@ -859,7 +834,7 @@ func Run() -> void:
 		"weatherSets": [],
 	}
 	var _rt := EVENT_RUNTIME.new()
-	_rt.call("Setup", _config, _rec.pickWeather, _rec.pickDisaster, _rec.Trigger)
+	_rt.call("Setup", _config, _rec.PickWeather, _rec.PickDisaster, _rec.Trigger)
 	var _periods: Array = _rt.get("weatherPeriods")
 	var _periodThunder := CountKind(_periods, "thunder")
 	var _periodRain := CountKind(_periods, "lightRain")
@@ -892,16 +867,16 @@ func Run() -> void:
 	Check(CountKind(_afterSpawn, "thunder") == 0, "spawnNoThunder",
 		"thunder still in active_weather")
 	# 排班推进期间天灾（quake）也会照常触发，这里只验雷击的直发门：先清掉记录。
-	_rec._fired.clear()
+	_rec.fired.clear()
 	_rt.call("Fire", "thunder", 2)
 	_rt.call("FireEntry", {"day": 1, "kinds": ["thunder"]})
 	_rt.call("FireEntry", {"day": 1, "kinds": []})
 	_rt.call("Fire", "quake", 3)
-	var _fired: Array = _rec._fired
+	var _fired: Array = _rec.fired
 	print("PROBE fire fired=%s" % str(_fired))
 	Check(_fired.size() == 1 and str(_fired[0]) == "quake", "fireThunderBlocked",
 		"fired=%s expected=[quake]" % str(_fired))
-	_rt.free()
+	# _rt 是 RefCounted, 离开作用域自动释放, 不能手动 free.
 
 	# 固定模式：members 里的 thunder 也要被剔掉，雨照常生成。
 	var _rec2 := Recorder.new()
@@ -920,7 +895,7 @@ func Run() -> void:
 		}],
 	}
 	var _rt2 := EVENT_RUNTIME.new()
-	_rt2.call("Setup", _config2, _rec2.pickWeather, _rec2.pickDisaster, _rec2.Trigger)
+	_rt2.call("Setup", _config2, _rec2.PickWeather, _rec2.PickDisaster, _rec2.Trigger)
 	var _sets: Array = _rt2.get("weatherSets")
 	var _setMembers: Array = []
 	if not _sets.is_empty():
@@ -939,7 +914,7 @@ func Run() -> void:
 		"active=%s" % str(_setActive))
 	Check(CountKind(_setActive, "lightRain") > 0, "setsActiveHasRain",
 		"active=%s" % str(_setActive))
-	_rt2.free()
+	# _rt2 是 RefCounted, 离开作用域自动释放, 不能手动 free.
 
 	if _weather.is_connected("LightningStrikeRequested", Callable(self, "OnStrike")):
 		_weather.disconnect("LightningStrikeRequested", Callable(self, "OnStrike"))

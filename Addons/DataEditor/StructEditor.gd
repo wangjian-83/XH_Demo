@@ -329,21 +329,116 @@ func BuildControl(spec: Dictionary, dict: Dictionary, attach: Callable) -> Contr
 				NotifyAfterChange(_key, attach))
 			return _pick
 		"stringList":
-			# 字符串列表的文本输入框
-			var _edit := LineEdit.new()
-			_edit.text = JoinList(dict.get(_key, spec.get("default", [])))
-			_edit.placeholder_text = "逗号分隔"
-			# 文本变化时拆分成字符串列表写回
-			_edit.text_changed.connect(func(text: String) -> void:
-				dict[_key] = SplitList(text)
-				NotifyAfterChange(_key, attach))
-			return _edit
+			# 字符串列表 -- 一行一条, 可下拉/引用/文本, 底部加一条
+			return BuildStringList(spec, dict, attach)
 		# 复杂类型转交专用构建函数, 未知类型返回空
 		"floatMap":
 			return BuildFloatMap(spec, dict, attach)
 		"tiers":
 			return BuildTiers(spec, dict, attach)
 	return null
+
+
+## 字符串列表. 一行一条, 可下拉/引用/文本, 底部加一条.
+func BuildStringList(spec: Dictionary, dict: Dictionary, attach: Callable) -> Control:
+	# 字段键名
+	var _key := str(spec.get("key", ""))
+	# 当前列表值
+	var _list: Array = dict.get(_key, spec.get("default", [])) if dict.get(_key, spec.get("default", [])) is Array else []
+	# 列表整体容器
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 2)
+	# 行容器
+	var _rowsBox := VBoxContainer.new()
+	_box.add_child(_rowsBox)
+	# 逐条生成列表行
+	for _item in _list:
+		StringListRow(_rowsBox, _list, _key, str(_item), spec, attach)
+	# 添加一条按钮
+	var _add := Button.new()
+	_add.text = "添加一条"
+	_add.pressed.connect(func() -> void:
+		# 下拉型取第一个候选, 其余留空
+		var _seed := ""
+		var _options: Array = spec.get("options", []) if spec.get("options") is Array else []
+		if not _options.is_empty():
+			_seed = SCHEMA.OptionValue(_options[0])
+		_list.append(_seed)
+		NotifyAfterChange(_key, attach)
+		Rebuild()
+	)
+	_box.add_child(_add)
+	return _box
+
+
+# 字符串列表的一条: 下拉/引用/文本 + 删除
+func StringListRow(rowsBox: Control, list: Array, key: String, value: String,
+		spec: Dictionary, attach: Callable) -> void:
+	# 单行容器
+	var _line := HBoxContainer.new()
+	_line.add_theme_constant_override("separation", 4)
+	rowsBox.add_child(_line)
+	# 当前值在列表里的下标
+	var _index := list.find(value)
+	var _options: Array = spec.get("options", []) if spec.get("options") is Array else []
+	if not _options.is_empty():
+		# 枚举型下拉
+		var _picker := OptionButton.new()
+		_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for _option in _options:
+			_picker.add_item(SCHEMA.OptionLabel(_option))
+			_picker.set_item_metadata(_picker.item_count - 1, SCHEMA.OptionRawValue(_option))
+		# 定位当前值, 表外旧值保留
+		var _selected := -1
+		for _i in range(_picker.item_count):
+			if str(_picker.get_item_metadata(_i)) == value:
+				_selected = _i
+				break
+		if _selected < 0 and not value.is_empty():
+			_picker.add_item(value + "（不在选项里）")
+			_picker.set_item_metadata(_picker.item_count - 1, value)
+			_selected = _picker.item_count - 1
+		if _picker.item_count > 0:
+			_picker.select(maxi(_selected, 0))
+		_picker.item_selected.connect(func(_i: int) -> void:
+			if _index >= 0 and _index < list.size():
+				list[_index] = str(_picker.get_item_metadata(_i))
+				NotifyAfterChange(key, attach)
+		)
+		_line.add_child(_picker)
+	elif not str(spec.get("ref", "")).is_empty():
+		# 引用型下拉
+		var _picker := QUESTTARGETPICKER.new()
+		var _candidates: Array = self.candidates.get(str(spec.get("ref", "")), []) if self.candidates.get(str(spec.get("ref", "")), []) is Array else []
+		_picker.Setup(_candidates, value)
+		_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_picker.Picked.connect(func(pickedKey: String) -> void:
+			if _index >= 0 and _index < list.size():
+				list[_index] = pickedKey
+				NotifyAfterChange(key, attach)
+		)
+		_line.add_child(_picker)
+	else:
+		# 纯文本输入框
+		var _edit := LineEdit.new()
+		_edit.text = value
+		_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_edit.text_changed.connect(func(text: String) -> void:
+			if _index >= 0 and _index < list.size():
+				list[_index] = text.strip_edges()
+				NotifyAfterChange(key, attach)
+		)
+		_line.add_child(_edit)
+	# 删除该条
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if _index >= 0 and _index < list.size():
+			list.remove_at(_index)
+			NotifyAfterChange(key, attach)
+			Rebuild()
+	)
+	_line.add_child(_remove)
 
 
 ## 单键浮点表. 每行一个键名加数值, 用于 buff 属性加成 mods.
@@ -362,14 +457,15 @@ func BuildFloatMap(spec: Dictionary, dict: Dictionary, attach: Callable) -> Cont
 	# 添加属性按钮
 	var _add := Button.new()
 	_add.text = "添加属性"
-	_add.pressed.connect(FloatMapAdd.bind(_rowsBox, _map, _key, attach))
+	_add.pressed.connect(FloatMapAdd.bind(_rowsBox, _map, _key, attach, spec))
 	_box.add_child(_add)
-	RefreshFloatRows(_rowsBox, _map, _key, attach)
+	RefreshFloatRows(_rowsBox, _map, _key, attach, spec)
 	return _box
 
 
 # 重建浮点表的键值行列表
-func RefreshFloatRows(rowsBox: Control, map: Dictionary, key: String, attach: Callable) -> void:
+func RefreshFloatRows(rowsBox: Control, map: Dictionary, key: String, attach: Callable,
+		spec: Dictionary = {}) -> void:
 	# 清空旧键值行
 	for _child in rowsBox.get_children():
 		rowsBox.remove_child(_child)
@@ -381,14 +477,52 @@ func RefreshFloatRows(rowsBox: Control, map: Dictionary, key: String, attach: Ca
 		# 单行键值容器
 		var _line := HBoxContainer.new()
 		_line.add_theme_constant_override("separation", 4)
-		# 键名输入框
-		var _nameEdit := LineEdit.new()
-		_nameEdit.text = _entryKey
-		_nameEdit.custom_minimum_size = Vector2(120, 0)
-		_nameEdit.text_submitted.connect(func(text: String) -> void:
-			RenameFloatKey(_nameEdit, map, _entryKey, rowsBox, key, attach))
-		_nameEdit.focus_exited.connect(RenameFloatKey.bind(_nameEdit, map, _entryKey, rowsBox, key, attach))
-		_line.add_child(_nameEdit)
+		# 键名 -- 配了 keys 用下拉, 否则退回可改名输入框
+		var _keyOptions: Array = spec.get("keys", []) if spec.get("keys") is Array else []
+		if not _keyOptions.is_empty():
+			var _keyPicker := OptionButton.new()
+			_keyPicker.custom_minimum_size = Vector2(140, 0)
+			# 填入允许的键
+			for _optKey in _keyOptions:
+				_keyPicker.add_item(str(_optKey))
+				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, str(_optKey))
+			# 定位当前键, 表外旧键追加保留
+			var _foundIdx := -1
+			for _i in range(_keyPicker.item_count):
+				if str(_keyPicker.get_item_metadata(_i)) == _entryKey:
+					_foundIdx = _i
+					break
+			if _foundIdx < 0:
+				_keyPicker.add_item(_entryKey + "（不在列表）")
+				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, _entryKey)
+				_foundIdx = _keyPicker.item_count - 1
+			_keyPicker.select(_foundIdx)
+			_keyPicker.item_selected.connect(func(index: int) -> void:
+				# 选中的新键名
+				var _newKey := str(_keyPicker.get_item_metadata(index))
+				if _newKey == _entryKey:
+					return
+				if map.has(_newKey):
+					# 键已存在, 回退到旧键
+					for _j in range(_keyPicker.item_count):
+						if str(_keyPicker.get_item_metadata(_j)) == _entryKey:
+							_keyPicker.select(_j)
+							break
+					return
+				map[_newKey] = map.get(_entryKey, 0.0)
+				map.erase(_entryKey)
+				NotifyAfterChange(key, attach)
+				RefreshFloatRows(rowsBox, map, key, attach, spec)
+			)
+			_line.add_child(_keyPicker)
+		else:
+			var _nameEdit := LineEdit.new()
+			_nameEdit.text = _entryKey
+			_nameEdit.custom_minimum_size = Vector2(120, 0)
+			_nameEdit.text_submitted.connect(func(text: String) -> void:
+				RenameFloatKey(_nameEdit, map, _entryKey, rowsBox, key, attach))
+			_nameEdit.focus_exited.connect(RenameFloatKey.bind(_nameEdit, map, _entryKey, rowsBox, key, attach))
+			_line.add_child(_nameEdit)
 		# 数值调节框
 		var _valueSpin := SpinBox.new()
 		_valueSpin.step = 0.01
@@ -400,7 +534,7 @@ func RefreshFloatRows(rowsBox: Control, map: Dictionary, key: String, attach: Ca
 		# 删除该键的按钮
 		var _remove := Button.new()
 		_remove.text = "×"
-		_remove.pressed.connect(FloatMapRemove.bind(rowsBox, map, _entryKey, key, attach))
+		_remove.pressed.connect(FloatMapRemove.bind(rowsBox, map, _entryKey, key, attach, spec))
 		_line.add_child(_remove)
 		rowsBox.add_child(_line)
 
@@ -425,24 +559,33 @@ func FloatMapSet(value: float, map: Dictionary, entryKey: String, key: String, a
 
 
 # 删除浮点表中的某个键并刷新
-func FloatMapRemove(rowsBox: Control, map: Dictionary, entryKey: String, key: String, attach: Callable) -> void:
+func FloatMapRemove(rowsBox: Control, map: Dictionary, entryKey: String, key: String, attach: Callable,
+		spec: Dictionary = {}) -> void:
 	map.erase(entryKey)
 	NotifyAfterChange(key, attach)
-	RefreshFloatRows(rowsBox, map, key, attach)
+	RefreshFloatRows(rowsBox, map, key, attach, spec)
 
 
 # 新增一个不重复的默认键并刷新
-func FloatMapAdd(rowsBox: Control, map: Dictionary, key: String, attach: Callable) -> void:
-	# 新键名的序号
-	var _index := 1
-	# 候选键名
-	var _candidate := "mod"
-	while map.has(_candidate):
-		_index += 1
-		_candidate = "mod_%d" % _index
+func FloatMapAdd(rowsBox: Control, map: Dictionary, key: String, attach: Callable,
+		spec: Dictionary = {}) -> void:
+	# 配了 keys 时优先用第一个未占用的键
+	var _keyOptions: Array = spec.get("keys", []) if spec.get("keys") is Array else []
+	var _candidate := ""
+	for _optKey in _keyOptions:
+		if not map.has(str(_optKey)):
+			_candidate = str(_optKey)
+			break
+	# 没有可用候选时退回自动序号
+	if _candidate.is_empty():
+		var _index := 1
+		_candidate = "mod"
+		while map.has(_candidate):
+			_index += 1
+			_candidate = "mod_%d" % _index
 	map[_candidate] = 0.0
 	NotifyAfterChange(key, attach)
-	RefreshFloatRows(rowsBox, map, key, attach)
+	RefreshFloatRows(rowsBox, map, key, attach, spec)
 
 
 ## 档位表. 名字对应 {speed, pose} 两项, 用于移动模型的 tiers.
@@ -624,31 +767,6 @@ func RuleOk(rule: Dictionary, dict: Dictionary) -> bool:
 	if bool(rule.get("notEmpty", false)):
 		return not str(_value).strip_edges().is_empty()
 	return true
-
-
-# 把数组值拼成逗号分隔的文本
-func JoinList(value: Variant) -> String:
-	if not (value is Array):
-		return ""
-	# 各元素的文本片段
-	var _parts: Array = []
-	# 逐个元素转成文本
-	for _item in (value as Array):
-		_parts.append(str(_item))
-	return ", ".join(_parts)
-
-
-# 把逗号分隔的文本拆成数组
-func SplitList(text: String) -> Array:
-	# 拆分后的结果数组
-	var _result: Array = []
-	# 兼容中文逗号后逐个拆分
-	for _raw in text.replace("，", ",").split(",", false):
-		# 去掉首尾空白的片段
-		var _token := _raw.strip_edges()
-		if not _token.is_empty():
-			_result.append(_token)
-	return _result
 
 
 # 深拷贝值, 字典和数组复制副本, 其他值原样返回

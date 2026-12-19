@@ -40,7 +40,7 @@ func Run() -> void:
 	Check(_unit != null, "WorldInput 已挂在世界场景")
 	Check(_unit != null and inputService.IsRegistered(_unit), "WorldInput 已注册到 InputService")
 
-	var _bigMap: Control = view.get("hudView").get("BigMap")
+	var _bigMap: Control = view.get("HudView").get("BigMap")
 	await Press(KEY_M)
 	Check(_bigMap != null and _bigMap.visible, "M 打开大地图")
 	await Press(KEY_ESCAPE)
@@ -54,14 +54,14 @@ func Run() -> void:
 	Check(not UIMgr.Instance.IsViewOpen(&"character"), "B 再按关闭角色面板")
 
 	await Press(KEY_A)
-	Check(bool(view.get("inputView").get("rangeActive")), "A 打开移动范围")
+	Check(bool(view.get("InputView").get("RangeActive")), "A 打开移动范围")
 	await Press(KEY_A)
-	Check(not bool(view.get("inputView").get("rangeActive")), "A 再按收起移动范围")
+	Check(not bool(view.get("InputView").get("RangeActive")), "A 再按收起移动范围")
 
 	# 移动轮询和离散动作读同一份 InputMap：改键后这里不用动。
 	Input.action_press(INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_LEFT))
 	await WaitFrames(1)
-	var _vecLeft: Vector2 = view.get("inputView").call("KeyboardScreenVector")
+	var _vecLeft: Vector2 = view.get("InputView").call("KeyboardScreenVector")
 	Check(_vecLeft.x < 0.0, "移动轮询读 InputMap：向左")
 	Input.action_release(INPUT_MODEL.InputActionName(INPUT_MODEL.ACTION_MOVE_LEFT))
 
@@ -72,7 +72,7 @@ func Run() -> void:
 	_zDown.pressed = true
 	Input.parse_input_event(_zDown)
 	await WaitFrames(2)
-	var _vecZ: Vector2 = view.get("inputView").call("KeyboardScreenVector")
+	var _vecZ: Vector2 = view.get("InputView").call("KeyboardScreenVector")
 	Check(_vecZ.x < 0.0, "改键后 Z 驱动向左")
 	var _zUp := InputEventKey.new()
 	_zUp.physical_keycode = KEY_Z
@@ -80,11 +80,11 @@ func Run() -> void:
 	_zUp.pressed = false
 	Input.parse_input_event(_zUp)
 	await WaitFrames(1)
-	var _vecStop: Vector2 = view.get("inputView").call("KeyboardScreenVector")
+	var _vecStop: Vector2 = view.get("InputView").call("KeyboardScreenVector")
 	Check(_vecStop.length() <= 0.0001, "松开 Z 后方向归零")
 	INPUT_MGR_SCRIPT.Instance.ResetBindings()
 
-	var _hud = view.get("hudView").get("hud")
+	var _hud = view.get("HudView").get("hud")
 	var _chatPopup: Control = _hud.get("chatPopup") if _hud != null else null
 	var _chatInput: Control = _hud.get("chatInput") if _hud != null else null
 	_hud.call("ToggleChatPanel")

@@ -65,13 +65,13 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _map: Dictionary = view.get("loader").get("map")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _objects: Array = _map.get("objects", [])
-	var _byCell: Dictionary = view.get("loader").get("_objectsByCell")
+	var _byCell: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _shapes: Dictionary = view.get("loader").get("interactShapes")
 	blueCells.clear()
 	for _rawBlue in _objects:
@@ -210,7 +210,7 @@ func CheckBuilding(cell: Vector2i, obj: Dictionary, footprints: Dictionary,
 		var _walkCell: Vector2i = cell + (_rawOff as Vector2i)
 		if _walkCell.x < 0 or _walkCell.y < 0 or _walkCell.x >= mapW or _walkCell.y >= mapH:
 			continue
-		var _terrain := WORLD_LOGIC.TerrainAt(view.get("loader").get("map"), _walkCell)
+		var _terrain := WORLD_LOGIC.TerrainAt(view.get("loader").get("Map"), _walkCell)
 		if _terrain == ADVENTURE_MODEL_DEFINE.WATER or _terrain == ADVENTURE_MODEL_DEFINE.LAVA:
 			continue
 		if grid.is_point_solid(_walkCell):

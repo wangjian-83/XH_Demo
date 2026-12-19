@@ -1,4 +1,5 @@
 {
+	"caves": [],
 	"clock": {
 		"dayMinutes": 4.0,
 		"nightMinutes": 2.0
@@ -123,10 +124,31 @@
 			"name": "心法传授：传功长老/武学师父",
 			"x": 500.0,
 			"y": 500.0
+		},
+		{
+			"elements": [
+				{
+					"kind": "npc",
+					"npc": "npcKouZhong",
+					"x": 0.0,
+					"y": 0.0
+				},
+				{
+					"kind": "npc",
+					"npc": "npcSongYuzhi",
+					"x": 4.0,
+					"y": 0.0
+				}
+			],
+			"fixed": true,
+			"id": "grp_datatang",
+			"name": "大唐双龙：寇仲/宋玉致",
+			"x": 500.0,
+			"y": 510.0
 		}
 	],
 	"height": 1024,
-	"id": "map_731212",
+	"id": "map_669432",
 	"interactables": {
 		"buildings": [
 			{
@@ -150,7 +172,7 @@
 	"mineSpacing": 4,
 	"monsterBase": 5,
 	"monsterBattleRounds": 0,
-	"monsterDensity": 1.5,
+	"monsterDensity": 1.4,
 	"monsterDynamicLevel": false,
 	"monsterDynamicSpread": 2,
 	"monsterLevelMax": 90,
@@ -270,11 +292,11 @@
 			"respawnDays": 5
 		}
 	],
-	"name": "随机地图 731212",
+	"name": "随机地图 669432",
 	"options": {
-		"forest": 0.18,
-		"minePerZone": 1.0,
-		"mineSpacing": 4.0,
+		"forest": 0.17,
+		"minePerZone": 1,
+		"mineSpacing": 4,
 		"ridgeMergeGap": 2,
 		"rock": 0.08,
 		"sea": 0.01,
@@ -283,7 +305,7 @@
 		"zoneLandCells": 10000
 	},
 	"players": 1,
-	"seed": 731212,
+	"seed": 669432,
 	"tuning": {
 		"heroSpeed": 1.0,
 		"revealRadius": 6,
@@ -291,7 +313,7 @@
 		"windSpeedLight": 1.5,
 		"windSpeedModerate": 3.0
 	},
-	"version": 1.0,
+	"version": 1,
 	"width": 1024,
 	"worldEvents": {
 		"bird": {
@@ -498,7 +520,7 @@
 				"fog"
 			]
 		},
-		"seed": 142111,
+		"seed": 738528,
 		"weatherSets": []
 	}
 }

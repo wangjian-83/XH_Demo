@@ -75,11 +75,11 @@ const SHADE_Y := 0.95
 
 # 与 IsoGround.gdshader 同名的地方参数, bind ground() 时整批拷贝过来.
 const GROUND_PARAMS: PackedStringArray = [
-	"type_map", "map_size",
-	"tex_grass_plain", "tex_grass_tufts", "tex_grass_flowers",
-	"tex_dirt", "tex_forest", "tex_rock", "tex_water",
-	"tex_path_dirt", "tex_path_cobble", "tex_ruin", "tex_lava",
-	"tex_cells", "blend_radius", "warp_amount", "brightness", "region_seed",
+	"typeMap", "mapSize",
+	"texGrassPlain", "texGrassTufts", "texGrassFlowers",
+	"texDirt", "texForest", "texRock", "texWater",
+	"texPathDirt", "texPathCobble", "texRuin", "texLava", "texScorch",
+	"texCells", "blendRadius", "warpAmount", "brightness", "regionSeed",
 ]
 
 # 坡道码 到 高边在哪一侧
@@ -152,12 +152,16 @@ var _bands_root: Node2D
 var _data_tex: ImageTexture
 # 是否需要在进入场景后补重建.
 var _dirty := false
-# 一次 rebuild 里的缓存 -- 格边, 角
+# 一次 rebuild 里的缓存 -- 格边, 角, 统一角点位移, 邻边索引
 var _edge_cache := {}
 # 凸角切圆长度缓存.
 var _cut_cache := {}
 # 凹角补圆层级缓存.
 var _fillet_cache := {}
+# 统一格角点位移缓存 -- 键 Vector2i(gx, gy) 对应格点 (gx - 0.5, gy - 0.5) 的世界格坐标位移 Vector2.
+var _vert_disp := {}
+# 延后提交的悬挑草皮队列 -- 等全图崖壁/切角/补圆都发完再统一写进 wall_bucket, 防止相邻段崖壁压盖草皮出锯齿.
+var _lip_queue: Array = []
 # 横向受光系数.
 var _shade_x := SHADE_X
 # 纵向受光系数.
@@ -250,17 +254,17 @@ func bind_ground(ground_material: ShaderMaterial) -> void:
 ## 直接给一张地表类型图(R 通道 等于 地形 id / 255, 和 IsoGround 的 type map 一样).
 func set_type_map(tex: Texture2D, size: Vector2i) -> void:
 	_ensure_resources()
-	relief_material.set_shader_parameter("type_map", tex)
-	relief_material.set_shader_parameter("map_size", Vector2(size))
+	relief_material.set_shader_parameter("typeMap", tex)
+	relief_material.set_shader_parameter("mapSize", Vector2(size))
 
 
 # 设置崖壁贴图并刷新材质.
 func set_wall_texture(tex: Texture2D) -> void:
 	wall_texture = tex
 	_ensure_resources()
-	relief_material.set_shader_parameter("wall_tex", tex)
+	relief_material.set_shader_parameter("wallTex", tex)
 	if tex != null:
-		relief_material.set_shader_parameter("wall_tex_size", Vector2(tex.get_width(), tex.get_height()))
+		relief_material.set_shader_parameter("wallTexSize", Vector2(tex.get_width(), tex.get_height()))
 
 
 ## 项目里导入过的资源直接 load; 没导入过(比如命令行直接跑), 或者导入时没带 mipmap,
@@ -295,8 +299,8 @@ func _ensure_resources() -> void:
 	if wall_texture == null:
 		wall_texture = load_texture(WALL_TEXTURE_PATH)
 	if wall_texture != null:
-		relief_material.set_shader_parameter("wall_tex", wall_texture)
-		relief_material.set_shader_parameter("wall_tex_size", Vector2(wall_texture.get_width(), wall_texture.get_height()))
+		relief_material.set_shader_parameter("wallTex", wall_texture)
+		relief_material.set_shader_parameter("wallTexSize", Vector2(wall_texture.get_width(), wall_texture.get_height()))
 	# 创建排序条带根节点并打开 Y 排序.
 	_bands_root = Node2D.new()
 	_bands_root.name = "Bands"
@@ -307,14 +311,14 @@ func _ensure_resources() -> void:
 
 # 把尺寸, 高度和边缘参数写入着色器.
 func _apply_uniforms() -> void:
-	relief_material.set_shader_parameter("half_w", half_w)
-	relief_material.set_shader_parameter("half_h", half_h)
+	relief_material.set_shader_parameter("halfW", half_w)
+	relief_material.set_shader_parameter("halfH", half_h)
 	relief_material.set_shader_parameter("rise", rise)
-	relief_material.set_shader_parameter("origin_offset", origin)
-	relief_material.set_shader_parameter("skirt_px", skirt_px)
-	relief_material.set_shader_parameter("lip_px", lip_px)
-	relief_material.set_shader_parameter("outline_px", outline_px)
-	relief_material.set_shader_parameter("rim_px", rim_px)
+	relief_material.set_shader_parameter("originOffset", origin)
+	relief_material.set_shader_parameter("skirtPx", skirt_px)
+	relief_material.set_shader_parameter("lipPx", lip_px)
+	relief_material.set_shader_parameter("outlinePx", outline_px)
+	relief_material.set_shader_parameter("rimPx", rim_px)
 
 
 #
@@ -853,7 +857,11 @@ func rebuild() -> void:
 	_edge_cache.clear()
 	_cut_cache.clear()
 	_fillet_cache.clear()
+	_vert_disp.clear()
+	_lip_queue.clear()
 	_read_shades()
+	# 预计算全图统一角点位移场(所有崖边/非崖边/切角/补圆共享同一角点坐标, 杜绝裂缝与穿插)
+	_build_vert_disp()
 	# 逐行遍历地图格.
 	for cy in range(map_size.y):
 		# 逐列遍历当前行.
@@ -866,6 +874,10 @@ func rebuild() -> void:
 			# 四个角逐个检查.
 			for k in 4:
 				_emit_fillet(Vector2i(cx, cy), k, buckets)
+	# 统一刷入悬挑草皮, 保证盖在所有同条带崖壁之上
+	for item in _lip_queue:
+		_poly_ex(item[0], item[1], item[2], item[3], item[4])
+	_lip_queue.clear()
 	# 为每个非空条带生成网格节点.
 	for key in buckets:
 		# 当前条带的顶点数据.
@@ -902,15 +914,20 @@ func _upload_data() -> void:
 	var img := Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, _cells.to_byte_array())
 	if _data_tex == null or _data_tex.get_width() != w or _data_tex.get_height() != h:
 		_data_tex = ImageTexture.create_from_image(img)
-		relief_material.set_shader_parameter("relief_map", _data_tex)
+		relief_material.set_shader_parameter("reliefMap", _data_tex)
 	else:
 		_data_tex.update(img)
-	relief_material.set_shader_parameter("relief_size", Vector2(map_size))
+	relief_material.set_shader_parameter("reliefSize", Vector2(map_size))
 
 
 # 屏幕位置 -- 世界 x 的原点在地图左边缘(origin.x), y 的原点与 CellCenter 一致.
 func _screen(fx: float, fy: float, z: float) -> Vector2:
 	return Vector2((fx - fy) * half_w + origin.x, (fx + fy) * half_h + half_h - z)
+
+
+# 屏幕像素偏移换算回格坐标偏移 -- 让草皮/深色边条的外行 UV 跟着屏幕偏移走, 纹理不沿边线拉伸成竖条.
+func _scr_to_grid(v: Vector2) -> Vector2:
+	return Vector2(0.5 * (v.x / half_w + v.y / half_h), 0.5 * (v.y / half_h - v.x / half_w))
 
 
 # 把屏幕纵坐标换算成条带排序键.
@@ -1005,9 +1022,9 @@ func _shade_for(n: Vector2) -> float:
 # 读取着色器当前受光系数.
 func _read_shades() -> void:
 	# 材质上的横向受光系数.
-	var sx: Variant = relief_material.get_shader_parameter("shade_x")
+	var sx: Variant = relief_material.get_shader_parameter("shadeX")
 	# 材质上的纵向受光系数.
-	var sy: Variant = relief_material.get_shader_parameter("shade_y")
+	var sy: Variant = relief_material.get_shader_parameter("shadeY")
 	_shade_x = SHADE_X if sx == null else float(sx)
 	_shade_y = SHADE_Y if sy == null else float(sy)
 
@@ -1047,6 +1064,181 @@ func _side_edge(c: Vector2i, side: int) -> _Edge:
 # 沿着格子的边绕一圈时的边参数 -- 前两条边是正着走的, 后两条是倒着走的.
 func _trav_to_s(side: int, sp: float) -> float:
 	return sp if side < 2 else 1.0 - sp
+
+
+# 格角点对应的全局格点索引 -- (x - 0.5, y - 0.5) 对应 Vector2i(x, y).
+static func _pos_to_vert(pos: Vector2) -> Vector2i:
+	return Vector2i(roundi(pos.x + 0.5), roundi(pos.y + 0.5))
+
+
+# 全局格点索引转未位移格坐标.
+static func _vert_to_pos(gv: Vector2i) -> Vector2:
+	return Vector2(float(gv.x) - 0.5, float(gv.y) - 0.5)
+
+
+# 取格边两个端点的全局格点索引.
+static func _edge_verts(e: _Edge) -> Array[Vector2i]:
+	return [_pos_to_vert(e.p0), _pos_to_vert(e.p1)]
+
+
+# 取全局格点位移后的世界格坐标 -- 全图崖边/非崖边/切角/补圆共用同一个点, 彻底消除裂缝与穿插.
+func _vert_pos(gv: Vector2i) -> Vector2:
+	return _vert_to_pos(gv) + _vert_disp.get(gv, Vector2.ZERO)
+
+
+# 预计算全图统一角点位移场 -- 按四邻格高差形态分类:
+#   - 全平/无高差: 零位移
+#   - 触及石阶: 零位移(石阶方正且与崖边无缝衔接)
+#   - 触及山坡: 仅允许沿坡等高线方向微小摆动, 坡向交汇与多高程角全部锁定
+#   - 纯平地崖点: 大尺度多格低频弧线摆动 + 凸角内收成自然岬角 + 凹角微外推成柔和湾口,
+#     并做邻边防折叠钳制, 保证每格台顶星形三角化绝不自交.
+func _build_vert_disp() -> void:
+	_vert_disp.clear()
+	if warp_amp <= 0.001:
+		return
+	# 四角相对格点 (ix, iy) 的四格偏移: 0=左上, 1=右上, 2=右下, 3=左下
+	const CELL_OFF: Array[Vector2i] = [
+		Vector2i(-1, -1), Vector2i(0, -1), Vector2i(0, 0), Vector2i(-1, 0)
+	]
+	# 指向四格中心的单位对角方向
+	const TO_CELL: Array[Vector2] = [
+		Vector2(-0.70710678, -0.70710678),
+		Vector2(0.70710678, -0.70710678),
+		Vector2(0.70710678, 0.70710678),
+		Vector2(-0.70710678, 0.70710678)
+	]
+	# 每个格点邻接的四条边: [horizontal, a, b, idx_a, idx_b, normal_from_a_to_b]
+	const VERT_EDGES: Array = [
+		[true, -1, 0, 0, 3, Vector2(0.0, 1.0)],
+		[true, 0, 0, 1, 2, Vector2(0.0, 1.0)],
+		[false, 0, -1, 0, 1, Vector2(1.0, 0.0)],
+		[false, 0, 0, 3, 2, Vector2(1.0, 0.0)],
+	]
+	var w_x := map_size.x
+	var w_y := map_size.y
+	# 第一遍: 按局部地形形态生成初始位移.
+	for iy in range(w_y + 1):
+		for ix in range(w_x + 1):
+			var gv := Vector2i(ix, iy)
+			var pos := _vert_to_pos(gv)
+			var cells: Array[Vector2i] = []
+			var hs := PackedFloat32Array()
+			var any_stair := false
+			var any_slope := false
+			var h_min := 1e9
+			var h_max := -1e9
+			for oi in 4:
+				var cc := Vector2i(ix + CELL_OFF[oi].x, iy + CELL_OFF[oi].y)
+				cells.append(cc)
+				var h := surface_height(cc, pos)
+				hs.append(h)
+				h_min = minf(h_min, h)
+				h_max = maxf(h_max, h)
+				if is_stair(cc):
+					any_stair = true
+				elif is_ramp(cc):
+					any_slope = true
+			# 内部连续平地/坡面无高差 -- 锁定
+			if h_max - h_min <= 0.5:
+				_vert_disp[gv] = Vector2.ZERO
+				continue
+			# 紧贴石阶/山坡的角点也参与有机位移(幅度收紧), 台阶与坡面边缘不再方方正正
+			var soft := 1.0
+			if any_stair:
+				soft = 0.5
+			elif any_slope:
+				soft = 0.6
+			# 收集四条邻边中高指向低的外法线
+			var n_sum := Vector2.ZERO
+			for ve in VERT_EDGES:
+				var ia: int = ve[3]
+				var ib: int = ve[4]
+				var dh := hs[ia] - hs[ib]
+				if absf(dh) > 0.5:
+					var n_dir: Vector2 = ve[5] if dh > 0.0 else -ve[5]
+					n_sum += n_dir
+			# 对角鞍点(两高两矮对角分布) -- 锁定防止交叉
+			var hi_cnt := 0
+			var hi_idx := -1
+			var lo_cnt := 0
+			var lo_idx := -1
+			var distinct: Array[int] = []
+			for oi in 4:
+				var lv_c := get_level(cells[oi])
+				if not distinct.has(lv_c):
+					distinct.append(lv_c)
+				if hs[oi] >= h_max - 0.5:
+					hi_cnt += 1
+					hi_idx = oi
+				if hs[oi] <= h_min + 0.5:
+					lo_cnt += 1
+					lo_idx = oi
+			if hi_cnt == 2 and (hs[0] >= h_max - 0.5) == (hs[2] >= h_max - 0.5):
+				_vert_disp[gv] = Vector2.ZERO
+				continue
+			# 三层及以上多级交汇 -- 锁定避免阶梯错层
+			if distinct.size() >= 3:
+				_vert_disp[gv] = Vector2.ZERO
+				continue
+			# 宏弧(跨 4~5 格大弯) + 中频自然岩瓣 + 切向错格
+			var macro := _noise2(float(ix) * 0.20 + 3.1, float(iy) * 0.20 + 7.7, 1.0)
+			var mid := _noise2(float(ix) * 0.46 + 11.3, float(iy) * 0.46 + 2.9, 5.0)
+			var slide := _noise2(float(ix) * 0.24 + 19.4, float(iy) * 0.24 + 13.7, 13.0)
+			var disp := Vector2.ZERO
+			if hi_cnt == 1:
+				# 1 高 3 矮(凸岬角) -- 朝高格中心内收成圆润自然岬角, 同时带有机不对称扰动
+				var pull := 0.23 * (0.80 + 0.35 * (macro * 0.5 + 0.5))
+				var asym := Vector2(mid, slide) * (warp_amp * 0.11)
+				disp = TO_CELL[hi_idx] * pull + asym
+			elif lo_cnt == 1:
+				# 3 高 1 矮(凹湾口) -- 朝矮格微推柔化内直角, 严格受控避免补圆翻转
+				var push := 0.14 * clampf(fillet_round, 0.0, 1.0) * (0.85 + 0.30 * (macro * 0.5 + 0.5))
+				var asym := Vector2(mid, slide) * (warp_amp * 0.08)
+				disp = TO_CELL[lo_idx] * push + asym
+			elif n_sum.length_squared() > 0.01:
+				# 2 高 2 矮直崖段 -- 沿外法线做跨格大弧摆动 + 切向柔和错位
+				var n_out := n_sum.normalized()
+				var t_dir := Vector2(-n_out.y, n_out.x)
+				var n_shift := (macro * 0.62 + mid * 0.22) * warp_amp
+				var t_shift := slide * 0.28 * warp_amp
+				disp = n_out * n_shift + t_dir * t_shift
+			# 紧贴石阶/山坡的角点收幅
+			disp *= soft
+			# 地图边界外缘不越界
+			if ix == 0 and disp.x < 0.0:
+				disp.x = 0.0
+			elif ix == w_x and disp.x > 0.0:
+				disp.x = 0.0
+			if iy == 0 and disp.y < 0.0:
+				disp.y = 0.0
+			elif iy == w_y and disp.y > 0.0:
+				disp.y = 0.0
+			# 星形安全钳制: 任意格点位移 <= 0.36 格, 四邻格顶面扇形三角化永不翻转
+			disp.x = clampf(disp.x, -0.36, 0.36)
+			disp.y = clampf(disp.y, -0.36, 0.36)
+			_vert_disp[gv] = disp
+	# 第二遍: 邻边防折叠松弛 -- 确保相邻格点在边方向上至少保持 0.34 格跨度.
+	for _pass in 2:
+		for iy in range(w_y + 1):
+			for ix in range(w_x):
+				var g0 := Vector2i(ix, iy)
+				var g1 := Vector2i(ix + 1, iy)
+				var x0: float = float(g0.x) - 0.5 + _vert_disp[g0].x
+				var x1: float = float(g1.x) - 0.5 + _vert_disp[g1].x
+				if x1 - x0 < 0.34:
+					var mid_x := (x0 + x1) * 0.5
+					_vert_disp[g0].x = clampf(mid_x - 0.17 - (float(g0.x) - 0.5), -0.36, 0.36)
+					_vert_disp[g1].x = clampf(mid_x + 0.17 - (float(g1.x) - 0.5), -0.36, 0.36)
+		for iy in range(w_y):
+			for ix in range(w_x + 1):
+				var g0 := Vector2i(ix, iy)
+				var g1 := Vector2i(ix, iy + 1)
+				var y0: float = float(g0.y) - 0.5 + _vert_disp[g0].y
+				var y1: float = float(g1.y) - 0.5 + _vert_disp[g1].y
+				if y1 - y0 < 0.34:
+					var mid_y := (y0 + y1) * 0.5
+					_vert_disp[g0].y = clampf(mid_y - 0.17 - (float(g0.y) - 0.5), -0.36, 0.36)
+					_vert_disp[g1].y = clampf(mid_y + 0.17 - (float(g1.y) - 0.5), -0.36, 0.36)
 
 
 # 取或新建一条格边.
@@ -1090,7 +1282,7 @@ func _get_edge(horizontal: bool, a: int, b: int) -> _Edge:
 
 
 # 凸角切圆 -- 这一格在这个角上比两条边对面的邻格都高, 就把伸出去的角切圆.
-# 返回切掉的边长(格), 0 表示不切. 坡道(石阶, 山坡)保持方正的角.
+# 返回切掉的边长(格), 0 表示不切. 坡道(石阶, 山坡)及其对角邻格保持方正衔接.
 func _corner_cut(c: Vector2i, k: int) -> float:
 	# 切圆缓存键.
 	var cache_key := Vector3i(c.x, c.y, k)
@@ -1109,11 +1301,13 @@ func _corner_cut(c: Vector2i, k: int) -> float:
 		var sx := 1 if off.x > 0.0 else -1
 		# 纵向外侧方向.
 		var sy := 1 if off.y > 0.0 else -1
-		# 当前角的高度.
-		var zc := surface_height(c, k_pos)
-		if zc - surface_height(c + Vector2i(sx, 0), k_pos) > 0.5 \
-				and zc - surface_height(c + Vector2i(0, sy), k_pos) > 0.5:
-			value = corner_round * (0.78 + 0.22 * _hash01(c.x * 4.7 + k, c.y * 6.1 + k * 3.0))
+		# 对角邻格是坡道或石阶时不切圆, 避免侵入阶梯/山坡边缘
+		if not is_ramp(c + Vector2i(sx, sy)):
+			# 当前角的高度.
+			var zc := surface_height(c, k_pos)
+			if zc - surface_height(c + Vector2i(sx, 0), k_pos) > 0.5 \
+					and zc - surface_height(c + Vector2i(0, sy), k_pos) > 0.5:
+				value = corner_round * (0.86 + 0.14 * _hash01(c.x * 4.7 + k, c.y * 6.1 + k * 3.0))
 	_cut_cache[cache_key] = value
 	return value
 
@@ -1184,39 +1378,64 @@ static func _noise2(x: float, y: float, seed_a: float) -> float:
 	return lerpf(lerpf(v00, v10, ux), lerpf(v01, v11, ux), uy) * 2.0 - 1.0
 
 
-# 崖沿的位移场 -- 按格坐标查噪声(和边的序号无关), 相邻的边在公共角点上取到同一个值,
-# 拐角自然连得起来. 低频是大弯, 高频是沿边细碎的凹凸(像手绘的线).
-func _warp_field(q: Vector2) -> float:
-	# 低频大弯分量.
-	var big := _noise2(q.x * 0.33 + 3.1, q.y * 0.33 + 7.7, 0.0)
-	# 中频分量.
-	var mid := _noise2(q.x * 0.75 + 11.3, q.y * 0.75 + 2.9, 5.0)
-	# 高频细碎分量.
-	var fine := _noise2(q.x * 2.3 + 0.7, q.y * 2.3 + 5.1, 9.0)
-	return big * 0.62 + mid * 0.28 + fine * 0.10
+# 查一条同向相邻格边是不是同向连续的崖边 -- 用于 C1 连续三次 Hermite 样条切线.
+func _neighbor_cliff_pos(horizontal: bool, a: int, b: int, gv_shared: Vector2i, ref_normal: Vector2) -> Variant:
+	if a < -1 or b < -1 or a > map_size.x + 1 or b > map_size.y + 1:
+		return null
+	var ne := _get_edge(horizontal, a, b)
+	if not ne.cliff:
+		return null
+	# 检查两边的崖壁朝向是否一致(避免 90 度折角处样条过冲)
+	var p_sh := _vert_to_pos(gv_shared)
+	var dh := surface_height(ne.ca, p_sh) - surface_height(ne.cb, p_sh)
+	if absf(dh) <= 0.5:
+		return null
+	var n_ne := ne.normal if dh > 0.0 else -ne.normal
+	if n_ne.dot(ref_normal) < 0.5:
+		return null
+	return _vert_pos(gv_shared)
 
 
-# 崖沿线上参数 s(0 ... 1)处的位置 -- 没摆动时在直边上, 有高差的边按位移场沿法线推.
-# 贴着连续地面的那一端摆动量归零(否则台顶和邻格接不上); 有高差的两端照常摆, 拐角才连得上.
+# 崖沿线上参数 s(0 ... 1)处的位置 -- 统一以两端角点 _vert_pos 为端点:
+#   - 非崖边: 两端角点直连(相邻格完全重合, 零裂缝)
+#   - 崖边: C1 连续三次 Hermite 样条串接同向相邻崖边, 形成跨格流畅自然大弧线
 func _edge_point(e: _Edge, s: float) -> Vector2:
-	# 先取直边上的对应点.
-	var q := e.p0.lerp(e.p1, s)
+	var vs := _edge_verts(e)
+	var v0 := _vert_pos(vs[0])
+	var v1 := _vert_pos(vs[1])
 	if not e.cliff or warp_amp <= 0.0:
-		return q
-	# 该点的位移场值.
-	var w := _warp_field(q)
-	# 位移包络, 越靠自由端越大.
-	var env := 1.0
-	if not e.free0:
-		env *= smoothstep(0.0, 0.45, s)
-	if not e.free1:
-		env *= smoothstep(1.0, 0.55, s)
-	# 再按切圆和补圆长度淡出位移.
-	if e.cut0 > 0.0:
-		env *= smoothstep(e.cut0 * 0.6, e.cut0 + 0.25, s)
-	if e.cut1 > 0.0:
-		env *= smoothstep(1.0 - e.cut1 * 0.6, 1.0 - e.cut1 - 0.25, s)
-	return q + e.normal * (warp_amp * env * w)
+		return v0.lerp(v1, s)
+	var horizontal := absf(e.p1.x - e.p0.x) > 0.5
+	# 当前边的崖壁法线(从高指向低)
+	var dh_mid := surface_height(e.ca, e.p0.lerp(e.p1, 0.5)) - surface_height(e.cb, e.p0.lerp(e.p1, 0.5))
+	var ref_n := e.normal if dh_mid >= 0.0 else -e.normal
+	# 向两侧寻找同向延续的崖边角点, 构建 Catmull-Rom 切线
+	var step := Vector2i(1, 0) if horizontal else Vector2i(0, 1)
+	var prev_v: Variant = _neighbor_cliff_pos(horizontal, vs[0].x - step.x, vs[0].y - step.y, vs[0] - step, ref_n)
+	var next_v: Variant = _neighbor_cliff_pos(horizontal, vs[1].x, vs[1].y, vs[1] + step, ref_n)
+	var p_prev: Vector2 = prev_v if prev_v != null else (v0 * 2.0 - v1)
+	var p_next: Vector2 = next_v if next_v != null else (v1 * 2.0 - v0)
+	var m0 := (v1 - p_prev) * 0.42
+	var m1 := (p_next - v0) * 0.42
+	var s2 := s * s
+	var s3 := s2 * s
+	var pt := v0 * (2.0 * s3 - 3.0 * s2 + 1.0) \
+		+ m0 * (s3 - 2.0 * s2 + s) \
+		+ v1 * (-2.0 * s3 + 3.0 * s2) \
+		+ m1 * (s3 - s2)
+	# 基础曲线先钳到 ±0.34, 再叠加中段鼓肚(两端取值与切线都为 0, 和邻格/切角弧线无缝相接), 总偏移仍限 ±0.46
+	var q := e.p0.lerp(e.p1, s)
+	var dev := pt - q
+	dev = Vector2(clampf(dev.x, -0.34, 0.34), clampf(dev.y, -0.34, 0.34))
+	# 中段鼓肚窗口 sin^2
+	var wnd := sin(PI * s)
+	wnd *= wnd
+	if wnd > 0.0001:
+		# 大尺度自然弧瓣 + 小尺度岩沿起伏, 沿朝外法线鼓出/凹进
+		var lobe := _noise1(s * 1.55 + e.seed, 2.0, 7.0)
+		var ripple := _noise1(s * 4.10 + e.seed * 0.5, 11.0, 3.0)
+		dev += ref_n * (warp_amp * (0.24 * lobe + 0.06 * ripple) * wnd)
+	return q + Vector2(clampf(dev.x, -0.46, 0.46), clampf(dev.y, -0.46, 0.46))
 
 
 # 沿着一条边走时取哪些采样点 -- 两端各留出 cut, 中间是固定的等分点.
@@ -1227,6 +1446,8 @@ func _edge_params(e: _Edge, cut_start: float, cut_end: float) -> PackedFloat32Ar
 	var count := edge_segments if e.cliff else 1
 	# 末端的截断位置.
 	var hi := 1.0 - cut_end
+	if hi <= cut_start + 0.001:
+		return out
 	# 逐个生成内部等分点.
 	for k in count + 1:
 		# 当前等分参数.
@@ -1237,40 +1458,14 @@ func _edge_params(e: _Edge, cut_start: float, cut_end: float) -> PackedFloat32Ar
 	return out
 
 
-# 格角点在位移场里的位置 -- 两条相接的边各自沿法线推到位移后的位置, 角点取两者的中点,
-# 再沿角平分线(朝外)多推一点, 让外鼓的角不被其中一条边拉直.
-# 所有经过这个角点的几何(弧线端点, 弧线控制点, 角上的补块)都从这里取点, 才不会对不上.
+# 格角点在统一位移场里的位置 -- 直接返回全局角点坐标, 与相邻两条边端点完全重合.
 func _corner_point(c: Vector2i, k: int) -> Vector2:
-	# 角点的理论坐标.
-	var k_pos := _corner_pos(c, k)
-	# 进入该角的边.
-	var side_in: int = SIDE_AT_END[k]
-	# 离开该角的边.
-	var side_out: int = SIDE_AT_START[k]
-	# 进入该角的格边对象.
-	var e_in := _side_edge(c, side_in)
-	# 离开该角的格边对象.
-	var e_out := _side_edge(c, side_out)
-	# 两条边在角点处的位移后位置(各沿自己的法线推)
-	var a := _edge_point(e_in, _trav_to_s(side_in, 1.0))
-	# 离开方向的位移后位置.
-	var b := _edge_point(e_out, _trav_to_s(side_out, 0.0))
-	# 两条边位移后位置的中点.
-	var mid := (a + b) * 0.5
-	# 角平分线 -- 两条边朝外的法线合成后归一
-	var n_in: Vector2 = e_in.normal if c == e_in.ca else -e_in.normal
-	# 离开方向的朝外法线.
-	var n_out: Vector2 = e_out.normal if c == e_out.ca else -e_out.normal
-	# 角平分方向.
-	var bis := (n_in + n_out).normalized()
-	# 理论角点到中点的位移量.
-	var push := mid - k_pos
-	return k_pos + push + bis * maxf(push.dot(bis), 0.0) * 0.35
+	return _vert_pos(_pos_to_vert(_corner_pos(c, k)))
 
 
 # 凸角切圆的弧线 -- 从到这个角结束的边上(离角 cut 远的地方)拐到从这个角出发的边上.
 # 返回 [位置, 格坐标], 各 5 个点 -- 起点, 3 个弧线上的点, 终点.
-# 控制点用位移后的角点, 弧线和两头的直线段才接得上.
+# 控制点用位移后的角点, 弧线和两头的曲线段平滑相接.
 func _corner_arc(c: Vector2i, k: int) -> Array:
 	# 这个角的切圆长度.
 	var cut_len := _corner_cut(c, k)
@@ -1384,13 +1579,9 @@ func _emit_top(c: Vector2i, buckets: Dictionary, top_key: int) -> void:
 	for side in 4:
 		# 当前边的对象.
 		var e := _side_edge(c, side)
-		# 起点端被切掉的长度.
-		var cut_start := 0.0
-		# 终点端被切掉的长度.
-		var cut_end := 0.0
-		if e.cliff:
-			cut_start = e.cut0 if side < 2 else e.cut1
-			cut_end = e.cut1 if side < 2 else e.cut0
+		# 只按本格自己的凸角切圆截断, 不借用邻格切圆, 避免矮格缺角
+		var cut_start := _corner_cut(c, SIDE_START[side])
+		var cut_end := _corner_cut(c, SIDE_END[side])
 		# 当前边的采样参数.
 		var params := _edge_params(e, cut_start, cut_end)
 		# 逐个参数生成轮廓点.
@@ -1404,7 +1595,7 @@ func _emit_top(c: Vector2i, buckets: Dictionary, top_key: int) -> void:
 			qs.append(e.p0.lerp(e.p1, s))
 		# 当前边的终点角编号.
 		var k_end: int = SIDE_END[side]
-		if e.cliff and _corner_cut(c, k_end) > 0.0:
+		if _corner_cut(c, k_end) > 0.0:
 			# 终点角的切圆弧线.
 			var arc := _corner_arc(c, k_end)
 			# 弧线位置点.
@@ -1417,7 +1608,7 @@ func _emit_top(c: Vector2i, buckets: Dictionary, top_key: int) -> void:
 				qs.append(arc_qs[i])
 		# 下一条边的起点(有弧线时是弧线的终点)就是这一圈当前所在的点, 不重复加
 		skip_first = true
-	if pts.size() > 3 and pts[pts.size() - 1].is_equal_approx(pts[0]):
+	if pts.size() > 2 and pts[pts.size() - 1].is_equal_approx(pts[0]):
 		pts.remove_at(pts.size() - 1)
 		qs.remove_at(qs.size() - 1)
 	# 轮廓点数量.
@@ -1426,7 +1617,7 @@ func _emit_top(c: Vector2i, buckets: Dictionary, top_key: int) -> void:
 		return
 	# 格心位置.
 	var centre := Vector2(c)
-	# 以格心为扇心的位置列表.
+	# 以格心为扇心的位置列表(末尾补回起点, 让 _emit_flat 闭合最后一条边).
 	var poly_pts := PackedVector2Array([centre])
 	# 以格心为扇心的格坐标列表.
 	var poly_qs := PackedVector2Array([centre])
@@ -1437,6 +1628,9 @@ func _emit_top(c: Vector2i, buckets: Dictionary, top_key: int) -> void:
 		poly_pts.append(pts[i])
 		poly_qs.append(qs[i])
 		zs.append(surface_height(c, pts[i]))
+	poly_pts.append(pts[0])
+	poly_qs.append(qs[0])
+	zs.append(zs[1])
 	_emit_flat(buckets, top_key, poly_pts, poly_qs, zs)
 
 
@@ -1528,6 +1722,62 @@ func _emit_back_rim(c: Vector2i, side: int, buckets: Dictionary, top_key: int) -
 		top_key, true, STRIP_RIM_INK, false)
 
 
+# 某格边折线靠近 anchor 那一端的端点草皮/深色边偏移 -- 与 _emit_wall 里端点的单侧偏移公式一致,
+# 供切角弧线首尾焊接, 使两条折线在切点处共用同一个偏移向量.
+func _edge_end_welds(c: Vector2i, side: int, anchor: Vector2) -> Array:
+	# 该边对象.
+	var e := _side_edge(c, side)
+	# 朝外法线.
+	var outward := e.normal if c == e.ca else -e.normal
+	# 该边折线的采样数据.
+	var packed := _edge_samples(c, side, outward)
+	# 采样点位置列表.
+	var p: PackedVector2Array = packed[0]
+	if p.size() < 2:
+		return []
+	# 靠近 anchor 的一端是折线末端还是首端.
+	var at_end := p[p.size() - 1].distance_to(anchor) < p[0].distance_to(anchor)
+	# 相邻一段的两个采样点下标.
+	var i0 := p.size() - 2 if at_end else 0
+	var i1 := p.size() - 1 if at_end else 1
+	# 两个采样点的屏幕位置.
+	var ea := _screen(p[i0].x, p[i0].y, surface_height(c, p[i0]))
+	var eb := _screen(p[i1].x, p[i1].y, surface_height(c, p[i1]))
+	# 段方向与屏幕单位法线(对齐朝外方向).
+	var es := eb - ea
+	var es_len := es.length()
+	var perp := Vector2(0.0, 1.0)
+	if es_len > 0.5:
+		perp = Vector2(-es.y / es_len, es.x / es_len)
+		var out_scr := Vector2((outward.x - outward.y) * half_w, (outward.x + outward.y) * half_h)
+		if perp.dot(out_scr) < 0.0:
+			perp = -perp
+	# 该边是背面崖沿还是正面崖壁(和 _emit_cell 的分工一致).
+	var rim_only := side == 0 or side == 3
+	# 该段是否算正面(和 _emit_wall 的 seg_front 判断一致).
+	var seg_front := (not rim_only) and (outward.x + outward.y > 0.02)
+	if seg_front and perp.y < 0.15:
+		perp = Vector2(perp.x, 0.15).normalized()
+	# 端点位置的收窄系数.
+	var q_pt := p[i1] if at_end else p[i0]
+	var stair_here := is_stair(c)
+	var taper := 1.0 if stair_here else _stair_taper(q_pt)
+	# 深色边端部偏移.
+	var rim_off := Vector2.ZERO
+	var rim_base := rim_px * (0.45 + 0.55 * taper)
+	if not stair_here and rim_base > 0.01:
+		var rim_dir := perp if not seg_front else -perp
+		rim_off = rim_dir * rim_base
+	# 草皮端部偏移.
+	var lip_off := Vector2.ZERO
+	var base_lip := lip_px
+	if not stair_here and is_ramp(c):
+		base_lip = maxf(lip_px, ramp_lip_px)
+	if seg_front and not stair_here and base_lip > 0.5:
+		lip_off = perp * base_lip * taper
+	return [lip_off, rim_off]
+
+
 # 切圆的角 -- 弧线下面的崖壁(前角和左右两个角), 后角只勾一条深色边.
 # 角上切掉的那一小块如果下面不是原地面, 补成崖脚那一层(两层不同就沿斜线分两半).
 func _emit_corner(c: Vector2i, k: int, buckets: Dictionary, top_key: int) -> void:
@@ -1603,8 +1853,11 @@ func _emit_corner(c: Vector2i, k: int, buckets: Dictionary, top_key: int) -> voi
 		sh.append(_shade_for(nrm[i]))
 	# 崖脚所在的格 -- 前角在本格前面的两格, 左右两个角和本格同一排
 	var sigma_low := float(c.x + c.y) + (1.0 if k == 3 else 0.0)
+	# 弧线两端与相邻边折线的端点焊接(取同一偏移), 跨折线不留缝
+	var weld0: Array = _edge_end_welds(c, SIDE_AT_END[k], pts[0])
+	var weld1: Array = _edge_end_welds(c, SIDE_AT_START[k], pts[count - 1])
 	_emit_wall(buckets, c, lows, sigma_low, pts, qs, zt, nrm, sh,
-		top_key, back, STRIP_RIM_INK if back else STRIP_RIM, false)
+		top_key, back, STRIP_RIM_INK if back else STRIP_RIM, false, weld0, weld1)
 
 
 # 凹角补圆 -- 在本格(矮的那个)的角上补一小块高层平台, 弧线朝格心鼓出去, 把三块高平台的内角抹圆.
@@ -1638,10 +1891,12 @@ func _emit_fillet(c: Vector2i, k: int, buckets: Dictionary) -> void:
 	var a_q := e_a.p0.lerp(e_a.p1, s_a)
 	# 弧线终点格坐标.
 	var b_q := e_b.p0.lerp(e_b.p1, s_b)
-	# 补块的角点和弧线控制点都走同一位移场, 和两头的直线段接得上
+	# 补块的角点走统一角点坐标, 弧线中点锁定在 k_p 到格心 c 的安全内侧, 位移再大也绝不翻转自交
 	var k_p := _corner_point(c, k)
-	# 弧线控制点位置.
-	var ctrl_p := a_p + b_p - k_p
+	# 弧线中点目标位置(介于 k_p 与本格中心之间).
+	var mid_target := k_p.lerp(Vector2(c), clampf(flen * 0.92, 0.25, 0.72))
+	# 弧线控制点位置(让二次贝塞尔中点恰好落在 mid_target).
+	var ctrl_p := mid_target * 2.0 - (a_p + b_p) * 0.5
 	# 弧线控制点格坐标.
 	var ctrl_q := a_q + b_q - k_pos
 
@@ -1649,11 +1904,11 @@ func _emit_fillet(c: Vector2i, k: int, buckets: Dictionary) -> void:
 	var pts := PackedVector2Array([k_p])
 	# 补块轮廓的格坐标列表.
 	var qs := PackedVector2Array([k_pos])
-	# 出发边上的沿途参数.
+	# 出发边上的沿途参数(从 k 出发走 flen).
 	var along := _edge_params(e_a, 0.0, flen)
 	# 逐个参数生成轮廓顶点.
 	for i in along:
-		if i <= 0.001 or i >= 1.0 - flen - 0.001:
+		if i <= 0.001 or i >= flen - 0.001:
 			continue
 		pts.append(_edge_point(e_a, _trav_to_s(side_a, i)))
 		qs.append(e_a.p0.lerp(e_a.p1, _trav_to_s(side_a, i)))
@@ -1669,10 +1924,10 @@ func _emit_fillet(c: Vector2i, k: int, buckets: Dictionary) -> void:
 	arc_q.append(b_q)
 	pts.append_array(arc_p)
 	qs.append_array(arc_q)
-	along = _edge_params(e_b, 0.0, flen)
+	along = _edge_params(e_b, 1.0 - flen, 0.0)
 	# 逆序补上结束边上的沿途顶点.
 	for i in range(along.size() - 1, -1, -1):
-		if along[i] <= 0.001 or along[i] >= 1.0 - flen - 0.001:
+		if along[i] <= 1.0 - flen + 0.001 or along[i] >= 0.999:
 			continue
 		pts.append(_edge_point(e_b, _trav_to_s(side_b, along[i])))
 		qs.append(e_b.p0.lerp(e_b.p1, _trav_to_s(side_b, along[i])))
@@ -1712,15 +1967,35 @@ func _emit_fillet(c: Vector2i, k: int, buckets: Dictionary) -> void:
 		key, back, STRIP_RIM_INK if back else STRIP_RIM, false)
 
 
+# 查某格坐标离最近石阶格的距离(用于崖沿草皮在石阶转角处平滑收窄).
+func _stair_taper(pos: Vector2) -> float:
+	var cx := roundi(pos.x)
+	var cy := roundi(pos.y)
+	var best := 10.0
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var cc := Vector2i(cx + dx, cy + dy)
+			if is_stair(cc):
+				# 到石阶格矩形边界的切比雪夫外距
+				var ex := maxf(absf(pos.x - float(cc.x)) - 0.5, 0.0)
+				var ey := maxf(absf(pos.y - float(cc.y)) - 0.5, 0.0)
+				best = minf(best, maxf(ex, ey))
+	if best >= 0.38:
+		return 1.0
+	return smoothstep(0.0, 0.38, best)
+
+
 # 沿一条崖沿折线发 --
 # 崖壁 加 崖脚投影 加 悬挑的草皮(进崖壁条带, 草皮画在崖壁之后),
 # 台顶内侧的深色边(进台顶条带, 画在台顶之后).
 # 比崖脚还矮的段不发; rim only 只发深色边.
 # apron -- 崖沿往台内缩的时候, 崖脚和矮一格的直边之间会露缝, 补一条矮那一层的台面.
+# weld0/weld1 -- 折线首/尾顶点的草皮与深色边偏移覆盖值([lip, rim]), 供切角弧线与边折线端点对齐.
 func _emit_wall(buckets: Dictionary, owner: Vector2i, lows: Array[Vector2i], sigma_low: float,
 		p: PackedVector2Array, q: PackedVector2Array, zt: PackedFloat32Array,
 		nrm: PackedVector2Array, sh: PackedFloat32Array,
-		top_key: int, rim_only: bool, rim_mode: float, apron: bool) -> void:
+		top_key: int, rim_only: bool, rim_mode: float, apron: bool,
+		weld0: Array = [], weld1: Array = []) -> void:
 	# 采样点数量.
 	var n := p.size()
 	if n < 2:
@@ -1747,11 +2022,9 @@ func _emit_wall(buckets: Dictionary, owner: Vector2i, lows: Array[Vector2i], sig
 	# 所属格是否是石阶.
 	var stair := is_stair(owner)
 	# 草皮厚度 -- 坡道侧壁厚一些; 石阶不挂草皮. 厚度写进顶点色的 alpha( 乘 64)带给着色器
-	var lip := lip_px
+	var base_lip := lip_px
 	if not stair and is_ramp(owner):
-		lip = maxf(lip_px, ramp_lip_px)
-	# 草皮厚度归一值.
-	var lip_a := lip / 64.0
+		base_lip = maxf(lip_px, ramp_lip_px)
 	# 崖壁条带.
 	var wall_bucket: _Bucket = null
 	# 崖壁条带基准纵坐标.
@@ -1771,95 +2044,158 @@ func _emit_wall(buckets: Dictionary, owner: Vector2i, lows: Array[Vector2i], sig
 	# 崖脚下是否是水的数值.
 	var wcol := 1.0 if water else 0.0
 	# 顶点色的 g 等于 (t 加 1) / 2 -- 崖沿 1, 崖脚 0.5, 投影带底 0
-	var c_top := Color(0.5, 1.0, wcol, lip_a)
+	var c_top := Color(0.5, 1.0, wcol, base_lip / 64.0)
 	# 崖脚顶点颜色.
-	var c_foot := Color(0.5, 0.5, wcol, lip_a)
+	var c_foot := Color(0.5, 0.5, wcol, base_lip / 64.0)
 	# 投影底顶点颜色.
-	var c_deep := Color(0.5, 0.0, wcol, lip_a)
+	var c_deep := Color(0.5, 0.0, wcol, base_lip / 64.0)
 	# 草皮起点顶点颜色.
-	var lip_col0 := Color(0.25, 0.0, STRIP_LIP, lip_a)
+	var lip_col0 := Color(0.25, 0.0, STRIP_LIP, base_lip / 64.0)
 	# 草皮终点顶点颜色.
-	var lip_col1 := Color(0.25, 1.0, STRIP_LIP, lip_a)
+	var lip_col1 := Color(0.25, 1.0, STRIP_LIP, base_lip / 64.0)
+
+	# 预计算整条折线每段的屏幕端点、朝向和正面标记, 以便共享顶点等厚斜接草皮(杜绝拐角尖刺/缺口)
+	var seg_valid := PackedByteArray()
+	var seg_front := PackedByteArray()
+	var seg_a := PackedFloat32Array()
+	var seg_b := PackedFloat32Array()
+	var seg_n_scr := PackedVector2Array()
+	var seg_e0 := PackedVector2Array()
+	var seg_e1 := PackedVector2Array()
+	seg_valid.resize(n - 1)
+	seg_front.resize(n - 1)
+	seg_a.resize(n - 1)
+	seg_b.resize(n - 1)
+	seg_n_scr.resize(n - 1)
+	seg_e0.resize(n - 1)
+	seg_e1.resize(n - 1)
+	for i in n - 1:
+		var h0 := zt[i] - zb[i]
+		var h1 := zt[i + 1] - zb[i + 1]
+		if h0 <= 0.0 and h1 <= 0.0:
+			seg_valid[i] = 0
+			continue
+		seg_valid[i] = 1
+		var a0 := 0.0 if h0 > 0.0 else h0 / (h0 - h1)
+		var a1 := 1.0 if h1 > 0.0 else h0 / (h0 - h1)
+		seg_a[i] = a0
+		seg_b[i] = a1
+		var p0 := p[i].lerp(p[i + 1], a0)
+		var p1 := p[i].lerp(p[i + 1], a1)
+		var t0 := lerpf(zt[i], zt[i + 1], a0)
+		var t1 := lerpf(zt[i], zt[i + 1], a1)
+		var e0 := _screen(p0.x, p0.y, t0)
+		var e1 := _screen(p1.x, p1.y, t1)
+		seg_e0[i] = e0
+		seg_e1[i] = e1
+		var out := (nrm[i] + nrm[i + 1]).normalized()
+		seg_front[i] = 1 if (not rim_only and out.x + out.y > 0.02) else 0
+		# 屏幕空间垂直于当前段的单位外法线 -- 长度恒为 1, 绝不会像格空间除法那样在陡侧壁暴涨成尖刺
+		var es := e1 - e0
+		var es_len := es.length()
+		var perp := Vector2(0.0, 1.0)
+		if es_len > 0.5:
+			perp = Vector2(-es.y / es_len, es.x / es_len)
+			var out_scr := Vector2((out.x - out.y) * half_w, (out.x + out.y) * half_h)
+			if perp.dot(out_scr) < 0.0:
+				perp = -perp
+		if seg_front[i] == 1 and perp.y < 0.15:
+			perp = Vector2(perp.x, 0.15).normalized()
+		seg_n_scr[i] = perp
+
+	# 整条折线每个顶点的共享草皮偏移(斜接并限幅) + 深色边共享偏移(逐顶点斜接, 相邻段共用同一内角点, 杜绝竖缝) + 贴近石阶处的平滑收窄系数
+	var v_lip_off := PackedVector2Array()
+	var v_rim_off := PackedVector2Array()
+	var v_taper := PackedFloat32Array()
+	v_lip_off.resize(n)
+	v_rim_off.resize(n)
+	v_taper.resize(n)
+	for i in n:
+		v_taper[i] = 1.0 if stair else _stair_taper(q[i])
+		# 草皮偏移
+		if stair or base_lip <= 0.5:
+			v_lip_off[i] = Vector2.ZERO
+		else:
+			var has_prev := i > 0 and seg_valid[i - 1] == 1 and seg_front[i - 1] == 1
+			var has_next := i < n - 1 and seg_valid[i] == 1 and seg_front[i] == 1
+			var off := Vector2.ZERO
+			if has_prev and has_next:
+				var n_avg := (seg_n_scr[i - 1] + seg_n_scr[i]).normalized()
+				if n_avg.length_squared() < 0.01:
+					n_avg = seg_n_scr[i]
+				var denom := maxf(n_avg.dot(seg_n_scr[i]), 0.78)
+				off = n_avg * minf(base_lip / denom, base_lip * 1.25)
+			elif has_prev:
+				off = seg_n_scr[i - 1] * base_lip
+			elif has_next:
+				off = seg_n_scr[i] * base_lip
+			v_lip_off[i] = off * v_taper[i]
+		# 深色边偏移(正/背面共用同一套逐顶点斜接, 方向: 正面朝台内, 背面朝台外)
+		var rim_base := rim_px * (0.45 + 0.55 * v_taper[i])
+		if stair or rim_base <= 0.01:
+			v_rim_off[i] = Vector2.ZERO
+		else:
+			var rim_prev := i > 0 and seg_valid[i - 1] == 1
+			var rim_next := i < n - 1 and seg_valid[i] == 1
+			var d_prev := (seg_n_scr[i - 1] if seg_front[i - 1] == 0 else -seg_n_scr[i - 1]) if rim_prev else Vector2.ZERO
+			var d_next := (seg_n_scr[i] if seg_front[i] == 0 else -seg_n_scr[i]) if rim_next else Vector2.ZERO
+			var roff := Vector2.ZERO
+			if rim_prev and rim_next:
+				var r_avg := (d_prev + d_next).normalized()
+				if r_avg.length_squared() < 0.01:
+					r_avg = d_next
+				var r_denom := maxf(r_avg.dot(d_next), 0.78)
+				roff = r_avg * minf(rim_base / r_denom, rim_px * 1.25)
+			elif rim_prev:
+				roff = d_prev * rim_base
+			elif rim_next:
+				roff = d_next * rim_base
+			v_rim_off[i] = roff
+
+	# 两端焊接: 覆盖首/尾顶点的草皮与深色边偏移, 和相邻折线的端点取同一向量, 跨折线不留缝
+	if weld0.size() >= 2:
+		v_lip_off[0] = weld0[0]
+		v_rim_off[0] = weld0[1]
+	if weld1.size() >= 2:
+		v_lip_off[n - 1] = weld1[0]
+		v_rim_off[n - 1] = weld1[1]
 
 	# 逐段处理折线.
 	for i in n - 1:
-		# 起点端相对崖脚高度.
-		var h0 := zt[i] - zb[i]
-		# 终点端相对崖脚高度.
-		var h1 := zt[i + 1] - zb[i + 1]
-		if h0 <= 0.0 and h1 <= 0.0:
+		if seg_valid[i] == 0:
 			continue
-		# 起点端裁剪比例.
-		var a0 := 0.0
-		# 终点端裁剪比例.
-		var a1 := 1.0
-		if h0 <= 0.0:
-			a0 = h0 / (h0 - h1)
-		elif h1 <= 0.0:
-			a1 = h0 / (h0 - h1)
-		# 裁剪后的起点位置.
+		var a0 := seg_a[i]
+		var a1 := seg_b[i]
 		var p0 := p[i].lerp(p[i + 1], a0)
-		# 裁剪后的终点位置.
 		var p1 := p[i].lerp(p[i + 1], a1)
-		# 裁剪后的起点格坐标.
 		var q0 := q[i].lerp(q[i + 1], a0)
-		# 裁剪后的终点格坐标.
 		var q1 := q[i].lerp(q[i + 1], a1)
-		# 裁剪后的起点顶面高度.
 		var t0 := lerpf(zt[i], zt[i + 1], a0)
-		# 裁剪后的终点顶面高度.
 		var t1 := lerpf(zt[i], zt[i + 1], a1)
-		# 裁剪后的起点崖脚高度.
 		var b0 := lerpf(zb[i], zb[i + 1], a0)
-		# 裁剪后的终点崖脚高度.
 		var b1 := lerpf(zb[i], zb[i + 1], a1)
-		# 当前段平均朝外法线.
 		var out := (nrm[i] + nrm[i + 1]).normalized()
-		# 当前段方向向量.
-		var d := (p1 - p0).normalized()
-		# 起点在屏幕上的位置.
-		var e0 := _screen(p0.x, p0.y, t0)
-		# 终点在屏幕上的位置.
-		var e1 := _screen(p1.x, p1.y, t1)
-		# 这一段是不是背对镜头(法线在屏幕上不朝下) -- 背面的崖壁看不见, 只勾带墨线的深色边.
-		# 直边由调用者分好了正反面; 切圆, 补圆的弧线一半朝前一半朝后, 只能一段一段地判.
-		var seg_back := rim_only or out.x + out.y <= 0.02
+		var e0 := seg_e0[i]
+		var e1 := seg_e1[i]
+		var seg_back := seg_front[i] == 0
 		if not stair:
-			# 台顶内侧的深色边
-			var kv := _vertical_per_cell(d, -out)
-			if kv > half_h * 0.5:
-				# 深色边沿法线缩进的格长.
-				var lam := rim_px / kv
-				# 缩进后的起点格坐标.
-				var qd0 := q0 - out * lam
-				# 缩进后的终点格坐标.
-				var qd1 := q1 - out * lam
-				# 缩进后的起点屏幕位置.
-				var g0 := _screen(p0.x - out.x * lam, p0.y - out.y * lam, surface_height(owner, p0 - out * lam))
-				# 缩进后的终点屏幕位置.
-				var g1 := _screen(p1.x - out.x * lam, p1.y - out.y * lam, surface_height(owner, p1 - out * lam))
-				# 深色边使用的模式.
-				var mode: float = rim_mode if not seg_back else STRIP_RIM_INK
-				_poly_ex(top_bucket, top_band, PackedVector2Array([e0, e1, g1, g0]),
-					PackedVector2Array([q0, q1, qd1, qd0]),
-					PackedColorArray([Color(0.25, 0.0, mode, 1.0), Color(0.25, 0.0, mode, 1.0),
-						Color(0.25, 1.0, mode, 1.0), Color(0.25, 1.0, mode, 1.0)]))
+			# 台顶内侧的深色边(逐顶点共享斜接偏移, 并在石阶转角平滑收窄)
+			var rim0 := v_rim_off[i] * (1.0 - a0)
+			var rim1 := v_rim_off[i + 1] * a1
+			var g0 := e0 + rim0
+			var g1 := e1 + rim1
+			# 外行 UV 跟着屏幕偏移走(换回格坐标): 正面沿偏移进台内, 背面反向进台内, 纹理自然延续且不串到水色
+			var rim_flip := -1.0 if seg_back else 1.0
+			var rim_q0 := q0 + _scr_to_grid(rim0 * rim_flip)
+			var rim_q1 := q1 + _scr_to_grid(rim1 * rim_flip)
+			# 深色边使用的模式.
+			var mode: float = rim_mode if not seg_back else STRIP_RIM_INK
+			_poly_ex(top_bucket, top_band, PackedVector2Array([e0, e1, g1, g0]),
+				PackedVector2Array([q0, q1, rim_q1, rim_q0]),
+				PackedColorArray([Color(0.25, 0.0, mode, 1.0), Color(0.25, 0.0, mode, 1.0),
+					Color(0.25, 1.0, mode, 1.0), Color(0.25, 1.0, mode, 1.0)]))
 		if seg_back:
 			continue
-		# 悬挑在崖壁上方的草皮 -- 先算好, 画在崖壁之后
-		var lip_pts := PackedVector2Array()
-		# 草皮贴图坐标列表.
-		var lip_uvs := PackedVector2Array()
-		if not stair:
-			# 草皮沿法线方向的竖向换算.
-			var kv := _vertical_per_cell(d, out)
-			if kv > half_h * 0.5:
-				# 草皮沿法线伸出的格长.
-				var lam := lip / kv
-				# 草皮在屏幕上的外扩向量.
-				var ov := Vector2((out.x - out.y) * half_w, (out.x + out.y) * half_h) * lam
-				lip_pts = PackedVector2Array([e0, e1, e1 + ov, e0 + ov])
-				lip_uvs = PackedVector2Array([q0, q1, q1, q0])
 		# 崖壁
 		var uv0 := Vector2(lerpf(sh[i], sh[i + 1], a0), maxf(t0 - b0, 0.0) / 2048.0)
 		# 终点贴图坐标.
@@ -1880,8 +2216,16 @@ func _emit_wall(buckets: Dictionary, owner: Vector2i, lows: Array[Vector2i], sig
 			PackedVector2Array([f0, f1, f1 + Vector2(0.0, skirt_px), f0 + Vector2(0.0, skirt_px)]),
 			PackedVector2Array([uv0, uv1, uv1, uv0]),
 			PackedColorArray([c_foot, c_foot, c_deep, c_deep]))
-		if lip_pts.size() == 4:
-			_poly_ex(wall_bucket, wall_band, lip_pts, lip_uvs, PackedColorArray([lip_col0, lip_col0, lip_col1, lip_col1]))
+		# 悬挑在崖壁上方的草皮 -- 共享顶点偏移, 整条崖壁/拐角连成无刺丝带
+		if not stair and base_lip > 0.5:
+			var off0 := v_lip_off[i] * (1.0 - a0)
+			var off1 := v_lip_off[i + 1] * a1
+			if off0.length() > 0.5 or off1.length() > 0.5:
+				var lip_pts := PackedVector2Array([e0, e1, e1 + off1, e0 + off0])
+				# 外行 UV 跟着草皮偏移走(换回格坐标), 草皮纹理自然延续
+				var lip_uvs := PackedVector2Array([q0, q1, q1 + _scr_to_grid(off1), q0 + _scr_to_grid(off0)])
+				_lip_queue.append([wall_bucket, wall_band, lip_pts, lip_uvs,
+					PackedColorArray([lip_col0, lip_col0, lip_col1, lip_col1])])
 		# 崖脚补片
 		if apron:
 			# 起点相对格坐标的内缩量.
@@ -1904,12 +2248,17 @@ func _emit_cell(c: Vector2i, buckets: Dictionary) -> void:
 	var lv := get_level(c)
 	if lv <= 0:
 		return
-	# 当前格坡道方向码.
-	var rp := get_ramp(c) & 7
+	# 当前格完整坡道码与方向码.
+	var raw_rp := get_ramp(c)
+	var rp := raw_rp & 7
 	# 当前格的斜向排序坐标.
 	var sigma := float(c.x + c.y)
-	# 坡道按低一层归入条带, 保证站在坡上的物件排在它前面
-	var level_key := float(lv) if rp == 0 else float(lv - 1)
+	# 坡道/多段山坡按本格最低高程归入条带(多段坡按格序号 k/n 递增), 既在相邻矮台崖壁之后, 又在站立物件之前
+	var level_key := float(lv)
+	if rp != 0:
+		var steps := float(((raw_rp >> 6) & 3) + 1)
+		var step_idx := 0.0 if (raw_rp & RAMP_STAIR) != 0 else float((raw_rp >> 4) & 3)
+		level_key = float(lv - 1) + step_idx / steps
 	# 当前格的台顶条带键.
 	var top_key := _key(half_h * sigma + level_key * rise * 0.5 + half_h - 0.5)
 	_emit_top(c, buckets, top_key)

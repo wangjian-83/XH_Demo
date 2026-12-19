@@ -33,7 +33,7 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(0.5).timeout
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _shapes: Dictionary = view.get("loader").get("interactShapes")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
 	print("PROBE shapes keys=%d footprints=%d" % [_shapes.size(), _footprints.size()])

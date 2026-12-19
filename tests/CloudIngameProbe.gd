@@ -39,8 +39,8 @@ func Run() -> void:
 
 	# 直接塞排班表：无头起世界时 _now_hour 还是 0，debug_set_weather 的条目会在第一次 tick 被清掉。
 	var _weather = _view.get("WeatherLayer")
-	var _events = _view.get("loader").get("_worldEvents")
-	var _hero: Vector2i = _view.get("heroView").get("_heroCell")
+	var _events = _view.get("loader").get("worldEvents")
+	var _hero: Vector2i = _view.get("HeroView").get("HeroCell")
 	var _eventList: Array = _events.ActiveWeather()
 	_eventList.clear()
 	_eventList.append({"kind": "cloud", "cell": _hero, "radius": 50, "until": 99999.0})
@@ -64,7 +64,7 @@ func Run() -> void:
 		str(_weather.get("cloudArea")), str((_view.get("MapRoot") as Node2D).position)])
 	var _mat := _cloud.material as ShaderMaterial
 	print("CLOUDGAME atlas=%s slots=%s uniforms=%s/%s/%s" % [
-		str(_mat.get_shader_parameter("cloud_atlas") != null), str(_slots),
+		str(_mat.get_shader_parameter("cloudTex0") != null), str(_slots),
 		str(_mat.get_shader_parameter("cloud0")), str(_mat.get_shader_parameter("cloud1")),
 		str(_mat.get_shader_parameter("cloud2"))])
 	var _hud := _view.get_node_or_null("HUD") as CanvasLayer

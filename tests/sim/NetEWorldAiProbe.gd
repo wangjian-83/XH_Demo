@@ -117,7 +117,7 @@ func TestViewOwnershipGuard() -> void:
 		_file.close()
 	Check(not _src.is_empty(), "能读取 WorldView.gd")
 	for _direct in ["monsterBrains[", "npcBrain.TickNpcAI(", "monsterScheduler.Tick(",
-			"control.tick(delta)"]:
+			"control.Tick(delta)"]:
 		Check(not _src.contains(str(_direct)), "视图无 AI 格直写（%s）" % str(_direct))
 	for _delegated in ["sim.Tick(", "sim.TickInteraction(", "sim.DigLedger(", "sim.GameHours("]:
 		Check(_src.contains(str(_delegated)), "视图经 %s 委托" % str(_delegated))

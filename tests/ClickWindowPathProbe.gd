@@ -70,10 +70,10 @@ func Check(ok: bool, name: String, detail: String) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _w := int(view.get("loader").get("_mapW"))
-	var _h := int(view.get("loader").get("_mapH"))
-	var _start: Vector2i = view.get("heroView").get("_heroCell")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _w := int(view.get("loader").get("MapW"))
+	var _h := int(view.get("loader").get("MapH"))
+	var _start: Vector2i = view.get("HeroView").get("HeroCell")
 	print("PROBE map=%dx%d hero=%s" % [_w, _h, str(_start)])
 
 	# ---- A 普通可走目标
@@ -83,14 +83,14 @@ func Run() -> void:
 	else:
 		var _clickUs := Click(_target)
 		Check(_clickUs < 5000, "点击不阻塞", "call=%.2fms" % (float(_clickUs) / 1000.0))
-		Check(await WaitStarted(), "窗口寻路起步", "pending=%s" % str(view.get("inputView").SimPathPending()))
+		Check(await WaitStarted(), "窗口寻路起步", "pending=%s" % str(view.get("InputView").SimPathPending()))
 		await WaitFinished()
-		Check(Vector2i(view.get("heroView").get("_heroCell")) == _target, "走到可走目标", "end=%s target=%s" % [
-			str(view.get("heroView").get("_heroCell")), str(_target)])
+		Check(Vector2i(view.get("HeroView").get("HeroCell")) == _target, "走到可走目标", "end=%s target=%s" % [
+			str(view.get("HeroView").get("HeroCell")), str(_target)])
 		print("  INFO A frame_max=%.2fms" % (float(maxFrameUs) / 1000.0))
 
 	# ---- B 红格目标
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _solid := PickSolid(_grid, _start, _w, _h, 3, 8)
@@ -101,7 +101,7 @@ func Run() -> void:
 		Check(_clickUs < 5000, "红格点击不阻塞", "call=%.2fms" % (float(_clickUs) / 1000.0))
 		var _started := await WaitStarted()
 		await WaitFinished()
-		var _end: Vector2i = view.get("heroView").get("_heroCell")
+		var _end: Vector2i = view.get("HeroView").get("HeroCell")
 		Check(_started and not _grid.is_point_solid(_end), "红格落到可走格", "solid=%s end=%s" % [
 			str(_solid), str(_end)])
 		Check(Closer(_end, _solid, _start, _h), "红格方向正确", "end=%s click=%s from=%s" % [
@@ -109,7 +109,7 @@ func Run() -> void:
 		print("  INFO B frame_max=%.2fms" % (float(maxFrameUs) / 1000.0))
 
 	# ---- C 同一帧连点三次
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _targets := PickWalkables(_grid, _start, _w, _h, 2, 5, 3)
@@ -123,20 +123,20 @@ func Run() -> void:
 			float(_lastClickUs) / 1000.0))
 		var _started := await WaitStarted()
 		await WaitFinished()
-		var _end: Vector2i = view.get("heroView").get("_heroCell")
+		var _end: Vector2i = view.get("HeroView").get("HeroCell")
 		Check(_started and _end == _targets[2], "连点只走最后一次", "end=%s last=%s" % [
 			str(_end), str(_targets[2])])
 		print("  INFO C frame_max=%.2fms" % (float(maxFrameUs) / 1000.0))
 
 	# ---- D 天灾刚改过网格修订号时点红格
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _solid2 := PickSolid(_grid, _start, _w, _h, 3, 8)
 	if _solid2.x < 0:
 		Check(false, "改网格后找红格", "无")
 	else:
-		var _disaster = view.get("loader").get("disasterLayer")
+		var _disaster = view.get("loader").get("DisasterLayer")
 		if _disaster != null:
 			_disaster.GridRev += 1
 		var _clickUs := Click(_solid2)
@@ -144,7 +144,7 @@ func Run() -> void:
 			float(_clickUs) / 1000.0))
 		var _started := await WaitStarted()
 		await WaitFinished()
-		Check(_started, "改网格后任务仍完成", "end=%s" % str(view.get("heroView").get("_heroCell")))
+		Check(_started, "改网格后任务仍完成", "end=%s" % str(view.get("HeroView").get("HeroCell")))
 		print("  INFO D frame_max=%.2fms" % (float(maxFrameUs) / 1000.0))
 
 	print("RESULT: %d passed, %d failed" % [passed, failed])
@@ -163,18 +163,18 @@ func Click(cell: Vector2i) -> int:
 func WaitStarted(limitFrames := 600) -> bool:
 	var _frames := 0
 	while _frames < limitFrames:
-		if bool(view.get("heroView").get("_moving")):
+		if bool(view.get("HeroView").get("moving")):
 			return true
-		if not bool(view.get("inputView").SimPathPending()):
+		if not bool(view.get("InputView").SimPathPending()):
 			return false
 		_frames += 1
 		await get_tree().process_frame
-	return bool(view.get("heroView").get("_moving"))
+	return bool(view.get("HeroView").get("moving"))
 
 
 func WaitFinished(limitMs := 60000) -> void:
 	var _deadline := Time.get_ticks_msec() + limitMs
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 	await get_tree().process_frame
 	trackFrames = false

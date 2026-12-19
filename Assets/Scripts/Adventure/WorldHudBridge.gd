@@ -87,8 +87,6 @@ const HERO_HIP_UV_Y := 0.62
 const HERO_SPEED_PX := 300.0
 # NPC 行走速度相对缩放
 const NPC_WALK_SPEED_SCALE := 0.35
-# 怪物默认 AI 行为树
-const MONSTER_AI_DEFAULT := "monsterGuardBt"
 # 怪物 AI 状态同步间隔秒数
 const MONSTER_AI_SYNC_SECONDS := 0.5
 # NPC AI 暂停后恢复的缓冲秒数
@@ -626,9 +624,21 @@ func MakeHudClickThrough(node: Node) -> void:
 
 # 开始加载显示并重置进度
 func LoadingBegin() -> void:
+	LoadingUI.call("setTitle", "正在进入世界")
 	loadingRoot.visible = true
 	loadingRoot.modulate.a = 1.0
 	SetLoading(0.0, "准备地图数据")
+
+
+func beginReturnProgress(title: String) -> void:
+	LoadingUI.call("setTitle", title)
+	loadingRoot.modulate.a = 1.0
+	loadingRoot.visible = true
+	SetLoading(0.0, "准备处理")
+
+
+func hideReturnProgress() -> void:
+	loadingRoot.visible = false
 
 
 # 结束加载显示并淡出加载界面
@@ -866,16 +876,16 @@ func OnBigMapCellPicked(cell: Vector2i) -> void:
 
 
 # 聊天回显统一走 UI 底栏,HudBar 没挂上时丢弃
-func PushChat(text: String, channel: String = "", subchannel: String = "") -> void:
+func PushChat(text: String, channel: String = "", subchannel: String = "", speakerName: String = "", targetName: String = "") -> void:
 	if hud != null:
-		hud.PushChat(text, channel, subchannel)
+		hud.PushChat(text, channel, subchannel, speakerName, targetName)
 
 
 # UI 底栏发上来的聊天行,斜杠命令是世界的活,普通行回显进对应频道与子频道
 func OnChatSubmitted(line: String, channel: String = "world", subchannel: String = "") -> void:
 	if TryDebugCommand(line):
 		return
-	PushChat("我：" + line, channel, subchannel)
+	PushChat("我：" + line, channel, subchannel, "我")
 
 
 # 输入框命令,斜杠 m 按坐标传送,坐标从 1 起,中英文逗号都认

@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	var _interaction = view.get("loader").get("interaction")
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _inn := {}
 	for _raw in _store.All():
 		if _raw is Dictionary and str((_raw as Dictionary).get("variant", "")) == "inn":

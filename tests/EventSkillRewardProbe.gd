@@ -27,7 +27,7 @@ func Run() -> void:
 	var _dataServiceScript = load("res://Assets/Scripts/Data/DataService.gd")
 	var _metaServiceScript = load("res://Assets/Scripts/Meta/MetaService.gd")
 	var _data = _dataServiceScript.new()
-	if not _data.setup(FakeModule.new()):
+	if not _data.Setup(FakeModule.new()):
 		printerr("DataService.setup 失败")
 		quit(1)
 		return
@@ -41,7 +41,7 @@ func Run() -> void:
 
 	var _host = (load("res://Assets/Scripts/Adventure/NpcDialogueHost.gd") as GDScript).new()
 	root.add_child(_host)
-	_host.setup()
+	_host.Setup()
 
 	_host.call("RunReward", {"Rewards": [{"Type": "skill", "Id": "6"}]})
 	var _unlocked: Array = _meta.Meta().get("unlockedSkills", [])

@@ -37,12 +37,12 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(1.0).timeout
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
-	var _stream = view.get("loader").get("objectStream")
-	var _store = view.get("loader").get("objectStore")
-	var _fog = view.get("_fogLayer")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	print("FPROBE hero=%s map=%dx%d" % [str(_hero), int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH"))])
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
+	var _stream = view.get("loader").get("ObjectStream")
+	var _store = view.get("loader").get("ObjectStore")
+	var _fog = view.get("FogLayer")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	print("FPROBE hero=%s map=%dx%d" % [str(_hero), int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH"))])
 	print("FPROBE stream_rect=%s" % str(_stream.get("streamRect")))
 	var _objectSpecs: Dictionary = _stream.get("objectSpecs")
 	var _cellTokens: Dictionary = _stream.get("cellTokens")

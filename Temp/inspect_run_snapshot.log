@@ -1,5 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-RUN_SNAPSHOT size=1024,1024 seed=817400990.0 groups=0 npcs=0
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

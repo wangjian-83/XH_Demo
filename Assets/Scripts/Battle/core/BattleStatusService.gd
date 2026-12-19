@@ -222,8 +222,9 @@ static func IsHarmful(statusId: String, defs: Variant) -> bool:
 static func CanReceiveEffect(unit: Dictionary, effect: Dictionary, defs: Variant) -> bool:
 	if IsImmune(unit):
 		return false
-	# 效果类型统一小写 .
-	var _effectType := str(effect.get("type", "")).to_lower().replace(" ", "_")
+	# 效果类型: 原样优先匹配驼峰写法, 全小写写法兜底 .
+	var _effectTypeRaw := str(effect.get("type", "")).strip_edges().replace(" ", "_")
+	var _effectType := _effectTypeRaw if _effectTypeRaw in ["trueDamage", "drainResource", "applyStatus", "modifyAttribute"] else _effectTypeRaw.to_lower()
 	# 伤害与吸资源类算有害 .
 	var _harmful := _effectType == "damage" or _effectType == "trueDamage" or _effectType == "truedamage" or _effectType == "drainResource" or _effectType == "drainresource"
 	if _effectType == "status" or _effectType == "applyStatus" or _effectType == "applystatus":

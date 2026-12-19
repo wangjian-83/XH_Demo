@@ -45,6 +45,8 @@ const FIELDS := {
 	"talk": ["dist"],
 	"provoke": ["target", "dist", "reach", "hold", "focus", "event", "selfEvent", "once", "repeat"],
 	"soothe": ["target", "dist", "reach", "hold", "focus", "event", "once", "repeat"],
+	"perform": ["type", "anim", "target", "targetFilter", "dist", "reach", "hold", "focus",
+		"event", "selfEvent", "line", "once", "repeat"],
 	"vandalize": ["dist", "reach", "hold", "witness", "event", "once", "repeat"],
 	"hide": [],
 	"say": ["line", "target"],

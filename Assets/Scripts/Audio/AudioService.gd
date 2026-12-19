@@ -708,8 +708,10 @@ func PlayerOfHandle(handle: int) -> Node:
 
 ## 把衰减模型名解析为引擎枚举值
 func AttenuationModel(name: String) -> int:
-	match name.to_lower():
-		"inverseSquare", "square":
+	# 原样优先匹配驼峰写法, 全小写写法兜底
+	var _model := name.strip_edges() if name.strip_edges() in ["inverseSquare", "logarithmic"] else name.to_lower()
+	match _model:
+		"inverseSquare", "square", "inversesquare":
 			return AudioStreamPlayer3D.ATTENUATION_INVERSE_SQUARE_DISTANCE
 		"logarithmic", "log":
 			return AudioStreamPlayer3D.ATTENUATION_LOGARITHMIC

@@ -378,7 +378,7 @@ func TestWorkConsumes() -> void:
 	_world.state["hero"] = Vector2i(35, 20)
 	_world.state["WorkPoint"] = Vector2i(11, 10)
 	var _s := CreateSpawn(_world, Vector2i(10, 10), Vector2i(10, 10))
-	_s.obj["worldAi"] = "enemyHeroBt"
+	_s.obj["teamKind"] = "elite"
 	_s.service.reply = {"state": "work", "action": {"action": "work", "duration": 0.2}}
 	Tick(_s.brain, 2.0)
 	Check(maxi(absi(_s.brain.Cell().x - 11), absi(_s.brain.Cell().y - 10)) <= 1,
@@ -399,7 +399,7 @@ func TestWorkVisual() -> void:
 	_token.add_child(_sprite)
 	_world.token = _token
 	var _s := CreateSpawn(_world, Vector2i(10, 10), Vector2i(10, 10))
-	_s.obj["worldAi"] = "enemyHeroBt"
+	_s.obj["teamKind"] = "elite"
 	_s.service.reply = {"state": "work", "action": {"action": "work", "duration": 10}}
 	Tick(_s.brain, 0.4)
 	var _mark := _token.get_node_or_null("MonsterWorkMark") as Label

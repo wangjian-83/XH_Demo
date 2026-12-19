@@ -7,6 +7,7 @@ extends Node
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
 # 预加载跑局快照脚本, 用于快照读写和迷雾打包 .
 const RUN_SNAPSHOT := preload("res://Assets/Scripts/Adventure/RunSnapshot.gd")
+const exitResumeStore := preload("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
 # 全局常量脚本, 读取地图索引路径 .
 const CONST_DEFINE := preload("res://Assets/Scripts/Core/define/ConstDefine.gd")
 
@@ -20,10 +21,9 @@ var snapshotEnabled := false
 var restored := false
 # 本局是否已经结束 .
 var runEnded := false
-# 关窗通知已经落过一次盘, 后面的退树不再重复写入 .
-var closeWritten := false
-# 激活时存住切后台的信号源, 退树时节点已离树, 不能再走绝对路径取 .
-var tt = null
+# 只在主动返回主页时写入可从营地恢复的记录。
+var homeSaved := false
+var restoredFromExit := false
 
 
 # 构造阶段, 只建状态并登记宿主, 需要时新建快照存储 .
@@ -33,27 +33,16 @@ func Setup(host: Dictionary, store: Variant = null, probeEnabled := false) -> vo
 	if not probeEnabled and SnapshotDisabled():
 		return
 	if self.store == null:
-		self.store = RUN_SNAPSHOT.new()
+		self.store = RUN_SNAPSHOT.forCurrentCharacter(true)
 	snapshotEnabled = true
 
 
-# 就绪阶段, 装载完成后订阅切后台信号 .
+# 保留模块生命周期入口，普通退树和切后台不创建主页记录。
 func Activate() -> void:
-	if not snapshotEnabled:
-		return
-	tt = get_node_or_null("/root/tt")
-	if tt != null and tt.has_signal("on_hide") and not tt.is_connected("on_hide", OnAppHide):
-		tt.connect("on_hide", OnAppHide)
+	pass
 
 
-# 退树阶段, 趁物件, 迷雾和树还能取到补写一次盘, 再断开订阅并清空引用 .
 func Teardown() -> void:
-	if not runEnded and not closeWritten:
-		WriteSnapshot()
-	if tt != null and is_instance_valid(tt) and tt.has_signal("on_hide") \
-			and tt.is_connected("on_hide", OnAppHide):
-		tt.disconnect("on_hide", OnAppHide)
-	tt = null
 	store = null
 	host = {}
 
@@ -84,27 +73,30 @@ static func TemplateSignature() -> String:
 
 
 # 装载开头取快照, 版本, 账号或地图形状任一不符都按空快照处理, 账号不符时清掉旧文件 .
-func Take() -> Dictionary:
-	if not snapshotEnabled or store == null:
+func Take(keepSaved := false, fromExit := false) -> Dictionary:
+	if not keepSaved or not snapshotEnabled or store == null or not ownsCurrentCharacter():
 		return {}
 	# 从存储对象读出快照字典 .
-	var _snap: Dictionary = store.Load()
-	if _snap.is_empty() or int(_snap.get("v", 0)) != RUN_SNAPSHOT.VERSION:
-		return {}
-	if int(_snap.get("uid", 0)) != AccountUid():
-		store.Clear()
-		return {}
-	# 地图模板在编辑器保存过(签名变化)就作废旧跑局快照, 回世界按新模板重新生成 .
-	if str(_snap.get("templateSig", "")) != TemplateSignature():
-		store.Clear()
+	var record = RUN_SNAPSHOT.forCurrentCharacter(false) if fromExit else store
+	var _snap: Dictionary = record.Load()
+	var valid := RUN_SNAPSHOT.isExitRecord(_snap, AccountUid(), characterId()) if fromExit else RUN_SNAPSHOT.isHomeRecord(_snap, AccountUid(), characterId())
+	if not valid:
 		return {}
 	# 取出地图字段, 不是字典时按空快照处理 .
 	var _savedMap: Variant = _snap.get("map", null)
 	if not (_savedMap is Dictionary) or (_savedMap as Dictionary).is_empty():
 		return {}
-	if not ((_savedMap as Dictionary).get("tiles", []) is Array):
+	var tiles: Variant = (_savedMap as Dictionary).get("tiles", [])
+	if not (tiles is Array):
 		return {}
+	if keepSaved:
+		var hero: Variant = _snap.get("hero", [])
+		if (tiles as Array).is_empty() or not (hero is Array) or (hero as Array).size() < 2:
+			return {}
+		if int((_savedMap as Dictionary).get("width", 0)) <= 0 or int((_savedMap as Dictionary).get("height", 0)) <= 0:
+			return {}
 	restored = true
+	restoredFromExit = fromExit
 	return _snap
 
 
@@ -139,13 +131,12 @@ func Apply(snap: Dictionary) -> bool:
 	var _disaster = Call("disasterLayer")
 	if _disaster != null:
 		# 压暗表在装载期被 ResetForMap 清过, 这里灌回去, 后续挂 token 时按格压色 .
-		var _scorched: Dictionary = _disaster.Scorched()
 		# 逐个处理快照里的压暗格 .
 		for _raw in snap.get("scorched", []):
 			# 把原始数据解析成格子 .
 			var _cell := SnapshotCell(_raw)
 			if _cell.x >= 0 and WORLD_LOGIC.InBounds(_cell, _size.x, _size.y):
-				_scorched[_cell] = true
+				_disaster.MarkScorchedCell(_cell)
 	if snap.has("craftCapabilities"):
 		RestoreCraftCapabilities(snap.get("craftCapabilities", []))
 	if snap.has("dig"):
@@ -156,7 +147,7 @@ func Apply(snap: Dictionary) -> bool:
 # 结束本局, 标记本局结束并清掉快照文件 .
 func EndRun() -> void:
 	runEnded = true
-	if snapshotEnabled and store != null:
+	if snapshotEnabled and store != null and ownsCurrentCharacter():
 		store.Clear()
 
 
@@ -197,33 +188,81 @@ func SnapshotDisabled() -> bool:
 	return not _pending.begins_with("user://scenes/")
 
 
-# 切后台回调, 收到 tt 的隐藏信号后不等别的信号, 直接落一次盘 .
-func OnAppHide() -> void:
-	WriteSnapshot()
+# 当前世界绑定的角色必须与名册中的唯一编号一致。
+func ownsCurrentCharacter() -> bool:
+	if store == null or Kernel.Roster == null or not Kernel.Roster.isUniqueId(characterId()):
+		return false
+	return bool(store.homeOnly) and str(store.characterId) == characterId() and int(store.accountUid) == AccountUid() and AccountUid() != 0
 
 
-# 处理窗口关闭通知, 关窗时先写一次快照并记下已写 .
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		WriteSnapshot()
-		closeWritten = true
+# 仅由世界内的返回主页按钮调用。
+func saveForHome() -> bool:
+	var data := prepareHomeRecord()
+	if data.is_empty():
+		return false
+	homeSaved = store.Save(data)
+	return homeSaved
 
 
-# 写入当前跑局快照, 未启用, 本局已结束, 房间模式或地图为空时都不写 .
-func WriteSnapshot() -> void:
-	if not snapshotEnabled or store == null or not IsLoaded():
-		return
-	# 取当前地图, 为空时直接返回 .
-	var _map := Map()
-	if runEnded or RoomMode() or _map.is_empty():
-		return
-	# 打包当前跑局数据 .
-	var _data := CaptureSnapshot()
-	if _data.is_empty():
-		return
-	# 快照绑定账号, 恢复时会校验 uid, 防止多个账号串进度 .
-	_data["uid"] = AccountUid()
-	store.Save(_data)
+func prepareHomeRecord() -> Dictionary:
+	if not snapshotEnabled or not IsLoaded() or RoomMode() or runEnded or not ownsCurrentCharacter():
+		return {}
+	var data := CaptureSnapshot()
+	if data.is_empty():
+		return {}
+	data["uid"] = AccountUid()
+	data["accountId"] = str(AccountUid())
+	data["characterId"] = characterId()
+	data["characterState"] = Kernel.Roster.captureCharacterState(characterId())
+	data["returnHome"] = true
+	data["atSceneSelect"] = true
+	return data
+
+
+func writeHomeRecord(data: Dictionary) -> bool:
+	if data.is_empty() or not ownsCurrentCharacter():
+		return false
+	var worker := Thread.new()
+	if worker.start(Callable(store, "Save").bind(data.duplicate(true))) != OK:
+		homeSaved = store.Save(data)
+		return homeSaved
+	while worker.is_alive():
+		await get_tree().process_frame
+	homeSaved = bool(worker.wait_to_finish())
+	return homeSaved
+
+
+func saveForExit() -> bool:
+	if not snapshotEnabled or not IsLoaded() or RoomMode() or runEnded or not ownsCurrentCharacter():
+		return false
+	var data := CaptureSnapshot()
+	if data.is_empty():
+		return false
+	data["uid"] = AccountUid()
+	data["accountId"] = str(AccountUid())
+	data["characterId"] = characterId()
+	data["characterState"] = Kernel.Roster.captureCharacterState(characterId())
+	data["exitResume"] = true
+	return exitResumeStore.save(AccountUid(), characterId(), data)
+
+
+func characterId() -> String:
+	return Kernel.Roster.CurrentId() if Kernel.Roster != null else ""
+
+
+# 切换失败时撤销本次主页记录。
+func cancelHomeSave() -> void:
+	if homeSaved and store != null:
+		store.Clear()
+	homeSaved = false
+
+
+# 成功返回世界后消耗主页记录，下次需要再次点击返回主页。
+func markPlaying() -> void:
+	if restoredFromExit and ownsCurrentCharacter():
+		exitResumeStore.clear(AccountUid(), characterId())
+	elif snapshotEnabled and restored and ownsCurrentCharacter():
+		store.Clear()
 
 
 # 打包当前跑局, 包含地图, 主角格, 探雾位图, 时钟, 已移除树, 压暗格, 制作能力和挖掘状态 .

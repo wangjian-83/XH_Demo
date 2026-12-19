@@ -12,13 +12,13 @@ var snowPhase := 0.0
 
 
 func _process(delta: float) -> void:
-	# 雪的风程由天气件积分后推下来（wind_time）；独立的截图探针自己按 wind=1 积一份。
+	# 雪的风程由天气件积分后推下来（windTime）；独立的截图探针自己按 wind=1 积一份。
 	if snow == null or not snow.visible:
 		return
 	snowPhase += 1.0 * delta
-	var _material := snow._material as ShaderMaterial
+	var _material := snow.material as ShaderMaterial
 	if _material != null:
-		_material.set_shader_parameter("wind_time", snowPhase)
+		_material.set_shader_parameter("windTime", snowPhase)
 
 
 func _ready() -> void:

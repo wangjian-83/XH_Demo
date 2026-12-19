@@ -32,9 +32,9 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := Vector2i(-1, -1)
 	for _y in range(6, _mapH - 6):
 		for _x in range(6, _mapW - 20):
@@ -52,14 +52,14 @@ func Run() -> void:
 		print("LAT no lane")
 		get_tree().quit(1)
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	# 静止点击：点到 8 格外
 	await Measure("idle", _start + Vector2i(8, 0), 0)
 	await WaitStop()
 	# 移动中点击：先走起来，10 帧后改点更远处
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	view.call("MoveHeroTo", _start + Vector2i(6, 0))
@@ -76,22 +76,22 @@ func Measure(label: String, target: Vector2i, _kind: int) -> void:
 	view.call("TryPlayerMove", target)
 	var _callMs := float(Time.get_ticks_usec() - _t0) / 1000.0
 	var _waited := 0
-	while not bool(view.get("heroView").get("_moving")) and _waited < 600:
+	while not bool(view.get("HeroView").get("moving")) and _waited < 600:
 		await get_tree().process_frame
 		_waited += 1
 	var _ms := float(Time.get_ticks_usec() - _t0) / 1000.0
 	var _frames := Engine.get_process_frames() - _f0
 	print("LAT %s frames=%d ms=%.1f call_ms=%.2f moving=%s" % [
-		label, _frames, _ms, _callMs, str(view.get("heroView").get("_moving"))])
+		label, _frames, _ms, _callMs, str(view.get("HeroView").get("moving"))])
 
 
 func WaitMoving() -> void:
 	var _deadline := Time.get_ticks_msec() + 3000
-	while not bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while not bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 
 
 func WaitStop() -> void:
 	var _deadline := Time.get_ticks_msec() + 20000
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame

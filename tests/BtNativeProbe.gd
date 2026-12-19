@@ -9,8 +9,8 @@ extends SceneTree
 const AISERVICE_SCRIPT := preload("res://Assets/Scripts/AI/AIService.gd")
 const AI_DIR := "res://Assets/Config/ai"
 const GRAPHS := ["monsterGuardBt", "birdFlightBt", "bossControlBt",
-	"贤妻Bt", "泼皮Bt", "商贩Bt", "小翠Bt", "城镇日常Bt"]
-const SUBS := ["泼皮选目标Bt", "贤妻平静Bt", "贤妻生气Bt"]
+	"贤妻Bt", "泼皮Bt", "商贩Bt", "小翠Bt", "城镇日常Bt", "寇仲Bt", "宋玉致Bt"]
+const SUBS := ["泼皮选目标Bt", "贤妻平静Bt", "贤妻生气Bt", "monsterCombatBt"]
 
 var passCount := 0
 var fail := 0
@@ -53,7 +53,7 @@ func Run() -> void:
 	assets = FakeAssets.new()
 	var _module := FakeModule.new()
 	_module.assetsRef = assets
-	Check(bool(service.setup(_module)), "service.setup 成功")
+	Check(bool(service.Setup(_module)), "service.setup 成功")
 	skillTable = BuildSkillTable()
 	for _id in GRAPHS + SUBS:
 		var _path := "%s/%s.json" % [AI_DIR, str(_id)]
@@ -90,6 +90,8 @@ func Run() -> void:
 	CheckVendor()
 	CheckRogue()
 	CheckWife()
+	CheckKouZhong()
+	CheckSongYuzhi()
 	CheckDialogue()
 
 	Finish()
@@ -102,8 +104,8 @@ func CheckMonster() -> void:
 		"追踪中主角贴脸：交战")
 	Expect(_id, {"selfState": "guard", "actorDist": 5.0}, "chase", "chase",
 		"待机中主角 6 格内：追踪")
-	Expect(_id, {"selfState": "chase", "actorDist": 30.0, "homeDist": 3.0},
-		"return", "home", "追踪中主角跑远（>8 格）：回家")
+	Expect(_id, {"selfState": "chase", "chaseDist": 30.0, "homeDist": 3.0},
+		"return", "home", "追踪中目标离追逐起点超过 14 格：回家")
 	Expect(_id, {"selfState": "return", "homeDist": 0.5}, "patrol", "wander",
 		"回家到家门口：闲逛")
 
@@ -186,6 +188,28 @@ func CheckWife() -> void:
 		"躲藏中怒气 < 40：回平静")
 
 
+func CheckKouZhong() -> void:
+	var _id := "寇仲Bt"
+	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"npcSongYuzhi": 3.0}},
+		"subdue", "perform", "夜行中宋玉致靠近：制住")
+	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"npcSongYuzhi": 999.0}},
+		"nightWalk", "wander", "夜行中没人：继续夜行")
+	Expect(_id, {"selfState": "nightWalk", "isDay": true},
+		"idle", "wander", "天亮：回白天闲逛")
+	Expect(_id, {"selfState": "stay", "stateTime": 7.0},
+		"nightWalk", "wander", "僵持满 6 秒：回夜行")
+
+
+func CheckSongYuzhi() -> void:
+	var _id := "宋玉致Bt"
+	Expect(_id, {"selfState": "", "isDay": false},
+		"nightWalk", "wander", "夜里：夜行")
+	Expect(_id, {"selfState": "reply1", "stateTime": 2.0},
+		"stay", "wait", "回嘴后停留等下一句")
+	Expect(_id, {"selfState": "stay", "stateTime": 6.0},
+		"nightWalk", "wander", "僵持满 5 秒：回夜行")
+
+
 func CheckDialogue() -> void:
 	# 商贩：挑衅 → 回怼；招呼 → 招呼；未知 → 默认
 	ExpectEvent("商贩Bt", "rogue.taunt", "vendor.retort")
@@ -200,6 +224,12 @@ func CheckDialogue() -> void:
 	ExpectEvent("贤妻Bt", "unknown.event", "npc.default")
 	ExpectEvent("小翠Bt", "unknown.event", "npc.default")
 	ExpectEvent("城镇日常Bt", "unknown.event", "npc.default")
+	# 大唐双龙传对话链：六句台词按事件 ID 逐句轮转。
+	ExpectEvent("寇仲Bt", "songyuzhi.trade", "kouzhong.tease", "reply1")
+	ExpectEvent("寇仲Bt", "songyuzhi.warn", "kouzhong.mock", "reply2")
+	ExpectEvent("宋玉致Bt", "kouzhong.startle", "songyuzhi.trade", "reply1")
+	ExpectEvent("宋玉致Bt", "kouzhong.tease", "songyuzhi.warn", "reply2")
+	ExpectEvent("宋玉致Bt", "kouzhong.mock", "songyuzhi.calm", "reply3")
 
 
 func Expect(graphId: String, frame: Dictionary, wantState: String,
@@ -212,7 +242,8 @@ func Expect(graphId: String, frame: Dictionary, wantState: String,
 		"%s：%s（state=%s action=%s）" % [graphId, label, _state, _kind])
 
 
-func ExpectEvent(graphId: String, eventId: String, wantLine: String) -> void:
+func ExpectEvent(graphId: String, eventId: String, wantLine: String,
+		wantState: String = "reply") -> void:
 	if not assets.trees.has(graphId):
 		return
 	var _actor := Actor("ev:%s:%s" % [graphId, eventId], graphId)
@@ -223,7 +254,7 @@ func ExpectEvent(graphId: String, eventId: String, wantLine: String) -> void:
 	var _action: Variant = _reply.get("action", {})
 	var _kind := str((_action as Dictionary).get("action", "")) if _action is Dictionary else ""
 	var _line := str((_action as Dictionary).get("line", "")) if _action is Dictionary else ""
-	Check(_state == "reply" and _kind == "say" and _line == wantLine,
+	Check(_state == wantState and _kind == "say" and _line == wantLine,
 		"%s：事件 %s → 说 %s（state=%s action=%s line=%s）"
 		% [graphId, eventId, wantLine, _state, _kind, _line])
 
@@ -233,7 +264,7 @@ func Choose(graphId: String, frame: Dictionary) -> Dictionary:
 		return {}
 	var _actor := Actor("native:%s" % graphId, graphId)
 	var _ctx := Ctx(frame)
-	var _board: Dictionary = service.blackboard(_actor)
+	var _board: Dictionary = service.Blackboard(_actor)
 	if frame.has("emotion.angry"):
 		_board["emotion.angry"] = float(frame["emotion.angry"])
 	if str(assets.trees[graphId].get("unit", "")) == "battle":
@@ -292,7 +323,7 @@ func BuildSkillTable():
 			var _key := str((_row as Dictionary).get("id", ""))
 			if _key.is_valid_float() and is_equal_approx(float(_key), roundf(float(_key))):
 				_key = str(int(float(_key)))
-			_table._rows[_key] = _row
+			_table.rows[_key] = _row
 	return _table
 
 

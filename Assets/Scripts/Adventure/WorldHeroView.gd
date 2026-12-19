@@ -687,7 +687,7 @@ func MakeOutlineMaterial(size: Vector2) -> ShaderMaterial:
 	var _material := ShaderMaterial.new()
 	_material.shader = HERO_GLOW_SHADER
 	_material.set_shader_parameter("strength", 0.0)
-	_material.set_shader_parameter("step_uv", Vector2(HERO_GLOW_WIDTH, HERO_GLOW_WIDTH) / size)
+	_material.set_shader_parameter("stepUv", Vector2(HERO_GLOW_WIDTH, HERO_GLOW_WIDTH) / size)
 	return _material
 
 

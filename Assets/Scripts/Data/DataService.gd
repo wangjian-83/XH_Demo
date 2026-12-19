@@ -151,6 +151,7 @@ func SeedCraftTestIfNeeded() -> void:
 		return
 	# 存档标记表 .
 	var _flags: Dictionary = Saves.Data.get("flags", {})
+	var sharedFlags: Dictionary = Kernel.Roster.accountFlags()
 	# 是否有标记变动 .
 	var _changed := false
 	if not bool(_flags.get("craftTestUnlearnV1", false)):
@@ -187,7 +188,7 @@ func SeedCraftTestIfNeeded() -> void:
 		# 发放失败物品 .
 		var _failedGrant: Array = []
 		# 逐项发调试物品 .
-		for _pair in [["透视符", 100], ["羽毛", 1000]]:
+		for _pair in [["透视符", 100]]:
 			# 发放结果 .
 			var _grant: Dictionary = AddItem(str(_pair[0]), int(_pair[1]))
 			if not bool(_grant.get("ok", false)):
@@ -196,7 +197,7 @@ func SeedCraftTestIfNeeded() -> void:
 		_flags["debugGrantXrayFeatherV1"] = true
 		_changed = true
 		if _failedGrant.is_empty():
-			print("[DEBUG_GRANT] 已发放 透视符×100 羽毛×1000")
+			print("[DEBUG_GRANT] 已发放透视符")
 		else:
 			push_warning("[DEBUG_GRANT] 发放失败: %s" % " / ".join(_failedGrant))
 	if not bool(_flags.get("craftTestBpV1", false)):
@@ -212,9 +213,13 @@ func SeedCraftTestIfNeeded() -> void:
 		_flags["craftTestBpV1"] = true
 		_changed = true
 		print("[CRAFT_TEST] 已发放测试图纸 %d 张" % _granted)
-	if not bool(_flags.get("craftTestGoldV1", false)):
+	if not bool(sharedFlags.get("debugGrantFeatherV1", false)):
+		AddItem("羽毛", 1000)
+		sharedFlags["debugGrantFeatherV1"] = true
+		_changed = true
+	if not bool(sharedFlags.get("craftTestGoldV1", false)):
 		AddCurrency("gold", 500)
-		_flags["craftTestGoldV1"] = true
+		sharedFlags["craftTestGoldV1"] = true
 		_changed = true
 		print("[CRAFT_TEST] 已发放测试金币 500")
 	if not bool(_flags.get("craftTestEnchantV1", false)):
@@ -958,6 +963,11 @@ func CubeTransmute() -> Dictionary:
 
 # 经数据权威发普通物品 .
 func AddItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictionary:
+	if ItemStackKey(defId) == "羽毛":
+		if qty <= 0:
+			return {"ok": false, "error": "qty"}
+		AddCurrency("feather", qty)
+		return {"ok": true, "currency": "feather", "qty": qty}
 	return authority.call("GrantItem", self, defId, qty, targetSlot)
 
 
@@ -1002,6 +1012,8 @@ func NewItemUids() -> Array:
 
 # 本地发普通物品 , 优先补目标槽与已有堆叠 , 放不下进溢出背包 .
 func ApplyGrantItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictionary:
+	if ItemStackKey(defId) == "羽毛":
+		return AddItem(defId, qty, targetSlot)
 	if qty <= 0:
 		return {"ok": false, "error": "qty"}
 	# 物品定义 .
@@ -1142,6 +1154,8 @@ func RemoveSlot(slot: int, qty: int = 1) -> bool:
 
 # 统计某物品或特殊标签的总数量 .
 func CountItem(defId: String) -> int:
+	if ItemStackKey(defId) == "羽毛":
+		return GetCurrency("feather")
 	# 物品归一键 .
 	var _key := ItemStackKey(defId)
 	if _key.is_empty():
@@ -1172,6 +1186,8 @@ func StackSpecialTag(stack: Dictionary) -> String:
 
 # 按物品键从棋盘与溢出背包扣足数量 .
 func TakeItem(defId: String, qty: int) -> bool:
+	if ItemStackKey(defId) == "羽毛":
+		return SpendCurrency("feather", qty)
 	if qty <= 0:
 		return true
 	if CountItem(defId) < qty:
@@ -1540,6 +1556,8 @@ func AfterChange(_action: String, _payload: Variant) -> void:
 
 # 取某货币余额 .
 func GetCurrency(key: String) -> int:
+	if key in ["gold", "feather"] and Kernel.Roster != null:
+		return int(Kernel.Roster.sharedCurrencies().get(key, 0))
 	# 货币字典 .
 	var _currencies: Dictionary = Saves.Data.get("profile", {}).get("currencies", {})
 	return int(_currencies.get(key, 0))
@@ -1560,7 +1578,12 @@ func ApplyCurrencyDelta(key: String, amount: int) -> void:
 	var _profile: Dictionary = Saves.Data.get("profile", {})
 	# 货币字典 .
 	var _currencies: Dictionary = _profile.get("currencies", {})
-	_currencies[key] = maxi(0, int(_currencies.get(key, 0)) + amount)
+	if key in ["gold", "feather"] and Kernel.Roster != null:
+		var shared := Kernel.Roster.sharedCurrencies()
+		shared[key] = maxi(0, int(shared.get(key, 0)) + amount)
+		_currencies[key] = shared[key]
+	else:
+		_currencies[key] = maxi(0, int(_currencies.get(key, 0)) + amount)
 	_profile["currencies"] = _currencies
 	Saves.Data["profile"] = _profile
 	Saves.MarkDirty()

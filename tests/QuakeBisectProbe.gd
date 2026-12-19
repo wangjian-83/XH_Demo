@@ -48,11 +48,11 @@ func Run() -> void:
 
 ## 截断版 BFS 与整块版逐格等价：不够 cap 时必须完全相同，够 cap 时必须正好收到 cap。
 func CheckCap(view: Node, hero: Vector2i) -> void:
-	var _dl: Variant = view.get("loader").get("disasterLayer")
-	var _grid: AStarGrid2D = _dl.get("_grid")
-	var _gates: Array = view.get("loader").get("gatePairs")
-	var _w := int(view.get("loader").get("_mapW"))
-	var _h := int(view.get("loader").get("_mapH"))
+	var _dl: Variant = view.get("loader").get("DisasterLayer")
+	var _grid: AStarGrid2D = _dl.get("grid")
+	var _gates: Array = view.get("loader").get("GatePairs")
+	var _w := int(view.get("loader").get("MapW"))
+	var _h := int(view.get("loader").get("MapH"))
 	var _full: Dictionary = WorldLogic.ComputeMoveRange(hero, _grid, _gates, _w, _h, 4096)
 	for _cap in [10, 50, 200]:
 		var _cut: Dictionary = WorldLogic.ComputeMoveRange(hero, _grid, _gates, _w, _h, 4096, _cap)
@@ -65,14 +65,14 @@ func CheckCap(view: Node, hero: Vector2i) -> void:
 
 
 func Bisect(view: Node, center: Vector2i, radius: int) -> void:
-	var _dl: Variant = view.get("loader").get("disasterLayer")
+	var _dl: Variant = view.get("loader").get("DisasterLayer")
 	var _t := Time.get_ticks_usec()
 	var _doomed: Dictionary = _dl.call("DisasterCells", center, radius)
 	print("BISECT r=%d 形状 cells=%d cost_ms=%.2f" % [radius, _doomed.size(), Ms(_t)])
 	_t = Time.get_ticks_usec()
 	var _lane: Dictionary = _dl.call("QuakeLane", center, _doomed, radius)
 	print("BISECT r=%d 通道 cells=%d cost_ms=%.2f" % [radius, _lane.size(), Ms(_t)])
-	var _grid: AStarGrid2D = _dl.get("_grid")
+	var _grid: AStarGrid2D = _dl.get("grid")
 	_t = Time.get_ticks_usec()
 	for _rawCell in _doomed.keys():
 		if _lane.has(_rawCell):
@@ -89,19 +89,19 @@ func Bisect(view: Node, center: Vector2i, radius: int) -> void:
 	_dl.call("CollapseBuildings", _doomed)
 	print("BISECT r=%d 塌楼 cost_ms=%.2f" % [radius, Ms(_t)])
 	_t = Time.get_ticks_usec()
-	view.get("loader").get("objectStream").call("ScatterDebris", _doomed, _lane, center)
+	view.get("loader").get("ObjectStream").call("ScatterDebris", _doomed, _lane, center)
 	print("BISECT r=%d 撒碎石 cost_ms=%.2f" % [radius, Ms(_t)])
 	_t = Time.get_ticks_usec()
 	_dl.call("EnsureDisasterExit", _doomed)
 	print("BISECT r=%d 兜底出口(全图BFS) cost_ms=%.2f" % [radius, Ms(_t)])
 	_t = Time.get_ticks_usec()
-	view.get("hudView").call("SetupMinimap")
+	view.get("HudView").call("SetupMinimap")
 	print("BISECT r=%d 重建小地图底图 cost_ms=%.2f" % [radius, Ms(_t)])
 	_t = Time.get_ticks_usec()
-	view.get("hudView").call("UpdateMinimap")
+	view.get("HudView").call("UpdateMinimap")
 	print("BISECT r=%d 刷新小地图 cost_ms=%.2f" % [radius, Ms(_t)])
 	_t = Time.get_ticks_usec()
-	view.get("hudView").call("ShowCellInfo", center)
+	view.get("HudView").call("ShowCellInfo", center)
 	print("BISECT r=%d 格信息 cost_ms=%.2f" % [radius, Ms(_t)])
 	await get_tree().process_frame
 

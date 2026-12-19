@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.8).timeout
-	var _map: Dictionary = view.get("loader").get("map")
+	var _map: Dictionary = view.get("loader").get("Map")
 	var _objects: Array = _map.get("objects", [])
 	Check(not _objects.is_empty(), "地图有物件（%d）" % _objects.size())
 

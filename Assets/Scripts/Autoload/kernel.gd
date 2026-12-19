@@ -75,6 +75,9 @@ var booted := false
 var booting := false
 # 是否正在退出 , 防止重复触发关窗流程 .
 var quitting := false
+var exitSaveHandler := Callable()
+var exitCancelHandler := Callable()
+var quitSequence := 0
 
 
 # Godot 就绪回调：创建全部底座服务，模块先保持待装载状态。
@@ -394,15 +397,40 @@ func _notification(what: int) -> void:
 func OnCloseRequest() -> void:
 	if quitting:
 		return
+	if exitSaveHandler.is_valid() and not bool(exitSaveHandler.call()):
+		return
 	quitting = true
-	FlushAndQuit()
-	get_tree().create_timer(QUIT_FLUSH_TIMEOUT).timeout.connect(QuitNow, CONNECT_ONE_SHOT)
+	quitSequence += 1
+	var sequence := quitSequence
+	FlushAndQuit(sequence)
+	get_tree().create_timer(QUIT_FLUSH_TIMEOUT).timeout.connect(onQuitTimeout.bind(sequence), CONNECT_ONE_SHOT)
 
 
 # 等存档上传落地后再退出 .
-func FlushAndQuit() -> void:
-	await Saves.FlushAsync()
+func FlushAndQuit(sequence: int) -> void:
+	var result: Dictionary = await Saves.FlushAsync()
+	if not quitting or sequence != quitSequence:
+		return
+	if not bool(result.get("ok", false)) and exitCancelHandler.is_valid():
+		cancelQuit()
+		return
 	QuitNow()
+
+
+func onQuitTimeout(sequence: int) -> void:
+	if not quitting or sequence != quitSequence:
+		return
+	if exitCancelHandler.is_valid():
+		cancelQuit()
+	else:
+		QuitNow()
+
+
+func cancelQuit() -> void:
+	quitting = false
+	quitSequence += 1
+	if exitCancelHandler.is_valid():
+		exitCancelHandler.call()
 
 
 # 真正退出进程 .

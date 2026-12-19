@@ -34,20 +34,20 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.4).timeout
-	var _specs: Dictionary = view.get("loader").get("objectStream")._specs()
-	var _objs: Dictionary = view.get("loader").get("_objectsByCell")
+	var _specs: Dictionary = view.get("loader").get("ObjectStream")._specs()
+	var _objs: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _rng := RandomNumberGenerator.new()
 	_rng.seed = 99
 	var _empty := 0
 	var _total := 0
 	var _samples: Array = []
 	for _i in range(40):
-		var _cell: Vector2i = view.get("_env").call("PickDisasterCell", _rng, "typhoon")
+		var _cell: Vector2i = view.get("env").call("PickDisasterCell", _rng, "typhoon")
 		if _cell.x < 0:
 			continue
 		# 懒树模式下选点按树哈希命中，spec 未必已建；真实起灾会在 _disaster_typhoon 里先 ensure，
 		# 这里照同一口径补齐，否则统计到的是“spec 没建”而不是“没有可卷物”。
-		view.get("loader").get("objectStream").EnsureTreesInRect(_cell, 3)
+		view.get("loader").get("ObjectStream").EnsureTreesInRect(_cell, 3)
 		_total += 1
 		var _liftables := 0
 		for _dy in range(-3, 4):
@@ -60,10 +60,10 @@ func Run() -> void:
 		if _samples.size() < 8:
 			_samples.append("%s:%d" % [str(_cell), _liftables])
 	print("PROBE picks=%d empty=%d samples=%s" % [_total, _empty, ", ".join(_samples)])
-	var _runtime = view.get("loader").get("_worldEvents")
+	var _runtime = view.get("loader").get("worldEvents")
 	_runtime.call("Fire", "typhoon", 3)
 	await get_tree().process_frame
-	var _disasters: Array = view.get("_env").call("Disasters")
+	var _disasters: Array = view.get("env").call("Disasters")
 	var _items := 0
 	if not _disasters.is_empty():
 		_items = ((_disasters.back() as Dictionary)["items"] as Array).size()

@@ -59,8 +59,8 @@ func SayLine(speakerId: String, lineId: String, targetId: String) -> Dictionary:
 	# 台词语气标记
 	var _tone := str(_row.get("tone", ""))
 	if say.is_valid():
-		say.call(speakerId, _text, _seconds, _tone, _speakerName, _targetName)
-	return {"expectsResponse": _expects, "lineId": _resolvedId}
+		say.call(speakerId, _text, _seconds, _tone, _speakerName, _targetName, targetId)
+	return {"expectsResponse": _expects, "lineId": _resolvedId, "seconds": _seconds}
 
 
 # 从原始文本里挑一句, 支持字符串或字符串数组

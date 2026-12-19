@@ -4,6 +4,7 @@
   "farDecisionInterval": 1.0,
   "viewHysteresisCells": 2,
   "perceiveRadiusCells": 8,
+  "worldActiveWindowBlocks": 1,
   "monsterThinkBudgetMs": 2.0,
   "monsterPathNodeBudget": 150,
   "modulation": {
@@ -15,6 +16,8 @@
   "npcSocialScanRadius": 12.0,
   "npcPauseOnDialogue": true,
   "npcDialogueResumeBuffer": 5.0,
-  "npcDialogueEventTtl": 5.0,
-  "npcDefaultAi": "城镇日常Bt"
+  "npcDialogueEventTtl": 8.0,
+  "npcDefaultAi": "城镇日常Bt",
+  "monsterAiDefault": "monsterGuardBt",
+  "battleAiDefault": "enemyMelee"
 }

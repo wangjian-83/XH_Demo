@@ -1,9 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-DIAG done=true guard=5377 keys=["version", "id", "name", "seed", "width", "height", "players", "zones", "tiles", "objects", "dig_cells", "starts", "counts", "options"]
-DIAG w=1024 h=1024
-DIAG objects=3283 by_type={ "town": 2, "prop": 303, "resource": 500, "chest": 160, "mountain": 1502, "rock": 158, "mine": 26, "monster": 632 }
-DIAG starts=[{ "owner": "blue", "town": "town_0", "hero": { "x": 931, "y": 983 } }]
-DIAG groups=0
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

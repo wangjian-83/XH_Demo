@@ -236,8 +236,9 @@ func RunReward(trigger: Dictionary) -> void:
 				continue
 			# 单条奖励配置记录
 			var _row: Dictionary = _raw
-			# 奖励类型名称
-			var _kind := str(_row.get("Type", "")).strip_edges().to_lower()
+			# 奖励类型名称: 原样优先匹配驼峰写法, 全小写写法兜底
+			var _kindRaw := str(_row.get("Type", "")).strip_edges()
+			var _kind := _kindRaw if _kindRaw in ["talentPoint", "manualPoint", "spirit"] else _kindRaw.to_lower()
 			# 奖励数值
 			var _value := int(_row.get("Value", 0))
 			# 这些奖励类型必须配置正数数值

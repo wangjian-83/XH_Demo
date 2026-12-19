@@ -116,11 +116,11 @@ func MeasureRevealShape() -> void:
 ##    风圈钉在玩家脚下 = 覆盖满档，所以读数应当正好等于 Editor 里那两格的值。
 func MeasureWindTiers() -> void:
 	var _weather: Node = view.get("WeatherLayer")
-	var _events: Node = view.get("loader").get("_worldEvents")
+	var _events: Node = view.get("loader").get("worldEvents")
 	Check(_weather != null and _events != null, "w0Parts", "天气件或排班件没挂上")
 	if _weather == null or _events == null:
 		return
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _light := float(_weather.get("windScaleLight"))
 	var _moderate := float(_weather.get("windScaleModerate"))
 	Check(absf(_light - 1.5) < 0.001, "w1ScalesFromJson", "微风 %.3f 中风 %.3f" % [_light, _moderate])
@@ -223,15 +223,15 @@ func WaitLoaded() -> void:
 
 ## B) 沿一条直线走 6 格，逐帧量"脚下格是否已探索"和"到黑雾边几格"。
 func MeasureFog() -> void:
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	var _fog = view.get("_fogLayer")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	var _fog = view.get("FogLayer")
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0:
 		Check(false, "bPickStart", "找不到能走直线的起点")
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _target := LineTarget(_start, Vector2i(24, 0), _grid, _mapW, _mapH)
@@ -240,7 +240,7 @@ func MeasureFog() -> void:
 		return
 	print("PROBE walk %s -> %s" % [str(_start), str(_target)])
 
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _tile: Vector2 = view.get("TILE")
 	var _framesInFog := 0
 	var _enterFrame := {}
@@ -249,7 +249,7 @@ func MeasureFog() -> void:
 	var _frames := 0
 	view.call("MoveHeroTo", _target)
 	var _movedAt := Time.get_ticks_msec()
-	while bool(view.get("heroView").get("_moving")) and _frames < 5000:
+	while bool(view.get("HeroView").get("moving")) and _frames < 5000:
 		await get_tree().process_frame
 		_frames += 1
 		var _cell := HeroCellAt(_token, _tile, _mapW, _mapH)
@@ -302,16 +302,16 @@ func MeasureFog() -> void:
 ## 走一半改点别的方向：被打断后落脚的那几格也必须揭。
 ## 实机最像"走进黑雾"的就是这种：连续点地，每段只走一两格。
 func MeasureInterruptedMove() -> void:
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	var _fog = view.get("_fogLayer")
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	var _fog = view.get("FogLayer")
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _tile: Vector2 = view.get("TILE")
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0:
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	var _picks: Array = [
 		LineTarget(_start, Vector2i(20, 0), _grid, _mapW, _mapH),
@@ -343,18 +343,18 @@ func MeasureInterruptedMove() -> void:
 	Check(_bad == 0, "cInterruptReveals",
 		"连续点地时 %d/%d 次站在未探索格" % [_bad, _checked])
 	await get_tree().process_frame
-	while bool(view.get("heroView").get("_moving")):
+	while bool(view.get("HeroView").get("moving")):
 		await get_tree().process_frame
 
 
 ## 画面剖面：按 fog_of_war.gdshader 同一套双线性 + 九点权重，算脚下往四个方向
 ## 每一格的黑雾不透明度。用来回答"逻辑已经揭了，为什么看着还像走进雾里"。
 func MeasureFogProfile() -> void:
-	var _fog = view.get("_fogLayer")
+	var _fog = view.get("FogLayer")
 	var _image: Image = _fog.get("fogImage")
 	if _image == null:
 		return
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _dirs := {
 		"上": Vector2i(-1, -1),
 		"右": Vector2i(1, 0),
@@ -415,19 +415,19 @@ func Red(image: Image, x: int, y: int, w: int, h: int) -> float:
 ## 逐帧量“整个身体”有没有压进黑雾：取样头上，脚下，左右手，按 shader 同一套权重算 alpha。
 ## 这一步回答的是"角色是不是真的走进了雾里"，不是只看脚下那一格。
 func MeasureBodyInFog() -> void:
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	var _fog = view.get("_fogLayer")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	var _fog = view.get("FogLayer")
 	var _image: Image = _fog.get("fogImage")
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _heroSize: Vector2 = view.get("HERO_SIZE")
-	var _mapHCells := int(view.get("loader").get("_mapH"))
+	var _mapHCells := int(view.get("loader").get("MapH"))
 	var _tile: Vector2 = view.get("TILE")
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0 or _image == null:
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	var _target := LineTarget(_start, Vector2i(24, 0), _grid, _mapW, _mapH)
 	if _target.x < 0:
@@ -437,7 +437,7 @@ func MeasureBodyInFog() -> void:
 	var _worstFeet := 0.0
 	var _worstSide := 0.0
 	var _frames := 0
-	while bool(view.get("heroView").get("_moving")) and _frames < 5000:
+	while bool(view.get("HeroView").get("moving")) and _frames < 5000:
 		await get_tree().process_frame
 		_frames += 1
 		var _top := _token.position + Vector2(_heroSize.x * 0.5, 0.0)

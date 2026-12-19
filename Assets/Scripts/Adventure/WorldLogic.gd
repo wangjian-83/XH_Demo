@@ -20,6 +20,16 @@ const BLOCK_SIZE := 32
 # 块坐标的右移位数
 const BLOCK_SHIFT := 5
 
+# NPC 与野怪共用的活跃窗口半径，单位为块。
+const activeWindowBlocks := 1
+
+
+static func activeWindowRadius(settings: Dictionary) -> int:
+	var value: Variant = settings.get("worldActiveWindowBlocks", activeWindowBlocks)
+	if value is int or value is float:
+		return maxi(int(value), 0)
+	return activeWindowBlocks
+
 
 # 求格子所在的块坐标
 static func BlockOfCell(cell: Vector2i) -> Vector2i:
@@ -889,6 +899,18 @@ static func RgbaWord(color: Color) -> int:
 
 
 # ------------------------------------------------------------------ 迷雾
+
+# 使用揭雾的投影距离判断当前视野。
+static func isInCurrentSight(center: Vector2i, cell: Vector2i, radius: int, tile: Vector2) -> bool:
+	if center.x < 0 or center.y < 0 or cell.x < 0 or cell.y < 0 or radius < 0:
+		return false
+	var offset := cell - center
+	if maxi(absi(offset.x), absi(offset.y)) > radius:
+		return false
+	var halfTile := tile * 0.5
+	var projected := Vector2((offset.x - offset.y) * halfTile.x, (offset.x + offset.y) * halfTile.y)
+	return projected.length() <= float(radius) * halfTile.length()
+
 
 # 按屏幕上的圆形视野给出新揭开的格子,半径按格子距离折算
 static func RevealCells(center: Vector2i, radius: int, explored: Dictionary,

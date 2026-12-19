@@ -1,0 +1,357 @@
+[gd_scene load_steps=14 format=3 ]
+
+[ext_resource type="Theme" path="res://Assets/Resources/UI/Theme/GameTheme.tres" id="1_theme"]
+[ext_resource type="Texture2D" uid="uid://34jocjhydp8w" path="res://Assets/Resources/Texture/units/swordsmanMale.webp" id="2_sword"]
+[ext_resource type="Texture2D" uid="uid://bmao26ftjfg5q" path="res://Assets/Resources/Texture/units/clamSpirit.webp" id="3_clam"]
+[ext_resource type="Texture2D" uid="uid://smhyugnjuje7" path="res://Assets/Resources/Texture/bg/main.webp" id="4_bg"]
+[ext_resource type="Script" path="res://Assets/Scripts/UI/CampView.gd" id="campScript"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="FrameStyle"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="EditStyle"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnNormal"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078, 0.102, 0.149, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnPressed"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.05, 0.06, 0.09, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BtnHover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.13, 0.16, 0.23, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.91, 0.78, 0.48, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18t0g"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_044vy"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="CampView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("campScript")
+
+[node name="CampPage" type="Control" parent="."]
+unique_name_in_owner = true
+visible = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundImage2" type="TextureRect" parent="CampPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HeroImage2" type="TextureRect" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 160.0
+offset_top = 170.0
+offset_right = 400.0
+offset_bottom = 596.0
+mouse_filter = 2
+texture = ExtResource("2_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameBox2" type="Panel" parent="CampPage"]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 602.0
+offset_right = 400.0
+offset_bottom = 646.0
+theme_override_styles/panel = SubResource("EditStyle")
+
+[node name="HeroName2" type="Label" parent="CampPage/NameBox2"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "剑客_1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SceneRowPanel" type="Panel" parent="CampPage"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 42.0
+offset_right = -32.0
+offset_bottom = 164.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="SceneRow" type="ScrollContainer" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 48.0
+offset_right = -48.0
+offset_bottom = 158.0
+grow_horizontal = 2
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="SceneCellBox" type="HBoxContainer" parent="CampPage/SceneRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PreviewPanel" type="Panel" parent="CampPage"]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 169.0
+offset_right = 1197.0
+offset_bottom = 548.0
+theme_override_styles/panel = SubResource("FrameStyle")
+
+[node name="SceneDescScroll" type="ScrollContainer" parent="CampPage/PreviewPanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 20.0
+offset_right = -28.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="SceneDesc" type="Label" parent="CampPage/PreviewPanel/SceneDescScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+
+[node name="MapNameBox" type="Panel" parent="CampPage"]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 578.0
+offset_right = 1113.0
+offset_bottom = 622.0
+
+[node name="MapName" type="Label" parent="CampPage/MapNameBox"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -452.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_18t0g")
+text = "64 * 64"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapName2" type="Label" parent="CampPage/MapNameBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_044vy")
+text = "出生镇"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="resumeGameButton" type="Button" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 588.0
+offset_top = 643.0
+offset_right = 718.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+disabled = true
+text = "返回游戏"
+
+[node name="EnterSceneBtn" type="Button" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 450.0
+offset_top = 643.0
+offset_right = 580.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+text = "进入场景"
+
+[node name="BackHomeBtn" type="Button" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 864.0
+offset_top = 643.0
+offset_right = 994.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+text = "返回主页"
+
+[node name="campTitle" type="Label" parent="CampPage"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 0.0
+offset_right = -32.0
+offset_bottom = 36.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 22
+text = "营地 · 场景选择"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shopButton" type="Button" parent="CampPage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 726.0
+offset_top = 643.0
+offset_right = 856.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+text = "商城"

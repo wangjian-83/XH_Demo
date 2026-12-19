@@ -41,14 +41,14 @@ func Run() -> void:
 	if not bool(_view.get("loaded")):
 		Finish()
 		return
-	var _map: Dictionary = _view.get("loader").get("map")
+	var _map: Dictionary = _view.get("loader").get("Map")
 	var _mapW := int(_map.get("width", 0))
 	var _mapH := int(_map.get("height", 0))
-	var _store = _view.get("loader").get("objectStore")
-	var _stream = _view.get("loader").get("objectStream")
-	var _grid: AStarGrid2D = _view.get("loader").get("_grid")
-	var _fog = _view.get("_fogLayer")
-	var _heroCell: Vector2i = _view.get("heroView").get("_heroCell")
+	var _store = _view.get("loader").get("ObjectStore")
+	var _stream = _view.get("loader").get("ObjectStream")
+	var _grid: AStarGrid2D = _view.get("loader").get("grid")
+	var _fog = _view.get("FogLayer")
+	var _heroCell: Vector2i = _view.get("HeroView").get("HeroCell")
 	Check(_store != null, "物件仓库存在")
 	Check(_view.get("loader").get("spawner") != null, "刷怪入口存在")
 	if _store == null or _stream == null or _grid == null or _fog == null:
@@ -70,7 +70,7 @@ func Run() -> void:
 	Check(_ok, "spawn 返回 true")
 	Check(int(_store.Count()) == _before + 1, "物件数 +1")
 	Check((_map.get("objects", []) as Array).size() == _archiveBefore + 1, "存档数组同一份引用")
-	var _spawned: Dictionary = (_view.get("loader").get("_objectsByCell") as Dictionary).get(_cell, {})
+	var _spawned: Dictionary = (_view.get("loader").get("ObjectsByCell") as Dictionary).get(_cell, {})
 	Check(not _spawned.is_empty(), "格登记已写入")
 	Check(str(_spawned.get("enemyId", "")) == "白泽", "敌人 id 带上")
 	Check(int(_spawned.get("level", 0)) == 2, "等级带上")
@@ -84,7 +84,7 @@ func Run() -> void:
 	Check(_ok2, "despawn 返回 true")
 	Check(int(_store.Count()) == _before, "物件数回到原值")
 	Check((_map.get("objects", []) as Array).size() == _archiveBefore, "存档数组同步减一")
-	Check(not (_view.get("loader").get("_objectsByCell") as Dictionary).has(_cell), "格登记已摘")
+	Check(not (_view.get("loader").get("ObjectsByCell") as Dictionary).has(_cell), "格登记已摘")
 	Check(not (_stream.Specs() as Dictionary).has(_cell), "立绘规格已摘")
 	Check(not (_stream.CellTokens() as Dictionary).has(_cell), "token 已还池")
 	Check(not _grid.is_point_solid(_cell), "拆后不封格")
@@ -107,10 +107,10 @@ func Run() -> void:
 
 func FindFreeCell(map: Dictionary, mapW: int, mapH: int, view, hero: Vector2i,
 		needStream: bool) -> Vector2i:
-	var _byCell: Dictionary = view.get("loader").get("_objectsByCell")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _fog = view.get("_fogLayer")
-	var _stream = view.get("loader").get("objectStream")
+	var _byCell: Dictionary = view.get("loader").get("ObjectsByCell")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _fog = view.get("FogLayer")
+	var _stream = view.get("loader").get("ObjectStream")
 	var _cells: Dictionary = _stream.StreamCells()
 	for _r in range(1, 16):
 		for _dy in range(-_r, _r + 1):
@@ -144,7 +144,7 @@ func InInteractFootprint(view, cell: Vector2i) -> bool:
 	var _shapes: Dictionary = view.get("loader").get("interactShapes")
 	if _shapes.is_empty():
 		return false
-	var _map: Dictionary = view.get("loader").get("map")
+	var _map: Dictionary = view.get("loader").get("Map")
 	for _raw in _map.get("objects", []):
 		if not (_raw is Dictionary):
 			continue

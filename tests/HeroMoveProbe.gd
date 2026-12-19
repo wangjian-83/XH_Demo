@@ -53,28 +53,28 @@ func _process(_delta: float) -> void:
 
 
 func HeroPx() -> Vector2:
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	return _token.position if _token != null else Vector2.ZERO
 
 
 func WaitMoving() -> void:
 	var _deadline := Time.get_ticks_msec() + 15000
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 	await get_tree().process_frame
 
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0:
 		print("PROBE no open start")
 		get_tree().quit(1)
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	print("PROBE start=%s" % str(_start))
@@ -88,7 +88,7 @@ func Run() -> void:
 		print("PROBE line %s -> %s" % [str(_delta), str(_target)])
 		if _target.x < 0:
 			continue
-		view.get("inputView").call("TeleportHero", _start)
+		view.get("InputView").call("TeleportHero", _start)
 		await get_tree().process_frame
 		_speeds.append(await WalkSpeed(_target, _start))
 	var _okB := not _speeds.is_empty()
@@ -107,12 +107,12 @@ func Run() -> void:
 
 	# ---- A 打断不回头：走两格的中途改点垂直方向。
 	# 若从"出发格"起算新路径，第一步必然往回走，离起点骤降；从脚下格起算就只往侧向走。
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	var _far := LineTarget(_start, Vector2i(6, 0), _grid, _mapW, _mapH)
 	var _side := LineTarget(_start, Vector2i(0, 6), _grid, _mapW, _mapH)
 	if _far.x >= 0 and _side.x >= 0:
-		var _token := view.get("heroView").get("_heroToken") as Control
+		var _token := view.get("HeroView").get("HeroToken") as Control
 		var _startPx: Vector2 = view.call("HeroPos", _start)
 		view.call("MoveHeroTo", _far)
 		for _i in range(40):
@@ -127,7 +127,7 @@ func Run() -> void:
 		var _noBack := await NoBacktrack(_token, _startPx, _travelled, 45)
 		Check(_noBack, "A打断不回头", "travelled=%.1f" % _travelled)
 		await WaitMoving()
-		view.get("inputView").call("TeleportHero", _start)
+		view.get("InputView").call("TeleportHero", _start)
 		await get_tree().process_frame
 
 	# ---- C A 键随时可用
@@ -136,18 +136,18 @@ func Run() -> void:
 		view.call("MoveHeroTo", _mid)
 		for _i in range(30):
 			await get_tree().process_frame
-		var _movingNow := bool(view.get("heroView").get("_moving"))
-		view.get("inputView").call("ToggleMoveRange")
-		var _active := bool(view.get("inputView").get("rangeActive"))
-		var _cells: Dictionary = view.get("inputView").get("_rangeCells")
-		var _heroCell: Vector2i = view.get("heroView").get("_heroCell")
-		var _expected: Dictionary = view.get("inputView").call("ComputeMoveRange", _heroCell)
+		var _movingNow := bool(view.get("HeroView").get("moving"))
+		view.get("InputView").call("ToggleMoveRange")
+		var _active := bool(view.get("InputView").get("RangeActive"))
+		var _cells: Dictionary = view.get("InputView").get("RangeCells")
+		var _heroCell: Vector2i = view.get("HeroView").get("HeroCell")
+		var _expected: Dictionary = view.get("InputView").call("ComputeMoveRange", _heroCell)
 		Check(_movingNow and _active, "C移动中可开范围",
 			"moving=%s active=%s cells=%d" % [str(_movingNow), str(_active), _cells.size()])
 		Check(_cells.size() == _expected.size(), "C范围圆心在脚下格",
 			"hero_cell=%s got=%d expect=%d" % [str(_heroCell), _cells.size(), _expected.size()])
 		await WaitMoving()
-		view.get("inputView").call("ToggleMoveRange")
+		view.get("InputView").call("ToggleMoveRange")
 
 	print("RESULT: %d passed, %d failed" % [passed, failed])
 	get_tree().quit(0 if failed == 0 else 1)
@@ -197,8 +197,8 @@ func LineTarget(from: Vector2i, delta: Vector2i, grid: AStarGrid2D,
 	var _to := from + delta
 	if not WorldLogic.InBounds(_to, mapW, mapH) or grid.is_point_solid(_to):
 		return Vector2i(-1, -1)
-	var _path: Array = WorldLogic.FindPath(from, _to, grid, view.get("loader").get("gatePairs"),
-		view.get("loader").get("map"), mapW, mapH)
+	var _path: Array = WorldLogic.FindPath(from, _to, grid, view.get("loader").get("GatePairs"),
+		view.get("loader").get("Map"), mapW, mapH)
 	if _path.size() < 2:
 		return Vector2i(-1, -1)
 	var _step: Vector2i = (_path[1] as Vector2i) - (_path[0] as Vector2i)
@@ -210,12 +210,12 @@ func LineTarget(from: Vector2i, delta: Vector2i, grid: AStarGrid2D,
 
 ## 走一条路，按"每帧位移 ÷ 该帧真实耗时"量屏幕速度（像素/秒）。
 func WalkSpeed(to: Vector2i, from: Vector2i) -> Dictionary:
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _speeds: Array = []
 	var _prev := _token.position
 	view.call("MoveHeroTo", to)
 	var _deadline := Time.get_ticks_msec() + 20000
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 		var _now := _token.position
 		var _dt := get_process_delta_time()

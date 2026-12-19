@@ -130,6 +130,7 @@ theme = ExtResource("1_theme")
 script = ExtResource("7_script")
 
 [node name="SelectHero" type="Control" parent="."]
+visible = false
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -261,9 +262,9 @@ theme_override_styles/pressed = SubResource("BtnPressed")
 theme_override_styles/hover = SubResource("BtnHover")
 text = "返回"
 
-[node name="SceneSelectPage" type="Control" parent="."]
+[node name="HomePage" type="Control" parent="."]
 unique_name_in_owner = true
-visible = false
+visible = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -271,7 +272,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundImage2" type="TextureRect" parent="SceneSelectPage"]
+[node name="BackgroundImage2" type="TextureRect" parent="HomePage"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -283,7 +284,7 @@ texture = ExtResource("4_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="LeftSaveScroll" type="ScrollContainer" parent="SceneSelectPage"]
+[node name="LeftSaveScroll" type="ScrollContainer" parent="HomePage"]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 36.0
@@ -292,13 +293,13 @@ offset_bottom = 520.0
 theme_override_styles/panel = SubResource("PanelStyle")
 horizontal_scroll_mode = 0
 
-[node name="SaveCellBox" type="VBoxContainer" parent="SceneSelectPage/LeftSaveScroll"]
+[node name="SaveCellBox" type="VBoxContainer" parent="HomePage/LeftSaveScroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="HeroImage2" type="TextureRect" parent="SceneSelectPage"]
+[node name="HeroImage2" type="TextureRect" parent="HomePage"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 160.0
@@ -310,7 +311,7 @@ texture = ExtResource("2_sword")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NameBox2" type="Panel" parent="SceneSelectPage"]
+[node name="NameBox2" type="Panel" parent="HomePage"]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 532.0
@@ -318,7 +319,7 @@ offset_right = 152.0
 offset_bottom = 596.0
 theme_override_styles/panel = SubResource("EditStyle")
 
-[node name="HeroName2" type="Label" parent="SceneSelectPage/NameBox2"]
+[node name="HeroName2" type="Label" parent="HomePage/NameBox2"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -332,31 +333,59 @@ text = "剑客_1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SceneRow" type="ScrollContainer" parent="SceneSelectPage"]
+[node name="CreateHeroBtn" type="Button" parent="HomePage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 412.0
-offset_top = 40.0
-offset_right = 1224.0
-offset_bottom = 140.0
-horizontal_scroll_mode = 1
-vertical_scroll_mode = 0
+offset_left = 588.0
+offset_top = 643.0
+offset_right = 718.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+text = "创建角色"
 
-[node name="SceneCellBox" type="HBoxContainer" parent="SceneSelectPage/SceneRow"]
+[node name="deleteCharacterButton" type="Button" parent="HomePage"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
+layout_mode = 0
+offset_left = 726.0
+offset_top = 643.0
+offset_right = 856.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(1, 0.68, 0.59, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+disabled = true
+text = "删除角色"
 
-[node name="PreviewPanel" type="Panel" parent="SceneSelectPage"]
+[node name="BackHomeBtn" type="Button" parent="HomePage"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 864.0
+offset_top = 643.0
+offset_right = 994.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("BtnNormal")
+theme_override_styles/pressed = SubResource("BtnPressed")
+theme_override_styles/hover = SubResource("BtnHover")
+text = "返回登录"
+
+[node name="rolePanel" type="Panel" parent="HomePage"]
 layout_mode = 0
 offset_left = 440.0
-offset_top = 169.0
+offset_top = 96.0
 offset_right = 1197.0
 offset_bottom = 548.0
 theme_override_styles/panel = SubResource("FrameStyle")
+mouse_filter = 2
 
-[node name="SceneDescScroll" type="ScrollContainer" parent="SceneSelectPage/PreviewPanel"]
+[node name="roleDescription" type="Label" parent="HomePage/rolePanel"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -366,94 +395,33 @@ offset_left = 28.0
 offset_top = 20.0
 offset_right = -28.0
 offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_scroll_mode = 0
-
-[node name="SceneDesc" type="Label" parent="SceneSelectPage/PreviewPanel/SceneDescScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
 theme_override_font_sizes/font_size = 20
+text = "选择角色后进入营地。"
+vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="MapNameBox" type="Panel" parent="SceneSelectPage"]
+[node name="homeTitle" type="Label" parent="HomePage"]
 layout_mode = 0
-offset_left = 521.0
-offset_top = 578.0
-offset_right = 1113.0
-offset_bottom = 622.0
-
-[node name="MapName" type="Label" parent="SceneSelectPage/MapNameBox"]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -452.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_18t0g")
-text = "64 * 64"
+offset_left = 440.0
+offset_top = 36.0
+offset_right = 1197.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+text = "主页 · 角色选择"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MapName2" type="Label" parent="SceneSelectPage/MapNameBox"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 145.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_044vy")
-text = "出生镇"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="EnterSceneBtn" type="Button" parent="SceneSelectPage"]
+[node name="enterCampButton" type="Button" parent="HomePage"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 471.0
+offset_left = 450.0
 offset_top = 643.0
-offset_right = 672.0
+offset_right = 580.0
 offset_bottom = 686.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
-theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("BtnNormal")
 theme_override_styles/pressed = SubResource("BtnPressed")
 theme_override_styles/hover = SubResource("BtnHover")
-text = "进入场景"
-
-[node name="CreateHeroBtn" type="Button" parent="SceneSelectPage"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 721.0
-offset_top = 643.0
-offset_right = 917.0
-offset_bottom = 686.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("BtnNormal")
-theme_override_styles/pressed = SubResource("BtnPressed")
-theme_override_styles/hover = SubResource("BtnHover")
-text = "创建角色"
-
-[node name="BackHomeBtn" type="Button" parent="SceneSelectPage"]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 966.0
-offset_top = 643.0
-offset_right = 1161.0
-offset_bottom = 686.0
-theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("BtnNormal")
-theme_override_styles/pressed = SubResource("BtnPressed")
-theme_override_styles/hover = SubResource("BtnHover")
-text = "返回主页"
+disabled = true
+text = "进入营地"

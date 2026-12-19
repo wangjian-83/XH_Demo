@@ -46,7 +46,7 @@ func Run() -> void:
 			_assets.trees[_treeId] = _definition
 	var _module := FakeModule.new()
 	_module.assetsRef = _assets
-	Check(service.setup(_module), "service.setup 成功（情绪数据已载入）")
+	Check(service.Setup(_module), "service.setup 成功（情绪数据已载入）")
 	TestInitialCalm()
 	TestEventToMoved()
 	TestEmotionWriteRejected()
@@ -60,7 +60,7 @@ func TestInitialCalm() -> void:
 	var _action: Dictionary = _intent.get("action", {})
 	Check(str(_action.get("action", "")) == "wander", "calm 状态跑平静图（wander）",
 		str(_action.get("action")))
-	var _board: Dictionary = service.blackboard(Actor())
+	var _board: Dictionary = service.Blackboard(Actor())
 	Check(_board.has("emotion.angry") and _board.has("emotion.moved"),
 		"黑板镜像了 emotion.*（%s）" % str(_board.keys()))
 

@@ -371,9 +371,11 @@ static func TargetValid(definition: Dictionary, targetUid: String, actor: Dictio
 static func PickTarget(_skillId: String, definition: Dictionary, actor: Dictionary, ctx: Dictionary,
 		modeOverride: String, rng: RandomNumberGenerator) -> String:
 	# 优先用调用方覆盖的目标模式, 没有再用技能定义的 targetMode
-	var _mode := modeOverride.to_lower().strip_edges()
-	if _mode.is_empty():
-		_mode = str(definition.get("targetMode", "")).to_lower().strip_edges()
+	var _modeRaw := modeOverride.strip_edges()
+	if _modeRaw.is_empty():
+		_modeRaw = str(definition.get("targetMode", "")).strip_edges()
+	# 原样优先匹配驼峰写法, 全小写写法兜底
+	var _mode := _modeRaw if _modeRaw in ["randomAlly", "randomEnemy", "lowestHpAlly", "lowestHpEnemy", "allEnemies"] else _modeRaw.to_lower()
 	# 取技能定义里的 target 字段, 统一小写去空白
 	var _targetField := str(definition.get("target", "")).to_lower().strip_edges()
 	if _mode == "self" or _targetField == "self":

@@ -78,12 +78,20 @@ const VILLAGE_MARGIN := 3
 const P_MONSTERS := 24
 # 相位编号, 组
 const P_GROUPS := 25
+# 相位编号, 洞（副本FB）
+const P_CAVES := 26
 # 相位编号, 挖掘点
-const P_DIG := 26
+const P_DIG := 27
 # 相位编号, 统计
-const P_COUNTS := 27
+const P_COUNTS := 28
 # 相位编号, 完成
-const P_FINISH := 28
+const P_FINISH := 29
+# 洞随机落点的最大尝试次数
+const CAVE_RANDOM_ATTEMPTS := 200
+# 洞固定落点附近回退搜索半径
+const CAVE_NEAR_RADIUS := 12
+# 洞附加NPC贴洞搜索半径
+const CAVE_NPC_RADIUS := 6
 # 岛屿连通时最多尝试的轮数
 const CONNECT_MAX_PASSES := 48
 
@@ -166,7 +174,7 @@ const PLAYER_ZONE_WATER_ROWS := 64
 const WEIGHTS := [
 	10.0, 5.0, 540.0, 15.0, 15.0, 60.0, 65.0, 90.0, 350.0, 50.0,
 	10.0, 15.0, 40.0, 45.0, 10.0, 5.0, 5.0, 260.0, 20.0, 20.0,
-	20.0, 20.0, 15.0, 15.0, 10.0, 6.0, 5.0,
+	20.0, 20.0, 15.0, 15.0, 10.0, 6.0, 6.0, 5.0,
 ]
 
 # 生成完成后的地图字典
@@ -220,6 +228,12 @@ var digCells: Dictionary = {}
 var villageBlocked: Dictionary = {}
 # 组配置清单
 var groups: Array = []
+# 洞（副本FB）配置清单
+var caves: Array = []
+# 副本表行缓存
+var caveRows: Array = []
+# 副本表是否已加载
+var caveRowsLoaded := false
 # 敌人池缓存
 var enemyPool: Array = []
 # 敌人池是否已加载
@@ -680,6 +694,9 @@ func _init(options: Dictionary = {}) -> void:
 	groups = self.options.get("groups", [])
 	if not (groups is Array):
 		groups = []
+	caves = self.options.get("caves", [])
+	if not (caves is Array):
+		caves = []
 	chestQueue = ExpandChestPlacements(self.options.get("chestPlacements", []))
 	seaRatio = float(self.options.get("sea", 0.0))
 	interactShapes = INTERACT_SHAPES.LoadShapes()
@@ -808,6 +825,10 @@ func Step() -> void:
 			NextPhase()
 		P_GROUPS:
 			StepGroups()
+			NextPhase()
+		# 洞（副本FB）落位与附加NPC
+		P_CAVES:
+			StepCaves()
 			NextPhase()
 		# 挖掘点与统计收尾
 		P_DIG:
@@ -4737,6 +4758,8 @@ func ObjectBlocks(obj: Dictionary, shapes: Dictionary = {}) -> bool:
 	var _type := str(obj.get("type", ""))
 	if _type == "prop":
 		return bool(obj.get("block", false))
+	if _type == "cave":
+		return true
 	if _type == "resource" or _type == "chest":
 		# 物件对应的交互形状
 		var _shape := ShapeOfObject(obj, shapes)
@@ -4985,7 +5008,7 @@ func PassageRemovable(obj: Dictionary, shapes: Dictionary) -> bool:
 	# 矿洞和山是一体的, 它只刷在山体上, 占地必然压到山石的红格
 	# 按压红格就删处理会把刚放好的山脊矿全清掉
 	# NPC 不封路, 压到红格只该挪位, 不许当物件删掉
-	if _type == "town" or _type == "monster" or _type == "npc" or _type == "mountain" or _type == "mine":
+	if _type == "town" or _type == "monster" or _type == "npc" or _type == "mountain" or _type == "mine" or _type == "cave":
 		return false
 	# 物件交互形状
 	var _shape: Dictionary = INTERACT_SHAPES.ShapeOf(shapes, INTERACT_SHAPES.KeyOf(obj))
@@ -5075,6 +5098,282 @@ func StripVillageGroupMonsters() -> void:
 						continue
 			_kept.append(_raw)
 		objects = _kept
+
+
+# ---------------------------------------------------------------- 洞（副本FB）
+
+## 落洞阶段 -- 按模板 caves 清单逐个落副本入口, 外观/占地/交互形状来自数据编辑器「副本」表.
+## 定位勾选 = 先清占地框再按固定地图坐标落; 不勾 = 从陆地格里随机挑空地.
+## 附加NPC: 定位按相对洞的局部坐标 npcX/npcY 落, 不定位贴洞最近空位落.
+func StepCaves() -> void:
+	if caves.is_empty():
+		return
+	# 副本表行与 NPC 表
+	var _rows := LoadCaveRows()
+	if _rows.is_empty():
+		return
+	var _npcs := GEN.LoadNpcs()
+	# 成功落下的洞数量
+	var _placed := 0
+	for _raw in caves:
+		if not (_raw is Dictionary):
+			continue
+		# 当前洞元素条目的配置
+		var _entry: Dictionary = _raw
+		# 选中的副本 id
+		var _caveId := str(_entry.get("caveId", "")).strip_edges()
+		if _caveId.is_empty():
+			continue
+		# 副本表里对应的外观行
+		var _row := CaveRowOf(_rows, _caveId)
+		if _row.is_empty():
+			continue
+		# 洞的世界键(交互形状/立绘/占地都按它查)
+		var _key := INTERACT_SHAPES.WorldKeyForRow("caves", _row)
+		if _key.is_empty():
+			continue
+		# 洞物件变体: 世界键去掉 cave: 前缀, 运行时 KeyOf 拼回同一个键
+		var _variant := _key.trim_prefix("cave:")
+		# 洞最终锚点格
+		var _cell := Vector2i(-1, -1)
+		if _entry.has("x") and _entry.has("y"):
+			# 固定定位: 先清空占地框(保留山/矿/城), 保证固定坐标必出
+			var _want := Vector2i(maxi(0, int(_entry.get("x", 0))), maxi(0, int(_entry.get("y", 0))))
+			if _want.x < width and _want.y < height:
+				ClearCaveRect(CaveFootprintRect(_want, _key))
+				if CaveSpotFits(_want, _key):
+					_cell = _want
+				else:
+					_cell = FindCaveCellNear(_want, _key, CAVE_NEAR_RADIUS)
+		else:
+			# 随机定位: 从陆地格随机抽, 避开村庄和已占格
+			for _attempt in range(CAVE_RANDOM_ATTEMPTS):
+				if land.is_empty():
+					break
+				var _cand: Vector2i = land[rng.randi_range(0, land.size() - 1)]
+				if CaveTouchesVillage(_cand, _key):
+					continue
+				if not CaveSpotFits(_cand, _key):
+					continue
+				_cell = _cand
+				break
+		if _cell.x < 0:
+			continue
+		# 建洞物件, 名字/外观/进入目标都按副本行
+		var _objId := GEN.UniqueObjectId(objects, "cave")
+		var _obj := {
+			"id": _objId,
+			"type": "cave",
+			"x": _cell.x,
+			"y": _cell.y,
+			"variant": _variant,
+			"caveId": _caveId,
+			"name": str(_row.get("name", "洞")),
+			"block": true,
+		}
+		objects.append(_obj)
+		occupied[_cell] = _objId
+		GEN.ReserveShapeCells(reservedBlocked, reservedWalk, _cell, _key, _objId, interactShapes)
+		_placed += 1
+		PlaceCaveNpc(_entry, _obj, _cell, _npcs)
+	Status = "落洞 %d 处" % _placed
+
+
+# 读副本表并缓存
+func LoadCaveRows() -> Array:
+	if caveRowsLoaded:
+		return caveRows
+	caveRowsLoaded = true
+	caveRows = INTERACT_SHAPES.LoadCaveRows()
+	return caveRows
+
+
+# 副本行的身份键: tag 优先, 空时依次退回 name 和 id, 与随机地图面板一致
+static func CaveRowKey(row: Dictionary) -> String:
+	var _key := str(row.get("tag", "")).strip_edges()
+	if _key.is_empty():
+		_key = str(row.get("name", "")).strip_edges()
+	if _key.is_empty():
+		_key = str(row.get("id", "")).strip_edges()
+	return _key
+
+
+# 按编号在副本表里查行
+func CaveRowOf(rows: Array, caveId: String) -> Dictionary:
+	for _raw in rows:
+		if not (_raw is Dictionary):
+			continue
+		# 当前副本行
+		var _row: Dictionary = _raw
+		if CaveRowKey(_row) == caveId or str(_row.get("variant", "")).strip_edges() == caveId:
+			return _row
+	return {}
+
+
+# 洞的障碍偏移: 画布红格优先, 没画红格至少锚点封格
+func CaveBlockedOffsets(key: String) -> Array:
+	var _blocked: Array = INTERACT_SHAPES.BlockedOf(INTERACT_SHAPES.ShapeOf(interactShapes, key))
+	if _blocked.is_empty():
+		_blocked = [Vector2i.ZERO]
+	return _blocked
+
+
+# 判断洞能否落在指定格: 界内, 非水/岩/熔岩, 不压已占格/预约格/山石立绘
+func CaveSpotFits(cell: Vector2i, key: String) -> bool:
+	if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
+		return false
+	# 锚点格地形
+	var _anchorTerrain := int(tiles[cell.y][cell.x])
+	if _anchorTerrain == ADVENTURE_MODEL_DEFINE.WATER or _anchorTerrain == ADVENTURE_MODEL_DEFINE.ROCK \
+			or _anchorTerrain == ADVENTURE_MODEL_DEFINE.LAVA:
+		return false
+	if occupied.has(cell) or reservedBlocked.has(cell) or reservedWalk.has(cell):
+		return false
+	# 障碍格逐个检查界内与水/熔岩
+	for _rawOff in CaveBlockedOffsets(key):
+		var _at: Vector2i = cell + (_rawOff as Vector2i)
+		if not WORLD_LOGIC.InBounds(_at, width, height):
+			return false
+		var _terrain := int(tiles[_at.y][_at.x])
+		if _terrain == ADVENTURE_MODEL_DEFINE.WATER or _terrain == ADVENTURE_MODEL_DEFINE.LAVA:
+			return false
+	# 通道和交互点格也必须是可用陆地
+	var _shape := INTERACT_SHAPES.ShapeOf(interactShapes, key)
+	for _rawOff in WalkOffsets(_shape):
+		var _at: Vector2i = cell + (_rawOff as Vector2i)
+		if not WORLD_LOGIC.InBounds(_at, width, height):
+			return false
+		var _terrain := int(tiles[_at.y][_at.x])
+		if _terrain == ADVENTURE_MODEL_DEFINE.WATER or _terrain == ADVENTURE_MODEL_DEFINE.ROCK \
+				or _terrain == ADVENTURE_MODEL_DEFINE.LAVA:
+			return false
+	return GEN.ShapeFits(tiles, width, height, occupied, reservedBlocked, reservedWalk,
+		cell, key, interactShapes, true)
+
+
+# 洞的整块占格是否碰到村庄禁区
+func CaveTouchesVillage(cell: Vector2i, key: String) -> bool:
+	if villageBlocked.has(cell):
+		return true
+	for _rawOff in CaveBlockedOffsets(key):
+		if villageBlocked.has(cell + (_rawOff as Vector2i)):
+			return true
+	var _shape := INTERACT_SHAPES.ShapeOf(interactShapes, key)
+	for _rawOff in WalkOffsets(_shape):
+		if villageBlocked.has(cell + (_rawOff as Vector2i)):
+			return true
+	return false
+
+
+# 算洞的占地包围矩形(锚点+障碍格+通道/交互点格), 夹在地图范围内
+func CaveFootprintRect(cell: Vector2i, key: String) -> Rect2i:
+	var _minCell := cell
+	var _maxCell := cell
+	var _offsets: Array = CaveBlockedOffsets(key).duplicate()
+	for _raw in WalkOffsets(INTERACT_SHAPES.ShapeOf(interactShapes, key)):
+		if not _offsets.has(_raw):
+			_offsets.append(_raw)
+	for _rawOff in _offsets:
+		var _off: Vector2i = _rawOff
+		_minCell.x = mini(_minCell.x, cell.x + _off.x)
+		_minCell.y = mini(_minCell.y, cell.y + _off.y)
+		_maxCell.x = maxi(_maxCell.x, cell.x + _off.x)
+		_maxCell.y = maxi(_maxCell.y, cell.y + _off.y)
+	var _from := Vector2i(maxi(_minCell.x, 0), maxi(_minCell.y, 0))
+	var _to := Vector2i(mini(_maxCell.x, width - 1), mini(_maxCell.y, height - 1))
+	return Rect2i(_from, Vector2i(maxi(_to.x - _from.x + 1, 0), maxi(_to.y - _from.y + 1, 0)))
+
+
+# 固定定位先清占地框: 地面改草地, 清可移除物件与占用/预约, 保留山/矿/城
+func ClearCaveRect(rect: Rect2i) -> void:
+	if rect.size.x <= 0 or rect.size.y <= 0:
+		return
+	var _keep: Array = []
+	for _raw in objects:
+		if not (_raw is Dictionary):
+			_keep.append(_raw)
+			continue
+		# 当前物件字典
+		var _obj: Dictionary = _raw
+		var _objType := str(_obj.get("type", ""))
+		if _objType == "mountain" or _objType == "mine" or _objType == "town":
+			_keep.append(_obj)
+			continue
+		var _cell := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))
+		if rect.has_point(_cell):
+			continue
+		_keep.append(_obj)
+	objects = _keep
+	for _y in range(rect.position.y, rect.end.y):
+		for _x in range(rect.position.x, rect.end.x):
+			tiles[_y][_x] = ADVENTURE_MODEL_DEFINE.GRASS
+			var _clearCell := Vector2i(_x, _y)
+			occupied.erase(_clearCell)
+			reservedBlocked.erase(_clearCell)
+			reservedWalk.erase(_clearCell)
+
+
+# 从中心逐圈向外找最近能落洞的格
+func FindCaveCellNear(center: Vector2i, key: String, maxRing: int) -> Vector2i:
+	for _ring in range(1, maxRing + 1):
+		for _dy in range(-_ring, _ring + 1):
+			for _dx in range(-_ring, _ring + 1):
+				if maxi(absi(_dx), absi(_dy)) != _ring:
+					continue
+				var _cand := center + Vector2i(_dx, _dy)
+				if CaveSpotFits(_cand, key):
+					return _cand
+	return Vector2i(-1, -1)
+
+
+# 落洞的附加NPC: 定位按相对洞的 npcX/npcY, 不定位贴洞找最近空位
+func PlaceCaveNpc(entry: Dictionary, caveObj: Dictionary, caveCell: Vector2i, npcs: Array) -> void:
+	var _npcId := str(entry.get("npc", "")).strip_edges()
+	if _npcId.is_empty():
+		return
+	var _row := GEN.NpcOf(npcs, _npcId)
+	if _row.is_empty():
+		return
+	var _cell := Vector2i(-1, -1)
+	if entry.has("npcX") and entry.has("npcY"):
+		var _want := caveCell + Vector2i(maxi(0, int(entry.get("npcX", 0))), maxi(0, int(entry.get("npcY", 0))))
+		if CaveNpcCellOk(_want):
+			_cell = _want
+	if _cell.x < 0:
+		_cell = FindCaveNpcCell(caveCell)
+	if _cell.x < 0:
+		return
+	var _npcObj := {
+		"id": GEN.UniqueObjectId(objects, "npc"),
+		"type": "npc",
+		"x": _cell.x,
+		"y": _cell.y,
+		"variant": str(_row.get("id", _npcId)),
+		"name": str(_row.get("name", "人物")),
+		"portrait": str(_row.get("portrait", "")),
+		"caveId": str(caveObj.get("caveId", "")),
+	}
+	objects.append(_npcObj)
+	occupied[_cell] = _npcObj["id"]
+
+
+# 判断附加NPC能否落在指定格
+func CaveNpcCellOk(cell: Vector2i) -> bool:
+	return GEN.GroupCellOk(tiles, width, height, occupied, reservedBlocked, reservedWalk,
+		interactShapes, cell, "", false)
+
+
+# 从洞锚点向外逐圈找附加NPC空位
+func FindCaveNpcCell(caveCell: Vector2i) -> Vector2i:
+	for _ring in range(1, CAVE_NPC_RADIUS + 1):
+		for _dy in range(-_ring, _ring + 1):
+			for _dx in range(-_ring, _ring + 1):
+				if maxi(absi(_dx), absi(_dy)) != _ring:
+					continue
+				var _cand := caveCell + Vector2i(_dx, _dy)
+				if CaveNpcCellOk(_cand):
+					return _cand
+	return Vector2i(-1, -1)
 
 
 # 出生点保底挖掘点的搜索半径

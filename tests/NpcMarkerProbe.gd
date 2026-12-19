@@ -61,7 +61,7 @@ func Run() -> void:
 	var _ring := _unit.get("xrayRing") as TextureRect
 	var _material := _unit.get("xrayMat") as ShaderMaterial
 	Check(_ring != null and _material != null, "NPC 有黄色描边环")
-	var _glow: Color = _material.get_shader_parameter("glow_color") if _material != null else Color.WHITE
+	var _glow: Color = _material.get_shader_parameter("glowColor") if _material != null else Color.WHITE
 	Check(_glow.r > 0.9 and _glow.g > 0.7 and _glow.g < 0.95 and _glow.b < 0.45,
 		"NPC 描边是黄色（%s）" % str(_glow))
 	Check(NoEnemyUnits(_units), "NPC 单位表里没有怪物/敌人（敌人不会挂描边）")
@@ -73,9 +73,9 @@ func Run() -> void:
 	var _token := _unit.get("token") as Control
 	var _fake := MakeOccluder(_token)
 	_objectsLayer.add_child(_fake)
-	view.get("loader").set("objectStream", null)
+	view.get("loader").set("ObjectStream", null)
 	var _covered := bool(view.get("npc").call("NpcOccluded", _unit))
-	view.get("loader").set("objectStream", _stream)
+	view.get("loader").set("ObjectStream", _stream)
 	_fake.free()
 	Check(_covered, "NPC 被不透明件盖住时判定为遮挡")
 	var _clear := not bool(view.get("npc").call("NpcOccluded", _unit))

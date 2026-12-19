@@ -32,8 +32,7 @@
       12,
       1
     ],
-    "ai": "",
-    "role": "warrior",
+    "ai": "roleWarrior",
     "strengthMultiplier": 1.25,
     "talentId": "焚天怒焰"
   },
@@ -69,8 +68,7 @@
       16,
       1
     ],
-    "ai": "",
-    "role": "tank",
+    "ai": "roleTank",
     "strengthMultiplier": 1.25,
     "talentId": "潮汐真意"
   },
@@ -107,8 +105,7 @@
       15,
       1
     ],
-    "ai": "",
-    "role": "healer",
+    "ai": "roleHealer",
     "strengthMultiplier": 1.25,
     "talentId": "裂风剑诀"
   },
@@ -182,7 +179,8 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   },
   {
     "id": 5,
@@ -255,7 +253,8 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   },
   {
     "id": 6,
@@ -320,7 +319,8 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   },
   {
     "id": 7,
@@ -392,7 +392,8 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   },
   {
     "id": 8,
@@ -465,7 +466,8 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   },
   {
     "id": 9,
@@ -537,6 +539,7 @@
       }
     ],
     "rarity": 1.0,
-    "strengthMultiplier": 1.0
+    "strengthMultiplier": 1.0,
+    "dailyAi": "monsterGuardBt"
   }
 ]

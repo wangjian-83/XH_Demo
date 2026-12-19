@@ -7,18 +7,18 @@ shader_type canvas_item;
 //    按目标曲率再顶点弯一点点（顶点弯的符号和大小由脚本按当前显示哪张图算），
 //    曲率这条线就连续了。两张图加起来还是两张。
 
-instance uniform float water_y = 1000000.0;
-instance uniform float clip_soft = 2.5;
-instance uniform float bend_px = 0.0;
+instance uniform float waterY = 1000000.0;
+instance uniform float clipSoft = 2.5;
+instance uniform float bendPx = 0.0;
 
 varying float submerge;
 
 void vertex() {
 	// 图顶端是头，底端是尾：以头为轴，越往尾弯得越多。
 	float down = UV.y;
-	VERTEX.x += bend_px * down * down;
+	VERTEX.x += bendPx * down * down;
 	vec2 world = (MODEL_MATRIX * vec4(VERTEX.xy, 0.0, 1.0)).xy;
-	submerge = smoothstep(water_y - clip_soft, water_y + clip_soft, world.y);
+	submerge = smoothstep(waterY - clipSoft, waterY + clipSoft, world.y);
 }
 
 void fragment() {

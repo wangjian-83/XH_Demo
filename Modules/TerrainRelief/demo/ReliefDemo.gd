@@ -63,18 +63,19 @@ const BLOCKING_TERRAIN: Array[int] = [T_WATER, T_LAVA]
 const TEX_ROOT := "res://Assets/Resources/Texture/"
 # 地面着色器的贴图参数名 到 项目里的文件(和 WorldView.tscn 里 Ground 用的是同一批)
 const GROUND_TEXTURES := {
-	"tex_grass_plain": "tiles/grassPlain.webp",
-	"tex_grass_tufts": "tiles/grassTufts.webp",
-	"tex_grass_flowers": "tiles/grassFlowers.webp",
-	"tex_dirt": "world/terrain/dirt.webp",
+	"texGrassPlain": "tiles/grassPlain.webp",
+	"texGrassTufts": "tiles/grassTufts.webp",
+	"texGrassFlowers": "tiles/grassFlowers.webp",
+	"texDirt": "world/terrain/dirt.webp",
 	# 地表, 植被和路面贴图.
-	"tex_forest": "world/terrain/forest.webp",
-	"tex_rock": "world/terrain/rock.webp",
-	"tex_water": "world/terrain/water.webp",
-	"tex_path_dirt": "world/terrain/dirtPath.webp",
-	"tex_path_cobble": "world/terrain/cobble.webp",
-	"tex_ruin": "world/terrain/ruin.webp",
-	"tex_lava": "world/terrain/lava.webp",
+	"texForest": "world/terrain/forest.webp",
+	"texRock": "world/terrain/rock.webp",
+	"texWater": "world/terrain/water.webp",
+	"texPathDirt": "world/terrain/dirtPath.webp",
+	"texPathCobble": "world/terrain/cobble.webp",
+	"texRuin": "world/terrain/ruin.webp",
+	"texLava": "world/terrain/lava.webp",
+	"texScorch": "world/terrain/scorch.webp",
 }
 # 物件 -- 名字 到 [项目里的立绘, 立绘高度](高度取自项目 AdventureModelDefine.PROP HEIGHTS)
 const PROPS := {
@@ -274,18 +275,18 @@ func _build_scene() -> void:
 	# 新建地面材质.
 	var mat := ShaderMaterial.new()
 	mat.shader = ISO_GROUND_SHADER
-	mat.set_shader_parameter("type_map", type_tex)
-	mat.set_shader_parameter("map_size", Vector2(MAP_SIZE))
-	mat.set_shader_parameter("rect_size", ground.size)
-	mat.set_shader_parameter("origin_offset", Vector2(MAP_SIZE.y * TILE.x * 0.5, TILE.y * 0.5))
-	mat.set_shader_parameter("half_w", TILE.x * 0.5)
-	mat.set_shader_parameter("half_h", TILE.y * 0.5)
+	mat.set_shader_parameter("typeMap", type_tex)
+	mat.set_shader_parameter("mapSize", Vector2(MAP_SIZE))
+	mat.set_shader_parameter("rectSize", ground.size)
+	mat.set_shader_parameter("originOffset", Vector2(MAP_SIZE.y * TILE.x * 0.5, TILE.y * 0.5))
+	mat.set_shader_parameter("halfW", TILE.x * 0.5)
+	mat.set_shader_parameter("halfH", TILE.y * 0.5)
 	# 地表融合和纹理参数.
-	mat.set_shader_parameter("tex_cells", 4.0)
-	mat.set_shader_parameter("blend_radius", 1.45)
-	mat.set_shader_parameter("warp_amount", 0.75)
+	mat.set_shader_parameter("texCells", 4.0)
+	mat.set_shader_parameter("blendRadius", 1.45)
+	mat.set_shader_parameter("warpAmount", 0.75)
 	mat.set_shader_parameter("brightness", 1.0)
-	mat.set_shader_parameter("region_seed", 0.0)
+	mat.set_shader_parameter("regionSeed", 0.0)
 	# 逐项加载并绑定地面贴图.
 	for uniform_name in GROUND_TEXTURES:
 		# 当前贴图资源.

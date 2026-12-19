@@ -6,11 +6,11 @@ extends "res://Assets/Scripts/Adventure/interactions/InteractionProvider.gd"
 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
 
 
-# 认领城镇, 建筑, 以及城内建筑和神龛类道具 .
+# 认领城镇, 建筑, 洞（副本FB）入口, 以及城内建筑和神龛类道具 .
 func Matches(obj: Dictionary) -> bool:
 	# 取物件类型 .
 	var _type := str(obj.get("type", ""))
-	if _type == "town" or _type == "building":
+	if _type == "town" or _type == "building" or _type == "cave":
 		return true
 	if _type != "prop":
 		return false
@@ -41,8 +41,12 @@ func Interact(service, obj: Dictionary, heroCell: Vector2i) -> bool:
 			"building": obj,
 		})
 		return true
-	# 查建筑表拿到这一栋的配置 .
-	var _entry := BuildingEntry(service, obj)
+	# 洞查副本表, 建筑查建筑表/interactables
+	var _entry: Dictionary
+	if str(obj.get("type", "")) == "cave":
+		_entry = CaveEntry(service, obj)
+	else:
+		_entry = BuildingEntry(service, obj)
 	if _entry.is_empty():
 		service.Notify("进入「%s」：没配场景" % _display)
 		return true
@@ -95,5 +99,26 @@ func BuildingEntry(service, obj: Dictionary) -> Dictionary:
 		var _rowKey := _variant if not _variant.is_empty() else str(_row.get("tag", _row.get("name", "")))
 		# 没配室内场景的行不算可访问, 避免入口挂上去又说没场景 .
 		if _rowKey == _id and not str(_row.get("sceneId", "")).is_empty():
+			return _row
+	return {}
+
+
+# 取副本表行, 按物件记录的 caveId 匹配 tag/名称, 兼容场景变体
+func CaveEntry(service, obj: Dictionary) -> Dictionary:
+	var _id := str(obj.get("caveId", "")).strip_edges()
+	if _id.is_empty():
+		_id = str(obj.get("variant", "")).strip_edges()
+	for _raw in service.DataCaves():
+		if not (_raw is Dictionary):
+			continue
+		# 当前副本行
+		var _row: Dictionary = _raw
+		var _key := str(_row.get("tag", "")).strip_edges()
+		if _key.is_empty():
+			_key = str(_row.get("name", "")).strip_edges()
+		if _key.is_empty():
+			_key = str(_row.get("id", "")).strip_edges()
+		if (_key == _id or str(_row.get("variant", "")).strip_edges() == _id) \
+				and not str(_row.get("sceneId", "")).is_empty():
 			return _row
 	return {}

@@ -1,9 +1,0 @@
-{
-  "allowed_terrain": ["草地", "泥土", "森林"],
-  "cooldown_ms": 1500,
-  "duration_seconds": 1.2,
-  "rewards": [
-    {"Type": "item", "Id": "mat_stone", "Value": 1}
-  ],
-  "fail_text": "这里不能挖。"
-}

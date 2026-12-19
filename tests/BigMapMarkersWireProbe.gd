@@ -41,11 +41,11 @@ func Run() -> void:
 	if not bool(_view.get("loaded")):
 		Finish()
 		return
-	var _markers := _view.get("hudView").get("BigMapMarkers") as Control
+	var _markers := _view.get("HudView").get("BigMapMarkers") as Control
 	Check(_markers != null, "视图取到 %BigMapMarkers")
-	var _miniTex := _view.get("hudView").get("MiniTexture") as TextureRect
+	var _miniTex := _view.get("HudView").get("MiniTexture") as TextureRect
 	Check(_miniTex != null, "视图取到 MiniTexture")
-	var _miniMarkers := _view.get("hudView").get("MiniMarkers") as Control
+	var _miniMarkers := _view.get("HudView").get("MiniMarkers") as Control
 	Check(_miniMarkers != null, "视图取到 %MiniMarkers")
 	var _miniPanel := _view.get_node_or_null("UIViewCenter/WorldHud/MiniPanel") as PanelContainer
 	Check(_miniPanel != null, "小地图面板存在")
@@ -55,7 +55,7 @@ func Run() -> void:
 		var _panelStyle := _miniPanel.get_theme_stylebox("panel") as StyleBoxFlat
 		Check(_panelStyle != null and int(_panelStyle.corner_radius_top_left) == 88,
 			"小地图面板是圆形样式")
-	var _minimapControl := _view.get("hudView").get("minimap") as Control
+	var _minimapControl := _view.get("HudView").get("Minimap") as Control
 	Check(_minimapControl != null and _minimapControl.size.is_equal_approx(Vector2(131.0, 131.0)),
 		"小地图画布 131×131（%s）" % (str(_minimapControl.size) if _minimapControl != null else "null"))
 	if _miniTex != null:
@@ -65,15 +65,15 @@ func Run() -> void:
 		if _miniMaterial != null:
 			_viewSpan = _miniMaterial.get_shader_parameter("viewSpan")
 			_viewCenter = _miniMaterial.get_shader_parameter("viewCenter")
-		var _mapW := int(_view.get("loader").get("_mapW"))
-		var _mapH := int(_view.get("loader").get("_mapH"))
+		var _mapW := int(_view.get("loader").get("MapW"))
+		var _mapH := int(_view.get("loader").get("MapH"))
 		var _wantSpan := Vector2(96.0, 96.0)
 		Check(_viewSpan is Vector2 and (_viewSpan as Vector2).is_equal_approx(_wantSpan),
-			"小地图 view_span %s" % str(_viewSpan))
+			"小地图 viewSpan %s" % str(_viewSpan))
 		var _mapSpan := float(_mapW + _mapH)
 		Check(_wantSpan.x < _mapSpan, "小地图不是整张地图（%s / %d×%d）" % [
 			str(_wantSpan), _mapW, _mapH])
-		var _hero: Vector2i = _view.get("heroView").get("_heroCell")
+		var _hero: Vector2i = _view.get("HeroView").get("HeroCell")
 		var _heroU := float(_hero.x) - float(_hero.y) + float(_mapH)
 		var _heroV := (float(_hero.x) + float(_hero.y)) * 0.5 + 0.5
 		var _half := _wantSpan.x * 0.5
@@ -86,7 +86,7 @@ func Run() -> void:
 		Finish()
 		return
 	Check((_markers.get("items") as Array).is_empty(), "开图前没有标记")
-	_view.get("hudView").call("OpenBigMap")
+	_view.get("HudView").call("OpenBigMap")
 	await get_tree().process_frame
 	var _items: Array = _markers.get("items")
 	var _kinds := {}
@@ -98,7 +98,7 @@ func Run() -> void:
 	Check(not _items.is_empty(), "开图后有标记 %d 个" % _items.size())
 	Check(int(_kinds.get("town", 0)) >= 1, "已探索区出现城镇标记")
 	Check(int(_kinds.get("building", 0)) >= 1, "已探索区出现房子标记")
-	var _fog: Node = _view.get("_fogLayer")
+	var _fog: Node = _view.get("FogLayer")
 	var _allExplored := true
 	for _raw in _items:
 		var _cell: Vector2i = (_raw as Dictionary).get("cell", Vector2i(-1, -1))
@@ -110,8 +110,8 @@ func Run() -> void:
 	# 合成对照：已探索格上的矿洞要进；未探索格上的矿洞不许进。
 	var _exploredCell := Vector2i(-1, -1)
 	var _hiddenCell := Vector2i(-1, -1)
-	for _y in range(int(_view.get("loader").get("_mapH"))):
-		for _x in range(int(_view.get("loader").get("_mapW"))):
+	for _y in range(int(_view.get("loader").get("MapH"))):
+		for _x in range(int(_view.get("loader").get("MapW"))):
 			var _cell := Vector2i(_x, _y)
 			if bool(_fog.call("IsExplored", _cell)):
 				if _exploredCell.x < 0:
@@ -149,9 +149,9 @@ func Run() -> void:
 
 	# 小地图动态点：怪红/NPC绿，未探索格不画。
 	if _miniMarkers != null:
-		var _w := int(_view.get("loader").get("_mapW"))
-		var _h := int(_view.get("loader").get("_mapH"))
-		var _heroCell: Vector2i = _view.get("heroView").get("_heroCell")
+		var _w := int(_view.get("loader").get("MapW"))
+		var _h := int(_view.get("loader").get("MapH"))
+		var _heroCell: Vector2i = _view.get("HeroView").get("HeroCell")
 		var _monsterCell := _heroCell
 		var _npcCell := _heroCell + Vector2i(1, 0)
 		if not bool(_fog.call("IsExplored", _npcCell)):

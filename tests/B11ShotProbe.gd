@@ -32,8 +32,8 @@ func Run() -> void:
 		get_tree().quit(2)
 		return
 	var _loader = view.get("loader")
-	var _stream = _loader.get("objectStream")
-	var _store = _loader.get("objectStore")
+	var _stream = _loader.get("ObjectStream")
+	var _store = _loader.get("ObjectStore")
 	# 找一栋同格有树 token 的建筑（或任意城内建筑）
 	var _target := Vector2i(-1, -1)
 	var _treeTarget := Vector2i(-1, -1)

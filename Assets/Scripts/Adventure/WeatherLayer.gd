@@ -286,8 +286,8 @@ func Setup(rain: ColorRect, snow: ColorRect, fogRect: ColorRect, cloudRect: Colo
 		# 取闪层材质,装配时先把事件参数复位 .
 		var _flashMaterial := WeatherFlash.material as ShaderMaterial
 		if _flashMaterial != null:
-			_flashMaterial.set_shader_parameter("strike_time", -1.0)
-			_flashMaterial.set_shader_parameter("bolt_x", -1.0)
+			_flashMaterial.set_shader_parameter("strikeTime", -1.0)
+			_flashMaterial.set_shader_parameter("boltX", -1.0)
 	flashIdle = true
 	# 雪的风程按新世界从零起,材质可能还是上一张图用过的同一份 .
 	windTime = 0.0
@@ -296,7 +296,7 @@ func Setup(rain: ColorRect, snow: ColorRect, fogRect: ColorRect, cloudRect: Colo
 		# 取雪层材质,把雪的风程参数复位为 0 .
 		var _snowMaterial := WeatherSnow.material as ShaderMaterial
 		if _snowMaterial != null:
-			_snowMaterial.set_shader_parameter("wind_time", 0.0)
+			_snowMaterial.set_shader_parameter("windTime", 0.0)
 	# 风域消息的指纹按新世界清空,装配完下一拍 UpdateRuntime 会重新发一条 .
 	windZonesSent = []
 	debugWindAmplitude = 0.0
@@ -313,7 +313,7 @@ func SetCameraZoom(zoom: float) -> void:
 		# 取雨层材质,缩放变化时同步给雨层 shader .
 		var _material := WeatherRain.material as ShaderMaterial
 		if _material != null:
-			_material.set_shader_parameter("map_zoom", CameraZoom)
+			_material.set_shader_parameter("mapZoom", CameraZoom)
 
 
 # 晚到依赖,世界装载出天气排班事件运行时后补挂 .
@@ -341,7 +341,7 @@ func ConfigureMap(mapSize: Vector2, mapW: int, mapH: int, mapData: Dictionary) -
 	# 取云层材质,地图尺寸变化时同步给云层 shader .
 	var _cloudMaterial := WeatherCloud.material as ShaderMaterial
 	if _cloudMaterial != null:
-		_cloudMaterial.set_shader_parameter("map_size", mapSize)
+		_cloudMaterial.set_shader_parameter("mapSize", mapSize)
 	cloudSlots = PackedVector4Array()
 	cloudSlots.resize(CLOUD_SLOTS)
 	# 初始化云槽和每朵云的形状,贴图序号与已推序号数组 .
@@ -366,19 +366,19 @@ func ConfigureRain(exploredMap: Texture2D) -> void:
 	# 取雨层材质,写入已探索地图和地图几何参数 .
 	var _rainMaterial := WeatherRain.material as ShaderMaterial
 	if _rainMaterial != null:
-		_rainMaterial.set_shader_parameter("explored_map", exploredMap)
-		_rainMaterial.set_shader_parameter("map_size", Vector2(MapW, MapH))
-		_rainMaterial.set_shader_parameter("origin_offset",
+		_rainMaterial.set_shader_parameter("exploredMap", exploredMap)
+		_rainMaterial.set_shader_parameter("mapSize", Vector2(MapW, MapH))
+		_rainMaterial.set_shader_parameter("originOffset",
 				Vector2(MapH * tile.x * 0.5, tile.y * 0.5))
-		_rainMaterial.set_shader_parameter("half_w", tile.x * 0.5)
-		_rainMaterial.set_shader_parameter("half_h", tile.y * 0.5)
-		_rainMaterial.set_shader_parameter("map_zoom", CameraZoom)
+		_rainMaterial.set_shader_parameter("halfW", tile.x * 0.5)
+		_rainMaterial.set_shader_parameter("halfH", tile.y * 0.5)
+		_rainMaterial.set_shader_parameter("mapZoom", CameraZoom)
 	# 新建雨层水花遮罩图和贴图,再把遮罩贴图推给雨层 shader .
 	rainMaskImage = Image.create(RAIN_MASK_W, RAIN_MASK_H, false, Image.FORMAT_RGBA8)
 	rainMaskImage.fill(Color.BLACK)
 	rainMaskTexture = ImageTexture.create_from_image(rainMaskImage)
 	if _rainMaterial != null:
-		_rainMaterial.set_shader_parameter("prop_mask", rainMaskTexture)
+		_rainMaterial.set_shader_parameter("propMask", rainMaskTexture)
 
 
 # 雨区查询,沿用原 WorldView 的鸟避雨判定逻辑,返回世界坐标里的雨圈,供鸟脑避雨使用 .
@@ -390,11 +390,11 @@ func RainArea() -> Dictionary:
 	if _material == null:
 		return {}
 	# 读取雨区开关参数 .
-	var _on: Variant = _material.get_shader_parameter("area_on")
+	var _on: Variant = _material.get_shader_parameter("areaOn")
 	if _on == null or float(_on) <= 0.5:
 		return {}
 	# 读取雨区半径参数 .
-	var _radiusRaw: Variant = _material.get_shader_parameter("area_radius")
+	var _radiusRaw: Variant = _material.get_shader_parameter("areaRadius")
 	if _radiusRaw == null:
 		return {}
 	# 半径转成浮点数并校验范围 .
@@ -402,7 +402,7 @@ func RainArea() -> Dictionary:
 	if _radiusScreen <= 1.0 or _radiusScreen >= 90000.0:
 		return {}
 	# 读取雨区圆心参数 .
-	var _centerRaw: Variant = _material.get_shader_parameter("area_center")
+	var _centerRaw: Variant = _material.get_shader_parameter("areaCenter")
 	if _centerRaw == null:
 		return {}
 	# shader 里的 areaCenter 是屏幕坐标,等于地图根节点位置加上世界点乘镜头缩放,这里换回世界坐标 .
@@ -683,10 +683,10 @@ func UpdateClouds(delta: float) -> void:
 	# 把每个云槽的位置,形状和贴图推给 shader .
 	for _i in CLOUD_SLOTS:
 		_material.set_shader_parameter("cloud%d" % _i, cloudSlots[_i])
-		_material.set_shader_parameter("cloud%d_variant" % _i, float(cloudVariants[_i]))
+		_material.set_shader_parameter("cloud%dVariant" % _i, float(cloudVariants[_i]))
 		if cloudTexApplied[_i] != cloudTexIdx[_i]:
 			cloudTexApplied[_i] = cloudTexIdx[_i]
-			_material.set_shader_parameter("cloud_tex%d" % _i,
+			_material.set_shader_parameter("cloudTex%d" % _i,
 				CLOUD_TEXTURES[cloudTexIdx[_i]])
 
 
@@ -806,7 +806,7 @@ func Teardown() -> void:
 		# 取雪层材质,卸载时把雪的风程清零 .
 		var _snowMaterial := WeatherSnow.material as ShaderMaterial
 		if _snowMaterial != null:
-			_snowMaterial.set_shader_parameter("wind_time", 0.0)
+			_snowMaterial.set_shader_parameter("windTime", 0.0)
 	if WeatherFog != null:
 		WeatherFog.visible = false
 	if WeatherFlash != null:
@@ -944,13 +944,13 @@ func UpdateWeatherFrame(delta: float) -> void:
 		# 取雨层材质,把地图屏幕原点推给水花反查 .
 		var _rainMat := WeatherRain.material as ShaderMaterial
 		if _rainMat != null:
-			_rainMat.set_shader_parameter("map_screen_origin", MapRoot.position)
+			_rainMat.set_shader_parameter("mapScreenOrigin", MapRoot.position)
 	# 雪格也锚在世界坐标,镜头一动就重推 MapRoot 的屏幕原点,雪不会跟着屏幕滑 .
 	if WeatherSnow.visible:
 		# 取雪层材质,把地图屏幕原点推给雪格 .
 		var _snowMat := WeatherSnow.material as ShaderMaterial
 		if _snowMat != null:
-			_snowMat.set_shader_parameter("map_screen_origin", MapRoot.position)
+			_snowMat.set_shader_parameter("mapScreenOrigin", MapRoot.position)
 	TickLightning(delta)
 
 
@@ -1041,17 +1041,17 @@ func PushFlashEvent() -> void:
 		if flashIdle:
 			return
 		flashIdle = true
-		_material.set_shader_parameter("strike_time", -1.0)
-		_material.set_shader_parameter("bolt_x", -1.0)
+		_material.set_shader_parameter("strikeTime", -1.0)
+		_material.set_shader_parameter("boltX", -1.0)
 		# 事件走完,整层关到下一次事件,旧版这里保持可见会空烧一整层全屏混合 .
 		WeatherFlash.visible = false
 		return
 	flashIdle = false
-	_material.set_shader_parameter("strike_time", flashElapsed)
-	_material.set_shader_parameter("bolt_seed", flashSeed)
+	_material.set_shader_parameter("strikeTime", flashElapsed)
+	_material.set_shader_parameter("boltSeed", flashSeed)
 	if boltCell.x < 0:
 		# 只闪不劈,屏幕亮三下,天上不出现任何白光 .
-		_material.set_shader_parameter("bolt_x", -1.0)
+		_material.set_shader_parameter("boltX", -1.0)
 		return
 	# 落点格的屏幕坐标 .
 	var _screen := MapRoot.position \
@@ -1068,8 +1068,8 @@ func PushFlashEvent() -> void:
 		_width = WeatherFlash.size.x
 	if _height <= 0.0:
 		_height = WeatherFlash.size.y
-	_material.set_shader_parameter("bolt_x", _screen.x / _width if _width > 0.0 else -1.0)
-	_material.set_shader_parameter("bolt_bottom", clampf(_screen.y / _height, 0.05, 0.95) if _height > 0.0 else 0.82)
+	_material.set_shader_parameter("boltX", _screen.x / _width if _width > 0.0 else -1.0)
+	_material.set_shader_parameter("boltBottom", clampf(_screen.y / _height, 0.05, 0.95) if _height > 0.0 else 0.82)
 
 
 # 没有闪电事件时清掉事件状态,并把闪层关到不可见且 areaOn 为 0 .
@@ -1147,7 +1147,7 @@ func RefreshWeatherAnchor(layer: ColorRect, effect: Dictionary) -> void:
 	var _material := layer.material as ShaderMaterial
 	if _material == null:
 		return
-	_material.set_shader_parameter("area_center",
+	_material.set_shader_parameter("areaCenter",
 		MapRoot.position + (effect["center"] as Vector2) * CameraZoom)
 
 
@@ -1184,10 +1184,10 @@ func ApplyWeatherEffects(effects: Dictionary) -> void:
 			var _preset: Dictionary = RAIN_PRESETS[_rainKind]
 			_rainMat.set_shader_parameter("intensity", float(_preset["intensity"]) * _rainStrength)
 			_rainMat.set_shader_parameter("density", float(_preset["density"]))
-			_rainMat.set_shader_parameter("fall_speed", float(_preset["speed"]))
+			_rainMat.set_shader_parameter("fallSpeed", float(_preset["speed"]))
 			_rainMat.set_shader_parameter("slant", float(_preset["slant"]))
 			# 水花按屏幕像素反查世界格,镜头一动就要跟着更新地图的屏幕原点 .
-			_rainMat.set_shader_parameter("map_screen_origin", MapRoot.position)
+			_rainMat.set_shader_parameter("mapScreenOrigin", MapRoot.position)
 
 	if effects.has("snow"):
 		ApplyWeatherMask(WeatherSnow, effects["snow"], _rect)
@@ -1300,16 +1300,16 @@ func ApplyWeatherMask(layer: ColorRect, effect: Dictionary, rect: Vector2) -> vo
 	var _material := layer.material as ShaderMaterial
 	if _material == null:
 		return
-	_material.set_shader_parameter("rect_px", rect)
+	_material.set_shader_parameter("rectPx", rect)
 	if effect.is_empty():
-		_material.set_shader_parameter("area_on", 0.0)
+		_material.set_shader_parameter("areaOn", 0.0)
 		return
 	# 把天气圆圆心换算成屏幕坐标 .
 	var _screenCenter := MapRoot.position + (effect["center"] as Vector2) * CameraZoom
-	_material.set_shader_parameter("area_center", _screenCenter)
-	_material.set_shader_parameter("area_radius", float(effect["radius"]) * CameraZoom)
-	_material.set_shader_parameter("area_soft", float(effect["soft"]) * CameraZoom)
-	_material.set_shader_parameter("area_on", 1.0)
+	_material.set_shader_parameter("areaCenter", _screenCenter)
+	_material.set_shader_parameter("areaRadius", float(effect["radius"]) * CameraZoom)
+	_material.set_shader_parameter("areaSoft", float(effect["soft"]) * CameraZoom)
+	_material.set_shader_parameter("areaOn", 1.0)
 
 
 # 雾层的范围与浓淡,走世界坐标,不走屏幕那套 area 参数,其余几层照旧钉屏幕圆 .
@@ -1319,15 +1319,15 @@ func ApplyFogMask(effect: Dictionary, rect: Vector2) -> void:
 	var _material := WeatherFog.material as ShaderMaterial
 	if _material == null:
 		return
-	_material.set_shader_parameter("rect_px", rect)
+	_material.set_shader_parameter("rectPx", rect)
 	# 没有雾时关掉雾区,有雾时写入世界坐标下的圆心,半径和软边 .
 	if effect.is_empty():
-		_material.set_shader_parameter("area_on", 0.0)
+		_material.set_shader_parameter("areaOn", 0.0)
 		return
-	_material.set_shader_parameter("world_center", effect["center"])
-	_material.set_shader_parameter("world_radius", float(effect["radius"]))
-	_material.set_shader_parameter("world_soft", float(effect["soft"]))
-	_material.set_shader_parameter("area_on", 1.0)
+	_material.set_shader_parameter("worldCenter", effect["center"])
+	_material.set_shader_parameter("worldRadius", float(effect["radius"]))
+	_material.set_shader_parameter("worldSoft", float(effect["soft"]))
+	_material.set_shader_parameter("areaOn", 1.0)
 	PushFogCamera(_material)
 
 
@@ -1349,8 +1349,8 @@ func PushFogCamera(material: ShaderMaterial) -> void:
 		return
 	fogOriginApplied = MapRoot.position
 	fogZoomApplied = CameraZoom
-	material.set_shader_parameter("origin_screen", MapRoot.position)
-	material.set_shader_parameter("world_zoom", CameraZoom)
+	material.set_shader_parameter("originScreen", MapRoot.position)
+	material.set_shader_parameter("worldZoom", CameraZoom)
 
 
 # 雨层水花的立绘遮罩,建筑/石头/山体这些高物件的画面位置会落到它们背后的地面格上,那里常常还在迷雾里 .
@@ -1505,7 +1505,7 @@ func ApplyRain(intensity: float, density: float, speed: float, slant: float) -> 
 	if _material != null:
 		_material.set_shader_parameter("intensity", intensity)
 		_material.set_shader_parameter("density", density)
-		_material.set_shader_parameter("fall_speed", speed)
+		_material.set_shader_parameter("fallSpeed", speed)
 		_material.set_shader_parameter("slant", slant)
 	WeatherRain.visible = true
 
@@ -1534,7 +1534,7 @@ func UpdateWind(delta: float) -> void:
 		# 取雪层材质,推送风程参数 .
 		var _snowPhase := WeatherSnow.material as ShaderMaterial
 		if _snowPhase != null:
-			_snowPhase.set_shader_parameter("wind_time", windTime)
+			_snowPhase.set_shader_parameter("windTime", windTime)
 	if absf(wind - windApplied) < 0.004:
 		return
 	# 推给天气层的那一条风值,在应用画面时就已经乘过微风那一格,档位不混进来,
@@ -1546,7 +1546,7 @@ func UpdateWind(delta: float) -> void:
 	var _fogMaterial := WeatherFog.material as ShaderMaterial
 	if _fogMaterial != null:
 		_fogMaterial.set_shader_parameter("wind", _applied)
-		_fogMaterial.set_shader_parameter("wind_dir", WIND_DIR)
+		_fogMaterial.set_shader_parameter("windDir", WIND_DIR)
 	# 取云层材质,推送风值 .
 	var _cloudMaterial := WeatherCloud.material as ShaderMaterial
 	if _cloudMaterial != null:
@@ -1555,12 +1555,12 @@ func UpdateWind(delta: float) -> void:
 	var _rainMaterial := WeatherRain.material as ShaderMaterial
 	if _rainMaterial != null:
 		_rainMaterial.set_shader_parameter("wind", _applied)
-		_rainMaterial.set_shader_parameter("wind_dir", WIND_DIR)
+		_rainMaterial.set_shader_parameter("windDir", WIND_DIR)
 	# 取雪层材质,推送风值和风向 .
 	var _snowMaterial := WeatherSnow.material as ShaderMaterial
 	if _snowMaterial != null:
 		_snowMaterial.set_shader_parameter("wind", _applied)
-		_snowMaterial.set_shader_parameter("wind_dir", WIND_DIR)
+		_snowMaterial.set_shader_parameter("windDir", WIND_DIR)
 
 
 # 起风后雾不是一次吹散就完事,11 月 4 日按用户要求改成循环,快速吹散,等一段,慢慢重聚,再等一段,又被吹散,这样一轮轮走到风停或者这片雾到点消失 .

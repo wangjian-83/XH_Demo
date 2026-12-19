@@ -31,7 +31,7 @@ func _ready() -> void:
 		await get_tree().process_frame
 
 	var _opened := bool(_world.call("InputToggleTeamEdit"))
-	var _panel: Control = _world.get("hudView").get("TeamEditPanel")
+	var _panel: Control = _world.get("HudView").get("TeamEditPanel")
 	var _badge := _world.get_node("UIViewCenter/WorldHud/RoleBadge") as Control
 	var _badgeName := _badge.find_child("Name", true, false) as Label
 	var _badgeLevel := _badge.find_child("Level", true, false) as Label

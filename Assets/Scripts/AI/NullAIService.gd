@@ -13,6 +13,10 @@ func LoadTree(_treeId: String) -> Dictionary:
 	return {}
 
 
+func BattleFallbackAi() -> String:
+	return ""
+
+
 func ClearCache() -> void:
 	pass
 

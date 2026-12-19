@@ -33,7 +33,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.8).timeout
-	view.get("inputView").call("TeleportHero", Vector2i(132, 295))
+	view.get("InputView").call("TeleportHero", Vector2i(132, 295))
 	await get_tree().create_timer(6.0).timeout
 	print("PROBE live perf done")
 	get_tree().quit(0)

@@ -41,12 +41,12 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _layer = view.get("loader").get("birdLayer")
+	var _layer = view.get("loader").get("BirdLayer")
 	var _mapRoot: Node2D = view.get("MapRoot")
 	var _clip: Control = view.get("MapClip")
 	var _zoom := float(view.get("CAMERA_ZOOM"))
 	print("PROBE view_px=%s zoom=%.2f" % [str(_clip.size), _zoom])
-	view.get("_env").call("OnDebugBird")
+	view.get("env").call("OnDebugBird")
 	await get_tree().process_frame
 	var _birds: Array = _layer.get("birds")
 	if _birds.is_empty():
@@ -81,7 +81,7 @@ func Report(frame: int, node, brain, mapRoot: Node2D, zoom: float, clip: Control
 	var _screenG := _ground * zoom + mapRoot.position
 	var _screenP := _pos * zoom + mapRoot.position
 	var _inView := Rect2(Vector2.ZERO, clip.size).has_point(_screenG)
-	var _path: PackedVector2Array = brain.get("_path") if brain != null else PackedVector2Array()
+	var _path: PackedVector2Array = brain.get("path") if brain != null else PackedVector2Array()
 	var _idx := int(brain.get("pathIdx")) if brain != null else -1
 	var _modulateA := float(node.get("modulate").a)
 	var _scaleNow: Vector2 = node.scale

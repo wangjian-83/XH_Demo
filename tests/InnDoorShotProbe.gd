@@ -40,7 +40,7 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(0.8).timeout
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _interaction = view.get("loader").get("interaction")
 	var _inn := {}
 	for _raw in _store.All():
@@ -112,7 +112,7 @@ func Run() -> void:
 	print("INN_DOOR_PROBE confirm walk_to_door=%s pending_cleared=%s no_auto_on_arrive=%s click_at_door_triggers=%s requests=%d" % [
 		str(_walkToOk), str(_pendingAfterClick.is_empty()), str(_confirmNoAuto),
 		str(_clickAtDoor), roomRequests])
-	view.get("inputView").call("TeleportHero", _stand)
+	view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().create_timer(1.2).timeout
 	await Shot("res://tests/innDoorStand.png")
 	print("INN_DOOR_PROBE done")

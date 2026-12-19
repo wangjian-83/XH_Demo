@@ -1,8 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
-
-PERF 记录器开 f=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-13 23-45-59.csv 调试器=false 打印=false
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
-[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
-T18 icon=true iconW=128 size=(136.0, 46.0) text='重置 1'
-PERF 统计 帧=16 平时=27.01ms 窗口最差=191.23ms 尖峰=0 抖动=0 log=C:/Users/Admin/AppData/Roaming/Godot/app_userdata/循环/perf/hitch_2026-12-13 23-45-59.csv

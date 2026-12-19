@@ -34,7 +34,8 @@ const WORLD_ACTIONS := ["cruise", "circle", "land", "perch", "takeoff", "flee", 
 	"wander", "chase", "engage", "home", "goto", "follow",
 	"patrolRoute", "guardPoint", "face", "sit", "sleep", "work", "eat", "useObject", "talk",
 	# 社交动作（2026-11-15）：对着另一个 NPC / 可破坏物做事，情绪结果全部发 EMOTION_EVENT。
-	"provoke", "soothe", "vandalize", "hide",
+	# perform 是通用表演动作：type 决定目标筛选与默认情绪包，anim 是表现 key（角色各播各的动画）。
+	"provoke", "soothe", "perform", "vandalize", "hide",
 	# 对话动作（2026-11-16）：AI 只给台词 ID/目标，执行器取文本显示并按事件 ID 投递。
 	"say"]
 # 棋战动作：不走技能表，原样交给棋战计划器（防御/撤退/道具）。
@@ -59,6 +60,8 @@ var blackboards: Dictionary = {}
 var nowSeconds := 0.0
 # 情绪层（data/emotions.json 没配时为 null，所有情绪条件读不到值自然落空）。
 var emotionModel = null
+# 战斗兜底行为树 id（data/aiSettings.json 的 battleAiDefault，未配置为空）。
+var battleFallbackAi := ""
 # 随机数发生器 .
 var rng := RandomNumberGenerator.new()
 
@@ -73,6 +76,7 @@ func Setup(module: Variant) -> bool:
 	# 清空黑板与缓存, 复位技能表, 计时和随机源
 	skills.clear()
 	skillsLoaded = false
+	battleFallbackAi = ""
 	nowSeconds = 0.0
 	rng.randomize()
 	if module == null or not module.has_method("Assets"):
@@ -88,7 +92,16 @@ func Setup(module: Variant) -> bool:
 	if _rules is Dictionary and not (_rules as Dictionary).is_empty():
 		emotionModel = EMOTION_MODEL.new()
 		emotionModel.Setup(_rules)
+	# 读 AI 运行设置里的战斗兜底行为树名，未配置为空
+	var _settings: Variant = _assets.LoadJson("data/aiSettings.json", {})
+	if _settings is Dictionary:
+		battleFallbackAi = str((_settings as Dictionary).get("battleAiDefault", "")).strip_edges()
 	return true
+
+
+# 战斗兜底行为树 id：来自 aiSettings.json 的 battleAiDefault，未配置返回空串。
+func BattleFallbackAi() -> String:
+	return battleFallbackAi
 
 
 # 列出全部可用行为树 .
@@ -301,8 +314,9 @@ func ConsumeEvent(actor: Dictionary) -> void:
 
 # 世界逻辑拍调（1Hz）：遍历黑板查到期键，过期自动清；无事件时只做一次空键检查，
 # 不逐帧，不扫整张地图，成本随在场单位数线性且很低。
-func ExpireEvents(nowSeconds: float) -> void:
-	nowSeconds = maxf(nowSeconds, 0.0)
+# 时钟口径：参数是世界已运行的秒数，写回成员 nowSeconds，投递时用同一把尺算到期时刻。
+func ExpireEvents(elapsedSeconds: float) -> void:
+	nowSeconds = maxf(elapsedSeconds, 0.0)
 	# 遍历全部黑板, 检查是否带过期时间键
 	for _key in blackboards.keys():
 		# 取黑板, 非字典或没有过期键就跳过
@@ -535,8 +549,11 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 	var _dictNode: Dictionary = node
 	# 取节点类型原名与小写, 以及节点 id / 属性 / 子节点
 	var _nodeTypeRaw := str(_dictNode.get("type", "")).strip_edges()
-	# 类型转小写用于匹配内置节点
-	var _nodeType := _nodeTypeRaw.to_lower()
+	# 类型原名优先匹配内置节点, 全小写写法兜底
+	var _nodeType := _nodeTypeRaw if _nodeTypeRaw in [
+		"sequence", "selector", "prioritySelector", "condition", "action", "wait", "skip",
+		"inverter", "repeat", "subtree", "parallel", "randomSelector", "cooldown",
+		"forceSuccess", "forceFail"] else _nodeTypeRaw.to_lower()
 	# 取节点 id, 作为叶子状态名的兜底
 	var _nodeId := str(_dictNode.get("id", "")).strip_edges()
 	# 取节点属性字典, 不是字典时用空字典
@@ -792,7 +809,7 @@ func RunActionNode(props: Dictionary, actor: Dictionary, ctx: Dictionary) -> Dic
 				# 世界侧动作原样透传, 社交动作目标为空时从黑板 target.npc 补
 				var _worldAction: Dictionary = ActionProps(props)
 				# 社交目标可以由图里的 set 写入黑板 target.npc；动作参数 target 为空时从黑板补。
-				if (_actionKind == "provoke" or _actionKind == "soothe") \
+				if (_actionKind == "provoke" or _actionKind == "soothe" or _actionKind == "perform") \
 						and str(_worldAction.get("target", "")).strip_edges().is_empty():
 					# 取黑板, 有 target.npc 时补到动作参数 target
 					var _board: Variant = ctx.get("bb", null)

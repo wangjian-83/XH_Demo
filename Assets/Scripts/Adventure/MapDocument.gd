@@ -59,6 +59,8 @@ var MinePerZone := GEN.MINE_PER_ZONE_DEFAULT
 var MineSpacing := GEN.MINE_SPACING_DEFAULT
 # 地图分组列表,原样保留存档里的结构 .
 var Groups: Array = []
+# 洞（副本FB）列表,原样保留存档里的结构 .
+var Caves: Array = []
 # 可交互物件表,按存档里的交互字段读取 .
 var Interactables: Dictionary = {}
 # 挖掘,这张图启用的类型以及固定数量和密度设置 .
@@ -135,6 +137,7 @@ func Reset() -> void:
 	MinePerZone = GEN.MINE_PER_ZONE_DEFAULT
 	MineSpacing = GEN.MINE_SPACING_DEFAULT
 	Groups = []
+	Caves = []
 	Interactables = {}
 	Dig = {}
 
@@ -174,6 +177,9 @@ func ApplyMap(path: String, loaded: Dictionary) -> bool:
 	# 存档里的分组列表,类型不对时当空数组 .
 	var _rawGroups: Variant = Map.get("groups", [])
 	Groups = _rawGroups if _rawGroups is Array else []
+	# 存档里的洞列表,类型不对时当空数组 .
+	var _rawCaves: Variant = Map.get("caves", [])
+	Caves = _rawCaves if _rawCaves is Array else []
 	# 存档里的可交互物件表,只接受字典类型 .
 	var _rawInteractables: Variant = Map.get(CONST_DEFINE.FIELD_INTERACTABLES, {})
 	if _rawInteractables is Dictionary:
@@ -209,10 +215,14 @@ func Options() -> Dictionary:
 	_options["forest"] = float(_saved.get("forest", 0.16))
 	_options["sea"] = float(_saved.get("sea", 0.5))
 	_options["zoneLandCells"] = int(_saved.get("zoneLandCells", GEN.ZONE_LAND_CELLS_DEFAULT))
+	# 山脉缝合间距, 旧模板缺这个键时按常量默认.
+	_options["ridgeMergeGap"] = int(_saved.get("ridgeMergeGap", GEN.RIDGE_MERGE_GAP_DEFAULT))
 	# 左侧天气测试面板开关,老图没有这个键时按显示处理,保持原样 .
 	_options["showWeatherDebug"] = bool(_saved.get("showWeatherDebug", true))
 	# 组随模板走,缺这个键的旧模板视为没有组,不再回退全局 groups.json .
 	_options["groups"] = Groups
+	# 洞（副本FB）随模板走,缺这个键的旧模板视为没有洞 .
+	_options["caves"] = Caves
 	# 默认刷新频率(天),旧模板缺键时取 0 表示不补 .
 	_options["monsterRespawnDays"] = MonsterRespawnDays
 	# 单区基数,旧模板缺键时取 2,与原公式一致 .

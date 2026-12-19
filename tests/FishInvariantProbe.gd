@@ -77,8 +77,8 @@ func Run() -> void:
 		Finish()
 		return
 
-	var _fish: Variant = _view.get("loader").get("fishLayer")
-	var _fog: Variant = _view.get("_fogLayer")
+	var _fish: Variant = _view.get("loader").get("FishLayer")
+	var _fog: Variant = _view.get("FogLayer")
 	Check(_fish != null and is_instance_valid(_fish), "FishLayer")
 	Check(_fog != null and is_instance_valid(_fog), "fogLayer")
 	if _fish == null or not is_instance_valid(_fish):
@@ -88,9 +88,9 @@ func Run() -> void:
 		Finish()
 		return
 
-	var _map: Dictionary = _view.get("loader").get("map")
-	var _mapW := int(_view.get("loader").get("_mapW"))
-	var _mapH := int(_view.get("loader").get("_mapH"))
+	var _map: Dictionary = _view.get("loader").get("Map")
+	var _mapW := int(_view.get("loader").get("MapW"))
+	var _mapH := int(_view.get("loader").get("MapH"))
 
 	# 重铺节流是真实秒（FISH_SPOT_REBUILD=2.0）；无头帧率不可控，按秒等，不按帧等。
 	await get_tree().create_timer(SETTLE_SECONDS).timeout

@@ -49,7 +49,7 @@ func Run() -> void:
 		Finish()
 		return
 
-	var _layer = view.get("loader").get("birdLayer")
+	var _layer = view.get("loader").get("BirdLayer")
 	var _mapRoot: Node2D = view.get("MapRoot")
 	var _zoom := float(view.get("CAMERA_ZOOM"))
 	var _rows: Array = []
@@ -57,7 +57,7 @@ func Run() -> void:
 		# 每次先清场，避免"满 3 只替换最老"影响计时。
 		_layer.call("ReleaseAllBirds")
 		await get_tree().process_frame
-		view.get("_env").call("OnDebugBird")
+		view.get("env").call("OnDebugBird")
 		await get_tree().process_frame
 		var _birds: Array = _layer.get("birds")
 		if _birds.is_empty():
@@ -70,7 +70,7 @@ func Run() -> void:
 		var _ground0: Vector2 = _node.call("GroundPoint")
 		var _screen0 := _ground0 * _zoom + _mapRoot.position
 		var _entryDir := Vector2(_brain.get("entryDir")) if _brain != null else Vector2.ZERO
-		var _path0: PackedVector2Array = _brain.get("_path") if _brain != null else PackedVector2Array()
+		var _path0: PackedVector2Array = _brain.get("path") if _brain != null else PackedVector2Array()
 		var _endScreen := (_path0[_path0.size() - 1] * _zoom + _mapRoot.position) \
 			if _path0.size() > 0 else Vector2.ZERO
 		var _path1 := _path0

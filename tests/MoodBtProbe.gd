@@ -47,7 +47,7 @@ func Run() -> void:
 	assets = FakeAssets.new()
 	var _module := FakeModule.new()
 	_module.assetsRef = assets
-	Check(bool(service.setup(_module)), "service.setup 成功")
+	Check(bool(service.Setup(_module)), "service.setup 成功")
 	for _id in [GRAPH] + SUBS:
 		var _path := "%s/%s.json" % [AI_DIR, str(_id)]
 		if not FileAccess.file_exists(_path):
@@ -108,7 +108,7 @@ func Tick(angry: float, moved: float, happy: float, times: int) -> void:
 
 
 func Choose(angry: float, moved: float, happy: float) -> Dictionary:
-	var _board: Dictionary = service.blackboard(actor)
+	var _board: Dictionary = service.Blackboard(actor)
 	_board["emotion.angry"] = angry
 	_board["emotion.moved"] = moved
 	_board["emotion.happy"] = happy

@@ -42,9 +42,9 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(1.0).timeout
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
-	var _stream = view.get("loader").get("objectStream")
-	var _fog = view.get("_fogLayer")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
+	var _stream = view.get("loader").get("ObjectStream")
+	var _fog = view.get("FogLayer")
 	var _cellTokens: Dictionary = _stream.get("cellTokens")
 	var _sampled: Array = []
 	for _cell in _cellTokens.keys():

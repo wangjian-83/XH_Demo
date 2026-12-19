@@ -110,7 +110,7 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 	var _realSize: Vector2 = view.get("loader").get("MapSize")
-	print("CE head map=%dx%d map_size=%s clip=%s zoom=%.2f" % [
+	print("CE head map=%dx%d mapSize=%s clip=%s zoom=%.2f" % [
 		mapW, mapH, str(_realSize), str(mapClip.size), ZOOM])
 
 	var _sites := Sites()
@@ -504,7 +504,7 @@ func ClampBounds(mapSize: Vector2, view: Vector2) -> Dictionary:
 	return {"lo": _lo, "hi": _hi, "pinned": _pinned}
 
 
-## 当前 _map_size 下，这一格的镜头目标落在“跟随 / 居中 / 钳位”哪一档。
+## 当前 _mapSize 下，这一格的镜头目标落在“跟随 / 居中 / 钳位”哪一档。
 func Pinned(cell: Vector2i) -> String:
 	var _view: Vector2 = mapClip.size
 	var _mapSize: Vector2 = view.get("loader").get("MapSize")

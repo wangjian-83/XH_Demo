@@ -8,6 +8,7 @@ const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/Adventur
 @warning_ignore("shadowed_global_identifier")
 # 世界逻辑脚本预加载, 提供可见区域与格子换算等纯函数
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
+const npcActiveWindowScript := preload("res://Assets/Scripts/Adventure/NpcActiveWindow.gd")
 # 地图单格宽度像素
 const TILE_W := 176.0
 # 地图单格高度像素
@@ -66,6 +67,8 @@ const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
 const NPC_WORLD := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
 # 世界标记脚本预加载
 const WORLD_MARKERS := preload("res://Assets/Scripts/Adventure/WorldMarkers.gd")
+
+const NAME_TAGS := preload("res://Assets/Scripts/Adventure/WorldNameTags.gd")
 # NPC 对白层脚本预加载
 const NPC_SPEECH := preload("res://Assets/Scripts/Adventure/NpcSpeech.gd")
 @warning_ignore("shadowed_global_identifier")
@@ -101,8 +104,6 @@ const HERO_HIP_UV_Y := 0.62
 const HERO_SPEED_PX := 300.0
 # NPC 行走速度相对英雄速度的比例
 const NPC_WALK_SPEED_SCALE := 0.35
-# 怪物默认使用的 AI 行为图编号
-const MONSTER_AI_DEFAULT := "monsterGuardBt"
 # 怪物 AI 状态的同步间隔秒数
 const MONSTER_AI_SYNC_SECONDS := 0.5
 # NPC 对话结束后恢复 AI 前的等待缓冲秒数
@@ -172,6 +173,9 @@ var objectsMod:
 # 怪物模块, 通过引用表懒取
 var monsterMod:
 	get: return Ref("monster")
+# 队伍模块, 通过引用表懒取
+var teamMod:
+	get: return Ref("team")
 # 回调, 取英雄所在位置的像素坐标
 var fnHeroPos := Callable()
 # 回调, 取物件交互用的立绘矩形
@@ -350,6 +354,9 @@ var npcSpeech = null
 # NPC 单位表, 按对象编号索引
 var NpcUnits = {}
 
+# 活跃窗口组件由世界视图持有，空间索引随单位移动更新。
+var npcActiveWindow = npcActiveWindowScript.new()
+
 
 # NPC 行走速度比例
 var npcWalkScale = NPC_WALK_SPEED_SCALE
@@ -361,6 +368,14 @@ var ObjectStore:
 		return Call("get__object_store")
 	set(value):
 		CallArg("set__object_store", value)
+
+
+# 物件流式层, 转发到宿主读写
+var ObjectStream:
+	get:
+		return Call("get__object_stream")
+	set(value):
+		CallArg("set__object_stream", value)
 
 
 # 任务编号表缓存
@@ -377,6 +392,8 @@ var sim:
 
 # 世界标记实例
 var worldMarkers = null
+# 头顶名字标签实例
+var nameTags = null
 
 
 # 地面显示节点, 转发到宿主读写
@@ -422,6 +439,7 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 		"farDecisionInterval": AI_LOD_FAR_INTERVAL_DEFAULT,
 		"viewHysteresisCells": AI_LOD_HYSTERESIS_DEFAULT,
 		"perceiveRadiusCells": AI_PERCEIVE_RADIUS_DEFAULT,
+		"worldActiveWindowBlocks": WORLD_LOGIC.activeWindowBlocks,
 		# 怪物分帧处理, 单帧思考耗时预算毫秒与单次寻路节点预算, 0 表示不限
 		"monsterThinkBudgetMs": AI_MONSTER_THINK_BUDGET_MS,
 		"monsterPathNodeBudget": AI_MONSTER_PATH_NODE_BUDGET,
@@ -430,7 +448,6 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 		"npcPauseOnDialogue": true,
 		"npcDialogueResumeBuffer": NPC_AI_RESUME_BUFFER,
 		"npcDialogueEventTtl": AI_DIALOGUE_EVENT_TTL_DEFAULT,
-		"npcDefaultAi": "城镇日常Bt",
 		# 情绪调制配置段, 放置各项加成默认值
 		"modulation": {
 			"angerSpeedBonus": AI_MOD_ANGER_SPEED_DEFAULT,
@@ -448,7 +465,7 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 				_settings["enabled"] = _data["enabled"]
 			# 逐项同步配置里的数值型参数
 			for _key in ["nearDecisionInterval", "farDecisionInterval",
-					"viewHysteresisCells", "perceiveRadiusCells",
+					"viewHysteresisCells", "perceiveRadiusCells", "worldActiveWindowBlocks",
 					"monsterThinkBudgetMs", "monsterPathNodeBudget",
 					"npcWalkSpeedScale", "npcSocialScanRadius", "npcDialogueResumeBuffer",
 					"npcDialogueEventTtl"]:
@@ -459,6 +476,8 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 				_settings["npcPauseOnDialogue"] = _data["npcPauseOnDialogue"]
 			if _data.has("npcDefaultAi"):
 				_settings["npcDefaultAi"] = str(_data["npcDefaultAi"])
+			if _data.has("monsterAiDefault"):
+				_settings["monsterAiDefault"] = str(_data["monsterAiDefault"])
 			# 取出情绪调制配置段
 			var _mod: Variant = _data.get("modulation", null)
 			if _mod is Dictionary:
@@ -490,16 +509,28 @@ func AIViewTier(cell: Vector2i, wasNear: bool) -> int:
 	return 1
 
 
-# 感知恐惧事件源, 世界每秒一拍逐 NPC 做英雄接近的边缘检测
+# 根据角色所在块刷新活跃集合。
+func refreshNpcActiveWindow() -> void:
+	npcActiveWindow.refresh(HeroCell)
+
+
+func isNpcActive(unit: Dictionary) -> bool:
+	refreshNpcActiveWindow()
+	var obj: Dictionary = unit.get("obj", {})
+	return npcActiveWindow.activeUnits.has(str(obj.get("id", "")))
+
+
+# 感知只对活跃窗口内的 NPC 运行。
 func TickNpcPerception() -> void:
 	if npcBrain == null or NpcUnits.is_empty():
 		return
+	refreshNpcActiveWindow()
+	var active: Dictionary = npcActiveWindow.activeUnits
 	if sim != null:
-		sim.TickNpcPerception(NpcUnits)
+		sim.TickNpcPerception(active)
 		return
-	# 逐个更新 NPC 的感知状态
-	for _key in NpcUnits.keys():
-		npcBrain.TickPerception(NpcUnits[_key])
+	for key in active.keys():
+		npcBrain.TickPerception(active[key])
 
 
 # 目睹开战事件, 开战位置取英雄所在格, 战斗总在英雄身边开始, 感知半径内的 NPC 同样触发一次被攻击情绪
@@ -510,22 +541,27 @@ func NpcWitnessBattle() -> void:
 	var _at: Vector2i = HeroCell
 	if _at.x < 0:
 		return
+	refreshNpcActiveWindow()
+	var active: Dictionary = npcActiveWindow.activeUnits
 	if sim != null:
-		sim.NpcWitnessBattle(NpcUnits, _at)
+		sim.NpcWitnessBattle(active, _at)
 		return
-	# 逐个通知 NPC 感知开战事件
-	for _key in NpcUnits.keys():
-		npcBrain.PerceiveBattle(NpcUnits[_key], _at)
+	for key in active.keys():
+		npcBrain.PerceiveBattle(active[key], _at)
 
 
 # 收尾, 退出场景树时收走 AI 大脑与气泡, 由组合根按顺序调用, 先于音频收尾
 func Teardown() -> void:
+	npcActiveWindow.clear()
 	if sim != null:
 		sim.DisposeNpcAI()
 	npcBrain = null
 	if npcSpeech != null:
 		npcSpeech.Clear()
 		npcSpeech = null
+	if nameTags != null:
+		nameTags.Clear()
+		nameTags = null
 
 
 # 装配 NPC 行为大脑, 创建世界门面并注入各项回调
@@ -578,10 +614,10 @@ func SetupNpcBrain() -> void:
 		var _out: Array = []
 		if cell.x < 0:
 			return _out
-		# 逐个检查 NPC 单位是否在扫描半径内
-		for _rawKey in NpcUnits.keys():
-			# 当前遍历到的 NPC 单位
-			var _unit: Dictionary = NpcUnits[_rawKey]
+		# 社交查询只访问活跃窗口中的邻近单位。
+		refreshNpcActiveWindow()
+		for unit in npcActiveWindow.nearbyUnits(cell, radius):
+			var _unit: Dictionary = unit
 			if bool(_unit.get("hidden", false)):
 				continue
 			# NPC 当前所在格子
@@ -600,7 +636,7 @@ func SetupNpcBrain() -> void:
 			var _obj: Dictionary = _unit.get("obj", {})
 			_out.append({
 				# 快照字段, 编号/变体/格子/距离/是否愤怒/名字
-				"id": str(_rawKey),
+				"id": str(_obj.get("id", "")),
 				"variant": str(_obj.get("variant", "")),
 				"cell": _unitCell,
 				"dist": _dist,
@@ -694,6 +730,14 @@ func SetupNpcBrain() -> void:
 	# 台词显示闭包, 转调对白层按编号取词并显示, 执行器只读取返回的是否期待回应
 	_world.SayLine = func(speakerId: String, lineId: String, targetId: String) -> Dictionary:
 		return npcSpeech.SayLine(speakerId, lineId, targetId) if npcSpeech != null else {}
+	# 对话等待: 说话人念完上一句前, 听话人也站住面向说话人, 不先走开
+	_world.HoldDialogue = func(npcId: String, seconds: float, sourceId: String) -> void:
+		var _unit: Dictionary = NpcUnits.get(npcId, {})
+		if _unit.is_empty():
+			return
+		_unit["socialPartner"] = sourceId
+		_unit["socialUntil"] = maxf(float(_unit.get("socialUntil", 0.0)), seconds)
+		_unit["socialRole"] = "listener"
 	_world.ActorOfNpc = func(npcId: String) -> Dictionary:
 		# 按编号取目标 NPC 单位
 		var _targetUnit: Dictionary = NpcUnits.get(npcId, {})
@@ -709,6 +753,7 @@ func SetupNpcBrain() -> void:
 # 装配 NPC 单位, 遍历仓库里的 NPC 物件并生成棋子与控制器
 func SetupNpcUnits() -> void:
 	NpcUnits.clear()
+	npcActiveWindow.setup(WORLD_LOGIC.activeWindowRadius(AISettings()))
 	npcRng.randomize()
 	if ObjectStore == null or ObjectsLayer == null:
 		return
@@ -775,8 +820,11 @@ func SetupNpcUnits() -> void:
 			"aiPoints": [], "aiPatrolI": 0, "aiPoint": Vector2i(-1, -1),
 			"aiActLeft": 0.0, "aiRoll": 0.0, "talkFired": false,
 		}
-		NpcUnits[str(_obj.get("id", ""))] = _unit
+		var npcId := str(_obj.get("id", ""))
+		NpcUnits[npcId] = _unit
+		npcActiveWindow.registerUnit(npcId, _unit)
 		BuildNpcXray(_unit)
+	refreshNpcActiveWindow()
 
 
 # NPC 黄色透视环, 与玩家白环共用同一份轮廓补齐算法, 只更换颜色与宿主
@@ -810,7 +858,7 @@ func BuildNpcXray(unit: Dictionary) -> void:
 	var _ring: TextureRect = heroMod.MakeOutlineRect(_sprite.size, _texture)
 	# 生成透视环着色器材质
 	var _material: ShaderMaterial = heroMod.MakeOutlineMaterial(_ring.size)
-	_material.set_shader_parameter("glow_color", NPC_GLOW_COLOR)
+	_material.set_shader_parameter("glowColor", NPC_GLOW_COLOR)
 	_ring.material = _material
 	_ring.visible = false
 	_layer.add_child(_ring)
@@ -973,9 +1021,9 @@ func TickNpcUnits(delta: float) -> void:
 	var _checkOcclusion: bool = npcOcclusionTimer <= 0.0
 	if _checkOcclusion:
 		npcOcclusionTimer = NPC_OCCLUSION_INTERVAL
-	# 逐个更新 NPC 的移动与行为
-	for _key in NpcUnits.keys():
-		# 当前遍历到的 NPC 单位
+	refreshNpcActiveWindow()
+	# 只推进活跃窗口内的 NPC，窗口外保留原有状态。
+	for _key in npcActiveWindow.activeUnits.keys():
 		var _unit: Dictionary = NpcUnits[_key]
 		# 当前 NPC 的移动控制器
 		var _control = _unit["control"]
@@ -1017,6 +1065,11 @@ func TickNpcUnits(delta: float) -> void:
 		if bool(_unit.get("aiPaused", false)) and npcPauseOnDialogue:
 			_unit["walking"] = false
 			continue
+		# 社交停顿生效中（被制住 / 被搭话）还在走路的 NPC 立刻停步：
+		# 不把手里那条闲逛路线走完，避免一边冒泡一边走远、对话节奏对不上。
+		if float(_unit.get("socialUntil", 0.0)) > 0.0 and _control.IsMoving():
+			_control.Abort()
+			_unit["walking"] = false
 		# 当前 NPC 是否正在移动
 		var _moving: bool = _control.IsMoving()
 		if _moving:
@@ -1048,6 +1101,9 @@ func TickNpcUnits(delta: float) -> void:
 				_unit["walking"] = false
 				continue
 			_unit["cell"] = _cell
+			npcActiveWindow.moveUnit(str(_key), _cell)
+			if not npcActiveWindow.activeUnits.has(_key):
+				continue
 			# 不为 NPC 每步做整层重排 z, 物件层序缓存与视图全排序交替写会把
 			# 建筑和树的层序反复顶回旧值, 看起来像建筑在飘或闪, NPC 棋子的下沿 z
 			# 留到下一次正常的物件重排时一起校准
@@ -1059,14 +1115,22 @@ func TickNpcUnits(delta: float) -> void:
 	SortNpcZ()
 
 
+## 只查询视口附近的单位，包含休眠但仍可见的 NPC。
+func visibleNpcUnits() -> Array:
+	if MapRoot == null or MapClip == null or CameraZoom <= 0.0:
+		return npcActiveWindow.activeUnits.values()
+	var rect := WORLD_LOGIC.VisibleCellRect(MapRoot.position, MapClip.size, MapW, MapH,
+		TILE, CameraZoom, maxi(aiLodHysteresis, 2))
+	return npcActiveWindow.unitsInRect(rect)
+
+
 # 按位置校正 NPC 棋子之间的 z 值, 下沿纵坐标大的在前
 func SortNpcZ() -> void:
 	# 待排序的 NPC 棋子列表
 	var _tokens: Array = []
-	# 收集所有可见的 NPC 棋子
-	for _rawKey in NpcUnits.keys():
-		# 当前遍历到的 NPC 单位
-		var _unit: Dictionary = NpcUnits[_rawKey]
+	# 收集视口附近可见的 NPC 棋子。
+	for unit in visibleNpcUnits():
+		var _unit: Dictionary = unit
 		if bool(_unit.get("hidden", false)):
 			continue
 		# 当前 NPC 的棋子节点
@@ -1305,7 +1369,7 @@ func NpcPickTarget(unit: Dictionary, radius := 3) -> Vector2i:
 
 # 执行器共用的世界门面, 怪物执行器不认视图, 只通过这里的回调访问世界
 func HoldNpcForPlayer(unit: Dictionary) -> void:
-	if unit.is_empty() or not npcPauseOnDialogue:
+	if unit.is_empty() or not npcPauseOnDialogue or not isNpcActive(unit):
 		return
 	unit["aiPaused"] = true
 	unit["holdByPlayer"] = true
@@ -1327,7 +1391,7 @@ func OnNpcTalkRequested(payload: Variant = null) -> void:
 func OnDialogueStarted(payload: Variant = null) -> void:
 	# 从消息负载解析 NPC 单位
 	var _unit := NpcUnitFromPayload(payload)
-	if _unit.is_empty():
+	if _unit.is_empty() or not isNpcActive(_unit):
 		return
 	HoldNpcForPlayer(_unit)
 	# 情绪层事件源, 记录久别重逢与交谈情绪,
@@ -1350,7 +1414,7 @@ func OnDialogueStarted(payload: Variant = null) -> void:
 func OnDialogueEnded(payload: Variant = null) -> void:
 	# 从消息负载解析 NPC 单位
 	var _unit := NpcUnitFromPayload(payload)
-	if _unit.is_empty():
+	if _unit.is_empty() or not isNpcActive(_unit):
 		return
 	# 面板关掉不等于放行, 玩家还在身边就继续站住, 离开后再等恢复缓冲秒数才恢复原 AI
 	HoldNpcForPlayer(_unit)
@@ -1371,7 +1435,7 @@ func OnEmotionEvent(payload: Variant = null) -> void:
 		var _npcId := str((payload as Dictionary).get("npcId", "")).strip_edges()
 		if not _npcId.is_empty() and NpcUnits.has(_npcId):
 			_unit = NpcUnits[_npcId] as Dictionary
-	if _unit.is_empty() or not AIMgr.IsLive() or not AIMgr.Instance.has_method("ApplyEmotionEvent"):
+	if _unit.is_empty() or not isNpcActive(_unit) or not AIMgr.IsLive() or not AIMgr.Instance.has_method("ApplyEmotionEvent"):
 		return
 	AIMgr.Instance.ApplyEmotionEvent(NpcActor(_unit), _eventId)
 	# 被搭话或被安抚时记下说话方, 执行器停住并面向对方, 对话不是各说各话
@@ -1450,7 +1514,7 @@ func SetupWorldMarkers() -> void:
 		worldMarkers.clear()
 	worldMarkers = WORLD_MARKERS.new()
 	# 传入位置/任务/迷雾/镜头等回调与标记尺寸
-	worldMarkers.Setup(MapRoot, NpcUnits, Callable(self, "InteractArtRect"),
+	worldMarkers.Setup(MapRoot, npcActiveWindow.activeUnits, Callable(self, "InteractArtRect"),
 		func(cell: Vector2i) -> Vector2: return fnHeroPos.call(cell),
 		func(obj: Dictionary) -> String: return interaction.NpcQuestId(obj),
 		func(questId: String) -> bool: return QuestMgr.Instance.QuestAvailable(questId),
@@ -1459,11 +1523,152 @@ func SetupWorldMarkers() -> void:
 		HERO_SIZE, HERO_XRAY_Z)
 
 
-# 推进世界头顶气泡层的动画与显示
+# 推进世界头顶气泡层与名字标签层的动画与显示
 func TickWorldMarkers(delta: float) -> void:
+	# 名字标签每帧先跟着棋子和镜头重排,气泡层在它之上再摆位
+	TickNameTags(delta)
 	if worldMarkers == null or interaction == null:
 		return
 	worldMarkers.Tick(delta, interaction.InRangeObjects())
+
+
+# 装配世界头顶名字标签层, NPC, 玩家角色和精英怪的名字都挂在这一层上
+func SetupNameTags() -> void:
+	if MapRoot == null:
+		return
+	if nameTags != null:
+		nameTags.Clear()
+	nameTags = NAME_TAGS.new()
+	# 层深比黑雾低一级,未探索区的黑雾盖住名字不漏字,世界里的棋子仍画在名字下面
+	nameTags.Setup(MapRoot, func() -> float: return CameraZoom, HERO_XRAY_Z - 1)
+
+
+# 每帧收集需要挂名字的条目, 角色和 NPC 己方绿色, 精英怪和敌对 NPC 红色
+func TickNameTags(_delta: float) -> void:
+	if nameTags == null or not is_instance_valid(nameTags):
+		return
+	# 本帧要挂名字的全部条目
+	var _entries: Array = []
+	# 名字只查询视口附近的单位。
+	for unit in visibleNpcUnits():
+		var _unit: Dictionary = unit
+		if bool(_unit.get("hidden", false)):
+			continue
+		# 当前 NPC 的棋子节点
+		var _token := _unit.get("token") as Control
+		if _token == null or not is_instance_valid(_token) or not _token.visible:
+			continue
+		# NPC 物件与 NPC 表行
+		var _obj: Dictionary = _unit.get("obj", {})
+		var _row: Dictionary = _unit.get("row", {})
+		# 展示用中文名
+		var _name := str(_row.get("name", "")).strip_edges()
+		if _name.is_empty():
+			_name = str(_obj.get("name", "")).strip_edges()
+		if _name.is_empty():
+			continue
+		_entries.append({"key": "npc:" + str(_obj.get("id", "")), "token": _token,
+			"name": _name, "enemy": NpcNameHostile(_obj), "kind": "human"})
+	# 当前操控的英雄角色, 己方绿色
+	if heroMod != null:
+		var _heroToken := heroMod.HeroToken as Control
+		if _heroToken != null and is_instance_valid(_heroToken) and _heroToken.visible:
+			var _heroName := str(heroMod.HeroName).strip_edges()
+			if not _heroName.is_empty():
+				_entries.append({"key": "hero", "token": _heroToken, "name": _heroName,
+					"enemy": false, "kind": "human"})
+	# 跟随队员, 名字从角色表取
+	var _team = teamMod
+	if _team != null:
+		# 跟随队员表, 键是角色编号
+		var _followers: Dictionary = _team.followerUnits
+		for _rawId in _followers.keys():
+			var _fUnit: Dictionary = _followers[_rawId]
+			# 跟随队员的棋子节点
+			var _fToken := _fUnit.get("token") as Control
+			if _fToken == null or not is_instance_valid(_fToken) or not _fToken.visible:
+				continue
+			# 跟随队员的名字, 查不到角色定义时退回编号
+			var _fName := HeroNameOf(str(_rawId))
+			if _fName.is_empty():
+				continue
+			_entries.append({"key": "team:" + str(_rawId), "token": _fToken,
+				"name": _fName, "enemy": false, "kind": "human"})
+	# 视野内的精英怪挂红色名字, 普通怪物不挂
+	AppendEliteMonsterNames(_entries)
+	nameTags.Tick(_entries)
+
+
+# 判断 NPC 是否敌对, 带 hostile 标记或 enemy/hostile 阵营给红色名字
+func NpcNameHostile(obj: Dictionary) -> bool:
+	if bool(obj.get("hostile", false)):
+		return true
+	# 物件阵营标记
+	var _faction := str(obj.get("faction", "")).strip_edges()
+	return _faction == "enemy" or _faction == "hostile"
+
+
+# 按角色编号取展示名, 数据未就绪时退回编号
+func HeroNameOf(heroId: String) -> String:
+	if DataMgr.IsLive():
+		# 角色定义行
+		var _def: Dictionary = DataMgr.Instance.Hero(heroId)
+		var _name := str(_def.get("name", "")).strip_edges()
+		if not _name.is_empty():
+			return _name
+	return heroId
+
+
+# 把视野内的精英怪加入名字条目, 普通野怪不显示名字
+func AppendEliteMonsterNames(entries: Array) -> void:
+	# 物件流式层与物件仓库
+	var _stream = ObjectStream
+	var _store = ObjectStore
+	if _stream == null or _store == null or not is_instance_valid(_stream):
+		return
+	# 格到棋子数组的映射
+	var _cells: Dictionary = _stream.CellTokens()
+	# 逐格找怪物物件和对应的怪物棋子
+	for _rawCell in _cells.keys():
+		# 当前格上的物件
+		var _obj: Dictionary = _store.At(_rawCell)
+		if _obj.is_empty() or str(_obj.get("type", "")) != "monster":
+			continue
+		# 精英怪按队伍类型识别
+		if str(_obj.get("teamKind", "")).strip_edges() != "elite":
+			continue
+		# 怪物显示名
+		var _name := str(_obj.get("name", "")).strip_edges()
+		if _name.is_empty():
+			continue
+		# 这一格上的怪物池棋子
+		var _monsterToken: Control = null
+		for _rawToken in (_cells[_rawCell] as Array):
+			var _tok := _rawToken as Control
+			if _tok != null and is_instance_valid(_tok) \
+					and str(_tok.get_meta("poolKey", "")).begins_with("monster:"):
+				_monsterToken = _tok
+				break
+		if _monsterToken == null:
+			continue
+		entries.append({"key": "monster:" + str(_obj.get("id", "")),
+			"token": _monsterToken, "name": _name, "enemy": true, "kind": "monster"})
+
+
+# 底栏只接收当前屏幕范围内说话的 NPC。
+func isNpcInPlayerSight(npcId: String) -> bool:
+	if MapClip == null:
+		return false
+	var unit: Dictionary = NpcUnits.get(npcId, {})
+	if unit.is_empty() or bool(unit.get("hidden", false)):
+		return false
+	var token := unit.get("token") as Control
+	if token == null or not is_instance_valid(token) or not token.is_visible_in_tree():
+		return false
+	var tokenToClip: Transform2D = MapClip.get_global_transform_with_canvas().affine_inverse() \
+		* token.get_global_transform_with_canvas()
+	var tokenRect: Rect2 = tokenToClip * Rect2(Vector2.ZERO, token.size)
+	return Rect2(Vector2.ZERO, MapClip.size).intersects(tokenRect)
 
 
 # 装配 NPC 对白层, 台词表来自 data/npcSpeech.json 的 lines 段
@@ -1484,14 +1689,16 @@ func SetupNpcSpeech() -> void:
 	npcSpeech = NPC_SPEECH.new()
 	npcSpeech.Setup(NpcUnits, _data,
 		func(npcId: String, text: String, seconds: float, tone: String,
-				speakerName: String, targetName: String) -> void:
+				speakerName: String, targetName: String, targetId: String) -> void:
 			if worldMarkers != null:
-				worldMarkers.Say(npcId, text, seconds, tone)
-			# NPC 对白同时写入底栏聊天框, 格式为说话人对谁说加内容, 频道为世界
+				worldMarkers.Say(npcId, text, seconds, tone, targetId)
+			# 屏幕范围内说话的 NPC 写入底栏。
+			if not isNpcInPlayerSight(npcId):
+				return
 			var _who := speakerName if not speakerName.is_empty() else npcId
 			if not targetName.is_empty():
 				_who += "对" + targetName
-			hudMod.PushChat(_who + "：" + text, "world"))
+			hudMod.PushChat(_who + "：" + text, "world", "", speakerName, targetName))
 
 
 ## 物件事件接线, 封格与解封和占地规则已在模拟层处理完再外发,

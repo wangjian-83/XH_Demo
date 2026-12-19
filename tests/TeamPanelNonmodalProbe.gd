@@ -28,16 +28,16 @@ func _ready() -> void:
 		Finish()
 		return
 	await get_tree().create_timer(0.3).timeout
-	var _inputView = _world.get("inputView")
-	_inputView.set("moveMode", "direct")
+	var _inputView = _world.get("InputView")
+	_inputView.set("MoveMode", "direct")
 	_inputView.call("ApplyMoveMode")
 
-	var _panel: Control = _world.get("hudView").get("TeamEditPanel")
+	var _panel: Control = _world.get("HudView").get("TeamEditPanel")
 	_world.call("InputToggleTeamEdit")
 	await get_tree().process_frame
 	Check(_panel.visible, "T 打开面板")
-	Check(bool(_world.get("inputView").call("DirectInputAllowed")), "面板开着直走输入仍允许")
-	Check(str(_world.get("inputView").call("EffectiveMoveMode")) == "direct", "当前是直走模式")
+	Check(bool(_world.get("InputView").call("DirectInputAllowed")), "面板开着直走输入仍允许")
+	Check(str(_world.get("InputView").call("EffectiveMoveMode")) == "direct", "当前是直走模式")
 
 	Check(await WalkDirect(_world), "面板开着 WASD 仍能走")
 
@@ -50,7 +50,7 @@ func _ready() -> void:
 
 ## 直走模式：按住一个方向几帧，看脚下 token 是否真的位移；被挡就换下一个方向。
 func WalkDirect(world: Node) -> bool:
-	var _token: Control = world.get("heroView").get("_heroToken")
+	var _token: Control = world.get("HeroView").get("HeroToken")
 	var _start := _token.position
 	for _key in [KEY_D, KEY_S, KEY_A, KEY_W]:
 		SendKey(_key, true)

@@ -87,22 +87,22 @@ func CheckLiveSpeed() -> void:
 	var _model: Dictionary = load("res://Assets/Scripts/Locomotion/LocomotionModel.gd").FromUnit({})
 	var _ground = load("res://Assets/Scripts/Locomotion/MediumGround.gd").new()
 	_ground.BindSource(func(_cell: Vector2i) -> bool: return true)
-	_ctrl.setup(_model, {"ground": _ground}, Vector2i.ZERO,
+	_ctrl.Setup(_model, {"ground": _ground}, Vector2i.ZERO,
 		func(cell: Vector2i) -> Vector2: return Vector2(cell) * 32.0)
 	_ctrl.SetTierSpeed(360.0)
-	Check(is_equal_approx(_ctrl.speed(), 360.0), "世界侧：改速立即写入（%.1f）" % _ctrl.speed())
+	Check(is_equal_approx(_ctrl.Speed(), 360.0), "世界侧：改速立即写入（%.1f）" % _ctrl.Speed())
 	var _started: bool = _ctrl.RequestMove([Vector2i.ZERO, Vector2i(20, 0)], Vector2.ZERO)
 	Check(_started and _ctrl.IsMoving(), "世界侧：起步在走")
-	_ctrl.tick(0.1)
-	Check(is_equal_approx(_ctrl.position().x, 36.0), "世界侧：加速当真在走（%.1fpx）" % _ctrl.position().x)
+	_ctrl.Tick(0.1)
+	Check(is_equal_approx(_ctrl.Position().x, 36.0), "世界侧：加速当真在走（%.1fpx）" % _ctrl.Position().x)
 	_ctrl.SetTierSpeed(300.0)
 	Check(_ctrl.IsMoving(), "世界侧：到期改速不打断行走")
-	Check(is_equal_approx(_ctrl.speed(), 300.0), "世界侧：到期速度回落（%.1f）" % _ctrl.speed())
-	var _mid: float = _ctrl.position().x
-	_ctrl.tick(0.1)
-	Check(is_equal_approx(_ctrl.position().x - _mid, 30.0),
-		"世界侧：回落后的这一段按新速度走（%.1fpx）" % (_ctrl.position().x - _mid))
-	_ctrl.teardown()
+	Check(is_equal_approx(_ctrl.Speed(), 300.0), "世界侧：到期速度回落（%.1f）" % _ctrl.Speed())
+	var _mid: float = _ctrl.Position().x
+	_ctrl.Tick(0.1)
+	Check(is_equal_approx(_ctrl.Position().x - _mid, 30.0),
+		"世界侧：回落后的这一段按新速度走（%.1fpx）" % (_ctrl.Position().x - _mid))
+	_ctrl.Teardown()
 
 
 func ResetSave() -> void:

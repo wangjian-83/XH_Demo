@@ -33,9 +33,9 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := Vector2i(-1, -1)
 	for _y in range(6, _mapH - 6):
 		for _x in range(6, _mapW - 8):
@@ -53,13 +53,13 @@ func Run() -> void:
 		print("STOP no lane")
 		get_tree().quit(1)
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	view.call("MoveHeroTo", _start + Vector2i(3, 0))
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _mapRoot := view.find_child("MapRoot", true, false) as Node2D
-	var _leg := view.get("heroView").get("heroLegL") as Control
+	var _leg := view.get("HeroView").get("heroLegL") as Control
 	var _prevToken := _token.position
 	var _prevCam := _mapRoot.position
 	var _tokenSteps: Array = []
@@ -78,9 +78,9 @@ func Run() -> void:
 			- (_prevToken * _mapRoot.scale + _prevCam)).length()))
 		_prevToken = _nowToken
 		_prevCam = _nowCam
-		if _wasMoving and not bool(view.get("heroView").get("_moving")):
+		if _wasMoving and not bool(view.get("HeroView").get("moving")):
 			break
-		_wasMoving = bool(view.get("heroView").get("_moving"))
+		_wasMoving = bool(view.get("HeroView").get("moving"))
 	var _maxScreen := 0.0
 	for _raw in _screenSteps:
 		_maxScreen = maxf(_maxScreen, float(_raw))
@@ -88,6 +88,6 @@ func Run() -> void:
 		_frames, str(_tokenSteps.slice(-4)), str(_camSteps.slice(-4)),
 		str(_screenSteps.slice(-4)), _maxScreen])
 	print("STOP amt=%.3f phase=%.2f leg=%.4f" % [
-		float(view.get("heroView").get("walkAmount")), float(view.get("heroView").get("walkPhase")),
+		float(view.get("HeroView").get("walkAmount")), float(view.get("HeroView").get("walkPhase")),
 		_leg.rotation if _leg != null else 0.0])
 	get_tree().quit(0)

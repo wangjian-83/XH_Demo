@@ -8,6 +8,8 @@ var PosOf: Callable = Callable()
 var HeroCell: Callable = Callable()
 # 参数 obj 返回该怪当前要去的目标格 .
 var TargetCell: Callable = Callable()
+# 参数 obj 返回该怪在角色数据里配置的日常 AI 名，空串表示没配 .
+var DailyAi: Callable = Callable()
 # 参数 cell 返回这一格能不能站怪,要求在图内,不是红格,没有物件,也不是英雄所在格 .
 var CellFree: Callable = Callable()
 # 参数 from 和 to 返回八方向寻路结果,只认网格 .

@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _map: Dictionary = view.get("loader").get("map")
+	var _map: Dictionary = view.get("loader").get("Map")
 	var _objects: Array = _map.get("objects", [])
 
 	# 山脉 token：先把主角传送到一片山脉旁，等流式铺开再统计。
@@ -53,10 +53,10 @@ func Run() -> void:
 
 	var _anchor: Dictionary = DenseMountainAnchor(_mountains)
 	Check(not _anchor.is_empty(), "找到山脉密集点 %s" % str(_anchor.get("cell", "")))
-	var _streamMod = view.get("loader").get("objectStream")
+	var _streamMod = view.get("loader").get("ObjectStream")
 	if not _anchor.is_empty():
 		var _target: Vector2i = _anchor["cell"]
-		view.get("inputView").call("TeleportHero", _target)
+		view.get("InputView").call("TeleportHero", _target)
 		await WaitStream()
 		var _nearMountainTokens := 0
 		var _specs: Dictionary = {}
@@ -71,7 +71,7 @@ func Run() -> void:
 		Check(_nearMountainTokens > 0, "传送后山脉规格与贴图已建（%d）" % _nearMountainTokens)
 
 	# 山脉对象是否都进了物件仓库（仓库里没有 = 装载阶段被剔除）。
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _inStore := 0
 	if _store != null:
 		for _raw in _store.All():
@@ -110,7 +110,7 @@ func Run() -> void:
 	print("PROBE tokens total=%d mountain=%d" % [_tokenTotal, _tokenMountains])
 
 	# 挖掘账本 + 光晕
-	var _sim = view.get("loader").get("_sim")
+	var _sim = view.get("loader").get("sim")
 	var _ledger = _sim.DigLedger() if _sim != null else null
 	var _goods: Dictionary = _ledger.GoodsCells() if _ledger != null else {}
 	Check(_ledger != null, "挖掘账本存在")
@@ -122,7 +122,7 @@ func Run() -> void:
 		Check(not bool(_glow.visible), "未开透视时光晕不可见")
 		Check(int(_glow.call("GlowCount")) == 0, "未开透视时没有光晕节点")
 		# 直接开一次，确认开着时能建节点（不依赖符箓，仅验证渲染链路）。
-		_glow.call("Setup", Vector2(176, 88), int(view.get("loader").get("_mapH")))
+		_glow.call("Setup", Vector2(176, 88), int(view.get("loader").get("MapH")))
 		var _sampleCell: Vector2i = _goods.keys()[0]
 		_glow.call("SetGoods", GlowCells(_ledger, _sampleCell, 0))
 		_glow.call("SetReveal", true)
@@ -130,7 +130,7 @@ func Run() -> void:
 		_glow.call("SetReveal", false)
 
 	# 起点附近（玩家开局实际能看到的范围）有多少山脉和有货格——用户看不到多半是这里为 0。
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _nearMountain := 0
 	var _reach := 20
 	for _raw in _mountains:
@@ -173,7 +173,7 @@ func DenseMountainAnchor(mountains: Array) -> Dictionary:
 ## 等流式任务跑完（换窗差集分帧）。
 func WaitStream() -> void:
 	var _deadline := Time.get_ticks_msec() + 20000
-	var _objectsMod = view.get("loader").get("objectStream")
+	var _objectsMod = view.get("loader").get("ObjectStream")
 	while Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 		if _objectsMod != null and not bool(_objectsMod.call("IsStreaming")):

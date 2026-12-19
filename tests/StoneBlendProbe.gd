@@ -32,9 +32,9 @@ func Run() -> void:
 		for _x in range(64):
 			_image.set_pixel(_x, _y, Color(6.0 / 255.0, 0.0, 0.0, 1.0))
 	_material.set_shader_parameter("typeMap", ImageTexture.create_from_image(_image))
-	_material.set_shader_parameter("map_size", Vector2(64, 64))
+	_material.set_shader_parameter("mapSize", Vector2(64, 64))
 	_material.set_shader_parameter("rectSize", Vector2(1280, 720))
-	_material.set_shader_parameter("origin_offset", Vector2.ZERO)
+	_material.set_shader_parameter("originOffset", Vector2.ZERO)
 	_material.set_shader_parameter("halfW", 44.0)
 	_material.set_shader_parameter("halfH", 22.0)
 	for _key in TEXTURES.keys():

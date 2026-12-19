@@ -52,7 +52,7 @@ func Run() -> void:
 		Finish()
 		return
 	Check(true, "worldLoaded")
-	var _inputView: Variant = _view.get("inputView")
+	var _inputView: Variant = _view.get("InputView")
 	var _fish: Variant = _inputView.get("fishMod") if _inputView != null else null
 	Check(_fish != null and is_instance_valid(_fish), "aFishMod")
 	if _fish == null:

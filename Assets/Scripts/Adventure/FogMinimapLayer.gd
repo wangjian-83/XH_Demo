@@ -632,21 +632,21 @@ func SetupMinimap(tiles: Array) -> void:
 	for _raw in [_miniMaterial, _bigMaterial]:
 		# 当前正在配置的材质
 		var _material: ShaderMaterial = _raw
-		_material.set_shader_parameter("base_map", _texture)
-		_material.set_shader_parameter("explored_map", fogTexture)
-		_material.set_shader_parameter("map_size", Vector2(MapW, MapH))
+		_material.set_shader_parameter("baseMap", _texture)
+		_material.set_shader_parameter("exploredMap", fogTexture)
+		_material.set_shader_parameter("mapSize", Vector2(MapW, MapH))
 	# 等距整图的宽高跨度
 	var _mapSpan := float(MapW + MapH)
-	_bigMaterial.set_shader_parameter("view_center", Vector2(_mapSpan * 0.5, _mapSpan * 0.25))
-	_bigMaterial.set_shader_parameter("view_span", Vector2(_mapSpan, _mapSpan * 0.5))
+	_bigMaterial.set_shader_parameter("viewCenter", Vector2(_mapSpan * 0.5, _mapSpan * 0.25))
+	_bigMaterial.set_shader_parameter("viewSpan", Vector2(_mapSpan, _mapSpan * 0.5))
 	# 设置小地图初始视窗并配置两套材质的边缘参数
 	miniViewSpan = Vector2(MINIMAP_LOCAL_SPAN, MINIMAP_LOCAL_SPAN)
 	miniViewCenter = Vector2(_mapSpan * 0.5, _mapSpan * 0.25)
-	_miniMaterial.set_shader_parameter("view_center", miniViewCenter)
-	_miniMaterial.set_shader_parameter("view_span", miniViewSpan)
-	_miniMaterial.set_shader_parameter("outside_alpha", 1.0)
+	_miniMaterial.set_shader_parameter("viewCenter", miniViewCenter)
+	_miniMaterial.set_shader_parameter("viewSpan", miniViewSpan)
+	_miniMaterial.set_shader_parameter("outsideAlpha", 1.0)
 	_miniMaterial.set_shader_parameter("circular", 1.0)
-	_bigMaterial.set_shader_parameter("outside_alpha", 0.0)
+	_bigMaterial.set_shader_parameter("outsideAlpha", 0.0)
 	_bigMaterial.set_shader_parameter("circular", 0.0)
 
 
@@ -822,8 +822,8 @@ func UpdateMinimapView(cellPos: Vector2) -> void:
 		clampf(_heroU, _half, maxf(_half, _mapSpan - _half)),
 		clampf(_heroV, _half, maxf(_half, _mapSpan * 0.5 - _half)))
 	if miniMaterial != null:
-		miniMaterial.set_shader_parameter("view_center", miniViewCenter)
-		miniMaterial.set_shader_parameter("view_span", miniViewSpan)
+		miniMaterial.set_shader_parameter("viewCenter", miniViewCenter)
+		miniMaterial.set_shader_parameter("viewSpan", miniViewSpan)
 
 
 # 重算小地图上的城镇, 建筑, 怪物和 NPC 标记
@@ -852,6 +852,9 @@ func RefreshMiniMarkers() -> void:
 			var _variant := str(_obj.get("variant", ""))
 			if AdventureModelDefine.CITY_BUILDINGS.has(_variant) or _variant == "paifang":
 				_kind = "building"
+		elif _type == "cave":
+			# 洞（副本FB）入口在小地图上按建筑图标显示
+			_kind = "building"
 		elif _type == "monster" or _type == "npc" or bool(_obj.get("npc", false)) or bool(_obj.get("peaceful", false)):
 			# 判断这个非玩家角色是否属于友好阵营
 			var _isNpc := _type == "npc" or bool(_obj.get("npc", false)) or bool(_obj.get("peaceful", false))
@@ -885,7 +888,7 @@ func RebuildMarkerCandidates() -> void:
 		var _obj: Dictionary = _raw
 		# 当前物件的类型
 		var _type := str(_obj.get("type", ""))
-		if _type == "town" or _type == "prop" or _type == "monster" or _type == "npc" \
+		if _type == "town" or _type == "prop" or _type == "cave" or _type == "monster" or _type == "npc" \
 				or bool(_obj.get("npc", false)) or bool(_obj.get("peaceful", false)):
 			markerCandidates.append(_obj)
 	markerCandidatesSize = objects.size()
@@ -951,6 +954,9 @@ func MarkerKind(obj: Dictionary) -> String:
 		var _variant := str(obj.get("variant", ""))
 		if AdventureModelDefine.CITY_BUILDINGS.has(_variant) or _variant == "paifang":
 			return "building"
+	if _type == "cave":
+		# 洞（副本FB）入口在大地图上按建筑图标显示
+		return "building"
 	return ""
 
 

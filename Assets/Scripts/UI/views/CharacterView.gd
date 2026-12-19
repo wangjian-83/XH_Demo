@@ -134,6 +134,7 @@ const NEW_ITEM_FRAME_COLOR := Color(0.30, 0.85, 1.0, 1.0)
 
 # 金币数量标签 .
 @onready var goldLabel: Label = %GoldLabel
+@onready var featherLabel: Label = %featherLabel
 
 # 背包页签容器 .
 @onready var bagTabs: Control = %BagTabs
@@ -319,6 +320,7 @@ func OnOpen() -> void:
 	resized.connect(PlacePanel)
 	Kernel.Events.Subscribe(Topics.INVENTORY_CHANGED, OnInventoryChanged, 0, false, self)
 	Kernel.Events.Subscribe(Topics.PROFILE_CHANGED, OnProfileChanged, 0, false, self)
+	Kernel.Events.Subscribe(Topics.CURRENCY_CHANGED, onCurrencyChanged, 0, false, self)
 	SelectHero(str(Args.get("heroId", "")))
 	FocusPendingNewItem()
 	PlacePanel()
@@ -588,6 +590,13 @@ func Refresh() -> void:
 	RefreshDoll(_summary)
 	RefreshBag()
 	goldLabel.text = str(data.GetCurrency("gold"))
+	featherLabel.text = str(data.GetCurrency("feather"))
+
+
+func onCurrencyChanged(_payload: Variant) -> void:
+	if data != null:
+		goldLabel.text = str(data.GetCurrency("gold"))
+		featherLabel.text = str(data.GetCurrency("feather"))
 
 
 

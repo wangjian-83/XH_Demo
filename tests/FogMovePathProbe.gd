@@ -47,21 +47,21 @@ func _process(_delta: float) -> void:
 
 ## 揭雾批次：记下这一批的格数与发起时的脚下格（_on_hero_step 先写脚下格再揭雾）。
 func OnRevealed(cells: Array, animate: bool) -> void:
-	bursts.append({"n": cells.size(), "animate": animate, "hero": view.get("heroView").get("_heroCell")})
+	bursts.append({"n": cells.size(), "animate": animate, "hero": view.get("HeroView").get("HeroCell")})
 
 
 func ExploredCount() -> int:
-	var _explored: Dictionary = fog.get("_explored")
+	var _explored: Dictionary = fog.get("explored")
 	return _explored.size()
 
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	fog = view.get("_fogLayer")
-	var _mapDict: Dictionary = view.get("loader").get("map")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	fog = view.get("FogLayer")
+	var _mapDict: Dictionary = view.get("loader").get("Map")
 	print("PROBE map=%dx%d seed=%d radius=%d move_range=%d" % [
 		_mapW, _mapH, int(_mapDict.get("seed", 0)),
 		int(fog.call("RevealRadius")), MOVE_RANGE])
@@ -71,7 +71,7 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 	# 目标：在 10 格范围里挑 A* 步数最多的那一格，两条入口都必然合法，路线也最长。
-	var _cells: Dictionary = view.get("inputView").call("ComputeMoveRange", _start)
+	var _cells: Dictionary = view.get("InputView").call("ComputeMoveRange", _start)
 	var _target := FarthestCell(_start, _cells, _grid, _mapDict, _mapW, _mapH)
 	if _target.x < 0:
 		print("PROBE no target")
@@ -100,23 +100,23 @@ func Run() -> void:
 
 ## 跑一遍：重置迷雾 → 传送到出发格 → 按口径发起移动 → 等到达。
 func Walk(start: Vector2i, target: Vector2i, useA: bool) -> Dictionary:
-	fog.call("ConfigureFog", int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH")))
+	fog.call("ConfigureFog", int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH")))
 	bursts.clear()
-	view.get("inputView").call("TeleportHero", start)
+	view.get("InputView").call("TeleportHero", start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _baseline := ExploredCount()
 	fog.CellsRevealed.connect(OnRevealed)
 	var _began := Time.get_ticks_msec()
 	if useA:
-		view.get("inputView").call("ToggleMoveRange")
-		var _active := bool(view.get("inputView").get("rangeActive"))
+		view.get("InputView").call("ToggleMoveRange")
+		var _active := bool(view.get("InputView").get("RangeActive"))
 		if not _active:
 			print("PROBE 按 A 没能开范围")
-	var _cellsBefore: int = (view.get("inputView").get("_rangeCells") as Dictionary).size() if useA else -1
+	var _cellsBefore: int = (view.get("InputView").get("RangeCells") as Dictionary).size() if useA else -1
 	view.call("TryPlayerMove", target)
 	var _guard := 0
-	while bool(view.get("heroView").get("_moving")) and _guard < FRAME_LIMIT:
+	while bool(view.get("HeroView").get("moving")) and _guard < FRAME_LIMIT:
 		await get_tree().process_frame
 		_guard += 1
 	await get_tree().process_frame
@@ -131,17 +131,17 @@ func Walk(start: Vector2i, target: Vector2i, useA: bool) -> Dictionary:
 		"seq": _seq,
 		"ms": Time.get_ticks_msec() - _began,
 		"explored": ExploredCount() - _baseline,
-		"heroEnd": str(view.get("heroView").get("_heroCell")),
+		"heroEnd": str(view.get("HeroView").get("HeroCell")),
 	}
 
 
 ## 按 A 后 range_image 里被画上的格数：可达格 + 边界实心格，与揭雾无关。
 func RangeLattice(start: Vector2i) -> int:
-	var _cells: Dictionary = view.get("inputView").call("ComputeMoveRange", start)
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _cells: Dictionary = view.get("InputView").call("ComputeMoveRange", start)
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _red: Dictionary = WorldLogic.BlockedEdgeCells(
-		_cells, start, view.get("loader").get("_grid"), _mapW, _mapH, MOVE_RANGE)
+		_cells, start, view.get("loader").get("grid"), _mapW, _mapH, MOVE_RANGE)
 	return _cells.size() + _red.size()
 
 
@@ -166,7 +166,7 @@ func PickStart(grid: AStarGrid2D, mapW: int, mapH: int) -> Vector2i:
 ## 范围内 A* 步数最多的格子。
 func FarthestCell(start: Vector2i, cells: Dictionary, grid: AStarGrid2D,
 		mapDict: Dictionary, mapW: int, mapH: int) -> Vector2i:
-	var _gatePairs: Array = view.get("loader").get("gatePairs")
+	var _gatePairs: Array = view.get("loader").get("GatePairs")
 	var _best := Vector2i(-1, -1)
 	var _bestSteps := 0
 	for _raw in cells.keys():

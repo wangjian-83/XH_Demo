@@ -31,7 +31,7 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(0.8).timeout
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _inn := {}
 	for _raw in _store.All():
 		if _raw is Dictionary and str((_raw as Dictionary).get("type", "")) == "prop" \
@@ -45,30 +45,30 @@ func Run() -> void:
 	var _cell := Vector2i(int(_inn.get("x", -1)), int(_inn.get("y", -1)))
 	var _stand := FindStand(_store, _cell, 1, 3)
 	if _stand.x >= 0:
-		view.get("inputView").call("TeleportHero", _stand)
+		view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().create_timer(1.4).timeout
-	view.get("hudView").call("UpdateHoverHighlight", _cell)
+	view.get("HudView").call("UpdateHoverHighlight", _cell)
 	await get_tree().create_timer(0.25).timeout
-	print("HOVER_PROBE hover=%s" % str(view.get("hudView").get("hoverObjId")))
+	print("HOVER_PROBE hover=%s" % str(view.get("HudView").get("hoverObjId")))
 	await Shot("res://tests/hoverOn.png")
-	view.get("hudView").call("ClearHoverHighlight")
+	view.get("HudView").call("ClearHoverHighlight")
 	await get_tree().create_timer(0.2).timeout
 	await Shot("res://tests/hoverOff.png")
 
 	# 罗盘只在拖动时出现：按下不弹，微动不弹，拖过阈值才弹。
-	var _stick = view.get("hudView").get("VirtualJoystick")
-	view.get("inputView").call("BeginFloatingStick", "mouse", Vector2(640, 360))
+	var _stick = view.get("HudView").get("VirtualJoystick")
+	view.get("InputView").call("BeginFloatingStick", "mouse", Vector2(640, 360))
 	var _shownPress: bool = _stick != null and _stick.visible
-	view.get("inputView").call("UpdateFloatingStick", Vector2(648, 360))
+	view.get("InputView").call("UpdateFloatingStick", Vector2(648, 360))
 	var _shownTiny: bool = _stick != null and _stick.visible
-	view.get("inputView").call("UpdateFloatingStick", Vector2(700, 360))
+	view.get("InputView").call("UpdateFloatingStick", Vector2(700, 360))
 	var _shownDrag: bool = _stick != null and _stick.visible
-	view.get("inputView").call("CancelFloatingStick")
+	view.get("InputView").call("CancelFloatingStick")
 	print("HOVER_PROBE stick press=%s tiny=%s drag=%s" % [
 		str(_shownPress), str(_shownTiny), str(_shownDrag)])
 
 	# 大雾天气：雾色应为天青（白里透蓝）。
-	view.get("_env").call("OnDebugWeather", "fog")
+	view.get("env").call("OnDebugWeather", "fog")
 	await get_tree().create_timer(1.2).timeout
 	await Shot("res://tests/weatherFog.png")
 	print("HOVER_PROBE done")

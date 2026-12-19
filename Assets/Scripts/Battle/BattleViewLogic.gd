@@ -5,6 +5,19 @@ extends RefCounted
 # 只做算术与字符串拼装, 不建节点不读全局 .
 
 
+const ALLY_NAME_COLOR := Color("9fe0b0")
+const ENEMY_NAME_COLOR := Color("ff8178")
+const ALLY_ACCENT_COLOR := Color("6cc38d")
+const ENEMY_ACCENT_COLOR := Color("d86a5c")
+
+# 战斗内部仍使用 blue / red 区分阵营。
+static func SideNameColor(side: String) -> Color:
+	return ALLY_NAME_COLOR if side == "blue" else ENEMY_NAME_COLOR
+
+static func SideAccentColor(side: String) -> Color:
+	return ALLY_ACCENT_COLOR if side == "blue" else ENEMY_ACCENT_COLOR
+
+
 # 技能形状中文名 .
 static func ShapeName(shape: String) -> String:
 	match shape:
@@ -57,8 +70,9 @@ static func SkillDamageText(skill: Dictionary) -> String:
 				continue
 			# 单条效果 .
 			var _effect: Dictionary = _raw
-			# 效果类型, 小写比对 .
-			var _kind := str(_effect.get("type", "")).to_lower()
+			# 效果类型: 原样优先匹配驼峰写法, 全小写写法兜底 .
+			var _kindRaw := str(_effect.get("type", "")).strip_edges()
+			var _kind := _kindRaw if _kindRaw in ["trueDamage"] else _kindRaw.to_lower()
 			# 倍率, 缺省用技能威力 .
 			var _ratio := float(_effect.get("ratio", skill.get("power", 1.0)))
 			# 固定加值 .

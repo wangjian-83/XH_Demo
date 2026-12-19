@@ -63,13 +63,13 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _map: Dictionary = view.get("loader").get("map")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
-	var _byCell: Dictionary = view.get("loader").get("_objectsByCell")
+	var _byCell: Dictionary = view.get("loader").get("ObjectsByCell")
 	print("PROBE live map id=%s size=%dx%d seed=%d hero=%s objects=%d" % [
 		str(_map.get("id", "")), _mapW, _mapH, int(_map.get("seed", 0)), str(_hero),
 		(_map.get("objects", []) as Array).size()])
@@ -78,7 +78,7 @@ func Run() -> void:
 		Finish()
 		return
 	ScanMap("live", _map, _mapW, _mapH, _grid, _footprints, _byCell)
-	var _liveRange: Dictionary = view.get("inputView").call("ComputeMoveRange", _hero)
+	var _liveRange: Dictionary = view.get("InputView").call("ComputeMoveRange", _hero)
 	ScanRange("live", _hero, _liveRange)
 	await ScanSaved()
 	Finish()
@@ -212,10 +212,10 @@ func BlocksObject(obj: Dictionary) -> bool:
 ## 英雄附近的可达范围：产品范围层没包含，但 A* 能在 MOVE_RANGE 步内走到的路格算漏判
 ## （= 范围层仍把路当障碍）；走不到的路格（隔水等）不算。
 func ScanRange(label: String, start: Vector2i, rangeCells: Dictionary) -> void:
-	var _map: Dictionary = view.get("loader").get("map")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	if _grid == null or not WORLD_LOGIC.InBounds(start, _mapW, _mapH):
 		Check(false, "%s 范围起点合法（%s）" % [label, str(start)])
 		return
@@ -275,9 +275,9 @@ func ScanSaved() -> void:
 	var _objects: Array = _saved.get("objects", [])
 	print("PROBE saved map id=%s size=%dx%d seed=%d objects=%d" % [
 		str(_saved.get("id", "")), _mapW, _mapH, int(_saved.get("seed", 0)), _objects.size()])
-	var _stream = view.get("loader").get("objectStream")
-	var _disaster = view.get("loader").get("disasterLayer")
-	var _byCell: Dictionary = view.get("loader").get("_objectsByCell")
+	var _stream = view.get("loader").get("ObjectStream")
+	var _disaster = view.get("loader").get("DisasterLayer")
+	var _byCell: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
 	if _stream == null or _disaster == null:
 		Check(false, "saved 物件件/灾件可重建网格")
@@ -287,13 +287,13 @@ func ScanSaved() -> void:
 	if not _starts.is_empty() and _starts[0] is Dictionary:
 		var _hero: Dictionary = (_starts[0] as Dictionary).get("hero", {})
 		_start = Vector2i(int(_hero.get("x", 0)), int(_hero.get("y", 0)))
-	view.get("loader").set("map", _saved)
-	view.get("loader").set("_mapW", _mapW)
-	view.get("loader").set("_mapH", _mapH)
+	view.get("loader").set("Map", _saved)
+	view.get("loader").set("MapW", _mapW)
+	view.get("loader").set("MapH", _mapH)
 	if WORLD_LOGIC.InBounds(_start, _mapW, _mapH):
-		view.get("heroView").set("_heroCell", _start)
+		view.get("HeroView").set("HeroCell", _start)
 	_stream.call("ConfigureMap", _saved, _mapW, _mapH, view.get("MapRoot"), view.get("MapClip"),
-		_byCell, _footprints, view.get("loader").get("_debris"), _disaster.call("Scorched"))
+		_byCell, _footprints, view.get("loader").get("debris"), _disaster.call("Scorched"))
 	_byCell.clear()
 	_footprints.clear()
 	(_stream.call("Specs") as Dictionary).clear()
@@ -305,8 +305,8 @@ func ScanSaved() -> void:
 	var _deadline := Time.get_ticks_msec() + 120000
 	var _grid: AStarGrid2D = null
 	while Time.get_ticks_msec() < _deadline:
-		_grid = view.get("loader").get("_grid")
-		if _grid != null and _disaster.get("_grid") == _grid:
+		_grid = view.get("loader").get("grid")
+		if _grid != null and _disaster.get("grid") == _grid:
 			break
 		await get_tree().process_frame
 		_grid = null
@@ -315,7 +315,7 @@ func ScanSaved() -> void:
 		return
 	ScanMap("saved", _saved, _mapW, _mapH, _grid, _footprints, _byCell)
 	if WORLD_LOGIC.InBounds(_start, _mapW, _mapH):
-		var _savedRange: Dictionary = view.get("inputView").call("ComputeMoveRange", _start)
+		var _savedRange: Dictionary = view.get("InputView").call("ComputeMoveRange", _start)
 		ScanRange("saved", _start, _savedRange)
 	else:
 		print("PROBE saved map 没有 starts.hero，跳过范围断言")

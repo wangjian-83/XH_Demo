@@ -93,8 +93,6 @@ const HERO_HIP_UV_Y := 0.62
 const HERO_SPEED_PX := 300.0
 # NPC 行走速度相对英雄的缩放比例.
 const NPC_WALK_SPEED_SCALE := 0.35
-# 怪物默认行为树名称.
-const MONSTER_AI_DEFAULT := "monsterGuardBt"
 # 怪物 AI 状态同步间隔秒数.
 const MONSTER_AI_SYNC_SECONDS := 0.5
 # NPC 恢复 AI 控制前的缓冲时间.
@@ -383,6 +381,8 @@ func SetupMonsterAI() -> void:
 		return HeroCell
 	_world.TargetCell = func(obj: Dictionary) -> Vector2i:
 		return MonsterTargetCell(obj)
+	_world.DailyAi = func(obj: Dictionary) -> String:
+		return MonsterDailyAi(obj)
 	_world.CellFree = func(cell: Vector2i) -> bool:
 		return MonsterCellFree(cell)
 	# 怪物寻路走节点预算,取 aiSettings 里的 monsterPathNodeBudget,0 表示不限.
@@ -499,11 +499,31 @@ func DropMonsterBrain(id: String) -> void:
 	monsterBrains.erase(id)
 
 
+# 怪物日常 AI：按敌人编号查角色数据行的 dailyAi，没配返回空串。
+func MonsterDailyAi(obj: Dictionary) -> String:
+	# 敌人编号,优先 enemyId,兼容旧物件上的 enemy 字段
+	var _enemyId := str(obj.get("enemyId", "")).strip_edges()
+	if _enemyId.is_empty():
+		_enemyId = str(obj.get("enemy", "")).strip_edges()
+	if _enemyId.is_empty() or not DataMgr.IsLive():
+		return ""
+	var _data = DataMgr.Instance
+	if _data == null or not _data.has_method("Enemy"):
+		return ""
+	var _row: Dictionary = _data.Enemy(_enemyId)
+	return str(_row.get("dailyAi", "")).strip_edges()
+
+
+# 精英怪按队伍类型识别（teamKind=elite），不按行为树名字判断。
+func IsEliteMonster(obj: Dictionary) -> bool:
+	return str(obj.get("teamKind", "")).strip_edges() == "elite"
+
+
 # 怪物当前目标,野怪默认玩家.
 func MonsterTargetCell(obj: Dictionary) -> Vector2i:
 	# 读取目标类型并去掉首尾空白.
 	var _kind := str(obj.get("targetKind", "")).strip_edges()
-	if _kind.is_empty() and str(obj.get("worldAi", "")) == "enemyHeroBt":
+	if _kind.is_empty() and IsEliteMonster(obj):
 		# 精英按交战规则挑选目标.
 		var _pick := EliteTarget(obj)
 		return _pick.get("cell", Vector2i(-1, -1))
@@ -531,7 +551,7 @@ func MonsterTargetTeam(obj: Dictionary) -> String:
 		return ""
 	# 读取目标类型并去掉首尾空白.
 	var _kind := str(obj.get("targetKind", "")).strip_edges()
-	if _kind.is_empty() and str(obj.get("worldAi", "")) == "enemyHeroBt":
+	if _kind.is_empty() and IsEliteMonster(obj):
 		# 精英按交战规则挑选目标.
 		var _pick := EliteTarget(obj)
 		return str(_pick.get("team", "")) if str(_pick.get("kind", "")) == "team" else ""
@@ -587,14 +607,14 @@ func EliteTarget(obj: Dictionary) -> Dictionary:
 func MonsterTargetIsPlayer(obj: Dictionary) -> bool:
 	# 读取目标类型并去掉首尾空白.
 	var _kind := str(obj.get("targetKind", "")).strip_edges()
-	if _kind.is_empty() and str(obj.get("worldAi", "")) == "enemyHeroBt":
+	if _kind.is_empty() and IsEliteMonster(obj):
 		return str(EliteTarget(obj).get("kind", "")) == "player"
 	return _kind.is_empty() or _kind == "player"
 
 
 # 怪物工作点,只有精英会用,找最近的采集点旁边空格.
 func MonsterWorkPoint(obj: Dictionary) -> Vector2i:
-	if str(obj.get("worldAi", "")) != "enemyHeroBt":
+	if not IsEliteMonster(obj):
 		return Vector2i(-1, -1)
 	# 在十二格内找最近的可采集物.
 	var _target := NearestGatherable(obj, 12)

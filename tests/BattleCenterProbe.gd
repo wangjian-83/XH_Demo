@@ -57,7 +57,7 @@ func Run() -> void:
 	Check(_uiCenter != null and int(_uiCenter.layer) == 5, "UIViewCenter 在且 layer=5")
 	Check(_view.get_node_or_null("UIViewCenter/WorldHud") != null, "WorldHud 刷进 UIViewCenter")
 	Check(_view.get_node_or_null("UIViewCenter/WorldHud/BottomBar") != null, "底栏挂在 WorldHud 下")
-	var _loadingUi: CanvasLayer = _view.get("hudView").get("LoadingUI")
+	var _loadingUi: CanvasLayer = _view.get("HudView").get("LoadingUI")
 	Check(_loadingUi != null and _loadingUi.get_parent() == _view, "读条直接挂 MainScene 根")
 	Check(_loadingUi != null and int(_loadingUi.layer) == 10, "读条 layer=10 压顶")
 	Check(_view.get_node_or_null("OtherCenter/WeatherRoot/Rain") != null, "雨层挂 OtherCenter")
@@ -84,7 +84,7 @@ func Run() -> void:
 	var _groups := 0
 	var _strayTokens := 0
 	var _heroStray := false
-	var _heroToken: Control = _view.get("heroView").get("_heroToken")
+	var _heroToken: Control = _view.get("HeroView").get("HeroToken")
 	for _child in _objects.get_children():
 		if str(_child.name).begins_with("grp_"):
 			_groups += 1
@@ -97,7 +97,7 @@ func Run() -> void:
 				_heroStray = true
 	Check(_groups >= 1, "Objects 下有类型组容器（%d 组）" % _groups)
 	Check(_heroToken != null and _heroStray, "英雄 token 直挂层根跟物件层序")
-	var _stream = _view.get("loader").get("objectStream")
+	var _stream = _view.get("loader").get("ObjectStream")
 	var _flat: Array = _stream.OrderChildren() if _stream != null else []
 	var _direct: int = _objects.get_children().size()
 	Check(_flat.size() >= _direct, "拍平枚举覆盖组内 token（flat=%d 直挂=%d）" % [_flat.size(), _direct])

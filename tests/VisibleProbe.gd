@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _map: Dictionary = view.get("loader").get("map")
+	var _map: Dictionary = view.get("loader").get("Map")
 	var _objects: Array = _map.get("objects", [])
 	var _mountains: Array = []
 	for _raw in _objects:
@@ -54,7 +54,7 @@ func Run() -> void:
 	Check(_anchors.size() >= 3, "取到 %d 个采样点" % _anchors.size())
 	for _i in range(_anchors.size()):
 		var _target: Vector2i = _anchors[_i]
-		view.get("inputView").call("TeleportHero", _target)
+		view.get("InputView").call("TeleportHero", _target)
 		await WaitStream()
 		var _stats := TokenStats()
 		print("PROBE spot%d %s total=%d mountain=%d visible=%d alpha_ok=%d in_screen=%d" % [
@@ -63,21 +63,21 @@ func Run() -> void:
 		Check(_stats["mountainVisible"] > 0, "采样点%d 有可见山脉（%d）" % [_i, _stats["mountainVisible"]])
 
 	# HUD 挖掘真实路径：站在有货格旁边，面朝它，按 HUD 按钮的逻辑挖。
-	var _sim = view.get("loader").get("_sim")
+	var _sim = view.get("loader").get("sim")
 	var _ledger = _sim.DigLedger() if _sim != null else null
 	Check(_ledger != null, "挖掘账本存在")
 	if _ledger != null:
 		var _goods: Dictionary = _ledger.GoodsCells()
 		Check(not _goods.is_empty(), "有货格 %d" % _goods.size())
-		var _targetCell := PickGoodsNear(_goods, Vector2i(view.get("heroView").get("_heroCell")))
+		var _targetCell := PickGoodsNear(_goods, Vector2i(view.get("HeroView").get("HeroCell")))
 		Check(_targetCell.x >= 0, "找到可测的有货格 %s" % str(_targetCell))
 		if _targetCell.x >= 0:
 			# 站到西侧一格，面朝东。
 			var _hero := _targetCell + Vector2i(-1, 0)
-			view.get("inputView").call("TeleportHero", _hero)
+			view.get("InputView").call("TeleportHero", _hero)
 			await get_tree().process_frame
 			view.set("heroFacing", 1)
-			view.get("heroView").set("heroFacing", 1)
+			view.get("HeroView").set("HeroFacing", 1)
 			var _before: int = ItemCount()
 			var _beforeGoods: Dictionary = _ledger.GoodsAt(_targetCell)
 			print("PROBE dig before type=%s hits=%s/%s" % [str(_beforeGoods.get("type", "")),
@@ -108,8 +108,8 @@ func SampleAnchors(mountains: Array, count: int) -> Array:
 	_keys.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
 		return int(_counts[a]) > int(_counts[b]))
 	var _out: Array = []
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	for _i in range(mini(count, _keys.size())):
 		# 隔着取，避免采样点都挤在同一片
 		var _key: Vector2i = _keys[_i * maxi(1, _keys.size() / count)]
@@ -163,7 +163,7 @@ func PickGoodsNear(goods: Dictionary, center: Vector2i) -> Vector2i:
 
 func WaitStream() -> void:
 	var _deadline := Time.get_ticks_msec() + 20000
-	var _stream = view.get("loader").get("objectStream")
+	var _stream = view.get("loader").get("ObjectStream")
 	while Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 		if _stream != null and not bool(_stream.call("IsStreaming")):

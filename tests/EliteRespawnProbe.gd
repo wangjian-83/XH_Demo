@@ -1,8 +1,8 @@
 extends Node
 
 ## 精英补刷保真探针：
-## 槽位必须保存 world_ai / team_id / team_kind / team_leader / target_kind / target_id，
-## 补刷只按槽位重造物件；漏带 world_ai 会让精英复活后退化成普通野怪。
+## 槽位必须保存 team_id / team_kind / team_leader / target_kind / target_id，
+## 补刷只按槽位重造物件；漏带队伍字段会让精英复活后退化成普通野怪。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/EliteRespawnProbe.tscn
 
 const WORLD_STORE := preload("res://Assets/Scripts/Adventure/WorldObjectStore.gd")
@@ -41,7 +41,6 @@ func Run() -> void:
 		"id": "monsterEliteT", "type": "monster", "x": 30, "y": 30,
 		"name": "妖姬", "enemyId": "妖姬", "level": 6,
 		"respawnDays": 2,
-		"worldAi": "enemyHeroBt",
 		"teamId": "eliteT", "teamKind": "elite", "teamLeader": true,
 		"targetKind": "object", "targetId": "resource1",
 		"engageMode": "active",
@@ -62,7 +61,6 @@ func Run() -> void:
 	var _backWild: Dictionary = _store.At(Vector2i(32, 30))
 	Check(not _back.is_empty() and str(_back.get("id", "")) == "monsterEliteT",
 		"精英按原 id 回出生格")
-	Check(str(_back.get("worldAi", "")) == "enemyHeroBt", "复活后仍是精英 AI（world_ai 保真）")
 	Check(str(_back.get("teamId", "")) == "eliteT"
 		and str(_back.get("teamKind", "")) == "elite"
 		and bool(_back.get("teamLeader", false)),
@@ -73,7 +71,6 @@ func Run() -> void:
 	Check(str(_back.get("engageMode", "")) == "active", "复活后交战模式保真")
 	Check(int(_back.get("respawnDays", -1)) == 2 and int(_back.get("level", 0)) == 6,
 		"复活后刷新频率与等级保真")
-	Check(str(_backWild.get("worldAi", "")) == "", "普通怪复活不带 world_ai（对照）")
 	Check(str(_backWild.get("enemyId", "")) == "白泽", "普通怪敌人保真（对照）")
 	Finish()
 

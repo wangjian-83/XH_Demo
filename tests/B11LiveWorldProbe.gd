@@ -50,8 +50,8 @@ func ProbeAll() -> void:
 		" map_root=", view.get("MapRoot"), " map_clip=", view.get("MapClip"))
 	var _loader = view.get("loader")
 	var _sim = _loader.get("sim")
-	var _store = _loader.get("objectStore")
-	var _stream = _loader.get("objectStream")
+	var _store = _loader.get("ObjectStore")
+	var _stream = _loader.get("ObjectStream")
 	var _grid = _sim.Grid() if _sim != null else null
 	print("PROBE sim=", _sim != null, " store=", _store != null, " grid=", _grid != null,
 		" grid_ready=", _sim.get("gridReady") if _sim != null else "?",
@@ -111,7 +111,7 @@ func ProbeAll() -> void:
 			_count += 1
 			var _b = _brains[_id]
 			print("PROBE brain id=%s cell=%s state=%s kind=%s moving=%s" % [
-				str(_id), str(_b._cell()), _b.state(), _b.kind(), str(_b.IsMoving())])
+				str(_id), str(_b.Cell()), _b.State(), _b.Kind(), str(_b.IsMoving())])
 		if _brains.is_empty():
 			print("PROBE brains EMPTY")
 
@@ -131,7 +131,7 @@ func ProbeMotion() -> void:
 		if not _brains.has(_id):
 			_missing += 1
 			continue
-		var _cell: Vector2i = _brains[_id]._cell()
+		var _cell: Vector2i = _brains[_id].Cell()
 		var _before: Vector2i = motionSnapshot[_rawId]
 		if _cell != _before:
 			_moved += 1
@@ -148,8 +148,8 @@ func ProbeMotion() -> void:
 			continue
 		_shown += 1
 		print("PROBE motion %s %s -> %s state=%s kind=%s" % [_id,
-			str(motionSnapshot[_rawId]), str(_brains[_id]._cell()),
-			_brains[_id].state(), _brains[_id].kind()])
+			str(motionSnapshot[_rawId]), str(_brains[_id].Cell()),
+			_brains[_id].State(), _brains[_id].Kind()])
 
 
 var motionSnapshot: Dictionary = {}
@@ -163,4 +163,4 @@ func CaptureMotion() -> void:
 	var _brains: Dictionary = _sim.MonsterBrains()
 	motionSnapshot.clear()
 	for _id in _brains:
-		motionSnapshot[str(_id)] = _brains[_id].cell()
+		motionSnapshot[str(_id)] = _brains[_id].Cell()

@@ -162,13 +162,13 @@ func CheckTableKeys() -> void:
 
 ## 世界实例内部：主角三层，已登记物件贴图路径全部 .webp 且贴图非空
 func CheckWorld() -> void:
-	var _upper: TextureRect = view.get("heroView").get("heroUpper")
-	var _legL: TextureRect = view.get("heroView").get("heroLegL")
-	var _legR: TextureRect = view.get("heroView").get("heroLegR")
+	var _upper: TextureRect = view.get("HeroView").get("heroUpper")
+	var _legL: TextureRect = view.get("HeroView").get("heroLegL")
+	var _legR: TextureRect = view.get("HeroView").get("heroLegR")
 	Expect(_upper != null and _upper.texture != null, "世界主角上身贴图")
 	Expect(_legL != null and _legL.texture != null, "世界主角左腿贴图")
 	Expect(_legR != null and _legR.texture != null, "世界主角右腿贴图")
-	var _stream: Node = view.get("loader").get("objectStream")
+	var _stream: Node = view.get("loader").get("ObjectStream")
 	Expect(_stream != null, "物件流式件存在")
 	if _stream == null:
 		return

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "测试洞",
+    "variant": "",
+    "icon": "",
+    "sprite": "art/world/props/cottage.webp",
+    "desc": "",
+    "trigger": "mouse",
+    "sceneMode": "fixed",
+    "sceneId": "",
+    "tag": "",
+    "interact": {
+      "point": [
+        -1.791,
+        -2.007
+      ],
+      "pointUv": [
+        0.5442,
+        0.5409
+      ],
+      "clickUv": [
+        0.509,
+        0.7287
+      ],
+      "clickPoint": [
+        -1.1,
+        -1.144
+      ],
+      "door": [
+        -1.0,
+        -1.0
+      ],
+      "passage": [
+        [
+          -1,
+          -1
+        ]
+      ],
+      "blocked": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    },
+    "interactRange": 7.6,
+    "clickRange": 2.6
+  }
+]

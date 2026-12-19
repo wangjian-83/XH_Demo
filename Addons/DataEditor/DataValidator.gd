@@ -318,6 +318,12 @@ static func ValidateRow(table: Dictionary, row: Dictionary, rowId: String, index
 					Add(findings, LEVEL_ERROR, _tableId, rowId, _key, "应为文本")
 				elif bool(_field.get("warnEmpty", false)) and str(_value).strip_edges().is_empty():
 					Add(findings, LEVEL_WARNING, _tableId, rowId, _key, "文本为空")
+			# AI 图字段检查文本类型且对应 JSON 文件存在.
+			"aiGraph":
+				if not (_value is String):
+					Add(findings, LEVEL_ERROR, _tableId, rowId, _key, "应为文本")
+				elif not str(_value).strip_edges().is_empty() and not FileAccess.file_exists("res://Assets/Config/ai/%s.json" % str(_value).strip_edges()):
+					Add(findings, LEVEL_ERROR, _tableId, rowId, _key, "AI 图不存在：" + str(_value))
 			# 颜色字段检查文本形式和六位十六进制.
 			"color":
 				if not (_value is String):
@@ -1530,7 +1536,7 @@ static func NormalizeEffectType(rawType: String) -> String:
 		"modifyattribute":
 			return "modifyAttribute"
 		# 施加状态类型.
-		"applyStatus", "applystatus":
+		"applystatus":
 			return "status"
 	# 其他类型原样返回.
 	return _normalized

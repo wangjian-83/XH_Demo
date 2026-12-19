@@ -38,7 +38,7 @@ func FlatDb(handle: int) -> float:
 	var _svc: Object = AudioMgr.Instance as Object
 	if _svc == null:
 		return 999.0
-	var _handles: Dictionary = _svc.get("_handles")
+	var _handles: Dictionary = _svc.get("handles")
 	if not _handles.has(handle):
 		return 999.0
 	var _info := _handles[handle] as Dictionary
@@ -50,11 +50,11 @@ func FlatDb(handle: int) -> float:
 
 func Run() -> void:
 	await get_tree().create_timer(0.3).timeout
-	view.get("_env").call("OnDebugWeather", "heavyRain")
+	view.get("env").call("OnDebugWeather", "heavyRain")
 	await get_tree().create_timer(0.5).timeout
-	var _handle: int = int(view.get("_env").get("rainSfxHandle"))
+	var _handle: int = int(view.get("env").get("rainSfxHandle"))
 	var _baseDb := FlatDb(_handle)
-	var _hero = view.get("heroView").get("_heroToken")
+	var _hero = view.get("HeroView").get("HeroToken")
 	var _area: Dictionary = view.get("WeatherLayer").call("RainArea")
 	var _center: Vector2 = _area["center"]
 	var _radius := maxf(float(_area["radius"]), 1.0)
@@ -97,19 +97,19 @@ func Run() -> void:
 	var _svc: Object = AudioMgr.Instance as Object
 	var _t0 := Time.get_ticks_usec()
 	for _i in range(600):
-		AudioMgr.Instance.tick()
+		AudioMgr.Instance.Tick()
 	var _avgUs := float(Time.get_ticks_usec() - _t0) / 600.0
 	for _h in _perfHandles:
 		AudioMgr.Stop(int(_h))
 	print("[RAIN] tick 平均 %.3f µs/帧（8 条空间音效，两帧节流）" % _avgUs)
 
 	# 雨停渐隐 + 退树清理
-	view.get("_env").call("OnDebugWeather", "clear")
+	view.get("env").call("OnDebugWeather", "clear")
 	await get_tree().create_timer(0.6).timeout
-	var _handleAfter: int = int(view.get("_env").get("rainSfxHandle"))
-	var _fading := (_svc.get("_handles") as Dictionary).has(_handle)
+	var _handleAfter: int = int(view.get("env").get("rainSfxHandle"))
+	var _fading := (_svc.get("handles") as Dictionary).has(_handle)
 	await get_tree().create_timer(1.2).timeout
-	var _stopped := not (_svc.get("_handles") as Dictionary).has(_handle)
+	var _stopped := not (_svc.get("handles") as Dictionary).has(_handle)
 	var _stopOk := _handleAfter == -1 and _fading and _stopped
 	view.queue_free()
 	await get_tree().process_frame

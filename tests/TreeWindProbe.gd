@@ -6,7 +6,7 @@ extends Node
 ##  1) 树只在风域范围内挂共享风摆材质，范围外不挂；不再使用 instance uniform；
 ##  2) 风域内不按距离衰减，圈内树统一挂材质；
 ##  3) 微风/大风两档权重按消息平滑切换，风停包络归零后摘材质；
-##  4) shader 用 map_origin + 地图内坐标散列逐树相位，不用实例槽；
+##  4) shader 用 mapOrigin + 地图内坐标散列逐树相位，不用实例槽；
 ##  5) 天气件 update_runtime 发出的真实消息能让流式件里的树起摆/换档/停摆（两端合练）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/TreeWindProbe.tscn
 
@@ -103,8 +103,8 @@ func Run() -> void:
 
 	var _mat: ShaderMaterial = stream.get("windMaterial")
 	Check(_mat != null, "流式件自建风摆材质")
-	Check(float(_mat.get_shader_parameter("wind_amp_light")) > 0.0, "材质带微风档强度")
-	Check(float(_mat.get_shader_parameter("wind_amp_strong")) > 0.0, "材质带大风档强度")
+	Check(float(_mat.get_shader_parameter("windAmpLight")) > 0.0, "材质带微风档强度")
+	Check(float(_mat.get_shader_parameter("windAmpStrong")) > 0.0, "材质带大风档强度")
 
 	# —— 1) 找两棵相距足够远的树 ——
 	var _treeCells: Array = []
@@ -149,12 +149,12 @@ func Run() -> void:
 	})
 	Check(_nearSprite.material == _mat, "圈内树挂共享风摆材质")
 	Check(_farSprite.material == null, "圈外树不挂风摆材质")
-	Check(_nearSprite.get_instance_shader_parameter("sway_strength") == null
-			and _nearSprite.get_instance_shader_parameter("sway_phase") == null,
+	Check(_nearSprite.get_instance_shader_parameter("swayStrength") == null
+			and _nearSprite.get_instance_shader_parameter("swayPhase") == null,
 		"树不再写实例 uniform")
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_dir")), 1.0), "消息里的风向落进材质")
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_light")), 1.5), "微风档强度 = 1.5")
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_strong")), 3.0), "大风档强度 = 3.0")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windDir")), 1.0), "消息里的风向落进材质")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windAmpLight")), 1.5), "微风档强度 = 1.5")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windAmpStrong")), 3.0), "大风档强度 = 3.0")
 
 	# 包络淡入：直接推进 _process（无头帧率不可控，按秒喂最稳）。
 	for _i in 20:
@@ -162,7 +162,7 @@ func Run() -> void:
 	var _env: float = _mat.get_shader_parameter("wind")
 	Check(is_equal_approx(_env, 1.0), "包络淡到满档（%.2f）" % _env)
 	Check(not stream.is_processing(), "包络到位后停掉逐帧推进")
-	var _fastOff: float = _mat.get_shader_parameter("wind_fast")
+	var _fastOff: float = _mat.get_shader_parameter("windFast")
 	Check(is_zero_approx(_fastOff), "微风档快档混合权重 = 0（%.2f）" % _fastOff)
 
 	# —— 3) 大风 → 快档权重淡到 1；风停 → 包络落回 0 并摘材质 ——
@@ -173,7 +173,7 @@ func Run() -> void:
 	})
 	for _i in 10:
 		stream._process(0.25)
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0), "大风快档权重淡到 1")
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windFast")), 1.0), "大风快档权重淡到 1")
 	Check(_nearSprite.material == _mat and _farSprite.material == null,
 		"换档不改变范围：圈内仍挂，圈外仍不挂")
 
@@ -189,15 +189,15 @@ func Run() -> void:
 	stream.AcquireCell(_nearCell)
 	var _again := SpriteAt(_nearCell)
 	Check(_again != null and _again.material == null, "风停后重新挂 token 不带风摆材质")
-	Check(_again != null and _again.get_instance_shader_parameter("sway_phase") == null,
+	Check(_again != null and _again.get_instance_shader_parameter("swayPhase") == null,
 		"重新挂 token 也不写实例参数")
 
 	# —— 5) shader 使用共享材质 + 地图内坐标散列，不再有实例槽 ——
 	var _shaderSrc := FileAccess.get_file_as_string("res://Assets/Resources/Shaders/WeatherWind.gdshader")
 	Check(not _shaderSrc.contains("instance uniform float"), "风摆 shader 不再使用 instance uniform")
-	Check(_shaderSrc.contains("map_origin") and _shaderSrc.contains("MODEL_MATRIX["),
-		"shader 用 map_origin 还原地图内坐标")
-	Check(_shaderSrc.contains("hash21") and _shaderSrc.contains("freq_mul") and _shaderSrc.contains("amp_mul"),
+	Check(_shaderSrc.contains("mapOrigin") and _shaderSrc.contains("MODEL_MATRIX["),
+		"shader 用 mapOrigin 还原地图内坐标")
+	Check(_shaderSrc.contains("hash21") and _shaderSrc.contains("freqMul") and _shaderSrc.contains("ampMul"),
 		"逐树相位/频率/幅度走 shader 内散列")
 
 	# —— 6) 两端合练：天气件 update_runtime 发真实消息，流式件里的树跟着变 ——
@@ -210,15 +210,15 @@ func Run() -> void:
 	_weather.set("worldEvents", _events)
 	_weather.call("UpdateRuntime", Vector2i(64, 64))
 	Check(_again != null and _again.material == _mat, "天气件消息 → 圈内树挂材质")
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_light")), 1.5),
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windAmpLight")), 1.5),
 		"天气件消息 → 微风档强度 1.5")
 	_events.zones = [{"kind": "moderateWind", "cell": _nearCell, "radius": 6, "until": 999999.0}]
 	_weather.call("UpdateRuntime", Vector2i(64, 64))
 	for _i in 10:
 		stream._process(0.25)
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_fast")), 1.0),
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windFast")), 1.0),
 		"换大风 → 快档权重淡到 1")
-	Check(is_equal_approx(float(_mat.get_shader_parameter("wind_amp_strong")), 3.0),
+	Check(is_equal_approx(float(_mat.get_shader_parameter("windAmpStrong")), 3.0),
 		"换大风 → 大风档强度 3.0")
 	_events.zones = []
 	_weather.call("UpdateRuntime", Vector2i(64, 64))

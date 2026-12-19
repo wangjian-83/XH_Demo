@@ -116,7 +116,7 @@ func _initialize() -> void:
 	var _assets := FakeAssets.new()
 	_assets.emotions = LoadJson("res://Assets/Config/data/emotions.json")
 	var _service = AISERVICE_SCRIPT.new()
-	Check(_service.setup(FakeModule.new(_assets)), "真 AiService setup（情绪层已载入）")
+	Check(_service.Setup(FakeModule.new(_assets)), "真 AiService setup（情绪层已载入）")
 
 	var _counter := CountService.new()
 
@@ -163,8 +163,8 @@ func _initialize() -> void:
 	var _mmod = MONSTER_BRAIN.new()
 	_mmod.Setup(_mworld, {"x": 5, "y": 5, "name": "m"}, "testAi", "mod1", Vector2i(5, 5), null)
 	_mmod.ApplySettings(FullSettings())
-	_mmod._kind = "wander"
-	_mmod._action = {}
+	_mmod.kind = "wander"
+	_mmod.action = {}
 	Check(is_equal_approx(_mmod.Speed(), 90.0), "怪·无情绪 _speed = 基准 90")
 	AIMgr.Instance.ApplyEmotionEvent({"uid": "mod1"}, "attacked")
 	# attacked: angry+15 fear+20 → mult = 1 + 0.15×0.5 + 0.2×(-0.2) = 1.035
@@ -176,8 +176,8 @@ func _initialize() -> void:
 	var _mfloor = MONSTER_BRAIN.new()
 	_mfloor.Setup(_mworld, {"x": 5, "y": 5, "name": "m"}, "testAi", "floor1", Vector2i(5, 5), null)
 	_mfloor.ApplySettings(FullSettings({"modulation": {"fearSpeedBonus": -5.0}}))
-	_mfloor._kind = "wander"
-	_mfloor._action = {}
+	_mfloor.kind = "wander"
+	_mfloor.action = {}
 	AIMgr.Instance.ApplyEmotionEvent({"uid": "floor1"}, "attacked")
 	Check(is_equal_approx(_mfloor.Speed(), 90.0 * 0.3),
 		"怪·深负减成触发 0.3 下限：90×0.3 = 27（实测 %0.2f）" % _mfloor.Speed())
@@ -210,20 +210,20 @@ func _initialize() -> void:
 	var _nunit := NpcUnit("cad1")
 	_counter.count = 0
 	for _i in range(20):
-		_nbrain.get("_npc").call("TickNpcAI", _nunit, 0.25)
+		_nbrain.TickNpcAI(_nunit, 0.25)
 	Check(_counter.count == 20, "NPC·近档 20 拍决策 20 次（每拍，实测 %d）" % _counter.count)
 
 	_counter.count = 0
 	_view["exact"] = false
 	_view["hyst"] = false
 	for _i in range(32):
-		_nbrain.get("_npc").call("TickNpcAI", _nunit, 0.25)
+		_nbrain.TickNpcAI(_nunit, 0.25)
 	Check(_counter.count == 8, "NPC·远档 32 拍（8 秒）决策 8 次（far 间隔 1 秒，实测 %d）" % _counter.count)
 
 	_nbrain.ApplySettings(FullSettings({"enabled": false}))
 	_counter.count = 0
 	for _i in range(20):
-		_nbrain.get("_npc").call("TickNpcAI", _nunit, 0.25)
+		_nbrain.TickNpcAI(_nunit, 0.25)
 	Check(_counter.count == 20, "NPC·enabled=false 每拍决策（旧行为，实测 %d）" % _counter.count)
 	_nbrain.ApplySettings(FullSettings())
 	_view["exact"] = true
@@ -278,7 +278,7 @@ func _initialize() -> void:
 	_wunit["model"] = {"byMode": {"ground": {"tiers": {"walk": {"speed": 100.0}}}}}
 	_wunit["walkSpeedBase"] = 100.0
 	AIMgr.Instance.ApplyEmotionEvent({"uid": "npc:12345:walk1"}, "attacked")
-	_nbrain.get("_npc").call("TickNpcAI", _wunit, 0.016)
+	_nbrain.TickNpcAI(_wunit, 0.016)
 	Check(is_equal_approx(
 		float(_wunit["model"]["byMode"]["ground"]["tiers"]["walk"]["speed"]), 100.0 * _mult1),
 		"NPC·走速 = 100×1.035（model 引用写回）")
@@ -289,14 +289,14 @@ func _initialize() -> void:
 	var _mold = MONSTER_BRAIN.new()
 	_mold.Setup(_mworld, {"x": 5, "y": 5, "name": "m"}, "testAi", "old1", Vector2i(5, 5), null)
 	_mold.ApplySettings(FullSettings())
-	_mold._kind = "wander"
-	_mold._action = {}
+	_mold.kind = "wander"
+	_mold.action = {}
 	Check(is_equal_approx(_mold.Speed(), 90.0), "空装·怪 _speed = 基准 90")
 
 	var _w2 := NpcUnit("walk2")
 	_w2["model"] = {"byMode": {"ground": {"tiers": {"walk": {"speed": 100.0}}}}}
 	_w2["walkSpeedBase"] = 100.0
-	_nbrain.get("_npc").call("TickNpcAI", _w2, 0.016)
+	_nbrain.TickNpcAI(_w2, 0.016)
 	Check(is_equal_approx(float(_w2["model"]["byMode"]["ground"]["tiers"]["walk"]["speed"]), 100.0),
 		"空装·NPC 走速写回基准值（不变）")
 

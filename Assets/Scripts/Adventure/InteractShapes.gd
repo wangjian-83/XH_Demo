@@ -7,6 +7,8 @@ const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/Adventur
 
 # 建筑表文件 buildings.json 的路径 .
 const BUILDINGS_PATH := "res://Assets/Config/data/buildings.json"
+# 副本表文件 caves.json 的路径 .
+const CAVES_PATH := "res://Assets/Config/data/caves.json"
 # 资源表文件 resources.json 的路径 .
 const RESOURCES_PATH := "res://Assets/Config/data/resources.json"
 # 场景物件表文件 sceneObjects.json 的路径 .
@@ -114,6 +116,18 @@ static func WorldKeyForRow(tableId: String, row: Dictionary) -> String:
 				and (_sprite.ends_with("townBlue.webp") or _sprite.ends_with("townGold.webp"))):
 			return TownRowKey(row)
 		return "prop:%s" % _variant
+	if tableId == "caves":
+		# 取副本行的变体名作世界键, 空时退回 ID(整数浮点收敛成整数字面量)
+		var _caveVariant := str(row.get("variant", "")).strip_edges()
+		if _caveVariant.is_empty():
+			var _idRaw: Variant = row.get("id", "")
+			if _idRaw is float and is_equal_approx(float(_idRaw), roundf(float(_idRaw))):
+				_caveVariant = str(int(_idRaw))
+			else:
+				_caveVariant = str(_idRaw).strip_edges()
+		if _caveVariant.is_empty():
+			_caveVariant = str(row.get("name", "")).strip_edges()
+		return "cave:%s" % _caveVariant
 	# 资源表的矿洞统一用 mine 键 .
 	if tableId == "resources":
 		if str(row.get("kind", "prop")) == "mine":
@@ -131,6 +145,8 @@ static func KeyOf(obj: Dictionary) -> String:
 	var _type := str(obj.get("type", ""))
 	if _type == "prop":
 		return "prop:%s" % str(obj.get("variant", ""))
+	if _type == "cave":
+		return "cave:%s" % str(obj.get("variant", ""))
 	if _type == "resource":
 		return "resource"
 	if _type == "town":
@@ -155,6 +171,8 @@ static func DefaultArt(key: String) -> String:
 	# 山石档位用默认立绘表里的路径 .
 	if MASS_ART.has(key):
 		return str((MASS_ART[key] as Dictionary).get("art", ""))
+	if key.begins_with("cave:"):
+		return "art/world/caves/%s.webp" % key.trim_prefix("cave:")
 	if key.begins_with("prop:"):
 		return "art/world/props/%s.webp" % key.trim_prefix("prop:")
 	return ""
@@ -175,6 +193,10 @@ static func CanvasEntry(key: String) -> Dictionary:
 		var _massSize: Vector2 = (MASS_ART[key] as Dictionary).get("size", Vector2(200, 200))
 		return {"key": key, "kind": "mass", "height": _massSize.y, "scale": 1.0,
 			"widthCap": _massSize.x, "iconSize": 0.0}
+	if key.begins_with("cave:"):
+		return {"key": key, "kind": "cave", "height": 260.0,
+			"scale": ADVENTURE_MODEL_DEFINE.BUILDING_ART_SCALE,
+			"widthCap": 430.0, "iconSize": 0.0}
 	if key.begins_with("prop:"):
 		# 去掉 prop 前缀得到道具变体名 .
 		var _variant := key.trim_prefix("prop:")
@@ -305,6 +327,11 @@ static func LoadBuildingRows(path := BUILDINGS_PATH) -> Array:
 	return LoadRows(path)
 
 
+# 副本表原始行, 运行时副本入口按它查 sceneMode 和 sceneId .
+static func LoadCaveRows(path := CAVES_PATH) -> Array:
+	return LoadRows(path)
+
+
 # 行里手填的立绘尺寸, 返回从键到宽高向量的字典 .
 static func LoadArtSizes(buildingsPath := BUILDINGS_PATH, resourcesPath := RESOURCES_PATH,
 		sceneObjectsPath := SCENE_OBJECTS_PATH) -> Dictionary:
@@ -361,10 +388,10 @@ static func LoadArtOffsets(buildingsPath := BUILDINGS_PATH, resourcesPath := RES
 	return _offsets
 
 
-# 三张表的表名和路径, 供加载循环遍历 .
+# 四张表的表名和路径, 供加载循环遍历 .
 static func Tables(buildingsPath: String, resourcesPath: String,
-		sceneObjectsPath: String) -> Array:
-	return [["buildings", buildingsPath], ["resources", resourcesPath],
+		sceneObjectsPath: String, cavesPath := CAVES_PATH) -> Array:
+	return [["buildings", buildingsPath], ["caves", cavesPath], ["resources", resourcesPath],
 		["sceneObjects", sceneObjectsPath]]
 
 

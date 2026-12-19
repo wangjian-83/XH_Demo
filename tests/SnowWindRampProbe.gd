@@ -3,7 +3,7 @@ extends Node
 ## 一次性探针：量「风值爬升期」的雪横漂，对照「风值稳住后」的横漂。
 ## 旧版 shader 写的是 TIME×wind：11-05 修复前实测（TIME=60s，风 0→1.5 用 3.8 秒）
 ##   爬升期 163px/s，稳住 9.7px/s，停风 -168px/s —— TIME 越跑越大，换风就是整片横扫。
-## 修复后横漂改为 ∫wind dt（wind_time，由本探针按同样速率积分）：爬升期应≈稳值的一半，
+## 修复后横漂改为 ∫wind dt（windTime，由本探针按同样速率积分）：爬升期应≈稳值的一半，
 ## 停风期应≈稳值的一半且仍为正（只减速，不反向）。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --path <项目> res://tests/SnowWindRampProbe.tscn
 
@@ -47,7 +47,7 @@ func Run() -> void:
 
 func MeasureRamp(from: float, to: float) -> float:
 	mat.set_shader_parameter("wind", from)
-	mat.set_shader_parameter("wind_time", 0.0)
+	mat.set_shader_parameter("windTime", 0.0)
 	await RenderingServer.frame_post_draw
 	var _wind := from
 	var _phase := 0.0
@@ -64,7 +64,7 @@ func MeasureRamp(from: float, to: float) -> float:
 		_wind = move_toward(_wind, to, WIND_RATE * _dt)
 		_phase += _wind * _dt
 		mat.set_shader_parameter("wind", _wind)
-		mat.set_shader_parameter("wind_time", _phase)
+		mat.set_shader_parameter("windTime", _phase)
 		if _now - _lastSample >= int(SAMPLE_SEC * 1000.0):
 			await RenderingServer.frame_post_draw
 			var _shot := Time.get_ticks_msec()
@@ -78,7 +78,7 @@ func MeasureRamp(from: float, to: float) -> float:
 
 func MeasureSteady(wind: float, seconds: float) -> float:
 	mat.set_shader_parameter("wind", wind)
-	mat.set_shader_parameter("wind_time", 0.0)
+	mat.set_shader_parameter("windTime", 0.0)
 	await get_tree().create_timer(0.3).timeout
 	var _phase := 0.0
 	var _sum := 0.0
@@ -89,7 +89,7 @@ func MeasureSteady(wind: float, seconds: float) -> float:
 	while Time.get_ticks_msec() < _until:
 		await get_tree().create_timer(0.25).timeout
 		_phase += wind * 0.25
-		mat.set_shader_parameter("wind_time", _phase)
+		mat.set_shader_parameter("windTime", _phase)
 		await RenderingServer.frame_post_draw
 		var _now := Time.get_ticks_msec()
 		var _cur: PackedFloat32Array = Cols(vp.get_texture().get_image())
@@ -116,10 +116,10 @@ func Build() -> void:
 	mat = ShaderMaterial.new()
 	mat.shader = load("res://Assets/Resources/Shaders/WeatherSnow.gdshader")
 	mat.set_shader_parameter("intensity", 1.0)
-	mat.set_shader_parameter("area_on", 1.0)
-	mat.set_shader_parameter("area_radius", 99999.0)
-	mat.set_shader_parameter("rect_px", Vector2(VIEW))
-	mat.set_shader_parameter("wind_dir", -1.0)
+	mat.set_shader_parameter("areaOn", 1.0)
+	mat.set_shader_parameter("areaRadius", 99999.0)
+	mat.set_shader_parameter("rectPx", Vector2(VIEW))
+	mat.set_shader_parameter("windDir", -1.0)
 	mat.set_shader_parameter("wind", 0.0)
 	rect.material = mat
 	vp.add_child(rect)

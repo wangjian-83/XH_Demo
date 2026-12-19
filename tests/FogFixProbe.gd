@@ -104,23 +104,23 @@ func Run() -> void:
 	var _objects: Array = _saved.get("objects", [])
 	print("PROBE saved id=%s size=%dx%d seed=%d objects=%d" % [
 		str(_saved.get("id", "")), mapW, mapH, int(_saved.get("seed", 0)), _objects.size()])
-	view.get("loader").set("map", _saved)
-	view.get("loader").set("mapW", mapW)
-	view.get("loader").set("mapH", mapH)
-	stream = view.get("loader").get("objectStream") as Node
-	fog = view.get("_fogLayer") as Node
+	view.get("loader").set("Map", _saved)
+	view.get("loader").set("MapW", mapW)
+	view.get("loader").set("MapH", mapH)
+	stream = view.get("loader").get("ObjectStream") as Node
+	fog = view.get("FogLayer") as Node
 	objectsLayer = view.get("ObjectsLayer") as Node2D
-	var _disaster: Node = view.get("loader").get("disasterLayer") as Node
+	var _disaster: Node = view.get("loader").get("DisasterLayer") as Node
 	var _mapRoot: Node2D = view.get("MapRoot") as Node2D
 	var _mapClip: Control = view.get("MapClip") as Control
-	byCell = view.get("loader").get("_objectsByCell") as Dictionary
+	byCell = view.get("loader").get("ObjectsByCell") as Dictionary
 	footprints = view.get("loader").get("gridFootprints") as Dictionary
 	if stream == null or fog == null or _disaster == null or objectsLayer == null:
 		print("PROBE missing product node (stream/fog/disaster/objects_layer)")
 		get_tree().quit(1)
 		return
 	stream.call("ConfigureMap", _saved, mapW, mapH, _mapRoot, _mapClip,
-		byCell, footprints, view.get("loader").get("_debris"), _disaster.call("Scorched"))
+		byCell, footprints, view.get("loader").get("debris"), _disaster.call("Scorched"))
 	byCell.clear()
 	footprints.clear()
 	(stream.call("Specs") as Dictionary).clear()
@@ -233,7 +233,7 @@ func RunCase(found: Dictionary) -> void:
 	# —— 断言 B：英雄踏到 hero 格，产品揭雾链只揭到 cover，揭不到 anchor ——
 	# 揭雾链是同步的（reveal_around → cells_revealed → _reveal_tokens → flush_order），
 	# 这里不 await 帧，免得 _process 先把镜头挪走，把观测格收出流式矩形。
-	view.get("inputView").call("OnHeroStep", _hero)
+	view.get("InputView").call("OnHeroStep", _hero)
 	var _anchorExplored: bool = fog.call("IsExplored", _anchor)
 	var _coverExplored: bool = fog.call("IsExplored", _cover)
 	var _after: Array = (stream.call("CellTokens") as Dictionary).get(_anchor, [])

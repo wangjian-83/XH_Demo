@@ -33,8 +33,8 @@ func Run() -> void:
 		print("HERO_WALK world not loaded")
 		get_tree().quit(1)
 		return
-	var _hero: Vector2i = _view.get("heroView").get("_heroCell")
-	var _grid: AStarGrid2D = _view.get("loader").get("_grid")
+	var _hero: Vector2i = _view.get("HeroView").get("HeroCell")
+	var _grid: AStarGrid2D = _view.get("loader").get("grid")
 	var _target := _hero
 	for _offset in [
 		Vector2i(6, 0), Vector2i(0, 6), Vector2i(-6, 0), Vector2i(0, -6),
@@ -49,9 +49,9 @@ func Run() -> void:
 	_view.call("MoveHeroTo", _target)
 	for _i in 12:
 		await get_tree().create_timer(0.04).timeout
-		var _legL: TextureRect = _view.get("heroView").get("heroLegL")
+		var _legL: TextureRect = _view.get("HeroView").get("heroLegL")
 		var _t := float(Time.get_ticks_msec() - _started) / 1000.0
-		var _phase := float(_view.get("heroView").get("walkPhase"))
+		var _phase := float(_view.get("HeroView").get("walkPhase"))
 		print("HERO_WALK t=%.3f phase=%.3f expect=%.3f angle=%.2f" % [
 			_t, _phase, fmod(PI * _t / 0.07, TAU), rad_to_deg(_legL.rotation) if _legL != null else 999.0])
 		await RenderingServer.frame_post_draw
@@ -60,6 +60,6 @@ func Run() -> void:
 		var _result := _image.save_png(_file)
 		print("HERO_WALK_SAVE ", _result, " ", _file)
 	await get_tree().create_timer(0.4).timeout
-	var _legEnd: TextureRect = _view.get("heroView").get("heroLegL")
+	var _legEnd: TextureRect = _view.get("HeroView").get("heroLegL")
 	print("HERO_WALK_ANGLE_END %.3f" % (rad_to_deg(_legEnd.rotation) if _legEnd != null else 999.0))
 	get_tree().quit(0)

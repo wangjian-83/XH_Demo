@@ -41,7 +41,7 @@ func Run() -> void:
 		Finish()
 		return
 
-	var _layer = _view.get("loader").get("birdLayer")
+	var _layer = _view.get("loader").get("BirdLayer")
 	var _clip: Control = _view.get("MapClip")
 	var _mapRoot: Node2D = _view.get("MapRoot")
 	var _zoom := float(_view.get("CAMERA_ZOOM"))
@@ -57,7 +57,7 @@ func Run() -> void:
 		# 触发那一刻的视野：镜头跟英雄走，开局记下的矩形到第 11 轮早就不是画面里那块了。
 		var _viewAtClick := Rect2(-_mapRoot.position / _zoom, _clip.size / _zoom)
 		var _ringAtClick := _viewAtClick.grow(_pad * 1.5)
-		_view.get("_env").call("OnDebugBird")
+		_view.get("env").call("OnDebugBird")
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var _birds: Array = _layer.get("birds")
@@ -83,7 +83,7 @@ func Run() -> void:
 			if bool(_brain.WantsRelease()) and _viewAtClick.has_point(_g):
 				_releasedInView += 1
 				_releasePoint = _g
-		var _path: PackedVector2Array = _brain.get("_path") if _brain != null else PackedVector2Array()
+		var _path: PackedVector2Array = _brain.get("path") if _brain != null else PackedVector2Array()
 		var _endPt: Vector2 = _path[_path.size() - 1] if _path.size() > 0 else Vector2.ZERO
 		_rows.append({
 			"click": _click, "okSpawn": true,
@@ -95,7 +95,7 @@ func Run() -> void:
 			"inView": float(_inView) / 60.0,
 			"releasedInView": _releasedInView,
 			"pts": _path.size(),
-			"aliveAtEnd": _alive, "kind": str(_brain.get("_kind")) if _brain != null else "",
+			"aliveAtEnd": _alive, "kind": str(_brain.get("kind")) if _brain != null else "",
 			"seg": int(_brain.get("segKind")) if _brain != null else -9,
 		})
 

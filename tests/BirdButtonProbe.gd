@@ -46,7 +46,7 @@ func Run() -> void:
 	if view == null:
 		Finish()
 		return
-	var _layer = view.get("loader").get("birdLayer")
+	var _layer = view.get("loader").get("BirdLayer")
 	Check(_layer != null, "birdLayerReady", "没有鸟件")
 
 	# a/b) 点 4 次：每次都得刷出来，且出生点在屏外缓冲带内。
@@ -54,7 +54,7 @@ func Run() -> void:
 	var _outsideOk := 0
 	for _i in 4:
 		var _before := int(_layer.get("birdsActive")) if _layer != null else -1
-		view.get("_env").call("OnDebugBird")
+		view.get("env").call("OnDebugBird")
 		var _after := int(_layer.get("birdsActive")) if _layer != null else -1
 		if _after <= _before and _i < 3:
 			_errors.append("第 %d 次没加鸟（%d→%d）" % [_i + 1, _before, _after])

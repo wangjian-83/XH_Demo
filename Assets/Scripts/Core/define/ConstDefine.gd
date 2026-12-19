@@ -14,6 +14,9 @@ const SCENE_LOGIN := "res://Assets/Scene/Login/login.tscn"
 # 选角场景路径 .
 const SCENE_CHARACTER_SELECT := "res://Assets/Resources/UI/Views/CharacterSelectView.tscn"
 
+# 当前角色的场景选择营地。
+const sceneCamp := "res://Assets/Resources/UI/Views/CampView.tscn"
+
 # 世界场景路径 .
 const SCENE_WORLD := "res://Assets/Scene/World/WorldView.tscn"
 

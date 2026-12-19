@@ -114,5 +114,29 @@
     "directTrigger": "",
     "ai": "城镇日常Bt",
     "tag": ""
+  },
+  {
+    "id": "npcKouZhong",
+    "name": "寇仲",
+    "desc": "嬉皮笑脸的少年高手，夜行时最爱找宋玉致的麻烦。",
+    "personality": "rogue",
+    "portrait": "art/units/battle/jinjiao.webp",
+    "artFace": "left",
+    "dialogue": "",
+    "directTrigger": "",
+    "ai": "寇仲Bt",
+    "tag": ""
+  },
+  {
+    "id": "npcSongYuzhi",
+    "name": "宋玉致",
+    "desc": "宋家三小姐，嘴硬心软的性子，夜里独行也不肯示弱。",
+    "personality": "grumpy",
+    "portrait": "art/units/battle/changE.webp",
+    "artFace": "left",
+    "dialogue": "",
+    "directTrigger": "",
+    "ai": "宋玉致Bt",
+    "tag": ""
   }
 ]

@@ -6,6 +6,8 @@ extends VBoxContainer
 ## 插件只在编辑器内工作, 游戏运行时不会加载这里.
 
 const STORE_SCRIPT := preload("res://Addons/EventEditor/EventGraphStore.gd")
+# 可搜索选择器, 与数据编辑器/随机地图面板同一款.
+const PICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd")
 
 # 事件图数据的默认存放目录.
 const DIALOGUE_DIR := "res://Assets/Config/data/dialogues"
@@ -89,10 +91,11 @@ var fText: TextEdit = null
 var fPortrait: LineEdit = null
 # 对话属性栏, 界面类型数值框.
 var fUitype: SpinBox = null
-# 对话属性栏, 无选项时的继续对话编号输入框.
-var fContinue: LineEdit = null
-# 战斗属性栏, 敌人编号输入框.
-var fEnemies: LineEdit = null
+# 对话属性栏, 无选项时的继续对话编号选择器.
+var fContinue: Button = null
+# 战斗属性栏, 敌人行容器与各行选择器.
+var fEnemiesBox: VBoxContainer = null
+var fEnemyRows: Array = []
 # 战斗属性栏, 等级数值框.
 var fLevel: SpinBox = null
 # 战斗属性栏, 胜利条件下拉.
@@ -101,8 +104,9 @@ var fRequire: OptionButton = null
 var fMaxRounds: SpinBox = null
 # 战斗属性栏, 金币奖励数值框.
 var fGold: SpinBox = null
-# 战斗属性栏, 物品奖励文本框.
-var fItems: TextEdit = null
+# 战斗属性栏, 物品行容器与各行状态.
+var fItemsBox: VBoxContainer = null
+var fItemRows: Array = []
 # 传送属性栏, 目标横坐标数值框.
 var fX: SpinBox = null
 # 传送属性栏, 目标纵坐标数值框.
@@ -113,10 +117,10 @@ var fMode: OptionButton = null
 var fTime: SpinBox = null
 # 禁锢属性栏, 按回合数数值框.
 var fTurns: SpinBox = null
-# 任务属性栏, 任务编号输入框.
-var fQuestId: LineEdit = null
-# 任务属性栏, 材料爆率倍率输入框.
-var fLootBonus: LineEdit = null
+# 任务属性栏, 任务选择器.
+var fQuestId: Button = null
+# 任务属性栏, 材料爆率倍率数值框.
+var fLootBonus: SpinBox = null
 # 面板属性栏, 面板编号下拉.
 var fPanelId: OptionButton = null
 # 面板属性栏, 面板参数候选下拉.
@@ -426,6 +430,183 @@ func AddInlineSpin(parent: HBoxContainer, labelText: String, value: int, maxValu
 	return _spin
 
 
+# 在属性栏添加小节标题标签(无分隔线).
+func AddRowSectionTitle(text: String) -> Label:
+	var _label := Label.new()
+	_label.text = text
+	_label.add_theme_font_size_override("font_size", 13)
+	propsBox.add_child(_label)
+	return _label
+
+
+## 对话节点选择器 -- 候选为当前事件图里的对话节点, 值写回节点编号.
+func AddDialoguePicker(currentId: String) -> Button:
+	var _picker := PICKER.new()
+	_picker.Setup(DialogueNodeCandidates(), currentId)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_picker.tooltip_text = "当前事件图里的对话节点；可输入 id / 说话人 / 文本筛选"
+	propsBox.add_child(_picker)
+	return _picker
+
+
+## 数据表选择器 -- 读 Assets/Config/data/<table>.json, 按 tag / 名称作身份键.
+func AddTablePicker(tableName: String, currentId: String, caption: String) -> Button:
+	var _picker := PICKER.new()
+	_picker.Setup(TableCandidates(tableName), currentId)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_picker.tooltip_text = "%s表；可输入 id / tag / 名称筛选" % caption
+	propsBox.add_child(_picker)
+	return _picker
+
+
+## 敌人一条 -- 选择器 + 删除, 记录到 fEnemyRows.
+func AddEnemyRow(enemyId: String) -> void:
+	var _row := HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 4)
+	# 敌人队伍选择器.
+	var _picker := PICKER.new()
+	_picker.Setup(TableCandidates("enemies"), enemyId)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_picker.tooltip_text = "敌人队伍，来自数据编辑器的敌人表"
+	_row.add_child(_picker)
+	# 删除该敌人行.
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_row):
+			_row.get_parent().remove_child(_row)
+			_row.queue_free())
+	_row.add_child(_remove)
+	fEnemiesBox.add_child(_row)
+	fEnemyRows.append({"row": _row, "picker": _picker})
+
+
+## 物品一条 -- 物品选择器 + 数量 + 删除, 记录到 fItemRows.
+func AddItemRow(itemId: String, qty: int) -> void:
+	var _row := HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 4)
+	# 物品选择器.
+	var _picker := PICKER.new()
+	_picker.Setup(TableCandidates("items"), itemId)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_picker.tooltip_text = "物品，来自数据编辑器的物品表"
+	_row.add_child(_picker)
+	# 数量输入框.
+	var _qty := SpinBox.new()
+	_qty.min_value = 1
+	_qty.max_value = 9999
+	_qty.step = 1.0
+	_qty.value = maxi(1, qty)
+	_qty.custom_minimum_size = Vector2(64, 0)
+	_row.add_child(_qty)
+	# 删除该物品行.
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_row):
+			_row.get_parent().remove_child(_row)
+			_row.queue_free())
+	_row.add_child(_remove)
+	fItemsBox.add_child(_row)
+	fItemRows.append({"row": _row, "picker": _picker, "qty": _qty})
+
+
+# 添加一条空白敌人行.
+func OnAddEnemy() -> void:
+	if fEnemiesBox != null:
+		AddEnemyRow("")
+
+
+# 添加一条空白物品行.
+func OnAddItem() -> void:
+	if fItemsBox != null:
+		AddItemRow("", 1)
+
+
+## 当前事件图里的对话节点候选, key 为节点编号.
+func DialogueNodeCandidates() -> Array:
+	var _out: Array = []
+	for _rawKey in AsDict(data.get("Nodes", {})).keys():
+		var _nodeId := str(_rawKey)
+		var _node := AsDict(AsDict(data.get("Nodes", {}))[_rawKey])
+		var _speaker := str(_node.get("SpeakerName", "")).strip_edges()
+		var _text := str(_node.get("Text", "")).strip_edges().replace("\n", " ")
+		if _text.length() > 18:
+			_text = _text.substr(0, 18) + "…"
+		var _label := _nodeId
+		if not _speaker.is_empty():
+			_label = "%s · %s" % [_nodeId, _speaker]
+		if not _text.is_empty():
+			_label += "（%s）" % _text
+		_out.append({"key": _nodeId, "id": _nodeId, "tag": _speaker,
+			"label": _label, "aliases": [_nodeId, _speaker], "row": _node})
+	return _out
+
+
+## 数据表候选, 身份键与运行时索引一致: tag 优先, 空则名称; 纯 id 表退回 id.
+func TableCandidates(tableName: String) -> Array:
+	var _out: Array = []
+	for _raw in PanelRows(tableName):
+		var _row := AsDict(_raw)
+		var _key := str(_row.get("tag", "")).strip_edges()
+		if _key.is_empty():
+			_key = str(_row.get("name", "")).strip_edges()
+		if _key.is_empty():
+			_key = TableId(_row.get("id", ""))
+		if _key.is_empty():
+			continue
+		var _label := str(_row.get("name", "")).strip_edges()
+		if _label.is_empty() or _label == _key:
+			_label = _key
+		else:
+			_label = "%s（%s）" % [_label, _key]
+		_out.append({"key": _key, "id": TableId(_row.get("id", "")),
+			"tag": str(_row.get("tag", "")), "label": _label,
+			"aliases": [_key, TableId(_row.get("id", "")), str(_row.get("name", ""))],
+			"row": _row})
+	return _out
+
+
+# 收集敌人行的选择结果, 空值跳过.
+func CollectEnemyRows() -> Array:
+	var _out: Array = []
+	for _rawRow in fEnemyRows:
+		var _row := AsDict(_rawRow)
+		var _picker = _row.get("picker", null)
+		var _picked := ""
+		if _picker != null and _picker.has_method("GetCurrent"):
+			_picked = str(_picker.GetCurrent()).strip_edges()
+		if not _picked.is_empty():
+			_out.append(_picked)
+	return _out
+
+
+# 收集物品行的选择结果与数量, 空值跳过.
+func CollectItemRows() -> Array:
+	var _out: Array = []
+	for _rawRow in fItemRows:
+		var _row := AsDict(_rawRow)
+		var _picker = _row.get("picker", null)
+		var _picked := ""
+		if _picker != null and _picker.has_method("GetCurrent"):
+			_picked = str(_picker.GetCurrent()).strip_edges()
+		if _picked.is_empty():
+			continue
+		var _qtyNode = _row.get("qty", null)
+		var _qty := 1
+		if _qtyNode is SpinBox:
+			_qty = maxi(1, int((_qtyNode as SpinBox).value))
+		_out.append({"id": _picked, "qty": _qty})
+	return _out
+
+
+# 读取选择器当前值, 非选择器返回空串.
+func PickerValue(picker: Variant) -> String:
+	if picker != null and picker.has_method("GetCurrent"):
+		return str(picker.GetCurrent()).strip_edges()
+	return ""
+
+
 # 在属性栏添加标签与多行文本框.
 func AddText(labelText: String, value: String, height: float) -> TextEdit:
 	# 创建字段标签.
@@ -459,9 +640,9 @@ func LoadInitial() -> void:
 
 
 # 设置当前事件图数据, 重置选中态并刷新界面.
-func SetGraphData(data: Dictionary, filePath: String) -> void:
-	data = data
-	filePath = filePath
+func SetGraphData(graphData: Dictionary, graphFilePath: String) -> void:
+	self.data = graphData
+	filePath = graphFilePath
 	selectedKind = ""
 	selectedId = ""
 	selectedKeys.clear()
@@ -1178,12 +1359,14 @@ func ClearSidebar() -> void:
 	fUitype = null
 	fContinue = null
 	# 清空战斗属性栏的字段引用.
-	fEnemies = null
+	fEnemiesBox = null
+	fEnemyRows.clear()
 	fLevel = null
 	fRequire = null
 	fMaxRounds = null
 	fGold = null
-	fItems = null
+	fItemsBox = null
+	fItemRows.clear()
 	fX = null
 	# 清空传送与禁锢属性栏的字段引用.
 	fY = null
@@ -1192,8 +1375,7 @@ func ClearSidebar() -> void:
 	fTurns = null
 	fQuestId = null
 	fLootBonus = null
-	fPanelId = null
-	# 清空面板属性栏的参数相关引用.
+	fPanelId = null	# 清空面板属性栏的参数相关引用.
 	fPanelArg = null
 	fPanelArgBox = null
 	fPanelExtra = {}
@@ -1244,7 +1426,12 @@ func BuildDialogueSidebar() -> void:
 	# 读取该节点的选项数组.
 	var _options := AsArray(_node.get("Options", []))
 	if _options.is_empty():
-		fContinue = AddLine("继续对话编号（可手填）", IdText(_node.get("NextNodeId", null)))
+		# 无选项时用下拉选继续对话的节点, 不再手填编号.
+		var _continueLabel := Label.new()
+		_continueLabel.text = "继续对话"
+		_continueLabel.add_theme_font_size_override("font_size", 13)
+		propsBox.add_child(_continueLabel)
+		fContinue = AddDialoguePicker(IdText(_node.get("NextNodeId", null)))
 		# 无选项时显示继续对话的提示标签.
 		var _hint := Label.new()
 		_hint.text = "无选项时，输出口连线会自动设为继续对话。"
@@ -1801,12 +1988,14 @@ func BuildTriggerSidebar() -> void:
 	propsBox.add_child(_nextLabel)
 	match _typeText:
 		"battle":
-			# 收集敌人编号列表.
-			var _names: Array = []
-			# 遍历敌人数组.
+			# 敌人 -- 一行一个可搜索选择器, 读敌人队伍表.
+			AddRowSectionTitle("敌人")
+			fEnemiesBox = VBoxContainer.new()
+			fEnemiesBox.add_theme_constant_override("separation", 4)
+			propsBox.add_child(fEnemiesBox)
 			for _entry in AsArray(_trigger.get("Enemies", [])):
-				_names.append(str(_entry))
-			fEnemies = AddLine("敌人（逗号分隔）", ", ".join(_names))
+				AddEnemyRow(str(_entry))
+			AddButton(propsBox, "添加敌人", OnAddEnemy)
 			fLevel = AddSpin("等级", int(_trigger.get("Level", 1)), 1, 99, 1.0)
 			# 胜利条件 (Require), 空表示不要求; 必须胜利/失败/超时表示战斗结束按统一结局 outcome 匹配.
 			# 选"必须超时"时配合下面的回合上限用 (打满 N 回合即超时).
@@ -1831,7 +2020,15 @@ func BuildTriggerSidebar() -> void:
 			propsBox.add_child(fRequire)
 			fMaxRounds = AddSpin("回合上限（0 = 不限）", int(_trigger.get("MaxRounds", 0)), 0, 999, 1.0)
 			fGold = AddSpin("金币", int(_trigger.get("Gold", 0)), 0, 999999, 1.0)
-			fItems = AddText("物品（每行 编号,数量）", ItemsText(AsArray(_trigger.get("Items", []))), 70)
+			# 物品 -- 一行一个物品选择器加数量, 不再手打 编号,数量.
+			AddRowSectionTitle("物品")
+			fItemsBox = VBoxContainer.new()
+			fItemsBox.add_theme_constant_override("separation", 4)
+			propsBox.add_child(fItemsBox)
+			for _entry in AsArray(_trigger.get("Items", [])):
+				var _item := AsDict(_entry)
+				AddItemRow(str(_item.get("id", "")), maxi(1, int(_item.get("qty", 1))))
+			AddButton(propsBox, "添加物品", OnAddItem)
 		"reward":
 			# 奖励节点的说明标签.
 			var _hint := Label.new()
@@ -1963,20 +2160,34 @@ func BuildTriggerSidebar() -> void:
 		"quest":
 			# 任务节点的说明标签.
 			var _hint := Label.new()
-			_hint.text = "触发后接取该编号对应的任务；任务名称用上面的名称字段填写。"
+			_hint.text = "触发后接取选中的任务；任务名称用上面的名称字段填写。"
 			_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			_hint.add_theme_font_size_override("font_size", 12)
 			_hint.modulate = Color(0.7, 0.8, 0.9)
 			propsBox.add_child(_hint)
-			fQuestId = AddLine("任务编号", str(_trigger.get("QuestId", "")))
+			# 任务 -- 下拉选任务表里的行, 不再手填编号.
+			var _questLabel := Label.new()
+			_questLabel.text = "任务"
+			_questLabel.add_theme_font_size_override("font_size", 13)
+			propsBox.add_child(_questLabel)
+			fQuestId = AddTablePicker("quests", str(_trigger.get("QuestId", "")), "任务")
 			# 材料爆率倍率说明标签.
 			var _bonusLabel := Label.new()
 			_bonusLabel.text = "任务期间材料爆率倍率：默认 2 倍，最低 1 倍（正常），上限不限；只作用于该任务 collect 目标材料"
 			_bonusLabel.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			_bonusLabel.add_theme_font_size_override("font_size", 13)
 			propsBox.add_child(_bonusLabel)
-			fLootBonus = AddLine("材料爆率倍率（默认 2，最低 1，上限不限）",
-				str(snappedf(float(_trigger.get("LootBonus", 2.0)), 0.1)))
+			# 爆率倍率用数字框, 最低 1 倍, 一位小数.
+			var _bonusSpinLabel := Label.new()
+			_bonusSpinLabel.text = "材料爆率倍率（默认 2，最低 1，上限不限）"
+			_bonusSpinLabel.add_theme_font_size_override("font_size", 13)
+			propsBox.add_child(_bonusSpinLabel)
+			fLootBonus = SpinBox.new()
+			fLootBonus.min_value = 1.0
+			fLootBonus.max_value = 99.0
+			fLootBonus.step = 0.1
+			fLootBonus.value = maxf(1.0, snappedf(float(_trigger.get("LootBonus", 2.0)), 0.1))
+			propsBox.add_child(fLootBonus)
 		"panel":
 			# 功能面板节点的说明标签.
 			var _panelHint := Label.new()
@@ -2083,8 +2294,8 @@ func ApplyDialogue() -> void:
 	_node["Options"] = _options
 	if _options.is_empty():
 		# 无选项时收集继续对话编号, 空串表示没有后续.
-		var _continueText := fContinue.text.strip_edges() if fContinue != null else ""
-		_node["NextNodeId"] = null if _continueText.is_empty() else _continueText
+		var _continueId := PickerValue(fContinue)
+		_node["NextNodeId"] = null if _continueId.is_empty() else _continueId
 	else:
 		_node["NextNodeId"] = null
 	RebuildGraph()
@@ -2104,8 +2315,8 @@ func ApplyTrigger() -> void:
 		"battle":
 			# 写回战斗节点的金币 物品 敌人 等级 胜利条件与回合上限.
 			_trigger["Gold"] = int(fGold.value) if fGold != null else 0
-			_trigger["Items"] = ParseItems(fItems.text) if fItems != null else []
-			_trigger["Enemies"] = ParseEnemies(fEnemies.text) if fEnemies != null else []
+			_trigger["Items"] = CollectItemRows()
+			_trigger["Enemies"] = CollectEnemyRows()
 			_trigger["Level"] = int(fLevel.value) if fLevel != null else 1
 			_trigger["Require"] = str(fRequire.get_item_metadata(fRequire.selected)) \
 				if fRequire != null and fRequire.selected >= 0 else ""
@@ -2129,21 +2340,8 @@ func ApplyTrigger() -> void:
 			_trigger["Constraints"] = CollectConstraintRows()
 		# 读取任务节点编号并准备校验爆率倍率.
 		"quest":
-			_trigger["QuestId"] = fQuestId.text.strip_edges() if fQuestId != null else ""
-			# 读取材料爆率倍率输入文本并去掉首尾空白.
-			var _bonusText := fLootBonus.text.strip_edges() if fLootBonus != null else ""
-			# 爆率倍率默认 2 倍, 后面再做校验与取整.
-			var _bonusValue := 2.0
-			if not _bonusText.is_empty():
-				if not _bonusText.is_valid_float():
-					SetFieldError("材料爆率倍率必须是数字")
-					return
-				_bonusValue = float(_bonusText)
-			# 校验倍率不低于 1 并写回 LootBonus.
-			if _bonusValue < 1.0:
-				SetFieldError("材料爆率倍率最低 1 倍（正常值），上限不限")
-				return
-			_trigger["LootBonus"] = snappedf(_bonusValue, 0.1)
+			_trigger["QuestId"] = PickerValue(fQuestId)
+			_trigger["LootBonus"] = maxf(1.0, snappedf(float(fLootBonus.value) if fLootBonus != null else 2.0, 0.1))
 		"panel":
 			# 从面板编号下拉读取当前选中的面板标识.
 			var _panelId := ""
@@ -2460,58 +2658,6 @@ func KeyKind(key: String) -> String:
 # 从唯一键里取出编号部分.
 func KeyId(key: String) -> String:
 	return key.get_slice(KEY_SEP, 1)
-
-
-# 把战斗物品数组转成每行 编号,数量 的文本.
-func ItemsText(items: Array) -> String:
-	# 收集每件物品的输出行.
-	var _lines: Array = []
-	# 遍历战斗物品条目.
-	for _entry in items:
-		# 取单条物品字典.
-		var _item := AsDict(_entry)
-		_lines.append("%s,%d" % [str(_item.get("id", "")), int(_item.get("qty", 1))])
-	return "\n".join(_lines)
-
-
-# 解析每行 编号,数量 的文本为物品数组.
-func ParseItems(text: String) -> Array:
-	# 解析结果列表.
-	var _items: Array = []
-	# 按行遍历输入文本.
-	for _rawLine in text.split("\n"):
-		# 去掉当前行首尾空白.
-		var _line := str(_rawLine).strip_edges()
-		if _line.is_empty():
-			continue
-		# 按逗号拆出编号与数量.
-		var _parts := _line.split(",")
-		# 取物品编号并去掉空白.
-		var _itemId := str(_parts[0]).strip_edges()
-		if _itemId.is_empty():
-			continue
-		# 数量默认 1, 合法正整数时覆盖.
-		var _qty := 1
-		if _parts.size() > 1:
-			# 读取第二个字段作为数量文本.
-			var _qtyText := str(_parts[1]).strip_edges()
-			if _qtyText.is_valid_int() and _qtyText.to_int() > 0:
-				_qty = _qtyText.to_int()
-		_items.append({"id": _itemId, "qty": _qty})
-	return _items
-
-
-# 解析逗号分隔的敌人编号文本.
-func ParseEnemies(text: String) -> Array:
-	# 敌人编号结果列表.
-	var _enemies: Array = []
-	# 按逗号拆出每个敌人片段.
-	for _rawPart in text.split(","):
-		# 去掉片段首尾空白.
-		var _enemy := str(_rawPart).strip_edges()
-		if not _enemy.is_empty():
-			_enemies.append(_enemy)
-	return _enemies
 
 
 # 把存档里的坐标数据转成 Vector2, 无法识别时用回退值.

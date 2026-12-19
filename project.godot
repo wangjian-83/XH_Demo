@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="循环"
-config/description="横版战旗"
+config/name="《循环》"
+config/description="2D战旗游戏软件"
 run/main_scene="res://Assets/Scene/Boot/boot.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 run/flush_stdout_on_print=true

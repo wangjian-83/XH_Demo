@@ -68,8 +68,8 @@ func Run() -> void:
 			_wolf = _candidate
 			break
 	Check(not _wolf.is_empty(), "找到敌方单位")
-	var _wolfToken: Control = (_board.get("_tokens") as Dictionary).get(str(_wolf.get("uid", "")))
-	var _heroToken: Control = (_board.get("_tokens") as Dictionary).get("hero:trial")
+	var _wolfToken: Control = (_board.get("tokens") as Dictionary).get(str(_wolf.get("uid", "")))
+	var _heroToken: Control = (_board.get("tokens") as Dictionary).get("hero:trial")
 	Check(_heroToken != null and str(_heroToken.get("OutlineMode")) == "gold", "当前行动角色金色描边")
 	_board.set("HoverCell", _wolf.get("pos", Vector2i(-1, -1)))
 	_board.call("RefreshTargetOutline")
@@ -200,7 +200,7 @@ func Run() -> void:
 	var _wolfAfter := float(_wolf.get("hp", 0.0))
 	Check(_wolfAfter < _wolfBefore, "技能命中后敌人掉血（%.0f -> %.0f）" % [_wolfBefore, _wolfAfter])
 	Check(_wolfAfter <= 0.0, "敌人被击杀")
-	Check(not (_board.get("_tokens") as Dictionary).has(str(_wolf.get("uid", ""))), "死亡棋子已从棋盘移除")
+	Check(not (_board.get("tokens") as Dictionary).has(str(_wolf.get("uid", ""))), "死亡棋子已从棋盘移除")
 	var _logText := str((_view.find_child("Log", true, false) as RichTextLabel).text)
 	Check(_logText.contains("烈焰斩"), "战报记录技能名")
 	if _confirmToggle != null:

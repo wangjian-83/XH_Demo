@@ -85,8 +85,6 @@ const HERO_HIP_UV_Y := 0.62
 const HERO_SPEED_PX := 300.0
 # NPC 行走速度相对英雄的缩放比例.
 const NPC_WALK_SPEED_SCALE := 0.35
-# 怪物默认行为树名称.
-const MONSTER_AI_DEFAULT := "monsterGuardBt"
 # 怪物 AI 状态同步间隔秒数.
 const MONSTER_AI_SYNC_SECONDS := 0.5
 # NPC 恢复 AI 控制前的缓冲时间.

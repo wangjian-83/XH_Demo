@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _layer = view.get("loader").get("birdLayer")
+	var _layer = view.get("loader").get("BirdLayer")
 	var _mapRoot: Node2D = view.get("MapRoot")
 	var _zoom := float(view.get("CAMERA_ZOOM"))
 	var _draw := func() -> void:
@@ -48,7 +48,7 @@ func Run() -> void:
 	for _attempt in 3:
 		_layer.call("ReleaseAllBirds")
 		await get_tree().process_frame
-		view.get("_env").call("OnDebugBird")
+		view.get("env").call("OnDebugBird")
 		await get_tree().process_frame
 		var _birds: Array = _layer.get("birds")
 		if _birds.is_empty():
@@ -62,7 +62,7 @@ func Run() -> void:
 		var _total := 0
 		var _speedView := 0.0
 		var _speedViewN := 0
-		var _pathLen := (_brain.get("_path") as PackedVector2Array).size()
+		var _pathLen := (_brain.get("path") as PackedVector2Array).size()
 		for _i in 600:
 			await get_tree().process_frame
 			if not is_instance_valid(_node):
@@ -79,8 +79,8 @@ func Run() -> void:
 				_speedViewN += 1
 			_prev = _g
 			_prevT = _now
-		var _kind := str(_brain.get("_kind"))
-		var _speedField := float(_brain.get("_speed"))
+		var _kind := str(_brain.get("kind"))
+		var _speedField := float(_brain.get("speed"))
 		var _scaleField := float(_brain.get("speedScale"))
 		print("PROBE attempt=%d kind=%s speed=%.0f scale=%.2f path=%d frames=%d in_view=%d avg_speed_in_view=%.0f px/s" % [
 			_attempt, _kind, _speedField, _scaleField, _pathLen, _total, _inViewRun,

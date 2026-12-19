@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "寇仲Bt",
+  "name": "寇仲",
+  "desc": "夜行遇到宋玉致就上前制住并开口；对话期间僵持对嘴，收场后继续夜行。全部行为由节点表达，动作只是表演 + 情绪包 + 台词。",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+        "note": "总控：先按对话事件回应，再按当前状态走僵持 / 夜行两条线。"
+      },
+      "children": [
+        {
+          "id": "evTrade",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件：宋玉致说「我们来作个交易吧」后，寇仲回嘴（第 3 句）。"
+          },
+          "children": [
+            {
+              "id": "evTradeGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "songyuzhi.trade",
+                "note": "收到宋玉致的交易 ID。"
+              }
+            },
+            {
+              "id": "evTradeSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "kouzhong.tease",
+                "hold": 3,
+                "stateName": "reply1",
+                "note": "说第 3 句，并把台词 ID 作为下一轮事件发给宋玉致。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evWarn",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件：宋玉致警告「不要这么得意」后，寇仲继续嬉皮（第 5 句）。"
+          },
+          "children": [
+            {
+              "id": "evWarnGuard",
+              "type": "condition",
+              "props": {
+                "check": "eq",
+                "left": "bb",
+                "key": "event.id",
+                "value": "songyuzhi.warn",
+                "note": "收到宋玉致的警告 ID。"
+              }
+            },
+            {
+              "id": "evWarnSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "kouzhong.mock",
+                "hold": 3,
+                "stateName": "reply2",
+                "note": "说第 5 句，并把台词 ID 作为下一轮事件发给宋玉致。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "evDefault",
+          "type": "sequence",
+          "props": {
+            "note": "对话事件兜底：有事件但不认识这个 ID，说一句默认反应，不刷屏。"
+          },
+          "children": [
+            {
+              "id": "evDefaultGuard",
+              "type": "condition",
+              "props": {
+                "check": "exists",
+                "left": "bb",
+                "key": "event.id",
+                "note": "还有没处理的事件就成立（前面支线都没命中时才到这）。"
+              }
+            },
+            {
+              "id": "evDefaultSay",
+              "type": "action",
+              "props": {
+                "action": "say",
+                "line": "npc.default",
+                "hold": 2,
+                "stateName": "reply",
+                "note": "未知事件 ID 的默认回应。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lineHeld",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：僵持 —— 制住之后挨骂回嘴，久无后续就松手走人。"
+          },
+          "children": [
+            {
+              "id": "lineHeldFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "subdue"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "reply1"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "reply2"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "stay"
+                  }
+                ],
+                "note": "当前在制住 / 回嘴 / 僵持停留里。"
+              }
+            },
+            {
+              "id": "lineHeldBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trHeldEnd",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：僵持超过 6 秒（对话已收场）→ 继续夜行。"
+                  },
+                  "children": [
+                    {
+                      "id": "trHeldTime",
+                      "type": "condition",
+                      "props": {
+                        "check": "gt",
+                        "left": "stateTime",
+                        "value": 6,
+                        "note": "僵持已满 6 秒"
+                      }
+                    },
+                    {
+                      "id": "trHeldAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 3,
+                        "anchor": "home",
+                        "pause": [
+                          2,
+                          5
+                        ],
+                        "speed": 80,
+                        "stateName": "nightWalk",
+                        "note": "松开，切回夜行"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyHeld",
+                  "type": "action",
+                  "props": {
+                    "action": "wait",
+                    "hold": 0.5,
+                    "stateName": "stay",
+                    "note": "僵持停留：站着不动、保持面向对方，等下一句。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lineNight",
+          "type": "sequence",
+          "props": {
+            "note": "状态线：夜行 —— 夜里遇到宋玉致就上前制住；白天闲逛。"
+          },
+          "children": [
+            {
+              "id": "lineNightFrom",
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "nightWalk"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": "idle"
+                  },
+                  {
+                    "check": "eq",
+                    "left": "bb",
+                    "key": "self.state",
+                    "value": ""
+                  }
+                ],
+                "note": "当前状态 = 夜行或白天闲逛（空 = 刚进图）。"
+              }
+            },
+            {
+              "id": "lineNightBody",
+              "type": "selector",
+              "props": {},
+              "children": [
+                {
+                  "id": "trNightMeet",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：夜里宋玉致在 12 格内 → 主动上前制住并开口（60 秒冷却，可反复重演）。"
+                  },
+                  "children": [
+                    {
+                      "id": "trMeetCd",
+                      "type": "cooldown",
+                      "props": {
+                        "key": "meetSongYuzhi",
+                        "seconds": 60
+                      },
+                      "children": [
+                        {
+                          "id": "trMeetSeq",
+                          "type": "sequence",
+                          "props": {},
+                          "children": [
+                            {
+                              "id": "trMeetNight",
+                              "type": "isNight",
+                              "props": {
+                                "note": "天黑了"
+                              }
+                            },
+                            {
+                              "id": "trMeetNear",
+                              "type": "npcNear",
+                              "props": {
+                                "key": "npcSongYuzhi",
+                                "value": 12,
+                                "note": "宋玉致在 12 格内（社交扫描上限，覆盖两人闲逛最大间距）"
+                              }
+                            },
+                            {
+                              "id": "trMeetAct",
+                              "type": "action",
+                              "props": {
+                                "action": "perform",
+                                "type": "subdue",
+                                "anim": "subdue",
+                                "target": "npcSongYuzhi",
+                                "dist": 12,
+                                "reach": 3.5,
+                                "focus": 3.5,
+                                "hold": 2,
+                                "event": "insult",
+                                "line": "kouzhong.startle",
+                                "stateName": "subdue",
+                                "note": "制住她，说「原来是你！」，并把台词 ID 发给她；她收到 insult 会涨怒。"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "trNightDay",
+                  "type": "sequence",
+                  "props": {
+                    "note": "过渡：天亮了 → 回白天闲逛。"
+                  },
+                  "children": [
+                    {
+                      "id": "trNdDay",
+                      "type": "isDay",
+                      "props": {
+                        "note": "天亮了"
+                      }
+                    },
+                    {
+                      "id": "trNdAct",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 2,
+                        "pause": [
+                          2,
+                          5
+                        ],
+                        "speed": 70,
+                        "stateName": "idle",
+                        "note": "切到白天闲逛"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "bodyNight",
+                  "type": "action",
+                  "props": {
+                    "action": "wander",
+                    "radius": 3,
+                    "anchor": "home",
+                    "pause": [
+                      2,
+                      5
+                    ],
+                    "speed": 80,
+                    "stateName": "nightWalk",
+                    "note": "夜行：在出生格附近走动，不越走越远。"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fallbackIdle",
+          "type": "action",
+          "props": {
+            "action": "wander",
+            "radius": 2,
+            "pause": [
+              2,
+              5
+            ],
+            "speed": 70,
+            "stateName": "idle",
+            "note": "兜底：状态名不认识 → 按闲逛处理。"
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "layoutManual": false
+  }
+}

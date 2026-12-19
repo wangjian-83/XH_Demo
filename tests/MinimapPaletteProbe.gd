@@ -36,21 +36,21 @@ func Run() -> void:
 	var _baseTex: Texture2D = null
 	var _mapSizeParam: Variant = null
 	if _material != null:
-		_baseTex = _material.get_shader_parameter("base_map") as Texture2D
-		_mapSizeParam = _material.get_shader_parameter("map_size")
+		_baseTex = _material.get_shader_parameter("baseMap") as Texture2D
+		_mapSizeParam = _material.get_shader_parameter("mapSize")
 	var _image: Image = null
 	if _baseTex != null:
 		_image = _baseTex.get_image()
 	Check(_image != null and _image.get_width() == 8, "底图尺寸 8×8")
 	Check(_mapSizeParam is Vector2 and (_mapSizeParam as Vector2).is_equal_approx(Vector2(8.0, 8.0)),
-		"map_size uniform 8×8")
+		"mapSize uniform 8×8")
 	Check(_miniTex.texture != null and _miniTex.texture.get_width() == _miniTex.texture.get_height(),
 		"TextureRect 占位纹理是 1:1（小图正方形）")
 	var _viewSpanParam: Variant = null
 	if _material != null:
 		_viewSpanParam = _material.get_shader_parameter("viewSpan")
 	Check(_viewSpanParam is Vector2 and (_viewSpanParam as Vector2).is_equal_approx(Vector2(96.0, 96.0)),
-		"小地图 view_span 96×96（正方形局部）")
+		"小地图 viewSpan 96×96（正方形局部）")
 	var _circularParam: Variant = null
 	if _material != null:
 		_circularParam = _material.get_shader_parameter("circular")
@@ -85,12 +85,12 @@ func Run() -> void:
 	var _bigBase: Texture2D = null
 	var _bigSize: Variant = null
 	if _material != null:
-		_bigBase = _material.get_shader_parameter("base_map") as Texture2D
-		_bigSize = _material.get_shader_parameter("map_size")
+		_bigBase = _material.get_shader_parameter("baseMap") as Texture2D
+		_bigSize = _material.get_shader_parameter("mapSize")
 	Check(_bigBase != null and _bigBase.get_width() == 256 and _bigBase.get_height() == 512,
-		"256×512 底图灌进 base_map")
+		"256×512 底图灌进 baseMap")
 	Check(_bigSize is Vector2 and (_bigSize as Vector2).is_equal_approx(Vector2(256.0, 512.0)),
-		"map_size uniform 256×512")
+		"mapSize uniform 256×512")
 	var _miniView: Variant = null
 	if _material != null:
 		_miniView = _material.get_shader_parameter("viewSpan")
@@ -103,9 +103,9 @@ func Run() -> void:
 		_bigView = _bigMaterial.get_shader_parameter("viewSpan")
 		_bigCenter = _bigMaterial.get_shader_parameter("viewCenter")
 	Check(_bigView is Vector2 and (_bigView as Vector2).is_equal_approx(Vector2(768.0, 384.0)),
-		"大地图 view_span = (W+H, (W+H)/2)")
+		"大地图 viewSpan = (W+H, (W+H)/2)")
 	Check(_bigCenter is Vector2 and (_bigCenter as Vector2).is_equal_approx(Vector2(384.0, 192.0)),
-		"大地图 view_center 在整图中心")
+		"大地图 viewCenter 在整图中心")
 	var _bigCircular: Variant = null
 	if _bigMaterial != null:
 		_bigCircular = _bigMaterial.get_shader_parameter("circular")

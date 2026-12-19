@@ -85,7 +85,7 @@ func _ready() -> void:
 	texBend = Kernel.Assets.LoadTexture(TEX_BEND)
 	splashMat = ShaderMaterial.new()
 	splashMat.shader = SPLASH_SHADER
-	splashMat.set_shader_parameter("rect_size", SPLASH_RECT)
+	splashMat.set_shader_parameter("rectSize", SPLASH_RECT)
 	bodyMat = ShaderMaterial.new()
 	bodyMat.shader = BODY_SHADER
 	# 整条鱼按父节点的 Y 层序走 , 组内只靠子节点顺序分前后 , 不用相对 z ,
@@ -148,12 +148,12 @@ func Play(dir := 1.0) -> void:
 	visible = true
 	scale = Vector2(FX_SCALE, FX_SCALE)
 	# 水柱 , 出场水柱跟着鱼出水方向倾斜 , 入水水柱更粗更高 .
-	exit.set_instance_shader_parameter("col_h_max", ARC_HEIGHT * 0.5)
-	exit.set_instance_shader_parameter("col_w", 9.0)
-	exit.set_instance_shader_parameter("col_lean", 0.10 * self.dir)
-	entry.set_instance_shader_parameter("col_h_max", ARC_HEIGHT * 0.66)
-	entry.set_instance_shader_parameter("col_w", 12.0)
-	entry.set_instance_shader_parameter("col_lean", -0.05 * self.dir)
+	exit.set_instance_shader_parameter("colHMax", ARC_HEIGHT * 0.5)
+	exit.set_instance_shader_parameter("colW", 9.0)
+	exit.set_instance_shader_parameter("colLean", 0.10 * self.dir)
+	entry.set_instance_shader_parameter("colHMax", ARC_HEIGHT * 0.66)
+	entry.set_instance_shader_parameter("colW", 12.0)
+	entry.set_instance_shader_parameter("colLean", -0.05 * self.dir)
 	exit.visible = true
 	trail.visible = true
 	fish.visible = true
@@ -196,14 +196,14 @@ func _process(delta: float) -> void:
 	# 飞行或刚结束阶段显示并更新拖尾 .
 	if _flying or t < _flightEnd + 0.5:
 		SetSplash(trail, 1.0, 0.0, 1.0, Vector2.ZERO, seed + 3.0)
-		trail.set_instance_shader_parameter("arc_v0", _v0)
-		trail.set_instance_shader_parameter("arc_g", _gravity)
-		trail.set_instance_shader_parameter("arc_vx", _drift / FLIGHT)
-		trail.set_instance_shader_parameter("arc_dur", FLIGHT)
+		trail.set_instance_shader_parameter("arcV0", _v0)
+		trail.set_instance_shader_parameter("arcG", _gravity)
+		trail.set_instance_shader_parameter("arcVx", _drift / FLIGHT)
+		trail.set_instance_shader_parameter("arcDur", FLIGHT)
 		# 更新拖尾弧线的当前进度和鱼身参数 .
-		trail.set_instance_shader_parameter("arc_now", maxf(t - PRE_SPLASH, 0.0))
+		trail.set_instance_shader_parameter("arcNow", maxf(t - PRE_SPLASH, 0.0))
 		trail.set_instance_shader_parameter("emerge", EMERGE)
-		trail.set_instance_shader_parameter("body_half_w", 11.0 * FISH_SCALE)
+		trail.set_instance_shader_parameter("bodyHalfW", 11.0 * FISH_SCALE)
 	else:
 		trail.visible = false
 	# 入水水花和后续涟漪都以落点为中心 , 落点已经随鱼水平移动 .
@@ -232,7 +232,7 @@ func SetSplash(rect: ColorRect, mode: float, phase: float,
 	rect.set_instance_shader_parameter("phase", phase)
 	rect.set_instance_shader_parameter("strength", strength)
 	rect.set_instance_shader_parameter("seed", seed)
-	rect.set_instance_shader_parameter("origin_px",
+	rect.set_instance_shader_parameter("originPx",
 			Vector2(SPLASH_RECT.x * 0.5, SPLASH_ORIGIN_Y))
 
 
@@ -262,6 +262,6 @@ func UpdateFish(u: float, height: float, drift: float,
 	var _bent := u >= BEND_FROM and u <= BEND_TO
 	fish.texture = texBend if _bent else texStraight
 	# 顶点弯曲量是目标曲率减去当前贴图自带曲率 , 所以切换贴图时偏移保持连续 .
-	fish.set_instance_shader_parameter("bend_px",
+	fish.set_instance_shader_parameter("bendPx",
 			_target - (BEND_BEND if _bent else BEND_STRAIGHT))
-	fish.set_instance_shader_parameter("water_y", global_position.y)
+	fish.set_instance_shader_parameter("waterY", global_position.y)

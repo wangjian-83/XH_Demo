@@ -1434,10 +1434,21 @@ func ItemAiPlan(unit: Dictionary, picked: Dictionary) -> Dictionary:
 func TreeAiPlan(unit: Dictionary, foes: Array) -> Dictionary:
 	if aiService == null or not aiService.has_method("ChooseAction"):
 		return {}
-	# 单位绑定的行为树 id.
-	var _treeId := str(unit.get("ai", "")).strip_edges()
+	# 单位绑定的行为树 id；没配或树读不到时用 aiSettings 配置的战斗兜底树
+	var _configuredAi := str(unit.get("ai", "")).strip_edges()
+	var _treeId := _configuredAi
+	if not _treeId.is_empty() and aiService.has_method("LoadTree") \
+			and (aiService.LoadTree(_treeId) as Dictionary).is_empty():
+		_treeId = ""
+	if _treeId.is_empty() and aiService.has_method("BattleFallbackAi"):
+		_treeId = str(aiService.BattleFallbackAi()).strip_edges()
 	if _treeId.is_empty():
 		return {}
+	# 走兜底树时给单位副本换上树 id，不改原单位数据
+	var _actor: Dictionary = unit
+	if _configuredAi != _treeId:
+		_actor = unit.duplicate()
+		_actor["ai"] = _treeId
 	# 己方存活单位.
 	var _allies := LivingSide(str(unit.get("side", "")))
 	# 自身状态表.
@@ -1454,7 +1465,7 @@ func TreeAiPlan(unit: Dictionary, foes: Array) -> Dictionary:
 			if not _readyId.is_empty() and int(_cooldowns.get(_readyId, 0)) <= 0:
 				_readySkills.append(_readyId)
 	# 把战场上下文交给行为树选招.
-	var _action: Variant = aiService.ChooseAction(unit, {
+	var _action: Variant = aiService.ChooseAction(_actor, {
 		"enemies": foes,
 		"allies": _allies,
 		"round": Round,
@@ -1777,8 +1788,9 @@ func ApplySkillEffects(caster: Dictionary, target: Dictionary, skill: Dictionary
 		var _effect: Dictionary = _raw
 		if not STATUS.CanReceiveEffect(target, _effect, statusBook):
 			continue
-		# 效果类型.
-		var _effectType := str(_effect.get("type", "")).to_lower()
+		# 效果类型: 原样优先匹配驼峰写法, 全小写写法兜底.
+		var _effectTypeRaw := str(_effect.get("type", "")).strip_edges()
+		var _effectType := _effectTypeRaw if _effectTypeRaw in ["trueDamage", "drainResource", "restoreResource", "modifyAttribute"] else _effectTypeRaw.to_lower()
 		match _effectType:
 			"damage", "trueDamage", "truedamage":
 				# 按效果拼一次命中技能.
@@ -2119,7 +2131,7 @@ func AddUnit(raw: Variant, fallbackSide: String) -> void:
 	_unit["move"] = int(_unit.get("move", maxi(1, floori(float(_unit["speed"]) / ConstDefine.BATTLE_SPEED_PER_CELL))))
 	_unit["sizeW"] = clampi(int(_unit.get("sizeW", 1)), 1, BattleModelDefine.COLS)
 	_unit["sizeH"] = clampi(int(_unit.get("sizeH", 1)), 1, BattleModelDefine.ROWS)
-	_unit["facing"] = 1 if fallbackSide == BattleModelDefine.SIDE_BLUE else -1
+	_unit["facing"] = -1 if fallbackSide == BattleModelDefine.SIDE_BLUE else 1
 	_unit["pos"] = Vector2i(-1, -1)
 	Units.append(_unit)
 	ByUid[_uid] = _unit
@@ -2144,8 +2156,9 @@ func PlaceUnits() -> void:
 			_blues.append(_unit)
 		else:
 			_reds.append(_unit)
-	PlaceSide(_blues, 1, 1)
-	PlaceSide(_reds, BattleModelDefine.COLS - 2, -1)
+	# 屏幕横向由格子坐标 x - y 决定，玩家从右侧向内布阵。
+	PlaceSide(_blues, BattleModelDefine.COLS - 2, -1)
+	PlaceSide(_reds, 1, 1)
 
 
 # 一侧布阵 .
@@ -2182,6 +2195,9 @@ func FindPlace(unit: Dictionary, edgeX: int, step: int, preferredRow: int) -> Ve
 	for _distance in range(BattleModelDefine.COLS):
 		# 候选列.
 		var _x := edgeX + step * _distance
+		# 从右侧布阵时，edgeX 表示占地块的最右列。
+		if step < 0:
+			_x -= _size.x - 1
 		if _x < 0 or _x + _size.x > BattleModelDefine.COLS:
 			continue
 		# 行按离偏好行的远近排序.
@@ -2648,7 +2664,12 @@ func SkillHasDamage(skill: Dictionary) -> bool:
 		return false
 	# 逐个找伤害类效果.
 	for _raw in _effects:
-		if _raw is Dictionary and str((_raw as Dictionary).get("type", "")).to_lower() in ["damage", "trueDamage", "truedamage"]:
+		if not (_raw is Dictionary):
+			continue
+		# 效果类型: 原样优先匹配驼峰写法, 全小写写法兜底.
+		var _typeRaw := str((_raw as Dictionary).get("type", "")).strip_edges()
+		var _type := _typeRaw if _typeRaw in ["trueDamage"] else _typeRaw.to_lower()
+		if _type in ["damage", "trueDamage", "truedamage"]:
 			return true
 	return false
 

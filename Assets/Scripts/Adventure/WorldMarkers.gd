@@ -4,6 +4,8 @@ extends RefCounted
 
 # 冒险模型定义脚本,用来查询树木和岩石的 prop 名称集合 .
 const MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+# 头顶名字标签层,气泡要让出名字占的高度,不和名字叠在一起 .
+const NAME_TAGS := preload("res://Assets/Scripts/Adventure/WorldNameTags.gd")
 
 # 头顶标记层的节点名 .
 const LAYER_NAME := "WorldInteractMarkers"
@@ -19,6 +21,8 @@ const NPC_HEAD_Y := 34.0
 const BUBBLE_LIFT := 4.0
 # 气泡上下浮动的角速度 .
 const BOB_SPEED := 2.1
+# 头顶名字占掉的高度与间隙,气泡底边要再往上抬这么多屏幕像素 .
+const NAME_BAND := NAME_TAGS.NAME_HEIGHT + NAME_TAGS.NAME_GAP
 
 # 气泡背景的米白色 .
 const BUBBLE_BG := Color(0.98, 0.95, 0.86, 0.97)
@@ -47,6 +51,20 @@ const SPEECH_LINE_HEIGHT := 17.0
 const SPEECH_TAIL_HEIGHT := 7.0
 # 对白气泡上下浮动的角速度 .
 const SPEECH_BOB_SPEED := 1.7
+# 两个对白泡泡撞上时左右分开的屏幕间隙 .
+const SPEECH_SIDE_GAP := 8.0
+# 气泡指向说话人的黑色小线头: 长度/宽度/弧度都按屏幕像素给 .
+const SPEECH_STEM_LENGTH := 12.0
+const SPEECH_STEM_WIDTH := 1.6
+const SPEECH_STEM_CURVE := 3.0
+const speechAlignmentTolerance := 1.0
+const SPEECH_STEM_COLOR := Color(0.10, 0.09, 0.07, 0.9)
+# 小线头朝向的虚拟落点, 取说话人头顶锚线下方一点, 只用来定方向 .
+const SPEECH_STEM_AIM := 6.0
+# 对白气泡相对名字再抬高的屏幕像素, 给小线头留出空间 .
+const SPEECH_STEM_LIFT := 10.0
+# 连线下层节点名, 层深比名字层再低一级, 穿过名字时被文字盖住 .
+const STEM_LAYER_NAME := "WorldSpeechStems"
 
 # 地图根节点,标记层会挂到它下面 .
 var MapRoot: Node = null
@@ -68,6 +86,8 @@ var zoom: Callable
 var HeroSize := Vector2(150.0, 176.0)
 # 承载所有头顶标记的控件层 .
 var layer: Control = null
+# 承载对白连线的下层控件, 层深低于名字层, 连线从名字下面穿过 .
+var stemLayer: Control = null
 # 当前头顶标记表,编号对应节点,类型和相位 .
 var markers: Dictionary = {}
 # 当前对白泡泡表,编号对应节点,剩余秒数和相位 .
@@ -97,6 +117,13 @@ func Setup(mapRoot: Node, npcUnits: Dictionary, artRect: Callable, cellCenter: C
 	layer.z_index = layerZ
 	if self.MapRoot != null:
 		self.MapRoot.add_child(layer)
+	# 对白连线的下层, 具体层深等调用方传入后再减两级, 这里记下父节点与层深
+	if self.MapRoot != null:
+		stemLayer = Control.new()
+		stemLayer.name = STEM_LAYER_NAME
+		stemLayer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stemLayer.z_index = layerZ - 2
+		self.MapRoot.add_child(stemLayer)
 
 
 # 每帧刷新头顶标记,NPC 先看任务再看交互范围,两者都成立就并列显示,其他可交互对象给省略号气泡 .
@@ -174,7 +201,7 @@ func Tick(delta: float, inRange: Dictionary) -> void:
 
 
 # 对白层入口,给某个 NPC 挂一句文字泡泡,秒数到了自动消失 .
-func Say(id: String, text: String, seconds := 3.2, tone := "") -> void:
+func Say(id: String, text: String, seconds := 3.2, tone := "", targetId := "") -> void:
 	if id.is_empty() or text.strip_edges().is_empty():
 		return
 	if layer == null or not is_instance_valid(layer):
@@ -182,13 +209,47 @@ func Say(id: String, text: String, seconds := 3.2, tone := "") -> void:
 	DropSpeech(id)
 	# 创建文字气泡节点 .
 	var _node := MakeSpeechNode(text, tone)
+	# 气泡指向说话人的黑色小线头
+	var _line := MakeStemLine()
+	# 小线头挂在下层, 穿过名字时被名字文字盖住
+	if stemLayer != null and is_instance_valid(stemLayer):
+		stemLayer.add_child(_line)
+	else:
+		layer.add_child(_line)
 	layer.add_child(_node)
-	speech[id] = {"node": _node, "left": maxf(seconds, 0.5), "phase": float(id.hash() % 1000) * 0.011}
+	var fallbackSide := -1.0 if randi_range(0, 1) == 0 else 1.0
+	var targetEntry: Dictionary = speech.get(targetId, {})
+	if str(targetEntry.get("targetId", "")) == id:
+		fallbackSide = -float(targetEntry.get("fallbackSide", -fallbackSide))
+	speech[id] = {"node": _node, "line": _line, "targetId": targetId,
+		"fallbackSide": fallbackSide, "left": maxf(seconds, 0.5),
+		"phase": float(id.hash() % 1000) * 0.011}
 
 
-# 每帧更新对白泡泡,跟随 token,到期或单位消失时收掉 .
+# 创建气泡指向说话人的短线节点, 点在每帧按气泡与说话人方向刷新 .
+func MakeStemLine() -> Line2D:
+	# 小线头压在所有气泡下面
+	var _line := Line2D.new()
+	_line.name = "SpeechStem"
+	_line.z_index = 0
+	_line.antialiased = true
+	_line.default_color = SPEECH_STEM_COLOR
+	_line.width = SPEECH_STEM_WIDTH
+	_line.joint_mode = Line2D.LINE_JOINT_ROUND
+	_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	_line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	return _line
+
+
+# 每帧更新对白泡泡,跟随 token,到期或单位消失时收掉,并把撞在一起的泡泡左右分开 .
 func TickSpeech(delta: float) -> void:
-	# 遍历所有对白泡泡,更新位置和倒计时 .
+	# 当前镜头缩放,取不到时按一倍处理 .
+	var _zoom := maxf(float(zoom.call()) if zoom.is_valid() else 1.0, 0.01)
+	# 缩放倒数,用来抵消镜头缩放 .
+	var _inv := 1.0 / _zoom
+	# 本帧仍存活的对白泡泡信息表, 屏幕像素坐标下排位
+	var _active: Array = []
+	# 遍历所有对白泡泡,更新倒计时并筛掉到期或消失的 .
 	for _rawId in speech.keys():
 		# 当前对白泡泡的编号 .
 		var _id := str(_rawId)
@@ -209,69 +270,141 @@ func TickSpeech(delta: float) -> void:
 				or bool(_unit.get("hidden", false)) or not _token.visible:
 			DropSpeech(_id)
 			continue
-		# 当前镜头缩放,取不到时按一倍处理 .
-		var _zoom := float(zoom.call()) if zoom.is_valid() else 1.0
-		# 缩放倒数,用来抵消镜头缩放 .
-		var _inv := 1.0 / maxf(_zoom, 0.01)
-		# 当前帧的上下浮动偏移 .
-		var _bob := sin(time * SPEECH_BOB_SPEED + float(_entry.get("phase", 0.0))) * 1.2 * _inv
-		# 对白泡泡的锚点,取 NPC 头顶 .
-		var _anchor := _token.position + Vector2(HeroSize.x * 0.5, NPC_HEAD_Y)
+		# 当前帧的上下浮动偏移, 屏幕像素 .
+		var _bobScreen := sin(time * SPEECH_BOB_SPEED + float(_entry.get("phase", 0.0))) * 1.2
+		# 说话人头顶锚线在屏幕里的坐标, 名字贴在这条线上方
+		var _anchorScreen := Vector2(
+			(_token.position.x + HeroSize.x * 0.5) * _zoom,
+			(_token.position.y + NPC_HEAD_Y) * _zoom)
+		# 气泡自然的底边中心屏幕坐标, 让出名字高度再抬高一段给连线留位置
+		var _homeBottom := _anchorScreen.y - NAME_BAND - SPEECH_STEM_LIFT + _bobScreen
+		# 屏幕宽高, 反向缩放后与控件本地尺寸相等
+		var _width := _node.size.x
+		var _height := _node.size.y
+		_active.append({"id": _id, "entry": _entry, "node": _node, "token": _token,
+			"anchorX": _anchorScreen.x, "homeBottom": _homeBottom,
+			"w": _width, "h": _height, "dx": 0.0})
+	# 泡泡互相撞上时按说话人左右关系水平分开, 不再竖着叠罗汉让归属变得不清
+	for _pass in range(8):
+		var _moved := false
+		for _i in range(_active.size()):
+			for _j in range(_i + 1, _active.size()):
+				var _a: Dictionary = _active[_i]
+				var _b: Dictionary = _active[_j]
+				# 两个泡泡当前屏幕矩形
+				var _aRect := SpeechRect(_a)
+				var _bRect := SpeechRect(_b)
+				if not SpeechRowsOverlap(_aRect, _bRect):
+					continue
+				# 说话人靠左的泡泡就站左边, 靠右的站右边
+				var _aLeft := SpeechLeftOf(_a, _b)
+				var _left: Dictionary = _a if _aLeft else _b
+				var _right: Dictionary = _b if _aLeft else _a
+				var _leftRect := _aRect if _aLeft else _bRect
+				var _rightRect := _bRect if _aLeft else _aRect
+				# 当前水平间隙, 负值表示已经叠住
+				var _gapNow := _rightRect.position.x - (_leftRect.position.x + _leftRect.size.x)
+				if _gapNow >= SPEECH_SIDE_GAP:
+					continue
+				# 两边各让一半, 各自仍尽量不离自己说话人太远
+				var _deficit := SPEECH_SIDE_GAP - _gapNow
+				_left["dx"] = float(_left.get("dx", 0.0)) - _deficit * 0.5
+				_right["dx"] = float(_right.get("dx", 0.0)) + _deficit * 0.5
+				_moved = true
+		if not _moved:
+			break
+	# 把分开后的偏移写回控件, 并刷新每个气泡连向自己说话人的线
+	for _raw in _active:
+		# 当前存活气泡信息
+		var _info: Dictionary = _raw
+		var _entry: Dictionary = _info["entry"]
+		var _node := _info["node"] as Control
+		var _token := _info["token"] as Control
+		var _dxLocal := float(_info["dx"]) * _inv
 		_node.pivot_offset = Vector2(_node.size.x * 0.5, _node.size.y)
 		_node.scale = Vector2(_inv, _inv)
-		_node.position = _anchor - _node.pivot_offset + Vector2(0.0, -BUBBLE_LIFT * _inv + _bob)
-	# 两个 NPC 靠近时泡泡会撞在一起,在所有泡泡落位后统一做一次竖直堆叠 .
-	var _zoomNow := float(zoom.call()) if zoom.is_valid() else 1.0
-	StackSpeech(_zoomNow)
+		# 气泡底边中心 = 说话人头顶锚线 - 名字高度带 + 浮动偏移, 再叠上左右让位
+		_node.position = Vector2(float(_info["anchorX"]) * _inv + _dxLocal,
+			float(_info["homeBottom"]) * _inv) - _node.pivot_offset
+		# 小线头从气泡底边中心出发, 朝说话人头顶方向画一小段弧, 只做指向不连到底
+		var _startScreen := Vector2(float(_info["anchorX"]) + float(_info["dx"]),
+			float(_info["homeBottom"]))
+		var _aimScreen := Vector2(
+			(_token.position.x + _token.size.x * 0.5) * _zoom,
+			(_token.position.y + NPC_HEAD_Y) * _zoom + SPEECH_STEM_AIM)
+		var _dir := _aimScreen - _startScreen
+		_dir = _dir.normalized() if _dir.length() > 0.001 else Vector2.DOWN
+		var _endScreen := _startScreen + _dir * SPEECH_STEM_LENGTH
+		var targetUnit: Dictionary = NpcUnits.get(str(_entry.get("targetId", "")), {})
+		var targetToken := targetUnit.get("token") as Control
+		var side := float(_entry.get("fallbackSide", 1.0))
+		if targetToken != null and is_instance_valid(targetToken):
+			var targetAnchor := Vector2(
+				(targetToken.position.x + targetToken.size.x * 0.5) * _zoom,
+				(targetToken.position.y + NPC_HEAD_Y) * _zoom + SPEECH_STEM_AIM)
+			side = speechSide(_aimScreen, targetAnchor, side)
+		var _ctrlScreen := speechStemControl(_startScreen, _endScreen, side)
+		# 二次贝塞尔采样成短弧, 九个点让弧线更顺
+		var _points := PackedVector2Array()
+		for _i in range(9):
+			var _t := float(_i) / 8.0
+			var _p := _startScreen.lerp(_ctrlScreen, _t).lerp(
+				_ctrlScreen.lerp(_endScreen, _t), _t)
+			_points.append(_p * _inv)
+		var _line := _entry.get("line") as Line2D
+		if _line != null and is_instance_valid(_line):
+			_line.points = _points
+			_line.width = SPEECH_STEM_WIDTH * _inv
 
 
-# 对白泡泡互不遮挡,按屏幕矩形检测重叠,后放的往上叠,直到不再和已有泡泡相交 .
-func StackSpeech(zoomValue: float) -> void:
-	# 防除零后的安全缩放值 .
-	var _safeZoom := maxf(zoomValue, 0.01)
-	# 已经放好位置的气泡屏幕矩形 .
-	var _placed: Array = []
-	# 遍历每个对白泡泡,计算它的屏幕矩形并避让 .
-	for _rawEntry in speech.values():
-		if not (_rawEntry is Dictionary):
-			continue
-		# 当前对白泡泡的界面节点 .
-		var _node := (_rawEntry as Dictionary).get("node") as Control
-		if _node == null or not is_instance_valid(_node):
-			continue
-		# 当前气泡的屏幕矩形 .
-		var _rect := Rect2(Vector2(_node.position.x, _node.position.y) * _safeZoom, _node.size)
-		# 最多尝试八次上移,防止无限循环 .
-		for _guard in range(8):
-			# 这一帧有没有和已有气泡相交并移动过。
-			var _moved := false
-			# 和已经放好的每个气泡比较 .
-			for _rawOther in _placed:
-				# 已放好的气泡矩形 .
-				var _other: Rect2 = _rawOther
-				if not _rect.intersects(_other):
-					continue
-				# 把当前气泡底边抬到对方顶边上方的距离 .
-				var _shiftPx := (_rect.position.y + _rect.size.y) - _other.position.y + 4.0
-				if _shiftPx <= 0.0:
-					continue
-				_node.position.y -= _shiftPx / _safeZoom
-				_rect.position.y -= _shiftPx
-				_moved = true
-			if not _moved:
-				break
-		_placed.append(_rect)
+## 左右分开时按横向站位选弧，纵向对齐时上方用左弧，下方用右弧。
+static func speechSide(speaker: Vector2, target: Vector2, fallbackSide: float) -> float:
+	var horizontal := speaker.x - target.x
+	if absf(horizontal) > speechAlignmentTolerance:
+		return signf(horizontal)
+	var vertical := speaker.y - target.y
+	if absf(vertical) > speechAlignmentTolerance:
+		return -1.0 if vertical < 0.0 else 1.0
+	return fallbackSide
 
 
-# 移除某个编号的对白泡泡节点 .
+static func speechStemControl(start: Vector2, end: Vector2, side: float) -> Vector2:
+	return start.lerp(end, 0.5) + Vector2(side * SPEECH_STEM_CURVE, 0.0)
+
+# 按条目的左右让位算当前屏幕矩形 .
+func SpeechRect(info: Dictionary) -> Rect2:
+	var _w := float(info.get("w", 0.0))
+	var _h := float(info.get("h", 0.0))
+	var _x := float(info.get("anchorX", 0.0)) + float(info.get("dx", 0.0)) - _w * 0.5
+	var _y := float(info.get("homeBottom", 0.0)) - _h
+	return Rect2(_x, _y, _w, _h)
+
+
+# 两个泡泡纵向有交叠才需要左右分开 .
+func SpeechRowsOverlap(a: Rect2, b: Rect2) -> bool:
+	return a.position.y < b.position.y + b.size.y - 0.5 \
+		and b.position.y < a.position.y + a.size.y - 0.5
+
+
+# 判断两个说话人谁该站左边, 横坐标打平时按编号排保证结果稳定 .
+func SpeechLeftOf(a: Dictionary, b: Dictionary) -> bool:
+	var _ax := float(a.get("anchorX", 0.0))
+	var _bx := float(b.get("anchorX", 0.0))
+	if absf(_ax - _bx) > 0.5:
+		return _ax < _bx
+	return str(a.get("id", "")) <= str(b.get("id", ""))
+
+
+# 移除某个编号的对白泡泡节点和它的连线 .
 func DropSpeech(id: String) -> void:
 	# 按编号取对白泡泡记录 .
 	var _entry: Variant = speech.get(id, null)
 	if _entry is Dictionary:
-		# 对白泡泡的界面节点 .
-		var _node := (_entry as Dictionary).get("node")
-		if _node != null and is_instance_valid(_node):
-			(_node as Node).queue_free()
+		# 气泡节点与两条连线
+		for _key in ["node", "line"]:
+			var _node := (_entry as Dictionary).get(_key)
+			if _node != null and is_instance_valid(_node):
+				(_node as Node).queue_free()
 	speech.erase(id)
 
 
@@ -375,6 +508,9 @@ func Clear() -> void:
 	if layer != null and is_instance_valid(layer):
 		layer.queue_free()
 	layer = null
+	if stemLayer != null and is_instance_valid(stemLayer):
+		stemLayer.queue_free()
+	stemLayer = null
 	MapRoot = null
 
 
@@ -433,8 +569,13 @@ func PlaceNpc(marker: Dictionary, unit: Dictionary, kind: String) -> void:
 	var _token := unit.get("token") as Control
 	if _node == null or _token == null or not is_instance_valid(_token):
 		return
-	# NPC 头顶锚点 .
-	var _anchor := _token.position + Vector2(HeroSize.x * 0.5, NPC_HEAD_Y)
+	# 当前镜头缩放,取不到时按一倍处理 .
+	var _zoom := float(zoom.call()) if zoom.is_valid() else 1.0
+	# 缩放倒数,用来把名字占的高度从屏幕像素折算到世界坐标 .
+	var _inv := 1.0 / maxf(_zoom, 0.01)
+	# NPC 头顶锚点,先让出头顶名字的位置,气泡再放到名字上方 .
+	var _anchor := _token.position + Vector2(HeroSize.x * 0.5,
+		NPC_HEAD_Y - (NAME_BAND - BUBBLE_LIFT) * _inv)
 	Place(_node, _anchor, kind, float(marker.get("phase", 0.0)))
 
 

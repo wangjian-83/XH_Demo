@@ -32,10 +32,10 @@ func _process(_delta: float) -> void:
 
 
 func Run() -> void:
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _elite: Dictionary = {}
 	for _raw in _store.All():
-		if _raw is Dictionary and str((_raw as Dictionary).get("worldAi", "")) == "enemyHeroBt":
+		if _raw is Dictionary and str((_raw as Dictionary).get("teamKind", "")) == "elite":
 			_elite = _raw as Dictionary
 			break
 	Check(not _elite.is_empty(), "找到精英")
@@ -58,7 +58,7 @@ func Run() -> void:
 	var _resource := {"id": "enemyGatherProbe", "type": "resource", "x": _resourceCell.x,
 		"y": _resourceCell.y, "resource": "mine", "name": "测试矿"}
 	Check(_store.Add(_resource), "测试资源进入世界仓库")
-	var _bridge = view.get("_monster")
+	var _bridge = view.get("monster")
 	Check(_bridge.has_method("MonsterWorkPoint"), "怪物桥提供精英工作点查询")
 	Check(_bridge.has_method("MonsterConsumeResource"), "怪物桥提供敌方资源消耗入口")
 	if _bridge.has_method("MonsterWorkPoint"):

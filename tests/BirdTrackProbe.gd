@@ -37,14 +37,14 @@ func Run() -> void:
 		Finish()
 		return
 
-	var _layer = _view.get("loader").get("birdLayer")
-	var _fog = _view.get("_fogLayer")
+	var _layer = _view.get("loader").get("BirdLayer")
+	var _fog = _view.get("FogLayer")
 	var _mapRoot: Node2D = _view.get("MapRoot")
 	var _clip: Control = _view.get("MapClip")
 	var _zoom := float(_view.get("CAMERA_ZOOM"))
 	var _tile: Vector2 = _view.get("TILE")
-	var _mapW := int(_view.get("loader").get("_mapW"))
-	var _mapH := int(_view.get("loader").get("_mapH"))
+	var _mapW := int(_view.get("loader").get("MapW"))
+	var _mapH := int(_view.get("loader").get("MapH"))
 	var _viewRect := Rect2(-_mapRoot.position / _zoom, _clip.size / _zoom)
 	# 已探索区的实际覆盖（按 32 像素网格扫一遍，量面积）
 	var _explored := 0
@@ -61,7 +61,7 @@ func Run() -> void:
 		int(_fog.call("RevealRadius"))])
 
 	for _attempt in 3:
-		_view.get("_env").call("OnDebugBird")
+		_view.get("env").call("OnDebugBird")
 		await get_tree().process_frame
 		var _birds: Array = _layer.get("birds")
 		if _birds.is_empty():
@@ -71,7 +71,7 @@ func Run() -> void:
 		var _node = _rec["node"]
 		var _brain = _rec["brain"]
 		var _ground: Vector2 = _node.call("GroundPoint")
-		var _path: PackedVector2Array = _brain.get("_path")
+		var _path: PackedVector2Array = _brain.get("path")
 		var _screenBorn := _ground * _zoom + _mapRoot.position
 		var _inViewBorn := _viewRect.has_point(_ground)
 		var _bornExplored := bool(_fog.call("IsExplored",

@@ -51,11 +51,11 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _shapes: Dictionary = view.get("loader").get("interactShapes")
-	var _objects: Array = view.get("loader").get("map").get("objects", [])
+	var _objects: Array = view.get("loader").get("Map").get("objects", [])
 	var _checked := 0
 	for _raw in _objects:
 		if not (_raw is Dictionary):

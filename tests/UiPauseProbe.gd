@@ -31,19 +31,19 @@ func _ready() -> void:
 		Finish()
 		return
 	await get_tree().create_timer(0.3).timeout
-	var _inputView = _world.get("inputView")
-	_inputView.set("moveMode", "direct")
+	var _inputView = _world.get("InputView")
+	_inputView.set("MoveMode", "direct")
 	_inputView.call("ApplyMoveMode")
 
 	var _character: UIView = UIMgr.Instance.OpenPopup(&"character")
 	await get_tree().process_frame
 	Check(_character != null and UIMgr.Instance.IsViewOpen(&"character"), "B 面板打开")
 	Check(not get_tree().paused, "B 面板不暂停世界")
-	var _hoverBefore: Vector2i = _world.get("inputView").get("hoverCell")
+	var _hoverBefore: Vector2i = _world.get("InputView").get("hoverCell")
 	MoveMouse(Vector2(400, 300))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	Check(_world.get("inputView").get("hoverCell") != _hoverBefore, "B 面板外鼠标事件仍进地图")
+	Check(_world.get("InputView").get("hoverCell") != _hoverBefore, "B 面板外鼠标事件仍进地图")
 	var _walked := await WalkDirect(_world)
 	Check(_walked, "B 面板开着角色能走")
 
@@ -52,17 +52,17 @@ func _ready() -> void:
 	await get_tree().process_frame
 	Check(not UIMgr.Instance.IsViewOpen(&"character"), "Esc 关 B 面板")
 
-	var _bigMap: Control = _world.get("hudView").get("BigMap")
+	var _bigMap: Control = _world.get("HudView").get("BigMap")
 	var _mapOpened := bool(_world.call("InputToggleBigMap"))
 	await get_tree().process_frame
 	Check(_mapOpened and _bigMap.visible, "M 大地图打开")
-	var _mapBefore: Vector2 = (_world.get("heroView").get("_heroToken") as Control).position
+	var _mapBefore: Vector2 = (_world.get("HeroView").get("HeroToken") as Control).position
 	SendKey(moveKey, true)
 	for _i in range(20):
 		await get_tree().process_frame
 	SendKey(moveKey, false)
 	await get_tree().process_frame
-	Check((_world.get("heroView").get("_heroToken") as Control).position.distance_to(_mapBefore) > 1.0, "大地图开着角色能走")
+	Check((_world.get("HeroView").get("HeroToken") as Control).position.distance_to(_mapBefore) > 1.0, "大地图开着角色能走")
 	SendEscape()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -73,13 +73,13 @@ func _ready() -> void:
 	Check(_settings != null and get_tree().paused, "设置面板暂停游戏")
 	var _clock = Kernel.GetService("clock")
 	var _clockBefore := float(_clock.TimeHours()) if _clock != null else 0.0
-	var _before: Vector2 = (_world.get("heroView").get("_heroToken") as Control).position
+	var _before: Vector2 = (_world.get("HeroView").get("HeroToken") as Control).position
 	SendKey(moveKey, true)
 	for _i in range(20):
 		await get_tree().process_frame
 	SendKey(moveKey, false)
 	await get_tree().process_frame
-	var _after: Vector2 = (_world.get("heroView").get("_heroToken") as Control).position
+	var _after: Vector2 = (_world.get("HeroView").get("HeroToken") as Control).position
 	Check(_before.distance_to(_after) < 0.5, "暂停期间角色不动")
 	var _clockAfter := float(_clock.TimeHours()) if _clock != null else 0.0
 	Check(absf(_clockAfter - _clockBefore) < 0.001, "暂停期间时钟停表")
@@ -124,7 +124,7 @@ func SendMouseButton(pos: Vector2, pressed: bool) -> void:
 
 
 func WalkDirect(world: Node) -> bool:
-	var _token: Control = world.get("heroView").get("_heroToken")
+	var _token: Control = world.get("HeroView").get("HeroToken")
 	var _start := _token.position
 	for _key in [KEY_D, KEY_S, KEY_A, KEY_W]:
 		SendKey(_key, true)

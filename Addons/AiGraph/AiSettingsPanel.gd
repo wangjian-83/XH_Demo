@@ -32,6 +32,8 @@ const KEY_LABELS := {
 	"npcDialogueResumeBuffer": "对话结束恢复缓冲（秒）",
 	"npcDialogueEventTtl": "NPC对话事件有效期（秒）",
 	"npcDefaultAi": "人物默认 AI 图",
+	"monsterAiDefault": "怪物兜底日常 AI 图",
+	"battleAiDefault": "战斗兜底 AI 图",
 	# 情绪调制段, 控制愤怒和恐惧下的移速与闲逛半径加成.
 	"modulation": "情绪调制",
 	"angerSpeedBonus": "愤怒移速加成",
@@ -53,6 +55,8 @@ var fieldsBox: VBoxContainer = null
 var boolChecks: Dictionary = {}
 ## 顶层标量输入框登记表, 键为字段名, 值为对应 SpinBox.
 var scalarSpins: Dictionary = {}
+## 顶层文本输入框登记表, 键为字段名, 值为对应 LineEdit.
+var textEdits: Dictionary = {}
 ## 嵌套字典段, 段键映射到 {子键对应 SpinBox}.
 var nestedSpins: Dictionary = {}
 
@@ -200,6 +204,7 @@ func RebuildFields() -> void:
 	ClearChildren(fieldsBox)
 	boolChecks.clear()
 	scalarSpins.clear()
+	textEdits.clear()
 	nestedSpins.clear()
 	if data.is_empty():
 		# 数据为空时在字段区显示提示标签.
@@ -212,7 +217,7 @@ func RebuildFields() -> void:
 		BuildValueRow(fieldsBox, str(_key), data[_key], data, str(_key), 0)
 
 
-## 通用一行, 布尔对应 CheckBox; 数字对应 SpinBox; 字典对应分组标题加递归; 数组只读; 其余走文本行.
+## 通用一行, 布尔对应 CheckBox; 数字对应 SpinBox; 文本对应 LineEdit; 字典对应分组标题加递归; 数组只读.
 func BuildValueRow(parent: Control, key: String, value: Variant,
 		target: Dictionary, sectionKey: String, depth: int) -> void:
 	if value is bool:
@@ -255,10 +260,23 @@ func BuildValueRow(parent: Control, key: String, value: Variant,
 			BuildValueRow(parent, str(_childKey), (value as Dictionary)[_childKey],
 				value, str(key), depth + 1)
 		return
-	# 数组/字符串等非调参值, 只读展示, 不生成编辑控件.
+	if value is String:
+		# 文本字段行, 左边中文名, 右边文本输入框 (如默认 AI 图名).
+		var _row := HBoxContainer.new()
+		parent.add_child(_row)
+		_row.add_child(MakeNameLabel(LabelFor(key)))
+		var _edit := LineEdit.new()
+		_edit.text = str(value)
+		_edit.custom_minimum_size = Vector2(180, 0)
+		_edit.text_changed.connect(func(newText: String) -> void: target[key] = newText)
+		_row.add_child(_edit)
+		if depth == 0:
+			textEdits[key] = _edit
+		return
+	# 数组等非调参值, 只读展示, 不生成编辑控件.
 	var _row := HBoxContainer.new()
 	parent.add_child(_row)
-	# 只读值标签, 显示未支持编辑的数组或文本字段.
+	# 只读值标签, 显示未支持编辑的数组字段.
 	var _label := Label.new()
 	_label.text = "%s：%s（只读）" % [LabelFor(key), str(value)]
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -381,6 +399,18 @@ func DebugSetBool(key: String, value: bool) -> bool:
 ## 经真实 SpinBox 改顶层标量, 程序赋值同样触发 value changed, 走面板的正式编辑链路.
 func DebugSetScalar(key: String, value: float) -> bool:
 	return SetSpinValue(scalarSpins.get(key, null), value)
+
+
+## 经真实 LineEdit 改顶层文本 (如 npcDefaultAi / monsterAiDefault).
+func DebugSetText(key: String, value: String) -> bool:
+	if not (textEdits.get(key, null) is LineEdit):
+		return false
+	var _edit: LineEdit = textEdits[key] as LineEdit
+	if _edit.text == value:
+		return true
+	_edit.text = value
+	_edit.text_changed.emit(value)
+	return true
 
 
 ## 经真实 SpinBox 改嵌套字段 (modulation 段这类).

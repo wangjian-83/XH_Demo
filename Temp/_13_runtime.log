@@ -1,8 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Cannot call non-static function "has_method()" on the class "AudioMgr" directly. Make an instance instead.
-   at: GDScript::reload (res://Temp/_13_runtime_probe.gd:21)
-SCRIPT ERROR: Parse Error: Cannot call non-static function "has_method()" on the class "AudioMgr" directly. Make an instance instead.
-   at: GDScript::reload (res://Temp/_13_runtime_probe.gd:22)
-ERROR: Failed to load script "res://Temp/_13_runtime_probe.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:3041)

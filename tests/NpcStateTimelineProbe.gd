@@ -33,8 +33,8 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.8).timeout
-	view.get("inputView").call("TeleportHero", Vector2i(132, 295))
-	var _units: Dictionary = view.get("_npc").get("npcUnits")
+	view.get("InputView").call("TeleportHero", Vector2i(132, 295))
+	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	var _watched: Dictionary = {}
 	for _rawKey in _units.keys():
 		var _unit: Dictionary = _units[_rawKey]
@@ -45,7 +45,7 @@ func Run() -> void:
 	while _elapsed < 25.0:
 		await get_tree().create_timer(0.1).timeout
 		_elapsed += 0.1
-		var _hud = view.get("hudView").get("hud")
+		var _hud = view.get("HudView").get("hud")
 		if _hud != null:
 			var _history: Variant = _hud.get("chatHistory")
 			if _history is Array and (_history as Array).size() > chatSeen:
@@ -58,7 +58,7 @@ func Run() -> void:
 		if absf(_elapsed - 10.0) < 0.06:
 			for _ai in _watched.keys():
 				var _u: Dictionary = _watched[_ai]["unit"]
-				var _actor: Dictionary = view.get("_npc").call("NpcActor", _u)
+				var _actor: Dictionary = view.NpcActor(_u)
 				var _vals: Dictionary = AIMgr.Instance.EmotionValues(_actor)
 				print("MOOD  %5.1fs %-10s angry=%.1f current=%s" % [_elapsed, _ai,
 					float(_vals.get("angry", 0.0)), str(AIMgr.Instance.CurrentEmotion(_actor))])

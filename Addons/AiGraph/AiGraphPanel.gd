@@ -594,8 +594,10 @@ func StatusOptions() -> Array:
 	# 遍历状态表生成选项
 	for _row in DataRows("statuses.json"):
 		if _row is Dictionary:
-			# 状态的 tag 或 id
+			# 状态身份键和运行时索引一致：tag 优先，其次名称，最后退回 id。
 			var _key := str(_row.get("tag", "")).strip_edges()
+			if _key.is_empty():
+				_key = str(_row.get("name", "")).strip_edges()
 			if _key.is_empty():
 				_key = IdText(_row.get("id", ""))
 			if _key.is_empty():
@@ -930,7 +932,7 @@ func EnsureTreeMeta(force: bool) -> void:
 			treeMeta[_id] = {
 				"name": str(_raw.get("name", "")).strip_edges(),
 				"desc": str(_raw.get("desc", "")).strip_edges(),
-				"type": str(_raw.get("type", "behaviorTree")).to_lower(),
+				"type": str(_raw.get("type", "behaviorTree")).strip_edges(),
 				"unit": str(_raw.get("unit", "")).to_lower().strip_edges(),
 				# 子流程, 只被别的图当阶段体引用, 不能单独挂给单位, 列表里不跟主 AI 并列.
 				"sub": bool(_raw.get("sub", false)),
@@ -1985,7 +1987,7 @@ func RefreshUsageLabel() -> void:
 	if usageLabel == null:
 		return
 	if unit == "battle":
-		# 棋战图挂在数据上, 敌人用 enemies.json 的 ai, 英雄用 role 字段推成 role 加职业名的图 id.
+		# 棋战图挂在数据上, 敌人和英雄都按各自表的 ai 字段直接匹配图 id.
 		var _enemyNames: Array = []
 		# 找 ai 字段指向本图的敌人
 		for _row in DataRows("enemies.json"):
@@ -1993,13 +1995,9 @@ func RefreshUsageLabel() -> void:
 				_enemyNames.append(str((_row as Dictionary).get("name", (_row as Dictionary).get("id", ""))))
 		# 使用本图的英雄名列表
 		var _heroNames: Array = []
-		# 按英雄职业推导的图 id 找匹配英雄
+		# 找 ai 字段指向本图的英雄
 		for _row in DataRows("heroes.json"):
-			if not (_row is Dictionary):
-				continue
-			# 英雄职业
-			var _role := str((_row as Dictionary).get("role", "")).strip_edges()
-			if not _role.is_empty() and "role" + str(_role).to_pascal_case() == treeId:
+			if _row is Dictionary and str((_row as Dictionary).get("ai", "")) == treeId:
 				_heroNames.append(str((_row as Dictionary).get("name", (_row as Dictionary).get("id", ""))))
 		# 使用单位分段文案
 		var _parts: Array = []
@@ -2008,9 +2006,9 @@ func RefreshUsageLabel() -> void:
 		if not _heroNames.is_empty():
 			_parts.append("英雄：" + " / ".join(_heroNames))
 		usageLabel.text = "使用此图的单位：战斗 · " + ("；".join(_parts) if not _parts.is_empty()
-			else "暂无（在 enemies.json 的 ai 字段，或英雄的 role 上挂载）")
+			else "暂无（在角色表的「战斗 AI」字段挂载）")
 		return
-	# 日常图, 人物按 npcs.json 的 ai 字段挂; 怪和鸟走执行器里的默认图, 不按人物表挂.
+	# 日常图, 人物按 npcs.json 的 ai 字段挂; 怪物和英雄按角色表 dailyAi 字段挂.
 	var _npcs := DataRows("npcs.json")
 	# 挂载本图的人物名列表
 	var _names: Array = []
@@ -2047,9 +2045,19 @@ func RefreshUsageLabel() -> void:
 			_speakers.append("%s（状态 %d/%d）" % [_npcName, _covered, _stateIds.size()])
 		else:
 			_speakers.append(_npcName)
-	# 日常图既能挂人物, 也能是怪或鸟的默认图; 没有任何人物挂载时如实说清楚.
-	var _text := "使用此图的单位：日常 · 人物：" + (" / ".join(_names) if not _names.is_empty()
-		else "暂无（人物在 npcs.json 的 ai 字段挂；怪/鸟用执行器里的默认图）")
+	# 角色表 dailyAi 字段挂到本图的角色名
+	var _characterNames: Array = []
+	for _row in DataRows("heroes.json"):
+		if _row is Dictionary and str((_row as Dictionary).get("dailyAi", "")) == treeId:
+			_characterNames.append(str((_row as Dictionary).get("name", (_row as Dictionary).get("id", ""))))
+	# 日常图挂载人物与角色; 没有任何挂载时如实说清楚.
+	var _parts: Array = []
+	if not _names.is_empty():
+		_parts.append("人物：" + " / ".join(_names))
+	if not _characterNames.is_empty():
+		_parts.append("角色：" + " / ".join(_characterNames))
+	var _text := "使用此图的单位：日常 · " + ("；".join(_parts) if not _parts.is_empty()
+		else "暂无（人物在 npcs.json 的 ai 字段挂；角色在角色表 dailyAi 字段挂）")
 	if not _speakers.is_empty():
 		_text += "
 对白覆盖：" + " / ".join(_speakers)
@@ -2211,7 +2219,7 @@ func ImportBtNode(node: Dictionary, parentId: String, depth: int) -> void:
 		importIssues.append("有重复的节点标识，已自动改名。")
 		_nodeId = _nodeId + "Dup"
 	# 节点类型
-	var _nodeType := str(node.get("type", "action")).to_lower().strip_edges()
+	var _nodeType := str(node.get("type", "action")).strip_edges()
 	# 节点属性
 	var _props: Dictionary = {}
 	if node.get("props") is Dictionary:
@@ -2391,11 +2399,10 @@ func WriteFile(targetPath: String) -> void:
 	if not _errors.is_empty():
 		ShowMessage("校验未通过，已取消保存：\n" + "\n".join(_errors))
 		return
-	# 文件名去掉扩展名
+	# 导出 id 永远等于文件名，角色数据按 id 选的图和运行时按 id 加载的文件才是同一个
 	var _baseName := _normalized.get_file().get_basename()
-	if treeId.is_empty() or treeIdAuto or treeId.begins_with("new"):
-		treeId = _baseName
-		treeIdAuto = false
+	treeId = _baseName
+	treeIdAuto = false
 	displayName = displayNameEdit.text.strip_edges()
 	if displayName.is_empty():
 		displayName = "未命名图"
@@ -4899,6 +4906,9 @@ func RenderActionFields(ownerId: String, nodeType: String, kind: String, action:
 		# 字段类型
 		var _fieldType := str((_field as Dictionary).get("type", "text"))
 		_usedKeys[str((_field as Dictionary).get("key", ""))] = true
+		# 条件显示：字段声明 showWhen 时，只有动作当前属性满足条件才渲染（如按 type 分组的参数）。
+		if not FieldShown(_field, action):
+			continue
 		if _fieldType == "bbValue":
 			AddBbValueField(_field, action, ownerId, nodeType)
 			continue
@@ -4910,6 +4920,31 @@ func RenderActionFields(ownerId: String, nodeType: String, kind: String, action:
 	for _field in AsArray(commonActionFields.get(unit, [])):
 		if _field is Dictionary and not _usedKeys.has(str((_field as Dictionary).get("key", ""))):
 			AddField(_field, action, ownerId, nodeType)
+
+
+## 字段条件显示：showWhen 声明 {key, in:[...]} 或 {key, equals:值}，不满足就不渲染。
+## 目前用于通用动作按 type 分组显示参数；没写 showWhen 的字段照常全部显示。
+func FieldShown(field: Dictionary, values: Dictionary) -> bool:
+	# 取字段上的显示条件, 没写就始终显示
+	var _raw: Variant = field.get("showWhen", null)
+	if not (_raw is Dictionary):
+		return true
+	var _when: Dictionary = _raw
+	# 被依赖的字段当前值
+	var _depKey := str(_when.get("key", "")).strip_edges()
+	if _depKey.is_empty():
+		return true
+	var _current: Variant = values.get(_depKey, null)
+	# equals 写法：值相等才显示
+	if _when.has("equals"):
+		return SameValue(_current, _when.get("equals"))
+	# in 写法：当前值在列表里才显示
+	if _when.has("in") and _when.get("in") is Array:
+		for _allowed in _when.get("in"):
+			if SameValue(_current, _allowed):
+				return true
+		return false
+	return true
 
 
 # 批量渲染字段列表
@@ -5615,11 +5650,22 @@ func WriteField(ownerId: String, nodeType: String, key: String, value: Variant, 
 	# 深拷贝节点属性
 	var _props := AsDict(_nodeData.get("props", {})).duplicate(true)
 	_props[key] = value
+	# 通用表演动作换类型时，清掉新类型下不再显示的字段，避免隐藏参数残留在数据里。
+	if key == "type" and str(_props.get("action", "")) == "perform":
+		for _field in AsArray(SchemaAction("perform").get("fields", [])):
+			if not (_field is Dictionary) or not (_field as Dictionary).has("showWhen"):
+				continue
+			if FieldShown(_field, _props):
+				continue
+			_props.erase(str((_field as Dictionary).get("key", "")))
 	_nodeData["props"] = _props
 	nodes[ownerId] = _nodeData
 	MarkDirty()
 	if refresh:
 		RebuildGraph()
+		# 枚举类字段（通用表演动作的 type）会改变其余字段的显隐，重建侧栏让参数区跟着换。
+		if key == "type":
+			LoadNodeIntoSidebar(ownerId)
 	elif key == "name":
 		RefreshNodeTitle(ownerId)
 ## 可选点位关掉时把 x 与 y 从 props 里删掉 (执行器按 "没给点位" 处理).

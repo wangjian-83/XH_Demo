@@ -413,10 +413,10 @@ func CenterCamera() -> void:
 func SetRain(on: bool, center: Vector2, radius: float) -> void:
 	rain.visible = on
 	var _mat := rain.material as ShaderMaterial
-	_mat.set_shader_parameter("area_on", 1.0 if on else 0.0)
-	# shader 里的 area_center 是屏幕坐标：世界点 × 缩放 + 地图位移，与雨层写入口径一致。
-	_mat.set_shader_parameter("area_center", center * ZOOM + mapRoot.position)
-	_mat.set_shader_parameter("area_radius", radius * ZOOM)
+	_mat.set_shader_parameter("areaOn", 1.0 if on else 0.0)
+	# shader 里的 areaCenter 是屏幕坐标：世界点 × 缩放 + 地图位移，与雨层写入口径一致。
+	_mat.set_shader_parameter("areaCenter", center * ZOOM + mapRoot.position)
+	_mat.set_shader_parameter("areaRadius", radius * ZOOM)
 
 
 func GapsBetween(times: Array) -> Array:

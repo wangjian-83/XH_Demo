@@ -127,7 +127,7 @@ func Setup(unit: Dictionary) -> void:
 	# 光环材质 .
 	auraMaterial = ShaderMaterial.new()
 	auraMaterial.shader = STATUS_AURA_SHADER
-	auraMaterial.set_shader_parameter("aura_scale", AURA_SCALE)
+	auraMaterial.set_shader_parameter("auraScale", AURA_SCALE)
 	statusAura.material = auraMaterial
 	statusAura.visible = false
 	add_child(statusAura)
@@ -183,10 +183,10 @@ func LoadBattleTexture(unit: Dictionary) -> Texture2D:
 func UpdateFrom(unit: Dictionary) -> void:
 	if unit.is_empty():
 		return
-	band.color = Color("6f9fd8") if Side == "blue" else Color("c86a5c")
+	band.color = BATTLE_VIEW_LOGIC.SideAccentColor(Side)
 	nameLabel.text = str(unit.get("name", ""))
-	# 名字本身按阵营上色（蓝方淡蓝 / 红方淡红），Boss 只加金色描边做标识，不改阵营色。
-	var _sideNameColor := Color("9fc3ee") if Side == "blue" else Color("ef9c8e")
+	# 名字按阵营显示绿色或红色，首领保留金色描边。
+	var _sideNameColor := BATTLE_VIEW_LOGIC.SideNameColor(Side)
 	# 是否 Boss, 金色描边标识 .
 	var _isBoss := bool(unit.get("isBoss", false))
 	nameLabel.add_theme_color_override("font_color", _sideNameColor)
@@ -207,7 +207,7 @@ func UpdateFrom(unit: Dictionary) -> void:
 	# 当前血量比例 .
 	var _ratio := BATTLE_VIEW_LOGIC.HpRatio(unit)
 	hpFill.size = BATTLE_VIEW_LOGIC.HpFillSize(barWidth, _ratio)
-	hpFill.color = Color("6cc38d") if Side == "blue" else Color("d86a5c")
+	hpFill.color = BATTLE_VIEW_LOGIC.SideAccentColor(Side)
 	if _ratio <= 0.0:
 		SetDead()
 
@@ -223,7 +223,7 @@ func SetOutlineMode(mode: String) -> void:
 	# 描边材质 .
 	var _material := outline.material as ShaderMaterial
 	if _material != null:
-		_material.set_shader_parameter("line_color", BATTLE_VIEW_LOGIC.OutlineColor(mode))
+		_material.set_shader_parameter("lineColor", BATTLE_VIEW_LOGIC.OutlineColor(mode))
 
 
 # 死亡淡出并从棋盘移除 .
@@ -288,12 +288,12 @@ func ApplyStatusVisuals(unit: Dictionary) -> void:
 	var _bodyMode := int(_visuals["bodyMode"])
 	# 动效位掩码 .
 	var _fxMask := int(_visuals["fxMask"])
-	bodyMaterial.set_shader_parameter("body_mode", _bodyMode)
+	bodyMaterial.set_shader_parameter("bodyMode", _bodyMode)
 	bodyMaterial.set_shader_parameter("tint", _visuals["bodyTint"])
 	bodyMaterial.set_shader_parameter("strength", 1.0 if _bodyMode != 0 else 0.0)
-	bodyMaterial.set_shader_parameter("fx_mask", _fxMask & BODY_FX_MASK)
+	bodyMaterial.set_shader_parameter("fxMask", _fxMask & BODY_FX_MASK)
 	bodyMaterial.set_shader_parameter("phase", StatusPhase())
-	auraMaterial.set_shader_parameter("fx_mask", _fxMask & AURA_FX_MASK)
+	auraMaterial.set_shader_parameter("fxMask", _fxMask & AURA_FX_MASK)
 	auraMaterial.set_shader_parameter("phase", StatusPhase())
 	statusAura.visible = not dead and (_fxMask & AURA_FX_MASK) != 0
 

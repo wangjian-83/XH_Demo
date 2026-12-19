@@ -248,10 +248,11 @@ func TriggerDisasterAt(kind: StringName, center: Vector2i, radius: int,
 	if DisasterLayer == null:
 		return
 	DisasterLayer.TriggerDisasterAt(kind, center, radius, durationHours)
-	# 雷击只压暗立绘, 不动地面, 落点九宫格里的角色还会被定身
+	# 雷击不改变地形，落点九宫格里的角色仍会被定身。
 	if kind == &"thunder":
 		ApplyLightningStun(center)
-	Call("cancelPathJob")
+	else:
+		Call("cancelPathJob")
 
 
 # 当前生效中的天灾列表

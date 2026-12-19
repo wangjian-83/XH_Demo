@@ -56,7 +56,7 @@ func _process(_delta: float) -> void:
 	done = true
 	var _hero: Vector2i = _view.call("HeroCellNow")
 	t0 = Time.get_ticks_usec()
-	_view.get("_env").call("TriggerDisasterAt", &"quake", _hero + Vector2i(7, 4), 3)
+	_view.get("env").call("TriggerDisasterAt", &"quake", _hero + Vector2i(7, 4), 3)
 	print("QFRAME quake_in_process cost_ms=%.2f" % (float(Time.get_ticks_usec() - t0) / 1000.0))
 	get_tree().create_timer(1.0).timeout.connect(Finish)
 

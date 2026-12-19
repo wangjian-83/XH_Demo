@@ -1,6 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-SHAPE town:blue n=36 x[-4,1] y[-4,1]
-SHAPE town:gold n=32 x[-4,1] y[-4,1]
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

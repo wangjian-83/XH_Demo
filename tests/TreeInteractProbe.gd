@@ -32,7 +32,7 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(0.5).timeout
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _interaction = view.get("loader").get("interaction")
 	var _tree := FindPropTree(_store)
 	Check(not _tree.is_empty(), "世界里能找到 prop 树（TREE_PROPS）")
@@ -50,7 +50,7 @@ func Run() -> void:
 		return
 	print("PROBE 树 %s variant=%s cell=%s stand=%s" % [
 		_treeId, str(_tree.get("variant", "")), str(_treeCell), str(_stand)])
-	view.get("inputView").call("TeleportHero", _stand)
+	view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -78,7 +78,7 @@ func Run() -> void:
 		var _tree2Id := str(_tree2.get("id", ""))
 		var _stand2 := FindStand(_store, Vector2i(int(_tree2.get("x", -1)), int(_tree2.get("y", -1))), 1, 3)
 		if _stand2.x >= 0:
-			view.get("inputView").call("TeleportHero", _stand2)
+			view.get("InputView").call("TeleportHero", _stand2)
 			await get_tree().process_frame
 			await get_tree().process_frame
 			var _before2 := int(_store.Count())
@@ -89,20 +89,20 @@ func Run() -> void:
 				# 点击 = 一条连续指令：够不着先走位，走到位由 update_hero_cell 结算。
 				var _walkTo: Vector2i = _click.get("walkTo", _cell2)
 				Check(_walkTo.x >= 0, "点树先走位（%s）" % str(_walkTo))
-				view.get("inputView").call("TeleportHero", _walkTo)
+				view.get("InputView").call("TeleportHero", _walkTo)
 				_interaction.call("UpdateHeroCell", _walkTo, true)
 			await get_tree().create_timer(1.6).timeout
 			Check(int(_store.Count()) == _before2 - 1, "点击采集后树被移除（%d → %d）" % [_before2, int(_store.Count())])
 			Check(ItemQty("matWood") > _wood2, "点击采集给木材（%d → %d）" % [_wood2, ItemQty("matWood")])
 
 	# ---------- 森林树（景物层）：没有物件记录，也要能 E 采集 ----------
-	var _stream = view.get("loader").get("objectStream")
+	var _stream = view.get("loader").get("ObjectStream")
 	var _pick := FindForestTreeSpot(_store, _stream)
 	Check(_pick.get("cell", Vector2i(-1, -1)).x >= 0, "世界里能找到森林树格（旁边 3 格无物件）")
 	if _pick.get("cell", Vector2i(-1, -1)).x >= 0:
 		var _forestCell: Vector2i = _pick["cell"]
 		var _stand3: Vector2i = _pick["stand"]
-		view.get("inputView").call("TeleportHero", _stand3)
+		view.get("InputView").call("TeleportHero", _stand3)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var _preIds: Array = []
@@ -130,7 +130,7 @@ func Run() -> void:
 		if not _pick2.is_empty():
 			var _cell2: Vector2i = _pick2["cell"]
 			var _stand2: Vector2i = _pick2["stand"]
-			view.get("inputView").call("TeleportHero", _stand2)
+			view.get("InputView").call("TeleportHero", _stand2)
 			await get_tree().process_frame
 			await get_tree().process_frame
 			var _wood4 := ItemQty("matWood")
@@ -148,13 +148,13 @@ func Run() -> void:
 	var _farCell := FindForestTreeFar(_stream, 5, 8)
 	Check(_farCell.x >= 0, "能找到 5~8 格外的森林树")
 	if _farCell.x >= 0:
-		var _heroNow: Vector2i = view.get("heroView").get("_heroCell")
+		var _heroNow: Vector2i = view.get("HeroView").get("HeroCell")
 		var _wood5 := ItemQty("matWood")
 		var _click5: Dictionary = _interaction.call("HandleCellClick", _farCell, _heroNow, true)
 		var _walk5: Vector2i = _click5.get("walkTo", Vector2i(-1, -1))
 		Check(not bool(_click5.get("handled", true)) and _walk5.x >= 0,
 			"点远处森林树先走位（%s）" % str(_walk5))
-		view.get("inputView").call("TeleportHero", _walk5)
+		view.get("InputView").call("TeleportHero", _walk5)
 		_interaction.call("UpdateHeroCell", _walk5, true)
 		await get_tree().create_timer(1.6).timeout
 		Check(not bool(_stream.call("HasTreeAt", _farCell)), "走到位后森林树自动被采")
@@ -163,7 +163,7 @@ func Run() -> void:
 
 
 func FindForestTreeFar(stream, minDist: int, maxDist: int) -> Vector2i:
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	for _radius in range(minDist, maxDist + 1):
 		for _offset in [
 			Vector2i(_radius, 0), Vector2i(-_radius, 0), Vector2i(0, _radius), Vector2i(0, -_radius),
@@ -178,7 +178,7 @@ func FindForestTreeFar(stream, minDist: int, maxDist: int) -> Vector2i:
 
 ## 找一棵“周围 3 格没有仓库物件”的森林树，并给它配一个可站格：这样 E 必定落在森林树上。
 func FindForestTreeSpot(store, stream) -> Dictionary:
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	for _radius in range(2, 80):
 		for _offset in [
 			Vector2i(_radius, 0), Vector2i(-_radius, 0), Vector2i(0, _radius), Vector2i(0, -_radius),

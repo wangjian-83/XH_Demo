@@ -34,11 +34,11 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _clock = view.get("loader").get("_clock")
+	var _clock = view.get("loader").get("clock")
 	var _hourSeconds := float(_clock.HourSeconds())
 	print("PROBE day_min=%.1f night_min=%.1f hour_seconds=%.2f night_hour=%.2f" % [
 		_clock.dayMinutes, _clock.nightMinutes, _hourSeconds, _clock.nightHour])
-	var _runtime = view.get("loader").get("_worldEvents")
+	var _runtime = view.get("loader").get("worldEvents")
 	print("PROBE runtime_hour=%.2f five_minutes=%.3f game_hours" % [
 		float(_runtime.call("SecondsPerGameHour")),
 		float(_runtime.call("MinutesToHours", 5))])
@@ -46,11 +46,11 @@ func Run() -> void:
 	await get_tree().create_timer(3.0).timeout
 	var _hours1 := float(view.call("GameHours"))
 	print("PROBE clock_delta=%.3f game_hours in 3s (expect ~0.200)" % (_hours1 - _hours0))
-	var _map: Dictionary = view.get("loader").get("map")
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
-	var _w := int(view.get("loader").get("_mapW"))
-	var _h := int(view.get("loader").get("_mapH"))
-	var _specs: Dictionary = view.get("loader").get("objectStream")._specs()
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
+	var _w := int(view.get("loader").get("MapW"))
+	var _h := int(view.get("loader").get("MapH"))
+	var _specs: Dictionary = view.get("loader").get("ObjectStream")._specs()
 	var _target := Vector2i(-1, -1)
 	for _i in range(8000):
 		var _c := Vector2i(randi_range(0, _w - 1), randi_range(0, _h - 1))
@@ -63,9 +63,9 @@ func Run() -> void:
 		_target = _c
 		break
 	if _target.x >= 0:
-		view.get("_env").call("TriggerDisasterAt", &"typhoon", _target, 3)
+		view.get("env").call("TriggerDisasterAt", &"typhoon", _target, 3)
 	await get_tree().process_frame
-	var _disasters: Array = view.get("_env").call("Disasters")
+	var _disasters: Array = view.get("env").call("Disasters")
 	if _disasters.is_empty():
 		print("PROBE no typhoon")
 	else:
@@ -73,7 +73,7 @@ func Run() -> void:
 		var _hoursLeft := float(_d["untilHour"]) - float(view.call("GameHours"))
 		print("PROBE typhoon_hours=%.2f real_seconds=%.1f" % [
 			_hoursLeft, _hoursLeft * _hourSeconds])
-	var _cell: Vector2i = view.get("_env").call("PickWeatherCell", RandomNumberGenerator.new())
+	var _cell: Vector2i = view.get("env").call("PickWeatherCell", RandomNumberGenerator.new())
 	var _hour := float(view.call("GameHours"))
 	_runtime.call("SpawnWeather", "lightRain", _cell, 30, 6.0, _hour)
 	var _weather: Array = _runtime.ActiveWeather()

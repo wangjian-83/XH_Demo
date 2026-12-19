@@ -70,7 +70,7 @@ func Run() -> void:
 	if _wolf.is_empty():
 		Finish()
 		return
-	var _heroToken: Control = (_board.get("_tokens") as Dictionary).get(str(_hero.get("uid", "")))
+	var _heroToken: Control = (_board.get("tokens") as Dictionary).get(str(_hero.get("uid", "")))
 	Check(_heroToken != null and str(_heroToken.get("OutlineMode")) == "gold", "当前行动角色金色描边")
 	var _boardBeforeSize: Vector2 = _board.size
 	var _tokenBeforePos: Vector2 = _heroToken.position

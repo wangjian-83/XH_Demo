@@ -11,3 +11,7 @@ extends CanvasLayer
 @onready var loadingProgress: ProgressBar = %LoadingProgress
 # 百分比 .
 @onready var loadingPercent: Label = %LoadingPercent
+
+
+func setTitle(text: String) -> void:
+	%Title.text = text

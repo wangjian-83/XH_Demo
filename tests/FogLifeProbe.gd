@@ -51,19 +51,27 @@ func Run() -> void:
 		_events.call("DebugSetWeather", "fog", Vector2i(16, 16), int(_fog["radius"]),
 			float(_fog["durationHours"]))
 		var _spawned: Dictionary = (_events.call("ActiveWeather") as Array)[0]
-		var _liveSeconds := (float(_spawned["until"]) - float(_events.get("nowHour"))) * _hourSeconds
-		var _heroSpeed := ConstDefine.SPEED_ANCHOR_PX
+		var _liveSeconds := (float(_spawned["until"]) - float(_events.get("NowHour"))) * _hourSeconds
+		# 角色跑速 = 角色速度点 × 换算系数 × 地图倍率, 与 WorldLoader.RefreshHeroSpeedPx 同口径.
+		var _points := 0.0
+		if MetaMgr.IsLive():
+			var _id := str(MetaMgr.Instance.CaptainId())
+			if not _id.is_empty():
+				_points = float(MetaMgr.Instance.HeroSpeedPoints(_id))
+		# 没挂养成服务时按剑客基准 20 点兜底.
+		if _points <= 0.0:
+			_points = 20.0
 		var _doc := MAP_DOC.new()
+		var _speedScale := 1.0
 		if _doc.Open(MAP_INDEX):
-			# tuning.heroSpeed 是倍率：基准跑速 = 锚点 × 倍率。
-			_heroSpeed = ConstDefine.SPEED_ANCHOR_PX \
-				* float(_doc.Tuning().get(ConstDefine.FIELD_HERO_SPEED, 1.0))
+			_speedScale = float(_doc.Tuning().get(ConstDefine.FIELD_HERO_SPEED, 1.0))
+		var _heroSpeed := _points * ConstDefine.WORLD_PX_PER_SPEED * _speedScale
 		var _worldSpeed := _heroSpeed / CAMERA_ZOOM
 		print("MEASURE 一片雾从生到灭 = %.1f 现实秒（%.2f 现实分钟）" % [_liveSeconds, _liveSeconds / 60.0])
 		print("MEASURE 走穿这片雾：直径 %.0f 世界像素 ÷ 移速 %.0f 世界像素每秒（面板 %s 屏像素/秒 ÷ 缩放 %.2f）= %.1f 秒；从雾心走到边上 %.1f 秒"
 			% [_radiusPx * 2.0, _worldSpeed, str(_heroSpeed), CAMERA_ZOOM,
 				_radiusPx * 2.0 / _worldSpeed, _radiusPx / _worldSpeed])
-	_events.free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 free.
 	MeasureCycle(_hourSeconds)
 	Done()
 
@@ -87,7 +95,7 @@ func MeasureCycle(hourSeconds: float) -> void:
 	_weather.UpdateRuntime(_cell)
 	for _i in 20:
 		_weather.UpdateVisual(0.2)
-	var _material := (_weather.get("WeatherFog") as ColorRect)._material as ShaderMaterial
+	var _material := (_weather.get("WeatherFog") as ColorRect).material as ShaderMaterial
 	var _full := float(_material.get_shader_parameter("density"))
 	# 起风，跑 120 现实秒。
 	_events.DebugSetWeather("lightWind", _cell, 40, 9999.0)
@@ -131,7 +139,7 @@ func MeasureCycle(hourSeconds: float) -> void:
 	for _node in _nodes:
 		_node.free()
 	_weather.free()
-	_events.free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 free.
 
 
 func Pick(_rng: RandomNumberGenerator) -> Vector2i:
@@ -151,8 +159,8 @@ func MakeLayers(weather: Node) -> Array:
 		var _layer := ColorRect.new()
 		_layer.size = Vector2(1280.0, 720.0)
 		var _material := ShaderMaterial.new()
-		_material._shader = _shader
-		_layer._material = _material
+		_material.shader = _shader
+		_layer.material = _material
 		_layers.append(_layer)
 		_nodes.append(_layer)
 	var _mapRoot := Node2D.new()

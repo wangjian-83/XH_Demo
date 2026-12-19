@@ -1,6 +1,6 @@
 extends SceneTree
 
-## 颜色字段探针：schema 的 glow_color 用 color 类型 → 表单出现色板控件；
+## 颜色字段探针：schema 的 glowColor 用 color 类型 → 表单出现色板控件；
 ## 选色写回 6 位十六进制（不带 #）；旧值（# 前缀 / 3 位缩写）能正确回填。
 ## 运行：Godot_v4.5.2-stable_win64_console.exe --headless --path . --script res://tests/ColorFieldProbe.gd
 

@@ -45,7 +45,7 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(0.5).timeout
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _interaction = view.get("loader").get("interaction")
 	Check(_store != null and _interaction != null, "世界物件仓库与交互件就绪")
 
@@ -137,7 +137,7 @@ func Run() -> void:
 	Check(_grass.x >= 0, "找到可挖的草地块")
 	if _grass.x >= 0:
 		view.get("InputView").call("TeleportHero", _grass)
-		view.get("HeroView").set("heroFacing", 1)
+		view.get("HeroView").set("HeroFacing", 1)
 		await get_tree().process_frame
 		var _face := _grass + Vector2i(1, 0)
 		print("PROBE 挖掘目标格=%s 地形=%d 有物件=%s" % [str(_face),
@@ -261,7 +261,7 @@ func FindGrassStand(store) -> Vector2i:
 	var _interaction = view.get("loader").get("interaction")
 	var _w: int = int(view.get("loader").get("MapW"))
 	var _h: int = int(view.get("loader").get("MapH"))
-	var _hero: Vector2i = view.get("HeroView").get("heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	for _radius in range(2, 30):
 		for _offset in [Vector2i(_radius, 0), Vector2i(-_radius, 0), Vector2i(0, _radius), Vector2i(0, -_radius)]:
 			var _cell: Vector2i = _hero + _offset

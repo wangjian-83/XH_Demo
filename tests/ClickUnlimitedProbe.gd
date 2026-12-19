@@ -58,7 +58,7 @@ func Check(ok: bool, name: String, detail: String) -> void:
 func WaitMoving(limitMs := 60000) -> void:
 	await WaitStarted()
 	var _deadline := Time.get_ticks_msec() + limitMs
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -66,20 +66,20 @@ func WaitMoving(limitMs := 60000) -> void:
 func WaitStarted(limitFrames := 600) -> bool:
 	var _frames := 0
 	while _frames < limitFrames:
-		if bool(view.get("heroView").get("_moving")):
+		if bool(view.get("HeroView").get("moving")):
 			return true
-		if not bool(view.get("inputView").SimPathPending()):
+		if not bool(view.get("InputView").SimPathPending()):
 			return false
 		_frames += 1
 		await get_tree().process_frame
-	return bool(view.get("heroView").get("_moving"))
+	return bool(view.get("HeroView").get("moving"))
 
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0:
 		print("PROBE no open start")
@@ -88,7 +88,7 @@ func Run() -> void:
 	print("PROBE start=%s" % str(_start))
 
 	# ---- A 不按 A：点 10 格外也走
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _far := FarWalkable(_grid, _start, _mapW, _mapH)
@@ -101,14 +101,14 @@ func Run() -> void:
 		Check(_span > 10 and _started, "不按A点10格外出发",
 			"far=%s span=%d" % [str(_far), _span])
 		await WaitMoving()
-		Check(view.get("heroView").get("_heroCell") == _far, "不限格数走到目标", "end=%s" % str(view.get("heroView").get("_heroCell")))
+		Check(view.get("HeroView").get("HeroCell") == _far, "不限格数走到目标", "end=%s" % str(view.get("HeroView").get("HeroCell")))
 
 	# ---- B 点红格：走到最近可走格
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _reach: Dictionary = WorldLogic.ComputeMoveRange(
-		_start, _grid, view.get("loader").get("gatePairs"), _mapW, _mapH, 13)
+		_start, _grid, view.get("loader").get("GatePairs"), _mapW, _mapH, 13)
 	var _solid := SolidWithReachableNeighbor(_grid, _start, _mapW, _mapH, _reach)
 	if _solid.x < 0:
 		Check(false, "找旁边有可达格的实心格", "无")
@@ -116,30 +116,30 @@ func Run() -> void:
 		view.call("TryPlayerMove", _solid)
 		var _started := await WaitStarted()
 		await WaitMoving(20000)
-		var _end: Vector2i = view.get("heroView").get("_heroCell")
+		var _end: Vector2i = view.get("HeroView").get("HeroCell")
 		Check(_started and not _grid.is_point_solid(_end) and Closer(_end, _solid, _start, _mapH),
 			"点红格落到更近的可走格", "solid=%s end=%s" % [str(_solid), str(_end)])
 
 	# ---- C 按 A：范围外不动，绿格走一次收手
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	view.get("inputView").call("ToggleMoveRange")
-	var _cells: Dictionary = view.get("inputView").get("_rangeCells")
+	view.get("InputView").call("ToggleMoveRange")
+	var _cells: Dictionary = view.get("InputView").get("RangeCells")
 	var _outside := OutsideRange(_grid, _cells, _start, _mapW, _mapH)
 	if _outside.x >= 0:
 		view.call("TryPlayerMove", _outside)
 		await get_tree().process_frame
 		await get_tree().process_frame
-		Check(view.get("heroView").get("_heroCell") == _start and bool(view.get("inputView").get("rangeActive")),
+		Check(view.get("HeroView").get("HeroCell") == _start and bool(view.get("InputView").get("RangeActive")),
 			"按A点范围外不动", "outside=%s" % str(_outside))
 	var _inside: Vector2i = _cells.keys()[0]
 	view.call("TryPlayerMove", _inside)
 	await get_tree().process_frame
-	Check(bool(view.get("heroView").get("_moving")), "按A点绿格出发", "inside=%s" % str(_inside))
+	Check(bool(view.get("HeroView").get("moving")), "按A点绿格出发", "inside=%s" % str(_inside))
 	await WaitMoving(20000)
-	Check(view.get("heroView").get("_heroCell") == _inside and not bool(view.get("inputView").get("rangeActive")),
-		"按A走到绿格并收手", "end=%s" % str(view.get("heroView").get("_heroCell")))
+	Check(view.get("HeroView").get("HeroCell") == _inside and not bool(view.get("InputView").get("RangeActive")),
+		"按A走到绿格并收手", "end=%s" % str(view.get("HeroView").get("HeroCell")))
 
 	print("RESULT: %d passed, %d failed" % [passed, failed])
 	get_tree().quit(0 if failed == 0 else 1)

@@ -30,7 +30,7 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().create_timer(0.5).timeout
 	# 聊天/底栏这套 9.4 搬进 UI 件 hud_bar：输入框，日志，弹窗都从 _hud 取，不读视图里的旧字段。
-	var _hud: Node = view.get("hudView").get("hud")
+	var _hud: Node = view.get("HudView").get("hud")
 	var _popup: PanelContainer = _hud.get("chatPopup")
 	var _input: TextEdit = _hud.get("chatInput")
 	var _scroll: ScrollContainer = _hud.get("chatScroll")
@@ -40,7 +40,7 @@ func Run() -> void:
 		str(_popup.visible), _scroll.vertical_scroll_mode,
 		_eventScroll.vertical_scroll_mode, _eventScroll.mouse_filter])
 	for _i in range(4):
-		view.get("hudView").call("PushChat", "测试聊天 %d" % (_i + 1))
+		view.get("HudView").call("PushChat", "测试聊天 %d" % (_i + 1))
 	await get_tree().create_timer(0.3).timeout
 	var _last := _log.get_child(_log.get_child_count() - 1) as Control
 	var _spread := _last.global_position.y + _last.size.y - (_scroll.global_position.y + _scroll.size.y)
@@ -66,7 +66,7 @@ func Run() -> void:
 	await get_tree().process_frame
 	_last = _log.get_child(_log.get_child_count() - 1) as Control
 	print("PROBE cmd hero=%s last=%s" % [
-		str(view.get("heroView").get("_heroCell")), (_last as Label).text])
+		str(view.get("HeroView").get("HeroCell")), (_last as RichTextLabel).get_parsed_text()])
 	# Esc 关闭
 	var _ev := InputEventKey.new()
 	_ev.keycode = KEY_ESCAPE

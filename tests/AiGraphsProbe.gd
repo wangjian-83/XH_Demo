@@ -39,7 +39,7 @@ func Run() -> void:
 	assets = FakeAssets.new()
 	var _module = FakeModule.new()
 	_module.assetsRef = assets
-	Check(service.setup(_module), "service.setup 成功")
+	Check(service.Setup(_module), "service.setup 成功")
 	InstallTrees()
 	TestBlackboard()
 	TestBlackboardSeed()
@@ -79,7 +79,7 @@ func TestBlackboard() -> void:
 	var _wrote: Dictionary = service.ChooseIntentFromTree(Actor("probe:bb:1"), Ctx(), _writer)
 	Check(str(_wrote.get("state", "")) == "leafWait", "黑板: 写完继续走到 wait 叶子",
 		str(_wrote.get("state")))
-	var _board: Dictionary = service.blackboard(Actor("probe:bb:1"))
+	var _board: Dictionary = service.Blackboard(Actor("probe:bb:1"))
 	Check(int(_board.get("anger", -1)) == 15, "黑板: set + add = 15（实际 %s）"
 		% str(_board.get("anger")))
 	# 读：bb_gt 12 成立走闲逛；把黑板改小后落回 wait。
@@ -122,7 +122,7 @@ func TestBlackboard() -> void:
 	Check(str(_hasMiss.get("state", "")) == "leafWander", "黑板: 存在(黑板无键)",
 		str(_hasMiss.get("state")))
 	# 黑板按 uid 隔离：换个单位不应看到上一个单位的 anger。
-	var _other: Dictionary = service.blackboard(Actor("probe:bb:2"))
+	var _other: Dictionary = service.Blackboard(Actor("probe:bb:2"))
 	Check(_other.is_empty(), "黑板: 不同 uid 各自一块")
 
 
@@ -140,7 +140,7 @@ func TestBlackboardSeed() -> void:
 	}
 	var _actor := Actor("probe:bb:seed")
 	service.ChooseIntentFromTree(_actor, Ctx(), _seeded)
-	var _board: Dictionary = service.blackboard(_actor)
+	var _board: Dictionary = service.Blackboard(_actor)
 	Check(int(_board.get("hunger", -1)) == 42, "黑板声明: 初值补进单位黑板（hunger=42）",
 		str(_board.get("hunger")))
 	Check(_board.has("target.npc") and str(_board.get("target.npc")) == "",

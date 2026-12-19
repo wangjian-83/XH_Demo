@@ -160,11 +160,11 @@ const TABLES := [
 					{"key": "desc", "label": "描述", "type": "text"},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "sprite", "label": "立绘", "type": "image"},
-					# 占地宽深, AI 模板, 角色分类, 稀有度, 等级与首领标记
+					# 占地宽深, 战斗 AI, 日常 AI, 稀有度, 等级与首领标记
 					{"key": "sizeW", "label": "占地宽", "type": "int", "default": 1, "hint": "横向占几格"},
 					{"key": "sizeH", "label": "占地深", "type": "int", "default": 1, "hint": "纵深占几格"},
-					{"key": "ai", "label": "AI 模板", "type": "aiGraph", "hint": "留空使用通用默认 AI；列表来自 Assets/Config/ai 的 JSON"},
-					{"key": "role", "label": "AI 角色分类", "type": "string", "hint": "留空使用通用 AI；填写后优先查 role_<分类> 行为图"},
+					{"key": "ai", "label": "战斗 AI", "type": "aiGraph", "hint": "棋战出招用；留空走 aiSettings 的战斗兜底 AI；列表来自 Assets/Config/ai 的 JSON"},
+					{"key": "dailyAi", "label": "日常 AI", "type": "aiGraph", "hint": "大世界日常行为用；留空走 aiSettings 的怪物兜底日常 AI；列表来自 Assets/Config/ai 的 JSON"},
 					{"key": "rarity", "label": "稀有度", "type": "int", "default": 1},
 					# 稀有度, 等级与首领标记, 等级供怪物使用, 玩家角色可留 1
 					{"key": "level", "label": "等级", "type": "int", "default": 1, "hint": "怪物/敌人用的等级；玩家角色可留 1"},
@@ -191,7 +191,9 @@ const TABLES := [
 					# 玩家英雄基础属性倍率, 1.0 为原始, 1.25 为提高 25 百分比
 					{"key": "strengthMultiplier", "label": "强度系数", "type": "float", "default": 1.0,
 						"hint": "玩家英雄基础属性倍率；1.0 = 原始，1.25 = 提高 25%"},
-					{"key": "stats", "label": "属性", "type": "numMap", "hint": "atk / max_hp / def / speed / crit / dodge / crit_damage / max_mp"},
+					{"key": "stats", "label": "属性", "type": "numMap",
+						"keys": ["atk", "maxHp", "def", "speed", "crit", "dodge", "critDamage", "maxMp"],
+						"hint": "从下拉选属性键，右边填数值"},
 				],
 			},
 			{
@@ -203,7 +205,7 @@ const TABLES := [
 						"fields": [
 							# 可用移动方式列表, 当前方式与默认档枚举
 							{"key": "modes", "label": "可用方式", "type": "stringList",
-								"hint": "ground / water / air / underground，逗号分隔"},
+								"options": [["ground", "地面"], ["water", "水面"], ["air", "空中"], ["underground", "地下"]]},
 							# 当前方式与默认档枚举, 再往下是地面档参数与水面, 空中, 地下参数
 							{"key": "active", "label": "当前方式", "type": "enum", "default": "ground",
 								"options": [["ground", "地面"], ["water", "水面"], ["air", "空中"], ["underground", "地下"]]},
@@ -384,7 +386,7 @@ const TABLES := [
 					{"key": "desc", "label": "描述", "type": "text"},
 					# 类别枚举, 普攻, 物理, 法术, 以及标签与权重
 					{"key": "category", "label": "类别", "type": "enum", "options": [["basic", "普攻"], ["physical", "物理"], ["magic", "法术"]], "default": "physical"},
-					{"key": "tags", "label": "标签", "type": "stringList", "hint": "英文逗号或中文逗号分隔，如 attack, flame"},
+					{"key": "tags", "label": "标签", "type": "stringList", "hint": "一行一个，如 attack / flame"},
 					{"key": "weight", "label": "权重", "type": "int", "default": 100},
 				],
 			},
@@ -537,7 +539,9 @@ const TABLES := [
 						["burn", "灼烧"], ["paralyze", "麻痹"], ["poison", "中毒"],
 					]},
 					# 动效层为字符串列表, 主色为十六进制颜色, 留空按模式默认
-					{"key": "visualFx", "label": "动效层", "type": "stringList", "hint": "可叠加：flame / ember / arc / flash / jitter / bubble / shard"},
+					{"key": "visualFx", "label": "动效层", "type": "stringList",
+						"options": [["flame", "火焰"], ["ember", "余烬"], ["arc", "电弧"], ["flash", "闪光"],
+							["jitter", "抖动"], ["bubble", "气泡"], ["shard", "碎片"]]},
 					{"key": "visualTint", "label": "主色", "type": "string", "hint": "#rrggbb，不填按模式默认"},
 				],
 			},
@@ -767,7 +771,9 @@ const TABLES := [
 				"title": "配置",
 				"fields": [
 					# 属性用数值映射, 技能, 心法, 天赋与装备用引用到等级的映射
-					{"key": "stats", "label": "属性配置", "type": "numMap", "hint": "atk / max_hp / def / speed / crit / dodge / crit_damage"},
+					{"key": "stats", "label": "属性配置", "type": "numMap",
+						"keys": ["atk", "maxHp", "def", "speed", "crit", "dodge", "critDamage", "maxMp"],
+						"hint": "从下拉选属性键，右边填数值"},
 					{"key": "skills", "label": "技能配置", "type": "refLevelMap", "ref": "skills", "hint": "左边选技能，右边填等级；只显示技能数据"},
 					{"key": "heartMethods", "label": "心法配置", "type": "refLevelMap", "ref": "heartMethods", "hint": "左边选心法，右边填等级"},
 					{"key": "talents", "label": "天赋配置", "type": "refLevelMap", "ref": "talents", "hint": "左边选天赋，右边填等级"},
@@ -841,10 +847,10 @@ const TABLES := [
 									["necklace", "项链"], ["ring", "戒指"], ["bracelet", "手镯"]],
 								"visibleIf": {"key": "type", "in": ["equipment"]}},
 							# 装备附带的技能与词条池, 以及角色发放的技能引用
-							{"key": "skillIds", "label": "自带技能", "type": "stringList",
+							{"key": "skillIds", "label": "自带技能", "type": "stringList", "ref": "skills",
 								"visibleIf": {"key": "type", "in": ["equipment"]}},
 							# 词条池与各类型发放目标的引用字段
-							{"key": "affixPool", "label": "词条池", "type": "stringList",
+							{"key": "affixPool", "label": "词条池", "type": "stringList", "ref": "affixes",
 								"visibleIf": {"key": "type", "in": ["equipment"]}},
 							# 技能, 法宝, 天赋, 心法四种发放目标引用, 各自按类型显示
 							{"key": "skillId", "label": "技能", "type": "ref", "ref": "skills",
@@ -870,6 +876,8 @@ const TABLES := [
 							{"key": "durationSeconds", "label": "持续秒数", "type": "float", "default": 60.0,
 								"visibleIf": {"key": "type", "in": ["buff"]}},
 							{"key": "mods", "label": "属性加成", "type": "floatMap",
+								"keys": ["atk", "maxHp", "def", "speed", "crit", "dodge", "critDamage",
+									"skillDamage", "atkPct", "maxHpPct", "defPct", "speedPct"],
 								"visibleIf": {"key": "type", "in": ["buff"]}},
 						],
 						"hint": "按类型只显示相关项：装备=槽位+自带技能+词条池；增益=标识/名称/持续/属性加成"},
@@ -962,7 +970,9 @@ const TABLES := [
 				# 加成组, 属性加成映射支持攻击百分比, 速度百分比, 闪避与技能伤害
 				"title": "加成",
 				"fields": [
-					{"key": "mods", "label": "属性加成", "type": "numMap", "hint": "atk_pct / speed_pct / dodge / skill_damage"},
+					{"key": "mods", "label": "属性加成", "type": "numMap",
+						"keys": ["atkPct", "maxHpPct", "defPct", "speedPct", "crit", "dodge", "critDamage", "skillDamage"],
+						"hint": "从下拉选属性键，右边填加成值"},
 				],
 			},
 		],
@@ -1043,7 +1053,9 @@ const TABLES := [
 				# 词条加成组, 数值映射配置属性加成
 				"title": "词条加成",
 				"fields": [
-					{"key": "mods", "label": "属性加成", "type": "numMap", "hint": "atk / max_hp / def / speed / crit / dodge / thorns"},
+					{"key": "mods", "label": "属性加成", "type": "numMap",
+						"keys": ["atk", "maxHp", "def", "speed", "crit", "dodge", "thorns", "skillDamage"],
+						"hint": "从下拉选属性键，右边填加成值"},
 				],
 			},
 			{
@@ -1103,7 +1115,8 @@ const TABLES := [
 					]},
 					# 基础属性映射, 自动生成装备时按它取攻击, 生命, 防御等数值
 					{"key": "stats", "label": "基础属性", "type": "numMap",
-						"hint": "自动生成装备用：atk / max_hp / def / speed / crit / dodge / thorns"},
+						"keys": ["atk", "maxHp", "def", "speed", "crit", "dodge", "critDamage", "thorns"],
+						"hint": "自动生成装备用；从下拉选属性键，右边填数值"},
 				],
 			},
 		],
@@ -1151,7 +1164,9 @@ const TABLES := [
 				# 消耗组, 材料消耗为材料名到数量的映射
 				"title": "消耗",
 				"fields": [
-					{"key": "cost", "label": "材料消耗", "type": "numMap", "hint": "如 enchant_dust: 3"},
+					{"key": "cost", "label": "材料消耗", "type": "numMap",
+						"keys": ["enchantDust"],
+						"hint": "货币消耗，如 enchantDust（附魔尘）"},
 				],
 			},
 		],
@@ -1521,8 +1536,8 @@ const TABLES := [
 					{"key": "genIcon", "label": "图标", "type": "icon",
 						"visibleIf": {"key": "outputMode", "in": ["generated"]}},
 					# 生成装备的词条池, 留空则使用全部散装词条
-					{"key": "genAffixPool", "label": "词条池", "type": "stringList",
-						"hint": "留空=全部散装词条；词条名即属性倾向（锋锐=攻击，智慧=法伤…）；只对装备生效，带部位的附魔词条不进随机池",
+					{"key": "genAffixPool", "label": "词条池", "type": "stringList", "ref": "affixes",
+						"hint": "留空=全部散装词条；只对装备生效，带部位的附魔词条不进随机池",
 						"visibleIf": [{"key": "outputMode", "in": ["generated"]},
 							{"key": "genCategory", "in": ["equipment"]}]},
 					# 固定材料与合成盒类型配置, 合成盒类型决定格位规则
@@ -1563,8 +1578,8 @@ const TABLES := [
 					# 点数不足时的保底成功率, 以及产物词条池配置
 					{"key": "qualityMinChance", "label": "点数不足保底", "type": "float", "default": 0.05,
 						"hint": "点数低于阈值时的最低成功率，随接近阈值线性升到 100%"},
-					{"key": "affixPool", "label": "产物词条池", "type": "stringList", "default": [],
-						"hint": "合成出的装备从该池随机抽词条（条数按品质：白0/绿蓝2/紫橙3/红4/金5）；逗号分隔；留空沿用物品定义 affix_pool"},
+					{"key": "affixPool", "label": "产物词条池", "type": "stringList", "default": [], "ref": "affixes",
+						"hint": "合成出的装备从该池随机抽词条（条数按品质：白0/绿蓝2/紫橙3/红4/金5）；留空沿用物品定义 affix_pool"},
 				],
 			},
 		],
@@ -1703,7 +1718,7 @@ const TABLES := [
 				"fields": [
 					{"key": "width", "label": "宽", "type": "int", "default": 6},
 					{"key": "height", "label": "高", "type": "int", "default": 7},
-					{"key": "start", "label": "起点格", "type": "intList", "default": [0, 6], "hint": "格子索引，逗号分隔，如 0, 6"},
+					{"key": "start", "label": "起点格", "type": "intList", "default": [0, 6], "min": 0, "max": 999, "hint": "格子索引，一行一个数字"},
 					{"key": "scanRadius", "label": "扫描半径", "type": "int", "default": 1},
 					{"key": "maxEnergy", "label": "最大体力", "type": "int", "default": 10},
 				],
@@ -1724,7 +1739,9 @@ const TABLES := [
 				# 节点组, 节点权重映射与节点表, 节点表描述图结构的坐标与后继
 				"title": "节点",
 				"fields": [
-					{"key": "nodeWeights", "label": "节点权重", "type": "numMap", "hint": "battle / elite / treasure / rest / buff / abyss"},
+					{"key": "nodeWeights", "label": "节点权重", "type": "numMap",
+						"keys": ["battle", "elite", "treasure", "rest", "buff", "abyss"],
+						"hint": "从下拉选节点类型，右边填权重"},
 					{"key": "nodes", "label": "节点表", "type": "structList", "itemLabel": "节点",
 						"fields": [
 							# 节点字段, 节点 id, 类型枚举, 坐标与后续节点列表
@@ -1737,7 +1754,7 @@ const TABLES := [
 							# 节点坐标与后继节点 id 列表, 坐标决定节点图上的位置
 							{"key": "x", "label": "X", "type": "int", "default": 0},
 							{"key": "y", "label": "Y", "type": "int", "default": 0},
-							{"key": "next", "label": "后续节点", "type": "stringList", "hint": "节点ID，逗号分隔"},
+							{"key": "next", "label": "后续节点", "type": "stringList", "hint": "一行一个节点ID"},
 						]},
 				],
 			},
@@ -1802,6 +1819,65 @@ const TABLES := [
 						"options": [["fixed", "固定场景"], ["random", "随机场景"]]},
 					{"key": "sceneId", "label": "场景 id", "type": "string",
 						"hint": "默认值。随机地图面板里选固定/随机后，这一格会变成 Room 文件夹或 MapData 文件夹的下拉，按图覆盖。"},
+				],
+			},
+		],
+	},
+	{
+		# 副本表, 随机地图「洞」模块的元素数据源: 任意外观的副本入口, 字段仿建筑表
+		"id": "caves",
+		"label": "副本",
+		"group": "场景与交互",
+		"path": "res://Assets/Config/data/caves.json",
+		"kind": KIND_LIST,
+		"idKey": "id",
+		"nameKey": "name",
+		"idPrefix": "caveNew",
+		"newName": "新副本",
+		# 分基础, 交互, 进入三组, 逐组定义副本周字段
+		"groups": [
+			{
+				"title": "基础",
+				"fields": [
+					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
+					{"key": "variant", "label": "场景变体", "type": "string",
+						"hint": "用作世界键 cave:<variant>；空时退回 ID"},
+					{"key": "icon", "label": "图标", "type": "icon"},
+					{"key": "sprite", "label": "立绘", "type": "image",
+						"hint": "洞/副本入口的外观，可选任意图；空=按 variant 用默认图"},
+					# 立绘尺寸与偏移四个隐藏字段, 由交互画布写回
+					{"key": "artWidth", "label": "立绘宽", "type": "float", "hidden": true,
+						"hint": "画布「立绘尺寸」写回；0/空=按默认高度和宽度上限自动算"},
+					{"key": "artHeight", "label": "立绘高", "type": "float", "hidden": true,
+						"hint": "画布「立绘尺寸」写回；运行时按这个尺寸画，占地/交互圈跟同一尺寸"},
+					{"key": "artOffsetX", "label": "立绘偏移 X", "type": "float", "step": 1, "hidden": true,
+						"hint": "画布底部「立绘偏移 X」写回：整张立绘横向偏移的像素（正=往右），只影响这一行"},
+					{"key": "artOffsetY", "label": "立绘偏移 Y", "type": "float", "step": 1, "hidden": true,
+						"hint": "画布底部「立绘偏移 Y」写回：整张立绘纵向偏移的像素（正=往下），只影响这一行"},
+					{"key": "desc", "label": "描述", "type": "text"},
+				],
+			},
+			{
+				"title": "交互",
+				"fields": [
+					{"key": "trigger", "label": "触发方式", "type": "enum", "default": "mouse",
+						"options": [["enter", "进入触发"], ["key", "按键触发"], ["mouse", "鼠标点击触发"]]},
+					{"key": "interactRange", "label": "可交互半径", "type": "float", "step": 1, "hidden": true,
+						"hint": "外圈半径；在下方交互画布用「可交互半径」刷子点格子调整"},
+					{"key": "clickRange", "label": "交互半径", "type": "float", "step": 1, "hidden": true,
+						"hint": "内圈半径；在下方交互画布用「交互半径」刷子点格子调整"},
+					{"key": "interact", "label": "交互设定", "type": "json", "expect": "object", "hidden": true},
+				],
+			},
+			{
+				"title": "进入",
+				"fields": [
+					# 副本入口进入的目标场景, 与建筑表同口径
+					{"key": "sceneMode", "label": "场景模式", "type": "enum", "default": "fixed",
+						"options": [["fixed", "固定场景"], ["random", "随机场景"]]},
+					{"key": "sceneId", "label": "场景 id", "type": "string",
+						"hint": "副本入口进入的场景或地图 id"},
 				],
 			},
 		],

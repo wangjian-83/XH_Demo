@@ -41,17 +41,17 @@ func _ready() -> void:
 		return
 	await get_tree().create_timer(0.3).timeout
 
-	var _roster: Array = _world.get("_team").call("WorldRoster")
+	var _roster: Array = _world.get("team").call("WorldRoster")
 	# 分离状态不跨会话：载入时整支分离队收回角色池。
 	Check(_roster == ["剑客"], "载入后世界名单只剩主队队长（%s）" % str(_roster))
 	Check(_meta.SplitTeam().is_empty(), "分离队已在载入时收回角色池（%s）" % str(_meta.SplitTeam()))
 	Check(_meta.Team() == ["剑客"], "并队不改变主队编成（%s）" % str(_meta.Team()))
 	Check(_meta.OwnsHero("蚌精") and _meta.OwnsHero("狐灵"), "收回的队员仍在角色池里")
 
-	var _followers: Dictionary = _world.get("_team").get("followerTokens")
+	var _followers: Dictionary = _world.get("team").get("followerTokens")
 	Check(_followers.is_empty(), "世界里不再生成分离队员的跟随件（%d）" % _followers.size())
 
-	var _grid := (_world.get("hudView").get("TeamSlotBar") as Control).get_node_or_null("Grid") as GridContainer
+	var _grid := (_world.get("HudView").get("TeamSlotBar") as Control).get_node_or_null("Grid") as GridContainer
 	var _visibleSlots := 0
 	for _child in _grid.get_children():
 		var _cell := _child as Button

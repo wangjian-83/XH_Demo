@@ -1,7 +1,0 @@
-class_name AIModelDefine
-extends RefCounted
-
-## AI 图定义协议常量：配置根目录与默认行为树 ID。
-
-const ROOT_REL := "ai"
-const DEFAULT_TREE := "enemy_melee"

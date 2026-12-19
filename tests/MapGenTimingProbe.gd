@@ -191,9 +191,9 @@ func RunBuild(map: Dictionary, label: String) -> Dictionary:
 	var _typeTexture := ImageTexture.create_from_image(_image)
 	var _groundTexture := Time.get_ticks_usec() - _t1
 	_material.set_shader_parameter("typeMap", _typeTexture)
-	_material.set_shader_parameter("map_size", Vector2(_w, _h))
+	_material.set_shader_parameter("mapSize", Vector2(_w, _h))
 	_material.set_shader_parameter("rectSize", _mapSize)
-	_material.set_shader_parameter("origin_offset", Vector2(float(_h) * TILE_W * 0.5, TILE_H * 0.5))
+	_material.set_shader_parameter("originOffset", Vector2(float(_h) * TILE_W * 0.5, TILE_H * 0.5))
 	_material.set_shader_parameter("halfW", TILE_W * 0.5)
 	_material.set_shader_parameter("halfH", TILE_H * 0.5)
 	_material.set_shader_parameter("regionSeed", 1.0)

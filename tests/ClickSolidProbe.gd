@@ -65,22 +65,22 @@ func Run() -> void:
 	await get_tree().process_frame
 	# 本机存档若留着 settings/move_mode=direct，点击走位会被直走模式接管：
 	# 探针按点地走测，只在内存里切回 click，不写用户存档。
-	view.get("inputView").set("moveMode", "click")
-	var _controller = view.get("heroView").get("heroController")
+	view.get("InputView").set("MoveMode", "click")
+	var _controller = view.get("HeroView").get("HeroController")
 	if _controller != null:
 		_controller.SetStrategy("click")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _w := int(view.get("loader").get("_mapW"))
-	var _h := int(view.get("loader").get("_mapH"))
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _w := int(view.get("loader").get("MapW"))
+	var _h := int(view.get("loader").get("MapH"))
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _reach: Dictionary = WorldLogic.ComputeMoveRange(
-		_hero, _grid, view.get("loader").get("gatePairs"), _w, _h, 13)
+		_hero, _grid, view.get("loader").get("GatePairs"), _w, _h, 13)
 	var _solid := PickSolid(_grid, _hero, _w, _h, _reach)
 	print("PROBE map=%dx%d hero=%s solid=%s" % [_w, _h, str(_hero), str(_solid)])
 	if _solid.x < 0:
 		Check(false, "找红格", "无")
 	else:
-		var _window: Rect2i = view.get("inputView").call("PathWindow", _solid)
+		var _window: Rect2i = view.get("InputView").call("PathWindow", _solid)
 		Check(_window.has_point(_hero) and _window.has_point(_solid), "窗口覆盖起终点",
 			"window=%s" % str(_window))
 		var _t0 := Time.get_ticks_usec()
@@ -89,7 +89,7 @@ func Run() -> void:
 		Check(_callUs < 5000, "点击调用不阻塞", "call=%.2fms" % (float(_callUs) / 1000.0))
 		var _started := await WaitStarted()
 		await WaitFinished()
-		var _end: Vector2i = view.get("heroView").get("_heroCell")
+		var _end: Vector2i = view.get("HeroView").get("HeroCell")
 		Check(_started and not _grid.is_point_solid(_end), "红格落到可走格",
 			"solid=%s end=%s" % [str(_solid), str(_end)])
 		Check(Closer(_end, _solid, _hero, _h), "落点比出发更接近点击点",
@@ -101,18 +101,18 @@ func Run() -> void:
 func WaitStarted(limitFrames := 600) -> bool:
 	var _frames := 0
 	while _frames < limitFrames:
-		if bool(view.get("heroView").get("_moving")):
+		if bool(view.get("HeroView").get("moving")):
 			return true
-		if not bool(view.get("inputView").SimPathPending()):
+		if not bool(view.get("InputView").SimPathPending()):
 			return false
 		_frames += 1
 		await get_tree().process_frame
-	return bool(view.get("heroView").get("_moving"))
+	return bool(view.get("HeroView").get("moving"))
 
 
 func WaitFinished(limitMs := 60000) -> void:
 	var _deadline := Time.get_ticks_msec() + limitMs
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 	await get_tree().process_frame
 

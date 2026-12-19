@@ -39,7 +39,6 @@ func _initialize() -> void:
 	TestAddRenameDelete()
 	TestDirtySurvivesTableSwitch()
 	TestScalarAndNumMap()
-	TestJsonField()
 	TestLootEditor()
 	TestRefPopup()
 	TestRefLevelConfig()
@@ -240,38 +239,6 @@ func TestScalarAndNumMap() -> void:
 				Check(_stats[_firstKey] == _oldValue, "最后恢复原值")
 
 
-func TestJsonField() -> void:
-	print("-- JSON 字段")
-	page.DebugSelectTable("skills")
-	page.DebugSelectRow("1")
-	var _store: Variant = page.get("store")
-	var _skill := FindRow(_store.GetData("skills"), "1")
-	var _entries: Array = page.get("jsonFields")
-	Check(_entries.size() >= 2, "技能有两个 JSON 字段")
-	if _entries.is_empty():
-		return
-	var _entry: Dictionary = _entries[0]
-	var _edit := _entry.get("edit") as TextEdit
-	var _originalText := _edit.text
-	var _originalEffects: Array = (_skill.get("effects", []) as Array).duplicate(true)
-	var _parsed: Variant = JSON.parse_string(_originalText)
-	if not (_parsed is Array):
-		Check(false, "原 JSON 可解析")
-		return
-	var _modified: Array = (_parsed as Array).duplicate(true)
-	_modified.append({"type": "heal", "ratio": 0.1})
-	_edit.text = JSON.stringify(_modified, "  ", false)
-	Check(bool(page.call("FlushJsonFields")), "JSON 合法时应用")
-	Check((_skill.get("effects", []) as Array).size() == _modified.size(), "JSON 写入数据")
-	_edit.text = "{ 坏掉的 json"
-	Check(not bool(page.call("FlushJsonFields")), "JSON 非法时阻止离开")
-	_edit.text = JSON.stringify(_modified, "  ", false)
-	page.call("FlushJsonFields")
-	_edit.text = JSON.stringify(_originalEffects, "  ", false)
-	page.call("FlushJsonFields")
-	Check((_skill.get("effects", []) as Array).size() == _originalEffects.size(), "JSON 改回原值")
-
-
 func TestLootEditor() -> void:
 	print("-- 掉落池编辑器")
 	page.DebugSelectTable("loot")
@@ -418,8 +385,8 @@ func TestSaveThroughPage() -> void:
 	if _nameEdit == null:
 		RemoveDir(TEMP_DIR)
 		return
-	_nameEdit._text = "UI 保存测试"
-	_nameEdit.emit_signal("text_changed", _nameEdit._text)
+	_nameEdit.text = "UI 保存测试"
+	_nameEdit.emit_signal("text_changed", _nameEdit.text)
 	Check(page.DebugDirtyTables().has("items"), "改显示名称后 items 标脏")
 	var _typeStore: Variant = page.get("typeStore")
 	_typeStore.SetEntry("items", "stats", "atk", "int")

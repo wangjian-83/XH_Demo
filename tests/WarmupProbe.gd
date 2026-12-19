@@ -33,8 +33,8 @@ func _process(_delta: float) -> void:
 
 
 func Run() -> void:
-	var _runtime = view.get("loader").get("_worldEvents")
-	var _log: VBoxContainer = view.get("hudView").get("hud").get("eventLog")
+	var _runtime = view.get("loader").get("worldEvents")
+	var _log: VBoxContainer = view.get("HudView").get("hud").get("eventLog")
 	await get_tree().create_timer(0.5).timeout
 	var _now := float(_runtime.get("nowHour"))
 	var _offsets: Array = []

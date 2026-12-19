@@ -111,7 +111,7 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 
-	var _map: Dictionary = _view.get("loader").get("map")
+	var _map: Dictionary = _view.get("loader").get("Map")
 	print("BENCH map seed=%d objects=%d tiles=%dx%d" % [
 		int(_map.get("seed", -1)),
 		(_map.get("objects", []) as Array).size(),
@@ -130,11 +130,11 @@ func Run() -> void:
 		# disaster_layer 没有自己的 _process，成本由视图 _process 直调；摘不掉也置不得 null。
 		# 替代测量：同一张图先量静默基线，再触发一场长持续台风量活跃轮，差值即天灾每帧开销。
 		# 若地图自带的 world_events 排班在基线期就落了灾，基线会被污染——只告警，不篡改世界。
-		var _pre: Array = _view.get("_env").call("Disasters")
+		var _pre: Array = _view.get("env").call("Disasters")
 		if not _pre.is_empty():
 			print("BENCH disaster warn: 基线前已有 %d 场天灾（排班抢先），基线可能被污染" % _pre.size())
 		var _idle: Dictionary = await BenchRound("disasterIdle")
-		var _mid: Array = _view.get("_env").call("Disasters")
+		var _mid: Array = _view.get("env").call("Disasters")
 		if not _mid.is_empty():
 			print("BENCH disaster warn: 基线期间排班落了 %d 场天灾，基线均值不可信" % _mid.size())
 		var _triggered := TriggerTyphoon(_view)
@@ -247,11 +247,11 @@ func Detach(view: Node, field: String, key: String) -> void:
 func TriggerTyphoon(view: Node) -> bool:
 	var _rng := RandomNumberGenerator.new()
 	_rng.randomize()
-	var _center: Vector2i = view.get("_env").call("PickDisasterCell", _rng, "typhoon")
+	var _center: Vector2i = view.get("env").call("PickDisasterCell", _rng, "typhoon")
 	if _center.x < 0:
 		_center = view.call("HeroCellNow")
-	view.get("_env").call("TriggerDisasterAt", &"typhoon", _center, 3, DISASTER_TEST_HOURS)
-	var _list: Array = view.get("_env").call("Disasters")
+	view.get("env").call("TriggerDisasterAt", &"typhoon", _center, 3, DISASTER_TEST_HOURS)
+	var _list: Array = view.get("env").call("Disasters")
 	var _items := 0
 	if not _list.is_empty():
 		var _disaster: Dictionary = _list[0]

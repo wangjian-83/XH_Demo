@@ -34,14 +34,14 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.3).timeout
-	var _runtime = view.get("loader").get("_worldEvents")
+	var _runtime = view.get("loader").get("worldEvents")
 	if _runtime == null:
 		print("PROBE runtime null")
 		get_tree().quit(1)
 		return
 	var _now := float(view.call("GameHours"))
 	print("PROBE mode=%s now=%.2f round_end=%.2f" % [
-		str(_runtime.get("_mode")), _now, float(_runtime.get("roundEnd"))])
+		str(_runtime.get("mode")), _now, float(_runtime.get("roundEnd"))])
 	var _weatherPeriods: Array = _runtime.get("weatherPeriods")
 	for _raw in _weatherPeriods:
 		var _e: Dictionary = _raw
@@ -54,7 +54,7 @@ func Run() -> void:
 		print("PROBE disaster %s next=%.2f (+%.2fh)" % [
 			str(_e["kind"]), float(_e["nextHour"]),
 			float(_e["nextHour"]) - _now])
-	var _log: VBoxContainer = view.get("hudView").get("hud").get("eventLog")
+	var _log: VBoxContainer = view.get("HudView").get("hud").get("eventLog")
 	print("PROBE log_before=%d" % _log.get_child_count())
 	for _step in [1.0, 5.0, 10.0, 20.0, 30.0, 60.0, 120.0, 240.0]:
 		_runtime.call("Tick", _now + _step)

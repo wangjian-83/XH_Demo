@@ -6,6 +6,8 @@ extends RefCounted
 var DeliverEvent: Callable = Callable()
 # 让指定说话人对目标说一句台词, 返回包含是否期待回应与台词编号的结果
 var SayLine: Callable = Callable()
+# 按住对话中的听话人, 参数为 NPC 编号/秒数/说话人编号, 让双方等上一句念完再继续
+var HoldDialogue: Callable = Callable()
 # 按 NPC 表编号找到对应的 actor 字典, uid 与该 NPC 自己的黑板一致
 var ActorOfNpc: Callable = Callable()
 # 把 actor 的 uid 还原成 NPC 表编号, uid 格式为 npc 加视图编号加对象编号

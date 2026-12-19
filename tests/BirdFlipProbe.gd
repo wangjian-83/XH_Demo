@@ -69,7 +69,7 @@ func Run() -> void:
 	add_child(_fx)
 	# 表现层自己也会 _process；关掉它，由探针逐帧手动推，保证同一输入每次跑结果一样。
 	_fx.set_process(false)
-	var _spr: Sprite2D = _fx.get("_sprite") as Sprite2D
+	var _spr: Sprite2D = _fx.get("sprite") as Sprite2D
 	Check(_spr != null, "spriteReady", "bird_fly_fx._ready 没有建出 Wings 精灵")
 	if _spr == null:
 		Finish()
@@ -229,7 +229,7 @@ func Sim(fx: Node2D, frames: int, mode: int) -> Dictionary:
 	var _mismatch := 0
 	var _badHeading := 0
 	var _prev := float(fx.call("Heading"))
-	var _spr: Sprite2D = fx.get("_sprite") as Sprite2D
+	var _spr: Sprite2D = fx.get("sprite") as Sprite2D
 	for _i in frames:
 		var _leg: Vector2
 		if mode == MODE_CIRCLE:

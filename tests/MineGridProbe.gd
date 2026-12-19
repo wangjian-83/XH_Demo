@@ -68,19 +68,19 @@ func Run() -> void:
 		str(_saved.get("id", "")), _mapW, _mapH, int(_saved.get("seed", 0)), _allObjects.size()])
 	# 换图：view 的 map/_map_w/_map_h 指向存档图；共享登记原地清空后按产品顺序重收，
 	# 网格交给产品自己的分帧协程 _build_grid_staged（探针只等它跑完）。
-	view.get("loader").set("map", _saved)
-	view.get("loader").set("_mapW", _mapW)
-	view.get("loader").set("_mapH", _mapH)
-	var _stream = view.get("loader").get("objectStream")
-	var _disaster = view.get("loader").get("disasterLayer")
-	var _byCell: Dictionary = view.get("loader").get("_objectsByCell")
+	view.get("loader").set("Map", _saved)
+	view.get("loader").set("MapW", _mapW)
+	view.get("loader").set("MapH", _mapH)
+	var _stream = view.get("loader").get("ObjectStream")
+	var _disaster = view.get("loader").get("DisasterLayer")
+	var _byCell: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
 	if _stream == null or _disaster == null:
 		print("PROBE object stream / disaster layer missing")
 		get_tree().quit(1)
 		return
 	_stream.call("ConfigureMap", _saved, _mapW, _mapH, view.get("MapRoot"), view.get("MapClip"),
-		_byCell, _footprints, view.get("loader").get("_debris"), _disaster.call("Scorched"))
+		_byCell, _footprints, view.get("loader").get("debris"), _disaster.call("Scorched"))
 	_byCell.clear()
 	_footprints.clear()
 	(_stream.call("Specs") as Dictionary).clear()
@@ -92,12 +92,12 @@ func Run() -> void:
 	view.get("loader").call("BuildGridStaged")
 	var _deadline := Time.get_ticks_msec() + 120000
 	while Time.get_ticks_msec() < _deadline:
-		var _probeGrid: AStarGrid2D = view.get("loader").get("_grid")
-		if _probeGrid != null and _disaster.get("_grid") == _probeGrid:
+		var _probeGrid: AStarGrid2D = view.get("loader").get("grid")
+		if _probeGrid != null and _disaster.get("grid") == _probeGrid:
 			break
 		await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	if _grid == null or _disaster.get("_grid") != _grid:
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	if _grid == null or _disaster.get("grid") != _grid:
 		print("PROBE grid build timeout")
 		get_tree().quit(1)
 		return

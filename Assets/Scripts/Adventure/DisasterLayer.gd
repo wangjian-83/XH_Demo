@@ -237,9 +237,10 @@ func TriggerDisasterAt(kind: StringName, center: Vector2i, radius: int,
 		&"typhoon":
 			DisasterTyphoon(center, radius,
 				durationHours if durationHours > 0.0 else TYPHOON_DURATION_HOURS)
-		# 雷击,小范围焦土并压暗物件 .
+		# 雷击只添加陆地焦痕视觉效果 .
 		&"thunder":
 			DisasterThunder(center)
+			return
 		# 火山,按不规则团块换熔岩地表 .
 		&"volcano":
 			DisasterScar(DisasterBlob(center, radius, 1.0), ADVENTURE_MODEL_DEFINE.LAVA,
@@ -306,25 +307,19 @@ func Pw(label: String) -> void:
 	_perf.call("Lap", label)
 
 
-# 雷击,落点一片烧成焦土,地表变成废墟,附近立绘压暗并记进 scorched,重进视野仍暗,定身由视图另接 .
+# 雷击只标记陆地焦痕，地形和寻路数据保持原样。
 func DisasterThunder(center: Vector2i) -> void:
-	# 以落点为中心生成 2 格半径的焦土团块 .
+	# 以落点为中心生成 2 格半径的焦痕团块。
 	var _doomed := DisasterBlob(center, 2, 1.0)
+	# 水域保留原来的地形和纹理。
+	for rawCell in _doomed.keys():
+		var cell: Vector2i = rawCell
+		if WORLD_LOGIC.TerrainAt(map, cell) == ADVENTURE_MODEL_DEFINE.WATER:
+			_doomed.erase(cell)
 	if _doomed.is_empty():
 		return
-	# 把受灾格的地表换成废墟 .
-	Pw("灾:换地表")
-	ScarTerrain(_doomed, ADVENTURE_MODEL_DEFINE.RUIN)
-	Pw("灾:压暗")
 	DarkenObjects(_doomed)
-	# 刷视图,重排物件并刷新信息 .
-	resort.call()
-	if RangeActive.call():
-		closeMoveRange.call()
-	patchMinimap.call(_doomed.keys())
-	updateMinimap.call()
-	showCellInfo.call(HeroCell.call())
-	setHint.call("雷击：%d 格变成焦土" % _doomed.size())
+	setHint.call("雷击：%d 格留下焦痕" % _doomed.size())
 
 
 # 换地表,物件留着 .
@@ -410,6 +405,19 @@ func ClearLane(lane: Dictionary) -> void:
 			ObjectStream.ReleaseCell(_cell)
 
 
+# 恢复或添加陆地焦痕，使用地表贴图的绿色通道保存视觉标记。
+func MarkScorchedCell(cell: Vector2i) -> void:
+	if not WORLD_LOGIC.InBounds(cell, MapW, MapH) or WORLD_LOGIC.TerrainAt(map, cell) == ADVENTURE_MODEL_DEFINE.WATER:
+		return
+	scorched[cell] = true
+	if typeImage != null:
+		var pixel := typeImage.get_pixelv(cell)
+		pixel.g = 1.0
+		typeImage.set_pixelv(cell, pixel)
+		if typeTexture != null:
+			typeDirty = true
+
+
 # 雷击过的地方,立绘压成暗色,但都留在原位 .
 func DarkenObjects(doomed: Dictionary) -> void:
 	# 压暗颜色,后面会叠上原来的透明度 .
@@ -418,7 +426,7 @@ func DarkenObjects(doomed: Dictionary) -> void:
 	for _rawCell in doomed.keys():
 		# 当前受灾格坐标 .
 		var _cell: Vector2i = _rawCell
-		scorched[_cell] = true
+		MarkScorchedCell(_cell)
 		# 遍历格上挂着的每个显示 token .
 		for _rawToken in ObjectStream.CellTokens().get(_cell, []):
 			if _rawToken is Control and is_instance_valid(_rawToken):
@@ -682,15 +690,15 @@ func UpdateTyphoonVisual(delta: float) -> void:
 		# 台风底部格心换算成世界像素坐标 .
 		var _base := WORLD_LOGIC.CellCenter(Vector2i(_disaster["center"]), MapH, tile)
 		typhoonVisualCenter = MapRoot.position + _base * CameraZoom
-		_material.set_shader_parameter("base_radius",
+		_material.set_shader_parameter("baseRadius",
 			float(_disaster["radius"]) * CELL_DIAGONAL * CameraZoom * 0.50)
-		_material.set_shader_parameter("height_px", 900.0 * CameraZoom)
+		_material.set_shader_parameter("heightPx", 900.0 * CameraZoom)
 	# 按淡入淡出速度推进风柱透明度 .
 	typhoonFade = move_toward(typhoonFade, 1.0 if _active else 0.0, delta * 1.6)
 	typhoonRect.visible = typhoonFade > 0.005
 	if not typhoonRect.visible:
 		return
-	_material.set_shader_parameter("rect_px", typhoonRect.size)
+	_material.set_shader_parameter("rectPx", typhoonRect.size)
 	_material.set_shader_parameter("center", typhoonVisualCenter)
 	_material.set_shader_parameter("strength", typhoonFade)
 
@@ -1013,6 +1021,8 @@ func ScarTerrain(doomed: Dictionary, terrainId: int) -> void:
 		# 当前受灾格坐标 .
 		var _cell: Vector2i = _rawCell
 		(_tiles[_cell.y] as Array)[_cell.x] = terrainId
+		# 地形被其他灾害替换时清除旧焦痕。
+		scorched.erase(_cell)
 		if typeImage != null:
 			typeImage.set_pixel(_cell.x, _cell.y, _pixel)
 	if typeTexture != null and typeImage != null:

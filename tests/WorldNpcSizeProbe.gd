@@ -34,16 +34,16 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 
-	var _specsByCell: Dictionary = _view.get("loader").get("objectStream").Specs()
+	var _specsByCell: Dictionary = _view.get("loader").get("ObjectStream").Specs()
 	for _c in _specsByCell:
 		for _spec in _specsByCell[_c]:
 			if _spec is Dictionary and str(_spec.get("key", "")).begins_with("monster:"):
 				print("WNP spec %s size=%s shadow=%s" % [_spec.get("key"), _spec.get("size"), _spec.get("shadow")])
-	var _heroSprite: TextureRect = _view.get("heroView").get("heroSprite")
+	var _heroSprite: TextureRect = _view.get("HeroView").get("heroSprite")
 	var _drawn: Rect2 = _view.call("FitTexture", _heroSprite.size, _heroSprite.texture, Vector2.ZERO)
 	print("WNP hero box=%s drawn=%s scale=%s" % [_heroSprite.size, _drawn.size, _heroSprite.scale])
 
-	var _byCell: Dictionary = _view.get("loader").get("_objectsByCell")
+	var _byCell: Dictionary = _view.get("loader").get("ObjectsByCell")
 	var _target := Vector2i(-1, -1)
 	for _c in _byCell:
 		var _obj: Variant = _byCell[_c]
@@ -53,8 +53,8 @@ func Run() -> void:
 	print("WNP monster cell=%s objects=%d" % [_target, _byCell.size()])
 	if _target.x >= 0 and DisplayServer.get_name() != "headless":
 		var _stand := _target + Vector2i(2, 0)
-		_view.get("heroView").set("_heroCell", _stand)
-		var _token: Control = _view.get("heroView").get("_heroToken")
+		_view.get("HeroView").set("HeroCell", _stand)
+		var _token: Control = _view.get("HeroView").get("HeroToken")
 		_token.position = _view.call("HeroPos", _stand)
 		await get_tree().create_timer(1.6).timeout
 		await RenderingServer.frame_post_draw

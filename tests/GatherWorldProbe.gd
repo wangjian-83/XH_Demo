@@ -38,7 +38,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.5).timeout
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _target: Dictionary = {}
 	for _raw in _store.All():
 		if not (_raw is Dictionary):
@@ -74,13 +74,13 @@ func Run() -> void:
 		Finish()
 		return
 	var _before: int = int(_store.Count())
-	view.get("inputView").call("TeleportHero", _stand)
+	view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _ok = view.call("InputInteract")
 	Check(_ok == true, "E 受理采集")
 	await get_tree().create_timer(0.25).timeout
-	var _loading = view.get("hudView").get("gatherLoading")
+	var _loading = view.get("HudView").get("gatherLoading")
 	Check(_loading != null and is_instance_valid(_loading)
 		and _loading.call("IsRunning") == true, "采集读条正在跑")
 	await get_tree().create_timer(1.5).timeout

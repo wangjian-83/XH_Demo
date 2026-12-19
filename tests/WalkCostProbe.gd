@@ -35,20 +35,20 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	# 站到社交测试组，让 6 个 NPC 与附近怪都处于活跃窗。
-	view.get("inputView").call("TeleportHero", Vector2i(132, 295))
+	view.get("InputView").call("TeleportHero", Vector2i(132, 295))
 	await get_tree().create_timer(1.5).timeout
 	view.set_process(false)
-	var _units: Dictionary = view.get("_npc").get("npcUnits")
-	var _monsters: Dictionary = view.get("_monster").get("monsterBrains")
+	var _units: Dictionary = view.get("npc").get("NpcUnits")
+	var _monsters: Dictionary = view.get("monster").get("monsterBrains")
 	print("== scene: npcs=%d monster_brains=%d objects=%d"
-		% [_units.size(), _monsters.size(), view.get("loader").get("objectStore").count()])
+		% [_units.size(), _monsters.size(), view.get("loader").get("ObjectStore").Count()])
 
-	Bench("tickNpcUnits", func() -> void: view.get("_npc").call("TickNpcUnits", 0.016), 60)
-	Bench("tickMonsterAi", func() -> void: view.get("_monster").call("TickMonsterAI", 0.016), 60)
-	Bench("tickMemberAi", func() -> void: view.get("_team").call("TickMemberAI", 0.016), 60)
-	Bench("updateHeroWalk", func() -> void: view.get("heroView").call("UpdateHeroWalk", 0.016), 60)
-	Bench("tickWorldMarkers", func() -> void: view.get("_npc").call("TickWorldMarkers", 0.016), 60)
-	Bench("syncHeroXray", func() -> void: view.get("heroView").call("SyncHeroXray"), 60)
+	Bench("tickNpcUnits", func() -> void: view.TickNpcUnits(0.016), 60)
+	Bench("tickMonsterAi", func() -> void: view.get("monster").call("TickMonsterAI", 0.016), 60)
+	Bench("tickMemberAi", func() -> void: view.get("team").call("TickMemberAI", 0.016), 60)
+	Bench("updateHeroWalk", func() -> void: view.get("HeroView").call("UpdateHeroWalk", 0.016), 60)
+	Bench("tickWorldMarkers", func() -> void: view.TickWorldMarkers(0.016), 60)
+	Bench("syncHeroXray", func() -> void: view.get("HeroView").call("SyncHeroXray"), 60)
 	var _interaction = view.get("loader").get("interaction")
 	if _interaction != null:
 		Bench("interaction.poll", func() -> void: _interaction.PollInteractions(), 60)
@@ -57,14 +57,14 @@ func Run() -> void:
 	for _rawKey in _units.keys():
 		var _unit: Dictionary = _units[_rawKey]
 		var _label := "%s(%s)" % [str(_rawKey), str(_unit.get("ai", ""))]
-		Bench("  ctx " + _label, func() -> void: view.get("_npc").call("NpcCtx", _unit), 30)
-		Bench("  occlusion " + _label, func() -> void: view.get("_npc").call("UpdateNpcOcclusion", _unit), 30)
+		Bench("  ctx " + _label, func() -> void: view.NpcCtx(_unit), 30)
+		Bench("  occlusion " + _label, func() -> void: view.UpdateNpcOcclusion(_unit), 30)
 		var _from: Vector2i = _unit.get("cell", Vector2i(-1, -1))
-		var _to: Vector2i = view.get("heroView").get("_heroCell")
+		var _to: Vector2i = view.get("HeroView").get("HeroCell")
 		if _from.x >= 0 and _to.x >= 0:
 			Bench("  path " + _label + "→hero", func() -> void: view.call("FindPath", _from, _to), 5)
 	# 怪：逐只到主角寻路（monster_brain 追人时同一入口）
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _slowCell := Vector2i(-1, -1)
 	var _monsterKeys: Array = _monsters.keys()
 	for _key in _monsterKeys:
@@ -77,7 +77,7 @@ func Run() -> void:
 		if _obj.is_empty():
 			continue
 		var _from := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))
-		var _to: Vector2i = view.get("heroView").get("_heroCell")
+		var _to: Vector2i = view.get("HeroView").get("HeroCell")
 		if _from.x >= 0:
 			Bench("  path monster %s→hero" % _keyS, func() -> void: view.call("FindPath", _from, _to), 3)
 	if _monsterKeys.size() > 0:
@@ -93,7 +93,7 @@ func Run() -> void:
 			if _obj.is_empty():
 				continue
 			var _from := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))
-			var _to: Vector2i = view.get("heroView").get("_heroCell")
+			var _to: Vector2i = view.get("HeroView").get("HeroCell")
 			if _from.x < 0:
 				continue
 			var _t0 := Time.get_ticks_usec()
@@ -104,19 +104,19 @@ func Run() -> void:
 				_slowCell = _from
 		print("== worst monster path %.2fms from %s" % [_worstMs, str(_slowCell)])
 		if _slowCell.x >= 0:
-			var _to: Vector2i = view.get("heroView").get("_heroCell")
-			var _monsterWorldFacade = view.get("_monster").get("monsterWorld")
+			var _to: Vector2i = view.get("HeroView").get("HeroCell")
+			var _monsterWorldFacade = view.get("monster").get("monsterWorld")
 			if _monsterWorldFacade != null:
 				Bench("  monster facade path (settings budget)",
 					func() -> void: _monsterWorldFacade.path.call(_slowCell, _to), 3)
 			Bench("  view _find_path_budgeted(400)",
 				func() -> void: view.get("loader").call("FindPathBudgeted", _slowCell, _to, 400), 3)
 			for _budget in [-1, 2000, 1200, 600, 300]:
-				var _grid = view.get("loader").get("_grid")
-				var _gates: Array = view.get("loader").get("gatePairs")
-				var _mp: Dictionary = view.get("loader").get("map")
-				var _mw := int(view.get("loader").get("_mapW"))
-				var _mh := int(view.get("loader").get("_mapH"))
+				var _grid = view.get("loader").get("grid")
+				var _gates: Array = view.get("loader").get("GatePairs")
+				var _mp: Dictionary = view.get("loader").get("Map")
+				var _mw := int(view.get("loader").get("MapW"))
+				var _mh := int(view.get("loader").get("MapH"))
 				var _label := "  budgeted path budget=%s" % str(_budget)
 				Bench(_label, func() -> void:
 					WORLD_LOGIC_SCRIPT.FindPath(_slowCell, _to, _grid, _gates, _mp, _mw, _mh,

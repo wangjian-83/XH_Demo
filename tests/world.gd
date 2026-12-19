@@ -45,7 +45,7 @@ func Run() -> void:
 	var _groundMaterial: ShaderMaterial = _ground.material as ShaderMaterial if _ground != null else null
 	Check(_groundMaterial != null, "地面着色器已挂上")
 	if _groundMaterial != null:
-		Check(_groundMaterial.get_shader_parameter("map_size") == Vector2(_mapW, _mapH), "着色器地图尺寸一致")
+		Check(_groundMaterial.get_shader_parameter("mapSize") == Vector2(_mapW, _mapH), "着色器地图尺寸一致")
 	var _hud: CanvasLayer = _view.get_node_or_null("UIViewCenter") as CanvasLayer
 	Check(_hud != null and _hud.layer > 0, "UI 独立 CanvasLayer（layer=%d）" % (_hud.layer if _hud != null else -1))
 	var _minimapPanel: Node = _view.get_node_or_null("UIViewCenter/WorldHud/MiniPanel")

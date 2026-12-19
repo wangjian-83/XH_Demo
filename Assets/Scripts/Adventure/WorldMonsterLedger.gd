@@ -6,15 +6,19 @@ extends RefCounted
 const TYPE_MONSTER := "monster"
 # 补刷找最近空格时的搜索半径,按切比雪夫环向外找 .
 const RESPAWN_SEARCH_RADIUS := 8
-# 活跃窗半径,单位是块,1 表示以玩家所在块为中心的 3x3 区域 .
-const ACTIVE_WINDOW := 1
 
 @warning_ignore("shadowed_global_identifier")
 # 世界逻辑脚本,用来算格子所属的块 .
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
 
+# 与 NPC 共用活跃窗口半径。
+const ACTIVE_WINDOW := WORLD_LOGIC.activeWindowBlocks
+
 # 全部怪物槽位,键是怪物 id,值是槽位字典 .
 var slots: Dictionary = {}
+
+# 由世界装配时注入的窗口半径。
+var activeWindowBlocks := ACTIVE_WINDOW
 # 场景物件仓库,槽位增删挪都跟着它同步 .
 var store = null
 # 取当前天数的回调,没灌时按第 0 天算 .
@@ -38,8 +42,10 @@ var byBlock: Dictionary = {}
 # 灌入仓库和取天数以及拆件和补刷等回调,并把仓库里现有的怪全部登记成活槽 .
 func Setup(store, dayOf: Callable = Callable(), despawnOf: Callable = Callable(),
 		spawnOf: Callable = Callable(), levelOf: Callable = Callable(),
-		levelSpread: int = 2, levelLo: int = 0, levelHi: int = 0) -> void:
+		levelSpread: int = 2, levelLo: int = 0, levelHi: int = 0,
+		windowBlocks: int = ACTIVE_WINDOW) -> void:
 	# 记下仓库和取天数回调,并把等级浮动和上下限夹到合理范围 .
+	activeWindowBlocks = maxi(windowBlocks, 0)
 	self.store = store
 	self.dayOf = dayOf
 	dynamicSpread = clampi(levelSpread, 0, 20)
@@ -87,9 +93,7 @@ func Register(obj: Dictionary) -> Dictionary:
 		"teamId": str(obj.get("teamId", "")),
 		"teamKind": str(obj.get("teamKind", "enemy")),
 		"teamLeader": bool(obj.get("teamLeader", true)),
-		# 精英和目标覆盖字段必须进槽,补刷时只按槽位重造物件,
-		# 漏带 AI 覆盖字段会让精英复活后退化成普通野怪 .
-		"worldAi": str(obj.get("worldAi", "")),
+		# 队伍和目标覆盖字段必须进槽,补刷时只按槽位重造物件,漏带会让精英复活后退化成普通野怪 .
 		"targetKind": str(obj.get("targetKind", "")),
 		"targetId": str(obj.get("targetId", "")),
 		"engageMode": str(obj.get("engageMode", "")),
@@ -258,9 +262,9 @@ func ActiveWindowIds(centerCell: Vector2i) -> Array:
 	# 收集活跃窗内的怪物 id
 	var _out: Array = []
 	# 纵向扫过窗口内的块偏移
-	for _dy in range(-ACTIVE_WINDOW, ACTIVE_WINDOW + 1):
+	for _dy in range(-activeWindowBlocks, activeWindowBlocks + 1):
 		# 横向扫过窗口内的块偏移
-		for _dx in range(-ACTIVE_WINDOW, ACTIVE_WINDOW + 1):
+		for _dx in range(-activeWindowBlocks, activeWindowBlocks + 1):
 			# 取出这个块里的怪物索引桶
 			var _bucket: Dictionary = byBlock.get(_center + Vector2i(_dx, _dy), {})
 			# 把桶里的怪物 id 全部收进来
@@ -319,7 +323,6 @@ func TryRespawn(slot: Dictionary) -> bool:
 		"teamId": str(slot.get("teamId", "")),
 		"teamKind": str(slot.get("teamKind", "enemy")),
 		"teamLeader": bool(slot.get("teamLeader", true)),
-		"worldAi": str(slot.get("worldAi", "")),
 		"targetKind": str(slot.get("targetKind", "")),
 		"targetId": str(slot.get("targetId", "")),
 		"engageMode": str(slot.get("engageMode", "")),

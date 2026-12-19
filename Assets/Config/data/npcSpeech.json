@@ -214,6 +214,42 @@
       "tone": "calm",
       "seconds": 3.2,
       "expectsResponse": false
+    },
+    "kouzhong.startle": {
+      "text": "原来是你！",
+      "tone": "calm",
+      "seconds": 3.2,
+      "expectsResponse": true
+    },
+    "songyuzhi.trade": {
+      "text": "我们来作个交易吧！",
+      "tone": "calm",
+      "seconds": 3.2,
+      "expectsResponse": true
+    },
+    "kouzhong.tease": {
+      "text": "若是用你的身体来做交易，就可免谈，因为寇爷我是不受女色引诱的高手。原来缠着本少爷大脚的是美人儿你的软鞭。真厉害，平时是否扎在你的小蛮腰上？",
+      "tone": "calm",
+      "seconds": 6.0,
+      "expectsResponse": true
+    },
+    "songyuzhi.warn": {
+      "text": "不要这么得意！你的功夫还未足可胜我，只不过我失于轻敌，摸不透你的底子，仓促误事罢了！你若再对我说轻薄话，又或对我再有进一步的不轨行动，除非事后杀了我，否则必让你祸患无穷。",
+      "tone": "angry",
+      "seconds": 7.0,
+      "expectsResponse": true
+    },
+    "kouzhong.mock": {
+      "text": "你倒像在鼓励我仍可继续压着你动人的身体？对你们高门大族的仕女来说，给我这个连寒门都谈不上的小子这么占尽便宜，该有足够理由去自尽才对呢！",
+      "tone": "calm",
+      "seconds": 6.5,
+      "expectsResponse": true
+    },
+    "songyuzhi.calm": {
+      "text": "横竖给你压着，多压半晌又有什么关系。好了！可以谈正事了吗？",
+      "tone": "calm",
+      "seconds": 5.0,
+      "expectsResponse": false
     }
   }
 }

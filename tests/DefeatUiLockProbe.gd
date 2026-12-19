@@ -78,7 +78,7 @@ func TestBattleEscape(_data: FakeData) -> void:
 	var _overlay := DEFEAT_SCENE.instantiate()
 	_tactics.add_child(_overlay)
 	_tactics.defeatOverlay = _overlay
-	_tactics._finished = true
+	_tactics.finished = true
 	var _service := BATTLE_SERVICE.new()
 	_service.prepared = true
 	_tactics._service = _service
@@ -95,7 +95,7 @@ func TestBattleDoubleRevive(data: FakeData) -> void:
 	var _overlay := DEFEAT_SCENE.instantiate()
 	_tactics.add_child(_overlay)
 	_tactics.defeatOverlay = _overlay
-	_tactics._finished = true
+	_tactics.finished = true
 	var _service := BATTLE_SERVICE.new()
 	_service.prepared = true
 	_tactics._service = _service

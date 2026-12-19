@@ -1,0 +1,6 @@
+{
+	"res://Assets/Resources/MapData/world.json": {
+		"previewPath": "res://EditorPreview/world.preview.json",
+		"templateHash": "d8380177e2f9ce1083cf58b2d5d6f2daa5b9b3cd323dc515df3e81f008625d51"
+	}
+}

@@ -36,6 +36,8 @@ const EVENT_LINES := 4
 const EVENT_LINE_H := 18
 # 事件行距 .
 const EVENT_LINE_SEP := 1
+const chatNameColor := Color(0.40, 0.73, 1.0, 1.0)
+const chatTextColor := Color(0.80, 0.86, 0.95, 1.0)
 # 底栏上下边距 .
 const BAR_MARGIN_V := 12
 # 底栏总高 .
@@ -101,6 +103,11 @@ var whisperTargets: Array[String] = []
 var whisperTarget := ""
 # 弹窗历史, 每条记频道与子频道 .
 var chatHistory: Array[Dictionary] = []
+var chatAutoFollow := true
+var chatLayoutQueued := false
+var chatRemovedHeight := 0.0
+var chatNamesByInitial: Dictionary = {}
+var chatNamesLoaded := false
 # 聊天空格样式 .
 var chatEmptyStyle: StyleBoxEmpty = null
 # 身边可交互物件 .
@@ -148,6 +155,7 @@ func _ready() -> void:
 	chatInput.gui_input.connect(OnChatInputGuiInput)
 	chatToggle.pressed.connect(ToggleChatPanel)
 	chatPopupClose.pressed.connect(ToggleChatPanel)
+	chatScroll.get_v_scroll_bar().value_changed.connect(onChatScrollChanged)
 	# 接四个频道切换按钮 .
 	channelWorld.pressed.connect(SetChatChannel.bind(CHANNEL_WORLD))
 	channelPrivate.pressed.connect(SetChatChannel.bind(CHANNEL_PRIVATE))
@@ -191,6 +199,8 @@ func PushEvent(text: String) -> void:
 	# 新事件行标签 .
 	var _label := Label.new()
 	_label.text = text
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_label.add_theme_font_size_override("font_size", 13)
 	_label.add_theme_color_override("font_color", Color(0.86, 0.82, 0.70))
 	eventLog.add_child(_label)
@@ -203,18 +213,26 @@ func PushEvent(text: String) -> void:
 
 
 # 追加一条聊天, 空 channel 为系统消息 .
-func PushChat(text: String, channel: String = "", subchannel: String = "") -> void:
+func PushChat(text: String, channel: String = "", subchannel: String = "", speakerName: String = "", targetName: String = "") -> void:
+	registerChatName(speakerName)
+	registerChatName(targetName)
+	if channel == CHANNEL_WORLD and subchannel.is_empty():
+		subchannel = WORLD_SUBCHANNELS[0]
 	if channel == CHANNEL_PRIVATE and not subchannel.is_empty():
 		RegisterWhisperTarget(subchannel)
-	chatHistory.append({"text": text, "channel": channel, "subchannel": subchannel})
+	chatHistory.append({"text": text, "channel": channel, "subchannel": subchannel, "speakerName": speakerName, "targetName": targetName})
 	while chatHistory.size() > 60:
 		chatHistory.pop_front()
 	# 追加到底栏聊天日志 .
-	AppendChatLine(chatLog, text)
+	if not chatAutoFollow and chatLog.get_child_count() >= 60:
+		var oldest := chatLog.get_child(0) as Control
+		chatRemovedHeight += oldest.size.y + chatLog.get_theme_constant("separation")
+	chatLayoutQueued = true
+	AppendChatLine(chatLog, text, speakerName, targetName)
 	if chatPopup != null and chatPopup.visible and EntryShows({"channel": channel, "subchannel": subchannel}):
-		AppendChatLine(popupLog, text)
+		AppendChatLine(popupLog, text, speakerName, targetName)
 		ScrollToBottom(popupScroll)
-	ScrollToBottom(chatScroll)
+	queueChatLayout()
 
 
 # 切换主频道并重建侧栏与历史 .
@@ -264,7 +282,7 @@ func RebuildPopupLog() -> void:
 	# 重放符合当前频道的历史 .
 	for _entry in chatHistory:
 		if EntryShows(_entry):
-			AppendChatLine(popupLog, str(_entry.get("text", "")))
+			AppendChatLine(popupLog, str(_entry.get("text", "")), str(_entry.get("speakerName", "")), str(_entry.get("targetName", "")))
 
 
 # 重建侧栏, 世界列子频道私聊列对象 .
@@ -351,20 +369,86 @@ func UpdateChatHint() -> void:
 
 
 # 往日志追加一行 .
-func AppendChatLine(log: VBoxContainer, text: String) -> void:
+func AppendChatLine(log: VBoxContainer, text: String, speakerName: String = "", targetName: String = "") -> void:
 	if log == null:
 		return
 	# 新聊天行标签 .
-	var _label := Label.new()
-	_label.text = text
-	_label.add_theme_font_size_override("font_size", 13)
-	_label.add_theme_color_override("font_color", Color(0.80, 0.86, 0.95))
+	var _label := RichTextLabel.new()
+	_label.fit_content = true
+	_label.scroll_active = false
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_label.add_theme_font_size_override("normal_font_size", 13)
+	_label.add_theme_color_override("default_color", chatTextColor)
+	registerChatName(speakerName)
+	registerChatName(targetName)
+	for part in chatTextParts(text):
+		if bool(part["isName"]):
+			_label.push_color(chatNameColor)
+		_label.add_text(str(part["text"]))
+		if bool(part["isName"]):
+			_label.pop()
 	log.add_child(_label)
 	while log.get_child_count() > 60:
 		# 超出上限的最旧行 .
 		var _oldest := log.get_child(0)
 		log.remove_child(_oldest)
 		_oldest.queue_free()
+
+
+func registerChatName(rawName: String) -> void:
+	var nameText := rawName.strip_edges()
+	if nameText.length() < 2 or nameText == "我":
+		return
+	var initial := nameText.substr(0, 1)
+	var names: Array = chatNamesByInitial.get(initial, [])
+	if names.has(nameText):
+		return
+	names.append(nameText)
+	names.sort_custom(func(a: String, b: String) -> bool: return a.length() > b.length())
+	chatNamesByInitial[initial] = names
+
+
+func loadChatNames() -> void:
+	if not chatNamesLoaded and DataMgr.IsLive():
+		var table: Variant = DataMgr.Instance.Table("npcs")
+		var rows: Array = table.values() if table is Dictionary else table if table is Array else []
+		for row in rows:
+			if not (row is Dictionary):
+				continue
+			var nameText := str((row as Dictionary).get("name", ""))
+			registerChatName(nameText)
+		chatNamesLoaded = table != null
+	if is_instance_valid(Kernel) and Kernel.Roster != null:
+		for entry in Kernel.Roster.List():
+			if entry is Dictionary:
+				registerChatName(str((entry as Dictionary).get("id", "")))
+
+
+func chatTextParts(text: String) -> Array[Dictionary]:
+	loadChatNames()
+	var parts: Array[Dictionary] = []
+	var plainStart := 0
+	var index := 0
+	while index < text.length():
+		var matchName := ""
+		for candidate in chatNamesByInitial.get(text.substr(index, 1), []):
+			var candidateName := str(candidate)
+			if text.substr(index, candidateName.length()) == candidateName:
+				matchName = candidateName
+				break
+		if matchName.is_empty():
+			index += 1
+			continue
+		if index > plainStart:
+			parts.append({"text": text.substr(plainStart, index - plainStart), "isName": false})
+		parts.append({"text": matchName, "isName": true})
+		index += matchName.length()
+		plainStart = index
+	if plainStart < text.length():
+		parts.append({"text": text.substr(plainStart), "isName": false})
+	return parts
 
 
 # 设置英雄行文本 .
@@ -515,19 +599,69 @@ func IsChatOpen() -> bool:
 	return chatPopup != null and chatPopup.visible
 
 
-# 底栏聊天列只读穿透, 输入只走弹窗 .
+# 底栏聊天允许滚动，输入只走弹窗。
 func ApplyChatInputMode() -> void:
 	if chatPopup == null:
 		return
 	chatScroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	offset_top = -float(BAR_H_NORMAL)
-	# 聊天列各级都穿透鼠标 .
-	for _node in [chatRoot, chatMargin, chatBox, chatScroll]:
+	for _node in [chatRoot, chatMargin, chatBox]:
 		(_node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chatScroll.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chatLog.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if chatEmptyStyle == null:
 		chatEmptyStyle = StyleBoxEmpty.new()
 	chatRoot.add_theme_stylebox_override("panel", chatEmptyStyle)
+
+
+func _input(event: InputEvent) -> void:
+	if chatScroll == null or not chatScroll.is_visible_in_tree() or IsChatOpen():
+		return
+	var pointer := Vector2.ZERO
+	var movement := 0.0
+	if event is InputEventMouseButton and event.pressed \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		pointer = event.position
+		var direction := -1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0
+		movement = direction * 48.0 * (event.factor if event.factor > 0.0 else 1.0)
+	elif event is InputEventPanGesture:
+		pointer = event.position
+		movement = event.delta.y * 24.0
+	else:
+		return
+	if UIMgr.IsLive() and UIMgr.Instance.IsModalOpen():
+		return
+	var localPoint := chatScroll.get_global_transform_with_canvas().affine_inverse() * pointer
+	if not Rect2(Vector2.ZERO, chatScroll.size).has_point(localPoint):
+		return
+	chatScroll.scroll_vertical += roundi(movement)
+	var bar := chatScroll.get_v_scroll_bar()
+	chatAutoFollow = bar.value >= bar.max_value - bar.page - 1.0
+	get_viewport().set_input_as_handled()
+
+
+func onChatScrollChanged(value: float) -> void:
+	if chatLayoutQueued:
+		return
+	var bar := chatScroll.get_v_scroll_bar()
+	chatAutoFollow = value >= bar.max_value - bar.page - 1.0
+
+
+func queueChatLayout() -> void:
+	if chatLayoutPending:
+		return
+	chatLayoutPending = true
+	await get_tree().process_frame
+	if chatAutoFollow:
+		chatScroll.scroll_vertical = int(chatScroll.get_v_scroll_bar().max_value)
+	elif chatRemovedHeight > 0.0:
+		chatScroll.scroll_vertical = maxi(0, chatScroll.scroll_vertical - int(chatRemovedHeight))
+	chatRemovedHeight = 0.0
+	chatLayoutQueued = false
+	chatLayoutPending = false
+
+
+var chatLayoutPending := false
 
 
 # 滚到滚动区底部 .

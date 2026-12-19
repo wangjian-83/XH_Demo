@@ -70,7 +70,7 @@ func Run() -> void:
 			_assets.trees[_treeId] = _definition
 	module = FakeModule.new()
 	module.assetsRef = _assets
-	Check(service.setup(module), "service.setup 成功（情绪数据已载入）")
+	Check(service.Setup(module), "service.setup 成功（情绪数据已载入）")
 	TestSocketDefault()
 	TestPlugRoundtrip()
 	TestMemoryShell()
@@ -128,11 +128,11 @@ func TestPlugRoundtrip() -> void:
 ## remember 只进内存表（权重累加 + 次数），snapshot 深拷贝，不写任何存档。
 func TestMemoryShell() -> void:
 	var _badNull = MEMORY_SERVICE_SCRIPT.new()
-	Check(_badNull.setup(null) == false, "空壳 setup(null) → false")
+	Check(_badNull.Setup(null) == false, "空壳 setup(null) → false")
 	var _badAssets = MEMORY_SERVICE_SCRIPT.new()
-	Check(_badAssets.setup(FakeModule.new()) == false, "空壳 setup（module 无 assets）→ false")
+	Check(_badAssets.Setup(FakeModule.new()) == false, "空壳 setup（module 无 assets）→ false")
 	var _shell = MEMORY_SERVICE_SCRIPT.new()
-	Check(_shell.setup(module), "空壳 setup 成功")
+	Check(_shell.Setup(module), "空壳 setup 成功")
 	var _shellBias: float = _shell.Bias("k", "player")
 	Check(_shellBias == 1.0, "空壳 bias 恒 1.0", str(_shellBias))
 	_shell.Remember("k", "gift", "player")

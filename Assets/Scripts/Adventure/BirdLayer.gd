@@ -1039,11 +1039,11 @@ func BirdRainArea() -> Dictionary:
 	if _material == null:
 		return {}
 	# 雨区开关参数
-	var _on: Variant = _material.get_shader_parameter("area_on")
+	var _on: Variant = _material.get_shader_parameter("areaOn")
 	if _on == null or float(_on) <= 0.5:
 		return {}
 	# 雨区半径参数
-	var _radiusRaw: Variant = _material.get_shader_parameter("area_radius")
+	var _radiusRaw: Variant = _material.get_shader_parameter("areaRadius")
 	if _radiusRaw == null:
 		return {}
 	# 雨区半径的屏幕像素值
@@ -1051,7 +1051,7 @@ func BirdRainArea() -> Dictionary:
 	if _radiusScreen <= 1.0 or _radiusScreen >= 90000.0:
 		return {}
 	# 雨区圆心参数
-	var _centerRaw: Variant = _material.get_shader_parameter("area_center")
+	var _centerRaw: Variant = _material.get_shader_parameter("areaCenter")
 	if _centerRaw == null:
 		return {}
 	# shader 里的面积中心是屏幕坐标,等于根节点位置加世界点乘缩放,这里换回世界坐标 .

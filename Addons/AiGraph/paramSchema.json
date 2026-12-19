@@ -1335,6 +1335,146 @@
       "desc": "安抚：走到正在发怒的 NPC 身边劝解，目标收到 soothe 事件（降怒降惧）。"
     },
     {
+      "id": "perform",
+      "label": "表演",
+      "fields": [
+        {
+          "key": "type",
+          "label": "类型",
+          "type": "enum",
+          "default": "provoke",
+          "options": [
+            {
+              "value": "provoke",
+              "label": "挑衅"
+            },
+            {
+              "value": "soothe",
+              "label": "安抚"
+            },
+            {
+              "value": "subdue",
+              "label": "制住"
+            }
+          ]
+        },
+        {
+          "key": "anim",
+          "label": "动画 key（留空 = 用类型；角色按 key 播自己的动画）",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "target",
+          "label": "目标 NPC（留空 = 黑板目标 / 最近）",
+          "type": "npc",
+          "default": ""
+        },
+        {
+          "key": "targetFilter",
+          "label": "目标筛选（留空 = 按类型）",
+          "type": "enum",
+          "default": "",
+          "showWhen": {
+            "key": "type",
+            "in": [
+              "soothe"
+            ]
+          },
+          "options": [
+            {
+              "value": "",
+              "label": "按类型默认"
+            },
+            {
+              "value": "any",
+              "label": "任意 NPC"
+            },
+            {
+              "value": "angry",
+              "label": "只找发怒的"
+            }
+          ]
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 3.5,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "focus",
+          "label": "互相站住",
+          "type": "float",
+          "default": 4.5,
+          "min": 0.5,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        },
+        {
+          "key": "event",
+          "label": "目标收到的情绪事件（留空 = 按类型）",
+          "type": "event",
+          "default": ""
+        },
+        {
+          "key": "selfEvent",
+          "label": "自己收到的情绪事件（留空 = 按类型）",
+          "type": "event",
+          "default": "",
+          "showWhen": {
+            "key": "type",
+            "in": [
+              "provoke"
+            ]
+          }
+        },
+        {
+          "key": "line",
+          "label": "开口台词（可选，会作为对话事件发给目标）",
+          "type": "speechLine",
+          "default": ""
+        },
+        {
+          "key": "once",
+          "label": "同状态只触发一次",
+          "type": "bool",
+          "default": true,
+          "auto": false
+        },
+        {
+          "key": "repeat",
+          "label": "重复间隔（关掉“只触发一次”后）",
+          "type": "float",
+          "default": 4,
+          "min": 0.2,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒",
+          "auto": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "表演：走到目标 NPC 面前做一次动作（挑衅 / 安抚 / 制住…），按类型给目标和自己发情绪事件，可选开口说一句台词并把台词 ID 作为对话事件发给目标。动画 key 由角色自己解释，同一个 key 不同角色播各自的动画。"
+    },
+    {
       "id": "vandalize",
       "label": "搞破坏",
       "fields": [

@@ -40,9 +40,10 @@ const OBJECT_NAMES := {
 	"mountain": "山脉",
 	"rock": "岩石",
 	"npc": "人物",
+	"cave": "洞",
 }
 # 怪物物件的扩展字段,生成器只负责原样带上,执行器和队伍账本各取所需 .
-const MONSTER_META_KEYS := ["worldAi", "teamId", "teamKind", "targetKind", "targetId", "engageMode", "sightRadius"]
+const MONSTER_META_KEYS := ["teamId", "teamKind", "targetKind", "targetId", "engageMode", "sightRadius"]
 
 
 # 把 row 里的怪物扩展字段复制到 target,空值忽略 .

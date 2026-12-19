@@ -29,10 +29,9 @@ const GATHER_NODE_STORE := preload("res://Assets/Scripts/Adventure/GatherNodeSto
 
 # NPC 表路径, 物件上只存 variant 引用, 名字, 立绘和对话 id 都回表里读
 const NPCS_PATH := "res://Assets/Config/data/npcs.json"
-# 临时测试用的 NPC 对话和任务绑定, 等 AI 和任务编辑器接入后替换
+# 临时测试用的 NPC 对话和任务绑定, 等任务编辑器接入后替换
 const TEST_TALK_BINDINGS := {
-	"npcXingjiao": {"ai": "城镇日常Bt", "quest": "4"},
-	"npcDaoren": {"ai": "城镇日常Bt"},
+	"npcXingjiao": {"quest": "4"},
 }
 
 # 没配交互点的老物件, 物件占地格到主角格的切比雪夫距离不超过这个值才算可交互
@@ -64,6 +63,8 @@ var tile := Vector2(176.0, 88.0)
 var interactables: Dictionary = {}
 # 建筑表原始行, 地图交互配置没写场景时按 variant 回退到编辑器的场景字段
 var dataBuildings: Array = []
+# 副本表原始行, 洞进入时查 sceneMode 和 sceneId
+var dataCaves: Array = []
 # NPC 表原始行, 懒加载, 第一次解析 NPC 绑定时才读文件
 var npcs: Array = []
 # 手动交互设定, 配了交互点的物件, 范围和触发只认这个点
@@ -126,7 +127,8 @@ func SetDoorAutoTrigger(enabled: bool) -> void:
 func Setup(store, events, data, notify: Callable, cellWalkable: Callable,
 		interactables: Dictionary = {}, shapes: Dictionary = {}, dataBuildings: Array = [],
 		artRect: Callable = Callable(), cellCenter: Callable = Callable(),
-		cellAt: Callable = Callable(), tile: Vector2 = Vector2(176.0, 88.0)) -> void:
+		cellAt: Callable = Callable(), tile: Vector2 = Vector2(176.0, 88.0),
+		dataCaves: Array = []) -> void:
 	# 注入仓库, 事件, 数据, 提示和选格回调
 	self.store = store
 	self.events = events
@@ -136,6 +138,7 @@ func Setup(store, events, data, notify: Callable, cellWalkable: Callable,
 	self.interactables = interactables
 	self.shapes = shapes
 	self.dataBuildings = dataBuildings
+	self.dataCaves = dataCaves
 	# 注入立绘矩形, 格中心, 像素转格回调和单格尺寸
 	self.artRect = artRect
 	cellCenterF = cellCenter
@@ -1385,10 +1388,6 @@ func NpcAIId(obj: Dictionary) -> String:
 	var _ai := str(obj.get("ai", ""))
 	if _ai.is_empty():
 		_ai = str(_row.get("ai", ""))
-	if _ai.is_empty():
-		# 临时测试绑定里这 NPC 的配置
-		var _bindings: Dictionary = TEST_TALK_BINDINGS.get(_npcId, {})
-		_ai = str(_bindings.get("ai", ""))
 	return _ai
 
 
@@ -1434,10 +1433,16 @@ func DataBuildings() -> Array:
 	return dataBuildings
 
 
+# 取副本表原始行
+func DataCaves() -> Array:
+	return dataCaves
+
+
 # 发放单条奖励的具体实现, 支持金币, 道具和各类点数货币
 func GrantRewardImpl(row: Dictionary) -> String:
-	# 奖励类型, 兼容大小写字段名并转小写
-	var _type := str(row.get("Type", row.get("type", ""))).to_lower()
+	# 奖励类型: 原样优先匹配驼峰写法, 全小写写法兜底
+	var _typeRaw := str(row.get("Type", row.get("type", ""))).strip_edges()
+	var _type := _typeRaw if _typeRaw in ["talentPoint", "manualPoint", "spirit"] else _typeRaw.to_lower()
 	# 奖励数值或数量
 	var _value := int(row.get("Value", row.get("value", 0)))
 	# 奖励道具编号, 金币等货币时可为空

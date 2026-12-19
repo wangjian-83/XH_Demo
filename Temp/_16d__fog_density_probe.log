@@ -1,8 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-SCRIPT ERROR: Parse Error: Cannot assign a value of type WorldEventRuntime to variable "events" with specified type Node.
-   at: GDScript::reload (res://tests/_fog_density_probe.gd:390)
-ERROR: Failed to load script "res://tests/_fog_density_probe.gd" with error "Parse error".
-   at: load (modules/gdscript/gdscript.cpp:3041)
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }

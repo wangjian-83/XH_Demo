@@ -101,7 +101,7 @@ var world = null
 var service = null
 # 仓库里这件怪的数据,本执行器只读 id 和 enemy id 与 name,位置以格子坐标为准 .
 var obj: Dictionary = {}
-# AI 行为树 id,对应物件上的 worldAi 字段 .
+# AI 行为树 id,由角色数据或 aiSettings 兜底提供 .
 var ai := ""
 # 行为树进度按 uid 保存,和鸟使用同一套约定,键由 monster 前缀加世界和物件 id 组成 .
 const WALK_LOGIC := preload("res://Assets/Scripts/Adventure/WalkLogic.gd")
@@ -193,7 +193,7 @@ var viewNear := false
 
 
 # 世界接口对象,即怪物世界脚本的实例 .
-func Setup(world, obj: Dictionary, aiId: String, uid: String, home: Vector2i,
+func Setup(world, obj: Dictionary, aiId: String, uid: String, homeCell: Vector2i,
 		service = null) -> void:
 	self.world = world
 	self.obj = obj
@@ -203,7 +203,7 @@ func Setup(world, obj: Dictionary, aiId: String, uid: String, home: Vector2i,
 	# 每只怪按自己的 uid 散列播种,同一帧创建也不会撞种子,randomize 实测会同种子导致同步走位 .
 	rng.seed = hash(self.uid)
 	cell = Vector2i(int(self.obj.get("x", -1)), int(self.obj.get("y", -1)))
-	self.home = self.home if self.home.x >= 0 else cell
+	self.home = homeCell if homeCell.x >= 0 else cell
 	chaseOrigin = Vector2i(-1, -1)
 	# 清空状态动作与计时字段,让这只怪回到刚出生的初始态 .
 	state = ""
@@ -297,8 +297,9 @@ func TickThink() -> void:
 		var _action: Dictionary = {}
 		if _reply.get("action") is Dictionary:
 			_action = _reply.get("action")
-		# 只有状态名或动作类别真的变了才进入新状态 .
-		if not _state.is_empty() and (_state != state or str(_action.get("action", "")) != kind):
+		# 只有状态名或动作类别真的变了才进入新状态（动作名按小写归一后比较，和 kind 同口径）.
+		if not _state.is_empty() and (_state != state \
+				or str(_action.get("action", "")).to_lower().strip_edges() != kind):
 			Enter(_state, _action)
 	if state.is_empty():
 		StopWalk()
@@ -321,9 +322,9 @@ func TickThink() -> void:
 		"follow":
 			TickFollow()
 		# 巡逻与驻点动作 .
-		"patrolRoute":
+		"patrolroute":
 			TickPatrol()
-		"guardPoint":
+		"guardpoint":
 			TickGuard()
 		"face":
 			TickFace()
@@ -337,7 +338,7 @@ func TickThink() -> void:
 		# 进食,用物件与对话动作 .
 		"eat":
 			TickTimed(EAT_DURATION_DEFAULT)
-		"useObject":
+		"useobject":
 			TickTimed(OBJECT_DURATION_DEFAULT)
 		"talk":
 		# 怪没有对话对象,转向主角站住, NPC 的 talk 在 WorldView 里发对话请求 .
@@ -678,7 +679,7 @@ func TickFace() -> void:
 
 # 定时生活动作,坐或睡或工作或吃或用物件,可选点位先走过去,然后站住计时 .
 func TickTimed(fallback: Vector2) -> void:
-	if kind == "work" and actPoint.x < 0 and str(obj.get("worldAi", "")) == "enemyHeroBt" \
+	if kind == "work" and actPoint.x < 0 and IsEliteMonster() \
 			and world.WorkPoint.is_valid():
 		# 向世界接口要这件怪的工作点位 .
 		var _rawPoint: Variant = world.WorkPoint.call(obj)
@@ -839,9 +840,9 @@ func Enter(state: String, action: Dictionary) -> void:
 	# 摇一次本次状态的随机值,再按动作类别准备生活参数 .
 	stateRoll = rng.randf()
 	match kind:
-		"patrolRoute":
+		"patrolroute":
 			patrolPoints = PointsFromProps(self.action)
-		"guardPoint":
+		"guardpoint":
 			actPoint = PointOf(self.action)
 		"face":
 			actPoint = PointOf(self.action)
@@ -860,7 +861,7 @@ func Enter(state: String, action: Dictionary) -> void:
 		"eat":
 			actPoint = PointOf(self.action)
 			actLeft = Duration("duration", EAT_DURATION_DEFAULT)
-		"useObject":
+		"useobject":
 			actPoint = PointOf(self.action)
 			actLeft = Duration("duration", OBJECT_DURATION_DEFAULT)
 	# 剩下的旧路作废,已经迈出去的那一步不硬收,走完这格再听新状态的 .
@@ -1289,9 +1290,14 @@ func IsPlayerTarget() -> bool:
 		return bool(world.TargetIsPlayer.call(obj))
 	# 世界接口没给结果时退回读物件的目标类别 .
 	var _kind := str(obj.get("targetKind", "")).strip_edges()
-	if _kind.is_empty() and str(obj.get("worldAi", "")) == "enemyHeroBt":
+	if _kind.is_empty() and IsEliteMonster():
 		return false
 	return _kind.is_empty() or _kind == "player"
+
+
+# 精英怪按队伍类型识别（teamKind=elite），不按行为树名字判断。
+func IsEliteMonster() -> bool:
+	return str(obj.get("teamKind", "")).strip_edges() == "elite"
 
 
 # 当前格是否被眩晕,是就暂停移动和思考 .

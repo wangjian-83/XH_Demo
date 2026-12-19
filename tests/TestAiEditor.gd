@@ -10,16 +10,18 @@ extends SceneTree
 const PAGE_SCRIPT := preload("res://Addons/AiGraph/AiGraphPanel.gd")
 
 const TEMP_DIR := "user://ai_editor_smoke"
-const TEMP_BT := TEMP_DIR + "/smoke_bt.json"
+const TEMP_BT := TEMP_DIR + "/smokeBt.json"
 const REAL_DIR := "res://Assets/Config/ai"
 const REAL_FILES := ["enemyMelee", "enemyRanged", "bossAggressive",
 	"城镇日常Bt",
 	"roleWarrior", "roleTank", "roleHealer",
 	# 社交示例：泼皮的目标选择 / 贤妻两种情绪的子图
 	"泼皮选目标Bt", "贤妻平静Bt", "贤妻生气Bt",
-	# 运行时实际挂载的七张（2026-11-16 全量切 BT）
-	"monsterGuardBt", "birdFlightBt", "bossControlBt", "小翠Bt",
-	"贤妻Bt", "泼皮Bt", "商贩Bt"]
+	# 运行时实际挂载的七张（2026-11-16 全量切 BT）+ 怪物共用战斗子树
+	"monsterGuardBt", "monsterCombatBt", "birdFlightBt", "bossControlBt", "小翠Bt",
+	"贤妻Bt", "泼皮Bt", "商贩Bt",
+	# 大唐双龙传剧情树（寇仲夜行制住宋玉致）
+	"寇仲Bt", "宋玉致Bt"]
 
 var passCount := 0
 var failCount := 0
@@ -100,8 +102,8 @@ func TestBtRoundtrip() -> void:
 	var _text := FileAccess.get_file_as_string(TEMP_BT)
 	Check(_text.begins_with("{\n"), "输出以 { 换行开始")
 	Check(_text.contains("\n  \"version\": 1"), "输出是 2 空格缩进")
-	var _saved: Dictionary = _parser._data if _parser._data is Dictionary else {}
-	Check(str(_saved.get("id", "")) == "smokeBt", "保存 id 取文件名 smoke_bt")
+	var _saved: Dictionary = _parser.data if _parser.data is Dictionary else {}
+	Check(str(_saved.get("id", "")) == "smokeBt", "保存 id 取文件名 smokeBt")
 	page.call("OpenPath", TEMP_BT)
 	var _state: Dictionary = page.DebugState()
 	Check(int(_state.get("nodes", 0)) == 3, "读回 3 个节点")
@@ -326,12 +328,34 @@ func TestFullVocabulary() -> void:
 	var _allActions: Array = page.DebugAllActions()
 	for _kind in ["patrolRoute", "guardPoint", "face", "sit", "sleep", "work", "eat",
 			"useObject", "talk", "defend", "retreat", "useItem",
-			"provoke", "soothe", "vandalize", "hide"]:
+			"provoke", "soothe", "perform", "vandalize", "hide"]:
 		Check(_allActions.has(_kind), "动作词表包含 " + _kind)
 	Check(page.DebugKindLabel("patrolRoute") == "多点巡逻",
 		"patrolRoute 标签「多点巡逻」")
 	Check(page.DebugKindLabel("provoke") == "挑衅", "provoke 标签「挑衅」")
+	Check(page.DebugKindLabel("perform") == "表演", "perform 标签「表演」")
 	Check(page.DebugKindLabel("hide") == "躲藏", "hide 标签「躲藏」")
+	# 表演动作：type 枚举 + 按类型显隐字段（targetFilter 只在安抚时出现）。
+	page.DebugSetUnit("daily")
+	page.call("OnNewBt")
+	var _performId: String = str(page.DebugAddNode("action"))
+	page.set("selectedId", _performId)
+	page.call("LoadNodeIntoSidebar", _performId)
+	page.call("OnBtActionChanged", page.DebugActions().find("perform"))
+	Check(page.DebugField("fieldType") is OptionButton, "perform 有类型枚举下拉")
+	Check(page.DebugField("fieldTargetFilter") == null,
+		"type=provoke 时不显示 targetFilter")
+	var _typePicker := page.DebugField("fieldType") as OptionButton
+	if _typePicker != null:
+		for _i in range(_typePicker.item_count):
+			if str(_typePicker.get_item_metadata(_i)) == "soothe":
+				_typePicker.select(_i)
+				_typePicker.item_selected.emit(_i)
+				break
+	Check(page.DebugField("fieldTargetFilter") is OptionButton,
+		"type=soothe 时显示 targetFilter")
+	Check(page.DebugField("fieldSelfEvent") == null,
+		"type=soothe 时不显示 selfEvent")
 	var _allChecks: Array = page.DebugAllChecks()
 	# 2026-11-17 定案：比较类条件收成算子（大于/小于/等于/存在），不再有 bb_gt，has_status 这类名字。
 	for _check in ["gt", "lt", "eq", "exists", "always"]:
@@ -379,17 +403,17 @@ func TestFullVocabulary() -> void:
 	if _statusPicker != null:
 		var _poisonIndex := -1
 		for _i in range(_statusPicker.item_count):
-			if str(_statusPicker.get_item_metadata(_i)) == "poison":
+			if str(_statusPicker.get_item_metadata(_i)) == "中毒":
 				_poisonIndex = _i
 				break
-		Check(_poisonIndex >= 0, "状态下拉列出「中毒」（poison）")
+		Check(_poisonIndex >= 0, "状态下拉列出「中毒」")
 		if _poisonIndex >= 0:
 			Check(_statusPicker.get_item_text(_poisonIndex) == "中毒", "状态下拉显示中文名「中毒」")
 			_statusPicker.select(_poisonIndex)
 			_statusPicker.item_selected.emit(_poisonIndex)
 	var _nodes: Dictionary = page.get("nodes")
 	var _condProps: Dictionary = (_nodes[_condId] as Dictionary).get("props", {})
-	Check(str(_condProps.get("key", "")) == "poison", "左值=自身有状态 时状态 ID 写进 key")
+	Check(str(_condProps.get("key", "")) == "中毒", "左值=自身有状态 时状态名写进 key")
 	var _actionId: String = str(page.DebugAddNode("action"))
 	page.set("selectedId", _actionId)
 	page.call("LoadNodeIntoSidebar", _actionId)
@@ -801,14 +825,14 @@ func TestDropdownOnlyEditing() -> void:
 	var _nodeFilter := page.get("nodeFilter") as LineEdit
 	if _nodeFilter != null and _nodeList != null:
 		var _fullCount := _nodeList.item_count
-		_nodeFilter._text = "不存在的节点"
+		_nodeFilter.text = "不存在的节点"
 		page.call("FillNodePickerList")
 		Check(_nodeList.item_count == 0, "筛选毫不匹配时列表为空（%d）" % _nodeList.item_count)
-		_nodeFilter._text = "条件"
+		_nodeFilter.text = "条件"
 		page.call("FillNodePickerList")
 		Check(_nodeList.item_count > 0 and _nodeList.item_count < _fullCount,
 			"输入筛选字后列表收窄到 %d / %d 项" % [_nodeList.item_count, _fullCount])
-		_nodeFilter._text = ""
+		_nodeFilter.text = ""
 		page.call("FillNodePickerList")
 		Check(_nodeList.item_count == _fullCount, "清空筛选恢复全部 %d 项" % _fullCount)
 	if _nodePanel != null:
@@ -836,7 +860,7 @@ func TestDropdownOnlyEditing() -> void:
 	var _bbName := page.get("bbNameEdit") as LineEdit
 	Check(_bbName != null and _bbName.visible, "黑板对话框有中文名输入框")
 	if _bbName != null:
-		_bbName._text = "怒气"
+		_bbName.text = "怒气"
 	page.call("OnBbDialogConfirmed")
 	var _vars: Array = page.DebugBlackboard()
 	Check(_vars.size() == 1, "新增黑板变量成功（%d 个）" % _vars.size())
@@ -1079,7 +1103,7 @@ func TestBtLayout() -> void:
 	# 必须整层隐藏，否则画布上会叠一层黑色乱线。
 	var _builtInLayer: CanvasItem = null
 	if _treeGraph != null:
-		_builtInLayer = _treeGraph.get_node_or_null("connectionLayer") as CanvasItem
+		_builtInLayer = _treeGraph.get_node_or_null("_connection_layer") as CanvasItem
 	Check(_builtInLayer != null and not _builtInLayer.visible,
 		"自带左右曲线层已隐藏（改画直角树线）")
 	Check(_treeGraph != null and _treeGraph.get_connection_list().size() == (page.get("edges") as Array).size(),
@@ -1127,10 +1151,10 @@ func TestCollapseAndSubtreeDrag() -> void:
 	Check(_summaryText.contains("按顺序执行下面 1 步"),
 		"顺序节点摘要写明「按顺序执行下面 1 步」（%s）" % _summaryText)
 	var _typeDesc := page.get("typeDescLabel") as Label
-	Check(_typeDesc != null and _typeDesc._text.contains("从左到右逐个执行"),
+	Check(_typeDesc != null and _typeDesc.text.contains("从左到右逐个执行"),
 		"侧栏显示节点类型说明（顺序：从左到右逐个执行…）")
 	var _fold := _rootNode.find_child("foldButton", true, false) as Button
-	Check(_fold != null and _fold._text == "-", "有子节点的节点带整支折叠按钮（-）")
+	Check(_fold != null and _fold.text == "-", "有子节点的节点带整支折叠按钮（-）")
 	Check(_actNode.find_child("foldButton", true, false) == null
 			and _actNode.find_child("cardFoldButton", true, false) != null,
 		"叶子节点没有整支折叠，但有卡片折叠（▾）")
@@ -1254,8 +1278,11 @@ func TestRealContent() -> void:
 			var _nodes: Dictionary = page.get("nodes")
 			var _summary := str(page.call("NodeSummary", "bodyPatrolAct", _nodes.get("bodyPatrolAct", {})))
 			Check(_summary.contains("闲逛"), "monsterGuardBt 闲逛摘要显示「闲逛」")
-			var _chaseSummary := str(page.call("NodeSummary", "bodyChaseAct", _nodes.get("bodyChaseAct", {})))
-			Check(_chaseSummary.contains("追踪"), "monsterGuardBt 追踪摘要显示「追踪」")
+		if str(_treeId) == "monsterCombatBt":
+			# 追踪动作在共用战斗子树里，摘要也直接写中文。
+			var _combatNodes: Dictionary = page.get("nodes")
+			var _chaseSummary := str(page.call("NodeSummary", "bodyChaseAct", _combatNodes.get("bodyChaseAct", {})))
+			Check(_chaseSummary.contains("追踪"), "monsterCombatBt 追踪摘要显示「追踪」")
 
 
 ## 顶栏一个图列表：选中即打开。（2026-11-16 起只列行为树）
@@ -1270,7 +1297,7 @@ func TestGraphPickerOpensOnSelect() -> void:
 		for _i in range(_picker.item_count):
 			if str(_picker.get_item_metadata(_i)) == "smokeBt":
 				_btIndex = _i
-	Check(_btIndex >= 0, "行为树图列表列出 smoke_bt")
+	Check(_btIndex >= 0, "行为树图列表列出 smokeBt")
 	if _btIndex >= 0:
 		_picker.select(_btIndex)
 		_picker.item_selected.emit(_btIndex)

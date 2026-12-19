@@ -68,8 +68,8 @@ func ProbePanel() -> void:
 			_missing += 1
 			print("PROBE missing " + str(_nodeName))
 	for _decor in ["FogBlock", "FogTitle", "FogNote", "FogDensityRow"]:
-		if _panel.get_node_or_null("Scroll/Box/FogBlock/" + str(_decor)) == null \
-				and _panel.get_node_or_null("Scroll/Box/" + str(_decor)) == null:
+		if _panel.get_node_or_null("Layout/Scroll/Box/FogBlock/" + str(_decor)) == null \
+				and _panel.get_node_or_null("Layout/Scroll/Box/" + str(_decor)) == null:
 			_missing += 1
 			print("PROBE missing decor " + str(_decor))
 	Check(_missing == 0, "p1ControlsPresent", "缺 %d 个控件" % _missing)
@@ -213,13 +213,13 @@ func ProbeWeatherLayer() -> void:
 	for _node in _made:
 		_node.queue_free()
 	_weather.queue_free()
-	_events.queue_free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 queue_free.
 
 
 # ------------------------------------------------------------------ D) 雾贴世界，不贴屏幕
 
 ## 雾层收到的范围与换算数必须是世界像素：雾心=雾场格心，半径=格数×一格斜长，
-## 羽化按世界像素传（不再乘镜头缩放），origin_screen 跟着相机挪。
+## 羽化按世界像素传（不再乘镜头缩放），originScreen 跟着相机挪。
 func ProbeFogWorldAnchor() -> void:
 	var _events := MakeEvents(808, {
 		ConstDefine.FIELD_FOG_DENSITY_MIN: 0.7,
@@ -237,13 +237,13 @@ func ProbeFogWorldAnchor() -> void:
 	_weather.UpdateRuntime(_cell)
 	for _i in 10:
 		_weather.UpdateVisual(0.2)
-	var _material := (_weather.get("WeatherFog") as ColorRect)._material as ShaderMaterial
+	var _material := (_weather.get("WeatherFog") as ColorRect).material as ShaderMaterial
 	var _wantCenter := WorldLogic.CellCenter(_cell, MAP_H, TILE)
-	var _gotCenter: Vector2 = _material.get_shader_parameter("world_center")
-	var _gotRadius := float(_material.get_shader_parameter("world_radius"))
-	var _gotSoft := float(_material.get_shader_parameter("world_soft"))
-	var _gotOrigin: Vector2 = _material.get_shader_parameter("origin_screen")
-	var _gotZoom := float(_material.get_shader_parameter("world_zoom"))
+	var _gotCenter: Vector2 = _material.get_shader_parameter("worldCenter")
+	var _gotRadius := float(_material.get_shader_parameter("worldRadius"))
+	var _gotSoft := float(_material.get_shader_parameter("worldSoft"))
+	var _gotOrigin: Vector2 = _material.get_shader_parameter("originScreen")
+	var _gotZoom := float(_material.get_shader_parameter("worldZoom"))
 	Check(_gotCenter == _wantCenter, "a1WorldCenter",
 		"雾心应为世界像素 %s，实际 %s" % [str(_wantCenter), str(_gotCenter)])
 	Check(absf(_gotRadius - 30.0 * CELL_DIAGONAL) < 0.01, "a2RadiusNotZoomed",
@@ -258,13 +258,13 @@ func ProbeFogWorldAnchor() -> void:
 	_weather.UpdateRuntime(_cell)
 	for _i in 3:
 		_weather.UpdateVisual(0.2)
-	_gotOrigin = _material.get_shader_parameter("origin_screen")
+	_gotOrigin = _material.get_shader_parameter("originScreen")
 	Check(_gotOrigin == Vector2(500.0, -120.0), "a5OriginTracksCamera",
 		"镜头挪了但 origin 没重推：%s" % str(_gotOrigin))
 	for _node in _nodes:
 		_node.queue_free()
 	_weather.queue_free()
-	_events.queue_free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 queue_free.
 
 
 # ------------------------------------------------------------------ E) 起风后雾分段循环
@@ -288,7 +288,7 @@ func ProbeFogWindCycle() -> void:
 	_weather.UpdateRuntime(_cell)
 	for _i in 20:
 		_weather.UpdateVisual(0.2)
-	var _material := (_weather.get("WeatherFog") as ColorRect)._material as ShaderMaterial
+	var _material := (_weather.get("WeatherFog") as ColorRect).material as ShaderMaterial
 	var _full := float(_material.get_shader_parameter("density"))
 	Check(absf(_full - 0.8) < 0.002, "c0CalmFull", "没风时满档读到 %.3f，应 0.800" % _full)
 
@@ -369,7 +369,7 @@ func ProbeFogWindCycle() -> void:
 	for _node in _nodes:
 		_node.queue_free()
 	_weather.queue_free()
-	_events.queue_free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 queue_free.
 
 
 ## 建一个排班件，钉一片雾在 (16,16)，读它摇到的浓度，再把件拆掉。
@@ -378,7 +378,7 @@ func FogDensityOf(seed: int, fogSection: Dictionary) -> float:
 	_events.DebugSetWeather("fog", Vector2i(16, 16))
 	var _patch: Dictionary = _events.ActiveWeather()[0]
 	var _value := float(_patch["density"])
-	_events.queue_free()
+	# _events 是 RefCounted, 离开作用域自动释放, 不能手动 queue_free.
 	return _value
 
 
@@ -410,8 +410,8 @@ func MakeLayers(weather: Node) -> Array:
 		var _layer := ColorRect.new()
 		_layer.size = Vector2(1280.0, 720.0)
 		var _material := ShaderMaterial.new()
-		_material._shader = _shader
-		_layer._material = _material
+		_material.shader = _shader
+		_layer.material = _material
 		_layers.append(_layer)
 		_nodes.append(_layer)
 	var _mapRoot := Node2D.new()

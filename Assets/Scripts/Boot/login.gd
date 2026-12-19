@@ -223,21 +223,22 @@ func AfterAuth(result: Dictionary) -> void:
 		SetStatus("存档拉取失败：" + str(_saveResult.get("error", "unknown")))
 		return
 	SetStatus("进入游戏…")
-	# 有跑局快照直接回上次世界 , 世界自己恢复进度 .
-	if AdventureMgr.Instance.HasRunSnapshot():
-		# 恢复进世界是否成功 .
-		var _resumed: bool = await Kernel.Scene.ChangeScene(ConstDefine.SCENE_WORLD)
-		if not _resumed:
-			SetBusy(false)
-		return
-	# 是否已有角色 .
-	var _hasCharacter: bool = Kernel.Roster.HasAny()
-	# 选角页目标页面 .
-	var _page := ConstDefine.SELECT_PAGE_SCENE if _hasCharacter else ConstDefine.SELECT_PAGE_HERO
-	# 切场景是否成功 .
-	var _changed: bool = await Kernel.Scene.ChangeScene(
-		ConstDefine.SCENE_CHARACTER_SELECT, {ConstDefine.FIELD_SELECT_PAGE: _page}
-	)
+	var exitResumeStore = load("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
+	var exitRecord: Dictionary = exitResumeStore.prepare(Kernel.Account.AuthUid())
+	if not exitRecord.is_empty():
+		var savedMap: Dictionary = exitRecord.get("map", {})
+		var scenePath := "user://scenes/scene_%d.json" % int(savedMap.get("width", 0))
+		if FileAccess.file_exists(scenePath):
+			AdventureMgr.Instance.SetPendingMapPath(scenePath)
+		AdventureMgr.Instance.requestResume(true)
+		var resumed: bool = await Kernel.Scene.ChangeScene(ConstDefine.SCENE_WORLD)
+		if resumed:
+			return
+		AdventureMgr.Instance.takeResumeRequest()
+		AdventureMgr.Instance.takeExitResumeRequest()
+		AdventureMgr.Instance.TakePendingMapPath()
+	# 没有有效退出记录时进入角色主页。
+	var _changed: bool = await Kernel.Scene.ChangeScene(ConstDefine.SCENE_CHARACTER_SELECT)
 	if not _changed:
 		SetBusy(false)
 

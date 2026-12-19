@@ -49,7 +49,7 @@ func Run() -> void:
 	if _ledger == null:
 		Finish()
 		return
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _slots: Dictionary = _ledger._slots()
 	Check(not _slots.is_empty(), "地图上有怪（%d 只）" % _slots.size())
 	# 选一只离英雄不远，旁边找得到 3 格站位的活怪
@@ -75,19 +75,19 @@ func Run() -> void:
 		Finish()
 		return
 	# 1) 怪格封死（装载期规则）
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	Check(_grid.is_point_solid(_pickedCell), "怪脚下封格（禁止穿越）")
 	# 2) 同步活跃窗执行器：把英雄传到 3 格外，等半拍同步
-	view.get("inputView").call("TeleportHero", _stand)
+	view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().create_timer(0.7).timeout
-	var _brains: Dictionary = view.get("_monster").get("monsterBrains")
+	var _brains: Dictionary = view.get("monster").get("monsterBrains")
 	Check(_brains.has(_pickedId), "活跃窗里的怪挂上了执行器（%d 个）" % _brains.size())
 	if not _brains.has(_pickedId):
 		Finish()
 		return
 	var _brain = _brains[_pickedId]
-	Check(not str(_brain.state()).is_empty(), "AI 给出了状态（%s / %s）"
-		% [_brain.state(), _brain.kind()])
+	Check(not str(_brain.State()).is_empty(), "AI 给出了状态（%s / %s）"
+		% [_brain.State(), _brain.Kind()])
 	# 3) 真在走：等 1.2 秒，格表或迈步必须动一下（巡逻也可能，只要动就不算死桩）
 	var _before: Vector2i = _ledger._slot(_pickedId).get("atCell", _pickedCell)
 	await get_tree().create_timer(3.5).timeout
@@ -95,7 +95,7 @@ func Run() -> void:
 	Check(_after != _before or bool(_brain.IsMoving()),
 		"怪在按图走（%s -> %s，moving=%s）" % [str(_before), str(_after), str(_brain.IsMoving())])
 	# 4) 英雄走远：执行器不炸，AI 仍可用
-	view.get("inputView").call("TeleportHero", FarCell(_hero))
+	view.get("InputView").call("TeleportHero", FarCell(_hero))
 	await get_tree().create_timer(0.7).timeout
 	Check(is_instance_valid(view), "英雄走远后世界正常")
 	Finish()
@@ -109,21 +109,21 @@ func StandNear(cell: Vector2i, radius: int) -> Vector2i:
 				if maxi(absi(_dx), absi(_dy)) != _r:
 					continue
 				var _spot := cell + Vector2i(_dx, _dy)
-				if bool(view.get("_monster").call("MonsterCellFree", _spot)):
+				if bool(view.get("monster").call("MonsterCellFree", _spot)):
 					return _spot
 	return Vector2i(-1, -1)
 
 
 ## 离英雄远一点但仍在图内的格：先按原格往外找，找不到沿对角线退。
 func FarCell(from: Vector2i) -> Vector2i:
-	var _mapW: int = view.get("loader").get("_mapW")
-	var _mapH: int = view.get("loader").get("_mapH")
+	var _mapW: int = view.get("loader").get("MapW")
+	var _mapH: int = view.get("loader").get("MapH")
 	for _step in [24, 20, 16, 12, 8]:
 		for _offset in [Vector2i(_step, 0), Vector2i(0, _step), Vector2i(_step, _step),
 				Vector2i(-_step, 0), Vector2i(0, -_step), Vector2i(-_step, -_step)]:
 			var _cell: Vector2i = from + (_offset as Vector2i)
 			if WORLD_LOGIC_REF.InBounds(_cell, _mapW, _mapH) \
-					and bool(view.get("_monster").call("MonsterCellFree", _cell)):
+					and bool(view.get("monster").call("MonsterCellFree", _cell)):
 				return _cell
 	return from
 

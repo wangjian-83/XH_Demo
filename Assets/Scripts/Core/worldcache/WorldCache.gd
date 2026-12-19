@@ -5,6 +5,14 @@ extends RefCounted
 const MODEL_DEFINE := preload("res://Assets/Scripts/Core/worldcache/WorldCacheModel.gd")
 
 
+# 可选角色缓存标识，空值沿用旧版缓存。
+var cacheKey := ""
+
+
+func _init(key: String = "") -> void:
+	cacheKey = key
+
+
 # 缓存文件是否存在 .
 func Exists() -> bool:
 	return FileAccess.file_exists(Path())
@@ -164,12 +172,14 @@ func EnsureDir() -> void:
 
 # 缓存文件路径 .
 func Path() -> String:
+	if not cacheKey.is_empty():
+		return MODEL_DEFINE.DIR_PATH.path_join("world%s.bin" % cacheKey)
 	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.FILE_NAME)
 
 
 # 临时文件路径 .
 func TmpPath() -> String:
-	return MODEL_DEFINE.DIR_PATH.path_join(MODEL_DEFINE.TMP_NAME)
+	return Path() + ".tmp"
 
 
 # 取文件大小 .

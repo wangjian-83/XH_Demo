@@ -1,7 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
-PROBE sprite_ready FAIL: bird_fly_fx._ready 没有建出 Wings 精灵
-PROBE first_fail: sprite_ready: bird_fly_fx._ready 没有建出 Wings 精灵
-RESULT: 0 passed, 1 failed

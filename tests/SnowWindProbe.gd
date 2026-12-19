@@ -63,11 +63,11 @@ func _ready() -> void:
 func AnchorCheck() -> void:
 	var _mat := rect.material as ShaderMaterial
 	_mat.set_shader_parameter("wind", 0.0)
-	_mat.set_shader_parameter("wind_time", 0.0)
-	_mat.set_shader_parameter("map_screen_origin", Vector2.ZERO)
+	_mat.set_shader_parameter("windTime", 0.0)
+	_mat.set_shader_parameter("mapScreenOrigin", Vector2.ZERO)
 	await RenderingServer.frame_post_draw
 	var _a: PackedFloat32Array = Profile(vp.get_texture().get_image())[0]
-	_mat.set_shader_parameter("map_screen_origin", Vector2(120.0, 0.0))
+	_mat.set_shader_parameter("mapScreenOrigin", Vector2(120.0, 0.0))
 	await RenderingServer.frame_post_draw
 	var _b: PackedFloat32Array = Profile(vp.get_texture().get_image())[0]
 	var _shift := Peak(_a, _b, 160, true)
@@ -87,9 +87,9 @@ func Measure(wind: float) -> Dictionary:
 	var _shiftSum := 0.0
 	var _driftDt := 0.0
 	var _mat := rect.material as ShaderMaterial
-	# 横向位移改成 ∫wind dt（shader 的 wind_time），探针按 wind 恒定的速率自己积：
+	# 横向位移改成 ∫wind dt（shader 的 windTime），探针按 wind 恒定的速率自己积：
 	# 每帧只推进 wind×dt，和稳风时旧的 TIME×wind 速度一致。
-	_mat.set_shader_parameter("wind_time", 0.0)
+	_mat.set_shader_parameter("windTime", 0.0)
 	await RenderingServer.frame_post_draw
 	var _phase := 0.0
 	var _prev: PackedFloat32Array = Profile(vp.get_texture().get_image())[0]
@@ -100,7 +100,7 @@ func Measure(wind: float) -> Dictionary:
 		var _dt := maxf(float(_tNow - _tPrev) / 1000.0, 0.001)
 		_tPrev = _tNow
 		_phase += float(wind) * _dt
-		_mat.set_shader_parameter("wind_time", _phase)
+		_mat.set_shader_parameter("windTime", _phase)
 		await RenderingServer.frame_post_draw
 		var _cur: PackedFloat32Array = Profile(vp.get_texture().get_image())[0]
 		_shiftSum += Peak(_prev, _cur, DRIFT_STEP_MAX, true)
@@ -142,10 +142,10 @@ func Build() -> void:
 	var _mat := ShaderMaterial.new()
 	_mat.shader = load("res://Assets/Resources/Shaders/WeatherSnow.gdshader")
 	_mat.set_shader_parameter("intensity", 1.0)
-	_mat.set_shader_parameter("area_on", 1.0)
-	_mat.set_shader_parameter("area_radius", 99999.0)
-	_mat.set_shader_parameter("rect_px", Vector2(VIEW))
-	_mat.set_shader_parameter("wind_dir", -1.0)
+	_mat.set_shader_parameter("areaOn", 1.0)
+	_mat.set_shader_parameter("areaRadius", 99999.0)
+	_mat.set_shader_parameter("rectPx", Vector2(VIEW))
+	_mat.set_shader_parameter("windDir", -1.0)
 	rect.material = _mat
 	vp.add_child(rect)
 

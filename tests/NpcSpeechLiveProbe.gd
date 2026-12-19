@@ -44,9 +44,9 @@ func Run() -> void:
 	PinClock(10.0)
 	data = LoadData()
 	Check(not data.is_empty(), "npc_speech.json 可读")
-	var _speech = view.get("_npc").get("npcSpeech")
-	var _markers = view.get("_npc").get("worldMarkers")
-	var _units: Dictionary = view.get("_npc").get("npcUnits")
+	var _speech = view.get("npc").get("npcSpeech")
+	var _markers = view.get("npc").get("worldMarkers")
+	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	Check(_speech != null and _markers != null, "对白层/气泡层都已装配")
 	Check(Find(_units, "泼皮Bt").size() > 0 and Find(_units, "贤妻Bt").size() > 0,
 		"泼皮/贤妻已生成")
@@ -54,11 +54,11 @@ func Run() -> void:
 		Finish()
 		return
 	# 站到测试组；泼皮在附近，AI 会自己进入 provoke 状态。
-	view.get("inputView").call("TeleportHero", Vector2i(132, 295))
+	view.get("InputView").call("TeleportHero", Vector2i(132, 295))
 	var _seen: Dictionary = {}
 	var _waited := 0.0
 	while _waited < 12.0:
-		var _table: Variant = _markers.get("_speech")
+		var _table: Variant = _markers.get("speech")
 		if _table is Dictionary:
 			for _rawId in (_table as Dictionary).keys():
 				var _id := str(_rawId)
@@ -111,7 +111,7 @@ func Run() -> void:
 	if _checked == 0:
 		print("PROBE 观察到的 id 没有对应台词表（可能是 n 秒内过滤了）")
 	# 对白同步进底栏聊天框（HUD 没挂的纯探针环境只能 SKIP，不判失败）。
-	var _hud = view.get("hudView").get("hud")
+	var _hud = view.get("HudView").get("hud")
 	if _hud == null:
 		print("PROBE SKIP 聊天框：WorldView._hud 未挂")
 	else:
@@ -148,7 +148,7 @@ func LoadData() -> Dictionary:
 
 
 func BubbleText(markers, id: String) -> String:
-	var _table: Variant = markers.get("_speech")
+	var _table: Variant = markers.get("speech")
 	if not (_table is Dictionary) or not (_table as Dictionary).has(id):
 		return ""
 	var _entry: Variant = (_table as Dictionary)[id]
@@ -189,7 +189,7 @@ func SectionOwned(row: Dictionary, text: String) -> bool:
 
 func PinClock(hour: float) -> void:
 	# 探针不赌真实系统时间：固定到白天，避免晚上跑就切夜间状态。
-	var _clock = view.get("loader").get("_clock") if view != null else null
+	var _clock = view.get("loader").get("clock") if view != null else null
 	if _clock == null:
 		return
 	if _clock.has_method("HourSeconds"):

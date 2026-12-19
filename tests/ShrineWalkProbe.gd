@@ -36,7 +36,7 @@ func Run() -> void:
 	Kernel.Events.Subscribe(Topics.ROOM_ENTER_REQUESTED,
 		func(payload: Dictionary) -> void: rooms.append(payload), 0, false, self)
 
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	var _interaction = view.get("loader").get("interaction")
 	for _variant in ["shrine", "cottage", "inn", "temple"]:
 		var _obj := FindProp(_store, _variant)

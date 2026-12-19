@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 		return
 	started = true
 	await get_tree().create_timer(1.5).timeout
-	var _stream: Node = view.get("loader").get("objectStream")
+	var _stream: Node = view.get("loader").get("ObjectStream")
 	var _paths: Dictionary = _stream.get("texturePaths")
 	var _keys := _paths.keys()
 	_keys.sort()

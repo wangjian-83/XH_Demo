@@ -39,28 +39,28 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := PickStart(_grid, _mapW, _mapH)
 	if _start.x < 0:
 		print("PROBE no straight line")
 		get_tree().quit(1)
 		return
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	view.call("MoveHeroTo", _start + Vector2i(6, 0))
 	var _begun := Time.get_ticks_msec()
-	while not bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() - _begun < 2000:
+	while not bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() - _begun < 2000:
 		await get_tree().process_frame
 	for _i in range(15):
 		await get_tree().process_frame
-	if not bool(view.get("heroView").get("_moving")):
+	if not bool(view.get("HeroView").get("moving")):
 		print("PROBE never started")
 		get_tree().quit(1)
 		return
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	var _mapRoot := view.find_child("MapRoot", true, false) as Node2D
 	if _token == null or _mapRoot == null:
 		print("PROBE missing nodes token=", _token, " root=", _mapRoot)
@@ -68,7 +68,7 @@ func Run() -> void:
 		return
 	var _prevScreen := _token.position * _mapRoot.scale + _mapRoot.position
 	var _prevCam := _mapRoot.position
-	var _prevPhase := float(view.get("heroView").get("walkPhase"))
+	var _prevPhase := float(view.get("HeroView").get("walkPhase"))
 	var _maxScreen := 0.0
 	var _maxCamBack := 0.0
 	var _maxPhaseStep := 0.0
@@ -78,7 +78,7 @@ func Run() -> void:
 		await get_tree().process_frame
 		var _nowScreen := _token.position * _mapRoot.scale + _mapRoot.position
 		var _nowCam := _mapRoot.position
-		var _nowPhase := float(view.get("heroView").get("walkPhase"))
+		var _nowPhase := float(view.get("HeroView").get("walkPhase"))
 		var _phaseStep := absf(_nowPhase - _prevPhase)
 		_phaseStep = minf(_phaseStep, TAU - _phaseStep)
 		_maxPhaseStep = maxf(_maxPhaseStep, _phaseStep)
@@ -90,7 +90,7 @@ func Run() -> void:
 		_prevCam = _nowCam
 	print("PROBE max_screen_step=%.2f max_cam_back=%.2f max_phase_step=%.3f cell=%s moving=%s" % [
 		_maxScreen, _maxCamBack, _maxPhaseStep,
-		str(view.get("heroView").get("_heroCell")), str(view.get("heroView").get("_moving"))])
+		str(view.get("HeroView").get("HeroCell")), str(view.get("HeroView").get("moving"))])
 	Check(_maxScreen < 4.0, "角色在屏幕上没有跳帧", "%.2f px" % _maxScreen)
 	Check(_maxCamBack < 4.0, "镜头没有往回弹", "%.2f px" % _maxCamBack)
 	Check(_maxPhaseStep < 0.6, "改道时腿的相位不跳", "%.3f rad/帧" % _maxPhaseStep)

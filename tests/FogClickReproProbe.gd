@@ -48,19 +48,19 @@ func _process(_delta: float) -> void:
 func OnRevealed(cells: Array, _animate: bool) -> void:
 	bursts.append({
 		"n": cells.size(),
-		"center": view.get("heroView").get("_heroCell"),
+		"center": view.get("HeroView").get("HeroCell"),
 		"explored": (fog.get("Explored") as Dictionary).size(),
 	})
 
 
 func HeroCellNow() -> Vector2i:
-	var _token := view.get("heroView").get("_heroToken") as Control
+	var _token := view.get("HeroView").get("HeroToken") as Control
 	if _token == null:
 		return Vector2i(-1, -1)
 	var _heroSize: Vector2 = view.get("HERO_SIZE")
 	var _tile: Vector2 = view.get("TILE")
 	var _center := _token.position + Vector2(_heroSize.x * 0.5, _heroSize.y - 6.0)
-	return WorldLogic.CellAt(_center, int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH")), _tile)
+	return WorldLogic.CellAt(_center, int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH")), _tile)
 
 
 func Explored(cell: Vector2i) -> bool:
@@ -75,17 +75,17 @@ func ExploredCount() -> int:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	fog = view.get("_fogLayer")
-	var _mapDict: Dictionary = view.get("loader").get("map")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	fog = view.get("FogLayer")
+	var _mapDict: Dictionary = view.get("loader").get("Map")
 	print("PROBE map=%dx%d seed=%d radius=%d step=%d" % [
 		_mapW, _mapH, int(_mapDict.get("seed", 0)), int(fog.call("RevealRadius")),
 		int(view.get("revealEvery"))])
 	# 开局那一次的半径：清雾 → reveal_start → 只该有 4 格圆的 61 格。
 	fog.call("ConfigureFog", _mapW, _mapH)
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	fog.call("RevealStart", _hero)
 	print("CASE 开局揭雾格数=%d（期望 61 = 4 格圆）" % ExploredCount())
 	var _start := PickStart(_grid, _mapW, _mapH)
@@ -120,12 +120,12 @@ func BurstText(bursts: Array) -> String:
 
 ## 一次对照：连点则边走边点前方，单点则只点一次。
 func RunCase(start: Vector2i, spam: bool) -> Dictionary:
-	fog.call("ConfigureFog", int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH")))
-	view.get("inputView").call("TeleportHero", start)
+	fog.call("ConfigureFog", int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH")))
+	view.get("InputView").call("TeleportHero", start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	print("PROBE case spam=%s baseline=%d hero=%s" % [
-		str(spam), (fog.get("Explored") as Dictionary).size(), str(view.get("heroView").get("_heroCell"))])
+		str(spam), (fog.get("Explored") as Dictionary).size(), str(view.get("HeroView").get("HeroCell"))])
 	bursts.clear()
 	fog.CellsRevealed.connect(OnRevealed)
 	var _visited: Dictionary = {}
@@ -145,18 +145,18 @@ func RunCase(start: Vector2i, spam: bool) -> Dictionary:
 			_visited[_cell] = true
 		if not Explored(_cell):
 			_fogFrames += 1
-		var _moving := bool(view.get("heroView").get("_moving"))
+		var _moving := bool(view.get("HeroView").get("moving"))
 		if spam:
 			# 跳着点：每 100 毫秒点当前格往前 3 格，和玩家"点着走"同一个入口。
 			if _now < _spamUntil and _now - _lastClick >= 100:
 				var _target := _cell + _dir * 3
-				if WorldLogic.InBounds(_target, int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH"))):
+				if WorldLogic.InBounds(_target, int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH"))):
 					_lastClick = _now
 					_clicks += 1
 					view.call("TryPlayerMove", _target)
 		elif _clicks == 0:
-			var _target := LineTarget(start, Vector2i(9, 0), view.get("loader").get("_grid"),
-				int(view.get("loader").get("_mapW")), int(view.get("loader").get("_mapH")))
+			var _target := LineTarget(start, Vector2i(9, 0), view.get("loader").get("grid"),
+				int(view.get("loader").get("MapW")), int(view.get("loader").get("MapH")))
 			if _target.x >= 0:
 				_clicks += 1
 				view.call("TryPlayerMove", _target)

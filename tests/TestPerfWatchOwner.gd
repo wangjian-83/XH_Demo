@@ -13,7 +13,7 @@ func _initialize() -> void:
 	print("=== 性能记账 owner 自测 ===")
 	var _watch = PERF_WATCH.new()
 	# 强制开账：note_callback 需要 _enabled 才会走内部，用量大到过阈值的微秒数。
-	_watch.set("_enabled", true)
+	_watch.set("enabled", true)
 
 	var _refOwner := RefOwner.new()
 	var _refCb := Callable(_refOwner, "OnEvent")

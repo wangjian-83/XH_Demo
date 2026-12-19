@@ -168,8 +168,6 @@ func SyncMonsterBrains() -> void:
 	var _ids: Array = ledger.ActiveWindowIds(_hero)
 	# 记录本次保留的大脑
 	var _keep: Dictionary = {}
-	# 默认怪物 AI 名
-	var _defaultAi := str(monsterSettings.get("monsterAiDefault", "monsterGuardBt"))
 	# 逐个处理窗口内的怪
 	for _rawId in _ids:
 		# 怪物 id
@@ -187,10 +185,8 @@ func SyncMonsterBrains() -> void:
 		_keep[_id] = true
 		if monsterBrains.has(_id):
 			continue
-		# 读物件指定的 AI 名
-		var _aiId := str(_obj.get("worldAi", "")).strip_edges()
-		if _aiId.is_empty():
-			_aiId = _defaultAi
+		# 日常 AI 优先按角色数据读，读不到才用数据配置的兜底日常
+		var _aiId := MonsterDailyAiOf(_obj)
 		# 新建怪物大脑
 		var _brain = BRAIN_SCRIPT.new()
 		_brain.Setup(monsterFacade, _obj, _aiId, "%s:%s" % [monsterUidPrefix, _id],
@@ -207,6 +203,28 @@ func SyncMonsterBrains() -> void:
 	for _rawId in monsterBrains.keys():
 		_ordered.append(monsterBrains[_rawId])
 	monsterScheduler.SetBrains(_ordered)
+
+
+# 取怪物日常 AI：角色数据配置优先，读不到才用 aiSettings 的兜底日常。
+func MonsterDailyAiOf(obj: Dictionary) -> String:
+	var _aiId := ResolveMonsterDailyAi(obj)
+	if _aiId.is_empty():
+		_aiId = str(monsterSettings.get("monsterAiDefault", "")).strip_edges()
+	return _aiId
+
+
+# 经门面向角色数据查 dailyAi，空串表示没配。
+func ResolveMonsterDailyAi(obj: Dictionary) -> String:
+	if monsterFacade == null:
+		return ""
+	var _resolver: Variant = null
+	if monsterFacade is Dictionary:
+		_resolver = (monsterFacade as Dictionary).get("DailyAi", null)
+	else:
+		_resolver = monsterFacade.get("DailyAi")
+	if _resolver is Callable and (_resolver as Callable).is_valid():
+		return str((_resolver as Callable).call(obj)).strip_edges()
+	return ""
 
 
 # 收掉一只怪物的大脑 需要时先让它回到原位
@@ -1005,7 +1023,7 @@ func BindObjectEvents() -> void:
 
 
 # 建立怪物账本 天数走时钟端口 拆件和补刷走本仿真的入口
-func SetupLedger() -> void:
+func SetupLedger(windowSettings: Dictionary = {}) -> void:
 	if store == null:
 		return
 	if ledger == null:
@@ -1013,7 +1031,7 @@ func SetupLedger() -> void:
 	ledger.Setup(store, Callable(self, "LedgerDayNow"),
 		Callable(self, "LedgerDespawnNow"), Callable(self, "LedgerSpawnNow"),
 		Callable(self, "DynamicMonsterLevel"), monsterDynamicSpread,
-		monsterLevelMin, monsterLevelMax)
+		monsterLevelMin, monsterLevelMax, LOGIC.activeWindowRadius(windowSettings))
 
 
 # 动态等级基准 开启开关时取所有上阵角色的最高等级
@@ -1403,8 +1421,8 @@ func GridResealStructures() -> void:
 			and str(_solidObj.get("variant", "")) == "watchtower"
 		# 是否为矿洞
 		var _mine := str(_solidObj.get("type", "")) == "mine"
-		# 建筑只认建筑数据表 表缺失时退回旧白名单
-		var _building := str(_solidObj.get("type", "")) == "town" \
+		# 建筑只认建筑数据表 表缺失时退回旧白名单; 洞按建筑同口径保封整块占地
+		var _building := str(_solidObj.get("type", "")) == "town" or str(_solidObj.get("type", "")) == "cave" \
 			or (str(_solidObj.get("type", "")) == "prop" \
 				and (SHAPES.IsBuildingKey(interactShapes, SHAPES.KeyOf(_solidObj)) \
 					or WORLD_MODEL.BUILDING_PROPS.has(str(_solidObj.get("variant", "")))))
@@ -1515,8 +1533,8 @@ func BlockedCellsMap() -> Dictionary:
 		var _shape := SHAPES.ShapeOf(interactShapes, SHAPES.KeyOf(_obj))
 		if _shape.is_empty() and (_type == "mountain" or _type == "rock"):
 			continue
-		# 有形状时看实际占地 否则只算锚点
-		var _offsets: Array = gridFootprints.get(_anchor, []) if not _shape.is_empty() else []
+		# 有形状时看实际占地 否则只算锚点; 洞没画形状也吃自动建筑占地
+		var _offsets: Array = gridFootprints.get(_anchor, []) if (not _shape.is_empty() or _type == "cave") else []
 		if _offsets.is_empty():
 			_offsets = [Vector2i.ZERO]
 		# 遍历占地偏移
@@ -1589,6 +1607,9 @@ func BlocksCell(obj: Dictionary) -> bool:
 				and ManualBlocked(obj).is_empty():
 			return false
 		return bool(obj.get("block", false))
+	# 洞（副本FB）入口按建筑同口径挡路
+	if _objectType == "cave":
+		return true
 	# 资源点和宝箱只看手画红格
 	if _objectType == "resource" or _objectType == "chest":
 		return not ManualBlocked(obj).is_empty()
@@ -1629,6 +1650,8 @@ func BlocksKind(kind: StringName, data: Dictionary) -> bool:
 		return false
 	if kind == &"prop":
 		return bool(data.get("block", false))
+	if kind == &"cave":
+		return true
 	return true
 
 

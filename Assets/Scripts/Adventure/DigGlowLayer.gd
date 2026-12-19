@@ -121,7 +121,7 @@ func EnsureNode(cell: Vector2i, info: Dictionary, replace: bool = false) -> void
 	# 光晕着色器材质 .
 	var _material := ShaderMaterial.new()
 	_material.shader = GLOW_SHADER
-	_material.set_shader_parameter("glow_color", HexColor(_colorText))
+	_material.set_shader_parameter("glowColor", HexColor(_colorText))
 	_material.set_shader_parameter("intensity", GLOW_INTENSITY)
 	_node.material = _material
 	add_child(_node)

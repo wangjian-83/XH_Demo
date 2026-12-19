@@ -30,6 +30,13 @@ func Run() -> void:
 	Check(int(_opts.get("width", 0)) == _expectedW, "文档 options 宽一致（%d）" % int(_opts.get("width", 0)))
 	Check(int(_opts.get("height", 0)) == _expectedH, "文档 options 高一致（%d）" % int(_opts.get("height", 0)))
 	Check(str(_doc.ContentMode) == str(_saved.get("contentMode", "random")), "模式读回一致")
+	# 模板 options 里的山脉缝合间距必须传进生成参数, 不能落回默认.
+	var _tplOptions: Dictionary = _saved.get("options", {})
+	var _wantGap := int(_tplOptions.get("ridgeMergeGap", GEN.RIDGE_MERGE_GAP_DEFAULT))
+	Check(int(_opts.get("ridgeMergeGap", -1)) == _wantGap, "文档 options 山脉缝合间距一致（%d）" % _wantGap)
+	Check(int(_opts.get("monsterBase", -1)) == int(_saved.get("monsterBase", 2)), "文档 options 单区怪物基数一致")
+	Check(int(_opts.get("monsterRespawnDays", -1)) == int(_saved.get("monsterRespawnDays", 0)), "文档 options 刷新天数一致")
+	Check((_opts.get("dig", {}) as Dictionary) == (_saved.get("dig", {}) as Dictionary), "文档 options 挖掘配置一致")
 
 	Kernel.Saves.SlotId = "worldSlot"
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
@@ -53,7 +60,7 @@ func Run() -> void:
 	if not bool(_view.get("loaded")):
 		Finish()
 		return
-	var _map: Dictionary = _view.get("loader").get("map")
+	var _map: Dictionary = _view.get("loader").get("Map")
 	var _gameW := int(_map.get("width", 0))
 	var _gameH := int(_map.get("height", 0))
 	Check(_gameW == _expectedW, "游戏地图宽 == 编辑器 %d（实测 %d）" % [_expectedW, _gameW])

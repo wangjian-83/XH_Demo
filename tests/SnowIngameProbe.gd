@@ -1,6 +1,6 @@
 extends Node
 
-## 一次性探针：在世界运行时里放一片雪 + 一档风，读回雪 shader 实际拿到的 wind/wind_time，
+## 一次性探针：在世界运行时里放一片雪 + 一档风，读回雪 shader 实际拿到的 wind/windTime，
 ## 确认世界侧的风程增速等于平滑风值（起风/停风只改速度，不会借 TIME 放大成横扫）。
 ## 直接往排班件的 active_weather() 里塞条目：debug_set_weather 在无头起世界时 _now_hour 还是 0，
 ## 条目会在第一次 tick 被当成过期清掉（探针环境问题，不是产品行为）。
@@ -52,8 +52,8 @@ func Run() -> void:
 	snow = view.get("WeatherSnow")
 	mat = snow.material as ShaderMaterial
 	weather = view.get("WeatherLayer")
-	var _events = view.get("loader").get("_worldEvents")
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _events = view.get("loader").get("worldEvents")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _eventList: Array = _events.ActiveWeather()
 	_eventList.clear()
 	_eventList.append({"kind": "snow", "cell": _hero, "radius": 60, "until": 99999.0})
@@ -66,14 +66,14 @@ func Run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	PrintState("RAMP")
 	var _rampRate := await WindTimeRate(0.4)
-	print("SNOWP ramp d(wind_time)/dt=%.2f/s（应≈当前 wind）" % _rampRate)
+	print("SNOWP ramp d(windTime)/dt=%.2f/s（应≈当前 wind）" % _rampRate)
 
 	await get_tree().create_timer(2.6).timeout
 	PrintState("STEADY")
 	var _steadyRate := await WindTimeRate(0.4)
-	print("SNOWP steady d(wind_time)/dt=%.2f/s（wind=1.5 时应≈1.5，风程不再借 TIME 放大）" % _steadyRate)
+	print("SNOWP steady d(windTime)/dt=%.2f/s（wind=1.5 时应≈1.5，风程不再借 TIME 放大）" % _steadyRate)
 	print("SNOWP snow origin=%s map_root=%s" % [
-		str(mat.get_shader_parameter("map_screen_origin")),
+		str(mat.get_shader_parameter("mapScreenOrigin")),
 		str((view.get("MapRoot") as Node2D).position)])
 	var _drift := await ScreenDrift(3.0)
 	print("SNOWP screen drift=%.1fpx/s（wind=1.5，系数 0.016 → 约 30.7px/s）" % _drift)
@@ -140,24 +140,24 @@ func Cost(a: PackedFloat32Array, b: PackedFloat32Array, shift: int) -> float:
 	return _cost / float(maxi(_count, 1))
 
 
-## 雪在屏上的位移 = wind_time × 0.010 屏宽（shader 侧已由 _snow_wind_probe 量过），
-## 世界侧只要确认 wind_time 的增速等于当前平滑风值即可：起风/停风只改速度，不回绕，不跳。
+## 雪在屏上的位移 = windTime × 0.010 屏宽（shader 侧已由 _snow_wind_probe 量过），
+## 世界侧只要确认 windTime 的增速等于当前平滑风值即可：起风/停风只改速度，不回绕，不跳。
 func WindTimeRate(seconds: float) -> float:
-	var _a := float(mat.get_shader_parameter("wind_time"))
+	var _a := float(mat.get_shader_parameter("windTime"))
 	var _t0 := Time.get_ticks_msec()
 	await get_tree().create_timer(seconds).timeout
-	var _b := float(mat.get_shader_parameter("wind_time"))
+	var _b := float(mat.get_shader_parameter("windTime"))
 	var _dt := maxf(float(Time.get_ticks_msec() - _t0) / 1000.0, 0.001)
 	if _b < _a:
-		print("SNOWP WARN wind_time 回退了：%.3f -> %.3f" % [_a, _b])
+		print("SNOWP WARN windTime 回退了：%.3f -> %.3f" % [_a, _b])
 	return (_b - _a) / _dt
 
 
 func PrintState(tag: String) -> void:
-	print("SNOWP %s snow_vis=%s area=%s wind=%.3f wind_time=%.3f" % [
-		tag, str(snow.visible), str(mat.get_shader_parameter("area_on")),
+	print("SNOWP %s snow_vis=%s area=%s wind=%.3f windTime=%.3f" % [
+		tag, str(snow.visible), str(mat.get_shader_parameter("areaOn")),
 		float(mat.get_shader_parameter("wind")),
-		float(mat.get_shader_parameter("wind_time"))])
+		float(mat.get_shader_parameter("windTime"))])
 
 
 func SetWorldVisible(on: bool) -> void:

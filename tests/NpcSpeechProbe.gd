@@ -46,11 +46,11 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().create_timer(0.8).timeout
 	view.set_process(false)
-	var _units: Dictionary = view.get("_npc").get("npcUnits")
+	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	var _rogue := Find(_units, "泼皮Bt")
 	var _vendor := Find(_units, "商贩Bt")
-	var _speech = view.get("_npc").get("npcSpeech")
-	var _markers = view.get("_npc").get("worldMarkers")
+	var _speech = view.get("npc").get("npcSpeech")
+	var _markers = view.get("npc").get("worldMarkers")
 	Check(_speech != null, "对白层已装配（WorldView._npc_speech）")
 	Check(_markers != null, "气泡层已装配（WorldView._world_markers）")
 	Check(not _rogue.is_empty() and not _vendor.is_empty(), "泼皮/商贩两个单位都在")
@@ -121,7 +121,7 @@ func InLineVariants(lineId: String, text: String) -> bool:
 
 
 func BubbleText(markers, id: String) -> String:
-	var _table: Variant = markers.get("_speech")
+	var _table: Variant = markers.get("speech")
 	if not (_table is Dictionary) or not (_table as Dictionary).has(id):
 		return ""
 	var _entry: Variant = (_table as Dictionary)[id]

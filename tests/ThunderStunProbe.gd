@@ -56,7 +56,7 @@ func Run() -> void:
 		print("FAIL clock_not_live")
 		get_tree().quit(1)
 		return
-	var _hero: Vector2i = view.get("HeroView").get("heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _token: Control = view.get("HeroView").get("HeroToken")
 	if _token == null:
 		print("FAIL hero_missing")

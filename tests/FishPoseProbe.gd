@@ -56,8 +56,8 @@ func Run() -> void:
 		return
 	Check(true, "worldLoaded")
 
-	var _hero: Variant = _view.get("heroView")
-	var _sim: Variant = _view.get("loader").get("_sim")
+	var _hero: Variant = _view.get("HeroView")
+	var _sim: Variant = _view.get("loader").get("sim")
 	Check(_hero != null and is_instance_valid(_hero), "HeroView")
 	if _hero == null:
 		Finish()
@@ -88,7 +88,7 @@ func Run() -> void:
 	if _rig != null:
 		Check(not bool(_rig.get("drawRod")), "bLineOnly",
 			"姿态图模式下 rig 应该只画线（_draw_rod=false）")
-		var _hand: Vector2 = _rig.get("_hand")
+		var _hand: Vector2 = _rig.get("hand")
 		var _tipExpect: Vector2 = _hero.call("FishTipPoint")
 		Check(_hand.distance_to(_tipExpect) < 1.0, "bAnchorTip",
 			"rig 锚点 %s != 竿梢 %s" % [str(_hand), str(_tipExpect)])

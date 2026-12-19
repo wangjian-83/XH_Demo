@@ -1,9 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
-  PASS 走位回合（没掉血）不判死局
-SCRIPT ERROR: Invalid call. Nonexistent 'int' constructor.
-   at: _run (res://tests/_battle_rounds_probe.gd:30)
-   GDScript backtrace (most recent call first):
-       [0] _run (res://tests/_battle_rounds_probe.gd:30)

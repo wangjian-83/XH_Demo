@@ -75,14 +75,14 @@ func Run() -> void:
 
 func Job(objects: Array):
 	var _job = MAP_JOB.new()
-	_job.set("_objects", objects)
-	_job.set("_width", 64)
-	_job.set("_height", 64)
+	_job.set("objects", objects)
+	_job.set("width", 64)
+	_job.set("height", 64)
 	var _occupied := {}
 	for _raw in objects:
 		var _obj: Dictionary = _raw
 		_occupied[Vector2i(int(_obj["x"]), int(_obj["y"]))] = str(_obj["id"])
-	_job.set("_occupied", _occupied)
+	_job.set("occupied", _occupied)
 	return _job
 
 

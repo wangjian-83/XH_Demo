@@ -67,8 +67,8 @@ func Run() -> void:
 		return
 	await get_tree().create_timer(1.0).timeout
 	var _loader = view.get("loader")
-	var _stream = _loader.get("objectStream")
-	var _store = _loader.get("objectStore")
+	var _stream = _loader.get("ObjectStream")
+	var _store = _loader.get("ObjectStore")
 	var _sim = _loader.get("sim")
 	var _liveShapes: Dictionary = _loader.get("interactShapes")
 

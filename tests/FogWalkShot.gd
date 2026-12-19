@@ -45,9 +45,9 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := PickStart(_grid, _mapW, _mapH)
 	var _target := LineTarget(_start, Vector2i(26, 0), _grid, _mapW, _mapH)
 	if _start.x < 0 or _target.x < 0:
@@ -55,10 +55,10 @@ func Run() -> void:
 		get_tree().quit(1)
 		return
 	print("PROBE route %s -> %s" % [str(_start), str(_target)])
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	heroToken = view.get("heroView").get("heroToken") as Control
+	heroToken = view.get("HeroView").get("HeroToken") as Control
 	view.call("MoveHeroTo", _target)
 	var _shotIndex := 0
 	for _frame in range(240):
@@ -68,7 +68,7 @@ func Run() -> void:
 			Capture("_fog_walk_%d" % _frame)
 			Report(_frame)
 			_shotIndex += 1
-		if not bool(view.get("heroView").get("_moving")):
+		if not bool(view.get("HeroView").get("moving")):
 			break
 	if _shotIndex < SHOTS.size():
 		await RenderingServer.frame_post_draw
@@ -90,10 +90,10 @@ func Capture(name: String) -> void:
 
 ## 打印：脚下格，是否已探索，角色屏幕位置，画面里他周围 3 格的 alpha（按 shader 同口径估算）。
 func Report(frame: int) -> void:
-	var _fog = view.get("_fogLayer")
+	var _fog = view.get("FogLayer")
 	var _tile: Vector2 = view.get("TILE")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _cell := HeroCellAt(heroToken, _tile, _mapW, _mapH)
 	var _explored := bool(_fog.call("IsExplored", _cell))
 	var _screen := Vector2.ZERO
@@ -101,7 +101,7 @@ func Report(frame: int) -> void:
 		var _root: Node2D = view.get("MapRoot")
 		_screen = heroToken.position * _root.scale + _root.position
 	print("PROBE f=%d cell=%s explored=%s screen=%s moving=%s" % [
-		frame, str(_cell), str(_explored), str(_screen.round()), str(view.get("heroView").get("_moving"))])
+		frame, str(_cell), str(_explored), str(_screen.round()), str(view.get("HeroView").get("moving"))])
 
 
 func HeroCellAt(token: Control, tile: Vector2, mapW: int, mapH: int) -> Vector2i:

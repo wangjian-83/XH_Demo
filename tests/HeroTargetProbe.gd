@@ -50,9 +50,9 @@ func Run() -> void:
 		var _obj: Dictionary = _raw
 		if str(_obj.get("type", "")) != "monster":
 			continue
-		if _elite.is_empty() and str(_obj.get("worldAi", "")) == "enemyHeroBt":
+		if _elite.is_empty() and str(_obj.get("teamKind", "")) == "elite":
 			_elite = _obj
-		elif _wild.is_empty() and str(_obj.get("worldAi", "")) != "enemyHeroBt":
+		elif _wild.is_empty() and str(_obj.get("teamKind", "")) != "elite":
 			_wild = _obj
 	Check(not _elite.is_empty() and not _wild.is_empty(), "地图同时有精英与野怪")
 	if _elite.is_empty() or _wild.is_empty():
@@ -90,7 +90,7 @@ func Run() -> void:
 	var _eliteCell := Vector2i(int(_elite.get("x", -1)), int(_elite.get("y", -1)))
 	var _realHero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _adjacent := _eliteCell + Vector2i(1, 0)
-	view.get("HeroView").set("_heroCell", _adjacent)
+	view.get("HeroView").set("HeroCell", _adjacent)
 	var _passiveTeam := str(_monsterBridge.call("MonsterTargetTeam", _elite))
 	var _passiveIsPlayer := bool(_monsterBridge.call("MonsterTargetIsPlayer", _elite))
 	var _activeCopy: Dictionary = _elite.duplicate(true)
@@ -98,7 +98,7 @@ func Run() -> void:
 	var _activeTeam := str(_monsterBridge.call("MonsterTargetTeam", _activeCopy))
 	var _activeCell: Vector2i = _monsterBridge.call("MonsterTargetCell", _activeCopy)
 	var _activeIsPlayer := bool(_monsterBridge.call("MonsterTargetIsPlayer", _activeCopy))
-	view.get("HeroView").set("_heroCell", _realHero)
+	view.get("HeroView").set("HeroCell", _realHero)
 	Check(not _passiveIsPlayer and not _passiveTeam.is_empty(),
 		"被动精英贴着玩家也只挑敌队（%s）" % _passiveTeam)
 	var _nearestTeam := str(_ledger.NearestHostileTeam(_eliteCell, _actorTeam))

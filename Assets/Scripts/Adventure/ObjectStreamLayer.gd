@@ -233,9 +233,9 @@ func Setup(objectsLayerNode: Node2D, fogLayerNode, poolManagerNode,
 	windMaterial = ShaderMaterial.new()
 	windMaterial.shader = WIND_SHADER
 	windMaterial.set_shader_parameter("wind", 0.0)
-	windMaterial.set_shader_parameter("wind_fast", 0.0)
-	windMaterial.set_shader_parameter("wind_amp_light", windAmpLight)
-	windMaterial.set_shader_parameter("wind_amp_strong", windAmpStrong)
+	windMaterial.set_shader_parameter("windFast", 0.0)
+	windMaterial.set_shader_parameter("windAmpLight", windAmpLight)
+	windMaterial.set_shader_parameter("windAmpStrong", windAmpStrong)
 	# 首次订阅风消息,重复 Setup 时不重复订阅 .
 	if windSub < 0:
 		windSub = Kernel.Events.Subscribe(Topics.WEATHER_WIND, OnWindMessage, 0, false, self)
@@ -284,9 +284,9 @@ func OnWindMessage(payload: Variant = null) -> void:
 		if _peakAmplitude > 0.0:
 			windEnvRate = WIND_FADE_RATE / _peakAmplitude
 	if windMaterial != null:
-		windMaterial.set_shader_parameter("wind_dir", float(_message.get("dir", -1.0)))
-		windMaterial.set_shader_parameter("wind_amp_light", windAmpLight)
-		windMaterial.set_shader_parameter("wind_amp_strong", windAmpStrong)
+		windMaterial.set_shader_parameter("windDir", float(_message.get("dir", -1.0)))
+		windMaterial.set_shader_parameter("windAmpLight", windAmpLight)
+		windMaterial.set_shader_parameter("windAmpStrong", windAmpStrong)
 	# 起风/换档,立刻把范围内的树挂上共享材质;停风先让包络收完,收干净再摘材质(见 process).
 	if not _zones.is_empty():
 		RefreshTreeWind()
@@ -301,7 +301,7 @@ func _process(delta: float) -> void:
 	windEnv = move_toward(windEnv, windEnvTarget, delta * windEnvRate)
 	windFast = move_toward(windFast, windFastTarget, delta * WIND_FAST_FADE_RATE)
 	windMaterial.set_shader_parameter("wind", windEnv)
-	windMaterial.set_shader_parameter("wind_fast", windFast)
+	windMaterial.set_shader_parameter("windFast", windFast)
 	if is_equal_approx(windEnv, windEnvTarget) and is_equal_approx(windFast, windFastTarget):
 		# 风停收干净了,把在视野里的树风强归零,下一场风从零起步.
 		if windEnv <= 0.0 and windZones.is_empty():
@@ -408,7 +408,7 @@ func ConfigureMap(mapData: Dictionary, mapW: int, mapH: int,
 	windFastTarget = 0.0
 	if windMaterial != null:
 		windMaterial.set_shader_parameter("wind", 0.0)
-		windMaterial.set_shader_parameter("wind_fast", 0.0)
+		windMaterial.set_shader_parameter("windFast", 0.0)
 	set_process(false)
 
 
@@ -1226,6 +1226,40 @@ func ObjectSpec(obj: Dictionary) -> Dictionary:
 				_spec["sway"] = _targetHeight * WIND_SWAY_RATIO
 			# 少数树种的立绘天生是斜的,按树干落地点回正一点(见 ART TILT FIX).
 			ApplyArtTilt(_spec, _propVariant)
+		"cave":
+			# 洞（副本FB）入口: 外观可以是任何图, 立绘/尺寸/偏移由数据编辑器「副本」表决定
+			var _caveVariant := str(obj.get("variant", ""))
+			_artKey = "cave:%s" % _caveVariant
+			# 副本表里选的立绘优先, 没选退回默认路径
+			var _cavePath := str(artOverrides.get(_artKey, ""))
+			if _cavePath.is_empty():
+				_cavePath = INTERACT_SHAPES.DefaultArt(_artKey)
+			# 加载洞立绘贴图
+			var _caveTexture: Texture2D = textureLoader.call(_cavePath)
+			texturePaths[_cavePath] = true
+			# 与数据编辑器交互画布同一套默认尺寸和缩放系数
+			var _caveScale := ADVENTURE_MODEL_DEFINE.BUILDING_ART_SCALE
+			var _caveHeight := 260.0 * _caveScale
+			var _caveWidth := _caveHeight
+			# 数据表手填的立绘尺寸
+			var _caveExplicit: Variant = artSizes.get(_artKey)
+			if _caveExplicit is Vector2 and (_caveExplicit as Vector2).x > 0.0 \
+					and (_caveExplicit as Vector2).y > 0.0:
+				_caveWidth = (_caveExplicit as Vector2).x
+				_caveHeight = (_caveExplicit as Vector2).y
+			else:
+				if _caveTexture != null and _caveTexture.get_height() > 0:
+					_caveWidth = _caveHeight * float(_caveTexture.get_width()) / float(_caveTexture.get_height())
+				var _caveWidthCap := 430.0 * _caveScale
+				if _caveWidth > _caveWidthCap:
+					_caveWidth = _caveWidthCap
+					if _caveTexture != null and _caveTexture.get_width() > 0:
+						_caveHeight = _caveWidth * float(_caveTexture.get_height()) / float(_caveTexture.get_width())
+			_spec["key"] = StringName("cave:%s" % _caveVariant)
+			_spec["path"] = _cavePath
+			_spec["texture"] = _caveTexture
+			_spec["size"] = Vector2(_caveWidth, _caveHeight)
+			_spec["shadow"] = Vector2(minf(_caveWidth * 0.6, 190.0), maxf(12.0, _caveHeight * 0.10))
 		_:
 			_spec["key"] = &"badge:compass"
 			_spec["badge"] = {"icon": "compass", "size": Vector2(38, 38), "at": Vector2(7, 7)}
@@ -1334,7 +1368,7 @@ func ObjectFootprint(obj: Dictionary, spec: Dictionary) -> Array:
 	var _variant := str(obj.get("variant", ""))
 	# "建筑"只认数据,建筑表里的行都算(新加变体自动生效),
 	# 表里没有时退回旧白名单,测试夹具/无表环境行为不变.
-	var _isBuilding := _type == "town" or (_type == "prop" \
+	var _isBuilding := _type == "town" or _type == "cave" or (_type == "prop" \
 		and (INTERACT_SHAPES.IsBuildingKey(interactShapes, INTERACT_SHAPES.KeyOf(obj))
 			or ADVENTURE_MODEL_DEFINE.BUILDING_PROPS.has(_variant)))
 	# 山体/大石,整张立绘都是障碍;只封锚点格的话,人能走到山体画面上(看起来像穿过山).
@@ -1754,7 +1788,7 @@ func SyncWindMapOrigin() -> void:
 	if _origin == windMapOrigin:
 		return
 	windMapOrigin = _origin
-	windMaterial.set_shader_parameter("map_origin", _origin)
+	windMaterial.set_shader_parameter("mapOrigin", _origin)
 
 
 # 按当前镜头刷新流式铺开范围 .

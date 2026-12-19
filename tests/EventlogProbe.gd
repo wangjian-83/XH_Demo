@@ -34,10 +34,10 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _runtime = view.get("loader").get("_worldEvents")
+	var _runtime = view.get("loader").get("worldEvents")
 	print("PROBE runtime=%s" % str(_runtime != null))
 	# 底栏事件日志 9.4 搬进 UI 件 hud_bar：从 _hud 取。
-	var _hud: Node = view.get("hudView").get("hud")
+	var _hud: Node = view.get("HudView").get("hud")
 	var _log: VBoxContainer = _hud.get("eventLog")
 	print("PROBE before=%d" % _log.get_child_count())
 	_runtime.call("Fire", "typhoon", 3)

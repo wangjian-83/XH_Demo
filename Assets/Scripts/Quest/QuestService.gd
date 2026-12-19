@@ -376,8 +376,9 @@ func ClaimRewards(questId: String, rng: RandomNumberGenerator = null) -> Array:
 	for _reward in questStore.RewardsOf(questId):
 		# 当前奖励条目 .
 		var _row: Dictionary = _reward
-		# 奖励类型 .
-		var _type := str(_row.get("type", "")).to_lower()
+		# 奖励类型: 原样优先匹配驼峰写法, 全小写写法兜底 .
+		var _typeRaw := str(_row.get("type", "")).strip_edges()
+		var _type := _typeRaw if _typeRaw in ["talentPoint", "manualPoint", "spirit"] else _typeRaw.to_lower()
 		# 奖励数值 .
 		var _value := maxi(int(_row.get("value", 0)), 0)
 		# 奖励目标 id .

@@ -1,1 +1,0 @@
-{"total": 1122, "files": 125, "kinds": {"method": 388, "lambda_param_snake": 61, "param_snake": 36, "member_underscore": 32, "local_snake_noprefix": 74, "local_noprefix": 182, "signal_name": 132, "member_snake": 183, "for_noprefix": 27, "enum_name": 2, "const": 4, "for_snake_noprefix": 1}}

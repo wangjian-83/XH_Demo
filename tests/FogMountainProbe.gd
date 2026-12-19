@@ -107,23 +107,23 @@ func Run() -> void:
 	var _objects: Array = _saved.get("objects", [])
 	print("PROBE saved id=%s size=%dx%d seed=%d objects=%d" % [
 		str(_saved.get("id", "")), mapW, mapH, int(_saved.get("seed", 0)), _objects.size()])
-	view.get("loader").set("map", _saved)
-	view.get("loader").set("mapW", mapW)
-	view.get("loader").set("mapH", mapH)
-	stream = view.get("loader").get("objectStream") as Node
-	fog = view.get("_fogLayer") as Node
+	view.get("loader").set("Map", _saved)
+	view.get("loader").set("MapW", mapW)
+	view.get("loader").set("MapH", mapH)
+	stream = view.get("loader").get("ObjectStream") as Node
+	fog = view.get("FogLayer") as Node
 	objectsLayer = view.get("ObjectsLayer") as Node2D
-	var _disaster: Node = view.get("loader").get("disasterLayer") as Node
+	var _disaster: Node = view.get("loader").get("DisasterLayer") as Node
 	var _mapRoot: Node2D = view.get("MapRoot") as Node2D
 	var _mapClip: Control = view.get("MapClip") as Control
-	byCell = view.get("loader").get("_objectsByCell") as Dictionary
+	byCell = view.get("loader").get("ObjectsByCell") as Dictionary
 	footprints = view.get("loader").get("gridFootprints") as Dictionary
 	if stream == null or fog == null or _disaster == null or objectsLayer == null:
 		print("PROBE missing product node (stream/fog/disaster/objects_layer)")
 		get_tree().quit(1)
 		return
 	stream.call("ConfigureMap", _saved, mapW, mapH, _mapRoot, _mapClip,
-		byCell, footprints, view.get("loader").get("_debris"), _disaster.call("Scorched"))
+		byCell, footprints, view.get("loader").get("debris"), _disaster.call("Scorched"))
 	byCell.clear()
 	footprints.clear()
 	(stream.call("Specs") as Dictionary).clear()
@@ -235,7 +235,7 @@ func RunCase(anchor: Vector2i, obj: Dictionary, cover: Vector2i, hero: Vector2i)
 	(stream.call("StreamCells") as Dictionary).clear()
 	(stream.call("CellTokens") as Dictionary).clear()
 	# 1) 镜头跟到 hero：产品流式按可视矩形铺开这一屏（此时迷雾全清，谁也挂不出来）。
-	view.get("inputView").call("CenterOn", hero)
+	view.get("InputView").call("CenterOn", hero)
 	# headless 下 map_clip 可能是 0 尺寸，流式矩形会退化成空；这里按“这些格落在可视矩形内”
 	# 把它们补记进流式集合（真机上 _center_on 之后它们本来就在矩形里）。
 	for _rawCell in _fpCells:
@@ -247,7 +247,7 @@ func RunCase(anchor: Vector2i, obj: Dictionary, cover: Vector2i, hero: Vector2i)
 	var _solidBefore := grid.is_point_solid(cover)
 	var _anchorExploredBefore: bool = fog.call("IsExplored", anchor)
 	# 2) 英雄踏到 hero：产品揭雾链（fog.reveal_around → cells_revealed → view._reveal_tokens）。
-	view.get("inputView").call("OnHeroStep", hero)
+	view.get("InputView").call("OnHeroStep", hero)
 	var _spec: Dictionary = stream.call("ObjectSpec", obj)
 	var _size: Vector2 = _spec.get("size", Vector2(360, 285))
 	var _expected := WORLD_LOGIC.ObjectPos(anchor, _size, "mountain", mapH, TILE)
@@ -284,7 +284,7 @@ func RunCase(anchor: Vector2i, obj: Dictionary, cover: Vector2i, hero: Vector2i)
 	var _heroExplored: bool = fog.call("IsExplored", hero)
 	var _cheb := maxi(absi(hero.x - anchor.x), absi(hero.y - anchor.y))
 	# 红格口径：_paint_range 用 WorldLogic.BlockedEdgeCells（只读 grid solid，不看迷雾）。
-	var _rangeCells: Dictionary = view.get("inputView").call("ComputeMoveRange", hero) as Dictionary
+	var _rangeCells: Dictionary = view.get("InputView").call("ComputeMoveRange", hero) as Dictionary
 	var _redCells: Dictionary = WORLD_LOGIC.BlockedEdgeCells(
 		_rangeCells, hero, grid, mapW, mapH, MOVE_RANGE)
 	var _redFp := 0

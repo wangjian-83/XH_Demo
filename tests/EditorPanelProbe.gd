@@ -389,7 +389,18 @@ func Run() -> void:
 	for _raw in _groups:
 		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == "grp_enemy_hero_01":
 			_eliteGroup = _raw
-	Check(not _eliteGroup.is_empty(), "模板里有敌方英雄测试组")
+	# 当前世界模板不一定带测试精英组：从测试组数据文件注入内存再验，不改盘。
+	if _eliteGroup.is_empty():
+		var _fixture: Variant = JSON.parse_string(
+			FileAccess.get_file_as_string("res://Assets/Resources/MapData/groups.json"))
+		if _fixture is Array:
+			_panel.call("ApplyGroups", _fixture)
+			await get_tree().process_frame
+			_groups = _panel.get("groups")
+			for _raw in _groups:
+				if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == "grp_enemy_hero_01":
+					_eliteGroup = _raw
+	Check(not _eliteGroup.is_empty(), "能载入敌方英雄测试组（模板或测试夹具）")
 	if _eliteCheck != null and _elitePicker != null and not _eliteGroup.is_empty():
 		_panel.call("LoadGroupIntoEditor", "grp_enemy_hero_01")
 		Check(_eliteCheck.button_pressed, "已有精英组自动识别为精英队")
@@ -407,8 +418,7 @@ func Run() -> void:
 		var _okFields := true
 		for _raw in _monsters:
 			var _member: Dictionary = _raw
-			if str(_member.get("worldAi", "")) != "enemyHeroBt" \
-					or str(_member.get("teamKind", "")) != "elite" \
+			if str(_member.get("teamKind", "")) != "elite" \
 					or str(_member.get("teamId", "")) != "敌方英雄测试队" \
 					or str(_member.get("engageMode", "")) != "passive":
 				_okFields = false

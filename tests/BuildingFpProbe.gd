@@ -41,7 +41,7 @@ func _ready() -> void:
 	layer.set("tileW", TILE.x)
 	layer.set("tileH", TILE.y)
 	# 旧实现要靠这个 Callable；新实现不读它。两边都能跑同一份探针。
-	layer.set("alphaAt", Callable(self, "Alpha96"))
+	layer.set("AlphaAt", Callable(self, "Alpha96"))
 
 
 func _process(_delta: float) -> void:

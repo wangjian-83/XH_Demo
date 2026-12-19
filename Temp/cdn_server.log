@@ -1,5 +1,0 @@
-serving E:\GodotProject\WebGameGD\cdn_assets on 0.0.0.0:8792
-LAN: http://192.168.0.3:8792
-[cdn] peer=- ua=curl/8.18.0 - "GET /manifest.json HTTP/1.1" 200 -
-[cdn] peer=139.212.218.68 ua=curl/8.18.0 - "GET /manifest.json HTTP/1.1" 200 -
-[cdn] peer=139.212.218.68 ua=curl/8.18.0 - "GET /art/world/towns/town_gold.webp HTTP/1.1" 200 -

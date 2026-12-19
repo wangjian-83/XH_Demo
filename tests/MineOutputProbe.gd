@@ -22,7 +22,7 @@ func MakeService(rows: Array):
 	var _service = SERVICE_SCRIPT.new()
 	var _data := FakeData.new()
 	_data.rows = rows
-	_service.set("_data", _data)
+	_service.set("data", _data)
 	return _service
 
 

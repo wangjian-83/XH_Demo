@@ -274,8 +274,14 @@ func _ready() -> void:
 	# 天气件与迷雾和小地图件的创建与 setup 归装载器的层装配,调用方与时机与旧流程一致
 	loader.AssembleViewLayers()
 	HudView.LoadingBegin()
-	await loader.LoadWorld()
+	var worldReady: bool = await loader.LoadWorld()
+	if not worldReady:
+		return
 	loaded = true
+	snapshot.markPlaying()
+	if snapshot.snapshotEnabled and not snapshot.RoomMode():
+		Kernel.exitSaveHandler = saveForExit
+		Kernel.exitCancelHandler = cancelExitSave
 	# 世界数据装载完成,激活快照并刷新队伍显示
 	snapshot.Activate()
 	team.RefreshFollowers()
@@ -398,7 +404,34 @@ func _process(delta: float) -> void:
 		env.UpdateTyphoon(_renderStep)
 
 # 退出场景树时依次收尾各模块并释放世界资源
+func saveForExit() -> bool:
+	if not loaded or snapshot == null or not snapshot.snapshotEnabled or snapshot.RoomMode() or snapshot.runEnded:
+		Kernel.exitCancelHandler = Callable()
+		return true
+	SetWorldFrozen(true)
+	if QuestMgr.IsLive():
+		QuestMgr.Instance.PersistCharacterProgress()
+	Kernel.Saves.MarkDirty()
+	if snapshot.saveForExit():
+		return true
+	SetWorldFrozen(false)
+	if UIMgr.IsLive():
+		UIMgr.Instance.Toast("退出进度保存失败，请重试")
+	return false
+
+
+func cancelExitSave() -> void:
+	var exitResumeStore = load("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
+	exitResumeStore.clear(Kernel.Account.AuthUid(), Kernel.Roster.CurrentId())
+	SetWorldFrozen(false)
+	if UIMgr.IsLive():
+		UIMgr.Instance.Toast("退出存档未完成，请检查网络后重试")
+
+
 func _exit_tree() -> void:
+	if Kernel.exitSaveHandler == saveForExit:
+		Kernel.exitSaveHandler = Callable()
+		Kernel.exitCancelHandler = Callable()
 	# 跑局快照退树写盘必须早于各件收尾,模块内部先写盘再断订阅
 	if snapshot != null:
 		snapshot.Teardown()
@@ -436,7 +469,7 @@ func CreateSnapshotModule() -> void:
 	snapshot = WORLD_SNAPSHOT.new()
 	snapshot.name = "WorldSnapshot"
 	add_child(snapshot)
-	snapshot.Setup(WORLD_HOSTS.Snapshot(self), RUN_SNAPSHOT.new())
+	snapshot.Setup(WORLD_HOSTS.Snapshot(self), RUN_SNAPSHOT.forCurrentCharacter(true))
 
 # 创建环境桥并注入窄 host,负责天气与灾害等环境表现
 func CreateEnvModule() -> void:

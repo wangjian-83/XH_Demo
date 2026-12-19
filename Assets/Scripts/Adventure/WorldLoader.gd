@@ -117,8 +117,6 @@ const HERO_HIP_UV_Y := 0.62
 const HERO_SPEED_PX := 300.0
 # NPC 行走速度相对英雄速度的比例.
 const NPC_WALK_SPEED_SCALE := 0.35
-# 怪物默认使用的行为树 AI.
-const MONSTER_AI_DEFAULT := "monsterGuardBt"
 # 怪物 AI 状态同步间隔秒数.
 const MONSTER_AI_SYNC_SECONDS := 0.5
 # NPC 对话结束后恢复 AI 的缓冲秒数.
@@ -461,6 +459,8 @@ var interactArtSizes: Dictionary = {}
 
 # 交互建筑行的配置数据.
 var interactBuildings: Array = []
+# 副本表的配置数据, 洞入口按它查进入场景.
+var interactCaves: Array = []
 
 
 # 交互物件的显示名表.
@@ -791,16 +791,21 @@ func RestoreLegacyPartyIfNeeded() -> void:
 
 
 # 加载世界主流程,依次准备地图,交互数据,模拟服务,表现层和寻路网格.
-func LoadWorld() -> void:
+func LoadWorld() -> bool:
 	RestoreLegacyPartyIfNeeded()
 	# 分离队伍不跨会话,重启或恢复快照时把分离队员收回角色池,不自动补进主队.
 	if MetaMgr.IsLive():
 		MetaMgr.Instance.ReturnSplitToPool()
 	# 读取本局快照,没有存档时为空表.
-	var _snap: Dictionary = snapshot.Take()
+	var resumeRequested: bool = AdventureMgr.Instance.takeResumeRequest()
+	var exitResumeRequested: bool = AdventureMgr.Instance.takeExitResumeRequest()
+	var _snap: Dictionary = snapshot.Take(resumeRequested, exitResumeRequested)
+	if resumeRequested and _snap.is_empty():
+		returnToCampAfterResumeFailure()
+		return false
 	# 旧版生成问题留下的坏图,出生点指向的城镇已经不在物件表里,只剩配楼没有主城.
 	# 这种图恢复后也无法修好,直接作废旧图重新生成一局.
-	if not _snap.is_empty() and not SnapshotStartsIntact(_snap.get("map", {})):
+	if not resumeRequested and not _snap.is_empty() and not SnapshotStartsIntact(_snap.get("map", {})):
 		print("SNAPSHOT 地图自检失败：starts 指向的城镇不存在，重新生成")
 		snapshot.Invalidate()
 		_snap = {}
@@ -833,6 +838,7 @@ func LoadWorld() -> void:
 	interactArtSizes = INTERACT_SHAPES.LoadArtSizes()
 	interactArtOffsets = INTERACT_SHAPES.LoadArtOffsets()
 	interactBuildings = INTERACT_SHAPES.LoadBuildingRows()
+	interactCaves = INTERACT_SHAPES.LoadCaveRows()
 	interactNames = INTERACT_SHAPES.LoadNames()
 	# 取寺庙的占地形状数据,后面打印调试信息用.
 	var _templeShape := INTERACT_SHAPES.ShapeOf(interactShapes, "prop:temple")
@@ -888,7 +894,8 @@ func LoadWorld() -> void:
 	interaction = INTERACTION_SERVICE.new()
 	interaction.Setup(ObjectStore, Kernel.Events, DataMgr.Instance,
 		HudView.OnInteractionResult, fnInteractionCellWalkable, mapInteractables, interactShapes,
-		interactBuildings, fnInteractArtRect, fnInteractCellCenter, fnInteractCellAt, TILE)
+		interactBuildings, fnInteractArtRect, fnInteractCellCenter, fnInteractCellAt, TILE,
+		interactCaves)
 	interaction.SetDigLedger(sim.DigLedger())
 	interaction.SetDoorAutoTrigger(
 		InputView.ReadDoorTrigger() == ConstDefine.DOOR_TRIGGER_AUTO)
@@ -951,7 +958,7 @@ func LoadWorld() -> void:
 	await BuildGridStaged()
 	ConnectObjectStore()
 	# 怪物账本归模拟服务管理,天数通过 clock day 端口读取,时钟仍由视图管理,拆分怪物和补刷都走模拟的刷怪入口.
-	sim.SetupLedger()
+	sim.SetupLedger(npc.AISettings())
 	monsterLedger = sim.Ledger()
 	# 队伍账本独立维护,单个怪物默认自成一队,teamId 相同的怪物归为一队.
 	sim.SetupTeamLedger()
@@ -961,6 +968,8 @@ func LoadWorld() -> void:
 	npc.SetupNpcBrain()
 	npc.SetupNpcUnits()
 	monster.SetupMonsterAI()
+	# 名字标签层先建, 气泡层后建, 同一层深下气泡画在名字上面
+	npc.SetupNameTags()
 	npc.SetupWorldMarkers()
 	npc.SetupNpcSpeech()
 	if interaction != null:
@@ -1022,6 +1031,7 @@ func LoadWorld() -> void:
 	MapClip.mouse_exited.connect(HudView.ClearHoverHighlight)
 	MapClip.mouse_exited.connect(InputView.OnMapMouseExited)
 	BackButton.pressed.connect(fnBack)
+	HudView.UI.homeButton.pressed.connect(returnToHome)
 	MapButton.pressed.connect(HudView.ToggleBigMap)
 	BigMapClose.pressed.connect(HudView.CloseBigMap)
 	InputView.CenterOn(HeroCell)
@@ -1034,6 +1044,15 @@ func LoadWorld() -> void:
 		fnApplyRoomMode.call()
 	InputView.ApplyMoveMode()
 	HudView.SetLoading(1.0, "进入世界")
+	return true
+
+
+# 读档失败时保留原快照，回到营地提示。
+func returnToCampAfterResumeFailure() -> void:
+	Kernel.Scene.call_deferred("ChangeScene", ConstDefine.sceneCamp, {
+		"characterId": Kernel.Roster.CurrentId(),
+		"resumeError": true,
+	})
 
 
 # 创建并配置世界模拟服务,接入地图,物件仓库,队伍账本和迷雾层.
@@ -1202,13 +1221,13 @@ func SetupGround() -> void:
 	typeImage = _image
 	typeTexture = ImageTexture.create_from_image(_image)
 	# 把地表类型贴图和等距格几何参数传给地面着色器,区域种子用地图种子打散.
-	_material.set_shader_parameter("type_map", typeTexture)
-	_material.set_shader_parameter("map_size", Vector2(MapW, MapH))
-	_material.set_shader_parameter("rect_size", MapSize)
-	_material.set_shader_parameter("origin_offset", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))
-	_material.set_shader_parameter("half_w", TILE_W * 0.5)
-	_material.set_shader_parameter("half_h", TILE_H * 0.5)
-	_material.set_shader_parameter("region_seed", float(absi(int(Map.get("seed", 0))) % 997) * 1.37)
+	_material.set_shader_parameter("typeMap", typeTexture)
+	_material.set_shader_parameter("mapSize", Vector2(MapW, MapH))
+	_material.set_shader_parameter("rectSize", MapSize)
+	_material.set_shader_parameter("originOffset", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))
+	_material.set_shader_parameter("halfW", TILE_W * 0.5)
+	_material.set_shader_parameter("halfH", TILE_H * 0.5)
+	_material.set_shader_parameter("regionSeed", float(absi(int(Map.get("seed", 0))) % 997) * 1.37)
 
 
 # 应用地图调参,更新跑速倍率,揭雾半径,风速倍率和揭雾步进.
@@ -1264,7 +1283,7 @@ func SetupLayers() -> void:
 	# 取迷雾层的着色器材质,用来传入迷雾纹理.
 	var _fogMaterial := Fog.material as ShaderMaterial
 	if _fogMaterial != null:
-		_fogMaterial.set_shader_parameter("explored_map", FogLayer.FogTexture())
+		_fogMaterial.set_shader_parameter("exploredMap", FogLayer.FogTexture())
 	# 雨层等距参数和雨丝遮罩由天气层负责,这里把迷雾纹理传给它.
 	WeatherLayer.ConfigureRain(FogLayer.FogTexture())
 	# 物件登记和流式加载由物件层负责,这里注入贴图图标加载,阴影适配和视图回调.
@@ -1304,12 +1323,12 @@ func SetupLayers() -> void:
 	# 取移动范围填充层的着色器材质.
 	var _rangeMaterial := RangeOverlay.material as ShaderMaterial
 	if _rangeMaterial != null:
-		_rangeMaterial.set_shader_parameter("range_map", RangeTexture)
+		_rangeMaterial.set_shader_parameter("rangeMap", RangeTexture)
 	# 取移动范围边缘层的着色器材质.
 	var _edgeMaterial := RangeEdge.material as ShaderMaterial
 	if _edgeMaterial != null:
-		_edgeMaterial.set_shader_parameter("range_map", RangeTexture)
-		_edgeMaterial.set_shader_parameter("block_only", true)
+		_edgeMaterial.set_shader_parameter("rangeMap", RangeTexture)
+		_edgeMaterial.set_shader_parameter("blockOnly", true)
 	ApplyLayerGeometry(Fog)
 	ApplyLayerGeometry(RangeOverlay)
 	ApplyLayerGeometry(RangeEdge)
@@ -1325,11 +1344,11 @@ func ApplyLayerGeometry(layer: ColorRect) -> void:
 	var _material := layer.material as ShaderMaterial
 	if _material == null:
 		return
-	_material.set_shader_parameter("map_size", Vector2(MapW, MapH))
-	_material.set_shader_parameter("rect_size", MapSize)
-	_material.set_shader_parameter("origin_offset", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))
-	_material.set_shader_parameter("half_w", TILE_W * 0.5)
-	_material.set_shader_parameter("half_h", TILE_H * 0.5)
+	_material.set_shader_parameter("mapSize", Vector2(MapW, MapH))
+	_material.set_shader_parameter("rectSize", MapSize)
+	_material.set_shader_parameter("originOffset", Vector2(MapH * TILE_W * 0.5, TILE_H * 0.5))
+	_material.set_shader_parameter("halfW", TILE_W * 0.5)
+	_material.set_shader_parameter("halfH", TILE_H * 0.5)
 
 
 # 按帧准备物件层,重置状态后交给物件流式层构建.
@@ -1759,27 +1778,77 @@ func NearestOpenCell(cell: Vector2i) -> Vector2i:
 	return cell
 
 
-# 处理返回按钮,房间模式下退出房间,主世界模式下确认后结束本局并回营地.
+var returningToHome := false
+var returningToCamp := false
+
+
+# 保存当前地图和角色进度，直接回到场景选择页。
+func returnToHome() -> void:
+	if RoomMode or not loaded or returningToHome or returningToCamp:
+		return
+	if not snapshot.ownsCurrentCharacter():
+		if UIMgr.IsLive():
+			UIMgr.Instance.Toast("角色编号无效或重复，无法保存")
+		return
+	returningToHome = true
+	fnSetWorldFrozen.call(true)
+	HudView.beginReturnProgress("正在返回主页")
+	HudView.SetLoading(0.05, "准备保存当前角色")
+	await get_tree().process_frame
+	if QuestMgr.IsLive():
+		QuestMgr.Instance.PersistCharacterProgress()
+	Kernel.Saves.MarkDirty()
+	HudView.SetLoading(0.30, "正在保存角色进度")
+	await get_tree().process_frame
+	var result: Dictionary = await Kernel.Saves.FlushAsync()
+	var saved := false
+	if bool(result.get("ok", false)):
+		HudView.SetLoading(0.60, "正在整理地图与角色记录")
+		await get_tree().process_frame
+		var homeRecord: Dictionary = snapshot.prepareHomeRecord()
+		HudView.SetLoading(0.78, "正在写入场景快照")
+		await get_tree().process_frame
+		saved = await snapshot.writeHomeRecord(homeRecord)
+	if not saved:
+		HudView.hideReturnProgress()
+		if UIMgr.IsLive():
+			UIMgr.Instance.Toast("进度保存失败，请稍后重试")
+		fnSetWorldFrozen.call(false)
+		returningToHome = false
+		return
+	HudView.SetLoading(0.95, "正在打开主页")
+	await get_tree().process_frame
+	var changed: bool = await Kernel.Scene.ChangeScene(
+		ConstDefine.SCENE_CHARACTER_SELECT,
+		{"characterId": Kernel.Roster.CurrentId()}
+	)
+	if not changed:
+		snapshot.cancelHomeSave()
+		HudView.hideReturnProgress()
+		if UIMgr.IsLive():
+			UIMgr.Instance.Toast("返回主页失败，请稍后重试")
+		fnSetWorldFrozen.call(false)
+		returningToHome = false
+
+
+# 处理返回按钮，房间模式退出房间，主世界结束本局后回营地。
 func OnBack() -> void:
 	if RoomMode:
 		Kernel.Events.Dispatch(Topics.ROOM_EXIT_REQUESTED)
 		return
-	# 返回营地就是结束本局,先作废快照再退出,退出时的补写和计时器都不会再写入存档.
-	if not loaded:
+	if not loaded or returningToHome or returningToCamp:
 		return
 	if not UIMgr.IsLive():
 		await EndRunAndBack()
 		return
-	# 弹出确认对话框,确认后调用结束本局并返回营地.
 	UIMgr.Instance.Confirm(
 		"返回营地",
-		"返回营地将放弃当前地图进度并结束本局，下次进入世界会重新生成一张新地图。确定返回营地吗？",
+		"返回营地将结束本局。需要保留地图进度时，请使用返回主页。",
 		EndRunAndBack,
 		Callable(),
 		"返回营地",
 		"取消"
 	)
-
 
 # 上线检查,上次战败后没有复活也没有回营地就下线时,直接弹出战败界面.
 func CheckPendingDefeat() -> void:
@@ -1924,22 +1993,43 @@ func ReviveAtStart() -> void:
 
 # 结束本局并返回角色选择页,清理日常增益,分离队伍和战败状态.
 func EndRunAndBack() -> void:
-	if RoomMode:
+	if RoomMode or returningToHome or returningToCamp:
 		return
+	returningToCamp = true
+	fnSetWorldFrozen.call(true)
+	HudView.beginReturnProgress("正在返回营地")
+	HudView.SetLoading(0.08, "正在准备结束本局")
+	await get_tree().process_frame
 	# 返回营地就是结束本局,等同开始新剧情,日常增益不跨局,退出游戏恢复同局时不清除.
+	HudView.SetLoading(0.35, "正在整理队伍与角色状态")
+	await get_tree().process_frame
 	if MetaMgr.IsLive():
 		MetaMgr.Instance.ClearBuffs()
 		MetaMgr.Instance.SetPendingDefeat(false)
 		# 本局结束等于开新局,分离队伍收回角色池,所有角色状态恢复满.
 		MetaMgr.Instance.ReturnSplitToPool()
 		MetaMgr.Instance.RestoreAllHeroesFull()
+	HudView.SetLoading(0.70, "正在更新角色记录")
+	await get_tree().process_frame
+	if QuestMgr.IsLive():
+		QuestMgr.Instance.PersistCharacterProgress()
+	Kernel.Roster.storeActiveCharacter()
+	Kernel.Saves.MarkDirty()
 	snapshot.EndRun()
 	if AdventureMgr.IsLive():
 		AdventureMgr.Instance.UnbindWorldSim()
-	await Kernel.Scene.ChangeScene(
-		ConstDefine.SCENE_CHARACTER_SELECT,
-		{ConstDefine.FIELD_SELECT_PAGE: ConstDefine.SELECT_PAGE_SCENE}
+	HudView.SetLoading(0.95, "正在打开营地")
+	await get_tree().process_frame
+	var changed: bool = await Kernel.Scene.ChangeScene(
+		ConstDefine.sceneCamp,
+		{"characterId": Kernel.Roster.CurrentId()}
 	)
+	if not changed:
+		HudView.hideReturnProgress()
+		fnSetWorldFrozen.call(false)
+		returningToCamp = false
+		if UIMgr.IsLive():
+			UIMgr.Instance.Toast("返回营地失败，请重试")
 
 
 ## 迷你世界克隆属于房间内容而不是主世界,隐藏世界自己的 HUD 和返回键,退出房间交给 Main 处理.
@@ -1949,6 +2039,7 @@ func EndRunAndBack() -> void:
 func ApplyRoomMode() -> void:
 	TitleLabel.visible = false
 	BackButton.visible = false
+	HudView.UI.homeButton.visible = false
 	MapButton.visible = false
 	SettingsButton.visible = false
 	Minimap.visible = false

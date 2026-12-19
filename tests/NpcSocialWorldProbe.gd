@@ -53,14 +53,14 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().create_timer(0.8).timeout
 	PinClock(10.0)
-	var _units: Dictionary = view.get("_npc").get("npcUnits")
+	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	if _units.is_empty():
 		await get_tree().create_timer(2.0).timeout
-		_units = view.get("_npc").get("npcUnits")
+		_units = view.get("npc").get("NpcUnits")
 
 	# ---- 1) 固定组物件：位置 = 锚点 + 局部坐标
 	var _groupObjs: Array = []
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	if _store != null:
 		for _raw in _store.All():
 			if _raw is Dictionary and str((_raw as Dictionary).get("group", "")) == GROUP_ID:
@@ -99,7 +99,7 @@ func Run() -> void:
 	var _vendorUnit: Dictionary = _vendor["unit"]
 
 	# ---- 3) 真近邻快照
-	var _rogueCtx: Dictionary = view.get("_npc").call("NpcCtx", _rogueUnit)
+	var _rogueCtx: Dictionary = view.NpcCtx(_rogueUnit)
 	Check(float(_rogueCtx.get("npcDist", 9999.0)) < 9999.0,
 		"真近邻：泼皮扫到其他 NPC（npcDist=%.1f）" % float(_rogueCtx.get("npcDist", 9999.0)))
 	Check(float(_rogueCtx.get("propDist", 9999.0)) < 9999.0,
@@ -178,7 +178,7 @@ func WaitState(unit: Dictionary, wanted: String, seconds: float) -> bool:
 func EmotionOf(unit: Dictionary, emotion: String) -> float:
 	if not AIMgr.IsLive() or not AIMgr.Instance.has_method("EmotionValues"):
 		return 0.0
-	var _actor: Dictionary = view.get("_npc").call("NpcActor", unit)
+	var _actor: Dictionary = view.NpcActor(unit)
 	var _reply: Variant = AIMgr.Instance.EmotionValues(_actor)
 	var _values: Dictionary = _reply as Dictionary if _reply is Dictionary else {}
 	return float(_values.get(emotion, 0.0))
@@ -186,7 +186,7 @@ func EmotionOf(unit: Dictionary, emotion: String) -> float:
 
 func PinClock(hour: float) -> void:
 	# 探针不赌真实系统时间：固定到白天，避免晚上跑就切夜间状态。
-	var _clock = view.get("loader").get("_clock") if view != null else null
+	var _clock = view.get("loader").get("clock") if view != null else null
 	if _clock == null:
 		return
 	if _clock.has_method("HourSeconds"):

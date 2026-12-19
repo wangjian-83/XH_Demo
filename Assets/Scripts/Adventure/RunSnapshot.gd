@@ -4,6 +4,7 @@ extends RefCounted
 
 # 预加载世界缓存脚本 .
 const WORLD_CACHE := preload("res://Assets/Scripts/Core/worldcache/WorldCache.gd")
+const ROSTER_SCRIPT := preload("res://Assets/Scripts/Core/save/CharacterRoster.gd")
 
 # 快照负载版本号, 格式不兼容时调用方按空快照处理并重新生成 .
 const VERSION := 1
@@ -11,15 +12,59 @@ const VERSION := 1
 # 世界缓存实例, 负责快照文件的读写和删除 .
 var cache = WORLD_CACHE.new()
 
+# 角色快照与旧版共享快照的归属信息。
+var characterId := ""
+var accountUid := 0
+var homeOnly := false
+
+
+func _init(uid: int = 0, id: String = "", forHome := false) -> void:
+	accountUid = uid
+	characterId = id
+	homeOnly = forHome
+	if not id.is_empty():
+		var cacheKey := ("%d:%s" % [uid, id]).sha256_text()
+		if homeOnly:
+			cacheKey = "home" + cacheKey
+		cache = WORLD_CACHE.new(cacheKey)
+
+
+# 按当前角色选择独立的本地快照。
+static func forCurrentCharacter(forHome := false) -> Variant:
+	var uid := Kernel.Account.AuthUid() if Kernel.Account != null else 0
+	var id := Kernel.Roster.CurrentId() if Kernel.Roster != null else ""
+	return load("res://Assets/Scripts/Adventure/RunSnapshot.gd").new(uid, id, forHome)
+
+
+# 旧版共享快照仅交给对应账号和角色读取。
+func legacySnapshot() -> Dictionary:
+	if characterId.is_empty() or homeOnly:
+		return {}
+	var legacyCache = WORLD_CACHE.new()
+	if not legacyCache.Exists():
+		return {}
+	var data: Dictionary = legacyCache.Read()
+	if data.is_empty() or int(data.get("uid", 0)) != accountUid:
+		return {}
+	var ownerId := str(data.get("characterId", ""))
+	return data if not ownerId.is_empty() and ownerId == characterId else {}
+
 
 # 写入快照, 空字典, 超限或读写失败时返回 false, 旧快照保持不动 .
 func Save(data: Dictionary) -> bool:
-	return cache.Write(data)
+	if not characterId.is_empty() and not matchesOwner(data, accountUid, characterId):
+		return false
+	if homeOnly and not isHomeRecord(data, accountUid, characterId):
+		return false
+	var saved: bool = cache.Write(data)
+	if saved and not legacySnapshot().is_empty():
+		WORLD_CACHE.new().Delete()
+	return saved
 
 
 # 是否存在可恢复的跑局快照, 登录分流时用, 有就直接回到上次场景 .
 func Exists() -> bool:
-	return cache.Exists()
+	return not Load().is_empty()
 
 
 ## 读快照, 不存在, 损坏或版本不符一律返回空字典, 不会崩溃
@@ -30,6 +75,12 @@ func Exists() -> bool:
 func Load() -> Dictionary:
 	# 从缓存读取原始快照字典 .
 	var _snap: Dictionary = cache.Read()
+	if not _snap.is_empty() and not characterId.is_empty() and not matchesOwner(_snap, accountUid, characterId):
+		return {}
+	if _snap.is_empty():
+		_snap = legacySnapshot()
+	if homeOnly and not isHomeRecord(_snap, accountUid, characterId):
+		return {}
 	# 取出地图字段, 存在时修正其中的数字类型 .
 	var _saved: Variant = _snap.get("map", null)
 	if _saved is Dictionary:
@@ -38,13 +89,74 @@ func Load() -> Dictionary:
 
 
 # 作废快照, 回营地或开新局时调用, 确实删掉了已有快照才返回 true .
+static func matchesOwner(data: Dictionary, uid: int, id: String) -> bool:
+	if uid == 0 or id.is_empty() or not (data.get("characterId") is String):
+		return false
+	var accountMatches := str(data.get("accountId", "")) == str(uid) if data.has("accountId") else int(data.get("uid", 0)) == uid
+	return accountMatches and data.get("characterId") == id
+
+
+# 只有主动返回主页写入的记录可以从营地恢复。
+static func isHomeRecord(data: Dictionary, uid: int, id: String) -> bool:
+	return bool(data.get("returnHome", false)) and validResumeRecord(data, uid, id)
+
+
+static func isExitRecord(data: Dictionary, uid: int, id: String) -> bool:
+	return bool(data.get("exitResume", false)) and validResumeRecord(data, uid, id)
+
+
+static func validResumeRecord(data: Dictionary, uid: int, id: String) -> bool:
+	var state: Variant = data.get("characterState", {})
+	return matchesOwner(data, uid, id) \
+		and int(data.get("v", 0)) == VERSION and data.get("accountId") == str(uid) \
+		and state is Dictionary and ROSTER_SCRIPT.validCharacterState(state) \
+		and state.get("characterId") == id and state.get("accountId") == str(uid) \
+		and validWorldRecord(data)
+
+
+# 地图和角色坐标完整时才允许显示返回游戏。
+static func validWorldRecord(data: Dictionary) -> bool:
+	var map: Variant = data.get("map", {})
+	var hero: Variant = data.get("hero", [])
+	if not (map is Dictionary) or not (hero is Array) or hero.size() < 2:
+		return false
+	var width := int(map.get("width", 0))
+	var height := int(map.get("height", 0))
+	var tiles: Variant = map.get("tiles", [])
+	if width <= 0 or height <= 0 or not (tiles is Array) or tiles.size() != height:
+		return false
+	for row in tiles:
+		if not (row is Array) or row.size() != width:
+			return false
+	return int(hero[0]) >= 0 and int(hero[0]) < width and int(hero[1]) >= 0 and int(hero[1]) < height
+
+
+# 仅清理指定账号与角色的地图快照，保留其他角色和共享场景配置。
+static func removeCharacterRecords(uid: int, id: String) -> bool:
+	if uid == 0 or id.is_empty():
+		return false
+	var snapshotScript = load("res://Assets/Scripts/Adventure/RunSnapshot.gd")
+	var cleaned := true
+	for homeOnly in [true, false]:
+		var record = snapshotScript.new(uid, id, homeOnly)
+		record.Clear()
+		if record.cache.Exists() or not record.legacySnapshot().is_empty():
+			cleaned = false
+	return cleaned
+
+
 func Clear() -> bool:
-	return cache.Delete()
+	if homeOnly and characterId.is_empty():
+		return false
+	var removed: bool = cache.Delete()
+	if not legacySnapshot().is_empty():
+		removed = WORLD_CACHE.new().Delete() or removed
+	return removed
 
 
 # 是否有可恢复的跑局快照, 与 Exists 行为一致 .
 func Has() -> bool:
-	return cache.Exists()
+	return not Load().is_empty()
 
 
 # 探索字典转成 base64 位图字符串, 行优先, 每格 1 bit .

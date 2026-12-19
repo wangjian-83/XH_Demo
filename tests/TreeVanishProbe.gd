@@ -35,16 +35,16 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	map = view.get("loader").get("map")
-	stream = view.get("loader").get("objectStream")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
+	map = view.get("loader").get("Map")
+	stream = view.get("loader").get("ObjectStream")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	print("TREE_LAZY %s" % str(stream.get("lazyTrees")))
 	# 找一片有树，旁边有可走格的森林。
 	var _target := Vector2i(-1, -1)
 	var _stand := Vector2i(-1, -1)
-	var _start: Vector2i = view.get("heroView").get("_heroCell")
+	var _start: Vector2i = view.get("HeroView").get("HeroCell")
 	var _bestDist := 1 << 30
 	for _y in range(8, _mapH - 8):
 		for _x in range(8, _mapW - 8):
@@ -72,7 +72,7 @@ func Run() -> void:
 		return
 	print("TREE_START_SAMPLE %s" % str(Sample(_start, 14)))
 	print("TREE_TARGET %s stand=%s" % [str(_target), str(_stand)])
-	view.get("inputView").call("TeleportHero", _stand)
+	view.get("InputView").call("TeleportHero", _stand)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _before := Sample(_stand, 14)
@@ -81,10 +81,10 @@ func Run() -> void:
 	for _step in range(1, 6):
 		var _moveTo := _stand + Vector2i(_step * 2, 0)
 		if _grid.is_in_boundsv(_moveTo) and not _grid.is_point_solid(_moveTo):
-			view.get("inputView").call("TeleportHero", _moveTo)
+			view.get("InputView").call("TeleportHero", _moveTo)
 			await get_tree().process_frame
 			await get_tree().process_frame
-		var _sample := Sample(view.get("heroView").get("_heroCell"), 18)
+		var _sample := Sample(view.get("HeroView").get("HeroCell"), 18)
 		print("TREE_SAMPLE_%d %s" % [_step, str(_sample)])
 	print("TREE_VANISH_PROBE_DONE")
 	get_tree().quit(0)
@@ -93,9 +93,9 @@ func Sample(center: Vector2i, radius: int) -> Dictionary:
 	var _tokens: Dictionary = stream.CellTokens()
 	var _specs: Dictionary = stream._specs()
 	var _streamCells: Dictionary = stream.StreamCells()
-	var _fog = view.get("_fogLayer")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _fog = view.get("FogLayer")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _treeCells := 0
 	var _missingToken := 0
 	var _missingSpec := 0

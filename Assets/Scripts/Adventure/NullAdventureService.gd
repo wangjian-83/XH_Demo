@@ -1,9 +1,20 @@
 class_name NullAdventureService
 extends RefCounted
 
-# 冒险模块未装载时使用的空服务 , 登录流程照常运行 , 但没有可恢复的跑局 .
-# 空服务没有可恢复的跑局快照 .
-func HasRunSnapshot() -> bool:
+# 空服务没有角色跑局。
+func runForCharacter(id: String) -> Dictionary:
+	return {}
+
+
+func requestResume(_fromExit := false) -> void:
+	pass
+
+
+func takeResumeRequest() -> bool:
+	return false
+
+
+func takeExitResumeRequest() -> bool:
 	return false
 
 

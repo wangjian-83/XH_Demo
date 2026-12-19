@@ -11,7 +11,7 @@ func Run() -> void:
 	print("BOOT %s" % str(_ok))
 	var _account = Kernel.Account
 	print("ACCOUNT %s" % str(_account != null))
-	var _result: Dictionary = await _account.login()
+	var _result: Dictionary = await _account.Login()
 	print("LOGIN %s" % str(_result))
 	if bool(_result.get("ok", false)):
 		print("UID %d" % int(_result.get("uid", 0)))

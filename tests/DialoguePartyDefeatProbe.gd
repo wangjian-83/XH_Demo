@@ -34,7 +34,7 @@ func Run() -> void:
 		"对话按受控英雄只取所属分裂队（实际 %s）" % str(PartyIds(_resolved.get("party", []))))
 
 	var _host := DIALOGUE_HOST.new()
-	_host.set("_controlledId", "蚌精")
+	_host.set("ControlledId", "蚌精")
 	battleRequests.clear()
 	_host.RunBattle({"Name": "对话战斗", "Enemies": ["1"], "Level": 1})
 	Check(battleRequests.size() == 1, "对话战斗发出一条请求")

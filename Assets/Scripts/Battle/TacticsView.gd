@@ -916,7 +916,7 @@ func RefreshTurnBar() -> void:
 		# 单元背景样式
 		var _style := StyleBoxFlat.new()
 		_style.bg_color = Color(0.16, 0.14, 0.09, 0.95) if _isCurrent else Color(0.08, 0.1, 0.14, 0.92)
-		_style.border_color = Color("6f9fd8") if str(_row.get("side", "")) == "blue" else Color("c86a5c")
+		_style.border_color = BATTLE_VIEW_LOGIC.SideAccentColor(str(_row.get("side", "")))
 		_style.set_border_width_all(2 if _isCurrent else 1)
 		_style.set_corner_radius_all(8)
 		_chip.add_theme_stylebox_override("panel", _style)
@@ -928,10 +928,9 @@ func RefreshTurnBar() -> void:
 		_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_label.add_theme_font_size_override("font_size", 14)
-		# 行动条名字也按阵营：蓝方淡蓝 / 红方淡红，当前行动者提亮。
+		# 行动条名字按阵营着色，当前行动者提亮。
 		var _side := str(_row.get("side", ""))
-		# 名字颜色 蓝方淡蓝 红方淡红
-		var _nameColor := Color("9fc3ee") if _side == "blue" else Color("ef9c8e")
+		var _nameColor := BATTLE_VIEW_LOGIC.SideNameColor(_side)
 		if _isCurrent:
 			_nameColor = _nameColor.lightened(0.22)
 		_label.add_theme_color_override("font_color", _nameColor)
@@ -950,7 +949,7 @@ func UpdatePanel(unit: Dictionary) -> void:
 	var _isCurrent := not _current.is_empty() and str(_current.get("uid", "")) == str(unit.get("uid", ""))
 	selectedName.text = str(unit.get("name", ""))
 	selectedName.add_theme_color_override("font_color",
-		Color("9fc3ee") if str(unit.get("side", "")) == "blue" else Color("ef9c8e"))
+		BATTLE_VIEW_LOGIC.SideNameColor(str(unit.get("side", ""))))
 	# 非当前单位时加查看中前缀
 	var _prefix := ""
 	if not _isCurrent:

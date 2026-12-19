@@ -50,7 +50,7 @@ func Run() -> void:
 			_seq += 1
 		var _token := TOKEN_SCRIPT.new()
 		add_child(_token)
-		_token.setup({
+		_token.Setup({
 			"uid": "u%d" % _index,
 			"side": "blue" if _index % 2 == 0 else "red",
 			"name": str(_entry[0]),
@@ -61,12 +61,12 @@ func Run() -> void:
 			"statuses": _statuses,
 		})
 		_token.position = Vector2(40 + (_index % 5) * 150, 60 + int(_index / 5) * 180)
-		var _body: int = int(_token.bodyMaterial.get_shader_parameter("body_mode"))
-		var _fx: int = int(_token.bodyMaterial.get_shader_parameter("fx_mask"))
+		var _body: int = int(_token.bodyMaterial.get_shader_parameter("bodyMode"))
+		var _fx: int = int(_token.bodyMaterial.get_shader_parameter("fxMask"))
 		var _wantFx: int = int(_entry[3]) & (FLAME | EMBER | FLASH | JITTER | BUBBLE)
 		Check(_body == int(_entry[2]), "%s 底色 %d" % [str(_entry[0]), _body])
 		Check(_fx == _wantFx, "%s 贴身动效 %d" % [str(_entry[0]), _fx])
-		var _auraFx: int = int(_token.auraMaterial.get_shader_parameter("fx_mask"))
+		var _auraFx: int = int(_token.auraMaterial.get_shader_parameter("fxMask"))
 		var _wantAura: int = int(_entry[3]) & (FLAME | EMBER | ARC | SHARD)
 		Check(_auraFx == _wantAura, "%s 外圈动效 %d" % [str(_entry[0]), _auraFx])
 		_index += 1

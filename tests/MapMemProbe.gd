@@ -95,16 +95,16 @@ func Run() -> void:
 	var _settled := Snapshot("settled")
 
 	# —— 地图内容统计（只读）。
-	var _map: Dictionary = _view.get("loader").get("map")
-	var _specs: Dictionary = (_view.get("loader").get("objectStream") as Object).call("Specs")
+	var _map: Dictionary = _view.get("loader").get("Map")
+	var _specs: Dictionary = (_view.get("loader").get("ObjectStream") as Object).call("Specs")
 	var _specTotal := 0
 	for _cellKey in _specs.keys():
 		_specTotal += (_specs[_cellKey] as Array).size()
 	var _tokens := 0
-	var _tokenCells: Dictionary = (_view.get("loader").get("objectStream") as Object).call("CellTokens")
+	var _tokenCells: Dictionary = (_view.get("loader").get("ObjectStream") as Object).call("CellTokens")
 	for _cellKey in _tokenCells.keys():
 		_tokens += (_tokenCells[_cellKey] as Array).size()
-	var _grid: AStarGrid2D = _view.get("loader").get("_grid")
+	var _grid: AStarGrid2D = _view.get("loader").get("grid")
 	var _gridCells := _grid.region.size.x * _grid.region.size.y if _grid != null else 0
 	var _objects: Array = _map.get("objects", [])
 	var _zones: Array = _map.get("zones", [])

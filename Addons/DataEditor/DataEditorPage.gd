@@ -984,10 +984,10 @@ func RulePasses(rule: Dictionary, row: Dictionary) -> bool:
 	return true
 
 
-## 场景表才挂交互画布 -- 建筑/资源/场景物体的行决定世界里的立绘和入口点/占格/通道.
+## 场景表才挂交互画布 -- 建筑/副本/资源/场景物体的行决定世界里的立绘和入口点/占格/通道.
 ## 场景物体 (山脉/山丘/石堆/单石) 没有入口点, 画布上只用障碍与通道两把刷子.
 func IsShapeTable(tableId: String) -> bool:
-	return tableId == "buildings" or tableId == "resources" or tableId == "sceneObjects"
+	return tableId == "buildings" or tableId == "caves" or tableId == "resources" or tableId == "sceneObjects"
 
 
 # 为场景表构建交互画布与立绘尺寸设置区
@@ -2217,28 +2217,151 @@ func OnConfigRowRemoved(map: Dictionary, key: String, rowsBox: VBoxContainer, ro
 	RebuildConfigRows(rowsBox, row, field)
 
 
-# 构建字符串列表字段控件
+# 构建字符串列表字段控件 -- 一行一条, 可下拉的给下拉, 纯文本给输入框, 底部加一条
 func BuildStringListField(row: Dictionary, field: Dictionary) -> void:
 	# 字段键名
 	var _key := str(field.get("key", ""))
 	# 当前字段的列表值
 	var _current: Variant = row.get(_key, [])
-	# 逗号分隔的文本输入框
-	var _edit := LineEdit.new()
-	_edit.text = JoinList(_current)
-	_edit.placeholder_text = "逗号分隔"
-	_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_edit.text_changed.connect(func(text: String) -> void:
-		if binding:
-			return
-		SetFieldValue(row, _key, SplitList(text))
+	# 字段外层容器
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 3)
+	# 逐条生成列表行
+	for _item in (_current if _current is Array else []):
+		AddStringListRow(_box, row, field, str(_item))
+	# 添加一条的按钮
+	var _add := Button.new()
+	_add.text = "添加一条"
+	_add.pressed.connect(func() -> void:
+		# 下拉型取第一个候选, 文本型先留空行
+		var _seed := ""
+		if _StringListHasOptions(field):
+			var _options: Array = field.get("options", [])
+			if not _options.is_empty():
+				_seed = SCHEMA.OptionValue(_options[0])
+		AddStringListRow(_box, row, field, _seed)
+		SyncStringList(_box, row, _key)
+		MarkDirty()
 	)
-	# 注册字符串列表控件并加入表单
-	fieldControls[_key] = _edit
-	AddFormRow(field, _edit)
+	_box.add_child(_add)
+	fieldControls[_key] = _box
+	AddStackedRow(field, _box)
 
 
-# 构建整数列表字段控件
+# 字符串列表的一条: 下拉或文本输入框 + 删除按钮
+func AddStringListRow(box: VBoxContainer, row: Dictionary, field: Dictionary, value: String) -> void:
+	# 字段键名
+	var _key := str(field.get("key", ""))
+	# 单行容器
+	var _line := HBoxContainer.new()
+	_line.add_theme_constant_override("separation", 4)
+	box.add_child(_line)
+	if _StringListHasOptions(field):
+		# 枚举型下拉, metadata 存原始值
+		var _picker := OptionButton.new()
+		_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# 遍历字段选项填入下拉
+		for _option in field.get("options", []):
+			_picker.add_item(SCHEMA.OptionLabel(_option))
+			_picker.set_item_metadata(_picker.item_count - 1, SCHEMA.OptionRawValue(_option))
+		# 定位当前值
+		var _selected := -1
+		for _i in range(_picker.item_count):
+			if str(_picker.get_item_metadata(_i)) == value:
+				_selected = _i
+				break
+		# 表里没有的旧值保留一项, 不静默丢
+		if _selected < 0 and not value.is_empty():
+			_picker.add_item(value + "（不在选项里）")
+			_picker.set_item_metadata(_picker.item_count - 1, value)
+			_selected = _picker.item_count - 1
+		if _picker.item_count > 0:
+			_picker.select(maxi(_selected, 0))
+		_picker.item_selected.connect(func(_index: int) -> void:
+			SyncStringList(box, row, _key)
+			MarkDirty()
+		)
+		_line.add_child(_picker)
+	elif _StringListHasRef(field):
+		# 引用型下拉, 候选来自目标表
+		var _picker := QUESTTARGETPICKER.new()
+		var _candidates := PickerCandidates(str(field.get("ref", "")),
+			field.get("refFilter", {}) if field.get("refFilter") is Dictionary else {},
+			str(field.get("refKey", "")))
+		_picker.Setup(_candidates, value)
+		_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_picker.Picked.connect(func(_picked: String) -> void:
+			SyncStringList(box, row, _key)
+			MarkDirty()
+		)
+		_line.add_child(_picker)
+	else:
+		# 纯文本输入框
+		var _edit := LineEdit.new()
+		_edit.text = value
+		_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_edit.text_changed.connect(func(_text: String) -> void:
+			if binding:
+				return
+			SyncStringList(box, row, _key)
+			MarkDirty()
+		)
+		_line.add_child(_edit)
+	# 删除该条
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.tooltip_text = "删除这一条"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_line):
+			box.remove_child(_line)
+			_line.queue_free()
+			SyncStringList(box, row, _key)
+			MarkDirty()
+	)
+	_line.add_child(_remove)
+
+
+# 从列表行容器收集字符串并写回行数据, 空值跳过
+func SyncStringList(box: VBoxContainer, row: Dictionary, key: String) -> void:
+	# 收集到的字符串列表
+	var _out: Array = []
+	for _line in box.get_children():
+		if not (_line is HBoxContainer):
+			continue
+		# 该行的编辑控件
+		var _control: Control = null
+		for _child in _line.get_children():
+			if _child is OptionButton or _child is LineEdit or _child is Button and _child.has_method("GetCurrent"):
+				_control = _child
+				break
+		if _control == null:
+			continue
+		var _value := ""
+		if _control is OptionButton:
+			var _picker := _control as OptionButton
+			if _picker.selected >= 0:
+				_value = str(_picker.get_item_metadata(_picker.selected))
+		elif _control.has_method("GetCurrent"):
+			_value = str(_control.GetCurrent())
+		else:
+			_value = (_control as LineEdit).text.strip_edges()
+		if not _value.is_empty():
+			_out.append(_value)
+	SetFieldValue(row, key, _out)
+
+
+# 字段是否配了固定选项
+func _StringListHasOptions(field: Dictionary) -> bool:
+	var _options: Variant = field.get("options", [])
+	return _options is Array and not (_options as Array).is_empty()
+
+
+# 字段是否配了引用目标表
+func _StringListHasRef(field: Dictionary) -> bool:
+	return not str(field.get("ref", "")).is_empty()
+
+
+# 构建整数列表字段控件 -- 一行一个数字框, 底部加一条
 func BuildIntListField(row: Dictionary, field: Dictionary) -> void:
 	# 字段键名
 	var _key := str(field.get("key", ""))
@@ -2246,29 +2369,69 @@ func BuildIntListField(row: Dictionary, field: Dictionary) -> void:
 	var _current: Variant = row.get(_key, [])
 	# 字段外层容器
 	var _box := VBoxContainer.new()
-	# 逗号分隔的文本输入框
-	var _edit := LineEdit.new()
-	_edit.text = JoinList(_current)
-	_edit.placeholder_text = "整数，逗号分隔"
-	_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# 格式错误提示标签
-	var _error := MakeErrorLabel()
-	_edit.text_changed.connect(func(text: String) -> void:
+	_box.add_theme_constant_override("separation", 3)
+	# 逐条生成数字行
+	for _item in (_current if _current is Array else []):
+		AddIntListRow(_box, row, field, int(_item))
+	# 添加一条的按钮
+	var _add := Button.new()
+	_add.text = "添加一条"
+	_add.pressed.connect(func() -> void:
+		AddIntListRow(_box, row, field, 0)
+		SyncIntList(_box, row, _key)
+		MarkDirty()
+	)
+	_box.add_child(_add)
+	fieldControls[_key] = _box
+	AddStackedRow(field, _box)
+
+
+# 整数列表的一条: 数字框 + 删除
+func AddIntListRow(box: VBoxContainer, row: Dictionary, field: Dictionary, value: int) -> void:
+	# 字段键名
+	var _key := str(field.get("key", ""))
+	# 单行容器
+	var _line := HBoxContainer.new()
+	_line.add_theme_constant_override("separation", 4)
+	box.add_child(_line)
+	# 数字框
+	var _spin := SpinBox.new()
+	_spin.min_value = float(field.get("min", -99999))
+	_spin.max_value = float(field.get("max", 99999))
+	_spin.step = 1.0
+	_spin.value = value
+	_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_spin.value_changed.connect(func(_v: float) -> void:
 		if binding:
 			return
-		# 解析出的整数列表结果
-		var _parsed := ParseIntList(text)
-		if not bool(_parsed.get("ok", false)):
-			MarkInvalid("f:" + _key, str(_parsed.get("error", "整数格式错误")), _edit, _error)
-			return
-		ClearInvalid("f:" + _key, _error)
-		SetFieldValue(row, _key, _parsed.get("value", []))
+		SyncIntList(box, row, _key)
+		MarkDirty()
 	)
-	_box.add_child(_edit)
-	_box.add_child(_error)
-	# 注册整数列表控件并加入表单
-	fieldControls[_key] = _edit
-	AddStackedRow(field, _box)
+	_line.add_child(_spin)
+	# 删除该条
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_line):
+			box.remove_child(_line)
+			_line.queue_free()
+			SyncIntList(box, row, _key)
+			MarkDirty()
+	)
+	_line.add_child(_remove)
+
+
+# 从列表行容器收集整数并写回行数据
+func SyncIntList(box: VBoxContainer, row: Dictionary, key: String) -> void:
+	var _out: Array = []
+	for _line in box.get_children():
+		if not (_line is HBoxContainer):
+			continue
+		for _child in _line.get_children():
+			if _child is SpinBox:
+				_out.append(int((_child as SpinBox).value))
+				break
+	SetFieldValue(row, key, _out)
 
 
 # 构建数字映射表字段的编辑区
@@ -2302,13 +2465,87 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 		# 当前条目的编辑行
 		var _line := HBoxContainer.new()
 		_line.add_theme_constant_override("separation", 4)
-		# 属性键输入框
-		var _keyEdit := LineEdit.new()
-		_keyEdit.text = str(_mapKey)
-		_keyEdit.custom_minimum_size = Vector2(120, 0)
-		_keyEdit.tooltip_text = "属性键；改名会同步移动类型定义"
 		# 当前条目的错误提示标签
 		var _error := MakeErrorLabel()
+		# 属性键控件 -- 字段配了 keys 用下拉, 否则退回可改名的输入框
+		var _keyEdit: Control = null
+		var _keyOptions: Array = field.get("keys", []) if field.get("keys") is Array else []
+		if not _keyOptions.is_empty():
+			var _keyPicker := OptionButton.new()
+			_keyPicker.custom_minimum_size = Vector2(140, 0)
+			_keyPicker.tooltip_text = "属性键；只在下面列出的键里选"
+			# 逐个填入允许的键
+			for _optKey in _keyOptions:
+				_keyPicker.add_item(str(_optKey))
+				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, str(_optKey))
+			# 定位当前键, 表外旧键追加保留项
+			var _foundIdx := -1
+			for _i in range(_keyPicker.item_count):
+				if str(_keyPicker.get_item_metadata(_i)) == str(_mapKey):
+					_foundIdx = _i
+					break
+			if _foundIdx < 0:
+				_keyPicker.add_item(str(_mapKey) + "（不在列表）")
+				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, str(_mapKey))
+				_foundIdx = _keyPicker.item_count - 1
+			_keyPicker.select(_foundIdx)
+			_keyPicker.item_selected.connect(func(index: int) -> void:
+				if binding:
+					return
+				# 选中的新键名
+				var _newKey := str(_keyPicker.get_item_metadata(index))
+				# 修改前的旧键名
+				var _oldKey := str(_model.get("key", ""))
+				if _newKey == _oldKey:
+					return
+				if _map.has(_newKey):
+					MarkInvalid("m:" + _fieldKey + ":" + _oldKey, "键已存在", _keyPicker, _error)
+					# 回退到旧键对应的下标
+					for _j in range(_keyPicker.item_count):
+						if str(_keyPicker.get_item_metadata(_j)) == _oldKey:
+							_keyPicker.select(_j)
+							break
+					return
+				ClearInvalid("m:" + _fieldKey + ":" + _oldKey, _error)
+				RenameMapKey(_map, _oldKey, _newKey)
+				if typeStore != null:
+					typeStore.RenameKey(_tableId, _fieldKey, _oldKey, _newKey)
+				_model["key"] = _newKey
+				MarkDirty()
+				UpdateSaveButton()
+				RebuildForm()
+			)
+			_keyEdit = _keyPicker
+		else:
+			var _keyText := LineEdit.new()
+			_keyText.text = str(_mapKey)
+			_keyText.custom_minimum_size = Vector2(120, 0)
+			_keyText.tooltip_text = "属性键；改名会同步移动类型定义"
+			_keyText.text_changed.connect(func(text: String) -> void:
+				if binding:
+					return
+				# 修改前的旧键名
+				var _oldKey := str(_model.get("key", ""))
+				# 去掉首尾空白的新键名
+				var _newKey := text.strip_edges()
+				if _newKey.is_empty():
+					MarkInvalid("m:" + _fieldKey + ":" + _oldKey, "键不能为空", _keyText, _error)
+					return
+				if _newKey != _oldKey and _map.has(_newKey):
+					MarkInvalid("m:" + _fieldKey + ":" + _oldKey, "键已存在", _keyText, _error)
+					return
+				if _newKey == _oldKey:
+					ClearInvalid("m:" + _fieldKey + ":" + _oldKey, _error)
+					return
+				RenameMapKey(_map, _oldKey, _newKey)
+				if typeStore != null:
+					typeStore.RenameKey(_tableId, _fieldKey, _oldKey, _newKey)
+				_model["key"] = _newKey
+				ClearInvalid("m:" + _fieldKey + ":" + _oldKey, _error)
+				MarkDirty()
+				UpdateSaveButton()
+			)
+			_keyEdit = _keyText
 		# 当前属性值的类型
 		var _valueType := MapType(_tableId, _fieldKey, str(_mapKey), _map[_mapKey])
 		# 当前属性值的编辑控件
@@ -2338,31 +2575,6 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 			_rowBox.add_child(BuildEnumOptionsRow(_tableId, _fieldKey, _model))
 		_box.add_child(_rowBox)
 
-		_keyEdit.text_changed.connect(func(text: String) -> void:
-			if binding:
-				return
-			# 修改前的旧键名
-			var _oldKey := str(_model.get("key", ""))
-			# 去掉首尾空白的新键名
-			var _newKey := text.strip_edges()
-			if _newKey.is_empty():
-				MarkInvalid("m:" + _fieldKey + ":" + _oldKey, "键不能为空", _keyEdit, _error)
-				return
-			if _newKey != _oldKey and _map.has(_newKey):
-				MarkInvalid("m:" + _fieldKey + ":" + _oldKey, "键已存在", _keyEdit, _error)
-				return
-			if _newKey == _oldKey:
-				ClearInvalid("m:" + _fieldKey + ":" + _oldKey, _error)
-				# 键名校验通过后迁移映射值与类型定义
-				return
-			RenameMapKey(_map, _oldKey, _newKey)
-			if typeStore != null:
-				typeStore.RenameKey(_tableId, _fieldKey, _oldKey, _newKey)
-			_model["key"] = _newKey
-			ClearInvalid("m:" + _fieldKey + ":" + _oldKey, _error)
-			MarkDirty()
-			UpdateSaveButton()
-		)
 		# 绑定类型切换与条目删除事件
 		_typeOption.item_selected.connect(func(index: int) -> void:
 			if binding:
@@ -3734,48 +3946,6 @@ func FormatNumber(value: Variant) -> String:
 	if value is float:
 		return str(value)
 	return str(value)
-
-
-# 解析逗号分隔的整数列表
-func ParseIntList(text: String) -> Dictionary:
-	# 解析后的整数列表
-	var _result: Array = []
-	# 遍历切分出来的词元
-	for _token in SplitTokens(text):
-		if not _token.is_valid_int():
-			return {"ok": false, "error": "不是整数：" + _token}
-		_result.append(int(_token))
-	return {"ok": true, "value": _result}
-
-
-# 把逗号分隔文本切成列表
-func SplitList(text: String) -> Array:
-	return SplitTokens(text)
-
-
-# 按中英文逗号切分并去掉空词元
-func SplitTokens(text: String) -> Array:
-	# 切分后的结果列表
-	var _result: Array = []
-	# 遍历切分出的原始词元
-	for _raw in text.replace("，", ",").split(",", false):
-		# 当前词元去掉首尾空白
-		var _token := _raw.strip_edges()
-		if not _token.is_empty():
-			_result.append(_token)
-	return _result
-
-
-# 把字符串列表拼成逗号分隔文本
-func JoinList(value: Variant) -> String:
-	if not (value is Array):
-		return ""
-	# 拼接用的文本片段列表
-	var _parts: Array = []
-	# 遍历列表里的每一项
-	for _item in (value as Array):
-		_parts.append(str(_item))
-	return ", ".join(_parts)
 
 
 # 生成引用 id 列表的简短预览

@@ -2002,8 +2002,8 @@ func SyncRangeScale() -> void:
 	# 范围覆盖层材质, 写入线宽参数 .
 	var _material := RangeOverlay.material as ShaderMaterial
 	if _material != null:
-		_material.set_shader_parameter("line_width", _width)
+		_material.set_shader_parameter("lineWidth", _width)
 	# 范围边界材质, 写入线宽参数 .
 	var _edgeMaterial := RangeEdge.material as ShaderMaterial
 	if _edgeMaterial != null:
-		_edgeMaterial.set_shader_parameter("line_width", _width)
+		_edgeMaterial.set_shader_parameter("lineWidth", _width)

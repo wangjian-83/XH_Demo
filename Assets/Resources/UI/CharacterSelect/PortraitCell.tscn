@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://Assets/Scripts/UI/CharacterSelect/PortraitCell.gd" id="1_script"]
 
@@ -50,17 +50,50 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="HoverFrame"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.87, 0.56, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="SelectedFrame"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.81, 0.32, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(1, 0.68, 0.16, 0.65)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="BadgeStyle"]
+bg_color = Color(1, 0.81, 0.32, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="Shader" id="MaskShader"]
 code = "shader_type canvas_item;
-uniform vec4 clip_rect;
+uniform vec4 clipRect;
 uniform float radius;
-uniform vec2 tex_px;
+uniform vec2 texPx;
 
 void fragment() {
-	vec2 p = UV * tex_px;
-	vec2 half_sz = (clip_rect.zw - clip_rect.xy) * 0.5;
-	vec2 ctr = (clip_rect.xy + clip_rect.zw) * 0.5;
-	vec2 q = abs(p - ctr) - (half_sz - vec2(radius));
+	vec2 p = UV * texPx;
+	vec2 halfSz = (clipRect.zw - clipRect.xy) * 0.5;
+	vec2 ctr = (clipRect.xy + clipRect.zw) * 0.5;
+	vec2 q = abs(p - ctr) - (halfSz - vec2(radius));
 	float d = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - radius;
 	float a = 1.0 - smoothstep(0.0, 1.0, d);
 	vec4 tex = texture(TEXTURE, UV);
@@ -96,3 +129,51 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("FrameStyle")
+
+[node name="HoverFrame" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HoverFrame")
+
+[node name="SelectionFrame" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("SelectedFrame")
+
+[node name="SelectionBadge" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("BadgeStyle")
+
+[node name="BadgeLabel" type="Label" parent="SelectionBadge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12, 0.08, 0.025, 1)
+theme_override_font_sizes/font_size = 16
+text = "选"
+horizontal_alignment = 1
+vertical_alignment = 1

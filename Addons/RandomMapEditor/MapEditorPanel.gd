@@ -19,10 +19,14 @@ const DIALOGUE_DIR := "res://Assets/Config/data/dialogues"
 const ROOM_DIR := "res://Assets/Resources/Scene/Room"
 ## 编辑器生成每帧最多跑这么久; 越小越不卡, 但总生成时间会拉长. 
 const GEN_SLICE_US := 14000
-## 生成器产出, 运行时一个都不读的大块数据; 保存模板时剔除, world.json 从几 MB 降到几十 KB. 
-## dig cells 目前由运行时按参数生成, 列在这里做防御 -- 将来若被写进  map 也不会落进模板. 
+## 生成器产出, 只给编辑器预览用; 保存纯参数模板时剔除, 单独写进 EditorPreview 目录, 不进游戏包. 
 const GENERATED_ONLY_KEYS := ["tiles", "objects", "starts", "zones", "counts", "digCells"]
-
+## 编辑器专用预览目录 -- 游戏运行不读, 导出时整目录排除. 
+const PREVIEW_DIR := "res://EditorPreview"
+## 编辑器预览映射表 -- 模板路径映射到预览文件路径与模板签名. 
+const PREVIEW_INDEX_PATH := "res://EditorPreview/index.json"
+## 算模板签名时剔除的标识键, 它们不影响生成内容. 
+const PREVIEW_IGNORED_KEYS := ["id", "name", "version"]
 ## 世界事件 -- 天灾时刻, 天气集合, 游戏事件, 全都随地图 JSON 一起存. 
 const DISASTER_KINDS := [
 	{"id": "quake", "name": "地震"},
@@ -63,6 +67,8 @@ const ELITE_PICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd")
 const BUILDINGS_PATH := "res://Assets/Config/data/buildings.json"
 # 宝箱表数据文件.
 const CHESTS_PATH := "res://Assets/Config/data/chests.json"
+# 副本表数据文件 -- 「洞」模块元素数据源.
+const CAVES_PATH := "res://Assets/Config/data/caves.json"
 # 物品表数据文件.
 const ITEMS_PATH := "res://Assets/Config/data/items.json"
 # 挖掘类型表数据文件.
@@ -136,7 +142,7 @@ var syncingSize := false
 @onready var windLightSpin: SpinBox = %WindLightSpin
 # 中风风速倍率输入框.
 @onready var windModerateSpin: SpinBox = %WindModerateSpin
-# 保存参数模板的按钮.
+# 保存参数与预览地图的按钮.
 @onready var saveButton: Button = %SaveButton
 # 主状态标签, 显示生成与保存结果.
 @onready var statusLabel: Label = %StatusLabel
@@ -212,6 +218,14 @@ var syncingSize := false
 @onready var groupElementList: VBoxContainer = %GroupElementList
 # 向当前组添加成员的按钮.
 @onready var addGroupElementButton: Button = %AddGroupElementButton
+# 洞模块折叠开关.
+@onready var caveToggle: Button = %CaveToggle
+# 洞模块内容容器.
+@onready var caveBody: VBoxContainer = %CaveBody
+# 洞元素行列表容器.
+@onready var caveList: VBoxContainer = %CaveList
+# 添加一条洞元素的按钮.
+@onready var addCaveButton: Button = %AddCaveButton
 # 交互参数区的内容容器.
 @onready var interactBody: VBoxContainer = %InteractBody
 # 建筑交互块的折叠开关.
@@ -397,6 +411,8 @@ var map: Dictionary = {}
 var indexMtime := 0
 # 是否正在后台分帧生成预览.
 var generating := false
+## 当前内存预览对应的模板签名; 与保存模板签名不一致就不写预览记录. 
+var previewSignature := ""
 ## 世界事件种子 -- 面板不暴露, 每次保存时重新生成并写进模板. 
 var weSeed := 12345
 ## 随机模式下每种天气/天灾那一根条(左频率, 右持续/范围), 按 id 存起来. 
@@ -441,6 +457,8 @@ var groupShapes: Dictionary = {}
 var buildingsLoaded := false
 # 建筑表缓存行数组.
 var buildings: Array = []
+# 副本表数据文件路径 -- 每次取表都重读, 数据编辑器保存后立即可见; 探针可指向临时文件.
+var cavesPath := CAVES_PATH
 # 宝箱表是否已经读取的标志.
 var chestsLoaded := false
 # 宝箱表缓存行数组.
@@ -478,6 +496,8 @@ func _ready() -> void:
 	addBuildingButton.pressed.connect(AddBuildingRow.bind({}))
 	addChestButton.pressed.connect(AddChestRow.bind({}))
 	addEventBoxButton.pressed.connect(AddEventBoxRow.bind({}))
+	# 「洞」模块添加元素按钮
+	addCaveButton.pressed.connect(AddCaveRow.bind({}))
 	# 动态等级开关 -- 等级区间显隐; 关闭动态等级才显示本图 min--max. 
 	monsterDynamicLevelCheck.toggled.connect(func(_on: bool) -> void: RefreshMonsterLevelRange())
 	monsterLevelMinSpin.value_changed.connect(func(_v: float) -> void: OnMonsterLevelRangeChanged(true))
@@ -523,6 +543,7 @@ func _ready() -> void:
 		$Layout/Scroll/Box/FixedMonsterBlock,
 	])
 	# 交互与挖掘区块的折叠接线, 并重建组编辑区.
+	WireCollapse(caveToggle, caveBody, false)
 	WireCollapse(interactToggle, interactBody)
 	WireCollapse(buildingToggle, buildingBlock)
 	WireCollapse(chestToggle, chestBlock)
@@ -556,7 +577,7 @@ func _ready() -> void:
 
 # 每帧检查地图索引是否变化, 外部更新时自动重新载入.
 func _process(_delta: float) -> void:
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or generating:
 		return
 	if not FileAccess.file_exists(INDEX_PATH):
 		return
@@ -567,12 +588,15 @@ func _process(_delta: float) -> void:
 		LoadCurrent()
 
 
-## 面板重新显示或在外部换了 current.json(比如脚本/另一处生成)时, 重新读回世界正在用的那张图. 
+## 面板重新显示时, 仅外部改了 current.json(修改时间变化)才重读; 切页签回来保留当前预览, 不再被模板覆盖. 
 func OnVisibilityChanged() -> void:
-	if not visible:
+	if not visible or generating:
 		return
-	indexMtime = FileAccess.get_modified_time(INDEX_PATH)
-	LoadCurrent()
+	# 记录当前索引修改时间, 与上次比对.
+	var _mtime := FileAccess.get_modified_time(INDEX_PATH)
+	if _mtime != 0 and _mtime != indexMtime:
+		indexMtime = _mtime
+		LoadCurrent()
 
 
 # 填充尺寸/人数/追鸟等下拉选项并选中默认值.
@@ -623,7 +647,18 @@ func LoadCurrent() -> void:
 	if _loaded.is_empty():
 		LoadTemplateMissing()
 		return
+	previewSignature = ""
+	# 纯参数模板查编辑器预览映射表, 模板签名一致才并入生成数据用于显示.
+	var _preview: Dictionary = LoadPreviewFor(_path, _loaded)
+	if not _preview.is_empty():
+		previewSignature = str(_preview.get("templateHash", ""))
+		for _key in GENERATED_ONLY_KEYS:
+			if _preview.has(_key):
+				_loaded[_key] = _preview[_key]
 	map = _loaded
+	# 旧全量模板自带地形时记下当前预览签名, 下次保存会拆成纯参数加预览文件.
+	if previewSignature.is_empty() and not (map.get("tiles", []) as Array).is_empty():
+		previewSignature = TemplateSignature(TemplateDoc())
 	# 模板记录的宽度.
 	var _loadedW := int(_loaded.get("width", 32))
 	# 模板记录的高度.
@@ -673,6 +708,7 @@ func LoadCurrent() -> void:
 	ApplyContentModeData(_loaded)
 	ApplyDigData(_loaded)
 	ApplyGroups(_loaded.get("groups", []))
+	ApplyCaves(_loaded.get("caves", []))
 	if _hasTiles:
 		# 已载入地图的统计汇总.
 		var _stats := GEN.Summary(map)
@@ -685,16 +721,17 @@ func LoadCurrent() -> void:
 		statusLabel.text = "已载入地图模板 %s · %d×%d（只有参数；点「生成预览」可看图）" % [
 			str(_loaded.get("id", "")), _loadedW, _loadedH,
 		]
-	infoLabel.text = "保存只写参数模板（不含地形）；游戏开新局时按这里的参数（尺寸/人数/区域/滑杆/昼夜时长/怪物三档/组）随机生成。"
+	infoLabel.text = "游戏每次进入会按这里的参数（尺寸/人数/区域/滑杆/昼夜时长/怪物三档/组）重新随机生成；这张图用于预览和回读参数。"
 
 
 ## 没有模板文件时不再自动全量生成 -- 参数保持默认, 直接保存即可(运行时会按参数生成). 
 func LoadTemplateMissing() -> void:
+	previewSignature = ""
 	map = {}
 	preview.SetMap({})
-	statusLabel.text = "没有地图模板：参数为默认值，填好直接点「保存」。"
-	infoLabel.text = "保存只写参数模板；点「生成预览」才会按当前参数生成一张图（不写盘）。"
-	SetActionStatus("没有模板：调好参数直接保存；想看地图再点「生成预览」")
+	statusLabel.text = "没有地图模板：参数为默认值，点「生成预览」后再「保存」。"
+	infoLabel.text = "保存写纯参数模板并把预览记录存到编辑器目录；点「生成预览」才会按当前参数生成一张图。"
+	SetActionStatus("没有模板：调好参数点「生成预览」，再点「保存」")
 
 
 # 按选项 id 选中下拉项.
@@ -730,7 +767,7 @@ func SyncSize(changedX: bool, newValue: int) -> void:
 		sizeYValue = newValue
 	# 大图提醒(原大地图按钮的提示语) -- 选了 1024 就告诉代价. 
 	if maxi(sizeXValue, sizeYValue) >= 1024:
-		infoLabel.text = "大图约 105 万格，预览生成/进世界都更久；改完尺寸保存即生效，预览还是旧图，点「生成预览」才刷新。"
+		infoLabel.text = "大图约 105 万格，预览生成/进世界都更久；改完尺寸要点「生成预览」重建后再「保存」。"
 	if not sizeLock.button_pressed:
 		return
 	if changedX:
@@ -835,13 +872,15 @@ func OnPreview() -> void:
 	Generate()
 
 
-# 组装当前参数并分帧生成地图预览, 结束后刷新统计与提示.
-func Generate() -> void:
+# 组装当前参数并分帧生成地图预览, 结束后刷新统计与提示; rollWorld 为 false 时保留世界事件控件不重摇.
+func Generate(rollWorld: bool = true) -> void:
 	if generating:
 		return
+	previewSignature = ""
 	SetGenerating(true)
 	SetActionStatus("预览生成中…")
-	RollWorldRandom()
+	if rollWorld:
+		RollWorldRandom()
 	# 取当前下拉选中的地图宽度.
 	var _mapW := sizeXOption.get_selected_id()
 	# 取当前下拉选中的地图高度.
@@ -869,15 +908,22 @@ func Generate() -> void:
 		"fixedMonsters": CollectFixedMonsters(),
 		"monsterDensity": monsterDensitySlider.value / 100.0,
 		"monsterRoster": CollectMonsterRoster(),
+		# 怪物刷新频率与单区基数, 和运行时生成口径对齐.
+		"monsterRespawnDays": int(monsterRespawnSpin.value),
+		"monsterBase": int(monsterBaseSpin.value),
 		"monsterDynamicLevel": monsterDynamicLevelCheck.button_pressed,
 		"monsterDynamicSpread": int(monsterDynamicSpreadSpin.value),
-		# 怪物等级/矿洞/组与宝箱落点等生成参数.
+		# 预览没有上阵角色, 动态等级基准取怪物等级下限, 与运行时的上阵最高等级同一入口.
+		"dynamicLevelBase": maxi(1, int(monsterLevelMinSpin.value)) if monsterDynamicLevelCheck.button_pressed else 0,
+		# 怪物等级/矿洞/挖掘与组等生成参数.
 		"mapLevelCap": int(mapLevelCapSpin.value),
 		"monsterLevelMin": int(monsterLevelMinSpin.value),
 		"monsterLevelMax": int(monsterLevelMaxSpin.value),
 		"minePerZone": int(minePerZoneSpin.value),
 		"mineSpacing": int(mineSpacingSpin.value),
+		"dig": CollectDig(),
 		"groups": groups,
+		"caves": CollectCaveRows(),
 		"chestPlacements": _chestPlacements,
 	}
 	# 地图生成任务对象, 支持分步执行.
@@ -904,6 +950,7 @@ func Generate() -> void:
 		statusLabel.text = "预览生成失败：没有返回地图"
 		infoLabel.text = "只影响预览，不写盘；请重试。"
 		SetActionStatus("预览生成失败：没有返回地图")
+		previewSignature = ""
 		SetGenerating(false)
 		return
 	# 按种子生成地图 id.
@@ -915,12 +962,16 @@ func Generate() -> void:
 	map[ConstDefine.FIELD_INTERACTABLES] = CollectInteractables()
 	# 新生成的图也带上当前模板的分组 , 保证预览和保存结果一致 .
 	map["groups"] = groups
+	# 预览图同步带上「洞」模块数据
+	map["caves"] = CollectCaveRows()
 	map["enemyExpEnabled"] = enemyExpCheck.button_pressed
 	map["monsterDynamicLevel"] = monsterDynamicLevelCheck.button_pressed
 	map["monsterDynamicSpread"] = int(monsterDynamicSpreadSpin.value)
 	map["mapLevelCap"] = int(mapLevelCapSpin.value)
 	map["monsterLevelMin"] = int(monsterLevelMinSpin.value)
 	map["monsterLevelMax"] = int(monsterLevelMaxSpin.value)
+	# 补齐面板其余参数, 让内存地图与保存出的模板字段一致.
+	ApplyParamsToMap()
 	preview.SetMap(map)
 	# 生成完成后的地图统计汇总.
 	var _stats := GEN.Summary(map)
@@ -936,6 +987,7 @@ func Generate() -> void:
 		int(_stats["width"]), int(_stats["height"]), int(_stats["zones"]),
 		int(_stats["objects"]), _seedValue,
 	])
+	previewSignature = TemplateSignature(TemplateDoc())
 	SetGenerating(false)
 
 
@@ -999,19 +1051,30 @@ func ApplyParamsToMap() -> void:
 	map["monsterBattleRounds"] = int(monsterBattleRoundSpin.value)
 	# 组随模板存 -- 这张图自己的组写进同一个 JSON; 其它工具/探针读 generate 结果时也带这一键. 
 	map["groups"] = groups
+	# 「洞」模块随模板存进同一个 JSON
+	map["caves"] = CollectCaveRows()
 	# 挖掘配置只记录启用的类型以及固定或密度规则 , 类型内容在数据编辑器中维护 .
 	map["dig"] = CollectDig()
 
 
-# 把面板当前参数写入地图模板与当前地图索引.
+# 保存纯参数模板与编辑器预览记录: 预览必须与当前参数一致, 否则拒存并提示重新生成.
 func Save() -> void:
-	# 参数是常量 -- 直接按面板当前值写模板, 不需要先生成(地形由运行时按参数重新随机生成). 
-	# 种子只在"生成预览"时换; 保存不再改种子, 按当前值直接写盘. 
+	# 先把面板当前参数收集进内存地图.
 	ApplyParamsToMap()
 	map[ConstDefine.FIELD_WORLD_EVENTS] = CollectWorldEvents()
 	map["clock"] = CollectClock()
 	map[ConstDefine.FIELD_TUNING] = CollectTuning()
 	map[ConstDefine.FIELD_INTERACTABLES] = CollectInteractables()
+	# 当前参数模板签名; 预览缺失或与参数不一致时拒绝保存.
+	var _sig := TemplateSignature(TemplateDoc())
+	var _tiles: Variant = map.get("tiles", [])
+	var _hasPreview := (_tiles is Array) and not (_tiles as Array).is_empty()
+	if not _hasPreview or previewSignature.is_empty() or previewSignature != _sig:
+		var _message := "预览缺失或与当前参数不一致：先点「生成预览」再保存"
+		statusLabel.text = _message
+		infoLabel.text = "保存写纯参数模板并记录同一份参数的预览；没生成或改过尺寸和参数后要先重新生成预览。"
+		SetActionStatus(_message)
+		return
 	# 默认按种子生成的地图 id.
 	var _id := "map_%d" % int(seedSpin.value)
 	# 默认保存到 world.json.
@@ -1051,21 +1114,127 @@ func CleanName(raw: String) -> String:
 	return _result
 
 
-## 保存只写参数模板 -- tiles/objects/starts/zones/counts 是生成器产物, 运行时一个都不读, 
-## 进游戏按参数 ,  当次随机种子重新生成, 所以不写进模板. 
+## 纯参数模板文档 -- 只剔除编辑器预览专用的生成数据块, 游戏运行时只读这份.
 func TemplateDoc() -> Dictionary:
-	# 复制当前地图字典作为模板文档.
-	var _doc := map.duplicate(true)
-	# 删除只属于生成结果的大块键.
+	var _doc := map.duplicate()
 	for _key in GENERATED_ONLY_KEYS:
 		_doc.erase(_key)
 	return _doc
 
 
-# 保存模板 JSON 并更新 current.json 索引.
+## 模板对应的编辑器预览文件路径, 统一放在 EditorPreview 目录, 不进游戏包.
+func PreviewPathFor(mapPath: String) -> String:
+	return PREVIEW_DIR.path_join(mapPath.get_file().get_basename() + ".preview.json")
+
+
+## 模板参数签名 -- 剔除标识键并按键名排序后哈希, 判断预览记录是否还对应这份模板.
+func TemplateSignature(doc: Dictionary) -> String:
+	var _copy: Dictionary = doc.duplicate(true)
+	for _key in PREVIEW_IGNORED_KEYS:
+		_copy.erase(_key)
+	var _parsed: Variant = JSON.parse_string(JSON.stringify(_copy))
+	return CanonicalText(_parsed).sha256_text()
+
+
+## 值的规范文本 -- 字典按键名排序, 数组保持顺序, 标量统一成 JSON 文本.
+func CanonicalText(value: Variant) -> String:
+	if value is Dictionary:
+		var _keys: Array = (value as Dictionary).keys()
+		_keys.sort_custom(func(a: Variant, b: Variant) -> bool: return str(a) < str(b))
+		var _parts: Array = []
+		for _key in _keys:
+			_parts.append(JSON.stringify(str(_key)) + ":" + CanonicalText((value as Dictionary)[_key]))
+		return "{" + ",".join(_parts) + "}"
+	if value is Array:
+		var _parts: Array = []
+		for _item in value:
+			_parts.append(CanonicalText(_item))
+		return "[" + ",".join(_parts) + "]"
+	return JSON.stringify(value)
+
+
+## 读编辑器预览映射表: 模板路径到预览文件路径与模板签名.
+func LoadPreviewIndex() -> Dictionary:
+	if not FileAccess.file_exists(PREVIEW_INDEX_PATH):
+		return {}
+	var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PREVIEW_INDEX_PATH))
+	return _parsed if _parsed is Dictionary else {}
+
+
+## 写编辑器预览映射表.
+func SavePreviewIndex(index: Dictionary) -> bool:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PREVIEW_DIR))
+	var _file := FileAccess.open(PREVIEW_INDEX_PATH, FileAccess.WRITE)
+	if _file == null:
+		return false
+	_file.store_string(JSON.stringify(index, "\t"))
+	_file.close()
+	return true
+
+
+## 按模板路径查预览记录; 模板签名与预览文件签名都对得上才返回预览数据.
+func LoadPreviewFor(templatePath: String, templateDoc: Dictionary) -> Dictionary:
+	var _index := LoadPreviewIndex()
+	var _rawEntry: Variant = _index.get(templatePath, null)
+	if not (_rawEntry is Dictionary):
+		return {}
+	var _entry: Dictionary = _rawEntry
+	var _hash := str(_entry.get("templateHash", ""))
+	if _hash.is_empty() or _hash != TemplateSignature(templateDoc):
+		return {}
+	var _previewPath := str(_entry.get("previewPath", ""))
+	if _previewPath.is_empty() or not FileAccess.file_exists(_previewPath):
+		return {}
+	var _preview: Dictionary = GEN.LoadMap(_previewPath)
+	if _preview.is_empty() or str(_preview.get("templateHash", "")) != _hash:
+		return {}
+	return _preview
+
+
+## 把当前内存预览写进编辑器目录并登记映射; 参数不一致或没生成时清掉旧记录.
+func PersistPreview(templatePath: String, templateDoc: Dictionary) -> bool:
+	var _tiles: Variant = map.get("tiles", [])
+	if previewSignature.is_empty() or TemplateSignature(templateDoc) != previewSignature \
+			or not (_tiles is Array) or (_tiles as Array).is_empty():
+		RemovePreview(templatePath)
+		return false
+	# 预览数据只存生成块与模板签名.
+	var _previewPath := PreviewPathFor(templatePath)
+	var _payload: Dictionary = {"templateHash": previewSignature}
+	for _key in GENERATED_ONLY_KEYS:
+		if map.has(_key):
+			_payload[_key] = map[_key]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PREVIEW_DIR))
+	if not GEN.SaveMap(_payload, _previewPath):
+		RemovePreview(templatePath)
+		return false
+	# 映射表登记模板路径到预览文件.
+	var _index := LoadPreviewIndex()
+	_index[templatePath] = {"previewPath": _previewPath, "templateHash": previewSignature}
+	if not SavePreviewIndex(_index):
+		RemovePreview(templatePath)
+		return false
+	return true
+
+
+## 删除模板对应的预览记录与预览文件.
+func RemovePreview(templatePath: String) -> void:
+	var _index := LoadPreviewIndex()
+	var _previewPath := PreviewPathFor(templatePath)
+	if _index.has(templatePath):
+		var _entry: Variant = _index[templatePath]
+		if _entry is Dictionary and not str((_entry as Dictionary).get("previewPath", "")).is_empty():
+			_previewPath = str((_entry as Dictionary).get("previewPath", _previewPath))
+		_index.erase(templatePath)
+		SavePreviewIndex(_index)
+	if FileAccess.file_exists(_previewPath):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_previewPath))
+
+
+# 保存纯参数模板 JSON 与编辑器预览记录, 并更新 current.json 索引.
 func PersistCurrent(id: String, path: String) -> bool:
 	map["id"] = id
-	# 保存前生成的参数模板文档.
+	# 模板文件只写纯参数, 生成数据单独写编辑器目录.
 	var _doc := TemplateDoc()
 	_doc["id"] = id
 	if not GEN.SaveMap(_doc, path):
@@ -1093,9 +1262,12 @@ func PersistCurrent(id: String, path: String) -> bool:
 		return false
 	# 写入成功后刷新索引时间与保存提示并扫描资源.
 	indexMtime = FileAccess.get_modified_time(INDEX_PATH)
-	statusLabel.text = "已保存 " + path + "（参数模板，不含地形；预览仍是上次那张，点「生成预览」才刷新）"
-	SetActionStatus("保存成功「%s」%d×%d · 参数模板（不含地形）→ %s" % [
-		id, int(_doc.get("width", 0)), int(_doc.get("height", 0)), path,
+	# 写入与纯参数模板一致的编辑器预览记录与映射表.
+	var _previewSaved := PersistPreview(path, _doc)
+	statusLabel.text = "已保存 " + path + ("（纯参数模板 + 编辑器预览记录）" if _previewSaved else "（纯参数模板）")
+	SetActionStatus("保存成功「%s」%d×%d · 纯参数模板%s → %s" % [
+		id, int(_doc.get("width", 0)), int(_doc.get("height", 0)),
+		" + 预览记录" if _previewSaved else "", path,
 	])
 	if Engine.is_editor_hint():
 		EditorInterface.get_resource_filesystem().scan()
@@ -2243,11 +2415,14 @@ func AddGameEvent(data: Dictionary = {}) -> void:
 	SelectOptionMeta(_condition, str(data.get("condition", "none")))
 	_params.add_child(_condition)
 
-	# 条件参数输入框.
-	var _paramEdit := LineEdit.new()
-	_paramEdit.placeholder_text = "条件参数（如 12,30 或敌人 id）"
-	_paramEdit.text = str(data.get("conditionParam", ""))
-	_box.add_child(_paramEdit)
+	# 条件参数区 -- 按条件类型换成格子坐标 / 敌人下拉 / 物品下拉, 不再手打.
+	var _paramHost := VBoxContainer.new()
+	_box.add_child(_paramHost)
+	FillEventParamRow(_paramHost, SelectedOptionId(_condition), str(data.get("conditionParam", "")))
+	_condition.item_selected.connect(func(_index: int) -> void:
+		# 切换条件类型时按旧参数重填控件, 尽量保留同类型可用的值.
+		FillEventParamRow(_paramHost, SelectedOptionId(_condition),
+			EventParamText(_paramHost)))
 
 	# 事件图行容器.
 	var _graphRow := HBoxContainer.new()
@@ -2265,8 +2440,88 @@ func AddGameEvent(data: Dictionary = {}) -> void:
 	_panel.set_meta("name", _nameEdit)
 	_panel.set_meta("days", _days)
 	_panel.set_meta("condition", _condition)
-	_panel.set_meta("param", _paramEdit)
+	_panel.set_meta("paramHost", _paramHost)
 	_panel.set_meta("graph", _graphOption)
+
+
+## 条件参数行 -- 无条件隐藏; 到达指定格 = 两个数字框; 击败敌人 = 敌人下拉; 持有物品 = 物品下拉.
+## 存档仍是单串 conditionParam: 格子写 "x,y", 敌人/物品写身份键.
+func FillEventParamRow(host: VBoxContainer, conditionId: String, paramText: String) -> void:
+	ClearChildren(host)
+	# 参数文本按逗号拆开, 供格子坐标回填.
+	var _parts := paramText.split(",")
+	match conditionId:
+		"reachCell":
+			# 目标格横纵坐标并排.
+			var _row := HBoxContainer.new()
+			_row.add_theme_constant_override("separation", 3)
+			host.add_child(_row)
+			_row.add_child(TinyLabel("格"))
+			# 横坐标输入框, 1 起.
+			var _x := SpinBox.new()
+			_x.min_value = 1
+			_x.max_value = 9999
+			_x.value = maxi(1, int(str(_parts[0]).strip_edges().to_int()) if _parts.size() > 0 else 1)
+			_x.custom_minimum_size = Vector2(64, 0)
+			_row.add_child(_x)
+			_row.add_child(TinyLabel("~"))
+			# 纵坐标输入框, 1 起.
+			var _y := SpinBox.new()
+			_y.min_value = 1
+			_y.max_value = 9999
+			_y.value = maxi(1, int(str(_parts[1]).strip_edges().to_int()) if _parts.size() > 1 else 1)
+			_y.custom_minimum_size = Vector2(64, 0)
+			_row.add_child(_y)
+			_row.set_meta("x", _x)
+			_row.set_meta("y", _y)
+		"defeat":
+			# 敌人队伍下拉, 表里没有的 id 也保留一项.
+			var _row := HBoxContainer.new()
+			_row.add_theme_constant_override("separation", 3)
+			host.add_child(_row)
+			_row.add_child(TinyLabel("敌人"))
+			var _enemy := EnemyDropdown(paramText.strip_edges())
+			_row.add_child(_enemy)
+			_row.set_meta("enemy", _enemy)
+		"holdItem":
+			# 物品下拉, 表里没有的 id 也保留一项.
+			var _row := HBoxContainer.new()
+			_row.add_theme_constant_override("separation", 3)
+			host.add_child(_row)
+			_row.add_child(TinyLabel("物品"))
+			var _item := OptionButton.new()
+			_item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_item.add_item("（未选）")
+			_item.set_item_metadata(0, "")
+			FillOption(_item, ItemRows(), paramText.strip_edges())
+			# 保留表外旧值, 避免切换时被悄悄换成第一件物品.
+			var _wanted := paramText.strip_edges()
+			if not _wanted.is_empty() and SelectedOptionId(_item) != _wanted:
+				_item.add_item(_wanted)
+				_item.set_item_metadata(_item.item_count - 1, _wanted)
+				_item.select(_item.item_count - 1)
+			_row.add_child(_item)
+			_row.set_meta("item", _item)
+		_:
+			# 无条件不显示参数.
+			pass
+
+
+## 从条件参数区读回单串文本, 与旧 conditionParam 格式一致.
+func EventParamText(host: VBoxContainer) -> String:
+	for _row in host.get_children():
+		if not (_row is HBoxContainer):
+			continue
+		# 格子坐标行.
+		if _row.has_meta("x") and _row.has_meta("y"):
+			return "%d,%d" % [int(SpinValue(_row.get_meta("x"))), int(SpinValue(_row.get_meta("y")))]
+		# 敌人下拉行.
+		if _row.has_meta("enemy"):
+			return SelectedOptionId(_row.get_meta("enemy"))
+		# 物品下拉行.
+		if _row.has_meta("item"):
+			return SelectedOptionId(_row.get_meta("item"))
+	return ""
 
 
 # 收集全部游戏事件卡片数据为数组.
@@ -2283,8 +2538,8 @@ func CollectGameEvents() -> Array:
 		var _condition = _panel.get_meta("condition", null)
 		# 事件图下拉框节点.
 		var _graph = _panel.get_meta("graph", null)
-		# 条件参数输入框节点.
-		var _param = _panel.get_meta("param", null)
+		# 条件参数区容器节点.
+		var _paramHost = _panel.get_meta("paramHost", null)
 		# 解析出的条件类型 id.
 		var _conditionId := "none"
 		if _condition is OptionButton and (_condition as OptionButton).selected >= 0:
@@ -2299,7 +2554,7 @@ func CollectGameEvents() -> Array:
 			# 写入时限/条件/条件参数与事件图并返回全部事件.
 			"days": int(SpinValue(_panel.get_meta("days", null))),
 			"condition": _conditionId,
-			"conditionParam": str((_param as LineEdit).text) if _param is LineEdit else "",
+			"conditionParam": EventParamText(_paramHost) if _paramHost is VBoxContainer else "",
 			"graph": _graphText,
 		})
 	return _out
@@ -2755,6 +3010,161 @@ func CollectEventBoxRows() -> Array:
 	return _out
 
 
+# ---------------------------------------------------------------- 洞（副本FB）
+
+## 回填「洞」模块元素行, 数据来自地图 JSON 顶层 caves 数组.
+func ApplyCaves(raw: Variant) -> void:
+	ClearChildren(caveList)
+	if not (raw is Array):
+		return
+	for _raw in raw:
+		if _raw is Dictionary:
+			AddCaveRow(_raw)
+
+
+## 副本表行 -- 数据编辑器「副本」页保存的 caves.json; 每次重读, 数据编辑器保存后不用重载面板即可选到新行.
+func CaveTableRows() -> Array:
+	return JsonRows(cavesPath)
+
+
+## 添加一条洞元素行 -- 仿组里的建筑元素行, 去掉行首「建筑」种类下拉.
+## 第一行: 副本外观下拉 + 附加NPC下拉 + 定位 X/Y + 删除; 第二行: └附加 + 定位 X/Y.
+func AddCaveRow(data: Dictionary = {}) -> void:
+	# 新建的洞元素卡片
+	var _panel := NewCard()
+	caveList.add_child(_panel)
+	# 卡片内部纵向容器
+	var _box: VBoxContainer = _panel.get_meta("box")
+	# 元素行主横向容器
+	var _main := HBoxContainer.new()
+	_main.add_theme_constant_override("separation", 4)
+	_box.add_child(_main)
+	# 副本外观下拉框 (来源=数据编辑器「副本」表)
+	var _cave := OptionButton.new()
+	_cave.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cave.tooltip_text = "洞/副本入口：外观、交互画布与进入目标来自数据编辑器「副本」表。"
+	FillOption(_cave, CaveTableRows(), str(data.get("caveId", "")))
+	if _cave.item_count == 0:
+		_cave.add_item("（先在数据编辑器「副本」页添加）", 0)
+		_cave.set_item_metadata(0, "")
+		_cave.select(0)
+	_main.add_child(_cave)
+	# 附加NPC下拉框
+	var _attach := OptionButton.new()
+	_attach.tooltip_text = "附加NPC：不定位贴洞刷，定位后按相对洞的局部坐标刷"
+	_main.add_child(_attach)
+	FillGroupAttachOption(_attach)
+	SelectGroupOption(_attach, str(data.get("npc", "")))
+	# 洞自身定位开关与地图坐标 X/Y
+	var _hasFix := data.has("x") and data.has("y")
+	var _fix := CheckBox.new()
+	_fix.text = "定位"
+	_fix.tooltip_text = "勾上 = 固定地图坐标 X/Y；不勾 = 生成时随机挑位置"
+	_main.add_child(_fix)
+	var _fixX := MapCoordSpin("X")
+	var _fixY := MapCoordSpin("Y")
+	_main.add_child(_fixX)
+	_main.add_child(_fixY)
+	_fix.set_pressed_no_signal(_hasFix)
+	_fixX.visible = _hasFix
+	_fixY.visible = _hasFix
+	_fixX.set_value_no_signal(float(maxi(0, int(data.get("x", 0)))))
+	_fixY.set_value_no_signal(float(maxi(0, int(data.get("y", 0)))))
+	_fix.toggled.connect(func(pressed: bool) -> void:
+		_fixX.visible = pressed
+		_fixY.visible = pressed)
+	# 删除该洞元素的按钮
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_panel):
+			caveList.remove_child(_panel)
+			_panel.queue_free())
+	_main.add_child(_remove)
+	# 附加NPC定位子行
+	var _sub := HBoxContainer.new()
+	_sub.add_theme_constant_override("separation", 4)
+	_box.add_child(_sub)
+	_sub.add_child(TinyLabel("└附加"))
+	var _subFix := CheckBox.new()
+	_subFix.text = "定位"
+	_subFix.tooltip_text = "附加NPC定位：勾上按相对洞的局部坐标 X/Y 刷；不勾 = 贴洞刷"
+	_sub.add_child(_subFix)
+	var _subX := TinySpin("X")
+	var _subY := TinySpin("Y")
+	_sub.add_child(_subX)
+	_sub.add_child(_subY)
+	# 该洞是否已选附加NPC
+	var _hasAttach := not str(data.get("npc", "")).is_empty()
+	# 附加NPC是否已设局部坐标
+	var _hasNpcLocal := data.has("npcX") and data.has("npcY")
+	_sub.visible = _hasAttach
+	_subFix.set_pressed_no_signal(_hasNpcLocal)
+	_subX.visible = _hasNpcLocal
+	_subY.visible = _hasNpcLocal
+	_subX.set_value_no_signal(float(maxi(0, int(data.get("npcX", 0)))))
+	_subY.set_value_no_signal(float(maxi(0, int(data.get("npcY", 0)))))
+	_subFix.toggled.connect(func(pressed: bool) -> void:
+		_subX.visible = pressed
+		_subY.visible = pressed)
+	_attach.item_selected.connect(func(_i: int) -> void:
+		var _npcId := SelectedOptionId(_attach)
+		_sub.visible = not _npcId.is_empty()
+		if _npcId.is_empty():
+			_subFix.set_pressed_no_signal(false)
+			_subX.visible = false
+			_subY.visible = false)
+	_panel.set_meta("cave", _cave)
+	_panel.set_meta("attach", _attach)
+	_panel.set_meta("fix", _fix)
+	_panel.set_meta("fixX", _fixX)
+	_panel.set_meta("fixY", _fixY)
+	_panel.set_meta("subFix", _subFix)
+	_panel.set_meta("subX", _subX)
+	_panel.set_meta("subY", _subY)
+
+
+## 收集「洞」模块元素行数据, 未选副本的行不写, 空字段省略.
+func CollectCaveRows() -> Array:
+	var _out: Array = []
+	for _child in caveList.get_children():
+		if not (_child is PanelContainer):
+			continue
+		# 当前洞元素卡片
+		var _panel := _child as PanelContainer
+		# 选中的副本外观 id
+		var _caveId := SelectedOptionId(_panel.get_meta("cave", null))
+		if _caveId.is_empty():
+			continue
+		# 该洞元素的配置条目
+		var _entry := {"caveId": _caveId}
+		# 选中的附加NPC id
+		var _npcId := SelectedOptionId(_panel.get_meta("attach", null))
+		if not _npcId.is_empty():
+			_entry["npc"] = _npcId
+			var _subFix := _panel.get_meta("subFix", null)
+			if _subFix is CheckBox and (_subFix as CheckBox).button_pressed:
+				_entry["npcX"] = int(SpinValue(_panel.get_meta("subX", null)))
+				_entry["npcY"] = int(SpinValue(_panel.get_meta("subY", null)))
+		# 洞自身固定地图坐标
+		var _fix := _panel.get_meta("fix", null)
+		if _fix is CheckBox and (_fix as CheckBox).button_pressed:
+			_entry["x"] = int(SpinValue(_panel.get_meta("fixX", null)))
+			_entry["y"] = int(SpinValue(_panel.get_meta("fixY", null)))
+		_out.append(_entry)
+	return _out
+
+
+## 地图坐标小输入框 -- 0..4096, 大图也能定到.
+func MapCoordSpin(prefixText: String) -> SpinBox:
+	var _spin := SpinBox.new()
+	_spin.prefix = prefixText
+	_spin.min_value = 0
+	_spin.max_value = 4096
+	_spin.custom_minimum_size = Vector2(72, 0)
+	return _spin
+
+
 ## 数据编辑器新表只读一次 -- 建筑表, 宝箱表, 物品表. 
 func BuildingRows() -> Array:
 	if buildingsLoaded:
@@ -2831,10 +3241,15 @@ func JsonRows(path: String) -> Array:
 	# 遍历解析出的数组元素.
 	for _raw in _parsed:
 		if _raw is Dictionary:
-			# 该行用于识别身份的键.
-			var _key := str((_raw as Dictionary).get("tag", (_raw as Dictionary).get("id", "")))
+			# 该行用于识别身份的键: tag 优先, 空 tag(存在但为空串)时依次退回 id 和 name.
+			var _row: Dictionary = _raw
+			var _key := str(_row.get("tag", "")).strip_edges()
+			if _key.is_empty():
+				_key = str(_row.get("id", "")).strip_edges()
+			if _key.is_empty():
+				_key = str(_row.get("name", "")).strip_edges()
 			if not _key.is_empty():
-				_rows.append(_raw)
+				_rows.append(_row)
 	return _rows
 
 
@@ -3712,7 +4127,7 @@ func LoadGroupIntoEditor(groupId: String) -> void:
 	var _battleMax := clampi(int(_def.get("battleCountMax", _battleMin)), _battleMin, maxi(_battleMin, _monsterCount))
 	groupBattleMin.set_value_no_signal(_battleMin)
 	groupBattleMax.set_value_no_signal(_battleMax)
-	# 精英队 -- 旧数据没有组级标记时, 按怪物成员的 world ai 反推; 
+	# 精英队 -- 旧数据没有组级标记时, 按怪物成员的队伍类型 elite 反推; 
 	# 选中哪支精英由 elite id(没有就按成员 team id / 队长反推). 
 	# 旧的组级 engage mode / team id 已废弃, 装载时剥掉(交战现在归精英数据页). 
 	_def.erase("engageMode")
@@ -3722,9 +4137,9 @@ func LoadGroupIntoEditor(groupId: String) -> void:
 	# 该组是否为精英队.
 	var _elite := bool(_def.get("eliteTeam", false))
 	if not _elite:
-		# 遍历怪物成员检查是否含敌方英雄 AI.
+		# 遍历怪物成员检查队伍类型是否为精英.
 		for _raw in _monsters:
-			if str((_raw["element"] as Dictionary).get("worldAi", "")) == "enemyHeroBt":
+			if str((_raw["element"] as Dictionary).get("teamKind", "")) == "elite":
 				_elite = true
 				break
 	groupEliteBinding = true
@@ -4057,7 +4472,6 @@ func EliteMemberElement(tag: String, level: int, teamId: String,
 		"kind": "monster",
 		"enemy": tag,
 		"level": level,
-		"worldAi": "enemyHeroBt",
 		"teamKind": "elite",
 		"teamId": teamId,
 		"engageMode": engageMode,
@@ -4154,9 +4568,9 @@ func RefreshGroupBox() -> void:
 	# 该组是否为精英队.
 	var _elite := bool(_def.get("eliteTeam", false))
 	if not _elite:
-		# 遍历怪物成员检查敌方英雄 AI.
+		# 遍历怪物成员检查队伍类型是否为精英.
 		for _raw in GroupMonsterElements(_def):
-			if str((_raw["element"] as Dictionary).get("worldAi", "")) == "enemyHeroBt":
+			if str((_raw["element"] as Dictionary).get("teamKind", "")) == "elite":
 				_elite = true
 				break
 	if _elite:

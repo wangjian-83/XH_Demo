@@ -36,10 +36,10 @@ func Run() -> void:
 	await get_tree().process_frame
 	var _sim = view.get("loader").get("sim")
 	var _map: Dictionary = _sim.WorldMap()
-	var _hero: Vector2i = view.get("HeroView").get("heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _w := int(_sim.get("MapW"))
 	var _h := int(_sim.get("MapH"))
-	var _specs: Dictionary = view.get("loader").get("objectStream").Specs()
+	var _specs: Dictionary = view.get("loader").get("ObjectStream").Specs()
 	var _objs: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _rng := RandomNumberGenerator.new()
 	_rng.seed = 7
@@ -75,7 +75,7 @@ func Run() -> void:
 	view.get("env").call("TriggerDisasterAt", &"typhoon", _target, 3, 0.15)
 	await get_tree().create_timer(0.7).timeout
 	# 中途走进来：英雄挪到台风中心，揭开 7×7。
-	view.get("HeroView").set("heroCell", _target)
+	view.get("HeroView").set("HeroCell", _target)
 	view.get("objects").call("RevealAround", _target, false)
 	await get_tree().process_frame
 	view.get("InputView").call("CenterOn", _target)
@@ -126,17 +126,17 @@ func Run() -> void:
 	print("PROBE end disasters=%d debris_cells=%d solid=%d" % [
 		_left.size(), _debris.size(), _solid])
 	# 离开再回来：垃圾应该重新挂上。
-	view.get("HeroView").set("heroCell", _target + Vector2i(40, 0))
+	view.get("HeroView").set("HeroCell", _target + Vector2i(40, 0))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	view.get("HeroView").set("heroCell", _target)
+	view.get("HeroView").set("HeroCell", _target)
 	await get_tree().process_frame
-	var _explored: Dictionary = view.get("fogLayer").get("explored")
+	var _explored: Dictionary = view.get("FogLayer").get("explored")
 	for _rawCell in _debris.keys():
 		_explored[_rawCell] = true
 	view.get("InputView").call("CenterOn", _target)
 	await get_tree().create_timer(0.4).timeout
-	var _cellTokens: Dictionary = view.get("loader").get("objectStream").CellTokens()
+	var _cellTokens: Dictionary = view.get("loader").get("ObjectStream").CellTokens()
 	var _debrisTokens := 0
 	for _rawCell in _debris.keys():
 		_debrisTokens += (_cellTokens.get(_rawCell, []) as Array).size()

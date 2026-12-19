@@ -54,7 +54,7 @@ func Run() -> void:
 			_assets.trees[_treeId] = _definition
 	var _module := FakeModule.new()
 	_module.assetsRef = _assets
-	Check(service.setup(_module), "service.setup 成功（情绪数据已载入）")
+	Check(service.Setup(_module), "service.setup 成功（情绪数据已载入）")
 	TestEventTable()
 	TestReunionDays()
 	TestGiftToHappy()

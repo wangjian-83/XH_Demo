@@ -57,11 +57,11 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _clip := (view.get("MapClip") as Control).size
-	var _mapSize: Vector2 = view.get("loader").get("_mapSize")
+	var _mapSize: Vector2 = view.get("loader").get("MapSize")
 	var _scaled := _mapSize * 0.5
 	# 镜头 target.x 顶到下界的条件：x - y > w - clip.x / (TILE_W * zoom)。
 	var _cornerSpan := ceili(float(_mapW) - _clip.x / (TILE_W * CAMERA_ZOOM))
@@ -77,7 +77,7 @@ func Run() -> void:
 	var _far: Vector2i = _run[_farIndex]
 	print("PROBE corner run start=%s far=%s x-y=%d..%d" % [
 		str(_start), str(_far), _start.x - _start.y, _far.x - _far.y])
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	# 1) 静止：右上角站桩，镜头应完全不抖。
@@ -94,7 +94,7 @@ func Run() -> void:
 	sample = true
 	view.call("MoveHeroTo", _far)
 	var _deadline := Time.get_ticks_msec() + 10000
-	while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _deadline:
+	while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _deadline:
 		await get_tree().process_frame
 	for _i in range(6):
 		await get_tree().process_frame
@@ -111,7 +111,7 @@ func Run() -> void:
 		var _next: Vector2i = _run[_index]
 		view.call("MoveHeroTo", _next)
 		var _singleDeadline := Time.get_ticks_msec() + 3000
-		while bool(view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _singleDeadline:
+		while bool(view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _singleDeadline:
 			await get_tree().process_frame
 		await get_tree().process_frame
 		_singles += 1

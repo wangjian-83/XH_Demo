@@ -32,7 +32,7 @@ func Run() -> void:
 		quit(1))
 	for _i in range(8):
 		await process_frame
-	var _data: Dictionary = panel.get("_data")
+	var _data: Dictionary = panel.get("data")
 	panel.call("SelectKey", "trigger", "t1")
 	await process_frame
 	var _labels: Array = []

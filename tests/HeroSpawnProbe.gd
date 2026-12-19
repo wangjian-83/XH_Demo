@@ -1,7 +1,6 @@
 extends Node
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
-const HERO_TREE := "enemyHeroBt"
 const HERO_TEAM := "enemyHero01"
 
 var view: Node = null
@@ -36,7 +35,7 @@ func _process(_delta: float) -> void:
 
 
 func Run() -> void:
-	var _store = view.get("loader").get("objectStore")
+	var _store = view.get("loader").get("ObjectStore")
 	Check(_store != null, "对象仓库已就绪")
 	if _store == null:
 		Finish()
@@ -58,7 +57,7 @@ func Run() -> void:
 	Check(_duplicateIds.is_empty(), "移动单位 id 无重复（%s）" % str(_duplicateIds))
 	var _elites: Array = []
 	for _raw in _store.All():
-		if _raw is Dictionary and str((_raw as Dictionary).get("worldAi", "")) == HERO_TREE:
+		if _raw is Dictionary and str((_raw as Dictionary).get("teamKind", "")) == "elite":
 			_elites.append(_raw as Dictionary)
 	# 组配置 battle_count 2~4：每次进图随机抽 2~4 人，数量不写死。
 	Check(_elites.size() >= 2 and _elites.size() <= 4, "真实地图刷出敌方英雄（%d）" % _elites.size())
@@ -85,9 +84,9 @@ func Run() -> void:
 	Check(_ledger.MemberCount(_teamId) == _elites.size(), "精英队成员数 = 实际刷出人数",
 		"实际=%d elites=%d teams=%s" % [_ledger.MemberCount(_teamId), _elites.size(), str(_ledger.TeamIds())])
 	if _leaderIds.size() == 1:
-		Check(str(_ledger.team(_teamId).get("leaderId", "")) == str(_leaderIds[0]),
+		Check(str(_ledger.Team(_teamId).get("leaderId", "")) == str(_leaderIds[0]),
 			"账本队长与模板队长一致（%s）" % str(_leaderIds[0]),
-			"实际=%s" % str(_ledger.team(_teamId).get("leaderId", "")))
+			"实际=%s" % str(_ledger.Team(_teamId).get("leaderId", "")))
 	for _obj in _elites:
 		var _id := str(_obj.get("id", ""))
 		var _cell := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))
@@ -95,14 +94,18 @@ func Run() -> void:
 		Check(_stand.x >= 0, "%s 附近有可站格" % _id)
 		if _stand.x < 0:
 			continue
-		view.get("inputView").call("TeleportHero", _stand)
+		view.get("InputView").call("TeleportHero", _stand)
 		await get_tree().create_timer(0.8).timeout
-		var _brains = view.get("_monster").get("monsterBrains")
+		var _brains = view.get("monster").get("monsterBrains")
 		Check(_brains.has(_id), "%s 进入活跃窗后挂上执行器" % _id)
 		if _brains.has(_id):
 			var _brain = _brains[_id]
-			Check(str(_brain.get("_ai")) == HERO_TREE, "%s 使用 enemyHeroBt" % _id)
-			Check(not str(_brain.state()).is_empty(), "%s 已产生 AI 状态（%s）" % [_id, _brain.state()])
+			var _enemyId := str(_obj.get("enemyId", ""))
+			var _expectedAi := str(DataMgr.Instance.Enemy(_enemyId).get("dailyAi", "")) \
+				if DataMgr.IsLive() else ""
+			Check(not _expectedAi.is_empty() and str(_brain.get("ai")) == _expectedAi,
+				"%s 使用角色表日常 AI（%s）" % [_id, _expectedAi])
+			Check(not str(_brain.State()).is_empty(), "%s 已产生 AI 状态（%s）" % [_id, _brain.State()])
 	Finish()
 
 
@@ -113,7 +116,7 @@ func StandNear(cell: Vector2i) -> Vector2i:
 				if maxi(absi(_dx), absi(_dy)) != _radius:
 					continue
 				var _spot := cell + Vector2i(_dx, _dy)
-				if bool(view.get("_monster").call("MonsterCellFree", _spot)):
+				if bool(view.get("monster").call("MonsterCellFree", _spot)):
 					return _spot
 	return Vector2i(-1, -1)
 

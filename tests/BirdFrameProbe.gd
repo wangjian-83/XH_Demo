@@ -39,12 +39,12 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _layer = view.get("loader").get("birdLayer")
+	var _layer = view.get("loader").get("BirdLayer")
 	var _mapRoot: Node2D = view.get("MapRoot")
 	var _zoom := float(view.get("CAMERA_ZOOM"))
 	_layer.call("ReleaseAllBirds")
 	await get_tree().process_frame
-	view.get("_env").call("OnDebugBird")
+	view.get("env").call("OnDebugBird")
 	await get_tree().process_frame
 	var _birds: Array = _layer.get("birds")
 	if _birds.is_empty():
@@ -65,12 +65,12 @@ func Run() -> void:
 		_prev = _g
 		var _now := Time.get_ticks_usec()
 		if _i % 30 == 0 or _i < 6:
-			var _path: PackedVector2Array = _brain.get("_path")
+			var _path: PackedVector2Array = _brain.get("path")
 			var _sp := _g * _zoom + _mapRoot.position
 			print("PROBE f=%d t=%.3f dt=%.2fms path=%d idx=%d kind=%s entry=%s speed=%.0f ground_screen=%s moved=%.1f" % [
 				_i, float(_now - _t0) / 1.0e6, float(_now - _lastT) / 1000.0,
-				_path.size(), int(_brain.get("pathIdx")), str(_brain.get("_kind")),
-				str(_brain.get("entryDir")), float(_brain.get("_speed")),
+				_path.size(), int(_brain.get("pathIdx")), str(_brain.get("kind")),
+				str(_brain.get("entryDir")), float(_brain.get("speed")),
 				str(_sp.round()), _dist])
 		_lastT = _now
 	var _elapsed := float(Time.get_ticks_usec() - _t0) / 1.0e6

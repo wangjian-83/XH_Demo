@@ -39,7 +39,7 @@ func Run() -> void:
 	var _objects := _view.get_node("%Objects") as Node2D
 
 	# 2026-11-11 分组后 Objects 直挂类型组容器：token 表走拍平枚举。
-	var _stream = _view.get("loader").get("objectStream")
+	var _stream = _view.get("loader").get("ObjectStream")
 	var _flat: Array = _stream.call("OrderChildren") if _stream != null else _objects.get_children()
 	var _tokens: Array[Control] = []
 	for _child in _flat:

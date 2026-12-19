@@ -24,7 +24,7 @@ func Run() -> void:
 	var _data = Kernel.GetService("data")
 	var _quests = Kernel.GetService("quest")
 	_quests.AttachHud(null, null)
-	var _quest1: Dictionary = _quests.Store().quest("1")
+	var _quest1: Dictionary = _quests.Store().Quest("1")
 	Check(float(_quest1.get("lootMultiplier", 1.0)) > 1.0, "临时任务数据已配置倍率")
 	var _accepted: Dictionary = _quests.AcceptQuest("1")
 	Check(bool(_accepted.get("ok", false)), "任务 1 接取成功")

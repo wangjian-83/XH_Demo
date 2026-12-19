@@ -22,7 +22,7 @@ func _initialize() -> void:
 	# 否则点会按自动尺寸反推 UV，再被 600 的图拽走（用户 11-05 的复报）。
 	var _seedRows := ReadRows(TMP_DIR.path_join("buildings.json"))
 	for _raw in _seedRows:
-		if _raw is Dictionary and str((_raw as Dictionary).get("tag", "")) == "temple":
+		if _raw is Dictionary and str((_raw as Dictionary).get("variant", "")) == "temple":
 			var _seedRow: Dictionary = _raw
 			_seedRow["interact"] = {"point": [1.5, -0.5], "blocked": [], "passage": []}
 			_seedRow.erase("clickPoint")
@@ -41,7 +41,7 @@ func _initialize() -> void:
 	page.call("LoadStore", "buildings")
 	await process_frame
 	Check(page.call("DebugSelectTable", "buildings"), "选中 buildings 表")
-	Check(page.call("DebugSelectRow", "temple"), "选中庙宇行 tag=temple")
+	Check(page.call("DebugSelectRow", "供箱"), "选中供箱行 variant=temple")
 	await process_frame
 	var _canvas = page.get("interactCanvas")
 	Check(_canvas != null, "画布已建")
@@ -89,7 +89,7 @@ func _initialize() -> void:
 	var _saved := ReadRows(TMP_DIR.path_join("buildings.json"))
 	var _savedRow: Dictionary = {}
 	for _raw in _saved:
-		if _raw is Dictionary and str((_raw as Dictionary).get("tag", "")) == "temple":
+		if _raw is Dictionary and str((_raw as Dictionary).get("variant", "")) == "temple":
 			_savedRow = _raw
 	var _savedPassage: Array = (_savedRow.get("interact", {}) as Dictionary).get("passage", [])
 	Check(HasCell(_savedPassage, 0, 2), "落盘文件里庙宇蓝格包含 [0,2]")

@@ -25,12 +25,12 @@ func Run() -> void:
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var _mat := ShaderMaterial.new()
 	_mat.shader = load("res://Assets/Resources/Shaders/WeatherCloud.gdshader")
-	_mat.set_shader_parameter("map_size", Vector2(VIEW))
+	_mat.set_shader_parameter("mapSize", Vector2(VIEW))
 	var _tex := []
 	for _i in 6:
 		_tex.append(load("res://Assets/Resources/Texture/weather/clouds/cloud%d.webp" % _i))
 	for _i in 6:
-		_mat.set_shader_parameter("cloud_tex%d" % _i, _tex[_i])
+		_mat.set_shader_parameter("cloudTex%d" % _i, _tex[_i])
 	_mat.set_shader_parameter("cloud0", Vector4(360, 260, 260, 0.5))
 	_mat.set_shader_parameter("cloud1", Vector4(880, 190, 300, 0.45))
 	_mat.set_shader_parameter("cloud2", Vector4(760, 540, 220, 0.45))
@@ -38,7 +38,7 @@ func Run() -> void:
 	_mat.set_shader_parameter("cloud4", Vector4.ZERO)
 	_mat.set_shader_parameter("cloud5", Vector4.ZERO)
 	for _i in 6:
-		_mat.set_shader_parameter("cloud%d_variant" % _i, float(_i))
+		_mat.set_shader_parameter("cloud%dVariant" % _i, float(_i))
 	_rect.material = _mat
 	_vp.add_child(_rect)
 	await RenderingServer.frame_post_draw

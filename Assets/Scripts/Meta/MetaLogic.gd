@@ -357,7 +357,7 @@ static func HeroUnit(heroId: String, base: Dictionary, level: int, stats: Dictio
 		"sizeW": maxi(1, int(base.get("sizeW", 1))),
 		"sizeH": maxi(1, int(base.get("sizeH", 1))),
 		# 战斗 AI 与移动模型配置 .
-		"ai": ResolveAi(base),
+		"ai": str(base.get("ai", "")),
 		"locomotion": LocomotionOf(base),
 		"level": level,
 		# 等级 , 首领标记与基础战斗属性 .
@@ -385,19 +385,6 @@ static func HeroUnit(heroId: String, base: Dictionary, level: int, stats: Dictio
 		if not _unit.has(_key):
 			_unit[_key] = stats[_key]
 	return _unit
-
-
-# 战斗 AI 解析：角色特定 ai > 分类 role 图（role_<role>）> 空（沿用旧走位/手动）。
-static func ResolveAi(base: Dictionary) -> String:
-	# 优先取角色自己配置的 ai 名 .
-	var _explicit := str(base.get("ai", "")).strip_edges()
-	if not _explicit.is_empty():
-		return _explicit
-	# 没配 ai 时按角色分类拼出默认 ai 名 .
-	var _role := str(base.get("role", "")).strip_edges()
-	if not _role.is_empty():
-		return "role:" + _role
-	return ""
 
 
 # 数据表里的移动模型原样带进战斗单位；没写就返回空，Locomotion 会回落到地面步行。
@@ -488,7 +475,7 @@ static func EnemyUnit(enemyId: String, base: Dictionary, level: int, uid: String
 		"counterSkillId": str(base.get("counterSkillId", "")),
 		"statuses": {},
 		"cooldowns": {},
-		"ai": str(base.get("ai", "enemyMelee")),
+		"ai": str(base.get("ai", "")),
 		"locomotion": LocomotionOf(base),
 		"lootList": LootListOf(base),
 	}

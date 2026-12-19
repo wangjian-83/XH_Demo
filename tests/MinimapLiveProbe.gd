@@ -37,9 +37,9 @@ func Run() -> void:
 	if not bool(_view.get("loaded")):
 		Finish()
 		return
-	var _miniHero := _view.get("hudView").get("MiniHero") as Panel
+	var _miniHero := _view.get("HudView").get("MiniHero") as Panel
 	Check(_miniHero != null, "小地图英雄点存在")
-	var _miniTex := _view.get("hudView").get("MiniTexture") as TextureRect
+	var _miniTex := _view.get("HudView").get("MiniTexture") as TextureRect
 	Check(_miniTex != null, "小地图底图节点存在")
 	if _miniHero == null or _miniTex == null:
 		Finish()
@@ -50,8 +50,8 @@ func Run() -> void:
 		Finish()
 		return
 	await get_tree().process_frame
-	var _heroCell: Vector2i = _view.get("heroView").get("_heroCell")
-	var _rangeCells: Dictionary = _view.get("inputView").call("ComputeMoveRange", _heroCell)
+	var _heroCell: Vector2i = _view.get("HeroView").get("HeroCell")
+	var _rangeCells: Dictionary = _view.get("InputView").call("ComputeMoveRange", _heroCell)
 	var _target := PickFar(_rangeCells, _heroCell, 4)
 	Check(_target.x >= 0, "找到远目标 %s" % str(_target))
 	if _target.x < 0:
@@ -62,23 +62,23 @@ func Run() -> void:
 	_view.call("MoveHeroTo", _target)
 	for _i in range(8):
 		await get_tree().process_frame
-	Check(bool(_view.get("heroView").get("_moving")), "第 8 帧仍在移动")
+	Check(bool(_view.get("HeroView").get("moving")), "第 8 帧仍在移动")
 	var _during := _miniHero.position
 	var _duringCenter: Vector2 = _miniMaterial.get_shader_parameter("viewCenter")
 	Check(_during.distance_to(_start) > 0.01 or _duringCenter.distance_to(_startCenter) > 0.01,
 		"移动途中点或窗口已更新（点差 %.2f / 窗差 %.2f）" % [
 			_during.distance_to(_start), _duringCenter.distance_to(_startCenter)])
 	var _moveDeadline := Time.get_ticks_msec() + 30000
-	while bool(_view.get("heroView").get("_moving")) and Time.get_ticks_msec() < _moveDeadline:
+	while bool(_view.get("HeroView").get("moving")) and Time.get_ticks_msec() < _moveDeadline:
 		await get_tree().process_frame
-	Check(not bool(_view.get("heroView").get("_moving")), "移动结束")
+	Check(not bool(_view.get("HeroView").get("moving")), "移动结束")
 	var _arrived := _miniHero.position
 	var _arrivedCenter: Vector2 = _miniMaterial.get_shader_parameter("viewCenter")
 	Check(_arrived.distance_to(_start) > 0.01 or _arrivedCenter.distance_to(_startCenter) > 0.01,
 		"终点与起点不同")
 	Check(_arrivedCenter.distance_to(_duringCenter) > 0.01 or _arrived.distance_to(_during) > 0.01,
 		"终点已刷新")
-	Check(_view.get("heroView").get("_heroCell") == _target, "英雄到达目标格 %s" % str(_target))
+	Check(_view.get("HeroView").get("HeroCell") == _target, "英雄到达目标格 %s" % str(_target))
 	Finish()
 
 

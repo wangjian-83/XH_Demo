@@ -33,13 +33,13 @@ func _ready() -> void:
 	Kernel.Saves.SlotId = "teamRebuildProbeSlot"
 	Kernel.Saves.LoadGame()
 	var _meta = Kernel.GetService("meta")
-	var _currentLeader := str(_world.get("heroView").get("_leaderId"))
+	var _currentLeader := str(_world.get("HeroView").get("leaderId"))
 	var _firstTarget := "剑客" if _currentLeader != "剑客" else "狐灵"
 	SetLeader(_meta, _firstTarget)
 	await get_tree().process_frame
-	Check(str(_world.get("heroView").get("_leaderId")) == _firstTarget, "A1 换人后世界主角 id 跟随")
-	Check(str(_world.get("heroView").get("_heroName")) == HeroNameOf(_firstTarget), "A1 换人后世界主角姓名跟随")
-	var _firstToken = _world.get("heroView").get("_heroToken")
+	Check(str(_world.get("HeroView").get("leaderId")) == _firstTarget, "A1 换人后世界主角 id 跟随")
+	Check(str(_world.get("HeroView").get("HeroName")) == HeroNameOf(_firstTarget), "A1 换人后世界主角姓名跟随")
+	var _firstToken = _world.get("HeroView").get("HeroToken")
 	Check(_firstToken != null and is_instance_valid(_firstToken) and _firstToken.get_parent() != null, "新主角 token 已挂回物件层")
 	Check(ArtMatches(_world, _firstTarget), "%s 立绘图层正确" % HeroNameOf(_firstTarget))
 	await Shot("team_rebuild_%s" % _firstTarget)
@@ -47,28 +47,28 @@ func _ready() -> void:
 	var _secondTarget := "狐灵" if _firstTarget == "剑客" else "剑客"
 	SetLeader(_meta, _secondTarget)
 	await get_tree().process_frame
-	Check(str(_world.get("heroView").get("_heroName")) == HeroNameOf(_secondTarget), "第二次换人立绘再次重建")
-	var _secondToken = _world.get("heroView").get("_heroToken")
+	Check(str(_world.get("HeroView").get("HeroName")) == HeroNameOf(_secondTarget), "第二次换人立绘再次重建")
+	var _secondToken = _world.get("HeroView").get("HeroToken")
 	Check(_secondToken != _firstToken, "换人后 token 不是旧实例")
 	Check(_secondToken != null and _secondToken.get_parent() != null, "第二次 token 已挂回物件层")
 	Check(ArtMatches(_world, _secondTarget), "%s 立绘图层正确" % HeroNameOf(_secondTarget))
 	await Shot("team_rebuild_%s" % _secondTarget)
 
 	# 滚轮缩放：直接调档位 + 真实滚轮事件两条都验。
-	var _baseZoom := float(_world.get("inputView").get("cameraZoom"))
-	_world.get("inputView").call("ZoomCamera", 1)
+	var _baseZoom := float(_world.get("InputView").get("CameraZoom"))
+	_world.get("InputView").call("ZoomCamera", 1)
 	await get_tree().process_frame
-	var _zoomed := float(_world.get("inputView").get("cameraZoom"))
+	var _zoomed := float(_world.get("InputView").get("CameraZoom"))
 	Check(_zoomed > _baseZoom, "放大档位生效")
 	var _mapRoot: Node2D = _world.get("MapRoot")
 	Check(is_equal_approx(_mapRoot.scale.x, _zoomed), "地图缩放与档位一致")
-	Check(is_equal_approx(float((_world.get("loader").get("objectStream") as Node).get("cameraZoom")), _zoomed), "流式件收到新缩放")
-	Check(is_equal_approx(float((_world.get("WeatherLayer") as Node).get("cameraZoom")), _zoomed), "天气件收到新缩放")
-	Check(is_equal_approx(float((_world.get("loader").get("birdLayer") as Node).get("cameraZoom")), _zoomed), "鸟件收到新缩放")
-	Check(is_equal_approx(float((_world.get("loader").get("fishLayer") as Node).get("cameraZoom")), _zoomed), "鱼件收到新缩放")
-	_world.get("inputView").call("ZoomCamera", -1)
+	Check(is_equal_approx(float((_world.get("loader").get("ObjectStream") as Node).get("CameraZoom")), _zoomed), "流式件收到新缩放")
+	Check(is_equal_approx(float((_world.get("WeatherLayer") as Node).get("CameraZoom")), _zoomed), "天气件收到新缩放")
+	Check(is_equal_approx(float((_world.get("loader").get("BirdLayer") as Node).get("CameraZoom")), _zoomed), "鸟件收到新缩放")
+	Check(is_equal_approx(float((_world.get("loader").get("FishLayer") as Node).get("CameraZoom")), _zoomed), "鱼件收到新缩放")
+	_world.get("InputView").call("ZoomCamera", -1)
 	await get_tree().process_frame
-	Check(is_equal_approx(float(_world.get("inputView").get("cameraZoom")), _baseZoom), "缩回原档")
+	Check(is_equal_approx(float(_world.get("InputView").get("CameraZoom")), _baseZoom), "缩回原档")
 
 	var _clip: Control = _world.get("MapClip")
 	var _wheelPos := _clip.get_global_rect().get_center()
@@ -80,7 +80,7 @@ func _ready() -> void:
 	Input.parse_input_event(_wheel)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	Check(float(_world.get("inputView").get("cameraZoom")) > _baseZoom, "鼠标滚轮放大")
+	Check(float(_world.get("InputView").get("CameraZoom")) > _baseZoom, "鼠标滚轮放大")
 	await Shot("teamZoomIn")
 
 	Kernel.Saves.SlotId = _previousSlot
@@ -108,11 +108,11 @@ func ArtMatches(world: Node, heroId: String) -> bool:
 	var _data = Kernel.GetService("data")
 	var _spriteName := str(_data.Hero(heroId).get("sprite", "")).get_file().get_basename()
 	if _spriteName == "swordsmanMale":
-		var _upper = world.get("heroView").get("heroUpper")
+		var _upper = world.get("HeroView").get("heroUpper")
 		if _upper == null or _upper.texture == null:
 			return false
 		return str(_upper.texture.resource_path).get_file().begins_with(_spriteName + "_upper")
-	var _sprite = world.get("heroView").get("heroSprite")
+	var _sprite = world.get("HeroView").get("heroSprite")
 	if _sprite == null or _sprite.texture == null:
 		return false
 	return str(_sprite.texture.resource_path).get_file().begins_with(_spriteName)

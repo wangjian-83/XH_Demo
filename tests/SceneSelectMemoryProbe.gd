@@ -2,7 +2,7 @@ extends Node
 
 
 
-const SELECT_SCENE := "res://Assets/Resources/UI/Views/CharacterSelectView.tscn"
+const SELECT_SCENE := "res://Assets/Resources/UI/Views/CampView.tscn"
 
 var passCount := 0
 var fail := 0
@@ -16,13 +16,13 @@ func Run() -> void:
 	if not await Kernel.Boot():
 		get_tree().quit(1)
 		return
-	var _login: Dictionary = await Kernel.Account.Login()
-	if not bool(_login.get("ok", false)):
-		print("SM login failed: %s" % str(_login.get("error", "")))
-		get_tree().quit(1)
-		return
-	await Kernel.Saves.LoadRemote()
-	DataMgr.Instance.OnPlayerLoaded()
+	Kernel.Account.uid = -int(Time.get_ticks_usec()) - 1000
+	Kernel.Account.token = "probe"
+	Kernel.Saves.Data = Kernel.Saves.DefaultData()
+	Kernel.Saves.hydrated = true
+	Kernel.Saves.offline = true
+	var character: Dictionary = Kernel.Roster.Create("剑客", "剑客")
+	Kernel.Roster.Select(str(character["id"]))
 	Kernel.Saves.SetValue("settings/sceneSize", 1024)
 
 	var _first = await OpenSelect()
@@ -41,7 +41,7 @@ func Run() -> void:
 	var _size2 := int(_second.get("selectedSceneSize"))
 	Check(_size2 == 1024, "重建页面后仍选 1024（实际 %d）" % _size2)
 	
-	_second.call("OnScenePressed", CellOf(_second, 256))
+	_second.call("onScenePressed", CellOf(_second, 256))
 	await get_tree().process_frame
 	_second.queue_free()
 	await get_tree().process_frame
@@ -72,7 +72,7 @@ func OpenSelect():
 		print("SM missing scene %s" % SELECT_SCENE)
 		return null
 	var _router = Kernel.Scene
-	_router.NextPayload = {ConstDefine.FIELD_SELECT_PAGE: ConstDefine.SELECT_PAGE_SCENE}
+	_router.NextPayload = {"characterId": Kernel.Roster.CurrentId()}
 	var _view = _packed.instantiate()
 	add_child(_view)
 	await get_tree().process_frame

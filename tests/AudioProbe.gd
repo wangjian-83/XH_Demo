@@ -200,7 +200,7 @@ func Find3dPlayer(handle: int) -> AudioStreamPlayer3D:
 	var _service: Object = AudioMgr.Instance as Object
 	if _service == null:
 		return null
-	var _handles: Variant = _service.get("_handles")
+	var _handles: Variant = _service.get("handles")
 	if not (_handles is Dictionary):
 		return null
 	var _info: Variant = (_handles as Dictionary).get(handle, null)

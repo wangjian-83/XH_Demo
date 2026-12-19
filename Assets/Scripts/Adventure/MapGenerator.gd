@@ -225,6 +225,9 @@ static func ObjectName(obj: Dictionary) -> String:
 	var _resource := str(obj.get("resource", ""))
 	if _type == "prop":
 		return str(obj.get("name", "景物"))
+	if _type == "cave":
+		var _caveName := str(obj.get("name", "")).strip_edges()
+		return _caveName if not _caveName.is_empty() else str(ADVENTURE_MODEL_DEFINE.OBJECT_NAMES["cave"])
 	if _type == "mine":
 		return str(ADVENTURE_MODEL_DEFINE.OBJECT_NAMES["mine"]) + "：" + str(ADVENTURE_MODEL_DEFINE.RESOURCE_NAMES.get(_resource, _resource))
 	if _type == "resource":

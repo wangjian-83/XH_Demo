@@ -166,7 +166,7 @@ func TestSocialActions() -> void:
 	Check(bool(_hider.get("hidden", false)), "hide：到家 -> hidden 标记")
 	Check(not (_hider.get("token") as Control).visible, "hide：角色贴图隐藏")
 	Check(not (_hider.get("xrayLayer") as Control).visible, "hide：黄环层隐藏")
-	_brain.get("_npc").call("NpcLifeVisualExit", _hider)
+	_brain.NpcLifeVisualExit(_hider)
 	Check(not bool(_hider.get("hidden", false)), "hide：离状态 -> hidden 清除")
 	Check((_hider.get("token") as Control).visible, "hide：离状态 -> 角色显形")
 
@@ -174,13 +174,40 @@ func TestSocialActions() -> void:
 	Check(NPC_BRAIN.LIFE_ACTION_MARKS.has("provoke") and NPC_BRAIN.LIFE_ACTION_MARKS.has("hide"),
 		"社交动作有头顶状态字（挑 / 躲）")
 
+	# 通用表演动作：type=subdue 只发配置的 insult，不额外发 taunt；targetFilter=angry 只挑怒者。
+	var _subdue := Unit("me", Vector2i(50, 50))
+	_subdue["aiAction"] = {"action": "perform", "type": "subdue", "anim": "subdue",
+		"dist": 6, "event": "insult"}
+	scanNpcs = [
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
+		{"id": "target1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false},
+	]
+	firedEvents.clear()
+	_brain.TickNpcPerform(_subdue)
+	Check(firedEvents.size() == 1 and EventOf("insult") == "target1",
+		"perform(subdue)：目标收 insult，且不默认发 taunt（%d 条）" % firedEvents.size())
+	_brain.TickNpcPerform(_subdue)
+	Check(firedEvents.size() == 1, "perform(subdue)：同状态重复拍不再发")
+	var _angryPick := Unit("me", Vector2i(50, 50))
+	_angryPick["aiAction"] = {"action": "perform", "type": "subdue",
+		"targetFilter": "angry", "dist": 9, "event": "insult"}
+	scanNpcs = [
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
+		{"id": "calm1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false},
+		{"id": "angry1", "cell": Vector2i(53, 50), "dist": 3.0, "angry": true},
+	]
+	firedEvents.clear()
+	_brain.TickNpcPerform(_angryPick)
+	Check(firedEvents.size() == 1 and EventOf("insult") == "angry1",
+		"perform(targetFilter=angry)：只挑发怒者（%s）" % EventOf("insult"))
+
 
 # ------------------------------------------------------------------ 3) ctx 距离快照
 
 ## npc_brain 配对：follow 分支，动作 speed 写回模型，天气 ctx。
 func TestFollowAndSpeed() -> void:
 	var _world = MakeWorld()
-	_world.inRain = func(_cell: Vector2i) -> bool: return true
+	_world.InRain = func(_cell: Vector2i) -> bool: return true
 	var _brain = NPC_BRAIN.new()
 	_brain.Setup(_world)
 	var _unit := Unit("walker", Vector2i(50, 50))
@@ -207,7 +234,7 @@ func TestFollowAndSpeed() -> void:
 	var _walk: Dictionary = _fast["model"]["byMode"]["ground"]["tiers"]["walk"]
 	Check(is_equal_approx(float(_walk.get("speed", 0.0)), 140.0),
 		"动作 speed: ai_speed_base 140 写回模型（实际 %s）" % str(_walk.get("speed")))
-	var _ctx: Dictionary = _brain.get("_npc").call("NpcCtx", _fast)
+	var _ctx: Dictionary = _brain.NpcCtx(_fast)
 	Check(bool(_ctx.get("inRain", false)), "天气 ctx: inRain 从世界门面读入")
 	# wander 锚点：home 在远处，anchor=current 时所有落点都贴近当前位置
 	var _anchored := Unit("anchored", Vector2i(10, 10))
@@ -252,7 +279,7 @@ func TestCtxScan() -> void:
 		{"id": "angry1", "cell": Vector2i(56, 50), "dist": 6.0, "angry": true},
 	]
 	scanProps = [{"id": "prop1", "cell": Vector2i(50, 52), "dist": 2.0, "variant": "lantern"}]
-	var _ctx: Dictionary = _brain.get("_npc").call("NpcCtx", _unit)
+	var _ctx: Dictionary = _brain.NpcCtx(_unit)
 	Check(is_equal_approx(float(_ctx.get("npcDist", -1)), 3.0),
 		"ctx.npcDist = 最近 NPC 3 格（实际 %s）" % str(_ctx.get("npcDist")))
 	Check(is_equal_approx(float(_ctx.get("npcAngryDist", -1)), 6.0),
@@ -352,9 +379,9 @@ func MakeWorld():
 	_world.MapSize = func() -> Vector2i: return Vector2i(200, 200)
 	_world.path = func(fromCell: Vector2i, toCell: Vector2i) -> Array: return [fromCell, toCell]
 	_world.solid = func(_cell: Vector2i) -> bool: return false
-	_world.Occupied = func(_cell: Vector2i) -> bool: return false
+	_world.occupied = func(_cell: Vector2i) -> bool: return false
 	_world.NowHour = func() -> float: return 12.0
-	_world.isDay = func() -> bool: return true
+	_world.IsDay = func() -> bool: return true
 	_world.items = func() -> Dictionary: return {}
 	_world.quests = func() -> Dictionary: return {}
 	_world.QuestIds = func() -> Array: return []

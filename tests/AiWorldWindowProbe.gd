@@ -42,12 +42,12 @@ func _process(_delta: float) -> void:
 func Run() -> void:
 	await get_tree().create_timer(1.0).timeout
 	# 活跃窗同步节拍 0.5s：等第一次同步把执行器建起来；怪是进图现摇的，空窗多等一轮。
-	var _brains: Dictionary = view.get("_monster").get("monsterBrains")
+	var _brains: Dictionary = view.get("monster").get("monsterBrains")
 	var _waited := 0.0
 	while _brains.is_empty() and _waited < 6.0:
 		await get_tree().create_timer(0.5).timeout
 		_waited += 0.5
-		_brains = view.get("_monster").get("monsterBrains")
+		_brains = view.get("monster").get("monsterBrains")
 	Check(not _brains.is_empty(), "活跃窗有怪执行器（%d 只，等了 %.1fs）" % [_brains.size(), _waited])
 	if _brains.is_empty():
 		Finish()
@@ -68,7 +68,7 @@ func Run() -> void:
 	# 真档位断言（2026-11-15 补消费端）：_ai_view_tier 真实现首次被断言（单元探针只是镜像语义）。
 	# 英雄格永远锁在镜头中心 → 必在视口矩形内 = 近档 0；普查分区自洽：near+far 必须等于
 	# 活跃窗执行器总数（有空执行器说明普查没把每个 brain 归档，红）。
-	var _heroCell: Vector2i = view.get("heroView").get("_heroCell")
+	var _heroCell: Vector2i = view.get("HeroView").get("HeroCell")
 	var _heroTier := int(view.call("AIViewTier", _heroCell, false))
 	Check(_heroTier == 0, "英雄所在格真档位 == 0（实测 %d）" % _heroTier)
 	Check(_tierNear + _tierFar == _brains.size(),
@@ -79,8 +79,8 @@ func Run() -> void:
 	var _perBrainUs := {}
 	var _maxBrainUs := 0
 	for _i in range(60):
-		if bool(view.get("battle").get("battleActive")):
-			view.get("battle").set("battleActive", false)
+		if bool(view.get("battle").get("BattleActive")):
+			view.get("battle").set("BattleActive", false)
 		var _tickStart := Time.get_ticks_usec()
 		for _rawId in _brains.keys():
 			var _brain = _brains[_rawId]
@@ -105,10 +105,10 @@ func Run() -> void:
 	# 真入口一帧：守卫（弹窗/战斗）在 headless 探针里可能直接早退——先放行战斗旗再测；
 	# 弹窗守卫若仍早退则数字无口径，只打印不断言。
 	var _modalBlocking: bool = bool(UIMgr.Instance.IsModalBlocking()) if UIMgr.IsLive() else false
-	if bool(view.get("battle").get("battleActive")):
-		view.get("battle").set("battleActive", false)
+	if bool(view.get("battle").get("BattleActive")):
+		view.get("battle").set("BattleActive", false)
 	var _entryStart := Time.get_ticks_usec()
-	view.get("_monster").call("TickMonsterAI", 1.0 / 60.0)
+	view.get("monster").call("TickMonsterAI", 1.0 / 60.0)
 	var _entryUs := int(Time.get_ticks_usec() - _entryStart)
 	if _modalBlocking:
 		print("PROBE WINDOW _tick_monster_ai=%dus (弹窗守卫早退，数字无口径)" % _entryUs)

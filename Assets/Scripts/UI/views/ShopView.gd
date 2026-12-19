@@ -80,7 +80,13 @@ func OnAdReward(_requestId: String) -> void:
 	var _amount := int(_reward.get("amount", 0))
 	if _amount <= 0 or not DataMgr.IsLive():
 		return
+	var previous := beginShopChange()
+	if Args.has("beginChange") and previous.is_empty():
+		return
 	DataMgr.Instance.AddCurrency(str(_reward.get("currency", FEATHER_FALLBACK)), _amount)
+	if not commitShopChange(previous):
+		ShowToast("角色数据保存失败", "warn")
+		return
 	RefreshFeatherLabel()
 
 
@@ -132,12 +138,37 @@ func OnGoodsPressed(card: Button) -> void:
 	var _qty := maxi(int(_cfg.get("qty", 1)), 1)
 	# 扣费货币取广告奖励币种 .
 	var _currency := str(RewardConfig().get("currency", FEATHER_FALLBACK))
+	var previous := beginShopChange()
+	if Args.has("beginChange") and previous.is_empty():
+		ShowToast("角色数据不可用", "warn")
+		return
 	if not DataMgr.Instance.SpendCurrency(_currency, _price):
 		ShowToast("羽毛不足", "warn")
 		return
-	DataMgr.Instance.AddItem(_itemId, _qty)
+	var granted: Dictionary = DataMgr.Instance.AddItem(_itemId, _qty)
+	if not bool(granted.get("ok", false)):
+		DataMgr.Instance.AddCurrency(_currency, _price)
+		ShowToast("物品发放失败", "warn")
+		return
+	if not commitShopChange(previous):
+		ShowToast("角色数据保存失败", "warn")
+		return
 	RefreshFeatherLabel()
 	ShowToast("已购买：" + str(DataMgr.Instance.Item(_itemId).get("name", _itemId)), "info")
+
+
+func beginShopChange() -> Dictionary:
+	var callback: Variant = Args.get("beginChange")
+	if callback is Callable and (callback as Callable).is_valid():
+		return (callback as Callable).call()
+	return {}
+
+
+func commitShopChange(previous: Dictionary) -> bool:
+	if not Args.has("commitChange"):
+		return true
+	var callback: Variant = Args.get("commitChange")
+	return callback is Callable and (callback as Callable).is_valid() and bool((callback as Callable).call(previous))
 
 
 # 读商品配置 .

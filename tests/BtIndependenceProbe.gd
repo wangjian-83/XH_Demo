@@ -58,7 +58,7 @@ func Run() -> void:
 	assets = FakeAssets.new()
 	var _module = FakeModule.new()
 	_module.assetsRef = assets
-	Check(bool(service.setup(_module)), "service.setup 成功")
+	Check(bool(service.Setup(_module)), "service.setup 成功")
 
 	var _ids: Array = STATE_NAMES.keys()
 	_ids.sort()
@@ -77,7 +77,7 @@ func Run() -> void:
 		assets.trees[str(_id)] = _graph
 
 	# 引用的子图（BT 版本身也是行为树）。
-	for _extra in ["城镇日常Bt", "泼皮选目标Bt", "贤妻平静Bt", "贤妻生气Bt"]:
+	for _extra in ["城镇日常Bt", "泼皮选目标Bt", "贤妻平静Bt", "贤妻生气Bt", "monsterCombatBt"]:
 		var _path := "%s/%s.json" % [AI_DIR, str(_extra)]
 		if FileAccess.file_exists(_path):
 			var _raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(_path))
@@ -98,7 +98,7 @@ func CheckGraphCore(graphId: String) -> void:
 		"ai": graphId, "hp": 10.0, "maxHp": 10.0, "skills": [], "cooldowns": {}}
 	if IsBattleGraph(graphId):
 		_actor["skills"] = [{"id": 9}, {"id": 8}, {"id": 1}]
-	var _board: Dictionary = service.blackboard(_actor)
+	var _board: Dictionary = service.Blackboard(_actor)
 	# 棋战图：cast 要解析技能表，挂在 ctx.data 上（真实运行时由 data 服务提供）。
 	var _skillTable: SkillTable = BuildSkillTable()
 	var _frames := InputFrames(graphId)
@@ -152,10 +152,12 @@ func InputFrames(graphId: String) -> Array:
 	match graphId:
 		"monsterGuardBt":
 			# 待机(2 秒)→闲逛→追踪→交战→回家→闲逛：覆盖 guard/patrol/chase/engage/return。
+			# 回家看的是「追逐起点 → 目标」的 chaseDist（monsterCombatBt 的 chaseFar），不是 actorDist。
 			for _step in [[30.0, 0.5, 8], [30.0, 0.5, 20], [5.0, 0.5, 20],
 					[1.0, 0.5, 20], [30.0, 3.0, 25], [30.0, 0.5, 20]]:
 				for _i in range(int(_step[2])):
-					_frames.append({"actorDist": float(_step[0]), "homeDist": float(_step[1])})
+					_frames.append({"actorDist": float(_step[0]), "chaseDist": float(_step[0]),
+						"homeDist": float(_step[1])})
 		"birdFlightBt":
 			# 可达阶段：巡飞 / 避雨飞离 / 降落 / 栖息 / 起飞 / 惊飞。
 			for _step in [["cruise", 20], ["rain", 20], ["land", 20],
@@ -247,7 +249,7 @@ func BuildSkillTable() -> SkillTable:
 		for _row in _rows:
 			if _row is Dictionary:
 				# JSON 里整数 id 会解析成浮点：按 ConstDefine.IdText 的规则归一成 "9"。
-				_table._rows[ConstDefine.IdText((_row as Dictionary).get("id", ""))] = _row
+				_table.rows[ConstDefine.IdText((_row as Dictionary).get("id", ""))] = _row
 	return _table
 
 

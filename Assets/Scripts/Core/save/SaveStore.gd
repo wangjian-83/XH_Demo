@@ -15,7 +15,7 @@ signal UploadSettled(result: Dictionary)
 
 
 # 当前存档结构版本号 .
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 
 
 # 远端存档逻辑路径 .
@@ -23,7 +23,7 @@ const REMOTE_PATH := "remote://save"
 
 
 # 允许上传的顶层字段白名单 .
-const UPLOAD_KEYS := ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "settings", "version"]
+const UPLOAD_KEYS := ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield", "settings", "version"]
 
 
 # 默认远端后端脚本 .
@@ -211,6 +211,8 @@ func Flush() -> bool:
 
 # 等待当前改动全部上传落地 , 最多循环 8 轮 .
 func FlushAsync() -> Dictionary:
+	if Kernel.Roster != null and Kernel.Roster.saves == self:
+		Kernel.Roster.storeActiveCharacter()
 	if offline:
 		return {"ok": true, "uploaded": false, "saveRev": SaveRev}
 	debounce.stop()
@@ -294,13 +296,15 @@ func SetValue(path: String, value: Variant) -> void:
 
 # 按上传白名单裁出存档体 .
 func UploadBody() -> Dictionary:
+	if Kernel.Roster != null and Kernel.Roster.saves == self:
+		Kernel.Roster.storeActiveCharacter()
 	# 按白名单裁出的存档体 .
 	var _body: Dictionary = {}
 	# 收集允许上传的字段 .
 	for _key in UPLOAD_KEYS:
 		if Data.has(_key):
 			_body[_key] = Data[_key]
-	return _body
+	return _body.duplicate(true)
 
 
 
@@ -392,6 +396,7 @@ func UploadOnce() -> Dictionary:
 	if not Dirty:
 		return {"ok": true, "uploaded": false, "saveRev": SaveRev}
 	# 待上传存档体 .
+	var _seq := changeSeq
 	var _body := UploadBody()
 	# 序列化后的存档文本 .
 	var _encoded := JSON.stringify(_body)
@@ -406,7 +411,6 @@ func UploadOnce() -> Dictionary:
 	if _waitMsec > 0:
 		await WaitMsec(_waitMsec)
 	# 上传开始时的改动序号 .
-	var _seq := changeSeq
 	lastPutMsec = Time.get_ticks_msec()
 	# 上传响应 .
 	var _resp: Dictionary = await Backend.Upload(SaveRev, _body)
@@ -641,6 +645,11 @@ func Migrate() -> void:
 	if _version < 3:
 		# 版本 3 合并棋盘堆叠 .
 		MigrateStackBoard()
+		Data["version"] = SAVE_VERSION
+		MarkDirty()
+	if Kernel.Roster != null and Kernel.Roster.saves == self:
+		Kernel.Roster.prepareLoadedCharacters(_version < 5)
+	if _version < 5:
 		Data["version"] = SAVE_VERSION
 		MarkDirty()
 

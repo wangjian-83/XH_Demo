@@ -33,6 +33,8 @@ extends Control
 @onready var BigMap: Control = %BigMap
 # 主角名片 .
 @onready var RoleBadge: Control = $RoleBadge
+# 返回场景选择页并保存进度。
+@onready var homeButton: Button = %homeButton
 # 大地图按钮 .
 @onready var MapButton: Button = %MapButton
 # 返回按钮 .

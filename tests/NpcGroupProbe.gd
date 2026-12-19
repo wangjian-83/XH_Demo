@@ -384,7 +384,7 @@ func CheckNpcInteraction() -> void:
 		"没带房间覆盖的建筑读建筑数据（没配就只提示）")
 
 
-# —— 3b) 宝箱奖励覆盖：物件带 params.rewards → 直接发奖；没带 → 走宝箱表掉落 ——
+# —— 3b) 宝箱奖励覆盖：物件带 params.rewards → 直接发奖；没带 → 读宝箱表（表里无配置则不开） ——
 
 func CheckChestRewardOverride() -> void:
 	var _service = INTERACTION_SERVICE.new()
@@ -407,15 +407,12 @@ func CheckChestRewardOverride() -> void:
 		"params.rewards 直接发奖（物品×3 + 金币10）")
 	Check(_data.lootCalls.is_empty(), "有奖励覆盖时不读宝箱表掉落")
 	Check(_store.objects.is_empty(), "开箱后物件移除")
-	var _plain := {"id": "chest2", "type": "chest", "name": "宝箱", "x": 6, "y": 6,
-		"params": {"loot": "battleCommon", "lootCount": 2}}
+	# 没带奖励覆盖且没有可读宝箱表：提示且不消耗物件（宝箱产出由宝箱表 outputs 驱动）。
+	var _plain := {"id": "chest2", "type": "chest", "name": "宝箱", "x": 6, "y": 6}
 	_store.objects = [_plain]
 	_service.RebuildCover()
-	Check(_service.Interact(_plain, Vector2i(6, 5)), "没带奖励的宝箱可交互")
-	Check(_data.lootCalls.size() == 1
-		and str(_data.lootCalls[0][0]) == "battleCommon"
-		and int(_data.lootCalls[0][1]) == 2,
-		"没带奖励 → 走宝箱表掉落（battle_common ×2）")
+	Check(not _service.Interact(_plain, Vector2i(6, 5)), "无产出配置的宝箱不开启")
+	Check(_store.objects.size() == 1, "开箱失败不消耗物件")
 
 
 # —— 4) 空对象成员（任意·生成时随机）——

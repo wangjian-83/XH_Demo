@@ -56,7 +56,7 @@ func Run() -> void:
 	Check(not _rogueId.is_empty() and not _vendorId.is_empty(), "泼皮/商贩已生成")
 	# 门面装配：say_line / deliver_event / actor_of_npc 都在视图 _setup_npc_brain 里灌进 npc_world。
 	var _brain = view.get("npc").get("npcBrain")
-	var _world = _brain.get("_world") if _brain != null else null
+	var _world = _brain.get("world") if _brain != null else null
 	var _sayLine: Callable = _world.get("SayLine") if _world != null else Callable()
 	var _deliver: Callable = _world.get("DeliverEvent") if _world != null else Callable()
 	var _actorOf: Callable = _world.get("ActorOfNpc") if _world != null else Callable()
@@ -76,7 +76,7 @@ func Run() -> void:
 	Check(not _bubble.is_empty(), "say_line 后商贩头顶出泡泡")
 	Check(_variants.has(_bubble), "泡泡文本来自 vendor.retort 的数据行（%s）" % _bubble)
 	# 聊天框：出现同一句（HUD 没挂的纯探针环境 SKIP）。
-	var _hud = view.get("hudView").get("hud")
+	var _hud = view.get("HudView").get("hud")
 	if _hud == null:
 		print("PROBE SKIP 聊天框：_hud 未挂")
 	else:
@@ -124,7 +124,7 @@ func LineVariants(lineId: String) -> Array:
 
 
 func BubbleText(markers, npcId: String) -> String:
-	var _table: Variant = markers.get("_speech")
+	var _table: Variant = markers.get("speech")
 	if not (_table is Dictionary) or not (_table as Dictionary).has(npcId):
 		return ""
 	var _entry: Variant = (_table as Dictionary)[npcId]

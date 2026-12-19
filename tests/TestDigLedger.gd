@@ -34,20 +34,20 @@ func _initialize() -> void:
 		Check(_centerOnly.size() == 1 and _centerOnly.has(_deep), "半径 0 只返回中心格")
 		Check(_ledger.GoodsWithin(Vector2i(20, 20), 1).is_empty(), "远处空格不返回数据")
 
-	var _first: Dictionary = _ledger.dig(_deep)
+	var _first: Dictionary = _ledger.Dig(_deep)
 	Check(bool(_first.get("ok", false)) and not bool(_first.get("done", false)), "深坑第一下不出货")
 	Check(bool(_ledger.HasGoods(_deep)), "挖一下后仍有货")
-	var _second: Dictionary = _ledger.dig(_deep)
+	var _second: Dictionary = _ledger.Dig(_deep)
 	Check(not bool(_second.get("done", false)), "深坑第二下仍不出货")
-	var _third: Dictionary = _ledger.dig(_deep)
+	var _third: Dictionary = _ledger.Dig(_deep)
 	Check(bool(_third.get("done", false)), "深坑第三下出货")
 	Check(str(_third.get("loot", "")) == "battleCommon" and int(_third.get("lootCount", 0)) == 1, "出货带掉落池与数量")
 	Check(not _ledger.HasGoods(_deep), "出货后挖空")
-	Check(_ledger.dig(_deep).get("done", false) == false, "挖空后再挖不出货")
+	Check(_ledger.Dig(_deep).get("done", false) == false, "挖空后再挖不出货")
 
-	var _shallowResult: Dictionary = _ledger.dig(_shallow)
+	var _shallowResult: Dictionary = _ledger.Dig(_shallow)
 	Check(bool(_shallowResult.get("done", false)), "浅坑一次出货")
-	Check(_ledger.dig(_empty).get("done", false) == false, "空格照常挖但没有产出")
+	Check(_ledger.Dig(_empty).get("done", false) == false, "空格照常挖但没有产出")
 
 	# 空格不占快照，不占行
 	Check(_ledger.ExportState().size() == 1, "快照只保留刷新中的深坑（实测 %d）" % _ledger.ExportState().size())
@@ -60,9 +60,9 @@ func _initialize() -> void:
 	Check(_ledger.GoodsAt(_deep).get("level", 0) == 2, "刷新后保留原等级")
 
 	# 再挖满一轮后导出，重建账本应还原挖空状态
-	_ledger.dig(_deep)
-	_ledger.dig(_deep)
-	_ledger.dig(_deep)
+	_ledger.Dig(_deep)
+	_ledger.Dig(_deep)
+	_ledger.Dig(_deep)
 	var _exported: Array = _ledger.ExportState()
 	var _restored := LEDGER.new()
 	_restored.Setup(_exported, func() -> int: return day)

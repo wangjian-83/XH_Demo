@@ -1,9 +1,0 @@
-Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
-
-PERF 记录器在无头模式不启用（不出帧，量不到东西）
-[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
-  PASS 安卓后端可实例化
-  PASS 桌面环境安卓不算原生
-  PASS 安卓登录返回账号登录要求，不假成功
-  PASS 平台桥安卓不假成功
-[ANDROID] RESULT pass=4 fail=0

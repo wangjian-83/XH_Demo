@@ -16,5 +16,5 @@ func _ready() -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://glowProbe.png")
-	print("PROBE glow=", str(_view.get("heroView").get("glowOn")))
+	print("PROBE glow=", str(_view.get("HeroView").get("glowOn")))
 	get_tree().quit(0)

@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.4).timeout
-	var _hud: Node = view.get("hudView").get("hud")
+	var _hud: Node = view.get("HudView").get("hud")
 	Check(_hud != null, "HUD 已挂")
 	if _hud == null:
 		Finish()

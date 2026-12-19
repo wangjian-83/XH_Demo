@@ -35,9 +35,9 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _start := Vector2i(-1, -1)
 	for _y in range(6, _mapH - 8):
 		for _x in range(6, _mapW - 8):
@@ -57,19 +57,19 @@ func Run() -> void:
 		return
 	var _east := _start + Vector2i(1, 0)
 	var _south := _east + Vector2i(0, 1)
-	view.get("inputView").call("TeleportHero", _start)
+	view.get("InputView").call("TeleportHero", _start)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	var _upper := view.get("heroView").get("heroSprite") as Control
-	view.get("inputView").call("StartHeroPath", [_start, _east, _south])
+	var _upper := view.get("HeroView").get("heroSprite") as Control
+	view.get("InputView").call("StartHeroPath", [_start, _east, _south])
 	var _seenEast := false
 	var _seenSouth := false
 	var _flipSync := true
 	var _finishFrame := -1
 	for _i in range(600):
 		await get_tree().process_frame
-		var _facing := int(view.get("heroView").get("heroFacing"))
-		var _cell: Vector2i = view.get("heroView").get("_heroCell")
+		var _facing := int(view.get("HeroView").get("HeroFacing"))
+		var _cell: Vector2i = view.get("HeroView").get("HeroCell")
 		if _upper != null and _upper.flip_h != (_facing > 0):
 			_flipSync = false
 		if _cell == _start and _facing > 0:
@@ -78,7 +78,7 @@ func Run() -> void:
 			_seenSouth = true
 			if _finishFrame < 0:
 				_finishFrame = _i
-		if not bool(view.get("heroView").get("_moving")) and _cell == _south:
+		if not bool(view.get("HeroView").get("moving")) and _cell == _south:
 			break
 	print("FACE seen_east=%s seen_south=%s flip_sync=%s turn_frame=%d" % [
 		str(_seenEast), str(_seenSouth), str(_flipSync), _finishFrame])

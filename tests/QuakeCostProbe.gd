@@ -53,7 +53,7 @@ func Run() -> void:
 
 func Measure(view: Node, center: Vector2i, kind: StringName) -> void:
 	var _t0 := Time.get_ticks_usec()
-	view.get("_env").call("TriggerDisasterAt", kind, center, 3)
+	view.get("env").call("TriggerDisasterAt", kind, center, 3)
 	var _dt := Time.get_ticks_usec() - _t0
 	print("QUAKE kind=%s center=%s cost_ms=%.2f" % [str(kind), str(center), float(_dt) / 1000.0])
 	await get_tree().process_frame

@@ -29,7 +29,10 @@
 - ✓ home 回家
 - ✓ set 写黑板
 - ✓ add 累加黑板
-- ✓ provoke 挑衅（对目标 NPC：`target` 指定 NPC 表 id，留空=最近；目标收 insult，自己收 taunt）
+- ✓ perform 表演（通用社交动作：`type` 枚举选挑衅 / 安抚 / 制住…，按类型决定目标筛选与默认情绪包；
+  `anim` 是表现 key，节点只存通用键，角色按 key 播自己的动画；`event` / `selfEvent` 引用 emotions.json 的事件做情绪包；
+  可选 `line` 开口并把台词 ID 作为对话事件发给目标；面板按 type 显隐字段（字段 `showWhen`），换类型自动清掉隐藏参数）
+- ✓ provoke 挑衅（对目标 NPC：`target` 指定 NPC 表 id，留空=最近；目标收 insult，自己收 taunt；兼容入口，内部走 perform）
 - ✓ soothe 安抚（对目标怒者：`target` 可指定，留空=最近发怒 NPC；目标收 soothe）
 - ✓ vandalize 搞破坏（对最近 prop：范围内目击 NPC 收 attacked）
 - ✓ hide 躲藏（回家并隐藏贴图/黄环，离状态自动显形）
@@ -335,6 +338,56 @@
   实测踩过一次：贤妻原本放门格、泼皮放在石灯通道环里，两个都被降级成随机落点。
 - 观察口径：泼皮每约 8 秒挑衅最近 NPC；贤妻 3 次挑逗生气、4 次回屋隐藏 45 秒；
   商贩对 9 格内发怒 NPC 走过去安抚（taunt 让泼皮上头、soothe 把他压回去）。
+
+### 10.3 大唐双龙传剧情场景（2026-12-18，内容配置）
+
+- 目的：验证「动作 = 动画 key + 参数化情绪包 + 台词」这套通用表演动作能撑起一段完整剧情，全程不写角色专用代码。
+- 数据：`npcs.json` 两行 `npcKouZhong`（寇仲，ai=`寇仲Bt`）/ `npcSongYuzhi`（宋玉致，ai=`宋玉致Bt`）；
+  台词 6 条进 `npcSpeech.json` 的 `lines`（`kouzhong.startle` / `songyuzhi.trade` / `kouzhong.tease` /
+  `songyuzhi.warn` / `kouzhong.mock` / `songyuzhi.calm`），前五条 `expectsResponse=true`，最后一条收场。
+- 图：`寇仲Bt`（夜行 → 遇宋玉致近身就 `perform` 制住并说第一句 → 事件支线回嘴 → 僵持 6 秒回夜行）、
+  `宋玉致Bt`（夜行 → 被制后按事件一句句顶回去 → 僵持 5 秒回夜行）。触发条件 `isNight` + `npcNear{key:"npcSongYuzhi", value:8}`
+  + `cooldown 90 秒`；制住动作 `type=subdue`、`event=insult`、`line=kouzhong.startle`、`focus=3.5`。
+- 节奏：每句 `say` 的 `hold` 控制轮次间隔；`focus` 与 `hold` 必须小于 `aiSettings.npcDialogueEventTtl`
+  （本场景已调为 8 秒；世界逻辑拍 1Hz 记时，实际寿命会比 ttl 少最多 1 秒）。
+  行为对齐已由 `tests/DatangBehaviorProbe.gd` 仿真锁住：白天转夜后六句严格轮转、聊天期间不动、结束后回夜行。
+- 行为修复：社交停顿生效时（被制住 / 被搭话）`WorldNpcView.TickNpcUnits` 会立刻 aborts 正在走的路线，
+  不会一边冒泡一边走完闲逛路；`AIService.ExpireEvents` 参数同名遮蔽成员时钟的旧 bug 已修
+  （此前世界跑过 ttl 秒后所有对话事件会被 1Hz 拍立刻清掉）。
+- 状态线修复：两棵树的 `lineNightFrom` 守卫原先只认 `nightWalk` 与空状态，白天闲逛切到 `idle` 后
+  入夜再也回不到夜行线，会永久停在兜底闲逛（实机「完全没有交互」的根因）。
+  现在守卫补上 `idle`，白天转夜仍能触发会面；`DatangBehaviorProbe` 也改成先白天 6 秒再入夜。
+- 决策修复：远档（1 秒才问一次意图）下，被搭话方社交停顿结束时如果还没到决策拍，会先执行 `wander`
+  开始走动；移动中 `TickNpcAI` 整拍跳过，等走完再问时 8 秒对话事件 TTL 已过，表现为「只冒出第一句，
+  对方不回、各自散开」。现在 `NpcSocialFocusTick` 从生效跨到结束的那一拍置 `aiAskNow`，
+  `NpcShouldAsk` 强制立刻问一次意图；`DatangBehaviorProbe` 用 `ViewTier=1` 远档锁回归（12/12），
+  真世界 `tests/DatangLiveProbe.tscn` 走「白天 idle → 自然跨 21:00 入夜」路径验证六句完整（5/5）。
+- 固定落位：随机地图模板 `world.json` 的 `groups` 增固定组 `grp_datatang`（锚点 500,510，fixed=true）：
+  寇仲 (0,0)、宋玉致 (4,0) 两个局部坐标成员，落在心法 NPC 组下方，生成时清盒落位。
+  NPC 行 `ai` 字段已指向 `寇仲Bt` / `宋玉致Bt`（数据编辑器「人物 → AI 模板」列）。
+
+### 10.4 世界头顶名字标签（2026-12-19，表现层）
+
+- 图层：`Assets/Scripts/Adventure/WorldNameTags.gd` 挂在 `MapRoot` 下，层深 `HERO_XRAY_Z - 1 = 4095`，
+  位于黑雾（4096）之下，未探索区不漏名字；缩放按 1/zoom 反向抵消，屏幕上恒定 16 号字。
+- 显示范围：全部 NPC、当前英雄角色、跟随队员一律显示；普通怪物不显示；精英怪（`teamKind=elite`）显示。
+- 颜色与描边：己方（NPC / 英雄 / 队员）绿色 `FRIEND_COLOR`，敌方（精英怪 / 带 `hostile` 或敌对阵营的 NPC）红色
+  `ENEMY_COLOR`，全部带深色描边（宽 4，色 `OUTLINE_COLOR`），任何地形都看得清。
+- 气泡让位：`WorldMarkers` 的 NPC 标记与台词气泡底边按 `NAME_HEIGHT + NAME_GAP` 在屏幕像素上再抬高，
+  名字在头顶、气泡在名字上方，互不遮挡；台词气泡再额外抬高 `SPEECH_STEM_LIFT=10` 给连线留高度。
+- 对白归属：`WorldMarkers.TickSpeech` 不再把同时说话的气泡竖直叠罗汉。气泡相交时按说话人屏幕左右关系
+  各让一半水平分开（`SPEECH_SIDE_GAP=8` 屏幕像素），气泡再高也不遮另一个人。
+- 指向线头：每个气泡从底边中心伸出一段**黑色短弧**（`SPEECH_STEM_LENGTH=12`、宽 `SPEECH_STEM_WIDTH=1.6`、
+  弧度 `SPEECH_STEM_CURVE=3` 屏幕像素，二次贝塞尔采样 7 点），朝说话人头顶方向弯一下即止，不再连到角色；
+  线头挂在层深 4094 的 `WorldSpeechStems` 下层，比名字层 4095 更低，穿过名字时被文字盖住。
+- 说话节奏：`NpcSpeech.SayLine` 回传这句气泡的 `seconds`；执行器 `NpcDeliverLine` 把下一句对话事件挂到
+  `aiTalkEvent`，等气泡念完再加 `SPEECH_GAP_DEFAULT=0.8` 秒才投递，`TickNpcAI` 在 `aiTalkWait>0` 期间直接跳过
+  执行并维持 `socialUntil`（`NpcHoldSpeech` 同时锁住听话人），双方站定面向对方不迈步。效果是任意时刻最多
+  一个气泡、上一句读完才轮到下一句，不再出现两个人头上同时顶着一大堆字；有抢答需求时把 `seconds` 配短即可。
+- 接线：`WorldLoader` 在 `SetupNpcUnits` 后调 `SetupNameTags`（先于 `SetupWorldMarkers` 建层），
+  `WorldView._process` 每帧经 `WorldNpcView.TickWorldMarkers` 调 `TickNameTags`。
+- 探针：`tests/NameTagProbe.tscn`（单测颜色 / 描边 / 锚点 / 气泡让位 / 并列分开 / 线头颜色长度弧度朝向 / 精英筛选，42/42）与
+  `tests/NameTagLiveProbe.tscn`（真世界装载 + 并列双气泡连线实机截图 `tests/speechSeparationLive.png`，21/21）。
 
 ## 十一、怪物更新分帧（2026-11-15 主管定案）
 

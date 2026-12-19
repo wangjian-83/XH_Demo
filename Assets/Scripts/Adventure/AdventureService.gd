@@ -7,8 +7,26 @@ const RUN_SNAPSHOT_SCRIPT := preload("res://Assets/Scripts/Adventure/RunSnapshot
 
 # 待处理地图路径 .
 var pendingMapPath := ""
-# 跑局快照工具实例 .
-var runSnapshot = RUN_SNAPSHOT_SCRIPT.new()
+# 营地明确请求恢复已有跑局。
+var resumeRequested := false
+var exitResumeRequested := false
+
+
+func requestResume(fromExit := false) -> void:
+	resumeRequested = true
+	exitResumeRequested = fromExit
+
+
+func takeResumeRequest() -> bool:
+	var requested := resumeRequested
+	resumeRequested = false
+	return requested
+
+
+func takeExitResumeRequest() -> bool:
+	var requested := exitResumeRequested
+	exitResumeRequested = false
+	return requested
 # 当前绑定的世界模拟对象 .
 var worldSim = null
 
@@ -56,15 +74,15 @@ func ClearCraftCapabilities() -> bool:
 	return worldSim.ClearCraftCapabilities()
 
 
-# 是否存在属于当前账号的跑局快照 , 有则登录后直接回到上次场景 , 不进入角色选择页 .
-func HasRunSnapshot() -> bool:
-	if not runSnapshot.Exists():
-		return false
-	# 当前登录账号编号 .
-	var _uid: int = Kernel.Account.AuthUid() if Kernel.Account != null else 0
-	# 读取到的跑局快照 .
-	var _snap: Dictionary = runSnapshot.Load()
-	return not _snap.is_empty() and int(_snap.get("uid", 0)) == _uid
+# 只读取该角色主动返回主页留下的记录。
+func runForCharacter(id: String) -> Dictionary:
+	if id.is_empty():
+		return {}
+	if Kernel.Roster == null or not Kernel.Roster.isUniqueId(id):
+		return {}
+	var uid := Kernel.Account.AuthUid() if Kernel.Account != null else 0
+	var currentSnapshot = RUN_SNAPSHOT_SCRIPT.new(uid, id, true)
+	return currentSnapshot.Load()
 
 
 # 进世界前把这张图写进来 .

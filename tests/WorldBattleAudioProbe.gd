@@ -47,7 +47,7 @@ func Run() -> void:
 	Check(AudioMgr.CurrentZone() == ConstDefine.AUDIO_ZONE_WORLD, "进世界 → 前台域 = world")
 	Check(AudioMgr.MusicId() == ConstDefine.MUSIC_WORLD_DEFAULT and AudioMgr.IsMusicPlaying(),
 		"世界 BGM 已开播（%s）" % AudioMgr.MusicId())
-	var _env = _world.get("_env")
+	var _env = _world.get("env")
 	Check(_env != null and _env.MusicLayer != null and _env.MusicLayer.CurrentTrack() == ConstDefine.MUSIC_WORLD_DEFAULT,
 		"音乐区域件与默认曲一致")
 

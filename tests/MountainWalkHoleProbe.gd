@@ -57,12 +57,12 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _map: Dictionary = view.get("loader").get("map")
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	var _footprints: Dictionary = view.get("loader").get("gridFootprints")
 	var _shapes: Dictionary = view.get("loader").get("interactShapes")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	var _objects: Array = _map.get("objects", [])
 	print("PROBE map=%dx%d objects=%d shapes=%d" % [_mapW, _mapH, _objects.size(), _shapes.size()])
 
@@ -122,7 +122,7 @@ func Run() -> void:
 
 	# 从英雄实际落点 BFS：洞到底走不走得到。出生格被建筑压住时视图会挪到最近空地，
 	# 直接拿 map.starts 会在实心格起步，BFS 全空。
-	var _startCell: Vector2i = view.get("heroView").get("_heroCell")
+	var _startCell: Vector2i = view.get("HeroView").get("HeroCell")
 	if _startCell.x < 0 or _grid.is_point_solid(_startCell):
 		var _starts: Array = _map.get("starts", [])
 		if not _starts.is_empty() and _starts[0] is Dictionary:

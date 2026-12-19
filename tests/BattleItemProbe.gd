@@ -100,6 +100,10 @@ class ScriptedAI extends RefCounted:
 	var calls := 0
 	var lastCtx := {}
 	var reply: Variant = null
+	var fallbackAi := ""
+
+	func BattleFallbackAi() -> String:
+		return fallbackAi
 
 	func ChooseAction(_actor: Dictionary, context: Dictionary) -> Dictionary:
 		calls += 1
@@ -391,13 +395,31 @@ func TestTakeoverSource() -> void:
 		and str(_plan.get("targetUid", "")) == "r1",
 		"ai=roleWarrior → 树计划 t_hit → r1（托管出招来自分类图）")
 
-	# 空 ai 单位：树层直接短路（不问 AI），走旧走位兜底——出招来源断言。
+	# 空 ai 单位：没配战斗 AI 时走 aiSettings 的战斗兜底树（BT JSON）。
+	var _battleFallback := MakeBattle({"conPotion": 1}, {}, ITEM_DEFS, "")
+	var _serviceFallback = MakeAi({"roleWarrior": _roleDef, "aiSettings": {"battleAiDefault": "roleWarrior"}})
+	_battleFallback.SetAiService(_serviceFallback)
+	var _planFallback: Dictionary = _battleFallback.AiPlan(_battleFallback.ByUid["b1"])
+	Check(str(_planFallback.get("action", "")) == "skill" and str(_planFallback.get("skillId", "")) == "tHit"
+		and str(_planFallback.get("targetUid", "")) == "r1",
+		"空 ai 单位 → aiSettings.battleAiDefault 兜底树出招 t_hit → r1")
+
+	# 配了 ai 但树读不到：同样落到数据配置的战斗兜底树。
+	var _battleBad := MakeBattle({"conPotion": 1}, {}, ITEM_DEFS, "noSuchTree")
+	var _serviceBad = MakeAi({"roleWarrior": _roleDef, "aiSettings": {"battleAiDefault": "roleWarrior"}})
+	_battleBad.SetAiService(_serviceBad)
+	var _planBad: Dictionary = _battleBad.AiPlan(_battleBad.ByUid["b1"])
+	Check(str(_planBad.get("action", "")) == "skill" and str(_planBad.get("skillId", "")) == "tHit"
+		and str(_planBad.get("targetUid", "")) == "r1",
+		"ai 树读不到 → 战斗兜底树出招 t_hit → r1")
+
+	# 空 ai 且兜底树没配置：退回旧评分/走位逻辑，不问 AI。
 	var _battle2 := MakeBattle({"conPotion": 1}, {}, ITEM_DEFS, "")
 	var _captor := ScriptedAI.new()
 	_battle2.SetAiService(_captor)
 	var _plan2: Dictionary = _battle2.AiPlan(_battle2.ByUid["b1"])
-	Check(not _plan2.is_empty(), "空 ai 单位 → 旧走位兜底仍有计划")
-	Check(_captor.calls == 0, "空 ai 单位不问 AI（choose_action 调用 0 次）")
+	Check(not _plan2.is_empty(), "空 ai 且无兜底树 → 旧走位兜底仍有计划")
+	Check(_captor.calls == 0, "空 ai 且无兜底树 不问 AI（choose_action 调用 0 次）")
 
 
 # ------------------------------------------------------------------ 骨架

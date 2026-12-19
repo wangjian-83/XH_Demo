@@ -42,8 +42,8 @@ func _initialize() -> void:
 	Check((_spec.get("drawn", Rect2()) as Rect2).size == Vector2(600.0, 420.0), "drawn 同步 600x420")
 
 	# 交互点用的立绘矩形：底边中心必须压在锚点格中心，尺寸与表里一致。
-	_layer.set("_mapH", 64)
-	_layer.set("_tile", Vector2(176.0, 88.0))
+	_layer.set("MapH", 64)
+	_layer.set("tile", Vector2(176.0, 88.0))
 	var _rect: Rect2 = _layer.ArtRectOf({"type": "prop", "variant": "temple", "x": 10, "y": 10})
 	var _centerWorld := Vector2((10 - 10) * 88.0 + 64 * 88.0, (10 + 10) * 44.0 + 44.0)
 	Check(is_equal_approx(_rect.size.x, 600.0) and is_equal_approx(_rect.size.y, 420.0),

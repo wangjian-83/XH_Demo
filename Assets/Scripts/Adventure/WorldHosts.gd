@@ -338,6 +338,7 @@ static func Npc(view) -> Dictionary:
 			"hero": func() -> Variant: return view.HeroView,
 			"objects": func() -> Variant: return view.objects,
 			"monster": func() -> Variant: return view.monster,
+			"team": func() -> Variant: return view.team,
 		},
 		"fnHeroPos": Callable(view, "HeroPos"),
 		"fnInteractArtRect": Callable(view, "InteractArtRect"),
@@ -369,6 +370,8 @@ static func Npc(view) -> Dictionary:
 		"set__map_w": func(value: Variant) -> void: view.loader.MapW = value,
 		"get__object_store": func() -> Variant: return view.loader.ObjectStore,
 		"set__object_store": func(value: Variant) -> void: view.loader.ObjectStore = value,
+		"get__object_stream": func() -> Variant: return view.loader.ObjectStream,
+		"set__object_stream": func(value: Variant) -> void: view.loader.ObjectStream = value,
 		"get__sim": func() -> Variant: return view.loader.sim,
 		"set__sim": func(value: Variant) -> void: view.loader.sim = value,
 		# 地面与地图裁剪和地图根及物件层读写

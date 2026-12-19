@@ -1,7 +1,7 @@
 extends Node
 
 ## world-build 改动的机械等价探针（只读，不改产品）：
-##   1) 地面 type_map 快写：WorldLogic.RgbaWord + create_from_data 与逐格 set_pixel 逐字节一致；
+##   1) 地面 typeMap 快写：WorldLogic.RgbaWord + create_from_data 与逐格 set_pixel 逐字节一致；
 ##   2) 小地图底图快写：同上，覆盖 12 色表 + 超界洋红；
 ##   3) deep_water 分块 BFS 与整块版在真实 world.json 上集合完全一致。
 ## 用法：Godot --headless --path . res://tests/WorldbuildEquivProbe.tscn

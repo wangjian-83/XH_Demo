@@ -19,6 +19,7 @@ const OBJECT_COLORS := {
 	"rock": Color("6a6a6a"),
 	"prop": Color("7fa86a"),
 	"npc": Color("5ab0d8"),
+	"cave": Color("b886f0"),
 }
 
 # 当前预览的地图数据字典.
@@ -61,8 +62,11 @@ func _ready() -> void:
 func SetMap(newMap: Dictionary) -> void:
 	map = newMap
 	hoverCell = Vector2i(-1, -1)
-	mapW = int(map.get("width", 0))
-	mapH = int(map.get("height", 0))
+	# 纯参数模板没有 tiles, 不铺一格子假草地; 地面只在有地形数据时显示.
+	var _hasTiles := not (map.get("tiles", []) as Array).is_empty()
+	terrain.visible = _hasTiles
+	mapW = int(map.get("width", 0)) if _hasTiles else 0
+	mapH = int(map.get("height", 0)) if _hasTiles else 0
 	RebuildTypeMap()
 	UpdateGeometry()
 	overlay.queue_redraw()
@@ -85,7 +89,7 @@ func RebuildTypeMap() -> void:
 			# 取格子地形编号, 越界按 0 处理.
 			var _terrainId := int(_row[_x]) if _x < _row.size() else 0
 			_image.set_pixel(_x, _y, Color(float(_terrainId) / 255.0, 0.0, 0.0, 1.0))
-	shaderMaterial.set_shader_parameter("type_map", ImageTexture.create_from_image(_image))
+	shaderMaterial.set_shader_parameter("typeMap", ImageTexture.create_from_image(_image))
 	shaderMaterial.set_shader_parameter("mapSize", Vector2(mapW, mapH))
 
 
@@ -118,10 +122,10 @@ func UpdateGeometry() -> void:
 	terrain.position = origin
 	terrain.size = Vector2(_sideW, _sideH)
 	if shaderMaterial != null:
-		shaderMaterial.set_shader_parameter("rect_size", Vector2(_sideW, _sideH))
-		shaderMaterial.set_shader_parameter("origin_offset", originOffset)
-		shaderMaterial.set_shader_parameter("half_w", halfW)
-		shaderMaterial.set_shader_parameter("half_h", halfH)
+		shaderMaterial.set_shader_parameter("rectSize", Vector2(_sideW, _sideH))
+		shaderMaterial.set_shader_parameter("originOffset", originOffset)
+		shaderMaterial.set_shader_parameter("halfW", halfW)
+		shaderMaterial.set_shader_parameter("halfH", halfH)
 
 
 # 在给定画布上画物件点, 出生点和悬停格.

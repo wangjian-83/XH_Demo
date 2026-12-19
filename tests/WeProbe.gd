@@ -30,7 +30,7 @@ func _process(_delta: float) -> void:
 				get_tree().quit(1)
 			return
 		readyDone = true
-		view.get("_env").call("SetWeather", &"lightRain")
+		view.get("env").call("SetWeather", &"lightRain")
 		view.set("windTarget", 2.0)
 		view.set("wind", 2.0)
 		view.set("windApplied", -1.0)

@@ -50,7 +50,7 @@ func OnCancel() -> void:
 
 
 func BarRunning() -> bool:
-	var _bar = view.get("hudView").get("gatherLoading")
+	var _bar = view.get("HudView").get("gatherLoading")
 	return _bar != null and bool(_bar.call("IsRunning"))
 
 
@@ -61,13 +61,13 @@ func Reset() -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _hero: Vector2i = view.get("heroView").get("_heroCell")
+	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	# ① 点地中断
 	Reset()
-	view.get("hudView").call("StartGatherLoading", 5.0, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
+	view.get("HudView").call("StartGatherLoading", 5.0, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
 	var _runningA := BarRunning()
 	# 挑一个可达的邻格当目标（避开建筑/水）
-	var _grid: AStarGrid2D = view.get("loader").get("_grid")
+	var _grid: AStarGrid2D = view.get("loader").get("grid")
 	var _target := _hero + Vector2i(1, 0)
 	for _off in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(2, 0), Vector2i(0, 2)]:
 		var _c: Vector2i = _hero + _off
@@ -75,34 +75,34 @@ func Run() -> void:
 			_target = _c
 			break
 	# 模拟真实点击链：直走档下点物件会先把控制器切回点击再走（_handle_plane_tap 同款）。
-	var _ctrl = view.get("heroView").get("heroController")
+	var _ctrl = view.get("HeroView").get("HeroController")
 	if _ctrl != null:
 		_ctrl.SetStrategy("click")
-	view.get("inputView").call("RequestHeroMove", _target)
+	view.get("InputView").call("RequestHeroMove", _target)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var _afterClick := BarRunning()
 	print("GC click_move: running_before=%s running_after=%s cancelled=%d done=%d moved=%s" % [
-		str(_runningA), str(_afterClick), cancel, done, str(bool(view.get("heroView").get("_moving")))])
+		str(_runningA), str(_afterClick), cancel, done, str(bool(view.get("HeroView").get("moving")))])
 	# ② 直走中断（摇杆/键盘）
 	Reset()
-	view.get("hudView").call("StartGatherLoading", 5.0, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
+	view.get("HudView").call("StartGatherLoading", 5.0, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
 	var _runningB := BarRunning()
-	view.get("inputView").call("OnStickDirection", Vector2(1, 0))
-	view.get("inputView").call("TickDirectControl", 0.016)
+	view.get("InputView").call("OnStickDirection", Vector2(1, 0))
+	view.get("InputView").call("TickDirectControl", 0.016)
 	await get_tree().process_frame
 	var _afterDirect := BarRunning()
 	print("GC direct_move: running_before=%s running_after=%s cancelled=%d done=%d direct_walking=%s" % [
-		str(_runningB), str(_afterDirect), cancel, done, str(bool(view.get("inputView").get("directWalking")))])
-	view.get("inputView").call("StopDirectWalk")
-	view.get("inputView").call("OnStickDirection", Vector2.ZERO)
+		str(_runningB), str(_afterDirect), cancel, done, str(bool(view.get("InputView").get("DirectWalking")))])
+	view.get("InputView").call("StopDirectWalk")
+	view.get("InputView").call("OnStickDirection", Vector2.ZERO)
 	# ③ 不移动：正常读完
 	Reset()
-	view.get("hudView").call("StartGatherLoading", 0.15, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
+	view.get("HudView").call("StartGatherLoading", 0.15, "采集中", Callable(self, "OnDone"), Callable(self, "OnCancel"))
 	await get_tree().create_timer(0.5).timeout
 	print("GC idle_complete: done=%d cancelled=%d running=%s" % [
 		done, cancel, str(BarRunning())])
 	# ④ 移动后角色真的开始走（强制移动允许）
 	print("GC move_allowed: moving=%s hero=%s" % [
-		str(bool(view.get("heroView").get("_moving"))), str(view.get("heroView").get("_heroCell"))])
+		str(bool(view.get("HeroView").get("moving"))), str(view.get("HeroView").get("HeroCell"))])
 	get_tree().quit(0)

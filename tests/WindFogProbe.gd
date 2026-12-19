@@ -37,16 +37,16 @@ func Run() -> void:
 	var _fog: ColorRect = _view.get("WeatherFog")
 	var _fogMaterial := _fog.material as ShaderMaterial
 
-	_view.get("_env").call("SetWeather", &"fog")
+	_view.get("env").call("SetWeather", &"fog")
 	await get_tree().create_timer(0.4).timeout
 	print("WFP fog density initial = %.3f" % float(_fogMaterial.get_shader_parameter("density")))
 
-	_view.get("_env").call("ToggleWind")
+	_view.get("env").call("ToggleWind")
 	for _step in [0.3, 0.6, 1.0, 1.5, 2.5]:
 		await get_tree().create_timer(_step).timeout
 		print("WFP wind_on  density = %.3f" % float(_fogMaterial.get_shader_parameter("density")))
 
-	_view.get("_env").call("ToggleWind")
+	_view.get("env").call("ToggleWind")
 	for _step in [1.0, 2.0, 3.0, 4.0]:
 		await get_tree().create_timer(_step).timeout
 		print("WFP wind_off density = %.3f" % float(_fogMaterial.get_shader_parameter("density")))

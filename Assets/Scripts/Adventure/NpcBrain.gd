@@ -6,9 +6,6 @@ extends RefCounted
 # 预载世界逻辑脚本, 供格内判定与朝向计算使用.
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
 
-# NPC 默认日常行为图, 物件或表行没配 ai 时使用 (对话时站着, 夜里回家, 白天闲逛).
-const NPC_AI_DEFAULT := "城镇日常Bt"
-
 # 生活动作缺省时长, 统一取自 AIModelDefine 的配置表, 这里只做别名, 不重复写数值.
 const SIT_DURATION := AIModelDefine.LIFE_DURATIONS["sit"]
 # 睡觉动作的缺省时长, 取自配置表.
@@ -23,8 +20,9 @@ const OBJECT_DURATION := AIModelDefine.LIFE_DURATIONS["useObject"]
 # 生活动作对应的头顶动作字, 没有专用字的动作取词名首字.
 const LIFE_ACTION_MARKS := {
 	"sit": "坐", "sleep": "Zzz", "work": "工", "eat": "食", "useObject": "用",
-	# 社交动作的头顶动作字, 挑逗/安抚/破坏/躲藏, 真正的情绪结果由情绪事件处理.
-	"provoke": "挑", "soothe": "劝", "vandalize": "砸", "hide": "躲",
+	# 社交动作的头顶动作字, 挑逗/安抚/制住/破坏/躲藏, 真正的情绪结果由情绪事件处理.
+	# 键是表现 key（perform 的 anim/type），角色将来按同一个 key 播自己的动画.
+	"provoke": "挑", "soothe": "劝", "subdue": "制", "vandalize": "砸", "hide": "躲",
 }
 # 社交近邻扫描半径 (格), npcNear / npcAngryNear / propNear 的 ctx 快照都按这个上限扫描.
 const SOCIAL_SCAN_RADIUS := 12.0
@@ -32,6 +30,10 @@ const SOCIAL_SCAN_RADIUS := 12.0
 const SOCIAL_REACH := 3.5
 # 社交对话停顿缺省时长 (秒), 动作没写 focus 时, 说完或听完一句后双方站住面对彼此.
 const SOCIAL_FOCUS_DEFAULT := 4.5
+# 一句气泡念完后的呼吸间隔 (秒), 下一句事件等上一句显示完再投递, 两边不抢话.
+const SPEECH_GAP_DEFAULT := 0.8
+# 气泡结束后再多站一拍的缓冲 (秒), 让等待与社交停顿错开, 切换时不抢步.
+const SPEECH_HOLD_PAD := 0.3
 # 破坏动作的目击半径 (格), 范围内的 NPC 收到 attacked 事件, 即目睹威胁.
 const VANDALIZE_WITNESS_RADIUS := 6.0
 # 睡觉时角色贴图的暗色, 只调 sprite, 不碰影子/黄环/头顶挂件.
@@ -69,7 +71,6 @@ var lod: Dictionary = {
 	"farDecisionInterval": LOD_FAR_INTERVAL_DEFAULT,
 	"perceiveRadiusCells": PERCEIVE_RADIUS_DEFAULT,
 	"npcSocialScanRadius": SOCIAL_SCAN_RADIUS,
-	"npcDefaultAi": NPC_AI_DEFAULT,
 	# 情绪调制缺省段, 控制怒气/惧怕对走速和闲逛半径的影响.
 	"modulation": {
 		"angerSpeedBonus": MOD_ANGER_SPEED_DEFAULT,
@@ -117,9 +118,7 @@ func NpcAIIdOf(obj: Dictionary, row: Dictionary) -> String:
 	if _aiId.is_empty():
 		_aiId = str(row.get("ai", "")).strip_edges()
 	if _aiId.is_empty():
-		_aiId = str(lod.get("npcDefaultAi", NPC_AI_DEFAULT)).strip_edges()
-	if _aiId.is_empty():
-		_aiId = NPC_AI_DEFAULT
+		_aiId = str(lod.get("npcDefaultAi", "")).strip_edges()
 	return _aiId
 
 
@@ -128,6 +127,20 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 	unit["aiIdle"] = maxf(float(unit.get("aiIdle", 0.0)) - delta, 0.0)
 	unit["aiRepath"] = maxf(float(unit.get("aiRepath", 0.0)) - delta, 0.0)
 	unit["aiActLeft"] = maxf(float(unit.get("aiActLeft", 0.0)) - delta, 0.0)
+	# 上一句气泡还没念完时, 双方都站定等它念完再继续, 避免两串长气泡同时顶在头上.
+	unit["aiTalkWait"] = maxf(float(unit.get("aiTalkWait", 0.0)) - delta, 0.0)
+	if float(unit.get("aiTalkWait", 0.0)) > 0.0:
+		# 等待期间直接跳过执行, 有对话对象就站定面向对方, 不向 AI 要新意图.
+		unit["socialUntil"] = maxf(float(unit.get("socialUntil", 0.0)),
+			float(unit.get("aiTalkWait", 0.0)) + SPEECH_HOLD_PAD)
+		var _waitPartner := str(unit.get("socialPartner", ""))
+		if not _waitPartner.is_empty():
+			var _waitTarget := NpcPartnerById(unit, _waitPartner)
+			if not _waitTarget.is_empty():
+				NpcFaceTo(unit, _waitTarget.get("cell", Vector2i(-1, -1)))
+		return
+	# 等待刚结束的这一拍把挂起的下一句事件投出去, 对方马上就能接话.
+	NpcFlushTalkEvent(unit)
 	# 情绪调制走速 (连续量), 每拍把 walk.speed 校正为基准乘乘数, 没有情绪层时乘数恒为 1.
 	NpcApplyEmotionModulation(unit)
 	# 社交对话停顿, 被搭话或被安抚的一方站住并面向对方, 双方都停了才像在交流.
@@ -159,8 +172,10 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 		var _action: Dictionary = {}
 		if _reply.get("action") is Dictionary:
 			_action = _reply.get("action")
-		# 取动作种类并转小写, 作为执行分支的 key.
-		var _nextKind := str(_action.get("action", "")).to_lower().strip_edges()
+		# 取动作种类: 原样优先匹配驼峰写法, 全小写写法兜底
+		var _nextKindRaw := str(_action.get("action", "")).strip_edges()
+		var _nextKind := _nextKindRaw if _nextKindRaw in [
+			"useObject", "patrolRoute", "guardPoint"] else _nextKindRaw.to_lower()
 		if _state.is_empty() or _nextKind.is_empty():
 			# AI 没给出状态时回落到随机散步, 同时撤掉生活动作视觉, NPC 恢复普通样子.
 			NpcLifeVisualExit(unit)
@@ -196,9 +211,15 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 				unit["aiSpeedBase"] = _actionSpeed
 			unit["aiRoll"] = world.rng.randf()
 			# 生活动作视觉占位, 换状态先撤旧标记和暗化, 新状态是生活动作再挂新的.
+			# 通用表演动作按表现 key（anim，缺省取 type）挂字，角色将来用同一个 key 播自己的动画.
 			NpcLifeVisualExit(unit)
-			if LIFE_ACTION_MARKS.has(_nextKind):
-				NpcLifeVisualEnter(unit, _nextKind)
+			var _markKey := _nextKind
+			if _nextKind == "perform":
+				_markKey = str(_action.get("anim", "")).strip_edges()
+				if _markKey.is_empty():
+					_markKey = str(_action.get("type", "provoke")).strip_edges()
+			if LIFE_ACTION_MARKS.has(_markKey):
+				NpcLifeVisualEnter(unit, _markKey)
 			# 按动作种类给生活动作设置剩余时长, 每个分支套用对应缺省值.
 			match _nextKind:
 				"sit":
@@ -281,6 +302,9 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 		# 挑衅/安抚等社交动作各自靠近目标并触发情绪事件.
 		"soothe":
 			TickNpcSoothe(unit)
+		# 通用表演动作：type 决定目标筛选与默认情绪包，anim 决定表现 key。
+		"perform":
+			TickNpcPerform(unit)
 		"vandalize":
 			TickNpcVandalize(unit)
 		"hide":
@@ -294,6 +318,11 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 
 # 近档每拍都问, 间隔为 0, 远档按 far 决策间隔问.
 func NpcShouldAsk(unit: Dictionary, delta: float) -> bool:
+	# 社交停顿刚结束的这一拍强制问意图, 不等远档节拍, 避免先迈步把对话事件晾到过期
+	if bool(unit.get("aiAskNow", false)):
+		unit["aiAskNow"] = false
+		unit["aiAskAcc"] = 0.0
+		return true
 	# 取当前视野档位的决策间隔, 0 表示每拍都问.
 	var _interval := NpcDecisionInterval(unit)
 	if _interval <= 0.0:
@@ -836,20 +865,62 @@ func TickNpcSay(unit: Dictionary) -> void:
 	# 说出话后消费掉自己那件待处理事件, 回应完成后不再重复触发.
 	if AIMgr.IsLive() and AIMgr.Instance.has_method("ConsumeEvent"):
 		AIMgr.Instance.ConsumeEvent(NpcActor(unit))
-	# 这一行期待回应且有明确目标时, 把这一行的 ID 作为下一轮事件发给对方.
-	if bool(_meta.get("expectsResponse", false)) and not _targetId.is_empty() \
-			and world.ActorOfNpc.is_valid() and world.DeliverEvent.is_valid():
-		# 把目标 NPC id 换成对话用的 actor 字典.
-		var _targetActor: Dictionary = world.ActorOfNpc.call(_targetId)
-		if not _targetActor.is_empty():
-			world.DeliverEvent.call(_targetActor, str(_meta.get("lineId", _lineId)),
-					NpcActor(unit), true)
+	var _seconds := float(_meta.get("seconds", 3.2))
+	# 不管后面还有没有下一句, 这一句气泡显示期间双方都站住.
+	NpcHoldSpeech(unit, _targetId, _seconds)
+	# 这一行期待回应且有明确目标时, 等这句气泡念完再把行 ID 作为下一轮事件发给对方.
+	if bool(_meta.get("expectsResponse", false)) and not _targetId.is_empty():
+		unit["aiTalkWait"] = maxf(_seconds, 0.5) + SPEECH_GAP_DEFAULT
+		unit["aiTalkEvent"] = {"target": _targetId,
+			"event": str(_meta.get("lineId", _lineId)), "expects": true}
 
 
 # -------- 社交动作 --------
 # 全部是通用能力, 谁是地痞/谁安抚谁/躲去哪都由行为图加数据决定.
 # 这里只负责找最近目标, 走到位, 再发一条情绪事件, 跨 NPC 情绪一律走
 # 情绪事件主题, 即 EmotionEvent 接口, 执行器不直接调别人的情绪层.
+
+# 说话停顿: 气泡显示期间加呼吸间隔, 说话人与听话人都站住面向对方.
+func NpcHoldSpeech(unit: Dictionary, targetId: String, seconds: float) -> void:
+	var _hold := maxf(seconds, 0.5) + SPEECH_GAP_DEFAULT + SPEECH_HOLD_PAD
+	unit["socialUntil"] = maxf(float(unit.get("socialUntil", 0.0)), _hold)
+	if targetId.is_empty():
+		return
+	if world != null and world.HoldDialogue.is_valid():
+		var _selfId := str((unit.get("obj", {}) as Dictionary).get("id", ""))
+		world.HoldDialogue.call(targetId, _hold, _selfId)
+
+
+# 投递下一句对话事件: 等上一句气泡念完再加呼吸间隔, 双方站定不抢话.
+func NpcDeliverLine(unit: Dictionary, targetId: String, eventId: String,
+		expects: bool, seconds: float) -> void:
+	if targetId.is_empty() or eventId.is_empty():
+		return
+	# 上一句气泡念完后再加一段呼吸间隔, 两边都不在这段时间里开口.
+	var _delay := maxf(seconds, 0.5) + SPEECH_GAP_DEFAULT
+	NpcHoldSpeech(unit, targetId, seconds)
+	unit["aiTalkWait"] = _delay
+	# 挂起的事件等气泡念完再投递, 参数记在单位上, 不依赖外部时钟.
+	unit["aiTalkEvent"] = {"target": targetId, "event": eventId, "expects": expects}
+
+
+# 补发挂起的下一句事件, 由 TickNpcAI 在等待结束时调用.
+func NpcFlushTalkEvent(unit: Dictionary) -> void:
+	var _raw: Variant = unit.get("aiTalkEvent", null)
+	if not (_raw is Dictionary):
+		return
+	var _event: Dictionary = _raw
+	unit.erase("aiTalkEvent")
+	if not bool(_event.get("expects", true)):
+		return
+	if world == null or not world.ActorOfNpc.is_valid() or not world.DeliverEvent.is_valid():
+		return
+	var _targetActor: Dictionary = world.ActorOfNpc.call(str(_event.get("target", "")))
+	if _targetActor.is_empty():
+		return
+	world.DeliverEvent.call(_targetActor, str(_event.get("event", "")),
+		NpcActor(unit), true)
+
 
 # 取视图接口的近邻快照, 只含 NPC.
 func ScanNpcs(unit: Dictionary) -> Array:
@@ -999,6 +1070,9 @@ func NpcSocialFocusTick(unit: Dictionary, delta: float) -> bool:
 	var _until := float(unit.get("socialUntil", 0.0)) - delta
 	unit["socialUntil"] = _until
 	if _until <= 0.0:
+		# 从生效跨到结束的这一拍标记强制问意图, 停顿期间收到的对话事件要马上回应
+		if _until + delta > 0.0:
+			unit["aiAskNow"] = true
 		unit.erase("socialPartner")
 		unit.erase("socialRole")
 		return false
@@ -1009,6 +1083,8 @@ func NpcSocialFocusTick(unit: Dictionary, delta: float) -> bool:
 	# 在近邻快照里查找社交对象.
 	var _partner := NpcPartnerById(unit, _partnerId)
 	if _partner.is_empty():
+		# 社交对象不见了也视为停顿结束, 下一拍强制问意图
+		unit["aiAskNow"] = true
 		unit.erase("socialPartner")
 		unit.erase("socialRole")
 		unit["socialUntil"] = 0.0
@@ -1037,18 +1113,48 @@ func SocialReadyToFire(unit: Dictionary, _action: Dictionary) -> bool:
 	return float(unit.get("actRepeatLeft", 0.0)) <= 0.0
 
 
-# 挑衅动作的每拍执行, 靠近目标后触发情绪事件和对话行.
+# 挑衅动作的每拍执行（旧词条兼容入口）.
 func TickNpcProvoke(unit: Dictionary) -> void:
+	TickNpcPerformType(unit, "provoke")
+
+
+# 安抚动作的每拍执行（旧词条兼容入口）.
+func TickNpcSoothe(unit: Dictionary) -> void:
+	TickNpcPerformType(unit, "soothe")
+
+
+# 通用表演动作（perform）：对目标 NPC 走近 / 面向 / 一状态触发一次 / 发情绪包 / 可选说台词。
+# type 只决定目标筛选与默认参数（挑衅 / 安抚 / 制住…），anim 是表现 key（角色按它播自己的动画）。
+# 旧动作 provoke / soothe 保留为兼容入口，内部转调这里，行为与原来逐位一致。
+func TickNpcPerform(unit: Dictionary) -> void:
 	# 取当前动作字典.
 	var _action: Dictionary = unit.get("aiAction", {})
+	# 表演类型, 缺省按挑衅处理.
+	var _type := str(_action.get("type", "provoke")).strip_edges().to_lower()
+	if _type.is_empty():
+		_type = "provoke"
+	TickNpcPerformType(unit, _type)
+
+
+# 按表演类型执行：挑衅 / 安抚 / 制住 等只是参数差异，走同一套靠近与结算。
+func TickNpcPerformType(unit: Dictionary, typeName: String) -> void:
+	# 取当前动作字典.
+	var _action: Dictionary = unit.get("aiAction", {})
+	# 目标筛选: 显式配了 targetFilter 就按它（any / angry），缺省按类型（安抚找发怒者）.
+	var _filter := str(_action.get("targetFilter", "")).strip_edges().to_lower()
+	var _angryOnly := typeName == "soothe"
+	if _filter == "angry":
+		_angryOnly = true
+	elif _filter == "any":
+		_angryOnly = false
 	# 取寻找目标的距离上限, 缺省为 6 格.
 	var _dist := NpcNum(_action.get("dist"), 6.0)
 	# 取到位半径, 缺省为 3.5 格.
 	var _reach := maxf(NpcNum(_action.get("reach"), SOCIAL_REACH), 0.5)
 	# 取目标变体过滤条件, 空串表示不限.
 	var _targetKey := str(_action.get("target", "")).strip_edges()
-	# 找距离内最近的其他 NPC 作为挑衅目标.
-	var _target := NearestNpc(unit, false, _dist, _targetKey)
+	# 找距离内最近的 NPC 作为表演目标.
+	var _target := NearestNpc(unit, _angryOnly, _dist, _targetKey)
 	if _target.is_empty():
 		return
 	# 取目标 NPC 当前所在格.
@@ -1068,13 +1174,18 @@ func TickNpcProvoke(unit: Dictionary) -> void:
 	unit["socialPartner"] = str(_target.get("id", ""))
 	unit["socialUntil"] = _focus
 	unit["socialRole"] = "speaker"
-	# 取目标要收的情绪事件名, 缺省为 insult.
-	var _eventId := str(_action.get("event", "insult")).strip_edges()
+	# 取目标要收的情绪事件名, 各类型的缺省事件不同, 配了 event 就以配的为准.
+	var _eventDefault := "insult" if typeName == "provoke" else ("soothe" if typeName == "soothe" else "")
+	var _eventId := str(_action.get("event", "")).strip_edges()
 	if _eventId.is_empty():
-		_eventId = "insult"
-	NpcFireEmotion(str(_target.get("id", "")), _eventId, _selfId, _focus)
-	# 取自己要收的情绪事件名, 缺省为 taunt.
-	var _selfEvent := str(_action.get("selfEvent", "taunt")).strip_edges()
+		_eventId = _eventDefault
+	if not _eventId.is_empty():
+		NpcFireEmotion(str(_target.get("id", "")), _eventId, _selfId, _focus)
+	# 取自己要收的情绪事件名, 只有挑衅类型默认 taunt, 其余类型不配就不发.
+	var _selfDefault := "taunt" if typeName == "provoke" else ""
+	var _selfEvent := str(_action.get("selfEvent", "")).strip_edges()
+	if _selfEvent.is_empty():
+		_selfEvent = _selfDefault
 	if not _selfEvent.is_empty():
 		NpcFireEmotion(_selfId, _selfEvent)
 	# 对话流程。动作配了 line 就按 ID 说一句，并把这句 ID 作为对话事件发出去。
@@ -1087,49 +1198,8 @@ func TickNpcProvoke(unit: Dictionary) -> void:
 		var _raw: Variant = world.SayLine.call(_selfId, _lineId, str(_target.get("id", "")))
 		if _raw is Dictionary:
 			_meta = _raw
-		if world.ActorOfNpc.is_valid() and world.DeliverEvent.is_valid():
-			# 把目标 NPC id 换成对话用的 actor 字典.
-			var _targetActor: Dictionary = world.ActorOfNpc.call(str(_target.get("id", "")))
-			if not _targetActor.is_empty():
-				world.DeliverEvent.call(_targetActor, str(_meta.get("lineId", _lineId)),
-						NpcActor(unit), true)
-
-
-# 安抚, 走到最近一个正在发怒的 NPC 身边, 目标收 event 默认 soothe, 用来降怒和降惧.
-func TickNpcSoothe(unit: Dictionary) -> void:
-	# 取当前动作字典.
-	var _action: Dictionary = unit.get("aiAction", {})
-	# 取寻找目标的距离上限, 缺省为 6 格.
-	var _dist := NpcNum(_action.get("dist"), 6.0)
-	# 取到位半径, 缺省为 3.5 格.
-	var _reach := maxf(NpcNum(_action.get("reach"), SOCIAL_REACH), 0.5)
-	# 取目标变体过滤条件, 空串表示不限.
-	var _targetKey := str(_action.get("target", "")).strip_edges()
-	# 找距离内最近且正在发怒的 NPC 作为安抚目标.
-	var _target := NearestNpc(unit, true, _dist, _targetKey)
-	if _target.is_empty():
-		return
-	# 取目标 NPC 当前所在格.
-	var _targetCell: Vector2i = _target.get("cell", Vector2i(-1, -1))
-	if not NpcApproach(unit, _targetCell, _reach):
-		return
-	NpcFaceTo(unit, _targetCell)
-	if not SocialReadyToFire(unit, _action):
-		return
-	unit["actFired"] = true
-	unit["actRepeatLeft"] = maxf(NpcNum(_action.get("repeat"), 4.0), 0.2)
-	# 取自己的 NPC id.
-	var _selfId := str((unit.get("obj", {}) as Dictionary).get("id", ""))
-	# 取社交对话停顿秒数, 缺省为 4.5 秒.
-	var _focus := maxf(NpcNum(_action.get("focus"), SOCIAL_FOCUS_DEFAULT), 0.5)
-	unit["socialPartner"] = str(_target.get("id", ""))
-	unit["socialUntil"] = _focus
-	unit["socialRole"] = "speaker"
-	# 取目标要收的情绪事件名, 缺省为 soothe.
-	var _eventId := str(_action.get("event", "soothe")).strip_edges()
-	if _eventId.is_empty():
-		_eventId = "soothe"
-	NpcFireEmotion(str(_target.get("id", "")), _eventId, _selfId, _focus)
+		NpcDeliverLine(unit, str(_target.get("id", "")), str(_meta.get("lineId", _lineId)),
+			true, float(_meta.get("seconds", 3.2)))
 
 
 # 搞破坏, 走到最近的可破坏物旁, witness 格内的目击 NPC 收 event 默认 attacked 表示目睹威胁.

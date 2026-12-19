@@ -221,9 +221,8 @@ size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="EventBox" type="VBoxContainer" parent="BottomBar/BottomMargin/BottomRow"]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-size_flags_horizontal = 3
 alignment = 2
 theme_override_constants/separation = 1
 mouse_filter = 2
@@ -251,8 +250,8 @@ mouse_filter = 2
 
 [node name="ChatRoot" type="PanelContainer" parent="BottomBar/BottomMargin/BottomRow"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="ChatMargin" type="MarginContainer" parent="BottomBar/BottomMargin/BottomRow/ChatRoot"]
 unique_name_in_owner = true
@@ -282,30 +281,26 @@ size_flags_horizontal = 3
 alignment = 2
 theme_override_constants/separation = 1
 
-[node name="ChatInputRow" type="HBoxContainer" parent="BottomBar/BottomMargin/BottomRow/ChatRoot/ChatMargin/ChatBox"]
-unique_name_in_owner = true
-layout_mode = 2
-alignment = 2
-theme_override_constants/separation = 4
-
-[node name="ChatToggle" type="Button" parent="BottomBar/BottomMargin/BottomRow/ChatRoot/ChatMargin/ChatBox/ChatInputRow"]
+[node name="ChatToggle" type="Button" parent="BottomBar/BottomMargin/BottomRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
+size_flags_vertical = 8
 text = "聊天"
 
 [node name="ControlSlot" type="Control" parent="BottomBar/BottomMargin/BottomRow"]
-custom_minimum_size = Vector2(20, 0)
+custom_minimum_size = Vector2(184, 0)
 layout_mode = 2
 mouse_filter = 2
 
 [node name="InfoBox" type="VBoxContainer" parent="BottomBar/BottomMargin/BottomRow"]
 layout_mode = 2
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(206, 0)
 alignment = 2
 theme_override_constants/separation = 2
 
 [node name="Title" type="Label" parent="BottomBar/BottomMargin/BottomRow/InfoBox"]
+clip_text = true
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
@@ -314,6 +309,7 @@ text = "世界"
 horizontal_alignment = 2
 
 [node name="HeroLabel" type="Label" parent="BottomBar/BottomMargin/BottomRow/InfoBox"]
+clip_text = true
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
@@ -322,6 +318,7 @@ text = "领主"
 horizontal_alignment = 2
 
 [node name="Info" type="Label" parent="BottomBar/BottomMargin/BottomRow/InfoBox"]
+clip_text = true
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.82, 0.8, 0.74, 1)
@@ -330,6 +327,7 @@ text = " "
 horizontal_alignment = 2
 
 [node name="Hint" type="Label" parent="BottomBar/BottomMargin/BottomRow/InfoBox"]
+clip_text = true
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.52, 0.45, 1)
@@ -609,12 +607,23 @@ grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="MapButton" type="Button" parent="ActionButtons/MainGrid"]
+[node name="homeButton" type="Button" parent="ActionButtons/MainGrid"]
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 56.0
+offset_bottom = 20.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 10
+text = "返回主页"
+
+[node name="MapButton" type="Button" parent="ActionButtons/MainGrid"]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 64.0
+offset_top = 0.0
+offset_right = 120.0
 offset_bottom = 20.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
@@ -623,10 +632,10 @@ text = "地图 M"
 [node name="BackButton" type="Button" parent="ActionButtons/MainGrid"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 64.0
-offset_top = 0.0
-offset_right = 120.0
-offset_bottom = 20.0
+offset_left = 0.0
+offset_top = 26.0
+offset_right = 56.0
+offset_bottom = 46.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
 text = "返回营地"
@@ -634,9 +643,9 @@ text = "返回营地"
 [node name="SettingsButton" type="Button" parent="ActionButtons/MainGrid"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 0.0
+offset_left = 64.0
 offset_top = 26.0
-offset_right = 56.0
+offset_right = 120.0
 offset_bottom = 46.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
@@ -645,10 +654,10 @@ text = "设 置"
 [node name="AIButton" type="Button" parent="ActionButtons/MainGrid"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 64.0
-offset_top = 26.0
-offset_right = 120.0
-offset_bottom = 46.0
+offset_left = 0.0
+offset_top = 52.0
+offset_right = 56.0
+offset_bottom = 72.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
 text = "AI"
@@ -656,20 +665,20 @@ text = "AI"
 [node name="ShopButton" type="Button" parent="ActionButtons/MainGrid"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 0.0
+offset_left = 64.0
 offset_top = 52.0
-offset_right = 56.0
+offset_right = 120.0
 offset_bottom = 72.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10
 text = "商城"
 
-[node name="DigButton" type="Button" parent="ActionButtons/MainGrid"]
+[node name="DigButton" type="Button" parent="ActionButtons/LeftColumn"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 64.0
+offset_left = 0.0
 offset_top = 52.0
-offset_right = 120.0
+offset_right = 56.0
 offset_bottom = 72.0
 focus_mode = 0
 theme_override_font_sizes/font_size = 10

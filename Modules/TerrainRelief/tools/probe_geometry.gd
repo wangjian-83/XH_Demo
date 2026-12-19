@@ -73,16 +73,16 @@ func _process(_delta: float) -> bool:
 				continue
 			var c: Color = cols[ids[0]]
 			var col := Color(0.45, 0.78, 0.36)
-			if c.r > 0.375:
-				col = Color(0.78, 0.14, 0.9) if c.g < 0.25 else Color(0.62, 0.36, 0.16)
 			if c.r < 0.125:
 				var qc := Vector2i(int(floorf(uvs[ids[0]].x + 0.5)), int(floorf(uvs[ids[0]].y + 0.5)))
 				if relief.call("is_stair", qc):
 					col = Color(0.2, 0.4, 1.0)
 				elif relief.call("is_ramp", qc):
 					col = Color(1.0, 0.1, 0.1)
-			elif c.r > 0.125:
-				col = Color(1.0, 0.9, 0.1) if c.b > 0.75 else Color(0.05, 0.3, 0.08)
+			elif c.r < 0.375:
+				col = Color(0.1, 0.9, 0.95) if c.b > 0.75 else (Color(1.0, 0.9, 0.1) if c.b > 0.25 else Color(0.05, 0.3, 0.08))
+			else:
+				col = Color(0.78, 0.14, 0.9) if c.g < 0.25 else Color(0.62, 0.36, 0.16)
 			var x0 := maxi(int(floorf(minf(tri[0].x, minf(tri[1].x, tri[2].x)))), 0)
 			var x1 := mini(int(ceilf(maxf(tri[0].x, maxf(tri[1].x, tri[2].x)))), 1279)
 			var y0 := maxi(int(floorf(minf(tri[0].y, minf(tri[1].y, tri[2].y)))), 0)

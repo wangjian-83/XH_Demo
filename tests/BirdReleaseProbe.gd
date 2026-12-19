@@ -256,7 +256,7 @@ func SpawnSpy() -> Dictionary:
 	var _brain = _rec["brain"]
 	var _spy := ApiSpy.new()
 	_spy.real = layer
-	_brain.set("_w", _spy)
+	_brain.set("w", _spy)
 	return {"node": _node, "brain": _brain, "spy": _spy}
 
 

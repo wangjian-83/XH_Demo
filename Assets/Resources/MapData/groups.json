@@ -44,8 +44,7 @@
         "level": 6,
         "teamId": "敌方英雄测试队",
         "teamKind": "elite",
-        "teamLeader": true,
-        "worldAi": "enemyHeroBt"
+        "teamLeader": true
       },
       {
         "enemy": "妖蛮",
@@ -53,8 +52,7 @@
         "kind": "monster",
         "level": 5,
         "teamId": "敌方英雄测试队",
-        "teamKind": "elite",
-        "worldAi": "enemyHeroBt"
+        "teamKind": "elite"
       },
       {
         "enemy": "无面剑主",
@@ -62,8 +60,7 @@
         "kind": "monster",
         "level": 7,
         "teamId": "敌方英雄测试队",
-        "teamKind": "elite",
-        "worldAi": "enemyHeroBt"
+        "teamKind": "elite"
       },
       {
         "enemy": "麒麟",
@@ -71,8 +68,7 @@
         "kind": "monster",
         "level": 3,
         "teamId": "敌方英雄测试队",
-        "teamKind": "elite",
-        "worldAi": "enemyHeroBt"
+        "teamKind": "elite"
       }
     ],
     "eliteId": "敌方英雄测试队",

@@ -82,7 +82,7 @@ func WorldScale(service) -> void:
 	var _module := FakeModule.new()
 	_module.assetsRef = _assets
 	var _worldService = AISERVICE_SCRIPT.new()
-	Check(bool(_worldService.setup(_module)), "世界级段 service.setup 成功（真图）")
+	Check(bool(_worldService.Setup(_module)), "世界级段 service.setup 成功（真图）")
 	var _actors: Array = []
 	for _i in range(WORLD_ACTORS):
 		_actors.append({

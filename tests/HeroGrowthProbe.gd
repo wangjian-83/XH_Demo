@@ -42,7 +42,7 @@ func Run() -> void:
 	var _store = view.get("loader").get("ObjectStore")
 	var _elite: Dictionary = {}
 	for _raw in _store.All():
-		if _raw is Dictionary and str((_raw as Dictionary).get("worldAi", "")) == "enemyHeroBt":
+		if _raw is Dictionary and str((_raw as Dictionary).get("teamKind", "")) == "elite":
 			_elite = _raw as Dictionary
 			break
 	Check(not _elite.is_empty(), "找到精英队伍成员")

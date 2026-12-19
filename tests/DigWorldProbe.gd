@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().process_frame
-	var _sim = view.get("loader").get("_sim")
+	var _sim = view.get("loader").get("sim")
 	var _ledger = _sim.DigLedger() if _sim != null else null
 	Check(_ledger != null, "世界装载后有挖掘账本")
 	if _ledger == null:
@@ -62,14 +62,14 @@ func Run() -> void:
 	if _rows.is_empty():
 		Finish()
 		return
-	_ledger.setup(_rows, Callable(_sim, "DayNow"))
+	_ledger.Setup(_rows, Callable(_sim, "DayNow"))
 	# 探针生成的是另一张图，格子未必在当前房间里可挖；找一格可走地面，把主角和有货格都搬过去。
 	var _cell := OpenCell()
 	Check(_cell.x >= 0, "找到可挖地面（%s）" % str(_cell))
 	if _cell.x < 0:
 		Finish()
 		return
-	view.get("inputView").call("TeleportHero", _cell)
+	view.get("InputView").call("TeleportHero", _cell)
 	await get_tree().process_frame
 	var _firstRow: Dictionary = _rows[0].duplicate(true)
 	_firstRow["x"] = _cell.x
@@ -77,7 +77,7 @@ func Run() -> void:
 	_firstRow["hits"] = 1
 	_firstRow["loot"] = "starter"
 	_firstRow["lootCount"] = 1
-	_ledger.setup([_firstRow], Callable(_sim, "DayNow"))
+	_ledger.Setup([_firstRow], Callable(_sim, "DayNow"))
 	var _heroCell := _cell
 	var _cells: Dictionary = _ledger.GoodsCells()
 	Check(not _cells.is_empty(), "账本装入后有货格（%d）" % _cells.size())
@@ -128,10 +128,10 @@ func Run() -> void:
 				"空格挖掘不产出")
 
 		# HUD 真实入口：站在有货格上，面朝空地，按挖掘也要挖到脚下这格。
-		_ledger.setup([_firstRow], Callable(_sim, "DayNow"))
-		view.get("inputView").call("TeleportHero", _cell)
+		_ledger.Setup([_firstRow], Callable(_sim, "DayNow"))
+		view.get("InputView").call("TeleportHero", _cell)
 		await get_tree().process_frame
-		view.get("heroView").set("heroFacing", 1)
+		view.get("HeroView").set("HeroFacing", 1)
 		var _hudBefore: int = ItemCount()
 		var _hudCellEmptied := false
 		for _i in range(6):
@@ -216,11 +216,11 @@ func DigRowsFor(template: Dictionary, count: int) -> Array:
 
 ## 当前地图里找一格可走地面（非水非山，无物件）。
 func OpenCell() -> Vector2i:
-	var _map: Dictionary = view.get("loader").get("map")
-	var _store = view.get("loader").get("objectStore")
+	var _map: Dictionary = view.get("loader").get("Map")
+	var _store = view.get("loader").get("ObjectStore")
 	var _tiles: Array = _map.get("tiles", [])
-	var _w := int(view.get("loader").get("_mapW"))
-	var _h := int(view.get("loader").get("_mapH"))
+	var _w := int(view.get("loader").get("MapW"))
+	var _h := int(view.get("loader").get("MapH"))
 	for _y in range(_h):
 		for _x in range(_w):
 			var _cell := Vector2i(_x, _y)

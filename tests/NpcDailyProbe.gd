@@ -135,9 +135,9 @@ func Run() -> void:
 ## 传送坐标最小侵入：直接复用 _teleport_hero（强制移动入口，不触发遭遇/采集）。
 ## erased_key/erased_unit：既有流程为消除 AI 竞争摘出世界拍的首个 NPC（line 109），可能正是 小翠Bt。
 func ProbeRealIntegration(erasedKey: String, erasedUnit: Dictionary) -> void:
-	var _heroBefore: Vector2i = view.get("heroView").get("_heroCell")
-	var _mapW := int(view.get("loader").get("_mapW"))
-	var _mapH := int(view.get("loader").get("_mapH"))
+	var _heroBefore: Vector2i = view.get("HeroView").get("HeroCell")
+	var _mapW := int(view.get("loader").get("MapW"))
+	var _mapH := int(view.get("loader").get("MapH"))
 	# ---- c) 真视图档位（先测：英雄还在原位，镜头锁英雄格 → 必在视口矩形内 → 近档）
 	var _tierHero := int(view.call("AIViewTier", _heroBefore, false))
 	Check(_tierHero == 0, "真档位·英雄所在格 == 0（实测 %d）" % _tierHero)
