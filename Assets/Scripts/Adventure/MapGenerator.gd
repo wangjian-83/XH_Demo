@@ -2972,9 +2972,10 @@ static func GroupOf(groups: Array, groupId: String) -> Dictionary:
 
 # 按 id 找 NPC 行
 static func NpcOf(npcs: Array, npcId: String) -> Dictionary:
-	# 线性查找 NPC 行
+	# 线性查找 NPC 行（人物身份按编号 id 归一后比对）
+	var _wanted := ConstDefine.IdText(npcId)
 	for _raw in npcs:
-		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == npcId:
+		if _raw is Dictionary and ConstDefine.IdText((_raw as Dictionary).get("id", "")) == _wanted:
 			return _raw
 	return {}
 
@@ -2998,8 +2999,10 @@ static func RandomNpcKey(npcs: Array, rng: RandomNumberGenerator) -> String:
 	var _ids: Array = []
 	# 遍历 NPC 列表
 	for _raw in npcs:
-		if _raw is Dictionary and not str(_raw.get("id", "")).is_empty():
-			_ids.append(str(_raw.get("id", "")))
+		if _raw is Dictionary:
+			var _key := ConstDefine.IdText((_raw as Dictionary).get("id", ""))
+			if not _key.is_empty():
+				_ids.append(_key)
 	if _ids.is_empty():
 		return ""
 	return str(_ids[rng.randi_range(0, _ids.size() - 1)])
@@ -3141,6 +3144,8 @@ static func PlaceGroupInstance(tiles: Array, width: int, height: int, objects: A
 		var _isBuilding := _kind == "building"
 		if _isMonster and _villageGroup:
 			continue
+		# 显式带队伍归属字段的成员按单个角色处理，不把 enemy 键误当随机队伍别名展开成队长。
+		var _explicitTeam := _isMonster and (_element.has("teamKind") or _element.has("teamId") 			or bool(_element.get("teamLeader", false)))
 		# 解析出来的具体对象键
 		var _key := ""
 		# 怪物成员对应的队伍配置
@@ -3161,10 +3166,11 @@ static func PlaceGroupInstance(tiles: Array, width: int, height: int, objects: A
 				_key = RandomEnemyKey(_enemies, rng)
 				if _key.is_empty():
 					continue
-			# 按队伍配置把队长标识换成具体敌人键, 查不到就跳过
-			_teamCfg = EnemyTeamOf(_enemies, _key)
-			if not _teamCfg.is_empty():
-				_key = str(_teamCfg.get("leader", "")).strip_edges()
+			# 随机队伍别名展开只给未显式标队伍归属的成员, 查不到队长就跳过
+			if not _explicitTeam:
+				_teamCfg = EnemyTeamOf(_enemies, _key)
+				if not _teamCfg.is_empty():
+					_key = str(_teamCfg.get("leader", "")).strip_edges()
 			if _key.is_empty() or EnemyOf(_enemies, _key).is_empty():
 				continue
 		# 都不是则按建筑处理, 从景物表取外观键
@@ -3395,6 +3401,17 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 	# （地形过不去换锚点；被组内成员占了降级贴建筑）；没定位 → 先贴着建筑脚印挑
 	# （切比雪夫距离 ≤ 1），贴不下再退全盒任一空格；都没有就整组换锚点。
 	# 红格（建筑 footprint）已在 taken 里，所以附加NPC不会刷到任何建筑的红格上。
+	# 绑定名单挂到建筑计划项上：建筑实例的 npcs 字段只收这栋楼绑定的 NPC。
+	for _rawPlan in _plan:
+		var _planItem: Dictionary = _rawPlan
+		if bool(_planItem.get("npc", false)) or bool(_planItem.get("monster", false)):
+			continue
+		var _boundNpcs: Array = []
+		for _rawBind in _pendingAttaches:
+			var _bindDef: Dictionary = _rawBind
+			if _bindDef.get("buildCell", Vector2i(-1, -1)) == _planItem.get("cell", Vector2i(-2, -2)):
+				_boundNpcs.append(str(_bindDef.get("key", "")))
+		_planItem["npcs"] = _boundNpcs
 	for _rawAttach in _pendingAttaches:
 		# 当前待处理的附加 NPC 计划
 		var _attachDef: Dictionary = _rawAttach
@@ -3440,7 +3457,8 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 		if _attachCell.x < 0:
 			return false
 		_taken[_attachCell] = true
-		_plan.append({"npc": true, "key": _attach, "cell": _attachCell})
+		# 附加 NPC 落位计划带上它绑定建筑的锚点格, 运行时家按建筑旁可站格取 .
+		_plan.append({"npc": true, "key": _attach, "cell": _attachCell, "homeBuilding": _buildCell})
 	# 全员分到位：按计划落子（物件 id / 占地预约都走原有入口）。
 	for _rawItem in _plan:
 		# 当前落位计划项
@@ -3456,7 +3474,7 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 				"type": "npc",
 				"x": _cell.x,
 				"y": _cell.y,
-				"variant": str(_row.get("id", "")),
+				"variant": ConstDefine.IdText(_row.get("id", "")),
 				"name": str(_row.get("name", "人物")),
 				# 补上头像, 所属组和组锚点坐标
 				"portrait": str(_row.get("portrait", "")),
@@ -3468,6 +3486,11 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 				_obj["ai"] = str(_item.get("ai", ""))
 			if not str(_item.get("dialogue", "")).is_empty():
 				_obj["dialogue"] = str(_item.get("dialogue", ""))
+			# 绑定建筑的附加 NPC 记下建筑锚点格（家 = 这栋建筑旁的可站格）。
+			var _homeBuilding: Variant = _item.get("homeBuilding", null)
+			if _homeBuilding is Vector2i and (_homeBuilding as Vector2i).x >= 0:
+				var _homeCell: Vector2i = _homeBuilding
+				_obj["homeBuilding"] = [_homeCell.x, _homeCell.y]
 			objects.append(_obj)
 			# 只占生成期查重这一格；运行时不封路（npc 站着不挡道）。
 			occupied[_cell] = str(_obj["id"])
@@ -3514,6 +3537,8 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 			# 组元素上定义的进入房间：填了才带上，运行时优先于建筑数据/interactables。
 			if not str(_item.get("sceneId", "")).is_empty():
 				_placedObj["sceneId"] = str(_item.get("sceneId", ""))
+			# 建筑模型 npcs 字段的实例副本：只放这栋楼绑定的 NPC（随机地图组里那栋建筑选的附加NPC）。
+			_placedObj["npcs"] = (_item.get("npcs", []) as Array).duplicate()
 	return true
 
 

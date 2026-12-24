@@ -20,6 +20,10 @@ var TokenAt: Callable = Callable()
 var move: Callable = Callable()
 # 参数 obj 判断当前目标是不是玩家,野怪默认是 .
 var TargetIsPlayer: Callable = Callable()
+# 参数 cell 和 radius 扫描附近四类角色范围快照（受控角色 / NPC / 怪 / 精英）, 与 NPC 同一份 .
+var NpcScan: Callable = Callable()
+# 参数 holder 和 target 取关系轴表（关系库拔掉时为空表） .
+var RelationValues: Callable = Callable()
 # 参数 obj 返回精英工作点 .
 var WorkPoint: Callable = Callable()
 # 参数 obj 判断是否消耗工作点旁资源,不向玩家发奖励 .

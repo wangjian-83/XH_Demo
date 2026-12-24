@@ -179,6 +179,32 @@
       "desc": "离当前 goto/巡逻目标点的距离在给定格数内成立。"
     },
     {
+      "id": "placeNear",
+      "label": "靠近地点",
+      "fields": [
+        {
+          "key": "place",
+          "label": "地点种类",
+          "type": "place",
+          "default": ""
+        },
+        {
+          "key": "value",
+          "label": "距离",
+          "type": "float",
+          "default": 8,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "离最近的一个该种类地点（地点库 places.json）在给定格数内成立；关掉地点库或没有该地点时判否。"
+    },
+    {
       "id": "isDay",
       "label": "白天",
       "fields": [],
@@ -202,8 +228,8 @@
       "fields": [
         {
           "key": "key",
-          "label": "指定 NPC（留空 = 最近任意）",
-          "type": "npc",
+          "label": "指定角色（留空 = 最近任意）",
+          "type": "scopeRole",
           "default": ""
         },
         {
@@ -228,8 +254,8 @@
       "fields": [
         {
           "key": "key",
-          "label": "指定 NPC（留空 = 最近任意）",
-          "type": "npc",
+          "label": "指定角色（留空 = 最近任意）",
+          "type": "scopeRole",
           "default": ""
         },
         {
@@ -319,6 +345,93 @@
         "battle"
       ],
       "desc": "敌方里有治疗单位成立（棋战用，按敌方技能判定）。"
+    },
+    {
+      "id": "relationNear",
+      "label": "附近有满足关系的人",
+      "fields": [
+        {
+          "key": "axis",
+          "label": "关系轴",
+          "type": "relationAxis",
+          "default": ""
+        },
+        {
+          "key": "compare",
+          "label": "比较",
+          "type": "enum",
+          "default": "gte",
+          "options": [
+            {
+              "value": "gte",
+              "label": "大于等于"
+            },
+            {
+              "value": "gt",
+              "label": "大于"
+            },
+            {
+              "value": "lte",
+              "label": "小于等于"
+            },
+            {
+              "value": "lt",
+              "label": "小于"
+            }
+          ]
+        },
+        {
+          "key": "value",
+          "label": "阈值",
+          "type": "float",
+          "default": 0,
+          "min": -1000,
+          "max": 1000,
+          "step": 0.5
+        },
+        {
+          "key": "radius",
+          "label": "距离",
+          "type": "float",
+          "default": 8,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "direction",
+          "label": "关系方向",
+          "type": "enum",
+          "default": "self",
+          "options": [
+            {
+              "value": "self",
+              "label": "我对对方"
+            },
+            {
+              "value": "other",
+              "label": "对方对我"
+            }
+          ]
+        },
+        {
+          "key": "key",
+          "label": "指定对象（留空 = 附近任意）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "writeTarget",
+          "label": "命中时写入当前目标（黑板 target.npc）",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "附近有满足关系阈值的对象时成立（我对对方/对方对我）；范围含受控角色/NPC/怪/精英，同名怪共享一条关系、距离取最近；填了指定对象就只认那一个；writeTarget 开时把最近命中对象的身份记到黑板 target.npc；关系库拔掉或缺少上下文时判否。"
     }
   ]
 }

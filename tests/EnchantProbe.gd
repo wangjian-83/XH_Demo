@@ -32,6 +32,7 @@ func Run() -> void:
 	ProbeBlueprintGate(_meta, _data)
 	await ProbeCraftPanel(_meta, _data)
 	ProbeBattleTriggers()
+	ProbeSkillLevels()
 	ProbeCounterSkill()
 	ProbeAttackPerTarget()
 	ProbeRealBattleChain()
@@ -227,6 +228,80 @@ func ProbeBattleTriggers() -> void:
 	_core.call("MaybeCounter", _core.ByUid["hero:c"], _target, _events)
 	Check(int(_core.ByUid["hero:c"].get("hp", 0.0)) == 52,
 		"反击：木桩普攻命中扣 1（%d）" % int(_core.ByUid["hero:c"].get("hp", 0.0)))
+
+
+## 技能等级：主动释放按角色掌握的最高等级放大，附魔触发按附魔数据配置的等级放大。
+func ProbeSkillLevels() -> void:
+	var _meta = Kernel.GetService("meta")
+	# 附魔数据等级带入触发列表，缺省为 1 .
+	var _stats: Dictionary = {}
+	var _mods: Array = []
+	var _triggers: Array = []
+	_meta.ApplyAffixDef({"name": "测试触发", "trigger": "attack", "mods": {},
+		"skills": [{"skillId": "2", "chance": 1.0, "level": 3}, {"skillId": "4", "chance": 0.5},
+			{"skillId": "5", "chance": 1.0, "level": 0}]},
+		_stats, _mods, _triggers)
+	var _rows: Array = (_triggers[0] as Dictionary).get("skills", []) if not _triggers.is_empty() else []
+	Check(_rows.size() == 3 and int((_rows[0] as Dictionary).get("level", 0)) == 3
+		and int((_rows[1] as Dictionary).get("level", 0)) == 1
+		and int((_rows[2] as Dictionary).get("level", 0)) == 1,
+		"附魔数据：触发技能等级带入触发列表，未填与小于 1 都按 1")
+	# 战斗核心：同一技能 Lv.3 主动释放、Lv.2 附魔触发 .
+	var _skill := {"id": 2, "name": "等级测试斩", "category": "physical", "targetSide": "enemy",
+		"shape": "point", "gridRange": 9, "power": 1.0, "flat": 10,
+		"effects": [{"type": "damage", "ratio": 1.0, "flat": 10}]}
+	var _rules := {"randomRange": 0.0, "minDamage": 1.0, "baseHitRate": 1.0,
+		"hitScale": 0.0, "minHitRate": 1.0, "maxHitRate": 1.0,
+		"critScale": 0.0, "minCritRate": 0.0, "maxCritRate": 0.0, "counterChance": 0.0,
+		"skillLevelBonus": 0.1}
+	var _core = GRID_BATTLE_SCRIPT.new()
+	var _hero := {"uid": "hero:s", "side": "blue", "name": "等级测试者", "hp": 100.0, "maxHp": 100.0,
+		"atk": 10.0, "def": 0.0, "speed": 10.0, "level": 1, "sizeW": 1, "sizeH": 1,
+		"crit": 0.0, "dodge": 0.0, "statuses": {},
+		"skills": [{"id": "2", "level": 1}, {"id": "2", "level": 3}],
+		"triggers": [{"when": "attack", "skills": [{"skillId": "2", "chance": 1.0, "level": 2}]}]}
+	var _foe := {"uid": "enemy:s", "side": "red", "name": "等级木桩", "hp": 200.0, "maxHp": 200.0,
+		"atk": 1.0, "def": 0.0, "speed": 1.0, "level": 1, "sizeW": 1, "sizeH": 1,
+		"crit": 0.0, "dodge": 0.0, "skills": [], "statuses": {}}
+	_core.Setup([_hero], [_foe], {"skills": {"2": _skill}, "statuses": {}, "combatRules": _rules}, 7)
+	_core.Occupied.clear()
+	var _positions := {"hero:s": Vector2i(4, 4), "enemy:s": Vector2i(5, 4)}
+	for _unit in _core.Units:
+		_unit["pos"] = _positions.get(str(_unit.get("uid", "")), Vector2i(-1, -1))
+		_core.Occupy(_unit)
+	Check(_core.SkillLevelFor(_core.ByUid["hero:s"], "2") == 3, "技能等级：同技能多条取最高等级")
+	Check(_core.SkillLevelFor({"skills": [{"id": "2", "level": 0}]}, "2") == 1, "技能等级：小于 1 按 1 计算")
+	_core.CurrentUid = "hero:s"
+	_core.UseSkill("2", "enemy:s")
+	# 主动 Lv.3：10 × 1.2 + 12 = 24；攻击触发 Lv.2：10 × 1.1 + 11 = 22 .
+	Check(int(_core.ByUid["enemy:s"].get("hp", 200.0)) == 154,
+		"技能等级：主动释放按最高等级放大，附魔触发按附魔等级放大（剩余 %d）" % int(_core.ByUid["enemy:s"].get("hp", 200.0)))
+	# 技能表自身等级作为主动释放基线：角色掌握 1 级也按技能表 3 级算 .
+	_core.skillBook["2"]["level"] = 3
+	Check(_core.SkillLevelFor({"skills": [{"id": "2", "level": 1}]}, "2") == 3,
+		"技能等级：技能表自身等级作为基线（实测 Lv.%d）" % _core.SkillLevelFor({"skills": [{"id": "2", "level": 1}]}, "2"))
+	_core.skillBook["2"]["level"] = 1
+	# 角色数据：技能配置为技能到等级映射，独立等级写入角色单位 .
+	var _data = Kernel.GetService("data")
+	var _heroDef: Dictionary = _data.Hero("剑客")
+	var _heroSkills: Variant = _heroDef.get("skills", null)
+	Check(_heroSkills is Dictionary and not (_heroSkills as Dictionary).is_empty(), "角色数据：技能配置为技能到等级映射")
+	if _heroSkills is Dictionary:
+		var _skillKey: Variant = null
+		for _rawKey in (_heroSkills as Dictionary).keys():
+			if str(_rawKey) == "2":
+				_skillKey = _rawKey
+		Check(_skillKey != null, "角色数据：剑客技能配置含烈焰斩")
+		if _skillKey != null:
+			var _oldLevel: Variant = (_heroSkills as Dictionary)[_skillKey]
+			(_heroSkills as Dictionary)[_skillKey] = 4
+			var _jkUnit: Dictionary = _meta.BuildHeroUnit("剑客")
+			(_heroSkills as Dictionary)[_skillKey] = _oldLevel
+			var _gotLevel := 0
+			for _rawEntry in _jkUnit.get("skills", []):
+				if _rawEntry is Dictionary and str((_rawEntry as Dictionary).get("id", "")) == "2":
+					_gotLevel = int((_rawEntry as Dictionary).get("level", 0))
+			Check(_gotLevel == 4, "角色数据：独立技能等级写入角色单位（实测 Lv.%d）" % _gotLevel)
 
 
 ## 反击释放配置的反击技能：攻击技能打回原攻击者，治疗技能作用于自身。

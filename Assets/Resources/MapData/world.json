@@ -55,49 +55,49 @@
 			"elements": [
 				{
 					"kind": "building",
-					"npc": "npcXingjiao",
+					"npc": "1",
 					"variant": "inn",
 					"x": 63.0,
 					"y": 63.0
 				},
 				{
 					"kind": "building",
-					"npc": "npcDaoren",
+					"npc": "3",
 					"variant": "cottage"
 				},
 				{
 					"kind": "building",
-					"npc": "npcAiVendor",
+					"npc": "6",
 					"variant": "inn"
 				},
 				{
 					"kind": "building",
-					"npc": "npcHerbMaster",
+					"npc": "8",
 					"variant": "temple"
 				},
 				{
 					"kind": "building",
-					"npc": "npcAiRogue",
+					"npc": "4",
 					"variant": "watchtower"
 				},
 				{
 					"kind": "building",
-					"npc": "npcAiWife",
+					"npc": "5",
 					"variant": "tower"
 				},
 				{
 					"kind": "building",
-					"npc": "npcScholar",
+					"npc": "9",
 					"variant": "pavilion"
 				},
 				{
 					"kind": "building",
-					"npc": "npcHuxiaocui",
+					"npc": "2",
 					"variant": "cottage"
 				},
 				{
 					"kind": "building",
-					"npc": "npcMedicineMerchant",
+					"npc": "7",
 					"variant": "pavilion"
 				}
 			],
@@ -108,13 +108,13 @@
 			"elements": [
 				{
 					"kind": "npc",
-					"npc": "npcHeartGrant",
+					"npc": "10",
 					"x": 0.0,
 					"y": 0.0
 				},
 				{
 					"kind": "npc",
-					"npc": "npcHeartTeach",
+					"npc": "11",
 					"x": 3.0,
 					"y": 0.0
 				}
@@ -129,13 +129,13 @@
 			"elements": [
 				{
 					"kind": "npc",
-					"npc": "npcKouZhong",
+					"npc": "12",
 					"x": 0.0,
 					"y": 0.0
 				},
 				{
 					"kind": "npc",
-					"npc": "npcSongYuzhi",
+					"npc": "13",
 					"x": 4.0,
 					"y": 0.0
 				}

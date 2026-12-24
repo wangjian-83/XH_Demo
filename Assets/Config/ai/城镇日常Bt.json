@@ -4,7 +4,7 @@
   "unit": "daily",
   "id": "城镇日常Bt",
   "name": "城镇日常",
-  "desc": "城镇居民的一天最小集：对话中站住；夜里走回出生格；白天在出生格附近闲逛。具体做事（坐下/工作/吃饭）等表现层节点上线后再扩展。",
+  "desc": "城镇居民的一天最小集：对话中站住；夜里走回出生格；白天 8 格内有客栈就去客栈门口歇脚（地点库），没有客栈或关掉地点库时在出生格附近闲逛。具体做事（坐下/工作/吃饭）等表现层节点上线后再扩展。",
   "tree": {
     "root": {
       "id": "root",
@@ -96,8 +96,43 @@
           "children": [
             {
               "id": "condNight",
-              "type": "isNight",
-              "props": {}
+              "type": "condition",
+              "props": {
+                "any": [
+                  {
+                    "check": "isNight"
+                  },
+                  {
+                    "all": [
+                      {
+                        "check": "gte",
+                        "left": "hour",
+                        "value": 18.5
+                      },
+                      {
+                        "check": "lt",
+                        "left": "dayRoll",
+                        "value": 0.7
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "check": "gte",
+                        "left": "hour",
+                        "value": 20
+                      },
+                      {
+                        "check": "lt",
+                        "left": "dayRoll",
+                        "value": 0.9
+                      }
+                    ]
+                  }
+                ],
+                "note": "天黑回家：18:30 起按每人当天随机数先回约七成，20:00 再放到约九成，21:00 逻辑入夜由 isNight 全员兜底。"
+              }
             },
             {
               "id": "leafHome",
@@ -110,17 +145,119 @@
           ]
         },
         {
-          "id": "leafWander",
-          "type": "action",
+          "id": "dayBranch",
+          "type": "selector",
           "props": {
-            "action": "wander",
-            "radius": 4,
-            "pause": [
-              1.2,
-              3.2
-            ],
-            "speed": 90
-          }
+            "note": "白天分支（地点库）：先逛庙、再去客栈歇脚、再上楼阁登高，附近没有这些地点或关掉地点库时退回闲逛。"
+          },
+          "children": [
+            {
+              "id": "templeVisit",
+              "type": "sequence",
+              "props": {
+                "note": "庙宇支线：地点库 placeNear 成立后走到庙前坐一会儿（头顶「坐」字）。"
+              },
+              "children": [
+                {
+                  "id": "condTempleNear",
+                  "type": "placeNear",
+                  "props": {
+                    "place": "temple",
+                    "value": 10,
+                    "note": "10 格内有庙宇（地点库 places.json 的 temple）。"
+                  }
+                },
+                {
+                  "id": "leafTempleSit",
+                  "type": "action",
+                  "props": {
+                    "action": "sit",
+                    "place": "temple",
+                    "duration": [
+                      4,
+                      10
+                    ],
+                    "note": "在庙前坐下歇息，目标格由地点库解析。"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "innRest",
+              "type": "sequence",
+              "props": {
+                "note": "靠近客栈支线：地点库 placeNear 成立后走到客栈大门用一段时间（头顶「用」字）。"
+              },
+              "children": [
+                {
+                  "id": "condInnNear",
+                  "type": "placeNear",
+                  "props": {
+                    "place": "inn",
+                    "value": 8,
+                    "note": "8 格内有客栈（地点库 places.json 的 inn）。"
+                  }
+                },
+                {
+                  "id": "leafInnUse",
+                  "type": "action",
+                  "props": {
+                    "action": "useObject",
+                    "place": "inn",
+                    "duration": [
+                      3,
+                      6
+                    ],
+                    "note": "在客栈门口歇脚，目标格由地点库解析。"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "towerClimb",
+              "type": "sequence",
+              "props": {
+                "note": "楼阁支线：地点库 placeNear 成立后上楼阁工作一段时间（头顶「工」字）。"
+              },
+              "children": [
+                {
+                  "id": "condTowerNear",
+                  "type": "placeNear",
+                  "props": {
+                    "place": "tower",
+                    "value": 8,
+                    "note": "8 格内有楼阁（地点库 places.json 的 tower）。"
+                  }
+                },
+                {
+                  "id": "leafTowerWork",
+                  "type": "action",
+                  "props": {
+                    "action": "work",
+                    "place": "tower",
+                    "duration": [
+                      4,
+                      10
+                    ],
+                    "note": "在楼阁前工作，目标格由地点库解析。"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "leafWander",
+              "type": "action",
+              "props": {
+                "action": "wander",
+                "radius": 4,
+                "pause": [
+                  1.2,
+                  3.2
+                ],
+                "speed": 90
+              }
+            }
+          ]
         }
       ]
     }
@@ -155,9 +292,49 @@
         900,
         240
       ],
-      "leafWander": [
+      "dayBranch": [
         340,
         420
+      ],
+      "templeVisit": [
+        620,
+        420
+      ],
+      "condTempleNear": [
+        900,
+        420
+      ],
+      "leafTempleSit": [
+        1180,
+        420
+      ],
+      "innRest": [
+        620,
+        600
+      ],
+      "condInnNear": [
+        900,
+        600
+      ],
+      "leafInnUse": [
+        1180,
+        600
+      ],
+      "towerClimb": [
+        620,
+        780
+      ],
+      "condTowerNear": [
+        900,
+        780
+      ],
+      "leafTowerWork": [
+        1180,
+        780
+      ],
+      "leafWander": [
+        620,
+        960
       ]
     }
   }

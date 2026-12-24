@@ -32,10 +32,10 @@ func CheckData() -> void:
 	if _npcs is Array:
 		for _raw in (_npcs as Array):
 			if _raw is Dictionary:
-				_ids[str((_raw as Dictionary).get("id", ""))] = _raw
-	Check(_ids.has("npcHeartGrant") and _ids.has("npcHeartTeach"), "人物表有传功长老/武学师父两行")
-	Check(_ids.has("npcHeartGrant") and str((_ids["npcHeartGrant"] as Dictionary).get("dialogue", "")) == "npcHeartGrant" \
-		and _ids.has("npcHeartTeach") and str((_ids["npcHeartTeach"] as Dictionary).get("dialogue", "")) == "npcHeartTeach",
+				_ids[ConstDefine.IdText((_raw as Dictionary).get("id", ""))] = _raw
+	Check(_ids.has("10") and _ids.has("11"), "人物表有传功长老/武学师父两行")
+	Check(_ids.has("10") and str((_ids["10"] as Dictionary).get("dialogue", "")) == "npcHeartGrant" \
+		and _ids.has("11") and str((_ids["11"] as Dictionary).get("dialogue", "")) == "npcHeartTeach",
 		"两个 NPC 绑定了各自对话")
 	var _store = GRAPH_STORE.new()
 	for _pair in [["npcHeartGrant", "grantHeart", "流云心法"], ["npcHeartTeach", "teachHeart", "碧木心法"]]:
@@ -61,7 +61,7 @@ func CheckData() -> void:
 				for _el in ((_raw as Dictionary).get("elements", []) as Array):
 					if _el is Dictionary and str((_el as Dictionary).get("kind", "")) == "npc":
 						_names.append(str((_el as Dictionary).get("npc", "")))
-				_groupOk = _names.has("npcHeartGrant") and _names.has("npcHeartTeach")
+				_groupOk = _names.has("10") and _names.has("11")
 	Check(_groupOk, "世界模板 groups 里有 grp_heart_npcs 两个 NPC")
 
 

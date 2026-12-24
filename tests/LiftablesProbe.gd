@@ -34,7 +34,7 @@ func _process(_delta: float) -> void:
 
 func Run() -> void:
 	await get_tree().create_timer(0.4).timeout
-	var _specs: Dictionary = view.get("loader").get("ObjectStream")._specs()
+	var _specs: Dictionary = view.get("loader").get("ObjectStream").Specs()
 	var _objs: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _rng := RandomNumberGenerator.new()
 	_rng.seed = 99

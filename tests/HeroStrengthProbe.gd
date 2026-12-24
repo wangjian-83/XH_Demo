@@ -24,7 +24,7 @@ func Run() -> void:
 			if str((_field as Dictionary).get("key", "")) == "strengthMultiplier":
 				_found = true
 	Check(_found, "英雄编辑器提供强度系数")
-	var _hero: Dictionary = _data._hero("剑客")
+	var _hero: Dictionary = _data.Hero("剑客")
 	var _multiplier := float(_hero.get("strengthMultiplier", 1.0))
 	Check(_multiplier > 1.0, "临时测试数据已提高玩家强度（%.2f）" % _multiplier)
 	var _unit: Dictionary = _meta.BuildHeroUnit("剑客")

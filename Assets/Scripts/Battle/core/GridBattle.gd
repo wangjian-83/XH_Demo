@@ -348,6 +348,32 @@ func SkillById(skillId: String) -> Dictionary:
 	return skillBook.get(ConstDefine.IdText(skillId), {}) as Dictionary
 
 
+# 角色掌握的该技能最高等级 .
+func SkillLevelFor(unit: Dictionary, skillId: String) -> int:
+	# 规范化技能 id .
+	var _wanted := ConstDefine.IdText(skillId)
+	# 最高等级：以技能自身等级为基线 .
+	var _best := maxi(1, int(SkillById(_wanted).get("level", 1)))
+	# 单位技能列表 .
+	var _raw: Variant = unit.get("skills", [])
+	if _raw is Array:
+		for _entry in (_raw as Array):
+			if not (_entry is Dictionary):
+				continue
+			if ConstDefine.IdText((_entry as Dictionary).get("id", "")) == _wanted:
+				_best = maxi(_best, int((_entry as Dictionary).get("level", 1)))
+	return maxi(1, _best)
+
+
+# 角色释放该技能时按掌握的最高等级放大后的技能定义 .
+func SkillForCast(unit: Dictionary, skillId: String) -> Dictionary:
+	# 技能定义 .
+	var _skill: Dictionary = SkillById(skillId)
+	if _skill.is_empty():
+		return {}
+	return FORMULA.ScaleSkill(_skill, SkillLevelFor(unit, skillId), combatRules)
+
+
 # 格子上的活单位 .
 func UnitAt(cell: Vector2i) -> Dictionary:
 	# 格子上占用的单位 uid.
@@ -1043,8 +1069,8 @@ func UseSkill(skillId: String, targetUid: String = "", targetCell: Vector2i = Ve
 	var _uid := str(_unit.get("uid", ""))
 	if bool(actedSet.get(_uid, false)):
 		return _events
-	# 技能定义.
-	var _skill: Dictionary = skillBook.get(skillId, {})
+	# 技能定义, 按角色掌握的最高等级放大 .
+	var _skill: Dictionary = SkillForCast(_unit, skillId)
 	if _skill.is_empty():
 		return _events
 	if not UsableSkills(_unit).any(func(_s: Dictionary) -> bool: return ConstDefine.IdText(_s.get("id", "")) == ConstDefine.IdText(skillId)):
@@ -1936,6 +1962,9 @@ func ApplyEnchantTriggers(owner: Dictionary, when: String, foe: Dictionary, even
 			var _skill: Dictionary = skillBook.get(ConstDefine.IdText(_skillRow.get("skillId", "")), {})
 			if _skill.is_empty():
 				continue
+			# 触发技能等级只认附魔（词条）行，缺省或小于 1 按 1 .
+			var _triggerLevel := maxi(1, int(_skillRow["level"])) if _skillRow.has("level") else 1
+			_skill = FORMULA.ScaleSkill(_skill, _triggerLevel, combatRules)
 			# 默认对当前对手释放.
 			var _target := foe
 			# 技能目标阵营.
@@ -2017,8 +2046,8 @@ func CounterSkillFor(unit: Dictionary) -> Dictionary:
 	# 配置的反击技能 id.
 	var _skillId := ConstDefine.IdText(unit.get("counterSkillId", ""))
 	if not _skillId.is_empty():
-		# 技能定义.
-		var _skill: Dictionary = skillBook.get(_skillId, {})
+		# 技能定义, 按角色掌握的最高等级放大 .
+		var _skill: Dictionary = SkillForCast(unit, _skillId)
 		if not _skill.is_empty():
 			return _skill
 	return BasicAttackFor(unit)
@@ -2038,7 +2067,7 @@ func BasicAttackFor(unit: Dictionary) -> Dictionary:
 			# 技能定义.
 			var _skill: Dictionary = skillBook.get(_skillId, {})
 			if not _skill.is_empty() and str(_skill.get("category", "")) == "basic":
-				return _skill
+				return SkillForCast(unit, _skillId)
 	return FALLBACK_ATTACK
 
 

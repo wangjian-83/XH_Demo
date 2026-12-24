@@ -1,6 +1,8 @@
 extends Node
 
 const WORLD_SCENE := "res://Assets/Scene/World/WorldView.tscn"
+## 独立 AI 测试模板夹具（world.json 副本 + 旧精英测试组），不动正式世界模板。
+const FIXTURE_MAP := "res://tests/fixtures/world_ai_probe.json"
 const TOPICS := preload("res://Assets/Scripts/Core/events/Topics.gd")
 
 var view: Node = null
@@ -13,9 +15,15 @@ var request: Dictionary = {}
 
 
 func _ready() -> void:
+	Kernel.Saves.SlotId = "heroGrowthProbe"
+	Kernel.Saves.Data = Kernel.Saves.DefaultData()
+	Kernel.Saves.MarkDirty()
+	Kernel.Saves.Flush()
 	if not await Kernel.Boot():
 		get_tree().quit(1)
 		return
+	if AdventureMgr.Instance != null:
+		AdventureMgr.Instance.SetPendingMapPath(FIXTURE_MAP)
 	var _packed := load(WORLD_SCENE) as PackedScene
 	view = _packed.instantiate()
 	add_child(view)

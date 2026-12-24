@@ -187,7 +187,7 @@ func MouseClick(board: Node, cell: Vector2i) -> void:
 	for _pressed in [true, false]:
 		var _event := InputEventMouseButton.new()
 		_event.button_index = MOUSE_BUTTON_LEFT
-		_event._pressed = _pressed
+		_event.pressed = _pressed
 		_event.position = _pos
 		board.call("_gui_input", _event)
 

@@ -31,7 +31,7 @@ const GATHER_NODE_STORE := preload("res://Assets/Scripts/Adventure/GatherNodeSto
 const NPCS_PATH := "res://Assets/Config/data/npcs.json"
 # 临时测试用的 NPC 对话和任务绑定, 等任务编辑器接入后替换
 const TEST_TALK_BINDINGS := {
-	"npcXingjiao": {"quest": "4"},
+	"1": {"quest": "4"},
 }
 
 # 没配交互点的老物件, 物件占地格到主角格的切比雪夫距离不超过这个值才算可交互
@@ -73,6 +73,8 @@ var shapes: Dictionary = {}
 var forestTreeHas: Callable
 # 森林树移除回调, 采树成功后从景物层删掉树
 var forestTreeRemove: Callable
+# NPC 隐藏判定回调, 进屋的 NPC 不参与点击和按键交互
+var npcHidden: Callable
 # 物件 id 到交互点信息的映射, 包含锚点, 触发方式, 内外圈圆心, 像素半径和物件引用
 var pointInfo: Dictionary = {}
 # 进入触发的物件 id 集合, 记录上一拍在内圈里的物件, 只在新进入时结算一次
@@ -178,6 +180,20 @@ func SetTerrainProvider(provider: Callable) -> void:
 func SetForestTreeProvider(hasTree: Callable, removeTree: Callable) -> void:
 	forestTreeHas = hasTree
 	forestTreeRemove = removeTree
+
+
+# 设置 NPC 隐藏判定回调, 进屋躲起来的 NPC 不可点击不可交互, 世界视图注入
+func SetNpcHiddenCheck(check: Callable) -> void:
+	npcHidden = check
+
+
+# NPC 是否在屋里（隐藏中）, 没有注入回调时一律当作在外面
+func NpcHidden(obj: Dictionary) -> bool:
+	if not npcHidden.is_valid():
+		return false
+	if str(obj.get("type", "")) != "npc":
+		return false
+	return bool(npcHidden.call(obj))
 
 
 # 设置读条 UI 启动回调, 没有 UI 时读条会直接执行动作, 行为退回同步
@@ -306,6 +322,9 @@ func ResolveRequest(request: Dictionary) -> Dictionary:
 			return {"ok": false, "requestId": _requestId, "error": "noProvider"}
 		# 用于范围校验的最新物件记录
 		var _objNow: Dictionary = request.get("object", {})
+		# 屋里隐藏的 NPC 不接受交互, 点不到也按不到
+		if NpcHidden(_objNow):
+			return {"ok": false, "requestId": _requestId, "error": "hidden"}
 		# 白圈只负责显示可交互图标, 鼠标点击和走位结算只看黄圈或门前落点
 		# E 键和触屏交互按可交互动作处理, 只要在外圈内就允许
 		# 否则站在圈里按 E 会被范围校验拦住
@@ -396,7 +415,7 @@ func ObjectAt(cell: Vector2i) -> Dictionary:
 	if _list is Array:
 		# 遍历格里的物件, 找第一个能交互的
 		for _raw in _list:
-			if _raw is Dictionary and HandlesObject(_raw):
+			if _raw is Dictionary and HandlesObject(_raw) and not NpcHidden(_raw):
 				return _raw
 	# 森林树树冠画在树干上方, 点树冠时按树干在点击格下方回找 0 到 2 格
 	if forestTreeHas.is_valid():
@@ -722,6 +741,8 @@ func CollectInRange(cell: Vector2i) -> Dictionary:
 					continue
 				# 当前候选物件记录
 				var _obj: Dictionary = _raw
+				if NpcHidden(_obj):
+					continue
 				if InRangeOf(_obj, cell):
 					_result[IdOf(_obj)] = _obj
 	# 森林树在景物层绘制, 不在仓库和覆盖表里, 按树格直接扫描周围几格
@@ -1064,6 +1085,8 @@ func TryInteractKey(heroCell: Vector2i, _groundCell: Vector2i = Vector2i(-1, -1)
 			continue
 		# 当前候选物件记录
 		var _obj: Dictionary = _raw
+		if NpcHidden(_obj):
+			continue
 		# 取候选物件的交互点信息
 		var _info: Variant = pointInfo.get(IdOf(_obj), null)
 		# 候选物件到主角的像素距离
@@ -1248,7 +1271,7 @@ func NpcRowImpl(npcId: String) -> Dictionary:
 					npcs.append(_raw)
 	# 在已加载的 NPC 表里按编号匹配
 	for _raw in npcs:
-		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == npcId:
+		if _raw is Dictionary and ConstDefine.IdText((_raw as Dictionary).get("id", "")) == ConstDefine.IdText(npcId):
 			return _raw
 	return {}
 

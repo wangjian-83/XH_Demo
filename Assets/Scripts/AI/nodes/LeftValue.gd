@@ -50,6 +50,12 @@ static func Read(left: String, key: String, actor: Dictionary, ctx: Dictionary) 
 			# 取小时值, NAN 视为不存在
 			var _hour := AILogic.CtxHour(ctx)
 			return {"ok": not is_nan(_hour), "value": _hour}
+		"dayRoll":
+			# 取当天固定随机数, 缺失或非数字视为不存在, 免得缺席时被当成 0 误满足小于
+			var _roll: Variant = ctx.get("dayRoll", null)
+			if _roll is int or _roll is float:
+				return {"ok": true, "value": float(_roll)}
+			return {"ok": false, "value": null}
 		"statusCount":
 			return {"ok": true, "value": int(AILogic.Num(ctx.get("statusCount", 0), 0.0))}
 		"item":

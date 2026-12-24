@@ -15,6 +15,8 @@ var NpcIdOfUid: Callable = Callable()
 
 # 读取英雄当前所在格子坐标
 var HeroCell: Callable = Callable()
+# 读取当前受控角色的角色编号（角色表 id），关系库按角色记录事件来源
+var ControlledRoleId: Callable = Callable()
 # 世界寻路, 从起点格到终点格返回格子数组, 含两端点且首格是脚下格
 var path: Callable = Callable()
 # 判断一格是不是地形阻挡格, 走路和生成共用同一份阻挡表
@@ -27,6 +29,8 @@ var MapSize: Callable = Callable()
 var NowHour: Callable = Callable()
 # 读取顶部时钟的昼夜判定, 是否处于白天
 var IsDay: Callable = Callable()
+# 读取进游戏第几个游戏日, 行为树按它取 NPC 当天随机数, 未注入时按第 0 天
+var DayIndex: Callable = Callable()
 # 判断这一格是否落在雨区里
 var InRain: Callable = Callable()
 # 读取世界侧每秒缓存的背包计数, 字典键为物品定义编号, 值为数量
@@ -57,6 +61,22 @@ var ObjectChildren: Callable = Callable()
 var DrawsInFront: Callable = Callable()
 # 采样物件贴图指定位置的透明度
 var AlphaAt: Callable = Callable()
+# 进屋：在绑定建筑的在屋名单里记一条（id + 名字）并发进屋消息，由视图注入
+var NpcEnterBuilding: Callable = Callable()
+# 出屋：从绑定建筑的在屋名单里移除并发出门消息，由视图注入
+var NpcLeaveBuilding: Callable = Callable()
+# 地点库：按地点种类找最近物件实例，返回 {kind, id, variant, name, cell, dist}，找不到返回空字典
+var PlaceNearest: Callable = Callable()
+# 地点库：求地点实例的可站落脚格，参数为实例字典与自己的物件字典，找不到返回负一格
+var PlaceStandCell: Callable = Callable()
+# 地点库：按当前格取各地点种类最近距离表 {kind -> dist}，地点库拔掉时返回空表
+var PlaceDistances: Callable = Callable()
+# 关系库：按角色 id 取关系轴表 {轴名: 数值}，关系库拔掉时返回空表
+var RelationValues: Callable = Callable()
+# 知识库：按 NPC 表 int id、知识类别 int id 与当前分值表取可念出的内容，拔库时返回空串
+var KnowledgeText: Callable = Callable()
+# 念知识：把一段现成文本走对白层出气泡/聊天，返回 {seconds}
+var SayText: Callable = Callable()
 # 世界视图节点的实例编号, 用作 NPC actor 的 uid 前缀, AI 行为树进度按 uid 记录, 必须与拆件前保持一致
 var ViewId := 0
 # NPC 棋子的逻辑尺寸, 用作头顶动作文字的定位基准

@@ -94,7 +94,7 @@ func TestSplitDefeat() -> void:
 	meta.SetTeams(["剑客"], ["蚌精", "狐灵"])
 	for _heroId in ["蚌精", "狐灵"]:
 		var _unit: Dictionary = meta.BuildHeroUnit(_heroId)
-		meta.SetHeroBattleState(_heroId, float(_unit.MaxHp), float(_unit.maxMp))
+		meta.SetHeroBattleState(_heroId, float(_unit.get("maxHp", 0.0)), float(_unit.maxMp))
 	resetAfterSplitCleared.clear()
 	var _service := BATTLE_SERVICE_SCRIPT.new()
 	_service.set("ModuleRef", StubModule.new())

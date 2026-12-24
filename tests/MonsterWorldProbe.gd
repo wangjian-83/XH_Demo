@@ -50,7 +50,7 @@ func Run() -> void:
 		Finish()
 		return
 	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
-	var _slots: Dictionary = _ledger._slots()
+	var _slots: Dictionary = _ledger.Slots()
 	Check(not _slots.is_empty(), "地图上有怪（%d 只）" % _slots.size())
 	# 选一只离英雄不远，旁边找得到 3 格站位的活怪
 	var _pickedId := ""
@@ -89,9 +89,9 @@ func Run() -> void:
 	Check(not str(_brain.State()).is_empty(), "AI 给出了状态（%s / %s）"
 		% [_brain.State(), _brain.Kind()])
 	# 3) 真在走：等 1.2 秒，格表或迈步必须动一下（巡逻也可能，只要动就不算死桩）
-	var _before: Vector2i = _ledger._slot(_pickedId).get("atCell", _pickedCell)
+	var _before: Vector2i = _ledger.Slot(_pickedId).get("atCell", _pickedCell)
 	await get_tree().create_timer(3.5).timeout
-	var _after: Vector2i = _ledger._slot(_pickedId).get("atCell", _pickedCell)
+	var _after: Vector2i = _ledger.Slot(_pickedId).get("atCell", _pickedCell)
 	Check(_after != _before or bool(_brain.IsMoving()),
 		"怪在按图走（%s -> %s，moving=%s）" % [str(_before), str(_after), str(_brain.IsMoving())])
 	# 4) 英雄走远：执行器不炸，AI 仍可用

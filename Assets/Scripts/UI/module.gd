@@ -34,6 +34,8 @@ func Activate() -> bool:
 	Ui.RegisterView(&"battleItems", "res://Assets/Resources/UI/Battle/BattleItemPanel.tscn")
 	Ui.RegisterView(&"talent", "res://Assets/Resources/UI/Meta/TalentView.tscn")
 	Ui.RegisterView(&"heartMethod", "res://Assets/Resources/UI/Meta/HeartMethodView.tscn")
+	# 建筑内景占位视图（全屏独立虚拟空间，按建筑在屋名单刷 NPC）
+	Ui.RegisterView(&"buildingInterior", "res://Assets/Resources/UI/Building/BuildingInteriorView.tscn")
 	# 订阅打开角色与设置请求 .
 	Events().Subscribe(Topics.CHARACTER_OPEN_REQUESTED, OnCharacterRequested, 0, false, self)
 	Events().Subscribe(Topics.SETTINGS_OPEN_REQUESTED, OnSettingsRequested, 0, false, self)

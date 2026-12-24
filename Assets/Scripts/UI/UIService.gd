@@ -254,6 +254,14 @@ func IsModalOpen() -> bool:
 	return not stack.is_empty()
 
 
+# 是否有 screen 层界面开着（全屏接管画面，如战斗或建筑内景），世界键位要让位 .
+func HasScreenView() -> bool:
+	for _entry in stack:
+		if str(_entry.get("layer", "")) == "screen":
+			return true
+	return false
+
+
 # 是否有会挡输入的模态界面 .
 func IsModalBlocking() -> bool:
 	# 任一项是模态则算阻挡

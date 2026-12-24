@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "desc": "知识库规则表：types 是知识类别（id int、name 中文名）；knowledge 是公共条目（id int、typeId 类别 id、name 中文名、text 内容、weights 可选性格/心情权重）；knowers 是每个 NPC 的类别→候选条目索引（id 为 NPC 表 id，items 每项 typeId 与 itemIds 数组，同类别可列多条候选）。台词里写 {knowledge:类别id} 时取该 NPC 该类别候选的第一条；念知识 recite 在同类别候选里按 weights 打分选一条。",
+  "types": [
+    {
+      "id": 1,
+      "name": "本地传闻"
+    },
+    {
+      "id": 2,
+      "name": "人物"
+    },
+    {
+      "id": 3,
+      "name": "常识"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": 1,
+      "typeId": 1,
+      "name": "客栈在哪",
+      "text": "客栈{place:inn}，门口挂着幌子。",
+      "weights": {
+        "personality.2": 0.5,
+        "personality.3": 0.1
+      }
+    },
+    {
+      "id": 2,
+      "typeId": 2,
+      "name": "癞三其人",
+      "text": "那癞三整日游手好闲，专爱找街坊的麻烦。",
+      "weights": {
+        "personality.3": 0.4,
+        "personality.2": 0.2
+      }
+    },
+    {
+      "id": 3,
+      "typeId": 2,
+      "name": "柳氏其人",
+      "text": "柳家娘子在河边洗衣裳，人很和气。",
+      "weights": {
+        "personality.1": 0.4
+      }
+    },
+    {
+      "id": 4,
+      "typeId": 2,
+      "name": "王二其人",
+      "text": "王二挑担卖货，走南闯北，见多识广。",
+      "weights": {
+        "personality.2": 0.5
+      }
+    },
+    {
+      "id": 5,
+      "typeId": 1,
+      "name": "庙里的传闻",
+      "text": "庙{place:temple}，听说供的那尊像夜里会发光。",
+      "weights": {
+        "personality.1": 0.4,
+        "emotion.happy": 0.2
+      }
+    },
+    {
+      "id": 6,
+      "typeId": 3,
+      "name": "草药常识",
+      "text": "七叶草要趁露水未干时采，药性才足。",
+      "weights": {
+        "personality.1": 0.3
+      }
+    }
+  ],
+  "knowers": [
+    {
+      "id": 1,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            1,
+            5
+          ]
+        },
+        {
+          "typeId": 2,
+          "itemIds": [
+            4
+          ]
+        },
+        {
+          "typeId": 3,
+          "itemIds": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            5
+          ]
+        },
+        {
+          "typeId": 3,
+          "itemIds": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "items": [
+        {
+          "typeId": 2,
+          "itemIds": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            1,
+            5
+          ]
+        },
+        {
+          "typeId": 2,
+          "itemIds": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            5,
+            1
+          ]
+        },
+        {
+          "typeId": 2,
+          "itemIds": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            5
+          ]
+        },
+        {
+          "typeId": 3,
+          "itemIds": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "items": [
+        {
+          "typeId": 3,
+          "itemIds": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "items": [
+        {
+          "typeId": 1,
+          "itemIds": [
+            5,
+            1
+          ]
+        },
+        {
+          "typeId": 3,
+          "itemIds": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "unknownLine": "这个我可说不上来。"
+}

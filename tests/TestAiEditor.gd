@@ -50,6 +50,8 @@ func _initialize() -> void:
 	TestFirstBatchLifestyle()
 	TestSecondBatchConditions()
 	TestFullVocabulary()
+	TestReciteKnowledgeAction()
+	TestScoreSelectorNode()
 	TestPrioritySelector()
 	TestRemovedFsmSurface()
 	TestNodeNote()
@@ -369,7 +371,7 @@ func TestFullVocabulary() -> void:
 	Check(str(page.call("TypeLabel", "npcAngryNear")) == "附近有发怒的 NPC",
 		"npcAngryNear 标签「附近有发怒的 NPC」")
 	var _btTypeVocab: Array = page.DebugTypes("behaviorTree")
-	for _nodeType in ["sequence", "selector", "prioritySelector", "parallel", "randomSelector",
+	for _nodeType in ["sequence", "selector", "prioritySelector", "scoreSelector", "parallel", "randomSelector",
 			"cooldown", "forceSuccess", "forceFail"]:
 		Check(_btTypeVocab.has(_nodeType), "结构类型包含 " + _nodeType)
 	# NPC 图：randomChance / has_item 是人物可用条件，标签走真实下拉。
@@ -437,7 +439,7 @@ func TestFullVocabulary() -> void:
 	_nodes = page.get("nodes")
 	_actionProps = (_nodes[_actionId] as Dictionary).get("props", {})
 	Check(str(_actionProps.get("item", "")) == "85", "useItem 的 ID 写进 item")
-	for _nodeType in ["sequence", "selector", "prioritySelector", "parallel", "randomSelector",
+	for _nodeType in ["sequence", "selector", "prioritySelector", "scoreSelector", "parallel", "randomSelector",
 			"cooldown", "forceSuccess", "forceFail"]:
 		var _newId: String = str(page.DebugAddNode(_nodeType))
 		Check(not _newId.is_empty(), "可添加结构节点 " + _nodeType)
@@ -449,6 +451,98 @@ func TestFullVocabulary() -> void:
 
 
 ## 优先级选择：抽象逻辑节点 + 子节点优先级字段 + 导出保留优先级。
+func TestReciteKnowledgeAction() -> void:
+	print("-- 念知识动作（3.2）")
+	page.DebugSetUnit("daily")
+	page.call("OnNewBt")
+	Check(page.DebugActions().has("recite"), "动作下拉词表包含 recite")
+	var _actionId: String = str(page.DebugAddNode("action"))
+	page.set("selectedId", _actionId)
+	page.call("LoadNodeIntoSidebar", _actionId)
+	page.call("OnBtActionChanged", page.DebugActions().find("recite"))
+	var _nodes: Dictionary = page.get("nodes")
+	var _props: Dictionary = (_nodes[_actionId] as Dictionary).get("props", {})
+	Check(str(_props.get("action", "")) == "recite", "动作下拉可选 recite")
+	var _cat := page.DebugField("fieldCategory") as OptionButton
+	Check(_cat != null and _cat.visible, "recite 有知识类型下拉")
+	if _cat != null:
+		Check(_cat.item_count == 4, "知识类型下拉来自 knowledge.json types（%d 项）" % _cat.item_count)
+		var _hit := -1
+		for _i in range(_cat.item_count):
+			if int(_cat.get_item_metadata(_i)) == 1 and str(_cat.get_item_text(_i)) == "本地传闻":
+				_hit = _i
+				break
+		Check(_hit >= 0, "下拉含类别 1「本地传闻」且值为 int id")
+		if _hit >= 0:
+			_cat.select(_hit)
+			_cat.item_selected.emit(_hit)
+			_nodes = page.get("nodes")
+			_props = (_nodes[_actionId] as Dictionary).get("props", {})
+			Check(int(_props.get("category", 0)) == 1, "知识类型写回 int 类别 id（%s）" % str(_props.get("category", null)))
+	Check(page.DebugField("fieldTarget") is OptionButton, "recite 有目标下拉")
+	Check(page.DebugField("fieldHold") is SpinBox, "recite 有念完停留数值框")
+
+
+func TestScoreSelectorNode() -> void:
+	print("-- 按分选择节点与权重（3.3）")
+	page.DebugSetUnit("daily")
+	page.call("OnNewBt")
+	Check(page.DebugTypes("behaviorTree").has("scoreSelector"), "结构节点词表包含 scoreSelector")
+	var _scoreId: String = str(page.DebugAddNode("scoreSelector"))
+	Check(not _scoreId.is_empty(), "可添加按分选择节点")
+	Check(page.DebugConnect("root", _scoreId), "root -> 按分选择")
+	var _childId: String = str(page.DebugAddNode("action"))
+	Check(page.DebugConnect(_scoreId, _childId), "按分选择 -> 候选分支")
+	page.set("selectedId", _scoreId)
+	page.call("LoadNodeIntoSidebar", _scoreId)
+	var _modePicker := page.DebugField("fieldMode") as OptionButton
+	Check(_modePicker != null, "按分选择有选择方式下拉")
+	if _modePicker != null:
+		Check(_modePicker.item_count == 2, "选择方式有 取分最高 / 按分加权随机 两项")
+		for _i in range(_modePicker.item_count):
+			if str(_modePicker.get_item_metadata(_i)) == "weighted":
+				_modePicker.select(_i)
+				_modePicker.item_selected.emit(_i)
+				break
+		var _nodesW: Dictionary = page.get("nodes")
+		var _propsW: Dictionary = (_nodesW[_scoreId] as Dictionary).get("props", {})
+		Check(str(_propsW.get("mode", "")) == "weighted", "选择方式写回节点（weighted）")
+	# 子节点获得基础分与权重字段；权重行来自性格库 + 情绪表
+	page.set("selectedId", _childId)
+	page.call("LoadNodeIntoSidebar", _childId)
+	Check(page.DebugField("fieldBaseScore") is SpinBox, "按分选择的子节点有基础分数值框")
+	var _pSpin := page.DebugField("fieldScoreWeights_personality_1") as SpinBox
+	var _eSpin := page.DebugField("fieldScoreWeights_emotion_angry") as SpinBox
+	Check(_pSpin != null and _eSpin != null, "权重行含性格维度（personality.1）与情绪（emotion.angry）")
+	if _pSpin != null:
+		_pSpin.value = 0.5
+		_pSpin.value_changed.emit(0.5)
+		_page_wait()
+		var _nodes2: Dictionary = page.get("nodes")
+		var _props2: Dictionary = (_nodes2[_childId] as Dictionary).get("props", {})
+		var _weights: Dictionary = _props2.get("scoreWeights", {})
+		Check(is_equal_approx(float(_weights.get("personality.1", 0.0)), 0.5),
+			"权重写回 personality.1=0.5（%s）" % str(_weights))
+	# 系统键下拉含性格分键
+	var _sysKeys: Array = page.call("SystemKeyOptions")
+	var _hasP1 := false
+	var _refHasP1 := false
+	for _opt in _sysKeys:
+		if _opt is Dictionary and str((_opt as Dictionary).get("value", "")) == "personality.1":
+			_hasP1 = true
+			Check(str((_opt as Dictionary).get("label", "")).contains("文雅"), "系统键 personality.1 显示性格名")
+	for _opt in page.call("ScoreRefOptions"):
+		if _opt is Dictionary and str((_opt as Dictionary).get("value", "")) == "personality.1":
+			_refHasP1 = true
+	Check(_hasP1, "SystemKeyOptions 含 personality.1")
+	Check(_refHasP1, "ScoreRefOptions 含 personality.1")
+
+
+func _page_wait() -> void:
+	# 测试内写回不需要异步等待，保留占位函数避免控件刷新时序依赖
+	pass
+
+
 func TestPrioritySelector() -> void:
 	print("-- 优先级选择（Priority Selector）")
 	page.call("OnNewBt")
@@ -713,7 +807,7 @@ func TestVisualParamsAndBlackboard() -> void:
 		var _complexSummary := str(page.call("NodeSummary", _comboCondId, _btNodes[_comboCondId]))
 		Check(_complexSummary.contains("组合条件"), "组合条件摘要显示中文说明（%s）" % _complexSummary)
 		(_btNodes[_comboCondId] as Dictionary)["props"] = _backup
-	# 社交图：npcNear 的「指定 NPC」显示中文名，存盘仍是 npcAiWife。
+	# 社交图：npcNear 的「指定对象」用统一身份名（角色名 浣衣娘子·柳氏），下拉显示中文名+种类。
 	page.call("OpenPath", REAL_DIR + "/泼皮选目标Bt.json")
 	page.set("selectedId", "condWifeNear")
 	page.call("LoadNodeIntoSidebar", "condWifeNear")
@@ -722,9 +816,9 @@ func TestVisualParamsAndBlackboard() -> void:
 	var _pickedNpcText := ""
 	if _npcPicker != null:
 		for _i in range(_npcPicker.item_count):
-			if str(_npcPicker.get_item_metadata(_i)) == "npcAiWife":
+			if str(_npcPicker.get_item_metadata(_i)) == "5":
 				_pickedNpcText = _npcPicker.get_item_text(_i)
-	Check(_pickedNpcText == "浣衣娘子·柳氏", "NPC 下拉显示中文名（%s）" % _pickedNpcText)
+	Check(_pickedNpcText.begins_with("浣衣娘子·柳氏"), "NPC 下拉显示中文名（%s）" % _pickedNpcText)
 	var _summary := str(page.call("NodeSummary", "condWifeNear", (page.get("nodes") as Dictionary)["condWifeNear"]))
 	Check(_summary.contains("附近有 NPC") and _summary.contains("浣衣娘子"),
 		"条件摘要中文：条件名 + 目标 NPC（%s）" % _summary)

@@ -51,8 +51,8 @@ func Run() -> void:
 	var _units: Dictionary = view.get("npc").get("NpcUnits")
 	var _markers = view.get("npc").get("worldMarkers")
 	# 找泼皮和商贩的真 id（obj.id）。
-	var _rogueId := IdOfVariant(_units, "npcAiRogue")
-	var _vendorId := IdOfVariant(_units, "npcAiVendor")
+	var _rogueId := IdOfVariant(_units, "4")
+	var _vendorId := IdOfVariant(_units, "6")
 	Check(not _rogueId.is_empty() and not _vendorId.is_empty(), "泼皮/商贩已生成")
 	# 门面装配：say_line / deliver_event / actor_of_npc 都在视图 _setup_npc_brain 里灌进 npc_world。
 	var _brain = view.get("npc").get("npcBrain")

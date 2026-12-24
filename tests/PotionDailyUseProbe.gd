@@ -17,7 +17,7 @@ func Run() -> void:
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	var _data = Kernel.GetService("data")
 	var _meta = Kernel.GetService("meta")
-	var _maxHp := float(_meta.HeroSummary("剑客").MaxHp)
+	var _maxHp := float(_meta.HeroSummary("剑客").get("maxHp", 0.0))
 	Check(float(_meta.HeroHp("剑客")) == _maxHp, "新英雄当前血量等于上限")
 	_meta.DamageHero("剑客", 50.0)
 	Check(float(_meta.HeroHp("剑客")) == _maxHp - 50.0, "英雄可以掉血")

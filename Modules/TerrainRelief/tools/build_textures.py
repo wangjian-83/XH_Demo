@@ -1,185 +1,150 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-TerrainRelief 崖壁贴图生成器 —— 参考图 2（ref/cliff_style_reference.png）的水墨崖壁风格。
+TerrainRelief 崖壁贴图生成器 —— 将手绘阶梯岩石立面素材（ref/cliff_rock_source.jpg，风格与项目 rocksA.webp 一致）
+通过动态规划最小误差接缝裁剪（Minimum-Error Boundary Cut）拼成横向、纵向均完全无缝的 1024x512 岩石立面贴图。
 
 用法（任意目录下执行均可，只依赖 Pillow / numpy）:
     python -I build_textures.py
 
 输出:
-    ../textures/cliff_wall.png   1024 x 512，1 纹素 = 1 世界像素（缩放 1.0 时）
-
-贴图分区（纵向，自上而下）:
-    [0,   64)   崖沿带：紧贴崖沿草皮下方略亮的受光带（草皮、波浪黑墨线由着色器画）
-    [64, 448)   崖壁主体：横向、纵向（周期 384）都可平铺，供高崖重复使用
-    [448, 512)  崖脚：碎岩块 + 接地暗影
-
-参考图的画法（放大 ref/ 里的图可以看到）:
-    · 崖壁是大块、边缘柔和的明暗切面（100~250px 宽），不是细碎斑点
-    · 墨线极少、很长、略带弧度，大致竖向流下
-    · 崖沿下方是一条略亮的受光带，黑墨线沿波浪形的边缘走
-调色直接量自参考图:  主体 #3d3226，亮面约 #55452f，暗面约 #32291e，墨线 #1e160f。
+    ../textures/cliff_wall.png   1024 x 512，手绘凿石岩块 + 深墨岩缝 + 缝隙青苔
 """
-import math
 import os
-import random
-
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 
 W, H = 1024, 512
-TOP_H = 64
-BASE_H = 64
-BODY_Y0 = TOP_H
-BODY_Y1 = H - BASE_H
-BODY_H = BODY_Y1 - BODY_Y0          # 384：主体的纵向平铺周期
-
-BASE = np.array([61, 50, 38], np.float32)       # 崖壁主体
-LIGHT = np.array([85, 69, 47], np.float32)      # 亮面
-DARK = np.array([50, 41, 30], np.float32)       # 暗面
-INK = (27, 20, 14)                              # 墨线
-
-SEED = 20261213
 
 
-def periodic_noise(w, h, gw, gh, nrng):
-    """可平铺的低频噪声：小网格铺 3x3 后放大，取中间一块，四边都连续。"""
-    grid = (nrng.random((gh, gw)) * 255).astype(np.uint8)
-    big = Image.fromarray(grid, "L").resize((w * 3, h * 3), Image.BICUBIC)
-    return np.asarray(big.crop((w, h, w * 2, h * 2)), np.float32) / 255.0
+def dp_vertical_seam(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """在重叠条带 (h, ov, 3) 中寻找竖向最小色差接缝，返回每行的切分列下标 (h,)。"""
+    h, ov, _ = a.shape
+    diff = np.sum((a - b) ** 2, axis=2)
+    # 轻微鼓励接缝走在暗色岩缝里，让手绘石块保持完整不被腰斩
+    luma = 0.5 * (np.mean(a, axis=2) + np.mean(b, axis=2))
+    cost = diff + 0.12 * (luma ** 2)
+
+    dp = np.empty((h, ov), dtype=np.float64)
+    back = np.zeros((h, ov), dtype=np.int32)
+    dp[0] = cost[0]
+    for y in range(1, h):
+        prev = dp[y - 1]
+        for x in range(ov):
+            x0 = max(0, x - 1)
+            x1 = min(ov - 1, x + 1)
+            best_i = x0 + int(np.argmin(prev[x0:x1 + 1]))
+            dp[y, x] = cost[y, x] + prev[best_i]
+            back[y, x] = best_i
+
+    seam = np.empty(h, dtype=np.int32)
+    seam[h - 1] = int(np.argmin(dp[h - 1]))
+    for y in range(h - 2, -1, -1):
+        seam[y] = back[y + 1, seam[y + 1]]
+    return seam
 
 
-def wrapped(draw_fn, cx, cy):
-    """在 (cx, cy) 处以及它绕横/纵边界折回来的位置各画一次，保证四边无缝。"""
-    for dx in (-W, 0, W):
-        for dy in (-BODY_H, 0, BODY_H):
-            draw_fn(cx + dx, cy + dy)
+def blend_horizontal_quilted(left: np.ndarray, right: np.ndarray, ov: int) -> np.ndarray:
+    """沿最小误差竖向接缝将 left 与 right 横向拼合（重叠加权仅 3px 羽化，保持手绘墨线锐利）。"""
+    h = left.shape[0]
+    a = left[:, -ov:, :].astype(np.float32)
+    b = right[:, :ov, :].astype(np.float32)
+    seam = dp_vertical_seam(a, b)
+
+    xs = np.arange(ov, dtype=np.float32)[None, :]
+    s = seam[:, None].astype(np.float32)
+    alpha = np.clip((xs - s + 1.5) / 3.0, 0.0, 1.0)[..., None]
+    mid = a * (1.0 - alpha) + b * alpha
+    return np.concatenate([left[:, :-ov, :], mid, right[:, ov:, :]], axis=1)
 
 
-def body_tile(rng, nrng):
-    """崖壁主体瓦片（W x 384，纵横都可平铺）。"""
-    img = np.empty((BODY_H, W, 3), np.float32)
-    img[:] = BASE
-    n_big = periodic_noise(W, BODY_H, 3, 2, nrng)
-    img *= (1.0 + (n_big - 0.5) * 0.10)[..., None]
-
-    # 大块柔和的明暗切面：竖向拉长的多边形，亮面 / 暗面各几个
-    light_mask = Image.new("L", (W, BODY_H), 0)
-    dark_mask = Image.new("L", (W, BODY_H), 0)
-    dl = ImageDraw.Draw(light_mask)
-    dd = ImageDraw.Draw(dark_mask)
-
-    def facet(draw, cx, cy, wid, hei, lean, v):
-        pts = [
-            (cx - wid * 0.5 + lean * 0.2, cy - hei * 0.5),
-            (cx + wid * 0.5 + lean * 0.2, cy - hei * 0.55),
-            (cx + wid * 0.45 - lean * 0.2, cy + hei * 0.55),
-            (cx - wid * 0.55 - lean * 0.2, cy + hei * 0.5),
-        ]
-        draw.polygon(pts, fill=v)
-
-    for _ in range(6):
-        args = (rng.uniform(0, W), rng.uniform(0, BODY_H), rng.uniform(110, 250), rng.uniform(260, 420),
-                rng.uniform(-50, 50), rng.randint(150, 235))
-        wrapped(lambda x, y, a=args: facet(dl, x, y, a[2], a[3], a[4], a[5]), args[0], args[1])
-    for _ in range(5):
-        args = (rng.uniform(0, W), rng.uniform(0, BODY_H), rng.uniform(100, 230), rng.uniform(240, 400),
-                rng.uniform(-50, 50), rng.randint(140, 220))
-        wrapped(lambda x, y, a=args: facet(dd, x, y, a[2], a[3], a[4], a[5]), args[0], args[1])
-
-    ml = np.asarray(light_mask.filter(ImageFilter.GaussianBlur(26)), np.float32) / 255.0
-    md = np.asarray(dark_mask.filter(ImageFilter.GaussianBlur(26)), np.float32) / 255.0
-    kl = (ml * 0.80)[..., None]
-    kd = (md * 0.80)[..., None]
-    img = img * (1.0 - kl) + LIGHT * kl
-    img = img * (1.0 - kd) + DARK * kd
-
-    # 很细的颗粒，免得大色块发闷
-    grain = (nrng.random((BODY_H, W)).astype(np.float32) * 2.0 - 1.0) * 2.5
-    img += grain[..., None]
-    return img
+def make_horizontal_seamless(strip: np.ndarray, target_w: int, ov: int = 84) -> np.ndarray:
+    """把一条比 target_w 宽 ov 像素的横带首尾用最小误差接缝闭合成完全无缝循环带。"""
+    h, w, _ = strip.shape
+    assert w >= target_w + ov
+    # 左边 [0..ov) 与右边 [target_w..target_w+ov) 重叠拼合
+    a = strip[:, target_w:target_w + ov, :].astype(np.float32)
+    b = strip[:, :ov, :].astype(np.float32)
+    seam = dp_vertical_seam(a, b)
+    xs = np.arange(ov, dtype=np.float32)[None, :]
+    s = seam[:, None].astype(np.float32)
+    alpha = np.clip((xs - s + 1.5) / 3.0, 0.0, 1.0)[..., None]
+    out = strip[:, :target_w, :].astype(np.float32).copy()
+    out[:, :ov, :] = a * (1.0 - alpha) + b * alpha
+    return out
 
 
-def ink_layer(rng):
-    """墨线：极少、很长、略带弧度的竖向长线，加几条短的分支。全部画在主体瓦片上。"""
-    tile = Image.new("RGBA", (W, BODY_H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(tile)
-
-    def stroke(x, y, length, lean, width, alpha):
-        pts = [(x, y)]
-        ang = math.pi * 0.5 + lean
-        n = max(3, int(length / 34.0))
-        for _i in range(n):
-            ang += rng.gauss(0.0, 0.10)
-            seg = length / n
-            x += math.cos(ang) * seg
-            y += math.sin(ang) * seg
-            pts.append((x, y))
-        wrapped(lambda cx, cy: d.line([(px + cx - 0, py + cy - 0) for px, py in pts], fill=INK + (alpha,),
-                                       width=width, joint="curve"), 0.0, 0.0)
-
-    for _ in range(7):
-        stroke(rng.uniform(0, W), rng.uniform(0, BODY_H), rng.uniform(170, 340), rng.gauss(0.0, 0.20),
-               rng.choice([1, 2, 2]), rng.randint(170, 225))
-    for _ in range(9):
-        stroke(rng.uniform(0, W), rng.uniform(0, BODY_H), rng.uniform(28, 80), rng.gauss(0.0, 0.45), 1,
-               rng.randint(120, 180))
-    return tile
+def make_vertical_seamless(tile: np.ndarray, target_h: int, ov: int = 68) -> np.ndarray:
+    """通过转置复用竖向最小误差接缝，将高为 target_h + ov 的块闭合成纵向无缝瓦片。"""
+    t = np.transpose(tile, (1, 0, 2))
+    out_t = make_horizontal_seamless(t, target_h, ov)
+    return np.transpose(out_t, (1, 0, 2))
 
 
-def rubble_layer(rng):
-    """崖脚碎岩：带墨线轮廓的小石块，压在最下面几十像素。"""
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    for _ in range(24):
-        cx = rng.uniform(0, W)
-        cy = rng.uniform(H - 26, H + 8)
-        w = rng.uniform(8, 22)
-        h = w * rng.uniform(0.45, 0.70)
-        n = rng.randint(5, 7)
-        pts = []
-        for i in range(n):
-            a = 2.0 * math.pi * i / n + rng.uniform(-0.25, 0.25)
-            r = rng.uniform(0.72, 1.0)
-            pts.append((cx + math.cos(a) * w * r, cy + math.sin(a) * h * r))
-        fill = BASE * 0.7 + LIGHT * 0.3 + rng.uniform(-6.0, 6.0)
-        fill = tuple(int(max(0, min(255, v))) for v in fill)
-        for dx in (-W, 0, W):
-            shifted = [(x + dx, y) for x, y in pts]
-            d.polygon(shifted, fill=fill + (255,))
-            d.line(shifted + [shifted[0]], fill=INK + (190,), width=2)
-    return layer
+def crop_patch(src: Image.Image, box, out_h: int) -> np.ndarray:
+    """裁出岩石立面块并按比例缩放到指定高度，保持岩石横纵比例自然不压扁。"""
+    p = src.crop(box)
+    pw, ph = p.size
+    out_w = max(16, int(round(pw * (out_h / float(ph)))))
+    p = p.resize((out_w, out_h), Image.Resampling.LANCZOS)
+    return np.asarray(p, dtype=np.float32)
+
+
+def build_rock_band(src: Image.Image, band_h: int, flip_order: bool = False) -> np.ndarray:
+    """从原画中抽取 4 段纯手绘立面岩壁（含阶梯石块、深墨裂纹、青苔岩缝）拼成宽 W+84 的连续岩带。"""
+    sw, sh = src.size
+    # 四段全部避开平地与孤石，只取立体层次最丰富的凿石岩壁立面：
+    # p1: 右上大幅阶梯岩柱 + 青苔瀑布缝
+    p1 = crop_patch(src, (int(sw * 0.48), int(sh * 0.05), int(sw * 0.85), int(sh * 0.42)), band_h)
+    # p2: 右侧深切岩墩 + 浓密青苔裂隙
+    p2 = crop_patch(src, (int(sw * 0.72), int(sh * 0.14), int(sw * 0.995), int(sh * 0.56)), band_h)
+    # p3: 左侧垂直刀削岩石立面
+    p3 = crop_patch(src, (int(sw * 0.00), int(sh * 0.25), int(sw * 0.19), int(sh * 0.62)), band_h)
+    # p4: 右下角阶梯状错落石台立面
+    p4 = crop_patch(src, (int(sw * 0.44), int(sh * 0.72), int(sw * 0.98), int(sh * 0.995)), band_h)
+
+    patches = [p1, p2, p3, p4] if not flip_order else [p4, p2[:, ::-1, :], p1, p3[:, ::-1, :]]
+    ov = 52
+    row = patches[0]
+    for nxt in patches[1:]:
+        row = blend_horizontal_quilted(row, nxt, min(ov, nxt.shape[1] // 3))
+    # 确保宽度足够 W + 84 供无缝闭合
+    while row.shape[1] < W + 96:
+        row = blend_horizontal_quilted(row, patches[0], 52)
+    # 缩放到精确的 W + 84 宽
+    img_row = Image.fromarray(np.clip(row, 0, 255).astype(np.uint8), "RGB")
+    img_row = img_row.resize((W + 84, band_h), Image.Resampling.LANCZOS)
+    return make_horizontal_seamless(np.asarray(img_row, dtype=np.float32), W, 84)
 
 
 def build():
-    rng = random.Random(SEED)
-    nrng = np.random.default_rng(SEED)
-
-    # 主体瓦片上下拼两份，再错开 TOP_H 行取 512 行：中段 [64,448) 正好是一个完整周期，
-    # 上下两条带与中段天然连续，没有接缝。
-    tile = np.clip(body_tile(rng, nrng), 0, 255).astype(np.uint8)
-    rgba_tile = Image.fromarray(tile, "RGB").convert("RGBA")
-    rgba_tile = Image.alpha_composite(rgba_tile, ink_layer(rng))
-    stacked = Image.new("RGBA", (W, BODY_H * 3), (0, 0, 0, 0))
-    for _i in range(3):
-        stacked.paste(rgba_tile, (0, BODY_H * _i))
-    full = stacked.crop((0, BODY_H - TOP_H, W, BODY_H - TOP_H + H))
-
-    full = Image.alpha_composite(full, rubble_layer(rng))
-    img = np.asarray(full.convert("RGB"), np.float32)
-
-    # 崖沿带：紧贴崖沿略亮（受光），向下回落到主体色
-    t_top = np.linspace(0.0, 1.0, TOP_H, dtype=np.float32)[:, None, None]
-    img[:TOP_H] *= 1.0 + 0.16 * (1.0 - t_top) ** 1.4
-    # 崖脚：接地暗影
-    t_base = np.linspace(0.0, 1.0, BASE_H, dtype=np.float32)[:, None, None]
-    img[BODY_Y1:] *= 1.0 - 0.30 * t_base ** 1.3
-
-    out_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "textures"))
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    src_path = os.path.normpath(os.path.join(base_dir, "..", "ref", "cliff_rock_source.jpg"))
+    out_dir = os.path.normpath(os.path.join(base_dir, "..", "textures"))
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "cliff_wall.png")
-    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB").save(out_path, optimize=True)
-    print("written", out_path, W, "x", H)
+
+    src = Image.open(src_path).convert("RGB")
+    # 两层不同岩石组合纵向错位拼接（高 320 + 320 -> 重叠 64 -> 576 -> 闭合到 512），
+    # 这样单层 102px 崖壁看到饱满的阶梯凿石与青苔，多层高崖纵向循环也完全无接缝、无重复条纹。
+    band_a = build_rock_band(src, 320, flip_order=False)
+    band_b = build_rock_band(src, 320, flip_order=True)
+    band_b = np.roll(band_b, W // 2, axis=1)
+
+    stacked_t = blend_horizontal_quilted(
+        np.transpose(band_a, (1, 0, 2)),
+        np.transpose(band_b, (1, 0, 2)),
+        64,
+    )
+    stacked = np.transpose(stacked_t, (1, 0, 2))  # (576, 1024, 3)
+    seamless = make_vertical_seamless(stacked, H, 64)
+
+    # 微调对比与色彩，让岩石立面与场景草地、rocksA 保持和谐统一（保留手绘墨线与青苔饱和度）
+    pil_out = Image.fromarray(np.clip(seamless, 0, 255).astype(np.uint8), "RGB")
+    pil_out = ImageEnhance.Contrast(pil_out).enhance(1.06)
+    pil_out = ImageEnhance.Sharpness(pil_out).enhance(1.12)
+    pil_out.save(out_path, optimize=True)
+    print("written", out_path, pil_out.size)
 
 
 if __name__ == "__main__":

@@ -111,6 +111,11 @@ const DIALOGUE_EFFECT := &"dialogue.effect"
 # NPC 交谈请求：payload 是 {npc_id, dialogue, name, portrait, object}。
 # 只说明点到了谁，要开哪段对话。对话怎么往下走由逻辑层处理。
 const NPC_TALK_REQUESTED := &"npc.talkRequested"
+# NPC 进屋（世界侧）：payload = {npcId, npcName, buildingId, buildingName, buildingCell:[x,y], insideCount, inside:[{id,name}]}。
+# 到家走到绑定建筑的大门口后隐藏人物，建筑 insideNpcs 在屋名单 +1（记 id + 名字）并发这条消息。
+const NPC_ENTERED_BUILDING := &"npc.enteredBuilding"
+# NPC 出屋（世界侧）：payload 同上，insideNpcs 在屋名单 -1。
+const NPC_LEFT_BUILDING := &"npc.leftBuilding"
 
 # 事件话题：network.state。
 const NETWORK_STATE := &"network.state"

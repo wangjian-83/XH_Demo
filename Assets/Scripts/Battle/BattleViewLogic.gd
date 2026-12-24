@@ -76,7 +76,7 @@ static func SkillDamageText(skill: Dictionary) -> String:
 			# 倍率, 缺省用技能威力 .
 			var _ratio := float(_effect.get("ratio", skill.get("power", 1.0)))
 			# 固定加值 .
-			var _flat := int(_effect.get("flat", 0))
+			var _flat := roundi(float(_effect.get("flat", 0)))
 			match _kind:
 				"damage":
 					return "%.2f×攻+%d" % [_ratio, _flat]

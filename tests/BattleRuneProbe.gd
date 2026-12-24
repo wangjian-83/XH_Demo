@@ -34,21 +34,21 @@ func Run() -> void:
 	var _r1: Dictionary = _battle.ByUid["r1"]
 	var _r2: Dictionary = _battle.ByUid["r2"]
 	var _r3: Dictionary = _battle.ByUid["r3"]
-	var _hp := {"r1": float(_r1._hp), "r2": float(_r2._hp), "r3": float(_r3._hp)}
+	var _hp := {"r1": float(_r1.get("hp", 0.0)), "r2": float(_r2.get("hp", 0.0)), "r3": float(_r3.get("hp", 0.0))}
 	var _events: Array = _battle.UseItem("雷符", "r1", Vector2i(6, 4))
 	Check(not _events.is_empty(), "雷符投掷结算成功")
-	Check(float(_r1._hp) < _hp._r1 and is_equal_approx(float(_r2._hp), _hp._r2)
-		and is_equal_approx(float(_r3._hp), _hp._r3), "雷符单体：只命中基点敌人")
+	Check(float(_r1.get("hp", 0.0)) < _hp["r1"] and is_equal_approx(float(_r2.get("hp", 0.0)), _hp["r2"])
+		and is_equal_approx(float(_r3.get("hp", 0.0)), _hp["r3"]), "雷符单体：只命中基点敌人")
 	Check(int(_battle.BattleItemsOf("blue").get("雷符", 0)) == 2, "雷符池数 3→2")
 	# 风符：圆形半径 2 —— (6,4) 为基点，2 格外的 r2 也命中，3 格外的 r3 不中。
 	_battle.actedSet.clear()
 	_battle.CurrentUid = "b1"
-	_hp = {"r1": float(_r1._hp), "r2": float(_r2._hp), "r3": float(_r3._hp)}
+	_hp = {"r1": float(_r1.get("hp", 0.0)), "r2": float(_r2.get("hp", 0.0)), "r3": float(_r3.get("hp", 0.0))}
 	_events = _battle.UseItem("风符", "r1", Vector2i(6, 4))
 	Check(not _events.is_empty(), "风符 AOE 结算成功")
-	Check(float(_r1._hp) < _hp._r1, "风符命中基点敌人")
-	Check(float(_r2._hp) < _hp._r2, "风符半径 2 覆盖 2 格外的敌人")
-	Check(is_equal_approx(float(_r3._hp), _hp._r3), "风符半径 2 不波及 3 格外的敌人")
+	Check(float(_r1.get("hp", 0.0)) < _hp["r1"], "风符命中基点敌人")
+	Check(float(_r2.get("hp", 0.0)) < _hp["r2"], "风符半径 2 覆盖 2 格外的敌人")
+	Check(is_equal_approx(float(_r3.get("hp", 0.0)), _hp["r3"]), "风符半径 2 不波及 3 格外的敌人")
 	# 毒雾符：附加中毒。
 	_battle.actedSet.clear()
 	_battle.CurrentUid = "b1"

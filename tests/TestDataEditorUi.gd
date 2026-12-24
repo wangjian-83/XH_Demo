@@ -181,10 +181,10 @@ func TestScalarAndNumMap() -> void:
 		Check(_stats[_firstKey] == _oldValue, "属性表改回原值")
 		Check(_typeOption != null and _typeOption.item_count == 4, "属性行有四个类型选项")
 		if _typeOption != null and _typeOption.item_count == 4:
-			Check(_typeOption.get_item_text(0) == "string", "类型选项 1 是 string")
-			Check(_typeOption.get_item_text(1) == "int", "类型选项 2 是 int")
-			Check(_typeOption.get_item_text(2) == "float", "类型选项 3 是 float")
-			Check(_typeOption.get_item_text(3) == "enum", "类型选项 4 是 enum")
+			Check(_typeOption.get_item_text(0) == "文本", "类型选项 1 是文本")
+			Check(_typeOption.get_item_text(1) == "整数", "类型选项 2 是整数")
+			Check(_typeOption.get_item_text(2) == "小数", "类型选项 3 是小数")
+			Check(_typeOption.get_item_text(3) == "枚举", "类型选项 4 是枚举")
 			_typeOption.select(0)
 			_typeOption.item_selected.emit(0)
 			Check(_stats[_firstKey] is String, "切到 string 后值转为文本")
@@ -265,30 +265,32 @@ func TestLootEditor() -> void:
 
 
 func TestRefPopup() -> void:
-	print("-- 引用多选")
+	print("-- 角色技能等级配置")
 	var _heroKey := RowKey(page, "heroes", "剑客")
 	page.DebugSelectTable("heroes")
 	page.DebugSelectRow(_heroKey)
 	var _store: Variant = page.get("store")
 	var _hero := FindRow(_store.GetData("heroes"), _heroKey)
-	var _original: Array = (_hero.get("skills", []) as Array).duplicate(true)
-	var _controls: Dictionary = page.get("fieldControls")
-	var _pick: Button = _controls.get("skills")
-	Check(_pick != null, "技能列表有选择按钮")
-	if _pick == null:
+	var _before: Dictionary = (_hero.get("skills", {}) as Dictionary).duplicate(true)
+	var _rowsBox: VBoxContainer = page.get("fieldControls").get("skills")
+	Check(_rowsBox != null, "角色技能配置行容器存在")
+	if _rowsBox == null:
 		return
-	_pick.pressed.emit()
-	var _checks: Array = page.get("refPopupChecks")
-	Check(not _checks.is_empty(), "弹窗里有多选项")
-	if _checks.is_empty():
-		return
-	var _first: Dictionary = _checks[0]
-	var _check: CheckBox = _first.get("check")
-	_check.button_pressed = not _check.button_pressed
-	page.call("ConfirmRefPopup")
-	var _changed: Array = _hero.get("skills", [])
-	Check(_changed != _original, "多选结果写回技能列表")
-	_hero["skills"] = _original
+	Check(not (_hero.get("skills", {}) as Dictionary).is_empty(), "角色技能配置按技能到等级映射存储")
+	var _add := FindButton(_rowsBox.get_parent(), "添加")
+	Check(_add != null, "角色技能配置有添加按钮")
+	if _add != null:
+		_add.pressed.emit()
+		var _map: Dictionary = _hero.get("skills", {})
+		Check(_map.size() == _before.size() + 1, "添加后技能条目 +1")
+		var _spin := FindSpin(_rowsBox)
+		Check(_spin != null and _spin.min_value >= 1.0, "技能等级 SpinBox 最低 1")
+		if _spin != null and not _map.is_empty():
+			var _firstKey := str(_map.keys()[0])
+			_spin.value = 3
+			Check(int(_map.get(_firstKey, 0)) == 3, "等级写入")
+	_hero["skills"] = _before
+	page.call("RebuildForm")
 
 
 func TestRefLevelConfig() -> void:

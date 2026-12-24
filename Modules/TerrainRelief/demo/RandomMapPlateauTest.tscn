@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Modules/TerrainRelief/demo/RandomMapPlateauTest.gd" id="1_randtest"]
+
+[node name="RandomMapPlateauTest" type="Node2D"]
+script = ExtResource("1_randtest")

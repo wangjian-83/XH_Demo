@@ -43,6 +43,8 @@ const AUDIO_PREFS := preload("res://Assets/Scripts/Audio/AudioPrefs.gd")
 
 # 世界输入节点脚本,接收点击与拖动摇杆等输入
 const WORLD_INPUT := preload("res://Assets/Scripts/Adventure/WorldInput.gd")
+# NPC 关系调试面板
+const DEBUG_RELATION_PANEL := preload("res://Assets/Scripts/UI/DebugNpcRelationPanel.gd")
 
 # 战斗界面的注册标识
 const VIEW_BATTLE := &"battle"
@@ -180,6 +182,11 @@ var FogLayer = null
 # 世界是否被冻结,冻结时场景节点停止处理
 var worldFrozen := false
 
+# 建筑内景已打开的现实秒数, 超过 30 秒外面没人看得见, NPC 与怪物模拟停掉
+var interiorOpenSeconds := 0.0
+# 内景打开多久后冻结外面的人, 30 秒内照常模拟, 玩家能看见人进出
+const INTERIOR_FREEZE_AFTER := 30.0
+
 # 待处理的遭遇编号
 var PendingEncounterId := ""
 
@@ -270,7 +277,11 @@ func _ready() -> void:
 	Kernel.Events.Subscribe(Topics.NPC_TALK_REQUESTED, Callable(npc, "OnNpcTalkRequested"), 0, false, self)
 	Kernel.Events.Subscribe(Topics.TELEPORT_REQUESTED, OnTeleportRequested, 0, false, self)
 	Kernel.Events.Subscribe(Topics.EMOTION_EVENT, Callable(npc, "OnEmotionEvent"), 0, false, self)
+	# 建筑/洞进入请求：点建筑进全屏内景占位界面（按在屋名单刷 NPC）
+	Kernel.Events.Subscribe(Topics.ROOM_ENTER_REQUESTED, OnRoomEnterRequested, 0, false, self)
 	env.SetupDebugPanel(HudView.DebugPanel)
+	# NPC 关系调试面板: 正式游戏不可见, 按 F10 开关
+	CreateDebugRelationPanel()
 	# 天气件与迷雾和小地图件的创建与 setup 归装载器的层装配,调用方与时机与旧流程一致
 	loader.AssembleViewLayers()
 	HudView.LoadingBegin()
@@ -312,6 +323,11 @@ func SetWorldFrozen(frozen: bool) -> void:
 func _process(delta: float) -> void:
 	if worldFrozen:
 		return
+	# 内景开着的秒数累计, 到 30 秒外面的人停摆
+	if UIMgr.IsLive() and UIMgr.Instance.IsViewOpen(&"buildingInterior"):
+		interiorOpenSeconds += delta
+	else:
+		interiorOpenSeconds = 0.0
 	Pw("天气闸")
 	dig.Tick()
 	# 环境桥给出的渲染步长,大于零时本帧才更新画面
@@ -364,8 +380,10 @@ func _process(delta: float) -> void:
 	HeroView.UpdateHeroWalk(delta)
 	# 各模块逐帧推进队员与 NPC 和怪物行为,并轮询交互
 	team.TickMemberAI(delta)
-	npc.TickNpcUnits(delta)
-	monster.TickMonsterAI(delta)
+	# 内景开着且超过 30 秒时外面的人停摆, 时钟天气照走, 关内景时再一次性对齐
+	if not InteriorPeopleFrozen():
+		npc.TickNpcUnits(delta)
+		monster.TickMonsterAI(delta)
 	if loader.interaction != null:
 		if loader.sim != null:
 			loader.sim.TickInteraction()
@@ -594,6 +612,33 @@ func SnapshotRestoreCraftCapabilities(values: Variant) -> void:
 
 
 # 快照导出挖掘状态数组
+# 各 AI 库的运行时数值, 存进跑局快照（只存值, 不存规则）。
+# 挂 NPC 关系调试面板（隐藏, F10 开关, 只读）
+func CreateDebugRelationPanel() -> void:
+	var _panel: Control = DEBUG_RELATION_PANEL.new()
+	_panel.name = "DebugNpcRelationPanel"
+	_panel.visible = false
+	UiCenter.add_child(_panel)
+
+
+func SnapshotAiLibraries() -> Dictionary:
+	if not AIMgr.IsLive() or AIMgr.Instance == null:
+		return {}
+	if not AIMgr.Instance.has_method("ExportLibrariesState"):
+		return {}
+	var _raw: Variant = AIMgr.Instance.ExportLibrariesState()
+	return _raw if _raw is Dictionary else {}
+
+
+# 从跑局快照还原各 AI 库的运行时数值; 没有存档时由装载期保持初始状态。
+func SnapshotRestoreAiLibraries(state: Variant) -> void:
+	if not AIMgr.IsLive() or AIMgr.Instance == null:
+		return
+	if not AIMgr.Instance.has_method("ImportLibrariesState"):
+		return
+	AIMgr.Instance.ImportLibrariesState(state if state is Dictionary else {})
+
+
 func SnapshotDigState() -> Array:
 	if loader.sim == null:
 		return []
@@ -763,6 +808,39 @@ func TryPlayerMove(cell: Vector2i)-> void:
 # 传送请求到达时转发给输入视图
 func OnTeleportRequested(payload: Variant = null)-> void:
 	InputView.OnTeleportRequested(payload)
+
+# 建筑/洞进入请求：全屏内景占位界面（按这栋建筑的在屋名单刷 NPC），像战斗一样独占画面
+func OnRoomEnterRequested(payload: Variant = null) -> void:
+	if not (payload is Dictionary) or not UIMgr.IsLive():
+		return
+	var _building: Dictionary = {}
+	var _raw: Variant = (payload as Dictionary).get("building", null)
+	if _raw is Dictionary:
+		_building = _raw
+	if UIMgr.Instance.IsViewOpen(&"buildingInterior"):
+		UIMgr.Instance.CloseView(&"buildingInterior")
+	# 内景是覆盖画面的虚拟空间，但世界不冻结：NPC 的 AI 继续跑，进屋出屋照常发生，界面名单跟着事件刷新
+	interiorOpenSeconds = 0.0
+	var _view: UIView = UIMgr.Instance.OpenScreen(&"buildingInterior", {"building": _building})
+	if _view != null:
+		# 关内景时把外面的人一次性对齐到当前时间与天气
+		_view.Closed.connect(func(_v: UIView, _r: Dictionary) -> void:
+			if is_instance_valid(self):
+				AlignNpcAfterInterior())
+
+
+# 内景开着超过 30 秒，外面已经没人看得见，NPC 与怪物模拟停掉；时钟天气不受影响
+func InteriorPeopleFrozen() -> bool:
+	return UIMgr.IsLive() and UIMgr.Instance.IsViewOpen(&"buildingInterior") \
+		and interiorOpenSeconds >= INTERIOR_FREEZE_AFTER
+
+
+# 内景关闭后一次性对齐：每个 NPC 按当前时间、天气和自身状态重新要一次意图，不逐步补拍
+func AlignNpcAfterInterior() -> void:
+	interiorOpenSeconds = 0.0
+	if npc == null:
+		return
+	npc.AlignNpcIntentAfterInterior()
 
 # 同步范围覆盖层的缩放
 func SyncRangeScale()-> void:

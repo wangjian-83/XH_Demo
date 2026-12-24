@@ -250,7 +250,7 @@ func CheckClose(view: Control) -> void:
 	Check(not UIMgr.Instance.IsModalOpen(), "关闭后弹窗栈已空")
 
 
-func FilledCells(grid: GridContainer) -> int:
+func FilledCells(grid: Control) -> int:
 	var _count := 0
 	for _child in grid.get_children():
 		if _child is Button and _child.visible and _child.icon != null:
@@ -258,7 +258,7 @@ func FilledCells(grid: GridContainer) -> int:
 	return _count
 
 
-func HasText(container: Container, text: String) -> bool:
+func HasText(container: Control, text: String) -> bool:
 	for _child in container.get_children():
 		if _child is Label and str(_child.text).contains(text):
 			return true

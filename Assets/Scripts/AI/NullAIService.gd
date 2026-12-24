@@ -69,7 +69,7 @@ func ExpireEvents(_nowSeconds: float) -> void:
 	pass
 
 
-func ApplyEmotionEvent(_actor: Dictionary, _eventId: String, _source: String = "player") -> void:
+func ApplyEmotionEvent(_actor: Dictionary, _eventId: String, _sourceRole: String = "") -> void:
 	pass
 
 

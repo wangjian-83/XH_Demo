@@ -438,6 +438,68 @@ static func Num(value: Variant, fallback: float = 0.0) -> float:
 	return fallback
 
 
+# 把情绪值（情绪名→数值）与性格分（维度 id→数值）合成打分用的系统键表：
+# emotion.<情绪名> / personality.<维度 id>；缺项跳过，非数字按 0 .
+static func ScoreValuesOf(emotionValues: Dictionary, personalityValues: Dictionary) -> Dictionary:
+	var _out: Dictionary = {}
+	for _rawName in emotionValues.keys():
+		_out["emotion." + str(_rawName)] = Num(emotionValues[_rawName], 0.0)
+	for _rawAxis in personalityValues.keys():
+		_out["personality." + str(_rawAxis)] = Num(personalityValues[_rawAxis], 0.0)
+	return _out
+
+
+# 线性打分：基础分 + Σ（当前分值 × 权重系数）；weights 键是 emotion.* / personality.*，values 同键 .
+static func LinearScore(base: float, weights: Variant, values: Dictionary) -> float:
+	var _score := base
+	if not (weights is Dictionary):
+		return _score
+	for _rawKey in (weights as Dictionary).keys():
+		var _key := str(_rawKey)
+		var _coeff := Num((weights as Dictionary)[_rawKey], 0.0)
+		if is_zero_approx(_coeff):
+			continue
+		var _value := Num(values.get(_key, 0.0), 0.0)
+		_score += _value * _coeff
+	return _score
+
+
+# 取分最高的下标，同分取靠前 . 空数组返回 -1 .
+static func BestScoreIndex(scores: Array) -> int:
+	var _best := -1
+	var _bestScore := -INF
+	for _i in range(scores.size()):
+		var _score := Num(scores[_i], 0.0)
+		if _best < 0 or _score > _bestScore:
+			_best = _i
+			_bestScore = _score
+	return _best
+
+
+# 按分加权随机：权重取 max(score, 0)，roll 取 0~1；全为非正分时退回最高分下标 .
+static func WeightedScoreIndex(scores: Array, roll: float) -> int:
+	if scores.is_empty():
+		return -1
+	var _positive: Array = []
+	var _total := 0.0
+	for _i in range(scores.size()):
+		var _weight := maxf(Num(scores[_i], 0.0), 0.0)
+		_positive.append(_weight)
+		_total += _weight
+	if _total <= 0.0:
+		return BestScoreIndex(scores)
+	var _pick := clampf(roll, 0.0, 0.999999) * _total
+	var _acc := 0.0
+	for _i in range(_positive.size()):
+		var _weight := float(_positive[_i])
+		if _weight <= 0.0:
+			continue
+		_acc += _weight
+		if _pick < _acc:
+			return _i
+	return BestScoreIndex(scores)
+
+
 # 取单位 uid .
 static func Uid(unit: Dictionary) -> String:
 	return str(unit.get("uid", "")).strip_edges()

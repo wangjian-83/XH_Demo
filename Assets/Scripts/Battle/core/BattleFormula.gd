@@ -29,6 +29,8 @@ const DEFAULTS := {
 	"randomRange": 0.05,
 	"healRandomRange": 0.0,
 	"minDamage": 1.0,
+	# 技能等级每高 1 级的伤害与治疗数值加成 .
+	"skillLevelBonus": 0.1,
 	# 异常状态概率上下限 .
 	"minAbnormalChance": 0.0,
 	"maxAbnormalChance": 1.0,
@@ -201,6 +203,39 @@ static func Heal(caster: Dictionary, target: Dictionary, skill: Dictionary, rng:
 	if _base > 0.0:
 		_amount = maxi(1, _amount)
 	return {"amount": _amount, "raw": _base, "hit": true, "crit": false, "dodged": false}
+
+
+# 按技能等级放大技能数值：等级 1 为基准，每高 1 级按规则加成放大伤害与治疗的倍率/固定值 .
+static func ScaleSkill(skill: Dictionary, level: int, rules: Dictionary = {}) -> Dictionary:
+	if level <= 1 or skill.is_empty():
+		return skill
+	# 每级加成比例 .
+	var _step := float(Rule(rules, "skillLevelBonus"))
+	if _step == 0.0:
+		return skill
+	# 等级倍率 .
+	var _mult := 1.0 + _step * float(level - 1)
+	# 放大后的技能副本 .
+	var _scaled: Dictionary = skill.duplicate(true)
+	if _scaled.has("power"):
+		_scaled["power"] = float(_scaled.get("power", 1.0)) * _mult
+	if _scaled.has("flat"):
+		_scaled["flat"] = float(_scaled.get("flat", 0.0)) * _mult
+	# 放大伤害与治疗效果的倍率/固定值 .
+	var _effects: Variant = _scaled.get("effects", [])
+	if _effects is Array:
+		for _raw in (_effects as Array):
+			if not (_raw is Dictionary):
+				continue
+			# 当前效果 .
+			var _effect: Dictionary = _raw
+			if not (str(_effect.get("type", "")).to_lower() in ["damage", "truedamage", "heal"]):
+				continue
+			if _effect.has("ratio"):
+				_effect["ratio"] = float(_effect.get("ratio", 1.0)) * _mult
+			if _effect.has("flat"):
+				_effect["flat"] = float(_effect.get("flat", 0.0)) * _mult
+	return _scaled
 
 
 # 状态命中率 .

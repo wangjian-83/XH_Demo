@@ -61,6 +61,11 @@ func IsModalBlocking() -> bool:
 	return false
 
 
+# 是否有 screen 层界面开着, 空块恒 false .
+func HasScreenView() -> bool:
+	return false
+
+
 # 指定界面是否开着, 空块恒 false .
 func IsViewOpen(_viewId: StringName) -> bool:
 	return false

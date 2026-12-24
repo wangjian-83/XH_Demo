@@ -1523,6 +1523,9 @@ func DirectInputAllowed() -> bool:
 		return false
 	if UIMgr.IsLive() and UIMgr.Instance.IsModalBlocking():
 		return false
+	# 战斗或建筑内景等 screen 层界面接管画面时也不收直走
+	if UIMgr.IsLive() and UIMgr.Instance.HasScreenView():
+		return false
 	if hud != null and hud.has_method("IsChatOpen") and bool(hud.IsChatOpen()):
 		return false
 	# 文本框获得焦点时不收直走输入 .

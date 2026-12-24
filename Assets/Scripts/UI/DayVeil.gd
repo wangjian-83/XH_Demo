@@ -5,8 +5,8 @@ extends ColorRect
 
 # 白天颜色 .
 const DAY_TINT := Color(1.0, 1.0, 1.0, 1.0)
-# 夜晚颜色 .
-const NIGHT_TINT := Color(0.46, 0.52, 0.74, 1.0)
+# 夜晚颜色, 深蓝偏黑, 夜里明显变暗 .
+const NIGHT_TINT := Color(0.22, 0.27, 0.46, 1.0)
 
 # 时钟服务 .
 var clock: Variant = null

@@ -64,6 +64,8 @@ const MAP_INDEX := ConstDefine.MAP_INDEX_PATH
 const MONSTER_WORLD := preload("res://Assets/Scripts/Adventure/MonsterWorld.gd")
 # 预加载怪物调度器脚本.
 const MONSTER_SCHEDULER := preload("res://Assets/Scripts/Adventure/MonsterScheduler.gd")
+# 关系库门面, 给怪物/精英的 ctx 喂关系值（与 NPC 同一份）
+const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
 # 预加载采集点判定提供者脚本.
 const GATHER_PROVIDER := preload("res://Assets/Scripts/Adventure/interactions/GatherProvider.gd")
 @warning_ignore("shadowed_global_identifier")
@@ -397,6 +399,14 @@ func SetupMonsterAI() -> void:
 		return MoveMonster(obj, _oldCell, _newCell)
 	_world.TargetIsPlayer = func(obj: Dictionary) -> bool:
 		return MonsterTargetIsPlayer(obj)
+	# 怪物/精英也能看见四类范围、读关系库（与 NPC 共用同一份扫描与关系值）
+	_world.NpcScan = func(cell: Vector2i, radius: float) -> Array:
+		var _npc = Ref("npc")
+		if _npc == null or not _npc.has_method("ScopeScan"):
+			return []
+		return _npc.ScopeScan(cell, radius)
+	_world.RelationValues = func(holder: String, target: String) -> Dictionary:
+		return RELATION_MGR.Instance.Values(holder, target)
 	# 绑定工作点回调,精英去找采集点旁站位.
 	_world.WorkPoint = func(obj: Dictionary) -> Vector2i:
 		return MonsterWorkPoint(obj)

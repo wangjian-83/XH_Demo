@@ -96,13 +96,13 @@ func Run() -> void:
 		"version": 1, "type": "behaviorTree", "unit": "daily", "id": "probeSay",
 		"tree": {"root": {
 			"id": "root", "type": "action", "props": {
-				"action": "say", "line": "vendor.retort", "target": "npcAiRogue"} }}
+				"action": "say", "line": "vendor.retort", "target": "4"} }}
 	}
 	var _sayIntent := _service.ChooseIntentFromTree(_b, {}, _sayTree)
 	var _sayAction: Dictionary = _sayIntent.get("action", {})
 	Fail(str(_sayAction.get("action", "")) == "say", "say action passthrough")
 	Fail(str(_sayAction.get("line", "")) == "vendor.retort", "say line id only")
-	Fail(str(_sayAction.get("target", "")) == "npcAiRogue", "say target id only")
+	Fail(str(_sayAction.get("target", "")) == "4", "say target id only")
 	for _key in _sayAction.keys():
 		Fail(str(_key).find("text") < 0 and str(_key) != "seconds" and str(_key) != "tone",
 				"say AI action carries display field: " + str(_key))

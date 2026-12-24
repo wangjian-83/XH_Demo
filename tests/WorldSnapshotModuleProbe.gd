@@ -36,6 +36,7 @@ func Run() -> void:
 	TestDisabledWithoutProbeFlag()
 	TestTakeAndRestore()
 	TestEventWrites()
+	TestApplyAiLibraries()
 	TestEndRunSkipsExitWrite()
 	TestNotLoadedNoWrite()
 	TestCloseDedupesExitWrite()
@@ -131,6 +132,24 @@ func TestEventWrites() -> void:
 	Check(int(_first.get("fogW", 0)) == 8 and int(_first.get("fogH", 0)) == 8, "写出的雾尺寸 8×8")
 	_module.Teardown()
 	Check(_store.saved.size() == 2, "退树再补写一次")
+	_module.queue_free()
+
+
+func TestApplyAiLibraries() -> void:
+	# 读档恢复：Apply 把快照里的 aiLibraries 状态原样交给宿主回调（1 个参数）
+	var _store := FakeStore.new()
+	var _host := Host()
+	var _got: Array = []
+	_host["restoreAiLibraries"] = func(state: Variant) -> void: _got.append(state)
+	var _module = WORLD_SNAPSHOT.new()
+	_module.name = "SnapshotProbeAiLibraries"
+	add_child(_module)
+	_module.Setup(_host, _store, true)
+	var _state := {"relation": {"values": {"a>b": {"grudge": 5.0}}}}
+	_module.Apply({"aiLibraries": _state})
+	Check(_got.size() == 1, "Apply 调 restoreAiLibraries 一次")
+	Check(_got.size() == 1 and _got[0] is Dictionary and (_got[0] as Dictionary).has("relation"),
+		"restoreAiLibraries 收到快照里的 aiLibraries 参数")
 	_module.queue_free()
 
 

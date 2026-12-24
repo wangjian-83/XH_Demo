@@ -1146,8 +1146,8 @@ func BuildSkillButtons(unit: Dictionary) -> void:
 	for _entry in _rawSkills:
 		# 技能 ID
 		var _skillId := str(_entry.get("id", ""))
-		# 技能定义
-		var _skill := runtime.SkillById(_skillId)
+		# 技能定义, 按单位掌握的最高等级放大 .
+		var _skill := runtime.SkillForCast(unit, _skillId)
 		if _skill.is_empty():
 			continue
 		# 技能描述文本
@@ -1221,7 +1221,7 @@ func SkillRow(unit: Dictionary, skillId: String, skill: Dictionary, entry: Dicti
 	_title.add_child(_nameLabel)
 	# 技能等级标签
 	var _levelLabel := Label.new()
-	_levelLabel.text = "Lv.%d" % int(entry.get("level", 1))
+	_levelLabel.text = "Lv.%d" % maxi(1, int(entry.get("level", 1)))
 	_levelLabel.add_theme_font_size_override("font_size", 12)
 	_levelLabel.add_theme_color_override("font_color", ConstDefine.COLOR_MUTED)
 	_levelLabel.mouse_filter = Control.MOUSE_FILTER_IGNORE

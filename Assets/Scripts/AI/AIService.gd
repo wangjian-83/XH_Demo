@@ -11,11 +11,12 @@ extends RefCounted
 const AI_LOGIC := preload("res://Assets/Scripts/AI/AILogic.gd")
 # 情绪纯计算层：唯一写情绪的地方；这里只做节拍，事件入口与黑板镜像。
 const EMOTION_MODEL := preload("res://Assets/Scripts/AI/EmotionModel.gd")
-# 记忆服务入口。Instance 永远是有效对象，服务被换掉时 bias 固定 1.0，行为不变。
-# 预先加载同名脚本，避免依赖编辑器里的全局类缓存。
-@warning_ignore("shadowed_global_identifier")
-# 记忆入口 .
-const MEMORY_MGR := preload("res://Assets/Scripts/AI/MemoryMgr.gd")
+# 关系库入口：Instance 永远是有效对象，拔掉时取值恒 0。
+const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
+# 知识库入口：Instance 永远是有效对象，拔掉时谁都不掌握知识。
+const KNOWLEDGE_MGR := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeMgr.gd")
+# 性格库入口：Instance 永远是有效对象，拔掉时没有性格分。
+const PERSONALITY_MGR := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityMgr.gd")
 # 节点注册表：框架条件（比较算子）+ 业务条件节点（在雨中 / 靠近主角 …）都按类型 id 派发。
 const NODE_CATALOG := preload("res://Assets/Scripts/AI/nodes/NodeCatalog.gd")
 
@@ -31,15 +32,20 @@ const LOW_HP_RATIO := 0.4
 # 世界侧动作总表：飞行 + 地面怪/日常（走格 / 追 / 打 / 回家）。
 # 行为树的动作叶子命中这张表就原样透传给执行器，不查技能表。
 const WORLD_ACTIONS := ["cruise", "circle", "land", "perch", "takeoff", "flee", "path",
-	"wander", "chase", "engage", "home", "goto", "follow",
+	"wander", "chase", "engage", "home", "goto", "follow", "approach",
 	"patrolRoute", "guardPoint", "face", "sit", "sleep", "work", "eat", "useObject", "talk",
 	# 社交动作（2026-11-15）：对着另一个 NPC / 可破坏物做事，情绪结果全部发 EMOTION_EVENT。
 	# perform 是通用表演动作：type 决定目标筛选与默认情绪包，anim 是表现 key（角色各播各的动画）。
 	"provoke", "soothe", "perform", "vandalize", "hide",
 	# 对话动作（2026-11-16）：AI 只给台词 ID/目标，执行器取文本显示并按事件 ID 投递。
-	"say"]
+	"say",
+	# 念知识动作（2026-12-24）：按知识类别 id 查说话人自己的索引，没有该类别时动作失败可落下一分支。
+	"recite"]
 # 棋战动作：不走技能表，原样交给棋战计划器（防御/撤退/道具）。
 const BATTLE_ACTIONS := ["defend", "retreat", "useItem"]
+# 带目标的世界动作：动作没写目标（target 空且没写 targetTags）时从黑板 target.npc 沿用已记下的目标。
+const TARGET_ACTIONS := ["follow", "flee", "chase", "engage", "face", "approach",
+	"provoke", "soothe", "perform", "guardPoint", "talk", "recite"]
 
 # 所属模块 .
 var module: Variant = null
@@ -361,7 +367,42 @@ func ContextWithBb(actor: Dictionary, context: Dictionary) -> Dictionary:
 			# 遍历情绪名, 写入对应 emotion.* 键
 			for _name in _values.keys():
 				_board["emotion." + str(_name)] = _values[_name]
+		# 性格分镜像成只读 personality.<轴id>；换人/拔库后旧键清掉
+		var _personalityScores: Dictionary = {}
+		var _personalityIdText := str(actor.get("npcId", "")).strip_edges()
+		if not _personalityIdText.is_empty() and _personalityIdText.is_valid_int():
+			_personalityScores = PERSONALITY_MGR.Instance.Scores(int(_personalityIdText))
+		var _stalePersonalityKeys: Array = []
+		for _anyKey in _board.keys():
+			if str(_anyKey).begins_with("personality."):
+				_stalePersonalityKeys.append(_anyKey)
+		for _anyKey in _stalePersonalityKeys:
+			_board.erase(_anyKey)
+		for _axisId in _personalityScores.keys():
+			_board["personality." + str(_axisId)] = float(_personalityScores[_axisId])
 		_board["self.state"] = str(_ctx.get("selfState", ""))
+		# 关系按 NPC 表 id 存, actor 带 npcId 时用它, 否则退回黑板键
+		var _owner := str(actor.get("npcId", "")).strip_edges()
+		if _owner.is_empty():
+			_owner = _key
+		# 对社交目标的关系值镜像成 relation.* 只读键, 目标来自黑板 target.npc
+		# 只有关系库里有记录的对象才镜像（读不建记录；没记录就没有 relation.*）。
+		var _relationAxes: Array = RELATION_MGR.Instance.AxisNames()
+		var _target := str(_board.get("target.npc", "")).strip_edges()
+		var _relationView: Dictionary = {}
+		if not _relationAxes.is_empty() and not _target.is_empty():
+			_relationView = RELATION_MGR.Instance.Values(_owner, _target)
+		# 先清掉旧镜像键（换目标或关系记录消失时不残留）
+		var _staleRelationKeys: Array = []
+		for _anyKey in _board.keys():
+			if str(_anyKey).begins_with("relation."):
+				_staleRelationKeys.append(_anyKey)
+		for _anyKey in _staleRelationKeys:
+			_board.erase(_anyKey)
+		if not _relationView.is_empty():
+			for _axisName in _relationAxes:
+				var _axisText := str(_axisName)
+				_board["relation." + _axisText] = float(_relationView.get(_axisText, 0.0))
 	return _ctx
 
 
@@ -493,7 +534,8 @@ func SeedBlackboardDefaults(definition: Dictionary, ctx: Dictionary) -> void:
 			continue
 		# 取变量键名, 跳过空键 / emotion.* 键 / 已有值的键
 		var _key := str((_entry as Dictionary).get("key", "")).strip_edges()
-		if _key.is_empty() or _key.begins_with("emotion.") or _board.has(_key):
+		if _key.is_empty() or _key.begins_with("emotion.") or _key.begins_with("relation.") \
+				or _key.begins_with("personality.") or _board.has(_key):
 			continue
 		_board[_key] = (_entry as Dictionary).get("default", 0)
 
@@ -552,7 +594,7 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 	# 类型原名优先匹配内置节点, 全小写写法兜底
 	var _nodeType := _nodeTypeRaw if _nodeTypeRaw in [
 		"sequence", "selector", "prioritySelector", "condition", "action", "wait", "skip",
-		"inverter", "repeat", "subtree", "parallel", "randomSelector", "cooldown",
+		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "cooldown",
 		"forceSuccess", "forceFail"] else _nodeTypeRaw.to_lower()
 	# 取节点 id, 作为叶子状态名的兜底
 	var _nodeId := str(_dictNode.get("id", "")).strip_edges()
@@ -703,6 +745,59 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 			# 按随机数映射到子节点下标, 只执行被选中的那一支
 			var _index := mini(int(floor(_roll * float(_children.size()))), _children.size() - 1)
 			return RunBtNode(_children[_index], actor, ctx, depth + 1, budget)
+		"scoreSelector":
+			# 按分选择：先用纯条件预判淘汰做不到的分支，再按 基础分 + Σ(当前分值 × 权重) 选
+			if _children.is_empty():
+				return BtResult(false)
+			var _bb := AILogic.BlackboardOf(ctx)
+			var _candidates: Array = []
+			for _i in range(_children.size()):
+				var _child: Variant = _children[_i]
+				if not BtCandidatePossible(_child, actor, ctx, depth + 1):
+					continue
+				var _childProps: Dictionary = AsDict((_child as Dictionary).get("props", {})) 					if _child is Dictionary else {}
+				var _base := Num(_childProps.get("baseScore", 0), 0.0)
+				var _score := AILogic.LinearScore(_base, _childProps.get("scoreWeights", {}), _bb)
+				_candidates.append({"index": _i, "node": _child, "score": _score})
+			if _candidates.is_empty():
+				return BtResult(false)
+			# 按分从高到低排，同分保持连线顺序
+			var _ranked: Array = _candidates.duplicate()
+			_ranked.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+				if is_equal_approx(float(a.get("score", 0.0)), float(b.get("score", 0.0))):
+					return int(a.get("index", 0)) < int(b.get("index", 0))
+				return float(a.get("score", 0.0)) > float(b.get("score", 0.0)))
+			var _mode := str(_props.get("mode", "max")).strip_edges().to_lower()
+			var _order: Array = _ranked
+			if _mode == "weighted":
+				var _byIndex: Dictionary = {}
+				var _scores: Array = []
+				var _indexList: Array = []
+				for _rawCand in _candidates:
+					var _cand: Dictionary = _rawCand
+					var _cIndex := int(_cand.get("index", 0))
+					_byIndex[_cIndex] = _cand
+					_indexList.append(_cIndex)
+					_scores.append(float(_cand.get("score", 0.0)))
+				var _roll := 0.0
+				var _rawRoll: Variant = ctx.get("roll", null)
+				if _rawRoll is int or _rawRoll is float:
+					_roll = clampf(float(_rawRoll), 0.0, 0.999999)
+				var _pickedPos := AILogic.WeightedScoreIndex(_scores, _roll)
+				if _pickedPos >= 0 and _pickedPos < _indexList.size():
+					var _pickedIndex := int(_indexList[_pickedPos])
+					_order = []
+					if _byIndex.has(_pickedIndex):
+						_order.append(_byIndex[_pickedIndex])
+					for _rawRank in _ranked:
+						if int((_rawRank as Dictionary).get("index", -1)) == _pickedIndex:
+							continue
+						_order.append(_rawRank)
+			for _rawCand in _order:
+				var _result := RunBtNode((_rawCand as Dictionary).get("node", null), actor, ctx, depth + 1, budget)
+				if bool(_result.get("halt", false)) or bool(_result.get("success", false)):
+					return _result
+			return BtResult(false)
 		"cooldown":
 			# 冷却：黑板记 cd.<key> 时间戳；冷却中整支失败，成功动作后刷新时间戳。
 			if _children.is_empty():
@@ -745,6 +840,86 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 			return BtResult(false)
 		_:
 			return BtResult(false, {}, false, _nodeId)
+
+
+# 候选分支硬条件预判：只跑条件 / 组合结构，不执行动作、不写黑板。
+# 候选分支里条件成立、动作叶子视为“可执行”，用来在做打分前淘汰做不到的分支。
+func BtCandidatePossible(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int) -> bool:
+	if depth > MAX_DEPTH or not (node is Dictionary):
+		return false
+	var _dictNode: Dictionary = node
+	var _typeRaw := str(_dictNode.get("type", "")).strip_edges()
+	var _nodeType := _typeRaw if _typeRaw in [
+		"sequence", "selector", "prioritySelector", "condition", "action", "wait", "skip",
+		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "cooldown",
+		"forceSuccess", "forceFail"] else _typeRaw.to_lower()
+	var _props := AsDict(_dictNode.get("props", {}))
+	var _children := AsArray(_dictNode.get("children", []))
+	var _bizNode := NODE_CATALOG.Business(_typeRaw)
+	if _bizNode == null:
+		_bizNode = NODE_CATALOG.Business(_nodeType)
+	if _bizNode != null:
+		return _bizNode.Evaluate(_props, actor, ctx, LOW_HP_RATIO)
+	match _nodeType:
+		"condition":
+			return CheckCondition(_props, actor, ctx)
+		"action", "wait", "skip":
+			return true
+		"sequence":
+			if _children.is_empty():
+				return false
+			for _child in _children:
+				if not BtCandidatePossible(_child, actor, ctx, depth + 1):
+					return false
+			return true
+		"selector", "prioritySelector", "randomSelector", "scoreSelector":
+			for _child in _children:
+				if BtCandidatePossible(_child, actor, ctx, depth + 1):
+					return true
+			return false
+		"parallel":
+			for _child in _children:
+				if not BtCandidatePossible(_child, actor, ctx, depth + 1):
+					return false
+			return true
+		"inverter":
+			if _children.is_empty():
+				return false
+			return not BtCandidatePossible(_children[0], actor, ctx, depth + 1)
+		"repeat":
+			if _children.is_empty():
+				return false
+			return BtCandidatePossible(_children[0], actor, ctx, depth + 1)
+		"subtree":
+			var _ref := str(_props.get("tree", "")).strip_edges()
+			if _ref.is_empty():
+				return false
+			var _definition := LoadTree(_ref)
+			if _definition.is_empty():
+				return false
+			var _tree: Variant = _definition.get("tree", null)
+			if not (_tree is Dictionary) or not ((_tree as Dictionary).get("root", null) is Dictionary):
+				return false
+			return BtCandidatePossible((_tree as Dictionary).get("root", null), actor, ctx, depth + 1)
+		"cooldown":
+			if _children.is_empty():
+				return false
+			var _cdKey := str(_props.get("key", "")).strip_edges()
+			var _seconds := maxf(Num(_props.get("seconds", 0), 0.0), 0.0)
+			var _rawBoard: Variant = ctx.get("bb", null)
+			if not _cdKey.is_empty() and _rawBoard is Dictionary:
+				var _stampKey := "cd." + _cdKey
+				var _now := float(Time.get_ticks_msec()) / 1000.0
+				var _last := float((_rawBoard as Dictionary).get(_stampKey, -1.0e12))
+				if _now - _last < _seconds:
+					return false
+			return BtCandidatePossible(_children[0], actor, ctx, depth + 1)
+		"forceSuccess":
+			return true
+		"forceFail":
+			return false
+		_:
+			return false
 
 
 # 构造节点返回 .
@@ -806,15 +981,25 @@ func RunActionNode(props: Dictionary, actor: Dictionary, ctx: Dictionary) -> Dic
 		_:
 			# 世界侧动作（飞行 / 走格 / 追 / 打 / 回家）：AI 层只透传，执行器解释。
 			if WORLD_ACTIONS.has(_actionKindRaw) or WORLD_ACTIONS.has(_actionKind):
-				# 世界侧动作原样透传, 社交动作目标为空时从黑板 target.npc 补
+				# 世界侧动作原样透传；目标类动作没写目标时从黑板 target.npc 沿用已记下的目标
 				var _worldAction: Dictionary = ActionProps(props)
-				# 社交目标可以由图里的 set 写入黑板 target.npc；动作参数 target 为空时从黑板补。
-				if (_actionKind == "provoke" or _actionKind == "soothe" or _actionKind == "perform") \
-						and str(_worldAction.get("target", "")).strip_edges().is_empty():
-					# 取黑板, 有 target.npc 时补到动作参数 target
+				# 动作写了 target 或 targetTags 就按动作自己的；都没写才沿用黑板 target.npc。
+				var _tagsRaw: Variant = _worldAction.get("targetTags", null)
+				var _hasTags := (_tagsRaw is Array and not (_tagsRaw as Array).is_empty()) \
+					or (_tagsRaw is String and not str(_tagsRaw).strip_edges().is_empty())
+				if TARGET_ACTIONS.has(_actionKind) \
+						and str(_worldAction.get("target", "")).strip_edges().is_empty() \
+						and not _hasTags:
 					var _board: Variant = ctx.get("bb", null)
 					if _board is Dictionary and (_board as Dictionary).has("target.npc"):
 						_worldAction["target"] = str((_board as Dictionary).get("target.npc", ""))
+				# 念知识：先看说话人自己的类别→条目索引，没有这类内容就不说，动作失败让父选择器继续下一分支。
+				if _actionKind == "recite":
+					var _speakerId := int(Num(actor.get("npcId", 0), 0.0))
+					var _typeId := int(Num(_worldAction.get("category", 0), 0.0))
+					if _speakerId <= 0 or _typeId <= 0 \
+							or KNOWLEDGE_MGR.Instance.TextOfType(_speakerId, _typeId).is_empty():
+						return BtResult(false)
 				return BtResult(true, _worldAction, true)
 			return BtResult(false)
 
@@ -837,7 +1022,9 @@ func WriteBlackboard(kind: String, props: Dictionary, ctx: Dictionary) -> Dictio
 		return BtResult(false)
 	# 情绪只能由情绪层（事件 + 衰减）写；行为节点最多发事件，不能直接改分。
 	# self.* 是执行器每拍镜像的只读事实（当前对外状态名），同样禁止图里写入。
-	if _key.begins_with("emotion.") or _key.begins_with("self."):
+	# relation.* 是关系库每拍镜像的只读键，同样禁止写入。
+	if _key.begins_with("emotion.") or _key.begins_with("self.") \
+			or _key.begins_with("relation.") or _key.begins_with("personality."):
 		return BtResult(false)
 	# 收窄黑板字典
 	var _board: Dictionary = _rawBoard
@@ -848,16 +1035,46 @@ func WriteBlackboard(kind: String, props: Dictionary, ctx: Dictionary) -> Dictio
 	return BtResult(true)
 
 
+# 导出各库的运行时数值（存档用）：只存算出来的值, 不存规则。
+# 情绪板与各库都带上, 读档时原样灌回去; 没有存档就从规则初始值重来。
+func ExportLibrariesState() -> Dictionary:
+	var _out: Dictionary = {}
+	if emotionModel != null:
+		_out["emotion"] = {"values": emotionModel.values.duplicate(true)}
+	_out["relation"] = RELATION_MGR.Instance.ExportState()
+	_out["knowledge"] = KNOWLEDGE_MGR.Instance.ExportState()
+	_out["personality"] = PERSONALITY_MGR.Instance.ExportState()
+	return _out
+
+
+# 导入各库的运行时数值（读档用）；缺项按空处理, 等于回初始状态。
+func ImportLibrariesState(state: Dictionary) -> void:
+	if emotionModel != null:
+		emotionModel.values.clear()
+		var _emo: Variant = state.get("emotion", null)
+		if _emo is Dictionary:
+			var _values: Variant = (_emo as Dictionary).get("values", null)
+			if _values is Dictionary:
+				for _key in (_values as Dictionary).keys():
+					var _board: Variant = (_values as Dictionary)[_key]
+					if _board is Dictionary:
+						emotionModel.values[str(_key)] = (_board as Dictionary).duplicate(true)
+	RELATION_MGR.Instance.ImportState(state.get("relation", {}) if state.get("relation", null) is Dictionary else {})
+	KNOWLEDGE_MGR.Instance.ImportState(state.get("knowledge", {}) if state.get("knowledge", null) is Dictionary else {})
+	PERSONALITY_MGR.Instance.ImportState(state.get("personality", {}) if state.get("personality", null) is Dictionary else {})
+
+
 # 情绪节拍：世界侧每个逻辑拍调一次（现实秒）。
 func TickEmotions(deltaSeconds: float) -> void:
 	if emotionModel != null:
 		emotionModel.Tick(deltaSeconds)
+	# 关系随同一节拍衰减, 库拔掉时是空实现空转
+	RELATION_MGR.Instance.Tick(deltaSeconds)
 
 
 # 情绪事件入口：actor 上的性格系数从 emotions.json 取（缺省 default）。
-# 记忆影响：冲量乘上 MemoryMgr 的 bias（服务被换成空实现时 bias 固定 1.0，结果和没接记忆时一样），
-# 同时给记忆层记一笔（空实现只写内存表）。source 标记记忆来源，默认 player，兼容旧调用。
-func ApplyEmotionEvent(actor: Dictionary, eventId: String, source: String = "player") -> void:
+# source_role 是关系对象（角色）id：NPC 表 id 或玩家角色 id；为空只改情绪不写关系。
+func ApplyEmotionEvent(actor: Dictionary, eventId: String, source_role: String = "") -> void:
 	if emotionModel == null or actor.is_empty():
 		return
 	# 取 actor 黑板键, 空键直接返回
@@ -866,29 +1083,16 @@ func ApplyEmotionEvent(actor: Dictionary, eventId: String, source: String = "pla
 		return
 	# 取性格名, 缺省 default
 	var _personality := str(actor.get("personality", "default"))
-	# 取记忆偏置倍率并记录一次记忆事件
-	var _bias: float = MEMORY_MGR.Instance.Bias(_key, source)
-	MEMORY_MGR.Instance.Remember(_key, eventId, source)
-	# 性格系数 × 记忆偏置：情绪层算法不动，把每个情绪的基础系数乘上 bias 再传入。
-	# 覆盖面 = 情绪板 + 性格表的名字（default 性格表是空的，必须在这里补齐系数，
-	# 否则空表会把偏置吞掉；两边都没覆盖到的名字在情绪层仍按系数 1.0 落地，与缝线前一致）。
+	# 关系按 NPC 表 id 记事件：关系是「自己 → 事件来源」
+	var _npcId := str(actor.get("npcId", "")).strip_edges()
+	if not _npcId.is_empty():
+		# 关系按「角色」记：对象是来源角色 id（NPC 表 id / 玩家角色 id），不是来源类别字面量
+		var _relationTarget := source_role.strip_edges()
+		if not _relationTarget.is_empty():
+			RELATION_MGR.Instance.ApplyEvent(_npcId, _relationTarget, eventId)
+	# 情绪层算法不动, 性格系数按 actor 性格档传入
 	var _coeffs: Dictionary = emotionModel.PersonalityCoeffs(_personality)
-	# 收集需要补系数的情绪名, 情绪板与性格表两边的名字都算
-	var _names := {}
-	# 情绪板里的情绪名加入集合
-	for _rawName in emotionModel.Values(_key).keys():
-		_names[str(_rawName)] = true
-	# 性格系数表里的情绪名也加入集合
-	for _rawName in _coeffs.keys():
-		_names[str(_rawName)] = true
-	# 构造缩放后的系数表, 每个系数乘上记忆偏置
-	var _scaled: Dictionary = {}
-	# 遍历情绪名, 非数字系数按 1.0 处理
-	for _emotionName in _names.keys():
-		# 取基础系数, 缺省 1.0
-		var _base: Variant = _coeffs.get(_emotionName, 1.0)
-		_scaled[_emotionName] = (float(_base) if (_base is int or _base is float) else 1.0) * _bias
-	emotionModel.ApplyEvent(_key, eventId, _scaled)
+	emotionModel.ApplyEvent(_key, eventId, _coeffs)
 
 
 # 这个角色的情绪值（只读快照，测试和预览用）。

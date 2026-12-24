@@ -130,12 +130,14 @@
               "type": "action",
               "props": {
                 "action": "follow",
-                "target": "actor",
                 "stop": 2,
                 "repath": 0.5,
                 "speed": 130,
                 "stateName": "moved",
-                "note": "感动跟随：跟着主角保持一点距离（停 2 格，0.5 秒重算一次路径）"
+                "note": "感动跟随：跟着玩家角色（类别=玩家角色，最近的）保持一点距离",
+                "targetTags": [
+                  "player"
+                ]
               }
             }
           ]

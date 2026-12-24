@@ -11,7 +11,18 @@ const KIND_DICT := "dict"
 const KIND_SINGLE := "single"
 
 # 编辑器分组页签的顺序, 与每张表的 group 字段对应
-const GROUPS := ["战斗与角色", "物品与养成", "掉落与地图", "场景与交互"]
+const GROUPS := ["战斗与角色", "物品与养成", "掉落与地图", "场景与交互", "库"]
+
+# 属性键的中文显示名, 编辑器下拉只显示中文, 存盘仍写英文键
+const STAT_KEY_LABELS := {
+	"atk": "攻击", "atkPct": "攻击%",
+	"maxHp": "生命上限", "maxHpPct": "生命%",
+	"maxMp": "法力上限",
+	"def": "防御", "defPct": "防御%",
+	"speed": "速度", "speedPct": "速度%",
+	"crit": "暴击", "dodge": "闪避", "critDamage": "暴伤",
+	"thorns": "反伤", "skillDamage": "技能伤害",
+}
 
 # 所有数据表的结构定义, 每项声明文件路径, 表类型, 主键与字段分组
 const TABLES := [
@@ -30,7 +41,7 @@ const TABLES := [
 				# 基础组字段只有主键与名称
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 				],
 			},
@@ -78,6 +89,8 @@ const TABLES := [
 					{"key": "randomRange", "label": "伤害浮动 ±", "type": "float"},
 					{"key": "healRandomRange", "label": "治疗浮动 ±", "type": "float"},
 					{"key": "minDamage", "label": "最低伤害", "type": "float"},
+					{"key": "skillLevelBonus", "label": "技能每级加成", "type": "float", "default": 0.1,
+						"hint": "技能等级每高 1 级，伤害/治疗的倍率与固定值 ×(1+该值)；等级 1 为基准"},
 					{"key": "minAbnormalChance", "label": "异常命中下限", "type": "float"},
 					{"key": "maxAbnormalChance", "label": "异常命中上限", "type": "float"},
 					{"key": "frightenedDamageBonus", "label": "恐惧伤害修正", "type": "float"},
@@ -154,7 +167,7 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 主键, 名称, 称号, 描述, 图标与立绘字段
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "title", "label": "称号", "type": "string"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -233,12 +246,13 @@ const TABLES := [
 						"hint": "只写要改的部分；全空 = 地面走路 300 像素/秒（与旧行为一致）"},
 				],
 			},
-			# 技能组, 技能列表与反击技能, 反击技能留空时使用普通攻击
+			# 技能组, 技能配置与反击技能, 反击技能留空时使用普通攻击
 			{
 				"title": "技能",
 				"fields": [
-					# 技能组, 技能列表与反击技能引用, 反击技能候选为任意技能
-					{"key": "skills", "label": "技能列表", "type": "refList", "ref": "skills"},
+					# 技能配置为技能到等级的映射, 每个技能可独立设该角色的掌握等级
+					{"key": "skills", "label": "技能配置", "type": "refLevelMap", "ref": "skills", "minLevel": 1,
+						"hint": "左边选技能，右边填该角色掌握的技能等级（最低 1）；主动释放取掌握的最高等级"},
 					{"key": "counterSkillId", "label": "反击技能", "type": "ref", "ref": "skills",
 						"hint": "受击反击时释放的技能；留空用普攻。可选任意技能（攻击/防御/治疗），反击只能作用原攻击者或自身"},
 				],
@@ -273,7 +287,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id", "hint": "int 主键；按添加顺序自动分配，不可更改"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "int 主键；按添加顺序自动分配，不可更改"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 				],
@@ -310,7 +324,7 @@ const TABLES := [
 				# 基础组字段, 主键自动分配不可更改, 名称与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id",
+					{"key": "id", "label": "编号", "type": "id",
 						"hint": "int 主键；按添加顺序自动分配，不可更改"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -351,8 +365,8 @@ const TABLES := [
 							{"key": "skillId", "label": "技能", "type": "ref", "ref": "skills",
 								"inline": true, "compact": true, "inlineMinWidth": 110,
 								"allowEmpty": false, "visibleIf": {"key": "type", "in": ["skill"]}},
-							# 技能等级默认 1, 仅在类型为技能时显示
-							{"key": "level", "label": "等级", "type": "int", "default": 1,
+							# 技能等级默认 1, 最低 1, 仅在类型为技能时显示
+							{"key": "level", "label": "等级", "type": "int", "default": 1, "min": 1,
 								"inline": true, "compact": true, "inlineMinWidth": 56,
 								"visibleIf": {"key": "type", "in": ["skill"]}},
 						]},
@@ -381,13 +395,16 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 技能基础字段, 主键, 名称, 描述与类别枚举
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 					# 类别枚举, 普攻, 物理, 法术, 以及标签与权重
 					{"key": "category", "label": "类别", "type": "enum", "options": [["basic", "普攻"], ["physical", "物理"], ["magic", "法术"]], "default": "physical"},
 					{"key": "tags", "label": "标签", "type": "stringList", "hint": "一行一个，如 attack / flame"},
 					{"key": "weight", "label": "权重", "type": "int", "default": 100},
+					# 技能自身等级, 缺省 1, 最低 1
+					{"key": "level", "label": "技能等级", "type": "int", "default": 1, "min": 1,
+						"hint": "技能自身等级（最低 1）；主动释放时有效等级不低于它，角色配置/天赋/心法掌握更高时取最高"},
 				],
 			},
 			# 索敌组, 目标, 目标阵营, 选敌模式, 覆盖形状与射程
@@ -504,7 +521,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 				],
@@ -565,8 +582,8 @@ const TABLES := [
 				# 基础组字段, 主键, 唯一标签, 名称与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 				],
@@ -620,8 +637,8 @@ const TABLES := [
 				# 基础组字段, 主键, 唯一标签, 名称与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 				],
@@ -672,7 +689,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 描述与任务物品爆率倍率
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "description", "label": "描述", "type": "text"},
 					# 物品爆率倍率只对收集目标的原概率相乘, 1 表示不提升
@@ -719,8 +736,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 唯一标签, 名称, 类别, 品质, 价格与分类相关类型
-					{"key": "id", "label": "ID", "type": "id", "hint": "int 主键；按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "int 主键；按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true, "hint": "游戏内显示的名字"},
 					# 类别枚举, 覆盖角色, 装备, 技能, 法器, 天赋, 心法, 材料, 消耗品, 符文与图纸
 					{"key": "category", "label": "类别", "type": "enum", "default": "character", "options": [
@@ -919,7 +936,7 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 名称, 图标, 描述与稀有度
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -960,7 +977,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 图标与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -995,7 +1012,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 图标, 描述, 节点上限与技能标签
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -1043,7 +1060,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 图标与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -1081,6 +1098,9 @@ const TABLES := [
 							{"key": "skillId", "label": "技能", "type": "ref", "ref": "skills", "allowEmpty": false},
 							{"key": "chance", "label": "触发几率", "type": "float", "default": 0.3,
 								"hint": "0~1，默认 0.3；每个命中目标对这条技能独立掷一次"},
+							# 触发技能等级, 缺省 1 为基准, 最低 1
+							{"key": "level", "label": "技能等级", "type": "int", "default": 1, "min": 1,
+								"hint": "触发时按该等级释放；1 为基准，每高 1 级按战斗规则的技能每级加成放大"},
 						]},
 				],
 			},
@@ -1102,7 +1122,7 @@ const TABLES := [
 			{
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					# 名称提示为行标识, 装备类型对应武器, 护甲与饰品
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true,
 						"hint": "行标识，如「武器·白」"},
@@ -1138,9 +1158,9 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 标签, 所属分类, 产出附魔, 图纸与耗时
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					# 所属制作分类与产出附魔引用, 产出引用词条表
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
 						"refKey": "id", "allowEmpty": false, "default": "enchant"},
@@ -1191,7 +1211,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 配方表名, 排序与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id", "hint": "稳定英文标识，配方和代码都按它认门类"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "稳定英文标识，配方和代码都按它认门类"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 配方表名决定该分类读取哪个 json 文件, 排序值小的页签在前
 					{"key": "table", "label": "配方表名", "type": "string", "default": "craftRecipes",
@@ -1221,8 +1241,8 @@ const TABLES := [
 				# 基础组字段, 主键, 标签, 名称, 所属制作分类与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# door 引用制作分类表, 决定配方归入哪个制作页签
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors", "refKey": "id", "allowEmpty": false},
@@ -1280,8 +1300,8 @@ const TABLES := [
 				# 基础组字段, 主键, 标签, 名称, 所属制作分类与描述
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 所属制作分类引用, 默认归入 alchemy 分类
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
@@ -1332,8 +1352,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 标签, 名称, 分类引用与描述
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
 						"refKey": "id", "allowEmpty": false, "default": "forge"},
@@ -1383,8 +1403,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 标签, 名称, 分类引用与描述
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
 						"refKey": "id", "allowEmpty": false, "default": "tailor"},
@@ -1434,8 +1454,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 标签, 名称, 分类引用与描述
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
 						"refKey": "id", "allowEmpty": false, "default": "talisman"},
@@ -1485,8 +1505,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 标签, 名称, 分类引用与描述
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 所属制作分类引用, 默认归入 synth 分类
 					{"key": "door", "label": "门类", "type": "ref", "ref": "craftDoors",
@@ -1617,9 +1637,9 @@ const TABLES := [
 				"title": "基础",
 				# 基础组字段, 主键, 名称, 唯一 tag, 图标与描述
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "唯一索引；留空不自动生成，按显示名称识别"},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					# 描述文本, 挖掘类型只保存身份与展示信息
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -1646,7 +1666,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 类型引用, 品级与区域等级范围
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 类型引用挖掘类型表的 tag, 留空时按名称识别
 					{"key": "type", "label": "类型", "type": "ref", "ref": "dig", "refKey": "tag",
@@ -1703,7 +1723,7 @@ const TABLES := [
 				# 基础组字段, 主键, 名称, 模式枚举, 描述, 背景与等级
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 模式枚举支持旧扫描, 旧路线与节点图三种
 					{"key": "mode", "label": "模式", "type": "enum", "default": "scan", "options": [["scan", "旧扫描"], ["route", "旧路线"], ["graph", "节点图"]]},
@@ -1779,7 +1799,7 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础字段, 主键, 名称, 场景变体名, 图标与立绘
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "variant", "label": "场景变体", "type": "string", "hint": "对应 art/world/props/<variant>.webp；城堡写 town"},
 					{"key": "icon", "label": "图标", "type": "icon"},
@@ -1821,6 +1841,14 @@ const TABLES := [
 						"hint": "默认值。随机地图面板里选固定/随机后，这一格会变成 Room 文件夹或 MapData 文件夹的下拉，按图覆盖。"},
 				],
 			},
+			{
+				"title": "住户",
+				"fields": [
+					# 建筑模型 NPC 列表: 引用人物表, 名单内的 NPC 才能进这栋建筑
+					{"key": "npcs", "label": "NPC 列表", "type": "refList", "ref": "npcs",
+						"hint": "建筑模型绑定的 NPC（引用人物表）；名单内的 NPC 可进这栋建筑，进屋后在屋名单 +1；随机地图里给建筑元素选的「附加NPC」会写进这一实例的 npcs。"},
+				],
+			},
 		],
 	},
 	{
@@ -1839,7 +1867,7 @@ const TABLES := [
 			{
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "variant", "label": "场景变体", "type": "string",
 						"hint": "用作世界键 cave:<variant>；空时退回 ID"},
@@ -1898,7 +1926,7 @@ const TABLES := [
 			{
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					# 场景类型枚举, 区分景物, 矿洞, 资源点, 山石与山脉
 					{"key": "kind", "label": "场景类型", "type": "enum", "default": "prop",
@@ -1962,7 +1990,7 @@ const TABLES := [
 		"groups": [
 			{"title": "基础", "fields": [
 				# 基础组字段, 主键, 名称, 立绘与四个隐藏尺寸字段
-				{"key": "id", "label": "ID", "type": "id"},
+				{"key": "id", "label": "编号", "type": "id"},
 				{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 				{"key": "sprite", "label": "立绘", "type": "image"},
 				{"key": "artWidth", "label": "立绘宽", "type": "float", "hidden": true},
@@ -1995,7 +2023,7 @@ const TABLES := [
 		"groups": [
 			{"title": "基础", "fields": [
 				# 基础组字段, 主键, 名称, 资源点立绘与隐藏尺寸字段
-				{"key": "id", "label": "ID", "type": "id"},
+				{"key": "id", "label": "编号", "type": "id"},
 				{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 				{"key": "sprite", "label": "立绘", "type": "image",
 					"hint": "资源点（伐木场）用的立绘；森林树外观按格哈希轮换，不走这里"},
@@ -2033,7 +2061,7 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础字段, 主键, 名称, 场景物体键, 图标, 立绘与描述
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "worldKey", "label": "场景物体键", "type": "enum", "default": "mountain:big",
 						# 场景物体键枚举, 每种山石或石阵对应一个键
@@ -2096,7 +2124,7 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 名称, 图标与描述文本
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "icon", "label": "图标", "type": "icon"},
 					{"key": "desc", "label": "描述", "type": "text"},
@@ -2125,17 +2153,16 @@ const TABLES := [
 		"path": "res://Assets/Config/data/npcs.json",
 		# 字段分为基础, 立绘, 对话与行为三组
 		"kind": KIND_LIST,
-		"idType": "string",
 		"idKey": "id",
 		"nameKey": "name",
-		"idPrefix": "npcNew",
 		"newName": "新人物",
 		"groups": [
 			{
-				# 基础组字段, 主键, 名称, 描述与性格枚举
+				# 基础组字段, 主键, 标识, 名称, 描述与性格枚举
 				"title": "基础",
 				"fields": [
-					{"key": "id", "label": "ID", "type": "id"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "旧字符串标记（只作标识保留，不参与索引；人物身份按编号 id）"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "desc", "label": "描述", "type": "text"},
 					# 性格枚举, 影响对话文本与行为表现
@@ -2185,8 +2212,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 商店编号 tag 与名称
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "商店编号；事件「打开功能面板」的参数里写它"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "商店编号；事件「打开功能面板」的参数里写它"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 				],
 			},
@@ -2224,8 +2251,8 @@ const TABLES := [
 				"title": "基础",
 				"fields": [
 					# 基础组字段, 主键, 传授编号 tag, 名称与货币枚举
-					{"key": "id", "label": "ID", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
-					{"key": "tag", "label": "Tag", "type": "string", "hint": "传授编号；事件「打开功能面板」的参数里写它"},
+					{"key": "id", "label": "编号", "type": "id", "hint": "按添加顺序自动分配，不可更改"},
+					{"key": "tag", "label": "标识", "type": "string", "hint": "传授编号；事件「打开功能面板」的参数里写它"},
 					{"key": "name", "label": "名称", "type": "string", "warnEmpty": true},
 					{"key": "currency", "label": "货币", "type": "enum", "default": "gold",
 						"options": [["gold", "金币"], ["feather", "羽毛"], ["shard", "碎片"]]},
@@ -2244,6 +2271,42 @@ const TABLES := [
 				],
 			},
 		],
+	},
+	{
+		# 关系库规则表, 单例: 轴定义 + 事件增量, 由值轴专用表单维护
+		"id": "valueAxes",
+		"label": "关系库规则",
+		"group": "库",
+		"path": "res://Assets/Config/data/valueAxes.json",
+		"kind": KIND_SINGLE,
+		"idKey": "id",
+		"nameKey": "desc",
+		"editor": "axis",
+		"groups": [],
+	},
+	{
+		# 知识库规则表, 单例: 公共知识类别 / 条目 + 每个 NPC 的类别→候选条目索引
+		"id": "knowledge",
+		"label": "知识库规则",
+		"group": "库",
+		"path": "res://Assets/Config/data/knowledge.json",
+		"kind": KIND_SINGLE,
+		"idKey": "id",
+		"nameKey": "desc",
+		"editor": "knowledge",
+		"groups": [],
+	},
+	{
+		# 性格库规则表, 单例: 性格维度定义 + 每个 NPC 的维度分
+		"id": "personality",
+		"label": "性格库规则",
+		"group": "库",
+		"path": "res://Assets/Config/data/personality.json",
+		"kind": KIND_SINGLE,
+		"idKey": "id",
+		"nameKey": "desc",
+		"editor": "personality",
+		"groups": [],
 	},
 ]
 
@@ -2319,7 +2382,7 @@ static func AllFields(table: Dictionary) -> Array:
 
 # 构造列表型表自动补上的 tag 字段定义
 static func TagField() -> Dictionary:
-	return {"key": "tag", "label": "Tag", "type": "string",
+	return {"key": "tag", "label": "标识", "type": "string",
 		"hint": "唯一索引；留空不自动生成，按显示名称识别"}
 
 
@@ -2388,6 +2451,11 @@ static func OptionLabel(option: Variant) -> String:
 	if option is Array and option.size() > 1:
 		return str(option[1])
 	return str(option)
+
+
+# 返回属性键的中文显示名, 未知键原样返回
+static func StatKeyLabel(key: String) -> String:
+	return str(STAT_KEY_LABELS.get(key, key))
 
 
 # 返回字段全部选项的值字符串列表

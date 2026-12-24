@@ -35,6 +35,9 @@ func InputActive() -> bool:
 	# 聊天输入框开着时世界快捷键整组停用, 按键交给输入框打字; Esc 仍由 HudInput 收 .
 	if view.has_method("InputTextCaptured") and bool(view.call("InputTextCaptured")):
 		return false
+	# 战斗或建筑内景等 screen 层界面接管画面时世界快捷键让位, Esc 归 UI 单元
+	if UIMgr.IsLive() and UIMgr.Instance.HasScreenView():
+		return false
 	return bool(view.call("InputReady"))
 
 

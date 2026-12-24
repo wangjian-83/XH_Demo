@@ -131,7 +131,7 @@ func MakeService(meta, winner: String = "blue", reason: String = "redDead"):
 func ResetState(meta) -> void:
 	for _heroId in ["剑客", "蚌精", "狐灵"]:
 		var _entry: Dictionary = meta.Meta()["heroes"][_heroId]
-		_entry["hp"] = float(meta.BuildHeroUnit(_heroId).MaxHp)
+		_entry["hp"] = float(meta.BuildHeroUnit(_heroId).get("maxHp", 0.0))
 		_entry["mp"] = float(meta.BuildHeroUnit(_heroId).maxMp)
 
 

@@ -140,9 +140,9 @@ func FindPair() -> void:
 		var _unit: Dictionary = _units[_rawKey]
 		var _obj: Dictionary = _unit.get("obj", {})
 		var _variant := str(_obj.get("variant", ""))
-		if _variant == "npcKouZhong":
+		if _variant == "12":
 			kz = _unit
-		elif _variant == "npcSongYuzhi":
+		elif _variant == "13":
 			syz = _unit
 
 

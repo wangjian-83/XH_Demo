@@ -2,6 +2,8 @@
 extends Control
 # 任务目标选择器脚本预加载
 const QUESTTARGETPICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd")
+# 角色范围名单（受控角色 / NPC / 怪 / 精英）：初始关系的对象名单从这里来
+const ROLE_SCOPE := preload("res://Assets/Scripts/AI/RoleScope.gd")
 
 ## Editor 右侧停靠面板 "数据编辑器" -- 左列表加右字段表单.
 ## 仿主工程 DataEditor 的工作流 -- 选中一条记录, 改字段, 保存; 新增/删除/引用跳转/校验.
@@ -51,6 +53,14 @@ const MIN_TABLE_OPTION_WIDTH := 132.0
 const MIN_SEARCH_WIDTH := 110.0
 ## HSplitContainer 分隔条占的宽度, 用来算右侧还剩多少可用.
 const SPLIT_HANDLE_WIDTH := 4.0
+# 初始关系画布世界布局：原NPC 固定在左侧, 关系节点默认排在右侧一列
+const SEED_SELF_WORLD := Rect2(-120.0, -24.0, 96.0, 48.0)
+# 关系节点屏幕尺寸（不随缩放变化, 只有位置跟 zoom 走）
+const SEED_NODE_SIZE := Vector2(128.0, 50.0)
+# 关系节点默认世界 X
+const SEED_NODE_X := 0.0
+# 关系节点默认纵向间距（世界坐标）
+const SEED_NODE_GAP := 60.0
 
 # 配表数据存储对象
 var store: STORE
@@ -75,7 +85,8 @@ var newIds: Dictionary = {}
 # 是否正在把行数据绑定到控件, 防止回写触发递归
 var binding := false
 # 表下拉框对应的表 id 列表
-var optionTableIds: Array = []
+# 表名索引输入框：输入文字即筛选下面的表选择下拉
+# 表选择下拉是否处于“已筛选”状态
 # 左列表各行的行 id 列表
 var listIds: Array = []
 # 字段名到编辑控件的映射
@@ -94,7 +105,16 @@ var itemsLabels: Dictionary = {}
 var aiLabelCache: Dictionary = {}
 
 # 表选择下拉框
-var tableOption: OptionButton
+# 顶部当前表按钮
+var tableButton: Button = null
+# 表选择弹出框
+var tablePicker: PopupPanel = null
+# 表选择框里的索引输入框
+var tablePickerIndex: LineEdit = null
+# 表选择框里的列表
+var tablePickerList: ItemList = null
+# 表选择框列表对应的表 id
+var tablePickerIds: Array = []
 # 列表搜索输入框
 var searchEdit: LineEdit
 # 列表分类筛选下拉框
@@ -121,6 +141,8 @@ var rowList: ItemList
 var split: HSplitContainer
 # 左侧列表容器
 var leftPane: VBoxContainer
+# 左列表可见时记录的宽度, 单例表隐藏左栏后恢复用
+var leftPaneWidth := 220
 # 左侧记录数量提示
 var listInfo: Label
 # 右侧当前行标题
@@ -129,6 +151,8 @@ var rowTitle: Label
 var formScroll: ScrollContainer
 # 右侧字段表单容器
 var form: VBoxContainer
+# 右侧固定底栏（不随表单滚动）
+var formFooter: HBoxContainer
 # 底部状态提示文字
 var statusLabel: Label
 # 底部校验问题列表
@@ -140,6 +164,56 @@ var confirmDialog: ConfirmationDialog
 var confirmAction := ""
 # 确认对话框动作携带的数据
 var confirmPayload: Variant = null
+# 通用文本输入对话框
+var textDialog: AcceptDialog = null
+# 文本输入框
+var textDialogEdit: LineEdit = null
+# 文本输入确认后的回调
+var textDialogCallback: Callable = Callable()
+# 事件选择对话框
+var eventPickDialog: AcceptDialog = null
+# 事件选择下拉
+var eventPickOption: OptionButton = null
+# 事件选择的自定义事件名输入框
+var eventPickCustom: LineEdit = null
+# 知识库选择 NPC 的弹窗
+var knowerPickDialog: AcceptDialog = null
+var knowerPickOption: OptionButton = null
+# 知识库「NPC 掌握」的类别配置弹框（共享一个, 按当前 NPC 行刷新）
+var knowerItemsPopup: PopupPanel = null
+# 弹框里的筛选输入框
+var knowerItemsFilter: LineEdit = null
+# 弹框里的类别选择行容器
+var knowerItemsList: VBoxContainer = null
+# 当前弹框对应的 NPC 行：{knowers, npcId, row, types, items, button}
+var knowerItemsTarget: Dictionary = {}
+# 关系库初始关系页（仿 F10 三栏图编辑器）状态, 只在编辑器内存里, 不写盘
+# 当前选中的原NPC id
+var seedNpcId := ""
+# 当前选中的关系节点（对象 NPC id）
+var seedSelectedTarget := ""
+# 关系节点摆位：键 原NPC>对象 -> Vector2（画布世界坐标）
+var seedNodePos: Dictionary = {}
+# 画布缩放与平移
+var seedZoom := 1.0
+var seedPan := Vector2.ZERO
+# 左栏 NPC 列表 / 中栏画布 / 右栏参数面板
+var seedNpcList: ItemList = null
+var seedCanvas: Control = null
+# 画布里的世界层：整体缩放/平移都作用在它身上（节点、连线、下拉一起缩）
+var seedWorld: Control = null
+var seedDetailBox: VBoxContainer = null
+# 关系节点上的 NPC 下拉：对象 id -> OptionButton
+var seedPicks: Dictionary = {}
+# 正在拖的关系节点 / 是否正在拖空白平移
+var seedDragTarget := ""
+var seedPanning := false
+var seedMiddlePan := false
+var seedDragLast := Vector2.ZERO
+# 规则表当前页签：axis = 感受维度(参数), events = 行为(数据)
+var ruleTab := "events"
+# 事件选择确认后的回调
+var eventPickCallback: Callable = Callable()
 
 # 图片选择文件对话框
 var fileDialog: EditorFileDialog
@@ -253,9 +327,15 @@ func BuildShell() -> void:
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# 设置表单纵向间距
 	form.add_theme_constant_override("separation", 6)
+	# 右侧固定底栏: 不随表单滚动, 规则表的添加按钮放这里
+	formFooter = HBoxContainer.new()
+	formFooter.add_theme_constant_override("separation", 4)
+	_right.add_child(formFooter)
 	# 表单外边距容器
 	var _formMargin := MarginContainer.new()
 	_formMargin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# 纵向也撑满: 初始关系页的三栏图编辑器要占满剩余高度
+	_formMargin.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_formMargin.add_theme_constant_override("margin_right", 18)
 	_formMargin.add_theme_constant_override("margin_top", 4)
 	_formMargin.add_theme_constant_override("margin_bottom", 44)
@@ -276,6 +356,25 @@ func BuildShell() -> void:
 	findingList.item_activated.connect(OnFindingActivated)
 	findingList.hide()
 	_bottom.add_child(findingList)
+
+
+## 单例表(只有一条记录)隐藏左侧列表, 把宽度让给表单; 普通表恢复。
+func UpdateLeftPaneVisible() -> void:
+	if split == null or leftPane == null:
+		return
+	# 当前表的存储类型
+	var _table := SCHEMA.GetTable(currentTableId)
+	var _single := str(_table.get("kind", "")) == SCHEMA.KIND_SINGLE
+	if _single:
+		if leftPane.visible:
+			# 记住用户拖过的宽度, 切回普通表时还原
+			leftPaneWidth = maxi(int(split.split_offset), int(MIN_LIST_WIDTH))
+			leftPane.visible = false
+			split.split_offset = 0
+	else:
+		if not leftPane.visible:
+			leftPane.visible = true
+			split.split_offset = leftPaneWidth
 
 
 ## 面板变窄时重新分配左右 -- 优先削左列表, 中间内容区保住最小表单宽度.
@@ -306,12 +405,13 @@ func BuildHeader() -> VBoxContainer:
 	var _row1 := HFlowContainer.new()
 	_row1.add_theme_constant_override("h_separation", 6)
 	_row1.add_theme_constant_override("v_separation", 4)
-	tableOption = OptionButton.new()
-	tableOption.custom_minimum_size = Vector2(MIN_TABLE_OPTION_WIDTH, 0)
-	tableOption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tableOption.tooltip_text = "Assets/Config/data 的表；带 * 表示有未保存修改"
-	tableOption.item_selected.connect(OnTableOptionSelected)
-	_row1.add_child(tableOption)
+	# 当前表按钮: 点开弹出表选择框(框内带索引与固定高度列表)
+	tableButton = Button.new()
+	tableButton.custom_minimum_size = Vector2(MIN_TABLE_OPTION_WIDTH, 0)
+	tableButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tableButton.tooltip_text = "选择要编辑的表；带 * 表示有未保存修改"
+	tableButton.pressed.connect(OpenTablePicker)
+	_row1.add_child(tableButton)
 
 	searchEdit = LineEdit.new()
 	searchEdit.placeholder_text = "搜索 ID / 名称"
@@ -399,7 +499,7 @@ func LoadStore(preferredTable: String = "") -> void:
 	newIds.clear()
 	invalidControls.clear()
 	RefreshItemsIndex()
-	PopulateTableOption()
+	UpdateTableOptionSelection()
 	# 期望切换到的表 id
 	var _wanted := preferredTable
 	if _wanted.is_empty():
@@ -432,31 +532,143 @@ func RefreshItemsIndex() -> void:
 		itemsLabels[str(_id)] = str(_index[_id])
 
 
-# 填充表选择下拉框
-func PopulateTableOption() -> void:
-	binding = true
-	tableOption.clear()
-	optionTableIds.clear()
-	# 遍历 schema 的分组名称
+# 表选择框：弹出带索引输入与固定高度列表的选择框
+func OpenTablePicker() -> void:
+	if tablePicker == null:
+		tablePicker = PopupPanel.new()
+		var _box := VBoxContainer.new()
+		_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_box.add_theme_constant_override("separation", 4)
+		tablePickerIndex = LineEdit.new()
+		tablePickerIndex.placeholder_text = "索引：表名 / 库名"
+		tablePickerIndex.clear_button_enabled = true
+		tablePickerIndex.tooltip_text = "按表名、表 id 或库名（分组名）筛选；清空恢复全部"
+		tablePickerIndex.text_changed.connect(func(_text: String) -> void:
+			RefreshTablePickerList())
+		_box.add_child(tablePickerIndex)
+		tablePickerList = ItemList.new()
+		tablePickerList.custom_minimum_size = Vector2(300, 0)
+		tablePickerList.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		tablePickerList.item_activated.connect(func(index: int) -> void:
+			PickTableFromList(index))
+		tablePickerList.item_selected.connect(func(index: int) -> void:
+			PickTableFromList(index))
+		_box.add_child(tablePickerList)
+		tablePicker.add_child(_box)
+		add_child(tablePicker)
+	tablePickerIndex.text = ""
+	RefreshTablePickerList()
+	ShowTablePicker()
+	tablePickerIndex.grab_focus()
+
+
+# 把表选择框贴在表按钮正下方弹出：宽度跟按钮一致, 高度按窗口剩余空间给满
+func ShowTablePicker() -> void:
+	if tablePicker == null or tableButton == null:
+		return
+	# 表按钮相对视口的位置与尺寸
+	var _buttonPos := tableButton.get_global_position()
+	var _buttonSize := tableButton.size
+	# 视口尺寸
+	var _viewport := get_viewport_rect().size
+	# 上边距（按钮下沿 + 4）
+	var _top := _buttonPos.y + _buttonSize.y + 4.0
+	# 高度：到视口底部留 16, 最少 320
+	var _height := maxf(_viewport.y - _top - 16.0, 320.0)
+	# 宽度跟按钮一致, 至少 260
+	var _width := maxf(_buttonSize.x, 260.0)
+	# 右边越界时往左收
+	var _left := clampf(_buttonPos.x, 0.0, maxf(_viewport.x - _width - 8.0, 0.0))
+	# 先按目标尺寸弹出, 再定位（popup 会按内容重算尺寸）
+	tablePicker.popup(Rect2i(Vector2i(int(_left), int(_top)), Vector2i(int(_width), int(_height))))
+	tablePicker.size = Vector2i(int(_width), int(_height))
+	tablePicker.position = Vector2i(int(_left), int(_top))
+
+
+# 按索引文字刷新表选择框列表
+func RefreshTablePickerList() -> void:
+	if tablePickerList == null:
+		return
+	# 小写关键字
+	var _filter := tablePickerIndex.text.strip_edges().to_lower() if tablePickerIndex != null else ""
+	tablePickerList.clear()
+	tablePickerIds.clear()
+	# 逐组列表面板
 	for _groupName in SCHEMA.GROUPS:
-		# 分组标题项的下标
-		var _headerIndex := tableOption.item_count
-		tableOption.add_item("── %s ──" % _groupName)
-		tableOption.set_item_disabled(_headerIndex, true)
-		optionTableIds.append("")
-		# 遍历所有表
+		# 组名是否命中索引关键字（命中则整组都列出）
+		var _groupHit := not _filter.is_empty() and str(_groupName).to_lower().contains(_filter)
+		# 本组匹配项
+		var _matched: Array = []
 		for _table in SCHEMA.AllTables():
 			if str(_table.get("group", "")) != _groupName:
 				continue
-			# 当前表的 id
 			var _tableId := str(_table.get("id", ""))
-			# 当前表的显示名称
 			var _label := str(_table.get("label", _tableId))
+			if not _filter.is_empty() and not _groupHit:
+				if not _label.to_lower().contains(_filter) and not _tableId.to_lower().contains(_filter):
+					continue
+			_matched.append({"id": _tableId, "label": _label})
+		if _matched.is_empty():
+			continue
+		# 分组标题项
+		var _headerIndex := tablePickerList.add_item("── %s ──" % _groupName)
+		tablePickerList.set_item_selectable(_headerIndex, false)
+		tablePickerList.set_item_custom_fg_color(_headerIndex, COLOR_MUTED)
+		tablePickerIds.append("")
+		for _entry in _matched:
+			var _tableId := str((_entry as Dictionary)["id"])
+			var _label := str((_entry as Dictionary)["label"])
 			if dirty.has(_tableId):
 				_label += " *"
-			tableOption.add_item(_label)
-			optionTableIds.append(_tableId)
-	binding = false
+			tablePickerList.add_item(_label)
+			tablePickerIds.append(_tableId)
+	# 选中当前表
+	var _current := tablePickerIds.find(currentTableId)
+	if _current >= 0:
+		tablePickerList.select(_current)
+		tablePickerList.ensure_current_is_visible()
+
+
+# 选择框里点一条表
+func PickTableFromList(index: int) -> void:
+	if index < 0 or index >= tablePickerIds.size():
+		return
+	var _tableId := str(tablePickerIds[index])
+	if _tableId.is_empty() or _tableId == currentTableId:
+		if tablePicker != null:
+			tablePicker.hide()
+		return
+	if tablePicker != null:
+		tablePicker.hide()
+	SelectTable(_tableId)
+
+
+# 把表按钮恢复为当前表（取消切表时用）
+func RestoreTableOption() -> void:
+	UpdateTableOptionSelection()
+
+
+# 查找表 id 在列表里的下标（兼容旧调用）
+func IndexOfTableOption(tableId: String) -> int:
+	return tablePickerIds.find(tableId)
+
+
+# 同步表按钮文字为当前表
+func UpdateTableOptionSelection() -> void:
+	if tableButton == null:
+		return
+	var _table := SCHEMA.GetTable(currentTableId)
+	var _label := str(_table.get("label", currentTableId)) if not _table.is_empty() else "选择表"
+	if dirty.has(currentTableId):
+		_label += " *"
+	tableButton.text = _label + "  ▾"
+
+
+# 更新表按钮上的未保存标记
+func UpdateTableOptionLabel(tableId: String) -> void:
+	if tableButton == null or tableId != currentTableId:
+		return
+	UpdateTableOptionSelection()
 
 
 # 切换当前编辑的表并刷新列表与表单
@@ -470,6 +682,10 @@ func SelectTable(tableId: String) -> void:
 		return
 	currentTableId = tableId
 	currentRowId = ""
+	# 切表时回到行为页签（数据主视图）
+	ruleTab = "events"
+	# 单例表只有一条记录, 左侧列表没得选, 直接收起来把宽度让给表单
+	UpdateLeftPaneVisible()
 	binding = true
 	# 清空搜索框并刷新分类, 按钮与列表
 	searchEdit.text = ""
@@ -485,59 +701,6 @@ func SelectTable(tableId: String) -> void:
 	UpdateSaveButton()
 
 
-# 响应表下拉框选择变化
-func OnTableOptionSelected(index: int) -> void:
-	if binding:
-		return
-	if index < 0 or index >= optionTableIds.size():
-		return
-	# 目标表 id
-	var _tableId := str(optionTableIds[index])
-	if _tableId.is_empty() or _tableId == currentTableId:
-		RestoreTableOption()
-		return
-	if not CanLeaveForm():
-		RestoreTableOption()
-		return
-	SelectTable(_tableId)
-
-
-# 把表下拉框恢复为当前表
-func RestoreTableOption() -> void:
-	binding = true
-	tableOption.select(IndexOfTableOption(currentTableId))
-	binding = false
-
-
-# 查找表 id 在下拉框中的下标
-func IndexOfTableOption(tableId: String) -> int:
-	# 遍历下拉框对应的表 id
-	for _index in range(optionTableIds.size()):
-		if str(optionTableIds[_index]) == tableId:
-			return _index
-	return -1
-
-
-# 同步表下拉框到当前表选中项
-func UpdateTableOptionSelection() -> void:
-	binding = true
-	tableOption.select(IndexOfTableOption(currentTableId))
-	binding = false
-
-
-# 更新指定表在下拉框中的文字标记
-func UpdateTableOptionLabel(tableId: String) -> void:
-	# 该表在下拉框中的下标
-	var _index := IndexOfTableOption(tableId)
-	if _index < 0:
-		return
-	# 该表的 schema 定义
-	var _table := SCHEMA.GetTable(tableId)
-	# 该表的显示名称
-	var _label := str(_table.get("label", tableId))
-	if dirty.has(tableId):
-		_label += " *"
-	tableOption.set_item_text(_index, _label)
 
 
 # 搜索框内容变化时刷新列表
@@ -902,6 +1065,11 @@ func RebuildForm() -> void:
 	fieldControls.clear()
 	jsonFields.clear()
 	invalidControls.clear()
+	# 固定底栏跟着表单一起重建
+	if formFooter != null:
+		for _child in formFooter.get_children():
+			formFooter.remove_child(_child)
+			_child.queue_free()
 	# 当前表的 schema 定义
 	var _table := SCHEMA.GetTable(currentTableId)
 	if _table.is_empty():
@@ -913,6 +1081,18 @@ func RebuildForm() -> void:
 	if str(_table.get("kind", "")) == SCHEMA.KIND_DICT:
 		BuildLootForm(_table)
 		# 字典表交由掉落池表单处理并返回
+		return
+	# 规则表(关系)走值轴专用表单: 轴列表 + 事件矩阵, 全部控件操作
+	if str(_table.get("editor", "")) == "axis":
+		BuildAxisRuleForm(_table)
+		return
+	# 知识库规则: 知识类别 / 条目 / 每个 NPC 掌握
+	if str(_table.get("editor", "")) == "knowledge":
+		BuildKnowledgeRuleForm(_table)
+		return
+	# 性格库规则: 性格维度 / 每个 NPC 的维度分
+	if str(_table.get("editor", "")) == "personality":
+		BuildPersonalityRuleForm(_table)
 		return
 	# 当前选中的行数据
 	var _row = CurrentRow()
@@ -1371,6 +1551,9 @@ func AddPlaceholder(text: String) -> void:
 	var _label := Label.new()
 	_label.text = text
 	_label.add_theme_color_override("font_color", COLOR_MUTED)
+	# 长说明自动换行, 否则最小宽度会把整个表单撑宽, 右侧控件被挤出可视区
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	form.add_child(_label)
 
 
@@ -1506,8 +1689,8 @@ func BuildTagField(row: Dictionary) -> void:
 	# tag 输入框
 	var _edit := LineEdit.new()
 	_edit.text = str(row.get("tag", ""))
-	_edit.placeholder_text = "留空：按名称识别，不写入 tag"
-	_edit.tooltip_text = "查找索引；留空保存时不写 tag，运行时按显示名称识别"
+	_edit.placeholder_text = "留空：按名称识别，不写入标识"
+	_edit.tooltip_text = "查找索引；留空保存时不写标识，运行时按显示名称识别"
 	_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_edit.text_changed.connect(func(text: String) -> void:
 		if binding:
@@ -1518,7 +1701,7 @@ func BuildTagField(row: Dictionary) -> void:
 	fieldControls["tag"] = _edit
 	# tag 字段的展示定义
 	var _field := SCHEMA.TagField()
-	_field["hint"] = "查找索引；留空保存时不写 tag，运行时按显示名称识别"
+	_field["hint"] = "查找索引；留空保存时不写标识，运行时按显示名称识别"
 	AddFormRow(_field, _edit)
 
 
@@ -1533,12 +1716,12 @@ func ApplyNewId(table: Dictionary, row: Dictionary, key: String, text: String, e
 	# 修改前的旧 id
 	var _oldId := currentRowId
 	if _newId.is_empty():
-		MarkInvalid("f:" + key, "ID 不能为空", fieldControls.get(key), error)
+		MarkInvalid("f:" + key, "编号不能为空", fieldControls.get(key), error)
 		return
 	# 当前表已有的全部 id
 	var _ids: Array = store.ExistingIds(_tableId)
 	if _newId != _oldId and _ids.has(_newId):
-		MarkInvalid("f:" + key, "ID 已存在", fieldControls.get(key), error)
+		MarkInvalid("f:" + key, "编号已存在", fieldControls.get(key), error)
 		return
 	if _newId == _oldId:
 		ClearInvalid("f:" + key, error)
@@ -2170,7 +2353,7 @@ func RebuildConfigRows(rowsBox: VBoxContainer, row: Dictionary, field: Dictionar
 		_line.add_child(_levelLabel)
 		# 等级数值输入框
 		var _levelSpin := SpinBox.new()
-		_levelSpin.min_value = 0
+		_levelSpin.min_value = float(field.get("minLevel", 0))
 		_levelSpin.max_value = 9999
 		_levelSpin.step = 1
 		_levelSpin.value = int(_map.get(_entryKey, 1))
@@ -2474,9 +2657,9 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 			var _keyPicker := OptionButton.new()
 			_keyPicker.custom_minimum_size = Vector2(140, 0)
 			_keyPicker.tooltip_text = "属性键；只在下面列出的键里选"
-			# 逐个填入允许的键
+			# 逐个填入允许的键, 下拉显示中文属性名, 元数据保留英文键
 			for _optKey in _keyOptions:
-				_keyPicker.add_item(str(_optKey))
+				_keyPicker.add_item(SCHEMA.StatKeyLabel(str(_optKey)))
 				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, str(_optKey))
 			# 定位当前键, 表外旧键追加保留项
 			var _foundIdx := -1
@@ -2485,7 +2668,7 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 					_foundIdx = _i
 					break
 			if _foundIdx < 0:
-				_keyPicker.add_item(str(_mapKey) + "（不在列表）")
+				_keyPicker.add_item(SCHEMA.StatKeyLabel(str(_mapKey)) + "（不在列表）")
 				_keyPicker.set_item_metadata(_keyPicker.item_count - 1, str(_mapKey))
 				_foundIdx = _keyPicker.item_count - 1
 			_keyPicker.select(_foundIdx)
@@ -2554,9 +2737,9 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 		var _typeOption := OptionButton.new()
 		_typeOption.custom_minimum_size = Vector2(86, 0)
 		_typeOption.tooltip_text = "值的类型；定义保存在 fieldTypes.json，不写 Assets/Config/data"
-		# 遍历可选的值类型
+		# 遍历可选的值类型, 下拉显示中文类型名
 		for _typeName in TYPESTORE.TYPES:
-			_typeOption.add_item(str(_typeName))
+			_typeOption.add_item(TYPESTORE.TypeLabel(str(_typeName)))
 		# 当前值类型在下拉框中的下标
 		var _typeIndex := TYPESTORE.TYPES.find(_valueType)
 		_typeOption.select(_typeIndex if _typeIndex >= 0 else 0)
@@ -2594,12 +2777,22 @@ func BuildNumMapField(row: Dictionary, field: Dictionary) -> void:
 	# 添加新映射条目的回调
 	var _addCallback := func() -> void:
 		# 新条目的默认键名
-		var _newKey := "newKey"
-		# 新键名冲突时使用的序号后缀
-		var _suffix := 2
-		while _map.has(_newKey):
-			_newKey = "new_key_%d" % _suffix
-			_suffix += 1
+		var _newKey := ""
+		# 字段配了候选键时取第一个未使用的键, 否则退回英文占位键
+		var _candidateKeys: Array = field.get("keys", []) if field.get("keys") is Array else []
+		if not _candidateKeys.is_empty():
+			for _optKey in _candidateKeys:
+				if not _map.has(str(_optKey)):
+					_newKey = str(_optKey)
+					break
+			if _newKey.is_empty():
+				return
+		else:
+			_newKey = "newKey"
+			var _suffix := 2
+			while _map.has(_newKey):
+				_newKey = "new_key_%d" % _suffix
+				_suffix += 1
 		_map[_newKey] = 0
 		if typeStore != null:
 			typeStore.SetEntry(_tableId, _fieldKey, _newKey, "int")
@@ -4313,6 +4506,2435 @@ func OnImageFileSelected(path: String) -> void:
 	RebuildForm()
 
 
+# ==================== 规则表（关系） ====================
+
+## 规则表的表头说明。
+func AxisRuleIntro() -> String:
+	return "关系库：每个 NPC 对每个对象各存一份感受值。下面每条「行为」是一个单元 —— " \
+		+ "发生这件事时，各感受（好感 / 信任 / 恐惧 / 怨气）各增减多少。" \
+		+ "感受本身的取值范围、初始值和衰减速度在下方折叠的「感受维度」里改。" \
+		+ "行为树里读 relation.好感（对社交目标 target.npc 的值）来决策。"
+
+
+## 规则表里「感受维度」的说法。
+func RuleAxisWord() -> String:
+	return "维度"
+
+
+## 规则表里「行为」的说法。
+func RuleEventWord() -> String:
+	return "行为"
+
+
+## 主区标题：行为 -> 感受。
+func RuleEventSectionTitle() -> String:
+	return "行为 → 感受"
+
+
+## 附区标题：感受维度定义（默认折叠）。
+func RuleAxisSectionTitle(count: int) -> String:
+	return "感受维度（%d 条，点开可改范围与衰减）" % count
+
+
+## 规则表页签：axis = 感受维度(参数), events = 行为(数据)。
+func RuleAxisTabLabel(count: int) -> String:
+	return "感受维度（参数 · %d）" % count
+
+
+## 行为页签标签。
+func RuleEventTabLabel(count: int) -> String:
+	return "%s（数据 · %d）" % [RuleEventWord(), count]
+
+
+## 把表单滚动到第 index 个子节点（下一帧布局算完再滚, 不用 await 也能生效）。
+func ScrollToFormChild(index: int) -> void:
+	if formScroll == null or form == null:
+		return
+	var _target: Control = form.get_child(clampi(index, 0, maxi(form.get_child_count() - 1, 0))) as Control
+	if _target == null:
+		return
+	# 等布局完成后再按位置滚动
+	ScrollToControl.call_deferred(_target)
+
+
+## 滚到表单里最新的一张卡片（添加数据后调用）：等两帧布局与弹窗关闭都结束后再重取卡片。
+func ScrollToNewestCard() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if form == null:
+		return
+	# 卡片总是挂在添加按钮之前, 找最后一张卡片（重建后要重新取引用）
+	for _i in range(form.get_child_count() - 1, -1, -1):
+		var _child := form.get_child(_i) as Control
+		if _child is PanelContainer:
+			ScrollToControl(_child)
+			return
+
+
+## 真正执行滚动：控件挂到表单里才拿得到正确坐标。
+func ScrollToControl(target: Control) -> void:
+	if formScroll == null or not is_instance_valid(target) or not is_instance_valid(formScroll):
+		return
+	if not target.is_inside_tree():
+		return
+	formScroll.scroll_vertical = int(target.position.y)
+
+
+## 可折叠分区：标题行（带 +/-）常显, 内容默认收起。返回内容容器, 往里 add_child。
+func AddCollapsibleSection(title: String, expanded: bool) -> VBoxContainer:
+	# 标题按钮, 点一下展开/收起
+	var _toggle := Button.new()
+	_toggle.text = ("− " if expanded else "+ ") + title
+	_toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_toggle.add_theme_font_size_override("font_size", 13)
+	form.add_child(_toggle)
+	# 内容容器
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 4)
+	_box.visible = expanded
+	form.add_child(_box)
+	# 点击切换显隐
+	_toggle.pressed.connect(func() -> void:
+		_box.visible = not _box.visible
+		_toggle.text = ("− " if _box.visible else "+ ") + title)
+	return _box
+
+
+## 读规则表里某条轴的中文名，没配回退轴名。
+func AxisRuleLabel(fileName: String, axis: String) -> String:
+	# 规则表里的轴定义段
+	var _axes: Variant = store.GetData(fileName.get_basename())
+	if _axes is Dictionary:
+		var _axisTable: Variant = (_axes as Dictionary).get("axes", null)
+		if _axisTable is Dictionary and (_axisTable as Dictionary).has(axis):
+			var _def: Variant = (_axisTable as Dictionary)[axis]
+			if _def is Dictionary:
+				return str((_def as Dictionary).get("label", axis))
+	return axis
+
+
+## 事件的中文名：先查当前规则表的 labels 段（本库专用事件名），再查参数表 emotionEvents，都没有就用 id。
+func EventLabel(eventId: String) -> String:
+	# 当前规则表里的专用中文名
+	var _table: Variant = store.GetData(currentTableId)
+	if _table is Dictionary:
+		var _labels: Variant = (_table as Dictionary).get("labels", null)
+		if _labels is Dictionary and (_labels as Dictionary).has(eventId):
+			return str((_labels as Dictionary)[eventId])
+	return str(EmotionEventLabels().get(eventId, eventId))
+
+
+## 事件中文名总表：当前规则表的 labels 段优先, 其余从参数表 emotionEvents 补。
+func EventNameTable() -> Dictionary:
+	var _out: Dictionary = EmotionEventLabels().duplicate()
+	var _table: Variant = store.GetData(currentTableId)
+	if _table is Dictionary:
+		var _labels: Variant = (_table as Dictionary).get("labels", null)
+		if _labels is Dictionary:
+			for _key in (_labels as Dictionary).keys():
+				_out[str(_key)] = str((_labels as Dictionary)[_key])
+	return _out
+
+
+## 情绪事件中文名表, 来自 Addons/AiGraph/paramSchema.json 的 emotionEvents.
+func EmotionEventLabels() -> Dictionary:
+	var _path := "res://Addons/AiGraph/paramSchema.json"
+	if not FileAccess.file_exists(_path):
+		return {}
+	var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_path))
+	if not (_parsed is Dictionary):
+		return {}
+	var _events: Variant = (_parsed as Dictionary).get("emotionEvents", null)
+	return _events if _events is Dictionary else {}
+
+
+## 值轴规则表专用表单：轴列表（名字 / 中文名 / 上下限 / 初始 / 衰减 / 方向 / 删除）
+## 加事件矩阵（事件名 + 每轴一个数值 + 删除）。全部是控件操作, 不手写 JSON。
+## 数据形状与运行时一致: {axes: {轴: {label,min,max,initial,decayPerMinute,decayMode}}, events: {事件: {轴: 增量}}}。
+func BuildAxisRuleForm(table: Dictionary) -> void:
+	# 当前表的配置数据
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		AddPlaceholder("规则表读取失败")
+		return
+	# 规则表数据字典
+	var _rules: Dictionary = _data
+	# 轴定义段
+	if not (_rules.get("axes", null) is Dictionary):
+		_rules["axes"] = {}
+	# 事件段
+	if not (_rules.get("events", null) is Dictionary):
+		_rules["events"] = {}
+	# 轴定义字典
+	var _axes: Dictionary = _rules["axes"]
+	# 事件字典
+	var _events: Dictionary = _rules["events"]
+	# 初始关系段只有关系库规则表有（键为 持有者>对象，值各轴初值）
+	var _hasSeeds := currentTableId == "valueAxes"
+	var _seeds: Dictionary = {}
+	if _hasSeeds:
+		if not (_rules.get("seeds", null) is Dictionary):
+			_rules["seeds"] = {}
+		_seeds = _rules["seeds"]
+
+	# 页签固定在底栏最左：感受(参数) / 行为(数据) / 初始关系(数据), 一次只显示一个
+	var _tabGroup := ButtonGroup.new()
+	var _axisTab := ShapeModeButton(RuleAxisTabLabel(_axes.size()), _tabGroup, ruleTab == "axis")
+	var _eventTab := ShapeModeButton(RuleEventTabLabel(_events.size()), _tabGroup,
+		ruleTab != "axis" and not (_hasSeeds and ruleTab == "seeds"))
+	_axisTab.tooltip_text = "感受的维度：有哪些、取值范围、初始值、衰减速度（参数）"
+	_eventTab.tooltip_text = RuleEventWord() + "：发生这件事时各感受增减多少（数据）"
+	_axisTab.pressed.connect(func() -> void:
+		ruleTab = "axis"
+		RebuildForm())
+	_eventTab.pressed.connect(func() -> void:
+		ruleTab = "events"
+		RebuildForm())
+	formFooter.add_child(_axisTab)
+	formFooter.add_child(_eventTab)
+	if _hasSeeds:
+		var _seedTab := ShapeModeButton("初始关系（数据 · %d）" % _seeds.size(), _tabGroup,
+			ruleTab == "seeds")
+		_seedTab.tooltip_text = "每个角色对某个对象的初始关系值；没列出的按各轴初始值"
+		_seedTab.pressed.connect(func() -> void:
+			ruleTab = "seeds"
+			RebuildForm())
+		formFooter.add_child(_seedTab)
+	# 底栏右侧留白把添加按钮推到右边
+	var _spacer := Control.new()
+	_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	formFooter.add_child(_spacer)
+
+	if ruleTab == "axis":
+		# 感受区：维度定义 + 添加
+		if _axes.is_empty():
+			AddPlaceholder("（还没有" + RuleAxisWord() + "）点下面「添加" + RuleAxisWord() + "」")
+		for _rawAxis in _axes.keys():
+			var _axisName := str(_rawAxis)
+			var _def: Dictionary = _axes[_axisName] if _axes[_axisName] is Dictionary else {}
+			BuildAxisRow(form, _axes, _axisName, _def)
+		var _addAxis := Button.new()
+		_addAxis.text = "添加" + RuleAxisWord()
+		_addAxis.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_addAxis.pressed.connect(func() -> void:
+			if binding:
+				return
+			AskText("添加" + RuleAxisWord(), "中文名（例如：体力）", "", func(text: String) -> void:
+				var _label := text.strip_edges()
+				if _label.is_empty():
+					return
+				var _key := SCHEMA.UniqueId("axis", _axes.keys())
+				_axes[_key] = {"label": _label, "min": 0, "max": 100, "initial": 0,
+					"decayPerMinute": 0.0, "decayMode": "down", "decay": true}
+				MarkDirty()
+				UpdateSaveButton()
+				RebuildForm()
+				# 滚到新加的维度卡片
+				ScrollToNewestCard()))
+		formFooter.add_child(_addAxis)
+	elif _hasSeeds and ruleTab == "seeds":
+		BuildSeedRows(_seeds, _axes)
+	else:
+		# 行为区：每条行为对各感受的增减 + 添加
+		if _events.is_empty():
+			AddPlaceholder("（还没有" + RuleEventWord() + "）点下面「添加" + RuleEventWord() + "」")
+		for _rawEvent in _events.keys():
+			var _eventName := str(_rawEvent)
+			var _deltas: Dictionary = _events[_eventName] if _events[_eventName] is Dictionary else {}
+			BuildEventRow(_events, _axes, _eventName, _deltas)
+		var _addEvent := Button.new()
+		_addEvent.text = "添加" + RuleEventWord()
+		_addEvent.size_flags_horizontal = Control.SIZE_SHRINK_END
+		_addEvent.pressed.connect(func() -> void:
+			if binding:
+				return
+			AskEventPick(_events))
+		formFooter.add_child(_addEvent)
+
+
+## 初始关系页（关系库规则表）：仿 F10 的三栏图编辑器。
+## 左：NPC 列表（点一个成为原NPC）；中：可缩放画布（原NPC 固定不可拖 + 关系节点可拖, 节点内下拉选 NPC, 自动连线）；
+## 右：点关系节点后出现纵向参数面板, 编辑「原NPC → 关系节点」这条初始关系各轴数值；选中节点按 Del 删除。
+func BuildSeedRows(seeds: Dictionary, axes: Dictionary) -> void:
+	# 旧画布/下拉引用作废（RebuildForm 重建时旧控件已释放）
+	seedPicks.clear()
+	seedCanvas = null
+	seedWorld = null
+	seedNpcList = null
+	seedDetailBox = null
+	# 角色范围名单：受控角色 / NPC / 怪与精英统一用名字当身份键，都能当原对象或关系对象
+	var _npcLabels: Dictionary = {}
+	var _npcIds: Array = []
+	for _rawRole in ROLE_SCOPE.Roles():
+		var _role: Dictionary = _rawRole
+		var _rkey := str(_role.get("key", "")).strip_edges()
+		if _rkey.is_empty():
+			continue
+		_npcLabels[_rkey] = str(_role.get("label", _rkey))
+		if not _npcIds.has(_rkey):
+			_npcIds.append(_rkey)
+	# seeds 里出现但不在名单里的持有者补到末尾（不丢旧数据；旧数据用显示名查不到时保留原键）
+	for _rawKey in seeds.keys():
+		var _pairKey := str(_rawKey)
+		var _sepAt := _pairKey.find(">")
+		var _holder := _pairKey if _sepAt < 0 else _pairKey.substr(0, _sepAt)
+		if not _holder.is_empty() and not _npcIds.has(_holder):
+			_npcIds.append(_holder)
+	# 当前原NPC 不在候选里时默认选第一个
+	if not _npcIds.has(seedNpcId):
+		seedNpcId = str(_npcIds[0]) if not _npcIds.is_empty() else ""
+		seedSelectedTarget = ""
+		seedZoom = 1.0
+		seedPan = Vector2.ZERO
+	# 每条初始关系的值统一成字典
+	for _rawKey in seeds.keys():
+		var _pairKey := str(_rawKey)
+		if not (seeds[_pairKey] is Dictionary):
+			seeds[_pairKey] = {}
+	# 原NPC 的关系节点（对象 id, 按 seeds 顺序）
+	var _targets: Array = SeedTargetsOf(seedNpcId)
+	if not seedSelectedTarget.is_empty() and not _targets.has(seedSelectedTarget):
+		seedSelectedTarget = ""
+	# 关系节点默认摆位：右侧一列竖排（拖过的用 seedNodePos 里的位置）
+	var _startY := -float(maxi(_targets.size() - 1, 0)) * SEED_NODE_GAP * 0.5
+	for _i in range(_targets.size()):
+		var _pairKey := seedNpcId + ">" + str(_targets[_i])
+		if not seedNodePos.has(_pairKey):
+			seedNodePos[_pairKey] = Vector2(SEED_NODE_X, _startY + float(_i) * SEED_NODE_GAP)
+
+	# 三栏根容器（撑满表单剩余高度）
+	var _root := HBoxContainer.new()
+	_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_root.add_theme_constant_override("separation", 6)
+	form.add_child(_root)
+
+	# 左栏：纵向 NPC 列表
+	var _left := VBoxContainer.new()
+	_left.custom_minimum_size = Vector2(104, 0)
+	_left.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var _leftTitle := Label.new()
+	_leftTitle.text = "NPC"
+	_leftTitle.add_theme_color_override("font_color", COLOR_MUTED)
+	_left.add_child(_leftTitle)
+	seedNpcList = ItemList.new()
+	seedNpcList.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seedNpcList.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	seedNpcList.item_selected.connect(OnSeedNpcPicked)
+	_left.add_child(seedNpcList)
+	for _rawId in _npcIds:
+		var _npcId := str(_rawId)
+		var _label := str(_npcLabels.get(_npcId, "未知：" + _npcId))
+		seedNpcList.add_item(_label)
+		seedNpcList.set_item_metadata(seedNpcList.item_count - 1, _npcId)
+		seedNpcList.set_item_tooltip(seedNpcList.item_count - 1,
+			"%s（%d 个关系）" % [_label, SeedTargetsOf(_npcId).size()])
+		if _npcId == seedNpcId:
+			seedNpcList.select(seedNpcList.item_count - 1)
+	_root.add_child(_left)
+
+	# 中栏：添加节点按钮 + 可缩放画布
+	var _mid := VBoxContainer.new()
+	_mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_mid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_mid.add_theme_constant_override("separation", 4)
+	var _midHead := HBoxContainer.new()
+	_midHead.add_theme_constant_override("separation", 4)
+	var _midHint := Label.new()
+	_midHint.text = "点节点看参数；选中按 Del 删除"
+	_midHint.add_theme_font_size_override("font_size", 11)
+	_midHint.add_theme_color_override("font_color", COLOR_MUTED)
+	_midHint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_midHint.clip_text = true
+	_midHint.tooltip_text = "滚轮缩放 / 中键拖拽平移（拖空白也可平移）；拖动关系节点摆位；原NPC 固定不可拖；选中关系节点按 Delete 删除"
+	_midHead.add_child(_midHint)
+	var _addNode := Button.new()
+	_addNode.text = "添加节点"
+	_addNode.tooltip_text = "给原NPC添加一个关系节点（节点内下拉选人物表里的 NPC，同一个 NPC 不能重复）"
+	_addNode.pressed.connect(OnSeedAddNode)
+	_midHead.add_child(_addNode)
+	_mid.add_child(_midHead)
+	seedCanvas = Control.new()
+	seedCanvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seedCanvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	seedCanvas.custom_minimum_size = Vector2(250, 240)
+	seedCanvas.clip_contents = true
+	seedCanvas.mouse_filter = Control.MOUSE_FILTER_STOP
+	seedCanvas.draw.connect(DrawSeedCanvas)
+	seedCanvas.gui_input.connect(OnSeedCanvasInput)
+	seedCanvas.resized.connect(OnSeedCanvasResized)
+	_mid.add_child(seedCanvas)
+	# 世界层：节点/连线/下拉都在这一层, 缩放时整层一起缩（节点不会粘在一起）
+	seedWorld = Control.new()
+	seedWorld.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seedWorld.draw.connect(DrawSeedWorld)
+	seedCanvas.add_child(seedWorld)
+	# 每个关系节点上的 NPC 下拉（挂世界层, 跟着节点一起缩放）
+	for _rawTarget in _targets:
+		var _target := str(_rawTarget)
+		var _pick := NpcPickOption(_npcLabels, _target)
+		_pick.fit_to_longest_item = false
+		_pick.clip_text = true
+		_pick.tooltip_text = "关系节点选哪个 NPC（人物表）"
+		_pick.item_selected.connect(func(index: int) -> void:
+			OnSeedTargetPicked(_target, _pick, index))
+		_pick.gui_input.connect(func(event: InputEvent) -> void:
+			if event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+				SelectSeedNode(_target))
+		seedWorld.add_child(_pick)
+		seedPicks[_target] = _pick
+	_root.add_child(_mid)
+
+	# 右栏：关系参数纵向面板
+	var _right := VBoxContainer.new()
+	_right.custom_minimum_size = Vector2(140, 0)
+	_right.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_right.add_theme_constant_override("separation", 4)
+	var _rightTitle := Label.new()
+	_rightTitle.text = "关系参数"
+	_rightTitle.add_theme_color_override("font_color", COLOR_MUTED)
+	_right.add_child(_rightTitle)
+	var _rightScroll := ScrollContainer.new()
+	_rightScroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rightScroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_right.add_child(_rightScroll)
+	seedDetailBox = VBoxContainer.new()
+	seedDetailBox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	seedDetailBox.add_theme_constant_override("separation", 4)
+	_rightScroll.add_child(seedDetailBox)
+	_root.add_child(_right)
+	RefreshSeedDetail()
+	# 等布局算完再摆下拉位置并重画画布
+	RefreshSeedCanvasView.call_deferred()
+
+
+# 初始关系页：原NPC 的关系节点（对象 id, 按 seeds 顺序）
+func SeedTargetsOf(holder: String) -> Array:
+	var _out: Array = []
+	if holder.is_empty():
+		return _out
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		return _out
+	var _seeds: Variant = (_data as Dictionary).get("seeds", null)
+	if not (_seeds is Dictionary):
+		return _out
+	for _rawKey in (_seeds as Dictionary).keys():
+		var _pairKey := str(_rawKey)
+		var _sepAt := _pairKey.find(">")
+		if _sepAt > 0 and _pairKey.substr(0, _sepAt) == holder:
+			_out.append(_pairKey.substr(_sepAt + 1))
+	return _out
+
+
+# 初始关系页里的角色显示名（范围名单/人物表查不到回退「未知：id」）
+func SeedNpcLabel(npcId: String) -> String:
+	if npcId.is_empty():
+		return ""
+	var _npcMap := NpcLabelMap()
+	if _npcMap.has(npcId):
+		return str(_npcMap[npcId])
+	var _scopeLabel := ROLE_SCOPE.LabelOf(npcId)
+	return _scopeLabel if _scopeLabel != npcId else "未知：" + npcId
+
+
+# 左栏点了一个 NPC：成为原NPC, 清掉选中节点并复位视图
+func OnSeedNpcPicked(index: int) -> void:
+	if seedNpcList == null or index < 0 or index >= seedNpcList.item_count:
+		return
+	var _picked := str(seedNpcList.get_item_metadata(index))
+	if _picked == seedNpcId:
+		return
+	seedNpcId = _picked
+	seedSelectedTarget = ""
+	seedZoom = 1.0
+	seedPan = Vector2.ZERO
+	# 推迟到帧末再重建：同步重建会把本列表从树上摘掉, ItemList 发完 item_selected 还会在本控件上取鼠标位置, 会报 viewport 为空 .
+	call_deferred("RebuildForm")
+
+
+# 添加节点：给原NPC加一个关系节点, 下拉默认取第一个还没用过的 NPC
+func OnSeedAddNode() -> void:
+	if binding or seedNpcId.is_empty():
+		return
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		return
+	if not ((_data as Dictionary).get("seeds", null) is Dictionary):
+		(_data as Dictionary)["seeds"] = {}
+	var _seeds: Dictionary = (_data as Dictionary)["seeds"]
+	var _picked := ""
+	# 关系节点候选：同一份角色范围名单（受控角色 / NPC / 怪 / 精英, 统一用名字），跳过原对象自己与已有关系
+	for _rawRole in ROLE_SCOPE.Roles():
+		var _role: Dictionary = _rawRole
+		var _npcId := str(_role.get("key", "")).strip_edges()
+		if _npcId.is_empty() or _npcId == seedNpcId or _seeds.has(seedNpcId + ">" + _npcId):
+			continue
+		_picked = _npcId
+		break
+	if _picked.is_empty():
+		SetStatus("人物表里的 NPC 都已经是关系节点了", true)
+		return
+	var _pairKey := seedNpcId + ">" + _picked
+	_seeds[_pairKey] = {}
+	# 新节点默认排在列尾
+	var _targets := SeedTargetsOf(seedNpcId)
+	var _index := _targets.find(_picked)
+	var _startY := -float(maxi(_targets.size() - 1, 0)) * SEED_NODE_GAP * 0.5
+	seedNodePos[_pairKey] = Vector2(SEED_NODE_X, _startY + float(_index) * SEED_NODE_GAP)
+	seedSelectedTarget = _picked
+	MarkDirty()
+	UpdateSaveButton()
+	RebuildForm()
+
+
+# 关系节点下拉换了 NPC：键 原NPC>旧对象 → 原NPC>新对象, 重名或选到原NPC自己则拒绝
+func OnSeedTargetPicked(oldTarget: String, pick: OptionButton, index: int) -> void:
+	if binding or seedNpcId.is_empty():
+		return
+	var _newTarget := str(pick.get_item_metadata(index))
+	if _newTarget == oldTarget:
+		return
+	if _newTarget == seedNpcId:
+		SetStatus("关系节点不能选原NPC自己", true)
+		RebuildForm()
+		return
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		return
+	var _seeds: Variant = (_data as Dictionary).get("seeds", null)
+	if not (_seeds is Dictionary):
+		return
+	var _oldKey := seedNpcId + ">" + oldTarget
+	var _newKey := seedNpcId + ">" + _newTarget
+	if (_seeds as Dictionary).has(_newKey):
+		SetStatus("关系节点「%s」已存在，不能重复" % SeedNpcLabel(_newTarget), true)
+		RebuildForm()
+		return
+	# 保持顺序重建键
+	var _rebuilt: Dictionary = {}
+	for _rawKey in (_seeds as Dictionary).keys():
+		if str(_rawKey) == _oldKey:
+			_rebuilt[_newKey] = (_seeds as Dictionary)[_rawKey]
+		else:
+			_rebuilt[str(_rawKey)] = (_seeds as Dictionary)[_rawKey]
+	(_seeds as Dictionary).clear()
+	for _rawKey in _rebuilt.keys():
+		(_seeds as Dictionary)[_rawKey] = _rebuilt[_rawKey]
+	# 摆位跟着节点走
+	if seedNodePos.has(_oldKey):
+		seedNodePos[_newKey] = seedNodePos[_oldKey]
+		seedNodePos.erase(_oldKey)
+	if seedSelectedTarget == oldTarget:
+		seedSelectedTarget = _newTarget
+	MarkDirty()
+	UpdateSaveButton()
+	RebuildForm()
+
+
+# 画布世界坐标 → 画布屏幕坐标：以画布中心为原点, 乘 zoom 加 pan
+func SeedGraphPoint(world: Vector2) -> Vector2:
+	var _center := seedCanvas.size * 0.5 if seedCanvas != null else Vector2.ZERO
+	return _center + seedPan + world * seedZoom
+
+
+# 原NPC 节点屏幕矩形（固定位, 不可拖；尺寸随 zoom 一起缩）
+func SeedSelfScreenRect() -> Rect2:
+	return Rect2(SeedGraphPoint(SEED_SELF_WORLD.position), SEED_SELF_WORLD.size * seedZoom)
+
+
+# 关系节点世界坐标
+func SeedNodeWorldPos(target: String) -> Vector2:
+	var _world: Variant = seedNodePos.get(seedNpcId + ">" + target, Vector2.ZERO)
+	return _world if _world is Vector2 else Vector2.ZERO
+
+
+# 关系节点屏幕矩形（节点尺寸与位置都随 zoom 缩放）
+func SeedNodeScreenRect(target: String) -> Rect2:
+	return Rect2(SeedGraphPoint(SeedNodeWorldPos(target)), SEED_NODE_SIZE * seedZoom)
+
+
+# 命中测试：返回点到的关系节点对象 id（原NPC 不算）
+func SeedNodeAt(pos: Vector2) -> String:
+	for _rawTarget in SeedTargetsOf(seedNpcId):
+		var _target := str(_rawTarget)
+		if SeedNodeScreenRect(_target).has_point(pos):
+			return _target
+	return ""
+
+
+# 选中一个关系节点：刷新右栏参数面板并重画高亮
+func SelectSeedNode(target: String) -> void:
+	if target == seedSelectedTarget:
+		return
+	seedSelectedTarget = target
+	RefreshSeedDetail()
+	if seedWorld != null:
+		seedWorld.queue_redraw()
+
+
+# 把关系节点上的 NPC 下拉摆到世界层里的节点框里（世界坐标, 顶部 16px 留给拖动条；缩放由世界层整体变换负责）
+func LayoutSeedPicks() -> void:
+	for _rawTarget in seedPicks.keys():
+		var _pick: Variant = seedPicks[_rawTarget]
+		if not (_pick is OptionButton) or not is_instance_valid(_pick):
+			continue
+		(_pick as OptionButton).position = SeedNodeWorldPos(str(_rawTarget)) + Vector2(4, 16)
+		(_pick as OptionButton).size = Vector2(SEED_NODE_SIZE.x - 8, SEED_NODE_SIZE.y - 22)
+
+
+# 世界层整体变换：以画布中心为原点, 乘 zoom 加 pan（位置、尺寸、文字、下拉一起缩）
+func UpdateSeedWorldTransform() -> void:
+	if seedCanvas == null or seedWorld == null:
+		return
+	var _center := seedCanvas.size * 0.5
+	seedWorld.position = _center + seedPan
+	seedWorld.scale = Vector2(seedZoom, seedZoom)
+
+
+# 重画画布与世界层（节点下拉摆位 + 整体缩放变换）
+func RedrawSeedCanvas() -> void:
+	LayoutSeedPicks()
+	UpdateSeedWorldTransform()
+	if seedWorld != null:
+		seedWorld.queue_redraw()
+	if seedCanvas != null:
+		seedCanvas.queue_redraw()
+
+
+# 延迟刷新入口：等布局算完再重画（延迟调用时画布可能已重建）
+func RefreshSeedCanvasView() -> void:
+	RedrawSeedCanvas()
+
+
+# 画布尺寸变化：重画并重摆下拉
+func OnSeedCanvasResized() -> void:
+	RedrawSeedCanvas()
+
+
+# 以光标位置为中心缩放画布
+func SeedZoomAt(pos: Vector2, newZoom: float) -> void:
+	var _z := clampf(newZoom, 0.4, 3.0)
+	if seedCanvas == null or is_equal_approx(_z, seedZoom):
+		return
+	var _center := seedCanvas.size * 0.5
+	var _rel := pos - _center - seedPan
+	seedPan = pos - _center - _rel * (_z / seedZoom)
+	seedZoom = _z
+	RedrawSeedCanvas()
+
+
+# 画布输入：滚轮缩放 / 拖动关系节点 / 拖空白平移 / 中键拖拽平移
+func OnSeedCanvasInput(event: InputEvent) -> void:
+	if seedCanvas == null:
+		return
+	if event is InputEventMouseButton:
+		var _mb := event as InputEventMouseButton
+		if _mb.button_index == MOUSE_BUTTON_WHEEL_UP and _mb.pressed:
+			SeedZoomAt(_mb.position, seedZoom * 1.12)
+			seedCanvas.accept_event()
+		elif _mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and _mb.pressed:
+			SeedZoomAt(_mb.position, seedZoom / 1.12)
+			seedCanvas.accept_event()
+		elif _mb.button_index == MOUSE_BUTTON_MIDDLE:
+			# 中键在画布任意位置按下都进入平移，不挑空白或节点
+			if _mb.pressed:
+				seedDragTarget = ""
+				seedPanning = true
+				seedDragLast = _mb.position
+			else:
+				seedPanning = false
+			seedCanvas.accept_event()
+		elif _mb.button_index == MOUSE_BUTTON_LEFT:
+			if _mb.pressed:
+				var _hit := SeedNodeAt(_mb.position)
+				if not _hit.is_empty():
+					# 点关系节点：选中并开始拖拽
+					var _changed := _hit != seedSelectedTarget
+					seedSelectedTarget = _hit
+					seedDragTarget = _hit
+					seedDragLast = _mb.position
+					if _changed:
+						RefreshSeedDetail()
+					RedrawSeedCanvas()
+				elif SeedSelfScreenRect().has_point(_mb.position):
+					# 原NPC 禁止拖拽, 也不从这里起手平移
+					pass
+				else:
+					seedPanning = true
+					seedDragLast = _mb.position
+			else:
+				seedDragTarget = ""
+				seedPanning = false
+	elif event is InputEventMouseMotion:
+		var _mm := event as InputEventMouseMotion
+		if not seedDragTarget.is_empty():
+			var _pairKey := seedNpcId + ">" + seedDragTarget
+			var _world: Vector2 = seedNodePos.get(_pairKey, Vector2.ZERO)
+			seedNodePos[_pairKey] = _world + _mm.relative / maxf(seedZoom, 0.01)
+			RedrawSeedCanvas()
+		elif seedPanning:
+			seedPan += _mm.relative
+			RedrawSeedCanvas()
+
+
+# 中键平移在页面输入层接：落在节点下拉等子控件上时也不被控件吃掉
+func _input(event: InputEvent) -> void:
+	if not is_inside_tree() or not visible:
+		return
+	if currentTableId != "valueAxes" or ruleTab != "seeds":
+		return
+	if seedCanvas == null or not is_instance_valid(seedCanvas) or not seedCanvas.is_visible_in_tree():
+		return
+	if event is InputEventMouseButton:
+		var _mb := event as InputEventMouseButton
+		if _mb.button_index != MOUSE_BUTTON_MIDDLE:
+			return
+		if _mb.pressed:
+			if seedCanvas.get_global_rect().has_point(_mb.position):
+				seedMiddlePan = true
+				seedDragTarget = ""
+				seedDragLast = _mb.position
+				get_viewport().set_input_as_handled()
+		elif seedMiddlePan:
+			seedMiddlePan = false
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and seedMiddlePan:
+		seedPan += (event as InputEventMouseMotion).relative
+		RedrawSeedCanvas()
+		get_viewport().set_input_as_handled()
+
+
+# 选中关系节点后按 Delete 删除（输入框里按 Delete 被控件吃掉, 不会走到这里）
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not is_inside_tree() or not visible:
+		return
+	if currentTableId != "valueAxes" or ruleTab != "seeds":
+		return
+	if seedNpcId.is_empty() or seedSelectedTarget.is_empty():
+		return
+	if event is InputEventKey:
+		var _key := event as InputEventKey
+		if _key.pressed and not _key.echo and (_key.keycode == KEY_DELETE or _key.physical_keycode == KEY_DELETE):
+			DeleteSelectedSeedNode()
+			get_viewport().set_input_as_handled()
+
+
+# 删除当前选中的关系节点（连同它的初始关系一条）
+func DeleteSelectedSeedNode() -> void:
+	if seedNpcId.is_empty() or seedSelectedTarget.is_empty():
+		return
+	var _pairKey := seedNpcId + ">" + seedSelectedTarget
+	var _data: Variant = store.GetData(currentTableId)
+	if _data is Dictionary:
+		var _seeds: Variant = (_data as Dictionary).get("seeds", null)
+		if _seeds is Dictionary and (_seeds as Dictionary).has(_pairKey):
+			(_seeds as Dictionary).erase(_pairKey)
+			MarkDirty()
+			UpdateSaveButton()
+	seedNodePos.erase(_pairKey)
+	seedSelectedTarget = ""
+	RebuildForm()
+
+
+# 画布底色与提示（屏幕空间, 不随缩放变）：底色 + 空状态提示 + 缩放读数
+func DrawSeedCanvas() -> void:
+	if seedCanvas == null:
+		return
+	var _size := seedCanvas.size
+	seedCanvas.draw_rect(Rect2(Vector2.ZERO, _size), Color(0.08, 0.09, 0.12, 1.0), true)
+	var _font := ThemeDB.fallback_font
+	if seedNpcId.is_empty():
+		seedCanvas.draw_string(_font, Vector2(12, 26), "左侧选一个 NPC 作为原NPC", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.7, 0.75, 0.85))
+		return
+	if SeedTargetsOf(seedNpcId).is_empty():
+		seedCanvas.draw_string(_font, Vector2(12, 26), "还没有关系节点，点「添加节点」",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.75, 0.85))
+	seedCanvas.draw_string(_font, Vector2(8, _size.y - 8), "缩放 %.2f" % seedZoom,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.55, 0.6, 0.7))
+
+
+# 世界层绘制（世界坐标, 由 seedWorld 的 scale/position 统一缩放平移）：
+# 原NPC 固定节点 + 关系节点 + 自动连线（节点上的 NPC 下拉是世界层子控件, 由 LayoutSeedPicks 摆位）
+func DrawSeedWorld() -> void:
+	if seedWorld == null or seedNpcId.is_empty():
+		return
+	var _font := ThemeDB.fallback_font
+	# 原NPC 节点：固定左侧, 绿框（同 F10 自己节点）
+	var _selfRect := Rect2(SEED_SELF_WORLD.position, SEED_SELF_WORLD.size)
+	seedWorld.draw_rect(_selfRect, Color(0.18, 0.34, 0.28), true)
+	seedWorld.draw_rect(_selfRect, Color(0.45, 0.80, 0.62), false, 1.6)
+	seedWorld.draw_string(_font, _selfRect.position + Vector2(6, 19),
+		SeedNpcLabel(seedNpcId), HORIZONTAL_ALIGNMENT_LEFT, int(_selfRect.size.x - 10), 12, Color(0.95, 1.0, 0.96))
+	seedWorld.draw_string(_font, _selfRect.position + Vector2(6, 38), "原NPC",
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.72, 0.88, 0.80))
+	# 关系节点 + 连线
+	var _data: Variant = store.GetData(currentTableId)
+	var _seeds: Variant = (_data as Dictionary).get("seeds", {}) if _data is Dictionary else {}
+	for _rawTarget in SeedTargetsOf(seedNpcId):
+		var _target := str(_rawTarget)
+		var _pairKey := seedNpcId + ">" + _target
+		var _rect := Rect2(SeedNodeWorldPos(_target), SEED_NODE_SIZE)
+		var _selected := _target == seedSelectedTarget
+		# 连线：原NPC 右缘 → 节点左缘（自动连, 无需手动）
+		var _from := Vector2(_selfRect.end.x, _selfRect.get_center().y)
+		var _to := Vector2(_rect.position.x, _rect.get_center().y)
+		var _color := Color(0.95, 0.78, 0.35) if _selected else Color(0.42, 0.52, 0.68)
+		seedWorld.draw_line(_from, _to, _color, 2.0 if _selected else 1.4, true)
+		# 线中点标绝对值最大的轴数值
+		var _row: Dictionary = {}
+		if _seeds is Dictionary and (_seeds as Dictionary).get(_pairKey, null) is Dictionary:
+			_row = (_seeds as Dictionary)[_pairKey]
+		var _main := SeedMainAxis(_row)
+		if not _main.is_empty():
+			var _mid := (_from + _to) * 0.5
+			seedWorld.draw_string(_font, _mid + Vector2(-16, -8),
+				"%s %s" % [str(_main["label"]), str(_main["value"])],
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 10, _color)
+		# 节点底框（下拉子控件画在上面）
+		seedWorld.draw_rect(_rect, Color(0.36, 0.30, 0.14) if _selected else Color(0.22, 0.26, 0.34), true)
+		seedWorld.draw_rect(_rect, Color(0.95, 0.78, 0.35) if _selected else Color(0.55, 0.62, 0.75), false, 1.2)
+		# 顶部拖动条文字
+		seedWorld.draw_string(_font, _rect.position + Vector2(6, 13), "关系节点",
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.62, 0.66, 0.75))
+
+
+# 一条初始关系里绝对值最大的轴（连线中点标注用）
+func SeedMainAxis(row: Dictionary) -> Dictionary:
+	if row.is_empty():
+		return {}
+	var _bestAxis := ""
+	var _bestAbs := 0.0
+	for _rawAxis in row.keys():
+		var _v := float(row[_rawAxis])
+		if absf(_v) > _bestAbs:
+			_bestAbs = absf(_v)
+			_bestAxis = str(_rawAxis)
+	if _bestAxis.is_empty():
+		return {}
+	var _label := _bestAxis
+	var _data: Variant = store.GetData(currentTableId)
+	if _data is Dictionary:
+		var _axes: Variant = (_data as Dictionary).get("axes", null)
+		if _axes is Dictionary and (_axes as Dictionary).get(_bestAxis, null) is Dictionary:
+			_label = str(((_axes as Dictionary)[_bestAxis] as Dictionary).get("label", _bestAxis))
+	var _value := float(row[_bestAxis])
+	var _text := str(int(roundf(_value))) if is_equal_approx(_value, roundf(_value)) else "%.2f" % _value
+	return {"label": _label, "value": _text}
+
+
+# 右栏关系参数面板：选中关系节点后纵向列出各轴数值框, 写回 seeds[原NPC>节点]
+func RefreshSeedDetail() -> void:
+	if seedDetailBox == null:
+		return
+	for _child in seedDetailBox.get_children():
+		seedDetailBox.remove_child(_child)
+		_child.queue_free()
+	var _hint := Label.new()
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.add_theme_color_override("font_color", COLOR_MUTED)
+	_hint.add_theme_font_size_override("font_size", 12)
+	if seedNpcId.is_empty():
+		_hint.text = "左侧选一个 NPC 作为原NPC"
+		seedDetailBox.add_child(_hint)
+		return
+	if seedSelectedTarget.is_empty():
+		_hint.text = "点画布里的关系节点，调整它与原NPC之间的初始关系值；选中节点按 Del 删除"
+		seedDetailBox.add_child(_hint)
+		return
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		return
+	var _seeds: Variant = (_data as Dictionary).get("seeds", null)
+	var _axes: Variant = (_data as Dictionary).get("axes", null)
+	if not (_seeds is Dictionary) or not (_axes is Dictionary):
+		return
+	var _pairKey := seedNpcId + ">" + seedSelectedTarget
+	if not (_seeds as Dictionary).has(_pairKey):
+		return
+	if not ((_seeds as Dictionary)[_pairKey] is Dictionary):
+		(_seeds as Dictionary)[_pairKey] = {}
+	var _row: Dictionary = (_seeds as Dictionary)[_pairKey]
+	# 标题：原NPC → 关系节点
+	var _title := Label.new()
+	_title.text = "%s → %s" % [SeedNpcLabel(seedNpcId), SeedNpcLabel(seedSelectedTarget)]
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	seedDetailBox.add_child(_title)
+	# 键名小字
+	var _keyHint := Label.new()
+	_keyHint.text = _pairKey
+	_keyHint.add_theme_font_size_override("font_size", 10)
+	_keyHint.add_theme_color_override("font_color", COLOR_MUTED)
+	_keyHint.clip_text = true
+	seedDetailBox.add_child(_keyHint)
+	# 纵向逐轴数值框
+	for _rawAxis in (_axes as Dictionary).keys():
+		var _axisName := str(_rawAxis)
+		var _def: Dictionary = {}
+		if (_axes as Dictionary)[_axisName] is Dictionary:
+			_def = (_axes as Dictionary)[_axisName]
+		seedDetailBox.add_child(RuleValueSpin(str(_def.get("label", _axisName)), _row, _axisName,
+			float(_def.get("min", 0.0)), float(_def.get("max", 100.0)),
+			float(_def.get("initial", 0.0)), 1.0))
+
+
+# NPC 下拉框（人物表 + 当前值不在表里时补「未知」项）
+func NpcPickOption(npcLabels: Dictionary, npcId: String) -> OptionButton:
+	var _pick := OptionButton.new()
+	_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for _key in npcLabels.keys():
+		_pick.add_item(str(npcLabels[_key]))
+		_pick.set_item_metadata(_pick.item_count - 1, str(_key))
+	if not npcLabels.has(npcId):
+		_pick.add_item("未知：" + npcId)
+		_pick.set_item_metadata(_pick.item_count - 1, npcId)
+	for _i in range(_pick.item_count):
+		if str(_pick.get_item_metadata(_i)) == npcId:
+			_pick.select(_i)
+			break
+	return _pick
+
+
+## 知识库表单：知识类别（公共分类）/ 知识条目（公共素材）/ 每个 NPC 的类别→条目索引三页签。
+## 数据形状: {types: [{id, name}], knowledge: [{id, typeId, name, text}],
+##            knowers: [{id: NPC int id, items: [{typeId, itemId}]}], unknownLine}。
+func BuildKnowledgeRuleForm(_table: Dictionary) -> void:
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		AddPlaceholder("规则表读取失败")
+		return
+	var _rules: Dictionary = _data
+	if not (_rules.get("types", null) is Array):
+		_rules["types"] = []
+	if not (_rules.get("knowledge", null) is Array):
+		_rules["knowledge"] = []
+	if not (_rules.get("knowers", null) is Array):
+		_rules["knowers"] = []
+	if not _rules.has("unknownLine"):
+		_rules["unknownLine"] = "这个我可说不上来。"
+	var _types: Array = _rules["types"]
+	var _items: Array = _rules["knowledge"]
+	var _knowers: Array = _rules["knowers"]
+
+	# 底栏三页签
+	var _tabGroup := ButtonGroup.new()
+	var _typeTab := ShapeModeButton("知识类别（%d）" % _types.size(), _tabGroup, ruleTab == "knowledgeTypes")
+	var _itemTab := ShapeModeButton("知识条目（%d）" % _items.size(), _tabGroup,
+		ruleTab != "knowledgeTypes" and ruleTab != "knowers")
+	var _knowerTab := ShapeModeButton("NPC 掌握（%d）" % _knowers.size(), _tabGroup, ruleTab == "knowers")
+	_typeTab.tooltip_text = "公共知识类别：id 是 int 引用键，name 是中文名"
+	_itemTab.tooltip_text = "公共知识条目：每条挂在某个类别下，有自己的中文名与内容"
+	_knowerTab.tooltip_text = "每个 NPC 的类别→条目索引：每类只记自己说的是哪一条"
+	_typeTab.pressed.connect(func() -> void:
+		ruleTab = "knowledgeTypes"
+		RebuildForm())
+	_itemTab.pressed.connect(func() -> void:
+		ruleTab = "knowledgeItems"
+		RebuildForm())
+	_knowerTab.pressed.connect(func() -> void:
+		ruleTab = "knowers"
+		RebuildForm())
+	formFooter.add_child(_typeTab)
+	formFooter.add_child(_itemTab)
+	formFooter.add_child(_knowerTab)
+	var _spacer := Control.new()
+	_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	formFooter.add_child(_spacer)
+
+	if ruleTab == "knowers":
+		BuildKnowledgeKnowerTab(_knowers, _types, _items)
+	elif ruleTab == "knowledgeTypes":
+		BuildKnowledgeTypeTab(_types, _items, _knowers)
+	else:
+		BuildKnowledgeItemTab(_items, _types, _knowers, _rules)
+
+
+# 把 raw 值转 int 数据 id：数字取整，数字文本转 int，其余返回 0 .
+func KnowledgeInt(raw: Variant) -> int:
+	if raw is int or raw is float:
+		return int(raw)
+	if raw is String:
+		var _text := str(raw).strip_edges()
+		if _text.is_valid_int():
+			return int(_text)
+	return 0
+
+
+# 知识权重可选的打分维度：性格轴（personality.<轴id>）与情绪名（emotion.<情绪名>）.
+func ScoreWeightDimensions() -> Array:
+	var _out: Array = []
+	var _personality: Variant = store.GetData("personality")
+	if _personality is Dictionary:
+		for _rawAxis in (_personality as Dictionary).get("axes", []):
+			if not (_rawAxis is Dictionary):
+				continue
+			var _axisId := KnowledgeInt((_rawAxis as Dictionary).get("id", 0))
+			if _axisId <= 0:
+				continue
+			_out.append({"key": "personality." + str(_axisId),
+				"label": "%s（性格）" % str((_rawAxis as Dictionary).get("name", str(_axisId)))})
+	var _emotions: Variant = store.GetData("emotions")
+	if not (_emotions is Dictionary):
+		var _emoPath := "res://Assets/Config/data/emotions.json"
+		if store != null and not str(store.baseDir).is_empty():
+			var _tmpPath := str(store.baseDir).path_join("emotions.json")
+			if FileAccess.file_exists(_tmpPath):
+				_emoPath = _tmpPath
+		if FileAccess.file_exists(_emoPath):
+			_emotions = JSON.parse_string(FileAccess.get_file_as_string(_emoPath))
+	if _emotions is Dictionary:
+		for _rawName in (_emotions as Dictionary).get("emotions", []):
+			var _name := str(_rawName).strip_edges()
+			if _name.is_empty():
+				continue
+			_out.append({"key": "emotion." + _name, "label": "%s（情绪）" % _name})
+	return _out
+
+
+# 在容器里追加一组权重数值框，直接写回 target[weightsKey] 的 {维度键: 系数}.
+func AddScoreWeightsEditor(parent: Control, target: Dictionary, weightsKey: String, titleText: String) -> void:
+	var _dims := ScoreWeightDimensions()
+	if _dims.is_empty():
+		return
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 2)
+	var _title := Label.new()
+	_title.text = titleText
+	_title.add_theme_font_size_override("font_size", 12)
+	_title.add_theme_color_override("font_color", COLOR_MUTED)
+	_box.add_child(_title)
+	var _current: Variant = target.get(weightsKey, null)
+	if not (_current is Dictionary):
+		_current = {}
+	var _map: Dictionary = _current
+	for _rawDim in _dims:
+		if not (_rawDim is Dictionary):
+			continue
+		var _dim: Dictionary = _rawDim
+		var _dimKey := str(_dim.get("key", ""))
+		var _row := HBoxContainer.new()
+		_row.add_theme_constant_override("separation", 4)
+		var _label := Label.new()
+		_label.text = str(_dim.get("label", _dimKey))
+		_label.custom_minimum_size = Vector2(132, 0)
+		_row.add_child(_label)
+		var _spin := SpinBox.new()
+		_spin.min_value = -5.0
+		_spin.max_value = 5.0
+		_spin.step = 0.1
+		_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_spin.value = float(_map.get(_dimKey, 0.0))
+		_spin.value_changed.connect(func(valueNow: float) -> void:
+			if binding:
+				return
+			var _cur: Variant = target.get(weightsKey, null)
+			if not (_cur is Dictionary):
+				_cur = {}
+				target[weightsKey] = _cur
+			if absf(valueNow) < 0.0001:
+				(_cur as Dictionary).erase(_dimKey)
+			else:
+				(_cur as Dictionary)[_dimKey] = valueNow
+			MarkDirty()
+			UpdateSaveButton())
+		_row.add_child(_spin)
+		_box.add_child(_row)
+	parent.add_child(_box)
+
+
+# 一组数据行（{id:int, ...}）里下一个可用 int id .
+func KnowledgeNextId(rows: Array) -> int:
+	var _max := 0
+	for _raw in rows:
+		if _raw is Dictionary:
+			_max = maxi(_max, KnowledgeInt((_raw as Dictionary).get("id", 0)))
+	return _max + 1
+
+
+# 类别 id 的中文名，查不到回退 id 文本 .
+func KnowledgeTypeName(types: Array, typeId: int) -> String:
+	for _raw in types:
+		if _raw is Dictionary and KnowledgeInt((_raw as Dictionary).get("id", 0)) == typeId:
+			return str((_raw as Dictionary).get("name", str(typeId)))
+	return str(typeId)
+
+
+# 按 id 取知识条目行 .
+func KnowledgeItemDef(items: Array, itemId: int) -> Dictionary:
+	for _raw in items:
+		if _raw is Dictionary and KnowledgeInt((_raw as Dictionary).get("id", 0)) == itemId:
+			return _raw as Dictionary
+	return {}
+
+
+# 条目中文名，查不到给出缺失标注 .
+func KnowledgeItemName(items: Array, itemId: int) -> String:
+	var _def := KnowledgeItemDef(items, itemId)
+	return str(_def.get("name", str(itemId))) if not _def.is_empty() else "（缺失 %d）" % itemId
+
+
+# 某类别下的全部条目行 .
+func KnowledgeItemsOfType(items: Array, typeId: int) -> Array:
+	var _out: Array = []
+	for _raw in items:
+		if _raw is Dictionary and KnowledgeInt((_raw as Dictionary).get("typeId", 0)) == typeId:
+			_out.append(_raw)
+	return _out
+
+
+# 知识条目页：公共条目卡片（id / 类别下拉 / 名称 / 内容 / 删除），增条目时自动给 int id 与首个类别。
+func BuildKnowledgeItemTab(items: Array, types: Array, knowers: Array, rules: Dictionary) -> void:
+	# 说不上来那句
+	var _unknownLine := HBoxContainer.new()
+	_unknownLine.add_theme_constant_override("separation", 4)
+	var _unknownLabel := Label.new()
+	_unknownLabel.text = "没掌握时说"
+	_unknownLabel.custom_minimum_size = Vector2(96, 0)
+	_unknownLine.add_child(_unknownLabel)
+	var _unknownEdit := LineEdit.new()
+	_unknownEdit.text = str(rules.get("unknownLine", ""))
+	_unknownEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_unknownEdit.tooltip_text = "NPC 的类别索引没配或条目失效时改说这一句"
+	_unknownEdit.text_changed.connect(func(text: String) -> void:
+		if binding:
+			return
+		rules["unknownLine"] = text
+		MarkDirty()
+		UpdateSaveButton())
+	_unknownLine.add_child(_unknownEdit)
+	form.add_child(_unknownLine)
+
+	if items.is_empty():
+		AddPlaceholder("（还没有知识条目）点下面「添加条目」")
+	for _rawItem in items:
+		if not (_rawItem is Dictionary):
+			continue
+		var _itemRow: Dictionary = _rawItem
+		var _itemId := KnowledgeInt(_itemRow.get("id", 0))
+		var _card := MakeRuleCard()
+		# 第一行：名称 + ID + 删除
+		var _head := HBoxContainer.new()
+		_head.add_theme_constant_override("separation", 4)
+		var _headLabel := Label.new()
+		_headLabel.text = "条目"
+		_headLabel.custom_minimum_size = Vector2(96, 0)
+		_head.add_child(_headLabel)
+		var _nameEdit := LineEdit.new()
+		_nameEdit.text = str(_itemRow.get("name", ""))
+		_nameEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_nameEdit.tooltip_text = "条目的中文名（类别索引指向它时显示内容）"
+		_nameEdit.text_changed.connect(func(text: String) -> void:
+			if binding:
+				return
+			_itemRow["name"] = text.strip_edges()
+			MarkDirty()
+			UpdateSaveButton())
+		_head.add_child(_nameEdit)
+		var _keyHint := Label.new()
+		_keyHint.text = "ID %d" % _itemId
+		_keyHint.add_theme_font_size_override("font_size", 11)
+		_keyHint.add_theme_color_override("font_color", COLOR_MUTED)
+		_head.add_child(_keyHint)
+		var _remove := Button.new()
+		_remove.text = "删除"
+		_remove.pressed.connect(func() -> void:
+			AskConfirm("删除条目「%s」？各 NPC 候选列表里的它也会清掉，保存后写盘。"
+				% KnowledgeItemName(items, _itemId), "callback", func() -> void:
+					for _i in range(items.size() - 1, -1, -1):
+						var _rowV: Variant = items[_i]
+						if _rowV is Dictionary and KnowledgeInt((_rowV as Dictionary).get("id", 0)) == _itemId:
+							items.remove_at(_i)
+							break
+					KnowledgeRemoveItemFromKnowers(knowers, _itemId)
+					MarkDirty()
+					UpdateSaveButton()
+					RebuildForm()))
+		_head.add_child(_remove)
+		_card.add_child(_head)
+		# 第二行：所属类别（int id 下拉）
+		var _typeLine := HBoxContainer.new()
+		_typeLine.add_theme_constant_override("separation", 4)
+		var _typeLabel := Label.new()
+		_typeLabel.text = "类别"
+		_typeLabel.custom_minimum_size = Vector2(96, 0)
+		_typeLine.add_child(_typeLabel)
+		var _typePick := OptionButton.new()
+		_typePick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_typePick.add_item("（未选类别）")
+		_typePick.set_item_metadata(0, 0)
+		_typePick.select(0)
+		var _oldType := KnowledgeInt(_itemRow.get("typeId", 0))
+		for _rawType in types:
+			if not (_rawType is Dictionary):
+				continue
+			var _typeRow: Dictionary = _rawType
+			var _typeId := KnowledgeInt(_typeRow.get("id", 0))
+			if _typeId <= 0:
+				continue
+			_typePick.add_item(str(_typeRow.get("name", str(_typeId))))
+			_typePick.set_item_metadata(_typePick.item_count - 1, _typeId)
+			if _typeId == _oldType:
+				_typePick.select(_typePick.item_count - 1)
+		_typePick.item_selected.connect(func(index: int) -> void:
+			if binding:
+				return
+			var _newType := KnowledgeInt(_typePick.get_item_metadata(index))
+			var _prevType := KnowledgeInt(_itemRow.get("typeId", 0))
+			if _newType == _prevType:
+				return
+			_itemRow["typeId"] = _newType
+			# 条目换了类别：各 NPC 候选列表里把它从旧类别挪到新类别
+			KnowledgeMoveItemInKnowers(knowers, _itemId, _newType)
+			MarkDirty()
+			UpdateSaveButton())
+		_typeLine.add_child(_typePick)
+		_card.add_child(_typeLine)
+		# 内容
+		var _textEdit := TextEdit.new()
+		_textEdit.text = str(_itemRow.get("text", ""))
+		_textEdit.custom_minimum_size = Vector2(0, 56)
+		_textEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_textEdit.tooltip_text = "NPC 的类别索引指向这条时，念出或说出的内容；可写 {place:地点种类}"
+		_textEdit.text_changed.connect(func() -> void:
+			if binding:
+				return
+			_itemRow["text"] = _textEdit.text
+			MarkDirty()
+			UpdateSaveButton())
+		_card.add_child(_textEdit)
+		AddScoreWeightsEditor(_card, _itemRow, "weights", "性格 / 心情权重（同类别多候选时按分选；合得来记正，合不来记负）")
+		form.add_child(RuleCardPanel(_card))
+	var _addItem := Button.new()
+	_addItem.text = "添加条目"
+	_addItem.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_addItem.disabled = types.is_empty()
+	if types.is_empty():
+		_addItem.text = "先添加知识类别"
+	_addItem.pressed.connect(func() -> void:
+		if binding or types.is_empty():
+			return
+		AskText("添加知识条目", "条目的中文名（例如：一首关于夕阳的诗）", "", func(text: String) -> void:
+			var _labelText := text.strip_edges()
+			if _labelText.is_empty():
+				return
+			var _firstType := 0
+			for _rawType in types:
+				if _rawType is Dictionary:
+					_firstType = KnowledgeInt((_rawType as Dictionary).get("id", 0))
+					if _firstType > 0:
+						break
+			items.append({
+				"id": KnowledgeNextId(items),
+				"typeId": _firstType,
+				"name": _labelText,
+				"text": "",
+			})
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()
+			ScrollToNewestCard()))
+	formFooter.add_child(_addItem)
+
+
+# 知识类别页：每个类别一张卡片（名称 / int ID / 删除）；删除类别连带删掉其条目与各 NPC 对该类的选择。
+func BuildKnowledgeTypeTab(types: Array, items: Array, knowers: Array) -> void:
+	if types.is_empty():
+		AddPlaceholder("（还没有知识类别）点下面「添加类别」")
+	for _rawType in types:
+		if not (_rawType is Dictionary):
+			continue
+		var _typeRow: Dictionary = _rawType
+		var _typeId := KnowledgeInt(_typeRow.get("id", 0))
+		var _card := MakeRuleCard()
+		var _head := HBoxContainer.new()
+		_head.add_theme_constant_override("separation", 4)
+		var _headLabel := Label.new()
+		_headLabel.text = "类别"
+		_headLabel.custom_minimum_size = Vector2(96, 0)
+		_head.add_child(_headLabel)
+		var _nameEdit := LineEdit.new()
+		_nameEdit.text = str(_typeRow.get("name", ""))
+		_nameEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_nameEdit.tooltip_text = "类别中文名；条目与行为树的「知识类型」下拉都按这个 int 类别 id 引用"
+		_nameEdit.text_changed.connect(func(text: String) -> void:
+			if binding:
+				return
+			_typeRow["name"] = text.strip_edges()
+			MarkDirty()
+			UpdateSaveButton())
+		_head.add_child(_nameEdit)
+		var _idHint := Label.new()
+		_idHint.text = "ID %d" % _typeId
+		_idHint.add_theme_font_size_override("font_size", 11)
+		_idHint.add_theme_color_override("font_color", COLOR_MUTED)
+		_head.add_child(_idHint)
+		var _remove := Button.new()
+		_remove.text = "删除"
+		_remove.pressed.connect(func() -> void:
+			AskConfirm("删除知识类别「%s」？该类下的条目与各 NPC 对该类的选择也会一起删掉，保存后写盘。"
+				% KnowledgeTypeName(types, _typeId), "callback", func() -> void:
+					for _i in range(types.size() - 1, -1, -1):
+						var _rowV: Variant = types[_i]
+						if _rowV is Dictionary and KnowledgeInt((_rowV as Dictionary).get("id", 0)) == _typeId:
+							types.remove_at(_i)
+							break
+					for _i in range(items.size() - 1, -1, -1):
+						var _itemV: Variant = items[_i]
+						if _itemV is Dictionary and KnowledgeInt((_itemV as Dictionary).get("typeId", 0)) == _typeId:
+							items.remove_at(_i)
+					for _rawKnower in knowers:
+						if not (_rawKnower is Dictionary):
+							continue
+						var _knowerRow: Dictionary = _rawKnower
+						var _kept: Array = []
+						for _entryRaw in (_knowerRow.get("items", []) as Array):
+							if _entryRaw is Dictionary and KnowledgeInt((_entryRaw as Dictionary).get("typeId", 0)) != _typeId:
+								_kept.append(_entryRaw)
+						_knowerRow["items"] = _kept
+					MarkDirty()
+					UpdateSaveButton()
+					RebuildForm()))
+		_head.add_child(_remove)
+		_card.add_child(_head)
+		form.add_child(RuleCardPanel(_card))
+	var _addType := Button.new()
+	_addType.text = "添加类别"
+	_addType.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_addType.pressed.connect(func() -> void:
+		if binding:
+			return
+		AskText("添加知识类别", "类别中文名（例如：情诗 / 夕阳 / 本地传闻）", "", func(text: String) -> void:
+			var _nameText := text.strip_edges()
+			if _nameText.is_empty():
+				return
+			types.append({"id": KnowledgeNextId(types), "name": _nameText})
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()
+			ScrollToNewestCard()))
+	formFooter.add_child(_addType)
+
+
+# NPC 掌握页：每个 NPC 一张卡片（NPC 下拉 + 已会摘要按钮 + 删除），点摘要按钮开类别索引弹框。
+func BuildKnowledgeKnowerTab(knowers: Array, types: Array, items: Array) -> void:
+	if knowers.is_empty():
+		AddPlaceholder("（还没有 NPC 掌握记录）点下面「添加 NPC」")
+	var _npcLabels := KnowledgeNpcLabelMap()
+	for _rawKnower in knowers:
+		if not (_rawKnower is Dictionary):
+			continue
+		var _knowerRow: Dictionary = _rawKnower
+		var _npcId := KnowledgeInt(_knowerRow.get("id", 0))
+		var _card := MakeRuleCard()
+		var _head := HBoxContainer.new()
+		_head.add_theme_constant_override("separation", 4)
+		var _headLabel := Label.new()
+		_headLabel.text = "NPC"
+		_headLabel.custom_minimum_size = Vector2(96, 0)
+		_head.add_child(_headLabel)
+		var _pick := OptionButton.new()
+		_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for _rawKey in _npcLabels.keys():
+			var _labelId := KnowledgeInt(_rawKey)
+			if _labelId <= 0:
+				continue
+			_pick.add_item(str(_npcLabels[_rawKey]))
+			_pick.set_item_metadata(_pick.item_count - 1, _labelId)
+			if _labelId == _npcId:
+				_pick.select(_pick.item_count - 1)
+		if not _npcLabels.has(_npcId):
+			_pick.add_item("未知：%d" % _npcId)
+			_pick.set_item_metadata(_pick.item_count - 1, _npcId)
+			_pick.select(_pick.item_count - 1)
+		_pick.item_selected.connect(func(index: int) -> void:
+			if binding:
+				return
+			var _newId := KnowledgeInt(_pick.get_item_metadata(index))
+			if _newId <= 0 or _newId == _npcId:
+				return
+			for _rawOther in knowers:
+				if _rawOther is Dictionary and _rawOther != _knowerRow \
+						and KnowledgeInt((_rawOther as Dictionary).get("id", 0)) == _newId:
+					SetStatus("NPC「%s」已有掌握记录" % str(_npcLabels.get(_newId, str(_newId))), true)
+					RebuildForm()
+					return
+			_knowerRow["id"] = _newId
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm())
+		_head.add_child(_pick)
+		var _remove := Button.new()
+		_remove.text = "删除"
+		_remove.pressed.connect(func() -> void:
+			AskConfirm("删除 NPC「%s」的掌握记录？保存后写盘。" % str(_npcLabels.get(_npcId, str(_npcId))),
+				"callback", func() -> void:
+					for _i in range(knowers.size() - 1, -1, -1):
+						var _rowV: Variant = knowers[_i]
+						if _rowV is Dictionary and KnowledgeInt((_rowV as Dictionary).get("id", 0)) == _npcId:
+							knowers.remove_at(_i)
+							break
+					MarkDirty()
+					UpdateSaveButton()
+					RebuildForm()))
+		_head.add_child(_remove)
+		_card.add_child(_head)
+		# 掌握索引：点开按类别下拉，每类选一条（可筛选）
+		var _selectLine := HBoxContainer.new()
+		_selectLine.add_theme_constant_override("separation", 4)
+		var _selectLabel := Label.new()
+		_selectLabel.text = "掌握"
+		_selectLabel.custom_minimum_size = Vector2(96, 0)
+		_selectLine.add_child(_selectLabel)
+		var _selectBtn := Button.new()
+		_selectBtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_selectBtn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_selectBtn.clip_text = true
+		_selectBtn.text = KnowerSummaryText(_knowerRow, types, items)
+		_selectBtn.tooltip_text = "点开配置这个 NPC 的类别→条目索引（每类一条）" + KnowerSummaryTooltip(_knowerRow, types, items)
+		_selectBtn.disabled = types.is_empty()
+		if types.is_empty():
+			_selectBtn.text = "先在「知识类别」页添加类别"
+		_selectBtn.pressed.connect(func() -> void:
+			if binding:
+				return
+			OpenKnowerItemsPopup(_selectBtn, knowers, _npcId, _knowerRow, types, items))
+		_selectLine.add_child(_selectBtn)
+		_card.add_child(_selectLine)
+		form.add_child(RuleCardPanel(_card))
+	var _addKnower := Button.new()
+	_addKnower.text = "添加 NPC"
+	_addKnower.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_addKnower.pressed.connect(func() -> void:
+		if binding:
+			return
+		AskKnowerPick(knowers, _npcLabels))
+	formFooter.add_child(_addKnower)
+
+
+# NPC 掌握按钮的摘要文字：已会几类、共几条候选 + 前两项「类别：候选名」。
+func KnowerSummaryText(row: Dictionary, types: Array, items: Array) -> String:
+	var _map := KnowledgeKnowerMap(row)
+	if _map.is_empty():
+		return "未掌握任何类别（点此配置）"
+	var _parts: Array = []
+	var _total := 0
+	for _rawType in types:
+		if not (_rawType is Dictionary):
+			continue
+		var _typeId := KnowledgeInt((_rawType as Dictionary).get("id", 0))
+		if not _map.has(_typeId):
+			continue
+		var _ids: Array = _map[_typeId] as Array
+		_total += _ids.size()
+		var _names: Array = []
+		for _rawItemId in _ids:
+			_names.append(KnowledgeItemName(items, KnowledgeInt(_rawItemId)))
+		if _parts.size() < 2:
+			_parts.append("%s：%s" % [KnowledgeTypeName(types, _typeId), " / ".join(_names)])
+	var _text := "已会 %d 类共 %d 条：%s" % [_map.size(), _total, "、".join(_parts)]
+	if _map.size() > _parts.size():
+		_text += "…"
+	return _text
+
+
+# NPC 掌握按钮的悬浮提示：完整类别→候选条目清单。
+func KnowerSummaryTooltip(row: Dictionary, types: Array, items: Array) -> String:
+	var _map := KnowledgeKnowerMap(row)
+	if _map.is_empty():
+		return ""
+	var _lines: Array = []
+	for _rawType in types:
+		if not (_rawType is Dictionary):
+			continue
+		var _typeId := KnowledgeInt((_rawType as Dictionary).get("id", 0))
+		if not _map.has(_typeId):
+			continue
+		var _names: Array = []
+		for _rawItemId in (_map[_typeId] as Array):
+			_names.append(KnowledgeItemName(items, KnowledgeInt(_rawItemId)))
+		_lines.append("%s：%s" % [KnowledgeTypeName(types, _typeId), " / ".join(_names)])
+	return "
+已会：" + "、".join(_lines)
+
+
+# 某 NPC 行的类别→候选条目索引表：{typeId(int): [itemId(int), ...]}，非法项跳过。
+func KnowledgeKnowerMap(row: Dictionary) -> Dictionary:
+	var _out: Dictionary = {}
+	var _rawItems: Variant = row.get("items", [])
+	if not (_rawItems is Array):
+		return _out
+	for _raw in (_rawItems as Array):
+		if not (_raw is Dictionary):
+			continue
+		var _typeId := KnowledgeInt((_raw as Dictionary).get("typeId", 0))
+		if _typeId <= 0:
+			continue
+		var _ids: Array = []
+		var _rawIds: Variant = (_raw as Dictionary).get("itemIds", null)
+		if _rawIds is Array:
+			for _rawId in (_rawIds as Array):
+				var _itemId := KnowledgeInt(_rawId)
+				if _itemId > 0 and not _ids.has(_itemId):
+					_ids.append(_itemId)
+		if not _ids.is_empty():
+			_out[_typeId] = _ids
+	return _out
+
+
+# 把弹框选好的类别→候选条目表写回 NPC 行（按类别顺序重建 items 数组，全部 int）。
+func KnowledgeWriteKnowerMap(row: Dictionary, map: Dictionary, types: Array) -> void:
+	var _list: Array = []
+	for _rawType in types:
+		if not (_rawType is Dictionary):
+			continue
+		var _typeId := KnowledgeInt((_rawType as Dictionary).get("id", 0))
+		if _typeId <= 0 or not map.has(_typeId):
+			continue
+		var _rawIds: Variant = map[_typeId]
+		if not (_rawIds is Array):
+			continue
+		var _ids: Array = []
+		for _rawId in (_rawIds as Array):
+			var _itemId := KnowledgeInt(_rawId)
+			if _itemId > 0 and not _ids.has(_itemId):
+				_ids.append(_itemId)
+		if not _ids.is_empty():
+			_list.append({"typeId": _typeId, "itemIds": _ids})
+	row["items"] = _list
+
+
+# 删除条目时把各 NPC 候选列表里的它清掉，空类别行一起收掉。
+func KnowledgeRemoveItemFromKnowers(knowers: Array, itemId: int) -> void:
+	for _rawKnower in knowers:
+		if not (_rawKnower is Dictionary):
+			continue
+		var _row: Dictionary = _rawKnower
+		var _kept: Array = []
+		for _entryRaw in (_row.get("items", []) as Array):
+			if not (_entryRaw is Dictionary):
+				continue
+			var _entry: Dictionary = _entryRaw
+			var _ids: Array = []
+			for _rawId in (_entry.get("itemIds", []) as Array):
+				var _id := KnowledgeInt(_rawId)
+				if _id != itemId and _id > 0:
+					_ids.append(_id)
+			if not _ids.is_empty():
+				_entry["itemIds"] = _ids
+				_kept.append(_entry)
+		_row["items"] = _kept
+
+
+# 条目换类别时，各 NPC 候选列表里把它从旧类别挪到新类别（同类别已有则不重复）。
+func KnowledgeMoveItemInKnowers(knowers: Array, itemId: int, newType: int) -> void:
+	for _rawKnower in knowers:
+		if not (_rawKnower is Dictionary):
+			continue
+		var _row: Dictionary = _rawKnower
+		var _moved := false
+		var _kept: Array = []
+		for _entryRaw in (_row.get("items", []) as Array):
+			if not (_entryRaw is Dictionary):
+				continue
+			var _entry: Dictionary = _entryRaw
+			var _ids: Array = []
+			for _rawId in (_entry.get("itemIds", []) as Array):
+				var _id := KnowledgeInt(_rawId)
+				if _id == itemId:
+					_moved = true
+					continue
+				if _id > 0:
+					_ids.append(_id)
+			if not _ids.is_empty():
+				_entry["itemIds"] = _ids
+				_kept.append(_entry)
+		if _moved and newType > 0:
+			var _found := false
+			for _entryRaw in _kept:
+				if _entryRaw is Dictionary and KnowledgeInt((_entryRaw as Dictionary).get("typeId", 0)) == newType:
+					var _ids: Array = (_entryRaw as Dictionary).get("itemIds", []) as Array
+					if not _ids.has(itemId):
+						_ids.append(itemId)
+					(_entryRaw as Dictionary)["itemIds"] = _ids
+					_found = true
+					break
+			if not _found:
+				_kept.append({"typeId": newType, "itemIds": [itemId]})
+		_row["items"] = _kept
+
+
+# 打开知识类别索引弹框（可筛选；每类可勾多条候选条目）
+func OpenKnowerItemsPopup(button: Button, knowers: Array, npcId: int, row: Dictionary, types: Array, items: Array) -> void:
+	if knowerItemsPopup == null:
+		BuildKnowerItemsPopup()
+	knowerItemsTarget = {"knowers": knowers, "npcId": npcId, "row": row,
+		"types": types, "items": items, "button": button}
+	binding = true
+	knowerItemsFilter.text = ""
+	binding = false
+	RefreshKnowerItemsList()
+	knowerItemsPopup.popup(KnowerPopupRect(button))
+	knowerItemsFilter.grab_focus()
+
+
+# 下拉弹框的位置与大小：贴按钮下方, 夹在编辑器窗口范围内；下方放不下就自动向上挪, 保证整块完整显示
+func KnowerPopupRect(button: Button) -> Rect2i:
+	if knowerItemsPopup == null:
+		BuildKnowerItemsPopup()
+	# 坐标系跟弹框走：嵌入子窗口用视口坐标, 独立窗口用屏幕坐标（加窗口位置偏移）
+	var _origin := Vector2i.ZERO
+	if not knowerItemsPopup.is_embedded():
+		_origin = Vector2i(get_window().position)
+	var _bounds := Rect2i(_origin, Vector2i(get_viewport().get_visible_rect().size))
+	var _btn_pos := Vector2i(button.get_global_rect().position) + _origin
+	var _margin := 8
+	var _width := maxi(int(button.size.x), 340)
+	# 高度不超过可用高度
+	var _height := mini(380, maxi(_bounds.size.y - _margin * 2, 160))
+	# 横向夹在窗口内
+	var _x := clampi(_btn_pos.x, _bounds.position.x + _margin,
+		maxi(_bounds.end.x - _width - _margin, _bounds.position.x + _margin))
+	# 默认贴按钮下方
+	var _y := _btn_pos.y + int(button.size.y)
+	var _bottom_limit := _bounds.end.y - _margin
+	if _y + _height > _bottom_limit:
+		# 下方放不下：先翻到按钮上方, 上方也不够就贴着下边距往上顶
+		var _above_y := _btn_pos.y - _height
+		if _above_y >= _bounds.position.y + _margin:
+			_y = _above_y
+		else:
+			_y = _bottom_limit - _height
+	_y = maxi(_y, _bounds.position.y + _margin)
+	return Rect2i(Vector2i(_x, _y), Vector2i(_width, _height))
+
+
+# 首次构建知识类别索引弹框：筛选框 + 可滚动的类别勾选列表
+func BuildKnowerItemsPopup() -> void:
+	knowerItemsPopup = PopupPanel.new()
+	knowerItemsPopup.name = "KnowerItemsPicker"
+	add_child(knowerItemsPopup)
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 6)
+	knowerItemsPopup.add_child(_box)
+	var _title := Label.new()
+	_title.text = "配置掌握的类别（每类可勾多条候选，不勾 = 不会）"
+	_box.add_child(_title)
+	knowerItemsFilter = LineEdit.new()
+	knowerItemsFilter.placeholder_text = "筛选类别 / 条目名"
+	knowerItemsFilter.clear_button_enabled = true
+	knowerItemsFilter.text_changed.connect(func(_text: String) -> void:
+		if binding:
+			return
+		RefreshKnowerItemsList())
+	_box.add_child(knowerItemsFilter)
+	var _scroll := ScrollContainer.new()
+	_scroll.custom_minimum_size = Vector2(340, 240)
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_box.add_child(_scroll)
+	knowerItemsList = VBoxContainer.new()
+	knowerItemsList.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	knowerItemsList.add_theme_constant_override("separation", 6)
+	_scroll.add_child(knowerItemsList)
+	var _close := Button.new()
+	_close.text = "关闭"
+	_close.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_close.pressed.connect(func() -> void:
+		knowerItemsPopup.hide())
+	_box.add_child(_close)
+
+
+# 按筛选词刷新弹框里的类别行；每类下面列出该类的全部条目复选框，勾选立刻写回 NPC 候选列表并更新摘要。
+func RefreshKnowerItemsList() -> void:
+	if knowerItemsList == null:
+		return
+	for _child in knowerItemsList.get_children():
+		knowerItemsList.remove_child(_child)
+		_child.queue_free()
+	var _target: Dictionary = knowerItemsTarget
+	var _rowV: Variant = _target.get("row", null)
+	var _typesV: Variant = _target.get("types", null)
+	var _itemsV: Variant = _target.get("items", null)
+	if not (_rowV is Dictionary) or not (_typesV is Array) or not (_itemsV is Array):
+		return
+	var _row: Dictionary = _rowV
+	var _types: Array = _typesV
+	var _items: Array = _itemsV
+	var _query := knowerItemsFilter.text.strip_edges().to_lower() if knowerItemsFilter != null else ""
+	var _map := KnowledgeKnowerMap(_row)
+	var _shown := 0
+	for _rawType in _types:
+		if not (_rawType is Dictionary):
+			continue
+		var _typeRow: Dictionary = _rawType
+		var _typeId := KnowledgeInt(_typeRow.get("id", 0))
+		if _typeId <= 0:
+			continue
+		var _typeName := str(_typeRow.get("name", str(_typeId)))
+		var _typeItems := KnowledgeItemsOfType(_items, _typeId)
+		if not _query.is_empty():
+			var _hit := _typeName.to_lower().contains(_query)
+			if not _hit:
+				for _rawItem in _typeItems:
+					if _rawItem is Dictionary and str((_rawItem as Dictionary).get("name", "")).to_lower().contains(_query):
+						_hit = true
+						break
+			if not _hit:
+				continue
+		var _block := VBoxContainer.new()
+		_block.add_theme_constant_override("separation", 2)
+		var _typeLabel := Label.new()
+		_typeLabel.text = _typeName
+		_typeLabel.add_theme_color_override("font_color", COLOR_MUTED)
+		_block.add_child(_typeLabel)
+		if _typeItems.is_empty():
+			var _none := Label.new()
+			_none.text = "（该类别下还没有条目）"
+			_none.add_theme_color_override("font_color", COLOR_MUTED)
+			_block.add_child(_none)
+		else:
+			var _flow := HFlowContainer.new()
+			_flow.add_theme_constant_override("h_separation", 8)
+			_flow.add_theme_constant_override("v_separation", 2)
+			var _selectedIds: Array = _map.get(_typeId, []) as Array
+			for _rawItem in _typeItems:
+				if not (_rawItem is Dictionary):
+					continue
+				var _itemRow: Dictionary = _rawItem
+				var _itemId := KnowledgeInt(_itemRow.get("id", 0))
+				if _itemId <= 0:
+					continue
+				var _check := CheckBox.new()
+				_check.text = str(_itemRow.get("name", str(_itemId)))
+				_check.button_pressed = _selectedIds.has(_itemId)
+				_check.toggled.connect(func(pressedNow: bool) -> void:
+					if binding:
+						return
+					var _next := KnowledgeKnowerMap(_row)
+					var _ids: Array = []
+					if _next.has(_typeId):
+						_ids = (_next[_typeId] as Array).duplicate()
+					if pressedNow:
+						if not _ids.has(_itemId):
+							_ids.append(_itemId)
+					else:
+						_ids.erase(_itemId)
+					if _ids.is_empty():
+						_next.erase(_typeId)
+					else:
+						_next[_typeId] = _ids
+					KnowledgeWriteKnowerMap(_row, _next, _types)
+					MarkDirty()
+					UpdateSaveButton()
+					var _button: Variant = _target.get("button", null)
+					if _button is Button and is_instance_valid(_button):
+						(_button as Button).text = KnowerSummaryText(_row, _types, _items)
+						(_button as Button).tooltip_text = "点开配置这个 NPC 的类别→候选条目索引" 							+ KnowerSummaryTooltip(_row, _types, _items))
+				_flow.add_child(_check)
+			_block.add_child(_flow)
+		knowerItemsList.add_child(_block)
+		_shown += 1
+	if _shown == 0:
+		var _empty := Label.new()
+		_empty.text = "还没有知识类别" if _types.is_empty() else "没有匹配项"
+		_empty.add_theme_color_override("font_color", COLOR_MUTED)
+		knowerItemsList.add_child(_empty)
+
+
+# 人物表 NPC 名单（int id -> 显示名），供知识库 NPC 下拉用
+func KnowledgeNpcLabelMap() -> Dictionary:
+	var _out: Dictionary = {}
+	var _labels := NpcLabelMap()
+	for _rawKey in _labels.keys():
+		var _id := KnowledgeInt(_rawKey)
+		if _id > 0:
+			_out[_id] = str(_labels[_rawKey])
+	return _out
+
+
+# 选择要加掌握记录的 NPC
+func AskKnowerPick(knowers: Array, npcLabels: Dictionary) -> void:
+	if knowerPickDialog == null:
+		knowerPickDialog = AcceptDialog.new()
+		knowerPickDialog.title = "添加 NPC 掌握"
+		knowerPickDialog.ok_button_text = "添加"
+		knowerPickOption = OptionButton.new()
+		knowerPickOption.custom_minimum_size = Vector2(320, 0)
+		var _box := VBoxContainer.new()
+		var _hint := Label.new()
+		_hint.text = "选择要配掌握记录的 NPC（来自人物表）"
+		_hint.add_theme_color_override("font_color", COLOR_MUTED)
+		_box.add_child(_hint)
+		_box.add_child(knowerPickOption)
+		knowerPickDialog.add_child(_box)
+		knowerPickDialog.confirmed.connect(func() -> void:
+			if knowerPickOption.item_count <= 0:
+				return
+			var _picked := KnowledgeInt(knowerPickOption.get_item_metadata(knowerPickOption.selected))
+			if _picked <= 0:
+				return
+			for _rawRow in knowers:
+				if _rawRow is Dictionary and KnowledgeInt((_rawRow as Dictionary).get("id", 0)) == _picked:
+					return
+			knowers.append({"id": _picked, "items": []})
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()
+			ScrollToNewestCard())
+		add_child(knowerPickDialog)
+	knowerPickOption.clear()
+	var _existing: Dictionary = {}
+	for _rawRow in knowers:
+		if _rawRow is Dictionary:
+			_existing[KnowledgeInt((_rawRow as Dictionary).get("id", 0))] = true
+	for _rawKey in npcLabels.keys():
+		var _npcId := KnowledgeInt(_rawKey)
+		if _npcId <= 0 or _existing.has(_npcId):
+			continue
+		knowerPickOption.add_item(str(npcLabels[_rawKey]))
+		knowerPickOption.set_item_metadata(knowerPickOption.item_count - 1, _npcId)
+	if knowerPickOption.item_count == 0:
+		knowerPickOption.add_item("（人物表里的 NPC 都配过了）")
+		knowerPickOption.set_item_metadata(0, 0)
+	knowerPickOption.select(0)
+	knowerPickDialog.popup_centered(Vector2i(400, 150))
+
+
+## 性格库表单：性格维度 / 每个 NPC 分数两页签。
+## 数据形状: {axes: [{id, name}], scores: [{id: NPC int id, items: [{axisId, value}]}]}。
+func BuildPersonalityRuleForm(_table: Dictionary) -> void:
+	var _data: Variant = store.GetData(currentTableId)
+	if not (_data is Dictionary):
+		AddPlaceholder("规则表读取失败")
+		return
+	var _rules: Dictionary = _data
+	if not (_rules.get("axes", null) is Array):
+		_rules["axes"] = []
+	if not (_rules.get("scores", null) is Array):
+		_rules["scores"] = []
+	var _axes: Array = _rules["axes"]
+	var _scores: Array = _rules["scores"]
+	var _tabGroup := ButtonGroup.new()
+	var _axesTab := ShapeModeButton("性格维度（%d）" % _axes.size(), _tabGroup, ruleTab != "personalityScores")
+	var _scoresTab := ShapeModeButton("NPC 分数（%d）" % _scores.size(), _tabGroup, ruleTab == "personalityScores")
+	_axesTab.tooltip_text = "性格维度定义：id 是 int 引用键，name 是中文名"
+	_scoresTab.tooltip_text = "每个 NPC 在每个性格维度上的分；行为树用 personality.<维度id> 读"
+	_axesTab.pressed.connect(func() -> void:
+		ruleTab = "personalityAxes"
+		RebuildForm())
+	_scoresTab.pressed.connect(func() -> void:
+		ruleTab = "personalityScores"
+		RebuildForm())
+	formFooter.add_child(_axesTab)
+	formFooter.add_child(_scoresTab)
+	var _spacer := Control.new()
+	_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	formFooter.add_child(_spacer)
+	if ruleTab == "personalityScores":
+		BuildPersonalityScoresTab(_scores, _axes)
+	else:
+		BuildPersonalityAxesTab(_axes, _scores)
+
+
+# 某性格维度 id 的中文名，查不到回退 id 文本 .
+func PersonalityAxisName(axes: Array, axisId: int) -> String:
+	for _raw in axes:
+		if _raw is Dictionary and KnowledgeInt((_raw as Dictionary).get("id", 0)) == axisId:
+			return str((_raw as Dictionary).get("name", str(axisId)))
+	return str(axisId)
+
+
+# 某 NPC 分行的维度分表：{axisId(int): value(int)} .
+func PersonalityScoreMap(row: Dictionary) -> Dictionary:
+	var _out: Dictionary = {}
+	var _rawItems: Variant = row.get("items", [])
+	if not (_rawItems is Array):
+		return _out
+	for _raw in (_rawItems as Array):
+		if not (_raw is Dictionary):
+			continue
+		var _axisId := KnowledgeInt((_raw as Dictionary).get("axisId", 0))
+		if _axisId <= 0:
+			continue
+		var _rawValue: Variant = (_raw as Dictionary).get("value", 0)
+		if _rawValue is int or _rawValue is float:
+			_out[_axisId] = int(round(float(_rawValue)))
+	return _out
+
+
+# 把维度分表写回 NPC 行（按维度声明顺序重建 items，axisId 与值都写 int）.
+func PersonalityWriteScores(row: Dictionary, map: Dictionary, axes: Array) -> void:
+	var _items: Array = []
+	for _rawAxis in axes:
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisId := KnowledgeInt((_rawAxis as Dictionary).get("id", 0))
+		if _axisId <= 0:
+			continue
+		_items.append({"axisId": _axisId, "value": int(round(float(map.get(_axisId, 0))))})
+	row["items"] = _items
+
+
+# 性格维度页：每个维度一张卡片（名称 / int ID / 删除）；删除维度连带删掉各 NPC 上的这一项分。
+func BuildPersonalityAxesTab(axes: Array, scores: Array) -> void:
+	if axes.is_empty():
+		AddPlaceholder("（还没有性格维度）点下面「添加维度」")
+	for _rawAxis in axes:
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisRow: Dictionary = _rawAxis
+		var _axisId := KnowledgeInt(_axisRow.get("id", 0))
+		var _card := MakeRuleCard()
+		var _head := HBoxContainer.new()
+		_head.add_theme_constant_override("separation", 4)
+		var _headLabel := Label.new()
+		_headLabel.text = "维度"
+		_headLabel.custom_minimum_size = Vector2(96, 0)
+		_head.add_child(_headLabel)
+		var _nameEdit := LineEdit.new()
+		_nameEdit.text = str(_axisRow.get("name", ""))
+		_nameEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_nameEdit.tooltip_text = "性格维度中文名；行为树与权重表按这个维度 int id 引用"
+		_nameEdit.text_changed.connect(func(text: String) -> void:
+			if binding:
+				return
+			_axisRow["name"] = text.strip_edges()
+			MarkDirty()
+			UpdateSaveButton())
+		_head.add_child(_nameEdit)
+		var _idHint := Label.new()
+		_idHint.text = "ID %d" % _axisId
+		_idHint.add_theme_font_size_override("font_size", 11)
+		_idHint.add_theme_color_override("font_color", COLOR_MUTED)
+		_head.add_child(_idHint)
+		var _remove := Button.new()
+		_remove.text = "删除"
+		_remove.pressed.connect(func() -> void:
+			AskConfirm("删除性格维度「%s」？各 NPC 在这一维度上的分也会一起删掉，保存后写盘。"
+				% PersonalityAxisName(axes, _axisId), "callback", func() -> void:
+					for _i in range(axes.size() - 1, -1, -1):
+						var _rowV: Variant = axes[_i]
+						if _rowV is Dictionary and KnowledgeInt((_rowV as Dictionary).get("id", 0)) == _axisId:
+							axes.remove_at(_i)
+							break
+					for _rawScore in scores:
+						if not (_rawScore is Dictionary):
+							continue
+						var _scoreRow: Dictionary = _rawScore
+						var _kept: Array = []
+						for _entryRaw in (_scoreRow.get("items", []) as Array):
+							if _entryRaw is Dictionary and KnowledgeInt((_entryRaw as Dictionary).get("axisId", 0)) != _axisId:
+								_kept.append(_entryRaw)
+						_scoreRow["items"] = _kept
+					MarkDirty()
+					UpdateSaveButton()
+					RebuildForm()))
+		_head.add_child(_remove)
+		_card.add_child(_head)
+		form.add_child(RuleCardPanel(_card))
+	var _addAxis := Button.new()
+	_addAxis.text = "添加维度"
+	_addAxis.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_addAxis.pressed.connect(func() -> void:
+		if binding:
+			return
+		AskText("添加性格维度", "维度中文名（例如：文雅 / 外向 / 胆大）", "", func(text: String) -> void:
+			var _nameText := text.strip_edges()
+			if _nameText.is_empty():
+				return
+			axes.append({"id": KnowledgeNextId(axes), "name": _nameText})
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()
+			ScrollToNewestCard()))
+	formFooter.add_child(_addAxis)
+
+
+# NPC 分数页：每个 NPC 一张卡片（NPC 下拉 + 各维度数值框 + 删除）.
+func BuildPersonalityScoresTab(scores: Array, axes: Array) -> void:
+	if scores.is_empty():
+		AddPlaceholder("（还没有 NPC 分数）点下面「添加 NPC」")
+	var _npcLabels := KnowledgeNpcLabelMap()
+	for _rawScore in scores:
+		if not (_rawScore is Dictionary):
+			continue
+		var _scoreRow: Dictionary = _rawScore
+		var _npcId := KnowledgeInt(_scoreRow.get("id", 0))
+		var _map := PersonalityScoreMap(_scoreRow)
+		var _card := MakeRuleCard()
+		var _head := HBoxContainer.new()
+		_head.add_theme_constant_override("separation", 4)
+		var _headLabel := Label.new()
+		_headLabel.text = "NPC"
+		_headLabel.custom_minimum_size = Vector2(96, 0)
+		_head.add_child(_headLabel)
+		var _pick := OptionButton.new()
+		_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for _rawKey in _npcLabels.keys():
+			var _labelId := KnowledgeInt(_rawKey)
+			if _labelId <= 0:
+				continue
+			_pick.add_item(str(_npcLabels[_rawKey]))
+			_pick.set_item_metadata(_pick.item_count - 1, _labelId)
+			if _labelId == _npcId:
+				_pick.select(_pick.item_count - 1)
+		if not _npcLabels.has(_npcId):
+			_pick.add_item("未知：%d" % _npcId)
+			_pick.set_item_metadata(_pick.item_count - 1, _npcId)
+			_pick.select(_pick.item_count - 1)
+		_pick.item_selected.connect(func(index: int) -> void:
+			if binding:
+				return
+			var _newId := KnowledgeInt(_pick.get_item_metadata(index))
+			if _newId <= 0 or _newId == _npcId:
+				return
+			for _rawOther in scores:
+				if _rawOther is Dictionary and _rawOther != _scoreRow \
+						and KnowledgeInt((_rawOther as Dictionary).get("id", 0)) == _newId:
+					SetStatus("NPC「%s」已有分数记录" % str(_npcLabels.get(_newId, str(_newId))), true)
+					RebuildForm()
+					return
+			_scoreRow["id"] = _newId
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm())
+		_head.add_child(_pick)
+		var _remove := Button.new()
+		_remove.text = "删除"
+		_remove.pressed.connect(func() -> void:
+			AskConfirm("删除 NPC「%s」的性格分？保存后写盘。" % str(_npcLabels.get(_npcId, str(_npcId))),
+				"callback", func() -> void:
+					for _i in range(scores.size() - 1, -1, -1):
+						var _rowV: Variant = scores[_i]
+						if _rowV is Dictionary and KnowledgeInt((_rowV as Dictionary).get("id", 0)) == _npcId:
+							scores.remove_at(_i)
+							break
+					MarkDirty()
+					UpdateSaveButton()
+					RebuildForm()))
+		_head.add_child(_remove)
+		_card.add_child(_head)
+		if axes.is_empty():
+			var _noAxes := Label.new()
+			_noAxes.text = "（还没有性格维度，先到「性格维度」页添加）"
+			_noAxes.add_theme_color_override("font_color", COLOR_MUTED)
+			_card.add_child(_noAxes)
+		for _rawAxis in axes:
+			if not (_rawAxis is Dictionary):
+				continue
+			var _axisId := KnowledgeInt((_rawAxis as Dictionary).get("id", 0))
+			if _axisId <= 0:
+				continue
+			var _line := HBoxContainer.new()
+			_line.add_theme_constant_override("separation", 4)
+			var _axisLabel := Label.new()
+			_axisLabel.text = PersonalityAxisName(axes, _axisId)
+			_axisLabel.custom_minimum_size = Vector2(96, 0)
+			_line.add_child(_axisLabel)
+			var _spin := SpinBox.new()
+			_spin.min_value = 0.0
+			_spin.max_value = 100.0
+			_spin.step = 1.0
+			_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_spin.value = float(_map.get(_axisId, 0))
+			_spin.value_changed.connect(func(valueNow: float) -> void:
+				if binding:
+					return
+				var _next := PersonalityScoreMap(_scoreRow)
+				_next[_axisId] = int(round(valueNow))
+				PersonalityWriteScores(_scoreRow, _next, axes)
+				MarkDirty()
+				UpdateSaveButton())
+			_line.add_child(_spin)
+			_card.add_child(_line)
+		form.add_child(RuleCardPanel(_card))
+	var _addNpc := Button.new()
+	_addNpc.text = "添加 NPC"
+	_addNpc.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_addNpc.pressed.connect(func() -> void:
+		if binding:
+			return
+		AskPersonalityNpcPick(scores, _npcLabels))
+	formFooter.add_child(_addNpc)
+
+
+# 选择要加性格分记录的 NPC
+func AskPersonalityNpcPick(scores: Array, npcLabels: Dictionary) -> void:
+	var _dlg := AcceptDialog.new()
+	_dlg.title = "添加 NPC 性格分"
+	_dlg.ok_button_text = "添加"
+	var _pick := OptionButton.new()
+	_pick.custom_minimum_size = Vector2(320, 0)
+	var _box := VBoxContainer.new()
+	var _hint := Label.new()
+	_hint.text = "选择要配性格分的 NPC（来自人物表）"
+	_hint.add_theme_color_override("font_color", COLOR_MUTED)
+	_box.add_child(_hint)
+	_box.add_child(_pick)
+	_dlg.add_child(_box)
+	var _existing: Dictionary = {}
+	for _rawRow in scores:
+		if _rawRow is Dictionary:
+			_existing[KnowledgeInt((_rawRow as Dictionary).get("id", 0))] = true
+	for _rawKey in npcLabels.keys():
+		var _npcId := KnowledgeInt(_rawKey)
+		if _npcId <= 0 or _existing.has(_npcId):
+			continue
+		_pick.add_item(str(npcLabels[_rawKey]))
+		_pick.set_item_metadata(_pick.item_count - 1, _npcId)
+	if _pick.item_count == 0:
+		_pick.add_item("（人物表里的 NPC 都配过了）")
+		_pick.set_item_metadata(0, 0)
+	_pick.select(0)
+	_dlg.confirmed.connect(func() -> void:
+		var _picked := KnowledgeInt(_pick.get_item_metadata(_pick.selected))
+		if _picked > 0:
+			for _rawRow in scores:
+				if _rawRow is Dictionary and KnowledgeInt((_rawRow as Dictionary).get("id", 0)) == _picked:
+					_dlg.queue_free()
+					return
+			scores.append({"id": _picked, "items": []})
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()
+			ScrollToNewestCard()
+		_dlg.queue_free())
+	_dlg.canceled.connect(func() -> void:
+		_dlg.queue_free())
+	add_child(_dlg)
+	_dlg.popup_centered(Vector2i(400, 150))
+
+
+# 规则数值框：标签 + 数值（step 缺省 0.05，初始关系这类整数值传 1.0）
+func RuleValueSpin(label: String, values: Dictionary, key: String, minValue: float,
+		maxValue: float, fallback: float, step: float = 0.05) -> HBoxContainer:
+	var _box := HBoxContainer.new()
+	_box.add_theme_constant_override("separation", 3)
+	_box.add_child(AxisParamLabel(label))
+	var _spin := SpinBox.new()
+	_spin.min_value = minValue
+	_spin.max_value = maxValue
+	_spin.step = step
+	_spin.custom_minimum_size = Vector2(72, 0)
+	_spin.value = float(values.get(key, fallback))
+	_spin.value_changed.connect(func(valueNow: float) -> void:
+		if binding:
+			return
+		values[key] = valueNow
+		MarkDirty()
+		UpdateSaveButton())
+	_box.add_child(_spin)
+	return _box
+
+
+# 人物表 NPC 名单：id -> 显示名
+func NpcLabelMap() -> Dictionary:
+	var _out: Dictionary = {}
+	var _rows: Variant = store.GetData("npcs")
+	if _rows is Array:
+		for _raw in (_rows as Array):
+			if not (_raw is Dictionary):
+				continue
+			var _id := ConstDefine.IdText((_raw as Dictionary).get("id", ""))
+			if _id.is_empty():
+				continue
+			var _name := str((_raw as Dictionary).get("name", _id)).strip_edges()
+			_out[_id] = _name if not _name.is_empty() else _id
+	return _out
+
+
+# 单条轴的编辑行：轴名可改 + 中文名 + 上下限 + 初始 + 衰减 + 方向下拉 + 删除
+func BuildAxisRow(parent: Control, axes: Dictionary, axisName: String, def: Dictionary) -> void:
+	# 每条轴套一层带底色的卡片, 几条数据一眼分得开
+	var _card := MakeRuleCard()
+	# 轴名行
+	var _nameLine := HBoxContainer.new()
+	_nameLine.add_theme_constant_override("separation", 4)
+	# 轴名标签（显示中文名，改中文名会同步下面参数里的 label）
+	var _nameLabel := Label.new()
+	_nameLabel.text = RuleAxisWord()
+	_nameLabel.custom_minimum_size = Vector2(96, 0)
+	_nameLine.add_child(_nameLabel)
+	# 轴名输入框（显示中文名；键名在下面小字里只读展示）
+	var _nameEdit := LineEdit.new()
+	_nameEdit.text = str(def.get("label", axisName))
+	_nameEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_nameEdit.tooltip_text = "轴的中文名；事件表里按这条轴配数值，行为树里读 relation.%s" % axisName
+	# 轴名错误提示
+	var _nameError := MakeErrorLabel()
+	_nameEdit.text_changed.connect(func(text: String) -> void:
+		if binding:
+			return
+		# 新中文名
+		var _newLabel := text.strip_edges()
+		def["label"] = _newLabel if not _newLabel.is_empty() else axisName
+		MarkDirty()
+		UpdateSaveButton())
+	_nameLine.add_child(_nameEdit)
+	# 键名只读标签，标明行为树里用的键
+	var _keyHint := Label.new()
+	_keyHint.text = "键 " + axisName
+	_keyHint.add_theme_font_size_override("font_size", 11)
+	_keyHint.add_theme_color_override("font_color", COLOR_MUTED)
+	_keyHint.tooltip_text = "数据键名（英文），行为树里写 relation.%s" % axisName
+	_nameLine.add_child(_keyHint)
+	# 删除轴按钮
+	var _remove := Button.new()
+	_remove.text = "删除"
+	_remove.pressed.connect(func() -> void:
+		AskConfirm("删除轴「%s」？\n事件表里它的数值会一起删掉，保存后写盘。" % axisName, "callback",
+			func() -> void:
+				axes.erase(axisName)
+				var _events: Variant = store.GetData(currentTableId).get("events", {})
+				if _events is Dictionary:
+					for _eventName in (_events as Dictionary).keys():
+						var _deltas: Variant = (_events as Dictionary)[_eventName]
+						if _deltas is Dictionary:
+							(_deltas as Dictionary).erase(axisName)
+				var _seeds: Variant = store.GetData(currentTableId).get("seeds", null)
+				if _seeds is Dictionary:
+					for _pairKey in (_seeds as Dictionary).keys():
+						var _seedRow: Variant = (_seeds as Dictionary)[_pairKey]
+						if _seedRow is Dictionary:
+							(_seedRow as Dictionary).erase(axisName)
+				MarkDirty()
+				UpdateSaveButton()
+				RebuildForm()))
+	_nameLine.add_child(_remove)
+	_card.add_child(_nameLine)
+	_card.add_child(_nameError)
+
+	# 轴参数行：下限 / 上限 / 初始 / 衰减 / 方向
+	var _paramLine := HFlowContainer.new()
+	_paramLine.add_theme_constant_override("h_separation", 6)
+	_paramLine.add_theme_constant_override("v_separation", 2)
+	# 上下限 / 初始 / 衰减
+	_paramLine.add_child(AxisParamSpin("最小值", def, "min", -100000.0, 100000.0, 1.0, 0.0))
+	_paramLine.add_child(AxisParamSpin("最大值", def, "max", -100000.0, 100000.0, 1.0, 100.0))
+	_paramLine.add_child(AxisParamSpin("初始值", def, "initial", -100000.0, 100000.0, 1.0, 0.0))
+	_paramLine.add_child(AxisParamSpin("每分钟变化", def, "decayPerMinute", 0.0, 100000.0, 0.05, 0.0))
+	# 衰减方向下拉
+	_paramLine.add_child(AxisParamLabel("变化方向"))
+	# 方向下拉框
+	var _modePicker := OptionButton.new()
+	# 方向选项: toward 向初始值回落, up 向上漂, down 向下耗
+	var _modes := [["toward", "向初始值回落"], ["up", "向上漂移"], ["down", "向下消耗"]]
+	# 当前方向
+	var _currentMode := str(def.get("decayMode", "down"))
+	# 当前方向的下标
+	var _selected := 0
+	for _i in range(_modes.size()):
+		_modePicker.add_item(str(_modes[_i][1]))
+		_modePicker.set_item_metadata(_i, str(_modes[_i][0]))
+		if str(_modes[_i][0]) == _currentMode:
+			_selected = _i
+	_modePicker.select(_selected)
+	_modePicker.tooltip_text = "向初始值回落：偏离初始值就往回走；向上漂移：随时间上涨；向下消耗：随时间下降"
+	_modePicker.item_selected.connect(func(index: int) -> void:
+		if binding:
+			return
+		def["decayMode"] = str(_modePicker.get_item_metadata(index))
+		MarkDirty()
+		UpdateSaveButton())
+	_paramLine.add_child(_modePicker)
+	# 衰减开关：关掉后这条轴不随时间变化（不论每分钟变化写多少）
+	var _decayCheck := CheckButton.new()
+	_decayCheck.text = "衰减"
+	_decayCheck.button_pressed = bool(def.get("decay", true))
+	_decayCheck.tooltip_text = "开：按变化方向与每分钟变化推进；关：这条轴不随时间变化"
+	_decayCheck.toggled.connect(func(on: bool) -> void:
+		if binding:
+			return
+		def["decay"] = on
+		MarkDirty()
+		UpdateSaveButton())
+	_paramLine.add_child(_decayCheck)
+	_card.add_child(_paramLine)
+	parent.add_child(RuleCardPanel(_card))
+
+
+# 规则表里一条数据的卡片：带底色和圆角的竖排容器, 条与条之间留出上下间隙
+func MakeRuleCard() -> VBoxContainer:
+	# 卡片底色与圆角
+	var _style := StyleBoxFlat.new()
+	_style.bg_color = Color(1.0, 1.0, 1.0, 0.05)
+	_style.set_corner_radius_all(4)
+	_style.content_margin_left = 6.0
+	_style.content_margin_right = 6.0
+	_style.content_margin_top = 4.0
+	_style.content_margin_bottom = 4.0
+	# 卡片内竖排
+	var _box := VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 2)
+	_box.add_theme_stylebox_override("panel", _style)
+	# 用 PanelContainer 包一层才有底色
+	var _panel := PanelContainer.new()
+	_panel.add_theme_stylebox_override("panel", _style)
+	_panel.add_child(_box)
+	_box.set_meta("panel", _panel)
+	return _box
+
+
+# 取卡片外层容器（挂到表单用）
+func RuleCardPanel(card: VBoxContainer) -> Control:
+	var _panel: Variant = card.get_meta("panel", null)
+	return _panel as Control if _panel is Control else card
+
+
+# 轴参数小标签
+func AxisParamLabel(text: String) -> Label:
+	# 参数名标签
+	var _label := Label.new()
+	_label.text = text
+	_label.custom_minimum_size = Vector2(52, 0)
+	_label.add_theme_font_size_override("font_size", 11)
+	_label.add_theme_color_override("font_color", COLOR_MUTED)
+	return _label
+
+
+# 轴参数数值框（带小标签），写回 def[key]
+func AxisParamSpin(text: String, def: Dictionary, key: String, minValue: float, maxValue: float,
+		step: float, fallback: float) -> HBoxContainer:
+	# 参数行容器
+	var _box := HBoxContainer.new()
+	_box.add_theme_constant_override("separation", 3)
+	_box.add_child(AxisParamLabel(text))
+	# 数值输入框
+	var _spin := SpinBox.new()
+	_spin.min_value = minValue
+	_spin.max_value = maxValue
+	_spin.step = step
+	_spin.custom_minimum_size = Vector2(74, 0)
+	_spin.value = float(def.get(key, fallback))
+	_spin.value_changed.connect(func(valueNow: float) -> void:
+		if binding:
+			return
+		def[key] = valueNow
+		MarkDirty()
+		UpdateSaveButton())
+	_box.add_child(_spin)
+	return _box
+
+
+# 单条事件的编辑行：事件名可改 + 每轴一个数值 + 删除
+func BuildEventRow(events: Dictionary, axes: Dictionary, eventName: String, deltas: Dictionary) -> void:
+	# 事件名行
+	var _nameLine := HBoxContainer.new()
+	_nameLine.add_theme_constant_override("separation", 4)
+	# 事件名标签
+	var _nameLabel := Label.new()
+	_nameLabel.text = RuleEventWord()
+	_nameLabel.custom_minimum_size = Vector2(96, 0)
+	_nameLine.add_child(_nameLabel)
+	# 事件名下拉：显示中文，值仍是事件 id
+	var _namePick := OptionButton.new()
+	_namePick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_namePick.tooltip_text = "事件（与情绪事件同名时同一事件同时影响情绪和这里）"
+	# 填全部事件（本表专用名 + 情绪事件名），当前事件不在表里时补一项
+	var _labels := EventNameTable()
+	var _found := false
+	for _eventId in _labels.keys():
+		var _key := str(_eventId)
+		_namePick.add_item(str(_labels[_eventId]))
+		_namePick.set_item_metadata(_namePick.item_count - 1, _key)
+		if _key == eventName:
+			_found = true
+	if not _found:
+		_namePick.add_item("自定义：" + eventName)
+		_namePick.set_item_metadata(_namePick.item_count - 1, eventName)
+	# 选中当前事件
+	for _i in range(_namePick.item_count):
+		if str(_namePick.get_item_metadata(_i)) == eventName:
+			_namePick.select(_i)
+			break
+	_namePick.item_selected.connect(func(index: int) -> void:
+		if binding:
+			return
+		# 选中的事件 id
+		var _newName := str(_namePick.get_item_metadata(index))
+		if _newName.is_empty() or _newName == eventName:
+			return
+		if events.has(_newName):
+			SetStatus("事件「%s」已在表里" % EventLabel(_newName), true)
+			RebuildForm()
+			return
+		# 重排事件字典, 保持顺序
+		var _rebuilt: Dictionary = {}
+		for _key in events.keys():
+			if str(_key) == eventName:
+				_rebuilt[_newName] = events[_key]
+			else:
+				_rebuilt[str(_key)] = events[_key]
+		events.clear()
+		for _key in _rebuilt.keys():
+			events[_key] = _rebuilt[_key]
+		MarkDirty()
+		UpdateSaveButton()
+		RebuildForm())
+	_nameLine.add_child(_namePick)
+	# 删除事件按钮
+	var _remove := Button.new()
+	_remove.text = "删除"
+	_remove.pressed.connect(func() -> void:
+		AskConfirm("删除事件「%s」？保存后写盘。" % EventLabel(eventName), "callback", func() -> void:
+			events.erase(eventName)
+			MarkDirty()
+			UpdateSaveButton()
+			RebuildForm()))
+	_nameLine.add_child(_remove)
+	# 每条事件也套一层带底色的卡片
+	var _card := MakeRuleCard()
+	_card.add_child(_nameLine)
+
+	# 每个轴一个数值框
+	var _axisLine := HFlowContainer.new()
+	_axisLine.add_theme_constant_override("h_separation", 6)
+	_axisLine.add_theme_constant_override("v_separation", 2)
+	# 没有轴时给提示
+	if axes.is_empty():
+		var _hint := Label.new()
+		_hint.text = "先添加" + RuleAxisWord() + ", 再给" + RuleEventWord() + "配数值"
+		_hint.add_theme_color_override("font_color", COLOR_MUTED)
+		_axisLine.add_child(_hint)
+	# 遍历每个轴
+	for _rawAxis in axes.keys():
+		# 轴名
+		var _axisName := str(_rawAxis)
+		# 轴定义, 用来取中文名
+		var _def: Dictionary = axes[_axisName] if axes[_axisName] is Dictionary else {}
+		# 该轴在事件里的数值行
+		var _box := HBoxContainer.new()
+		_box.add_theme_constant_override("separation", 3)
+		# 轴中文名标签
+		var _axisLabel := Label.new()
+		_axisLabel.text = str(_def.get("label", _axisName))
+		_axisLabel.custom_minimum_size = Vector2(52, 0)
+		_axisLabel.add_theme_font_size_override("font_size", 11)
+		_axisLabel.add_theme_color_override("font_color", COLOR_MUTED)
+		_box.add_child(_axisLabel)
+		# 该轴的增量输入框
+		var _spin := SpinBox.new()
+		_spin.min_value = -100000.0
+		_spin.max_value = 100000.0
+		_spin.step = 0.5
+		_spin.custom_minimum_size = Vector2(70, 0)
+		_spin.value = float(deltas.get(_axisName, 0.0))
+		_spin.value_changed.connect(func(valueNow: float) -> void:
+			if binding:
+				return
+			if is_zero_approx(valueNow):
+				deltas.erase(_axisName)
+			else:
+				deltas[_axisName] = valueNow
+			MarkDirty()
+			UpdateSaveButton())
+		_box.add_child(_spin)
+		_axisLine.add_child(_box)
+	_card.add_child(_axisLine)
+	form.add_child(RuleCardPanel(_card))
+
+
 # ==================== 掉落池 ====================
 
 func BuildLootForm(table: Dictionary) -> void:
@@ -5103,6 +7725,85 @@ func SetStatus(text: String, isError: bool) -> void:
 
 
 # ==================== 确认框 ====================
+
+## 通用文本输入弹窗：标题 + 提示 + 单行输入 + 确定。
+func AskText(title: String, hint: String, initial: String, onOk: Callable) -> void:
+	if textDialog == null:
+		textDialog = AcceptDialog.new()
+		textDialog.title = "输入"
+		textDialog.ok_button_text = "确定"
+		textDialogEdit = LineEdit.new()
+		textDialogEdit.custom_minimum_size = Vector2(320, 0)
+		var _box := VBoxContainer.new()
+		_box.add_child(textDialogEdit)
+		textDialog.add_child(_box)
+		textDialog.confirmed.connect(func() -> void:
+			if textDialogCallback.is_valid():
+				textDialogCallback.call(textDialogEdit.text))
+		add_child(textDialog)
+	textDialog.title = title
+	textDialog.dialog_text = hint
+	textDialogEdit.text = initial
+	textDialogCallback = onOk
+	textDialog.popup_centered(Vector2i(380, 140))
+	textDialogEdit.grab_focus()
+
+
+## 事件选择弹窗：从参数表事件名（中文）里挑一条，或输入自定义事件名。
+func AskEventPick(events: Dictionary) -> void:
+	if eventPickDialog == null:
+		eventPickDialog = AcceptDialog.new()
+		eventPickDialog.title = "添加事件"
+		eventPickDialog.ok_button_text = "添加"
+		eventPickOption = OptionButton.new()
+		eventPickOption.custom_minimum_size = Vector2(320, 0)
+		eventPickCustom = LineEdit.new()
+		eventPickCustom.custom_minimum_size = Vector2(320, 0)
+		eventPickCustom.placeholder_text = "或输入自定义事件名（英文键，如 sleep / eat）"
+		var _box := VBoxContainer.new()
+		var _hint := Label.new()
+		_hint.text = "选择要配置数值的事件（与情绪事件同名时同一事件同时影响两边）"
+		_hint.add_theme_color_override("font_color", COLOR_MUTED)
+		_box.add_child(_hint)
+		_box.add_child(eventPickOption)
+		_box.add_child(eventPickCustom)
+		eventPickDialog.add_child(_box)
+		eventPickDialog.confirmed.connect(func() -> void:
+			if not eventPickCallback.is_valid():
+				return
+			# 自定义事件名优先
+			var _picked := str(eventPickCustom.text).strip_edges()
+			if _picked.is_empty() and eventPickOption.item_count > 0:
+				_picked = str(eventPickOption.get_item_metadata(eventPickOption.selected))
+			if not _picked.is_empty():
+				eventPickCallback.call(_picked))
+		add_child(eventPickDialog)
+	# 重新填选项：规则表专用名 + 参数表事件中文名, 只列尚未配置的
+	eventPickOption.clear()
+	eventPickCustom.text = ""
+	var _labels := EventNameTable()
+	for _eventId in _labels.keys():
+		var _key := str(_eventId)
+		if events.has(_key):
+			continue
+		eventPickOption.add_item(str(_labels[_eventId]))
+		eventPickOption.set_item_metadata(eventPickOption.item_count - 1, _key)
+	if eventPickOption.item_count == 0:
+		eventPickOption.add_item("（参数表里的事件都配过了，可在下面输入自定义事件名）")
+		eventPickOption.set_item_metadata(0, "")
+	eventPickOption.select(0)
+	eventPickCallback = func(eventId: String) -> void:
+		if events.has(eventId):
+			SetStatus("事件「%s」已在表里" % EventLabel(eventId), true)
+			return
+		events[eventId] = {}
+		MarkDirty()
+		UpdateSaveButton()
+		RebuildForm()
+		# 滚到新加的行为卡片
+		ScrollToNewestCard()
+	eventPickDialog.popup_centered(Vector2i(400, 190))
+
 
 func AskConfirm(text: String, action: String, payload: Variant) -> void:
 	if confirmDialog == null:

@@ -10,6 +10,8 @@ extends SceneTree
 const SCHEMA_PATH := "res://Addons/AiGraph/paramSchema.json"
 const NPU := "res://Assets/Scripts/Adventure/NpcBrain.gd"
 const MONSTER := "res://Assets/Scripts/Adventure/MonsterBrain.gd"
+## 统一网格执行器（2026-12-22 合并后 NPC 与怪的走格动作实现全在这里）。
+const GRID_UNIT := "res://Assets/Scripts/Adventure/GridBrain.gd"
 const BIRD := "res://Assets/Scripts/Adventure/BirdBrain.gd"
 const GRID := "res://Assets/Scripts/Battle/core/GridBattle.gd"
 const SERVICE := "res://Assets/Scripts/AI/AIService.gd"
@@ -27,29 +29,31 @@ const FIELDS := {
 	"land": ["kinds", "maxDist"],
 	"perch": ["duration"],
 	"takeoff": ["alt"],
-	"flee": ["speed", "duration", "from"],
-	"wander": ["radius", "anchor", "pause", "speed"],
-	"chase": ["speed", "repath", "stop", "leash"],
-	"engage": ["speed"],
+	"flee": ["speed", "duration", "from", "target", "targetTags", "dist"],
+	"wander": ["radius", "radiusRef", "radiusScale", "anchor", "pause", "speed"],
+	"chase": ["target", "targetTags", "dist", "speed", "repath", "stop", "leash"],
+	"engage": ["target", "targetTags", "dist", "speed"],
 	"home": ["speed"],
-	"goto": ["x", "y", "arrive", "speed"],
-	"follow": ["stop", "repath", "speed"],
+	"goto": ["x", "y", "place", "arrive", "speed"],
+	"follow": ["target", "targetTags", "dist", "stop", "repath", "speed"],
+	"approach": ["target", "targetTags", "dist", "reach", "speed"],
 	"set": ["key", "value"],
 	"add": ["key", "value"],
 	"patrolRoute": ["points", "wait", "speed"],
-	"guardPoint": ["x", "y", "alert", "speed"],
-	"face": ["target", "x", "y"],
-	"sit": ["x", "y", "duration"], "sleep": ["x", "y", "duration"],
-	"work": ["x", "y", "duration"], "eat": ["x", "y", "duration"],
-	"useObject": ["x", "y", "duration"],
-	"talk": ["dist"],
-	"provoke": ["target", "dist", "reach", "hold", "focus", "event", "selfEvent", "once", "repeat"],
-	"soothe": ["target", "dist", "reach", "hold", "focus", "event", "once", "repeat"],
-	"perform": ["type", "anim", "target", "targetFilter", "dist", "reach", "hold", "focus",
+	"guardPoint": ["x", "y", "alert", "speed", "target", "targetTags", "dist"],
+	"face": ["target", "targetTags", "dist", "x", "y"],
+	"sit": ["x", "y", "place", "duration"], "sleep": ["x", "y", "place", "duration"],
+	"work": ["x", "y", "place", "duration"], "eat": ["x", "y", "place", "duration"],
+	"useObject": ["x", "y", "place", "duration"],
+	"talk": ["dist", "target", "targetTags"],
+	"provoke": ["target", "targetTags", "dist", "reach", "hold", "focus", "event", "selfEvent", "once", "repeat"],
+	"soothe": ["target", "targetTags", "dist", "reach", "hold", "focus", "event", "once", "repeat"],
+	"perform": ["type", "anim", "target", "targetTags", "targetFilter", "dist", "reach", "hold", "focus",
 		"event", "selfEvent", "line", "once", "repeat"],
 	"vandalize": ["dist", "reach", "hold", "witness", "event", "once", "repeat"],
 	"hide": [],
 	"say": ["line", "target"],
+	"recite": ["category", "target", "targetTags", "dist", "hold"],
 	"defend": [],
 	"retreat": [],
 	"useItem": ["item"],
@@ -65,7 +69,7 @@ const SOURCE_EXEMPTS := {
 ## 动作字段应该能在这些来源里找到（按用途；多个来源取并集）。
 const UNIT_SOURCES := {
 	# 2026-11-17 用户定案：用途只分日常/战斗。日常 = 原人物+怪+飞鸟三套执行器取并集。
-	"daily": [NPU, MONSTER, BIRD, SERVICE, LOGIC, PATH_TASK, WALK],
+	"daily": [GRID_UNIT, NPU, MONSTER, BIRD, SERVICE, LOGIC, PATH_TASK, WALK],
 	"battle": [GRID, SERVICE, LOGIC],
 }
 
@@ -85,7 +89,7 @@ func Run() -> void:
 	if _schema.is_empty():
 		Finish()
 		return
-	for _path in [NPU, MONSTER, BIRD, GRID, SERVICE, LOGIC, PATH_TASK, WALK]:
+	for _path in [GRID_UNIT, NPU, MONSTER, BIRD, GRID, SERVICE, LOGIC, PATH_TASK, WALK]:
 		sources[_path] = Read(_path)
 		Check(not str(sources[_path]).is_empty(), "消费端源码可读：" + _path.get_file())
 	var _actions: Array = _schema.get("actions", [])

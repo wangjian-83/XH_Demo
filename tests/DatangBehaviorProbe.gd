@@ -120,8 +120,8 @@ func _initialize() -> void:
 	var _settings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
 	ttl = float(_settings.get("npcDialogueEventTtl", 5.0))
 
-	units.append(MakeUnit("npc_kz", "寇仲", "npcKouZhong", Vector2i(10, 10), "rogue", "寇仲Bt"))
-	units.append(MakeUnit("npc_syz", "宋玉致", "npcSongYuzhi", Vector2i(14, 10), "grumpy", "宋玉致Bt"))
+	units.append(MakeUnit("npc_kz", "寇仲", "12", Vector2i(10, 10), "rogue", "寇仲Bt"))
+	units.append(MakeUnit("npc_syz", "宋玉致", "13", Vector2i(14, 10), "grumpy", "宋玉致Bt"))
 	unitByObjId = {"npc_kz": units[0], "npc_syz": units[1]}
 	brain = NPC_BRAIN.new()
 	brain.Setup(MakeWorld())

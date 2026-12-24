@@ -8,18 +8,18 @@
     "elements": [
       {
         "kind": "building",
-        "npc": "npcDaoren",
+        "npc": "3",
         "sceneId": "res://Assets/Resources/Scene/Room/RoomDefault.tscn",
         "variant": "watchtower"
       },
       {
         "kind": "building",
-        "npc": "npcXingjiao",
+        "npc": "1",
         "variant": "inn"
       },
       {
         "kind": "building",
-        "npc": "npcHuxiaocui",
+        "npc": "2",
         "variant": "cottage"
       },
       {
@@ -88,13 +88,13 @@
       },
       {
         "kind": "npc",
-        "npc": "npcAiWife",
+        "npc": "5",
         "x": 5.0,
         "y": 2.0
       },
       {
         "kind": "npc",
-        "npc": "npcAiRogue",
+        "npc": "4",
         "x": 7.0,
         "y": 4.0
       },
@@ -106,21 +106,21 @@
       },
       {
         "kind": "npc",
-        "npc": "npcAiVendor",
+        "npc": "6",
         "x": 13.0,
         "y": 9.0
       },
       {
         "kind": "npc",
-        "npc": "npcMedicineMerchant"
+        "npc": "7"
       },
       {
         "kind": "npc",
-        "npc": "npcHerbMaster"
+        "npc": "8"
       },
       {
         "kind": "npc",
-        "npc": "npcScholar"
+        "npc": "9"
       }
     ],
     "fixed": true,

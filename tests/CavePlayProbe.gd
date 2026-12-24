@@ -64,7 +64,7 @@ func TestGenerate(row: Dictionary, caveId: String, caveKey: String, variant: Str
 		"width": 64, "height": 64, "seed": 246810, "players": 1,
 		"water": 0.12, "rock": 0.08, "forest": 0.16, "sea": 0.0,
 		"groups": [], "caves": [{"caveId": caveId, "x": 20, "y": 20,
-			"npc": "npcXingjiao", "npcX": 1, "npcY": 0}],
+			"npc": "1", "npcX": 1, "npcY": 0}],
 	}
 	var _map: Dictionary = GEN.Generate(_fixedOptions)
 	var _caves: Array = []
@@ -89,7 +89,7 @@ func TestGenerate(row: Dictionary, caveId: String, caveKey: String, variant: Str
 	Check(_npcs.size() == 1, "洞附加 NPC 生成 1 个")
 	if _npcs.size() == 1:
 		var _npc: Dictionary = _npcs[0]
-		Check(str(_npc.get("variant", "")) == "npcXingjiao", "附加 NPC 身份正确")
+		Check(str(_npc.get("variant", "")) == "1", "附加 NPC 身份正确")
 		Check(str(_npc.get("caveId", "")) == caveId, "附加 NPC 关联 caveId")
 		var _dx := absi(int(_npc.get("x", 0)) - 20)
 		var _dy := absi(int(_npc.get("y", 0)) - 20)

@@ -18,6 +18,8 @@ const BUSINESS_DIR := "res://Assets/Scripts/AI/nodes/business/"
 const AI_SERVICE_PATH := "res://Assets/Scripts/AI/AIService.gd"
 const MONSTER_BRAIN_PATH := "res://Assets/Scripts/Adventure/MonsterBrain.gd"
 const NPC_BRAIN_PATH := "res://Assets/Scripts/Adventure/NpcBrain.gd"
+## 统一网格执行器：NPC 与怪的动作分派都在这里（NpcBrain 继承它, MonsterBrain 持它）。
+const GRID_BRAIN_PATH := "res://Assets/Scripts/Adventure/GridBrain.gd"
 
 ## 特殊动作豁免表：这些动作不进 WORLD_ACTIONS/BATTLE_ACTIONS，也不在世界侧 match 里，但合法。
 ## 键 = 动作名，值 = 豁免理由（面板删掉某个动作后这里会过期，探针里有反查断言盯着）。
@@ -55,11 +57,13 @@ func Run() -> void:
 	var _service := ReadText(AI_SERVICE_PATH)
 	var _brain := ReadText(MONSTER_BRAIN_PATH)
 	var _npc := ReadText(NPC_BRAIN_PATH)
+	var _grid := ReadText(GRID_BRAIN_PATH)
 	Check(not _panel.is_empty(), "面板脚本可读（AiGraphPanel.gd）", PANEL_PATH)
 	Check(not _logic.is_empty(), "运行时条件层可读（ai_logic.gd）", AI_LOGIC_PATH)
 	Check(not _service.is_empty(), "AI 服务可读（ai_service.gd）", AI_SERVICE_PATH)
 	Check(not _brain.is_empty(), "怪脑可读（monster_brain.gd）", MONSTER_BRAIN_PATH)
 	Check(not _npc.is_empty(), "NPC 脑可读（npc_brain.gd）", NPC_BRAIN_PATH)
+	Check(not _grid.is_empty(), "统一网格执行器可读（GridBrain.gd）", GRID_BRAIN_PATH)
 	if _panel.is_empty() or _logic.is_empty():
 		Finish()
 		return
@@ -102,10 +106,9 @@ func Run() -> void:
 	var _logicWhitelist := MatchLabels(_logic, "match check")
 	var _worldActions := IdsIn(ConstBlock(_service, "WORLD_ACTIONS", "[", "]"))
 	var _battleActions := IdsIn(ConstBlock(_service, "BATTLE_ACTIONS", "[", "]"))
-	# monster_brain 的三处 match _kind（tick 执行 / 进状态参数 / 速度）+ npc_brain 的两处
-	# match kind（2026-11-14 拆件后 NPC 动作分支在 npc_brain，WorldView 只剩薄转发）。
-	var _brainKinds := MatchLabels(_brain, "match kind")
-	var _worldKinds := MatchLabels(_npc, "match _kind")
+	# 2026-12-22 NPC 与怪执行器合并后, 动作分派只剩 GridBrain 一处 match kind。
+	var _brainKinds := MatchLabels(_grid, "match kind")
+	var _worldKinds := _brainKinds.duplicate()
 
 	# ---- 提取完整性：空集会让子集断言假绿，先锁死提取本身
 	Check(not _conditionChecks.is_empty(), "提取: 面板 CONDITION_CHECKS 非空（%d 个）" % _conditionChecks.size())
@@ -127,8 +130,8 @@ func Run() -> void:
 	Check(_business.size() >= 15, "提取: 业务条件注册表 ≥15（实际 %d）" % _business.size())
 	Check(_worldActions.size() >= 20, "提取: ai_service WORLD_ACTIONS ≥20（实际 %d）" % _worldActions.size())
 	Check(_battleActions.size() >= 3, "提取: ai_service BATTLE_ACTIONS ≥3（实际 %d）" % _battleActions.size())
-	Check(_brainKinds.size() >= 10, "提取: monster_brain 动作分支 ≥10（实际 %d）" % _brainKinds.size())
-	Check(_worldKinds.size() >= 10, "提取: npc_brain 动作分支 ≥10（实际 %d）" % _worldKinds.size())
+	Check(_brainKinds.size() >= 10, "提取: GridBrain 动作分支 ≥10（实际 %d）" % _brainKinds.size())
+	Check(_worldKinds.size() >= 10, "提取: 统一执行器动作分支对两用途共用 ≥10（实际 %d）" % _worldKinds.size())
 
 	# ================================================== 一，面板条件词表 vs 运行时白名单
 	var _missingChecks: Array = []

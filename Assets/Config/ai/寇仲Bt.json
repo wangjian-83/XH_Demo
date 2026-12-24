@@ -106,6 +106,52 @@
           ]
         },
         {
+          "id": "relDrawNear",
+          "type": "sequence",
+          "props": {
+            "note": "关系驱动：对附近某人有好感就靠过去（relationNear 命中写黑板目标，approach 沿用目标）；已离得近（≤8 格）就不动，交给原日常线"
+          },
+          "children": [
+            {
+              "id": "relDrawNearFeel",
+              "type": "relationNear",
+              "props": {
+                "axis": "affection",
+                "compare": "gte",
+                "value": 8,
+                "radius": 12,
+                "direction": "self",
+                "key": "",
+                "writeTarget": true,
+                "note": "我对附近某人有好感 ≥ 8（关系库里有记录的对象）"
+              }
+            },
+            {
+              "id": "relDrawNearGap",
+              "type": "condition",
+              "props": {
+                "check": "npcNear",
+                "key": "13",
+                "value": 8,
+                "invert": true,
+                "note": "宋玉致不在 8 格内才动身（避免来回抖）"
+              }
+            },
+            {
+              "id": "relDrawNearAct",
+              "type": "action",
+              "props": {
+                "action": "approach",
+                "dist": 12,
+                "reach": 3.5,
+                "speed": 85,
+                "stateName": "drawNear",
+                "note": "走近黑板目标（目标随 target.npc）"
+              }
+            }
+          ]
+        },
+        {
           "id": "lineHeld",
           "type": "sequence",
           "props": {
@@ -269,7 +315,7 @@
                               "id": "trMeetNear",
                               "type": "npcNear",
                               "props": {
-                                "key": "npcSongYuzhi",
+                                "key": "13",
                                 "value": 12,
                                 "note": "宋玉致在 12 格内（社交扫描上限，覆盖两人闲逛最大间距）"
                               }
@@ -281,7 +327,7 @@
                                 "action": "perform",
                                 "type": "subdue",
                                 "anim": "subdue",
-                                "target": "npcSongYuzhi",
+                                "target": "13",
                                 "dist": 12,
                                 "reach": 3.5,
                                 "focus": 3.5,

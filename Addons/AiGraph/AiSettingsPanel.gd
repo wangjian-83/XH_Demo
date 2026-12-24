@@ -39,6 +39,11 @@ const KEY_LABELS := {
 	"angerSpeedBonus": "愤怒移速加成",
 	"fearSpeedBonus": "恐惧移速加成",
 	"angerWanderRadiusBonus": "愤怒闲逛半径加成",
+	# 扩展库开关段, 按库名逐项开关.
+	"libraries": "扩展库开关",
+	"place": "地点库",
+	"relation": "关系库",
+	"knowledge": "知识库",
 }
 
 ## 数据文件路径, 探针/调试可指向临时副本, 默认真实 aiSettings.json.
@@ -57,7 +62,7 @@ var boolChecks: Dictionary = {}
 var scalarSpins: Dictionary = {}
 ## 顶层文本输入框登记表, 键为字段名, 值为对应 LineEdit.
 var textEdits: Dictionary = {}
-## 嵌套字典段, 段键映射到 {子键对应 SpinBox}.
+## 嵌套字典段, 段键映射到 {子键对应控件 SpinBox 或 CheckBox}.
 var nestedSpins: Dictionary = {}
 
 
@@ -232,6 +237,11 @@ func BuildValueRow(parent: Control, key: String, value: Variant,
 		_row.add_child(_check)
 		if depth == 0:
 			boolChecks[key] = _check
+		else:
+			# 嵌套段里的布尔同样登记, 状态栏汇总才和 JSON 字段数一致.
+			if not nestedSpins.has(sectionKey):
+				nestedSpins[sectionKey] = {}
+			(nestedSpins[sectionKey] as Dictionary)[key] = _check
 		return
 	if value is int or value is float:
 		# 数值字段行, 左边中文名, 右边数值输入框.

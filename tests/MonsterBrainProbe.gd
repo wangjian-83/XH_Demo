@@ -57,6 +57,9 @@ class FakeWorld extends RefCounted:
 		_w.HeroCell = func() -> Vector2i:
 			var _hero: Vector2i = state["hero"]
 			return _hero
+		_w.TargetCell = func(_o: Dictionary) -> Vector2i:
+			var _hero: Vector2i = state["hero"]
+			return _hero
 		_w.CellFree = func(cell: Vector2i) -> bool:
 			if cell.x < 0 or cell.y < 0 \
 					or cell.x >= int(state["mapW"]) or cell.y >= int(state["mapH"]):

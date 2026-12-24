@@ -190,9 +190,9 @@ func CheckWife() -> void:
 
 func CheckKouZhong() -> void:
 	var _id := "寇仲Bt"
-	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"npcSongYuzhi": 3.0}},
+	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"13": 3.0}},
 		"subdue", "perform", "夜行中宋玉致靠近：制住")
-	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"npcSongYuzhi": 999.0}},
+	Expect(_id, {"selfState": "", "isDay": false, "npcDists": {"13": 999.0}},
 		"nightWalk", "wander", "夜行中没人：继续夜行")
 	Expect(_id, {"selfState": "nightWalk", "isDay": true},
 		"idle", "wander", "天亮：回白天闲逛")

@@ -38,6 +38,8 @@ const BUSINESS_SCRIPTS := {
 	"airborne": "Airborne.gd",
 	"homeNear": "HomeNear.gd",
 	"pointNear": "PointNear.gd",
+	# 地点库: 靠近某类地点
+	"placeNear": "PlaceNear.gd",
 	"isDay": "IsDay.gd",
 	"isNight": "IsNight.gd",
 	"npcNear": "NpcNear.gd",
@@ -49,6 +51,8 @@ const BUSINESS_SCRIPTS := {
 	"randomChance": "RandomChance.gd",
 	"enemyTypeRanged": "EnemyTypeRanged.gd",
 	"enemyTypeHealer": "EnemyTypeHealer.gd",
+	# 关系库: 附近有满足关系阈值的人
+	"relationNear": "RelationNear.gd",
 }
 
 # 框架条件实例缓存 .

@@ -13,6 +13,7 @@ const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
 const NPC_WORLD_SCRIPT := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
 const AILOGIC_SCRIPT := preload("res://Assets/Scripts/AI/AILogic.gd")
 const AISERVICE_SCRIPT := preload("res://Assets/Scripts/AI/AIService.gd")
+const NPC_SPEECH := preload("res://Assets/Scripts/Adventure/NpcSpeech.gd")
 
 var ok := 0
 var bad := 0
@@ -76,6 +77,7 @@ func _initialize() -> void:
 	TestFollowAndSpeed()
 	TestCtxScan()
 	TestGraphs()
+	TestSpeechSelector()
 	if bad == 0:
 		print("RESULT: ALL PASS (%d)" % ok)
 	else:
@@ -101,10 +103,10 @@ func TestConditions() -> void:
 		_actor, {"propDist": 2.0}, 0.4), "propNear：2 格 ≤ 4 → true")
 	Check(not AILOGIC_SCRIPT.CheckCondition({"check": "propNear", "value": 4},
 		_actor, {"propDist": 5.0}, 0.4), "propNear：5 格 > 4 → false")
-	Check(AILOGIC_SCRIPT.CheckCondition({"check": "eq", "left": "bb", "key": "target.npc", "value": "npcAiWife"},
-		_actor, {"bb": {"target.npc": "npcAiWife"}}, 0.4), "eq(黑板变量)：文本相等")
-	Check(not AILOGIC_SCRIPT.CheckCondition({"check": "eq", "left": "bb", "key": "target.npc", "value": "npcAiWife"},
-		_actor, {"bb": {"target.npc": "npcAiVendor"}}, 0.4), "eq(黑板变量)：不同文本不成立")
+	Check(AILOGIC_SCRIPT.CheckCondition({"check": "eq", "left": "bb", "key": "target.npc", "value": "5"},
+		_actor, {"bb": {"target.npc": "5"}}, 0.4), "eq(黑板变量)：文本相等")
+	Check(not AILOGIC_SCRIPT.CheckCondition({"check": "eq", "left": "bb", "key": "target.npc", "value": "5"},
+		_actor, {"bb": {"target.npc": "6"}}, 0.4), "eq(黑板变量)：不同文本不成立")
 
 
 # ------------------------------------------------------------------ 2) 动作消费端
@@ -114,13 +116,13 @@ func TestSocialActions() -> void:
 	var _brain = NPC_BRAIN.new()
 	_brain.Setup(_world)
 	var _unit := Unit("me", Vector2i(50, 50))
-	_unit["aiAction"] = {"action": "provoke", "dist": 6}
+	_unit["aiAction"] = {"action": "provoke", "dist": 6, "targetTags": ["npc"]}
 	scanProps = []
 
 	# 挑衅：最近 NPC 在 1 格内 -> insult + 自己 taunt，只发一次。
 	scanNpcs = [
-		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
-		{"id": "target1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false},
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "target1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false, "variant": "target1", "tags": ["npc"]},
 	]
 	firedEvents.clear()
 	_brain.TickNpcProvoke(_unit)
@@ -132,10 +134,10 @@ func TestSocialActions() -> void:
 
 	# 安抚：最近发怒 NPC -> soothe。
 	var _soother := Unit("me", Vector2i(50, 50))
-	_soother["aiAction"] = {"action": "soothe", "dist": 9}
+	_soother["aiAction"] = {"action": "soothe", "dist": 9, "targetTags": ["npc"]}
 	scanNpcs = [
-		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
-		{"id": "angry1", "cell": Vector2i(49, 50), "dist": 1.0, "angry": true},
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "angry1", "cell": Vector2i(49, 50), "dist": 1.0, "angry": true, "variant": "angry1", "tags": ["npc"]},
 	]
 	firedEvents.clear()
 	_brain.TickNpcSoothe(_soother)
@@ -174,13 +176,29 @@ func TestSocialActions() -> void:
 	Check(NPC_BRAIN.LIFE_ACTION_MARKS.has("provoke") and NPC_BRAIN.LIFE_ACTION_MARKS.has("hide"),
 		"社交动作有头顶状态字（挑 / 躲）")
 
+	# 交谈：目标按 targetTags 解析（不再默认主角）；目标在触发距离内就发起一次
+	scanNpcs = [
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "hero:剑客", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false, "variant": "剑客", "kind": "player", "tags": ["player"]},
+	]
+	var _talker := Unit("me", Vector2i(50, 50))
+	_talker["row"] = {"dialogue": "probeDialogue", "ai": "probeBt", "name": "测试"}
+	_talker["aiAction"] = {"action": "talk", "dist": 2, "targetTags": ["player"]}
+	_brain.TickNpcTalk(_talker)
+	Check(bool(_talker.get("talkFired", false)), "talk：按目标类别触达目标后发起交谈")
+	var _noTargetTalker := Unit("me", Vector2i(50, 50))
+	_noTargetTalker["row"] = {"dialogue": "probeDialogue", "ai": "probeBt", "name": "测试"}
+	_noTargetTalker["aiAction"] = {"action": "talk", "dist": 2}
+	_brain.TickNpcTalk(_noTargetTalker)
+	Check(not bool(_noTargetTalker.get("talkFired", false)), "talk：没写目标/类别时不触发（不再默认主角）")
+
 	# 通用表演动作：type=subdue 只发配置的 insult，不额外发 taunt；targetFilter=angry 只挑怒者。
 	var _subdue := Unit("me", Vector2i(50, 50))
 	_subdue["aiAction"] = {"action": "perform", "type": "subdue", "anim": "subdue",
-		"dist": 6, "event": "insult"}
+		"dist": 6, "event": "insult", "targetTags": ["npc"]}
 	scanNpcs = [
-		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
-		{"id": "target1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false},
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "target1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false, "variant": "target1", "tags": ["npc"]},
 	]
 	firedEvents.clear()
 	_brain.TickNpcPerform(_subdue)
@@ -190,11 +208,11 @@ func TestSocialActions() -> void:
 	Check(firedEvents.size() == 1, "perform(subdue)：同状态重复拍不再发")
 	var _angryPick := Unit("me", Vector2i(50, 50))
 	_angryPick["aiAction"] = {"action": "perform", "type": "subdue",
-		"targetFilter": "angry", "dist": 9, "event": "insult"}
+		"targetFilter": "angry", "dist": 9, "event": "insult", "targetTags": ["npc"]}
 	scanNpcs = [
-		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false},
-		{"id": "calm1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false},
-		{"id": "angry1", "cell": Vector2i(53, 50), "dist": 3.0, "angry": true},
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "calm1", "cell": Vector2i(51, 50), "dist": 1.0, "angry": false, "variant": "calm1", "tags": ["npc"]},
+		{"id": "angry1", "cell": Vector2i(53, 50), "dist": 3.0, "angry": true, "variant": "angry1", "tags": ["npc"]},
 	]
 	firedEvents.clear()
 	_brain.TickNpcPerform(_angryPick)
@@ -210,19 +228,34 @@ func TestFollowAndSpeed() -> void:
 	_world.InRain = func(_cell: Vector2i) -> bool: return true
 	var _brain = NPC_BRAIN.new()
 	_brain.Setup(_world)
+	# 跟随目标来自类别/身份参数解析（targetTags 玩家角色）；留空且无黑板目标时不移动
+	scanNpcs = [
+		{"id": "walker", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "walker", "tags": ["npc"]},
+		{"id": "hero:1", "cell": Vector2i(56, 50), "dist": 6.0, "angry": false, "variant": "1", "name": "剑客", "kind": "player", "tags": ["player"]},
+	]
 	var _unit := Unit("walker", Vector2i(50, 50))
 	var _control := FakeControl.new()
 	_unit["control"] = _control
 	_unit["home"] = Vector2i(50, 50)
-	_unit["aiAction"] = {"action": "follow", "stop": 2.0, "repath": 0.5}
+	_unit["aiAction"] = {"action": "follow", "stop": 2.0, "repath": 0.5, "targetTags": ["player"]}
 	_brain.TickNpcFollow(_unit)
-	Check(not _control.requested.is_empty(), "follow: 离主角远时发起移动")
+	Check(not _control.requested.is_empty(), "follow: 离玩家角色远时发起移动")
+	var _untargeted := Unit("walker", Vector2i(50, 50))
+	var _untargetedCtrl := FakeControl.new()
+	_untargeted["control"] = _untargetedCtrl
+	_untargeted["aiAction"] = {"action": "follow", "stop": 2.0, "repath": 0.5}
+	_brain.TickNpcFollow(_untargeted)
+	Check(_untargetedCtrl.requested.is_empty(), "follow: 没写目标/类别时不移动（不再默认主角）")
 	# 进入 stop 距离后不再发起新移动
+	scanNpcs = [
+		{"id": "near", "cell": Vector2i(79, 80), "dist": 0.0, "angry": false, "variant": "near", "tags": ["npc"]},
+		{"id": "hero:1", "cell": Vector2i(80, 80), "dist": 1.0, "angry": false, "variant": "1", "kind": "player", "tags": ["player"]},
+	]
 	var _near := Unit("near", Vector2i(79, 80))
 	var _nearControl := FakeControl.new()
 	_near["control"] = _nearControl
 	_near["home"] = Vector2i(79, 80)
-	_near["aiAction"] = {"action": "follow", "stop": 2.0}
+	_near["aiAction"] = {"action": "follow", "stop": 2.0, "targetTags": ["player"]}
 	_brain.TickNpcFollow(_near)
 	Check(_nearControl.requested.is_empty(), "follow: 已在 stop 距离内不移动")
 	# 动作 speed 写回模型走速（无情绪层时乘数 1）
@@ -245,18 +278,28 @@ func TestFollowAndSpeed() -> void:
 		if _pick.x >= 0 and Vector2(_pick - Vector2i(10, 10)).length() > 2.0:
 			_anchorOk = false
 	Check(_anchorOk, "wander 锚点：anchor=current 绕当前位置")
-	# 朝向目标：actor 与 point 的方向不同
+	# 朝向目标：按身份/类别解析的目标与指定点方向不同；都没写就不动
 	var _faceDir := [-99]
 	_world.SetFacing = func(_u: Dictionary, direction: int) -> void: _faceDir[0] = direction
+	scanNpcs = [
+		{"id": "face", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "face", "tags": ["npc"]},
+		{"id": "hero:1", "cell": Vector2i(60, 50), "dist": 10.0, "angry": false, "variant": "1", "kind": "player", "tags": ["player"]},
+	]
 	var _faceUnit := Unit("face", Vector2i(50, 50))
 	_faceUnit["aiPoint"] = Vector2i(49, 50)
-	_faceUnit["aiAction"] = {"action": "face", "target": "actor"}
+	_faceUnit["aiAction"] = {"action": "face", "target": "1", "dist": 12}
 	_brain.TickNpcFace(_faceUnit)
 	var _heroDir: int = int(_faceDir[0])
 	_faceDir[0] = -99
-	_faceUnit["aiAction"] = {"action": "face", "target": "point"}
+	_faceUnit["aiAction"] = {"action": "face"}
 	_brain.TickNpcFace(_faceUnit)
-	Check(_heroDir != int(_faceDir[0]), "face 目标：actor/point 方向不同")
+	Check(_heroDir != -99 and _heroDir != int(_faceDir[0]), "face 目标：身份目标 / 指定点方向不同")
+	var _none := Unit("face2", Vector2i(50, 50))
+	_none["aiAction"] = {"action": "face"}
+	_none["aiPoint"] = Vector2i(-1, -1)
+	_faceDir[0] = -99
+	_brain.TickNpcFace(_none)
+	Check(int(_faceDir[0]) == -99, "face：没写目标也没指定点时不转（不再默认主角）")
 	# 社交 once/repeat 闸门
 	var _socialUnit := Unit("social", Vector2i(1, 1))
 	_socialUnit["aiAction"] = {"action": "provoke", "once": false, "repeat": 4}
@@ -360,6 +403,73 @@ func TestGraphs() -> void:
 	var _after: float = float(_service.EmotionValues(_target).get("angry", 0.0))
 	Check(_before > 0.0 and _after < _before,
 		"情绪数据：taunt 上头 %.1f → soothe 降回 %.1f" % [_before, _after])
+
+
+# ------------------------------------------------------------------ 5) 对话库选择器
+
+## 真 NpcSpeech + 真 npcSpeech.json：先查说话人自己的分块（states / emotions / targets），
+## 再落公共 lines 兜底；筛选先只按当前状态名跟情绪名。
+func TestSpeechSelector() -> void:
+	var _raw := FileAccess.get_file_as_string("res://Assets/Config/data/npcSpeech.json")
+	var _data: Variant = JSON.parse_string(_raw) if not _raw.is_empty() else null
+	Check(_data is Dictionary, "npcSpeech.json 可读")
+	if not (_data is Dictionary):
+		return
+	var _spoken: Array = []
+	var _units := {
+		"npc_rogue": {"obj": {"id": "npc_rogue", "name": "癞三", "variant": "4"},
+			"row": {"id": "4"}},
+		"npc_wife": {"obj": {"id": "npc_wife", "name": "柳氏", "variant": "5"},
+			"row": {"id": "5"}},
+		"npc_vendor": {"obj": {"id": "npc_vendor", "name": "王二", "variant": "6"},
+			"row": {"id": "6"}},
+	}
+	var _state := {"npc_rogue": "provoke", "npc_wife": "hiding", "npc_vendor": "soothe"}
+	var _emotion := {"npc_rogue": "angry", "npc_wife": "angry", "npc_vendor": "calm"}
+	var _speech = NPC_SPEECH.new()
+	_speech.Setup(_units, _data,
+		func(speaker: String, text: String, _sec: float, _tone: String,
+				_sn: String, _tn: String, _tid: String) -> void:
+			_spoken.append({"speaker": speaker, "text": text}),
+		func(npcId: String) -> String: return str(_emotion.get(npcId, "")),
+		func(npcId: String) -> String: return str(_state.get(npcId, "")))
+	# 泼皮处于 provoke 状态, 不带目标: 命中自己的 states.provoke
+	# 不指定行 ID 时走说话人自己的分块（树里 say 不带 line 的情况）
+	var _meta: Dictionary = _speech.SayLine("npc_rogue", "", "")
+	var _stateLines: Array = _data["4"]["states"]["provoke"]
+	Check(_spoken.size() == 1 and _stateLines.has((_spoken[0] as Dictionary).get("text", "")),
+		"泼皮 provoke → 取自己分块 states.provoke 的句子（%s）" % str(_spoken))
+	Check(str(_meta.get("lineId", "")) == "", "不带行 ID 时回传空 lineId")
+	# 泼皮挑衅目标王二: targets.6.states.provoke 优先于整块状态
+	_speech.SayLine("npc_rogue", "", "npc_vendor")
+	var _tLine: Array = _data["4"]["targets"]["6"]["states"]["provoke"]
+	Check(_spoken.size() == 2 and _tLine.has((_spoken[1] as Dictionary).get("text", "")),
+		"泼皮对王二 provoke → 取 targets.6.states.provoke（%s）" % str(_spoken[1]))
+	# 贤妻处于 hiding 状态, 情绪 angry: 状态优先于情绪
+	_speech.SayLine("npc_wife", "", "")
+	var _wifeLines: Array = _data["5"]["states"]["hiding"]
+	Check(_spoken.size() == 3 and _wifeLines.has((_spoken[2] as Dictionary).get("text", "")),
+		"贤妻 hiding（情绪 angry）→ states.hiding 优先（%s）" % str(_spoken[2]))
+	# 状态名没配时按情绪取: 无名状态 + 情绪 calm → 商贩 emotions.calm
+	_state["npc_vendor"] = "idle"
+	_emotion["npc_vendor"] = "calm"
+	_speech.SayLine("npc_vendor", "", "")
+	var _vLines: Array = _data["6"]["emotions"]["calm"]
+	Check(_spoken.size() == 4 and _vLines.has((_spoken[3] as Dictionary).get("text", "")),
+		"商贩状态未配 → 按情绪 emotions.calm 取句（%s）" % str(_spoken[3]))
+	# 分块没词时落公共 lines 兜底: 无对应分块的说话人按 lineId 取
+	var _npcX := {"obj": {"id": "npc_x", "name": "路人", "variant": "9"}, "row": {"id": "9"}}
+	_units["npc_x"] = _npcX
+	_speech.SayLine("npc_x", "vendor.retort", "")
+	var _fallbackLines: Array = _data["lines"]["vendor.retort"]["text"]
+	Check(_spoken.size() == 5 and _fallbackLines.has((_spoken[4] as Dictionary).get("text", "")),
+		"无分块的 NPC 落公共 lines 兜底（%s）" % str(_spoken[4]))
+	# 未知 lineId 且分块没词: 走公共默认行, 不崩
+	var _unknown: Dictionary = _speech.SayLine("npc_x", "no.such.line", "")
+	Check(str(_unknown.get("lineId", "")) == "vendor.default"
+		and _spoken.size() == 6 and (_data["lines"]["vendor.default"]["text"] as Array).has(
+			(_spoken[5] as Dictionary).get("text", "")),
+		"未知 ID 走公共默认行兜底（%s）" % str(_unknown))
 
 
 # ------------------------------------------------------------------ 工具

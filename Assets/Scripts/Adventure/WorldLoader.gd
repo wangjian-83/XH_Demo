@@ -202,6 +202,8 @@ var fnInteractCellCenter := Callable()
 var fnInteractCellAt := Callable()
 # 回调,应用房间模式的界面隐藏.
 var fnApplyRoomMode := Callable()
+# 回调,判断 NPC 物件是否在屋里隐藏,交互服务拦人用.
+var fnNpcObjHidden := Callable()
 # 回调,同步移动范围的缩放.
 var fnSyncRangeScale := Callable()
 
@@ -228,6 +230,7 @@ func Setup(host: Dictionary) -> void:
 	fnInteractCellCenter = self.host.get("fnInteractCellCenter", Callable())
 	fnInteractCellAt = self.host.get("fnInteractCellAt", Callable())
 	fnApplyRoomMode = self.host.get("fnApplyRoomMode", Callable())
+	fnNpcObjHidden = self.host.get("fnNpcObjHidden", Callable())
 	fnSyncRangeScale = self.host.get("fnSyncRangeScale", Callable())
 
 
@@ -911,6 +914,9 @@ func LoadWorld() -> bool:
 		func(cell: Vector2i) -> bool:
 			return is_instance_valid(ObjectStream) and bool(ObjectStream.RemoveTreeAt(cell)))
 	interaction.SetTimedUI(Callable(HudView, "StartGatherLoading"))
+	# 进屋的 NPC 不参与点击和按键交互，隐藏判定由 NPC 视图提供
+	if fnNpcObjHidden.is_valid():
+		interaction.SetNpcHiddenCheck(fnNpcObjHidden)
 	if sim != null:
 		sim.SetInteraction(interaction)
 	# 应用地图调参,然后分帧铺设地面并创建迷雾和范围层.
@@ -944,6 +950,8 @@ func LoadWorld() -> bool:
 		clock.BindSim(sim)
 		clock.SetDayNight(float(mapClock.get(ConstDefine.FIELD_DAY_MINUTES, ClockModelDefine.DEFAULT_DAY_MINUTES)),
 			float(mapClock.get(ConstDefine.FIELD_NIGHT_MINUTES, ClockModelDefine.DEFAULT_NIGHT_MINUTES)))
+		clock.SetLightHours(float(mapClock.get(ConstDefine.FIELD_DUSK_HOUR, ClockModelDefine.DUSK_START_HOUR)),
+			float(mapClock.get(ConstDefine.FIELD_DAWN_HOUR, ClockModelDefine.DAWN_START_HOUR)))
 		Kernel.Events.Subscribe(Topics.CLOCK_DAY_CHANGED, fnClockDayChanged, 0, false, self)
 		# 雷击定身按顶部时钟的分钟数推进,让时钟主动上报分钟变化,不逐帧查询.
 		if not clock.MinuteChanged.is_connected(fnClockMinuteChanged):

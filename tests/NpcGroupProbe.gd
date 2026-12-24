@@ -21,6 +21,11 @@ extends Node
 const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
 const INTERACTION_SERVICE := preload("res://Assets/Scripts/Adventure/InteractionService.gd")
 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+const WORLD_NPC_VIEW := preload("res://Assets/Scripts/Adventure/WorldNpcView.gd")
+const WORLD_STORE := preload("res://Assets/Scripts/Adventure/WorldObjectStore.gd")
+const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
+const NPC_WORLD := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
+const PLACE_MGR := preload("res://Assets/Scripts/AI/libraries/place/PlaceMgr.gd")
 
 var passCount := 0
 var fail := 0
@@ -103,6 +108,10 @@ func Run() -> void:
 	CheckChestRewardOverride()
 	CheckFixedGroup()
 	CheckLocalMembers()
+	CheckHomeCell()
+	CheckEnterBuilding()
+	CheckBuildingMessagesToHud()
+	CheckPlaceLibrary()
 	print("PROBE npc_group done pass=%d fail=%d" % [passCount, fail])
 	get_tree().quit(1 if fail > 0 else 0)
 
@@ -124,7 +133,7 @@ func CheckGroupsData() -> String:
 		Check(true, "组库首个带成员的组：%s" % _groupId)
 	var _npcs := GEN.LoadNpcs()
 	Check(_npcs.size() >= 3, "NPC 表读出 %d 行" % _npcs.size())
-	var _row: Dictionary = GEN.NpcOf(_npcs, "npcXingjiao")
+	var _row: Dictionary = GEN.NpcOf(_npcs, "1")
 	Check(not _row.is_empty() and not str(_row.get("dialogue", "")).is_empty(),
 		"NPC 行带对话 id")
 	# 盒子自动尺寸单测（纯函数，虚数据，不依赖样例库）：装得越多盒越大，正方形。
@@ -314,7 +323,7 @@ func CheckNpcInteraction() -> void:
 	_service.Setup(_store, _events, null,
 		func(line: String) -> void: _notified.append(line),
 		func(_cell: Vector2i) -> bool: return true)
-	var _obj := {"id": "npc0", "type": "npc", "variant": "npcXingjiao",
+	var _obj := {"id": "npc0", "type": "npc", "variant": "1",
 		"name": "行脚商人", "x": 5, "y": 5}
 	_store.objects = [_obj]
 	_service.RebuildCover()
@@ -327,10 +336,10 @@ func CheckNpcInteraction() -> void:
 		Check(str((_events.dispatched[0] as Dictionary).get("topic", "")) == "npc.talkRequested",
 			"事件名是 npc.talkRequested")
 		Check(str(_payload.get("dialogue", "")) == "npc1", "payload 带对话 id npc1")
-		Check(str(_payload.get("npcId", "")) == "npcXingjiao", "payload 带 npc_id")
+		Check(str(_payload.get("npcId", "")) == "1", "payload 带 npc_id")
 		Check(str(_payload.get("ai", "")) == "城镇日常Bt"
 			and str(_payload.get("quest", ""))
-				== str((INTERACTION_SERVICE.TEST_TALK_BINDINGS.get("npcXingjiao", {}) as Dictionary).get("quest", "")),
+				== str((INTERACTION_SERVICE.TEST_TALK_BINDINGS.get("1", {}) as Dictionary).get("quest", "")),
 			"AI 走 NPC 表，任务走写死的测试绑定（表里没有 quest）")
 	# 没配交互点的 NPC 也要认 E：范围更新后按一次键应直接触发同一段对话。
 	_service.UpdateHeroCell(Vector2i(5, 4), true)
@@ -346,7 +355,7 @@ func CheckNpcInteraction() -> void:
 	Check(_service.Interact(_ghost, Vector2i(1, 1)) and _notified.size() == _beforeNotified + 1,
 		"表里没有的 NPC 只发提示不崩")
 	# 物件带对话/AI/任务覆盖（组元素写死的）→ 优先于 NPC 表该行；没带的回落读表。
-	var _override := {"id": "npc2", "type": "npc", "variant": "npcXingjiao",
+	var _override := {"id": "npc2", "type": "npc", "variant": "1",
 		"name": "行脚商人", "x": 8, "y": 8,
 		"dialogue": "npc2", "ai": "城镇日常Bt", "quest": "1"}
 	_store.objects = [_obj, _override, _ghost]
@@ -382,6 +391,28 @@ func CheckNpcInteraction() -> void:
 	_events.dispatched.clear()
 	Check(_service.Interact(_plainRoom, Vector2i(15, 14)) and _events.dispatched.is_empty(),
 		"没带房间覆盖的建筑读建筑数据（没配就只提示）")
+	# 进屋隐藏的 NPC 不参与点击/范围/E 键/直接交互。
+	var _hiddenNpc := {"id": "npcHide", "type": "npc", "variant": "1",
+		"name": "行脚商人", "x": 18, "y": 5}
+	_store.objects = [_hiddenNpc]
+	_service.SetNpcHiddenCheck(func(obj: Dictionary) -> bool:
+		return str(obj.get("id", "")) == "npcHide")
+	_service.RebuildCover()
+	_service.UpdateHeroCell(Vector2i(18, 4), false)
+	Check(_service.ObjectAt(Vector2i(18, 5)).is_empty(), "进屋的 NPC 点击命中为空")
+	Check(not (_service.get("inRange") as Dictionary).has("npcHide"), "进屋的 NPC 不进交互范围表")
+	_events.dispatched.clear()
+	Check(not _service.TryInteractKey(Vector2i(18, 4)), "进屋的 NPC 按 E 不交互")
+	Check(not _service.Interact(_hiddenNpc, Vector2i(18, 4), "key") and _events.dispatched.is_empty(),
+		"进屋的 NPC 直接交互被拒（hidden）")
+	# 出屋显形后恢复正常交互。
+	_service.SetNpcHiddenCheck(func(_obj: Dictionary) -> bool: return false)
+	_service.RebuildCover()
+	_service.UpdateHeroCell(Vector2i(18, 4), false)
+	Check(not _service.ObjectAt(Vector2i(18, 5)).is_empty(), "出屋显形后 NPC 点击命中恢复")
+	_events.dispatched.clear()
+	Check(_service.TryInteractKey(Vector2i(18, 4)) and _events.dispatched.size() == 1,
+		"出屋显形后按 E 恢复交互")
 
 
 # —— 3b) 宝箱奖励覆盖：物件带 params.rewards → 直接发奖；没带 → 读宝箱表（表里无配置则不开） ——
@@ -481,8 +512,8 @@ func CheckAttachNpc() -> void:
 	var _def := {
 		"id": "probeAttachGroup",
 		"elements": [
-			{"kind": "building", "variant": "watchtower", "npc": "npcXingjiao"},
-			{"kind": "npc", "npc": "npcDaoren"},
+			{"kind": "building", "variant": "watchtower", "npc": "1"},
+			{"kind": "npc", "npc": "3"},
 		],
 	}
 	# 附加NPC贴脚印判距用的是 shapes 真表（空表 = 无占地偏移，贴墙判不成立）。
@@ -497,9 +528,9 @@ func CheckAttachNpc() -> void:
 		var _obj: Dictionary = _raw
 		if str(_obj.get("type", "")) == "prop":
 			_building = _obj
-		elif str(_obj.get("variant", "")) == "npcXingjiao":
+		elif str(_obj.get("variant", "")) == "1":
 			_attach = _obj
-		elif str(_obj.get("variant", "")) == "npcDaoren":
+		elif str(_obj.get("variant", "")) == "3":
 			_standalone += 1
 	Check(not _building.is_empty() and not _attach.is_empty(), "建筑与附加NPC都落了")
 	Check(_standalone == 1, "独立NPC行照常落")
@@ -514,6 +545,24 @@ func CheckAttachNpc() -> void:
 				break
 		Check(_near, "附加NPC紧贴建筑脚印（任一脚印格切比雪夫距离 ≤ 1）")
 		Check(not _building.has("sceneId"), "建筑没定义房间 → 物件不带 scene_id（读建筑数据）")
+		# 建筑模型 npcs 字段的实例副本：只放这栋楼绑定的附加 NPC。
+		var _boundList: Variant = _building.get("npcs", null)
+		Check(_boundList is Array and (_boundList as Array).size() == 1
+			and str((_boundList as Array)[0]) == "1",
+			"建筑实例 npcs 绑定名单只收这栋楼的附加 NPC（%s）" % str(_boundList))
+		Check(not _building.has("insideNpcs"), "建筑实例初始不带在屋名单")
+		# 附加NPC 物件记下绑定建筑锚点格（运行时按它取家格）。
+		var _bound: Variant = _attach.get("homeBuilding", null)
+		Check(_bound is Array and (_bound as Array).size() == 2
+			and int((_bound as Array)[0]) == _b.x and int((_bound as Array)[1]) == _b.y,
+			"附加NPC物件记下绑定建筑锚点格")
+		# 独立NPC成员不记绑定建筑（家=出生格）。
+		var _plainStandalone := true
+		for _raw5 in _objects:
+			var _obj5: Dictionary = _raw5
+			if str(_obj5.get("variant", "")) == "3" and _obj5.has("homeBuilding"):
+				_plainStandalone = false
+		Check(_plainStandalone, "独立NPC成员不记绑定建筑（家=出生格）")
 
 
 # —— 5b) 附加NPC定位 + AI/事件/房间覆盖 ——
@@ -524,7 +573,7 @@ func CheckAttachNpc() -> void:
 func CheckAttachLocalAndOverrides() -> void:
 	var _shapes := GEN.INTERACT_SHAPES.LoadShapes()
 	var _box := GEN.GroupBoxSize({"elements": [
-		{"kind": "building", "variant": "watchtower", "npc": "npcXingjiao",
+		{"kind": "building", "variant": "watchtower", "npc": "1",
 			"npcX": 6, "npcY": 0}]}, _shapes)
 	Check(_box.x >= 7, "附加NPC定位撑盒（≥7，实测 %d）" % _box.x)
 	var _size := 16
@@ -540,9 +589,9 @@ func CheckAttachLocalAndOverrides() -> void:
 	var _def := {
 		"id": "probeAttachLocalGroup",
 		"elements": [
-			{"kind": "building", "variant": "watchtower", "npc": "npcXingjiao",
+			{"kind": "building", "variant": "watchtower", "npc": "1",
 				"npcX": 6, "npcY": 0},
-			{"kind": "npc", "npc": "npcDaoren", "ai": "enemyMelee", "dialogue": "npc2"},
+			{"kind": "npc", "npc": "3", "ai": "enemyMelee", "dialogue": "npc2"},
 		],
 	}
 	var _ok := GEN.PlaceGroupInstance(_tiles, _size, _size, _objects, {}, {}, {},
@@ -556,9 +605,9 @@ func CheckAttachLocalAndOverrides() -> void:
 		if str(_obj.get("type", "")) == "prop":
 			_anchor = Vector2i(int((_obj.get("groupAnchor", [0, 0]) as Array)[0]),
 				int((_obj.get("groupAnchor", [0, 0]) as Array)[1]))
-		elif str(_obj.get("variant", "")) == "npcXingjiao":
+		elif str(_obj.get("variant", "")) == "1":
 			_attach = Vector2i(int(_obj.get("x", -9)), int(_obj.get("y", -9)))
-		elif str(_obj.get("variant", "")) == "npcDaoren":
+		elif str(_obj.get("variant", "")) == "3":
 			_overrideNpc = _obj
 	Check(_attach.x >= 0 and _anchor.x >= 0, "建筑与定位附加NPC都落了")
 	if _attach.x >= 0 and _anchor.x >= 0:
@@ -571,7 +620,7 @@ func CheckAttachLocalAndOverrides() -> void:
 	var _plainNpc := true
 	for _raw2 in _objects:
 		var _obj2: Dictionary = _raw2
-		if str(_obj2.get("variant", "")) == "npcXingjiao" \
+		if str(_obj2.get("variant", "")) == "1" \
 				and (_obj2.has("ai") or _obj2.has("dialogue")):
 			_plainNpc = false
 	Check(_plainNpc, "没附加 AI/事件的 NPC 物件不带覆盖键")
@@ -600,7 +649,7 @@ func CheckAttachLocalAndOverrides() -> void:
 	var _def2 := {
 		"id": "probeAttachClashGroup",
 		"elements": [
-			{"kind": "building", "variant": "watchtower", "npc": "npcXingjiao",
+			{"kind": "building", "variant": "watchtower", "npc": "1",
 				"x": 0, "y": 0, "npcX": 0, "npcY": 0},
 		],
 	}
@@ -615,7 +664,7 @@ func CheckAttachLocalAndOverrides() -> void:
 		if str(_obj4.get("type", "")) == "prop":
 			_b2 = Vector2i(int(_obj4.get("x", -9)), int(_obj4.get("y", -9)))
 			_clashProp = _obj4
-		elif str(_obj4.get("variant", "")) == "npcXingjiao":
+		elif str(_obj4.get("variant", "")) == "1":
 			_a2 = Vector2i(int(_obj4.get("x", -9)), int(_obj4.get("y", -9)))
 	Check(not _clashProp.has("sceneId"), "建筑没定义房间就不带键（冲突组实例）")
 	if _b2.x >= 0 and _a2.x >= 0:
@@ -655,7 +704,7 @@ func CheckFixedGroup() -> void:
 		"fixed": true, "x": 12, "y": 10,
 		"elements": [
 			{"kind": "building", "variant": "watchtower", "x": 0, "y": 0},
-			{"kind": "npc", "npc": "npcXingjiao", "x": 1, "y": 1},
+			{"kind": "npc", "npc": "1", "x": 1, "y": 1},
 		],
 	}
 	var _box := GEN.GroupBoxSize(_def, {})
@@ -682,7 +731,7 @@ func CheckFixedGroup() -> void:
 			_at[str(_obj.get("variant", ""))] = Vector2i(int(_obj.get("x", -9)), int(_obj.get("y", -9)))
 	Check(_at.get("watchtower", Vector2i(-9, -9)) == Vector2i(12, 10),
 		"固定组+局部坐标：建筑精确落在组点（12,10）")
-	Check(_at.get("npcXingjiao", Vector2i(-9, -9)) == Vector2i(13, 11),
+	Check(_at.get("1", Vector2i(-9, -9)) == Vector2i(13, 11),
 		"固定组+局部坐标：NPC 精确落在组点+(1,1)")
 	Check(_tiles[10][12] == ADVENTURE_MODEL_DEFINE.GRASS, "盒内的水被抹成草地")
 	var _ids := {}
@@ -732,9 +781,9 @@ func CheckLocalMembers() -> void:
 	var _def := {
 		"id": "probeLocalGroup",
 		"elements": [
-			{"kind": "building", "variant": "watchtower", "x": 4, "y": 6, "npc": "npcXingjiao"},
-			{"kind": "npc", "npc": "npcDaoren", "x": 0, "y": 0},
-			{"kind": "npc", "npc": "npcHuxiaocui"},
+			{"kind": "building", "variant": "watchtower", "x": 4, "y": 6, "npc": "1"},
+			{"kind": "npc", "npc": "3", "x": 0, "y": 0},
+			{"kind": "npc", "npc": "2"},
 		],
 	}
 	var _box := GEN.GroupBoxSize(_def, _shapes)
@@ -746,16 +795,16 @@ func CheckLocalMembers() -> void:
 	for _raw in _objects:
 		var _obj: Dictionary = _raw
 		_at[str(_obj.get("variant", ""))] = Vector2i(int(_obj.get("x", -9)), int(_obj.get("y", -9)))
-	if _ok and _at.has("watchtower") and _at.has("npcDaoren"):
+	if _ok and _at.has("watchtower") and _at.has("3"):
 		var _base: Vector2i = _at["watchtower"]
-		Check((_at["npcDaoren"] as Vector2i) - _base == Vector2i(-4, -6),
+		Check((_at["3"] as Vector2i) - _base == Vector2i(-4, -6),
 			"局部定位成员按相对坐标刚性落位（道人-塔 = (-4,-6)，实测 %s）"
-			% str((_at["npcDaoren"] as Vector2i) - _base))
+			% str((_at["3"] as Vector2i) - _base))
 		var _near := false
 		for _rawOff in GEN.ShapeOffsets("prop:watchtower", _shapes):
 			var _part: Vector2i = _base + (_rawOff as Vector2i)
-			if maxi(absi(((_at.get("npcXingjiao", Vector2i(-9, -9)) as Vector2i) - _part).x),
-					absi(((_at.get("npcXingjiao", Vector2i(-9, -9)) as Vector2i) - _part).y)) <= 1:
+			if maxi(absi(((_at.get("1", Vector2i(-9, -9)) as Vector2i) - _part).x),
+					absi(((_at.get("1", Vector2i(-9, -9)) as Vector2i) - _part).y)) <= 1:
 				_near = true
 				break
 		Check(_near, "建筑带局部坐标时附加NPC仍贴建筑脚印")
@@ -763,8 +812,8 @@ func CheckLocalMembers() -> void:
 	var _clash := {
 		"id": "probeClashGroup",
 		"elements": [
-			{"kind": "npc", "npc": "npcDaoren", "x": 1, "y": 1},
-			{"kind": "npc", "npc": "npcHuxiaocui", "x": 1, "y": 1},
+			{"kind": "npc", "npc": "3", "x": 1, "y": 1},
+			{"kind": "npc", "npc": "2", "x": 1, "y": 1},
 		],
 	}
 	var _clashObjects: Array = []
@@ -781,3 +830,387 @@ func CheckLocalMembers() -> void:
 				_distinct = false
 			_seen[_cell] = true
 		Check(_distinct, "降级成员不与定位成员重格")
+
+
+# —— 8) 家格 = 绑定建筑大门口的可站格 ——
+
+## 附加NPC物件记了 homeBuilding 后，运行时家格取建筑大门格（门格可站用门格，门格在红格内退门前最近可站格）；
+## 没画门 / 没记绑定 / 建筑不在 / 出生格本来就贴着建筑且能站 → 按原逻辑回退。
+func CheckHomeCell() -> void:
+	var _shapes := GEN.INTERACT_SHAPES.LoadShapes()
+	var _building := {"id": "probeCottage", "type": "prop", "variant": "cottage", "x": 6, "y": 6,
+		"block": true}
+	var _store = WORLD_STORE.new()
+	_store.LoadFrom([_building])
+	# 建筑占地 = 手画红格（运行时 ObjectFootprint 有 blocked 就只封 blocked，通道格运行时放行）
+	var _offsets: Array = GEN.BlockedOffsets("prop:cottage", _shapes)
+	_store.SetFootprint(Vector2i(6, 6), _offsets)
+	var _grid := AStarGrid2D.new()
+	_grid.region = Rect2i(0, 0, 20, 20)
+	_grid.cell_size = Vector2(1, 1)
+	_grid.update()
+	var _parts := {}
+	for _rawOff in _offsets:
+		_parts[Vector2i(6, 6) + (_rawOff as Vector2i)] = true
+	for _rawPart in _parts.keys():
+		_grid.set_point_solid(_rawPart, true)
+	var _view = WORLD_NPC_VIEW.new()
+	add_child(_view)
+	_view.Setup({
+		"refs": {},
+		"get__map_w": func() -> Variant: return 20,
+		"set__map_w": func(_value: Variant) -> void: pass,
+		"get__map_h": func() -> Variant: return 20,
+		"set__map_h": func(_value: Variant) -> void: pass,
+		"get__object_store": func() -> Variant: return _store,
+		"set__object_store": func(_value: Variant) -> void: pass,
+		"get__grid": func() -> Variant: return _grid,
+		"set__grid": func(_value: Variant) -> void: pass,
+		"get__interact_shapes": func() -> Variant: return _shapes,
+		"set__interact_shapes": func(_value: Variant) -> void: pass,
+	})
+	var _npc := {"id": "probeNpc", "type": "npc", "x": 1, "y": 1, "variant": "3",
+		"homeBuilding": [6, 6]}
+	var _home: Vector2i = _view.NpcHomeCell(_npc, Vector2i(1, 1))
+	# cottage 的门格偏移 (-1,-1) 在红格里，家格应退到门前最近可站格（画面下方 dy >= 0）。
+	var _doorCell := Vector2i(5, 5)
+	Check(not _parts.has(_doorCell) or _grid.is_point_solid(_doorCell),
+		"cottage 门格在建筑红格内（不可直接站）")
+	Check(_home != Vector2i(1, 1), "绑定建筑的 NPC 家格不再是远处的出生格")
+	Check(_home == _doorCell + Vector2i(0, 1),
+		"家格 = 门格门前最近可站格（实际 %s）" % str(_home))
+	var _homeAdjacent := false
+	for _rawPart in _parts.keys():
+		var _part: Vector2i = _rawPart
+		if maxi(absi(_home.x - _part.x), absi(_home.y - _part.y)) <= 1:
+			_homeAdjacent = true
+			break
+	Check(_homeAdjacent, "家格紧贴建筑占地（切比雪夫距离 ≤ 1）")
+	Check(not _parts.has(_home) and not _grid.is_point_solid(_home),
+		"家格本身不在建筑占地里且可站")
+	Check(not _store.Has(_home), "家格没被别的物件占着")
+	# 门格可站时直接用门格：shrine 门格 (0,1) 在通道里不在红格。
+	var _shrine := {"id": "probeShrine", "type": "prop", "variant": "shrine", "x": 12, "y": 4,
+		"block": true}
+	_store.LoadFrom([_building, _shrine])
+	_store.SetFootprint(Vector2i(12, 4), GEN.ShapeOffsets("prop:shrine", _shapes))
+	var _shrineNpc := {"id": "probeNpcS", "type": "npc", "x": 1, "y": 1, "variant": "3",
+		"homeBuilding": [12, 4]}
+	Check(_view.NpcHomeCell(_shrineNpc, Vector2i(1, 1)) == Vector2i(12, 5),
+		"门格可站时家格 = 门格（shrine 门偏移 (0,1)）")
+	# 没画门的建筑（watchtower）回退旧的贴建筑找格逻辑。
+	var _tower := {"id": "probeTower", "type": "prop", "variant": "watchtower", "x": 4, "y": 14,
+		"block": true}
+	_store.LoadFrom([_building, _shrine, _tower])
+	_store.SetFootprint(Vector2i(4, 14), GEN.ShapeOffsets("prop:watchtower", _shapes))
+	var _towerNpc := {"id": "probeNpcT", "type": "npc", "x": 1, "y": 1, "variant": "3",
+		"homeBuilding": [4, 14]}
+	var _towerHome: Vector2i = _view.NpcHomeCell(_towerNpc, Vector2i(1, 1))
+	var _towerParts := {}
+	for _rawOffT in GEN.ShapeOffsets("prop:watchtower", _shapes):
+		_towerParts[Vector2i(4, 14) + (_rawOffT as Vector2i)] = true
+	var _towerNear := false
+	for _rawPartT in _towerParts.keys():
+		var _partT: Vector2i = _rawPartT
+		if maxi(absi(_towerHome.x - _partT.x), absi(_towerHome.y - _partT.y)) <= 1:
+			_towerNear = true
+			break
+	Check(_towerHome != Vector2i(1, 1) and _towerNear and not _towerParts.has(_towerHome),
+		"没画门的建筑回退贴建筑找可站格（实际 %s）" % str(_towerHome))
+	# 出生格本来就贴着建筑且能站 → 没门建筑沿用出生格（旧数据行为不变）
+	var _towerSpawn := Vector2i(4, 15)
+	Check(_view.NpcHomeCell(_towerNpc, _towerSpawn) == _towerSpawn,
+		"没画门的建筑：出生格贴着建筑且能站时沿用出生格")
+	# 没记绑定建筑的独立 NPC → 家格就是出生格
+	var _loose := {"id": "probeNpc2", "type": "npc", "x": 1, "y": 1, "variant": "3"}
+	Check(_view.NpcHomeCell(_loose, Vector2i(1, 1)) == Vector2i(1, 1),
+		"没记绑定建筑的 NPC 家格 = 出生格")
+	# 记了建筑但建筑不在仓库里（旧数据 / 被拆）→ 回退出生格
+	var _orphan := {"id": "probeNpc3", "type": "npc", "x": 1, "y": 1, "variant": "3",
+		"homeBuilding": [15, 15]}
+	Check(_view.NpcHomeCell(_orphan, Vector2i(1, 1)) == Vector2i(1, 1),
+		"绑定建筑缺失时回退出生格")
+	_view.queue_free()
+
+
+# —— 9) 进屋/出屋：走到大门后隐藏，建筑在屋名单 ±1 并记名字，发进屋/出屋消息 ——
+
+## 真 NpcBrain + 真 WorldNpcView.OnNpcEnterBuilding/OnNpcLeaveBuilding + Kernel 事件总线：
+## 绑定 NPC 到家（home 分支）→ 隐藏人物、建筑 insideNpcs +1 记 id+名字、NPC_ENTERED_BUILDING 带 payload；
+## 非绑定 NPC 不进名单；重复进屋幂等；切走 home 状态 → 名单 -1、显形、NPC_LEFT_BUILDING。
+class ProbeAiStub extends RefCounted:
+	func ChooseIntent(_actor: Dictionary, _ctx: Dictionary) -> Dictionary:
+		return {"state": "walk", "action": {"action": "goto"}}
+
+
+func CheckEnterBuilding() -> void:
+	var _shapes := GEN.INTERACT_SHAPES.LoadShapes()
+	var _building := {"id": "prop_probe1", "type": "prop", "variant": "cottage", "name": "茅屋",
+		"x": 6, "y": 6, "block": true, "npcs": ["3"]}
+	var _store = WORLD_STORE.new()
+	_store.LoadFrom([_building])
+	var _grid := AStarGrid2D.new()
+	_grid.region = Rect2i(0, 0, 20, 20)
+	_grid.cell_size = Vector2(1, 1)
+	_grid.update()
+	var _view = WORLD_NPC_VIEW.new()
+	add_child(_view)
+	_view.Setup({
+		"refs": {},
+		"get__map_w": func() -> Variant: return 20,
+		"set__map_w": func(_value: Variant) -> void: pass,
+		"get__map_h": func() -> Variant: return 20,
+		"set__map_h": func(_value: Variant) -> void: pass,
+		"get__object_store": func() -> Variant: return _store,
+		"set__object_store": func(_value: Variant) -> void: pass,
+		"get__grid": func() -> Variant: return _grid,
+		"set__grid": func(_value: Variant) -> void: pass,
+		"get__interact_shapes": func() -> Variant: return _shapes,
+		"set__interact_shapes": func(_value: Variant) -> void: pass,
+	})
+	var _entered: Array = []
+	var _left: Array = []
+	Kernel.Events.Subscribe(Topics.NPC_ENTERED_BUILDING,
+		func(p: Variant) -> void: _entered.append(p), 0, false, self)
+	Kernel.Events.Subscribe(Topics.NPC_LEFT_BUILDING,
+		func(p: Variant) -> void: _left.append(p), 0, false, self)
+	var _world = NPC_WORLD.new()
+	_world.rng = RandomNumberGenerator.new()
+	_world.rng.seed = 3
+	_world.ViewId = 1
+	_world.HeroCell = func() -> Vector2i: return Vector2i(1, 1)
+	_world.MapSize = func() -> Vector2i: return Vector2i(20, 20)
+	_world.path = func(fromCell: Vector2i, toCell: Vector2i) -> Array: return [fromCell, toCell]
+	_world.solid = func(_cell: Vector2i) -> bool: return false
+	_world.occupied = func(_cell: Vector2i) -> bool: return false
+	_world.NowHour = func() -> float: return 22.0
+	_world.IsDay = func() -> bool: return false
+	_world.items = func() -> Dictionary: return {}
+	_world.quests = func() -> Dictionary: return {}
+	_world.QuestIds = func() -> Array: return []
+	_world.gold = func() -> int: return 0
+	_world.NpcScan = func(_cell: Vector2i, _radius: float) -> Array: return []
+	_world.PropScan = func(_cell: Vector2i, _radius: float) -> Array: return []
+	_world.InRain = func(_cell: Vector2i) -> bool: return false
+	_world.NpcEnterBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
+		_view.OnNpcEnterBuilding(unit, buildingCell)
+	_world.NpcLeaveBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
+		_view.OnNpcLeaveBuilding(unit, buildingCell)
+	var _brain = NPC_BRAIN.new()
+	_brain.Setup(_world)
+	var _token := Control.new()
+	var _layer := Control.new()
+	var _unit := {
+		"obj": {"id": "npc_1", "name": "道人", "type": "npc", "variant": "3",
+			"homeBuilding": [6, 6]},
+		"row": {}, "token": _token, "sprite": null, "control": null, "xrayLayer": _layer,
+		"cell": Vector2i(6, 7), "home": Vector2i(6, 7), "facing": -1,
+		"timer": 0.0, "walking": false, "aiPaused": false, "ai": "",
+		"aiState": "night", "aiKind": "home", "aiStateTime": 0.0,
+		"aiIdle": 0.0, "aiRepath": 0.0, "aiActLeft": 0.0,
+		"aiAction": {"action": "home"}, "gotoTarget": Vector2i(-1, -1),
+		"aiPoints": [], "aiPatrolI": 0, "aiPoint": Vector2i(-1, -1),
+		"aiRoll": 0.0, "talkFired": false, "actFired": false,
+		# 锁定一拍不向 AI 要意图，直接走执行段的 home 分支（到家 → 进屋）。
+		"aiHold": 1.0,
+	}
+	_brain.TickNpcAI(_unit, 0.1)
+	var _inside: Variant = _building.get("insideNpcs", null)
+	Check(bool(_unit.get("insideBuilding", false)) and bool(_unit.get("hidden", false)),
+		"home 分支到家 → insideBuilding + hidden 标记")
+	Check(not _token.visible and not _layer.visible, "进屋后人物贴图和黄环隐藏")
+	Check(_inside is Array and (_inside as Array).size() == 1,
+		"建筑 insideNpcs 在屋名单 +1（%s）" % str(_inside))
+	if _inside is Array and (_inside as Array).size() == 1:
+		var _entry: Dictionary = (_inside as Array)[0]
+		Check(str(_entry.get("id", "")) == "npc_1" and str(_entry.get("name", "")) == "道人"
+			and str(_entry.get("variant", "")) == "3",
+			"在屋名单记了 id + 名字 + variant")
+	Check(_entered.size() == 1, "进屋发一条 NPC_ENTERED_BUILDING（%d）" % _entered.size())
+	if _entered.size() == 1:
+		var _payload: Dictionary = _entered[0]
+		Check(str(_payload.get("npcId", "")) == "npc_1"
+			and str(_payload.get("npcName", "")) == "道人"
+			and str(_payload.get("buildingId", "")) == "prop_probe1"
+			and str(_payload.get("buildingName", "")) == "茅屋"
+			and int(_payload.get("insideCount", 0)) == 1
+			and (_payload.get("buildingCell", []) as Array) == [6, 6]
+			and (_payload.get("inside", []) as Array).size() == 1,
+			"进屋消息带 npcId/npcName/buildingId/buildingName/buildingCell/insideCount/inside")
+	# 重复进屋幂等：不再加条、不再发消息。
+	_brain.NpcEnterBuilding(_unit)
+	Check((_building.get("insideNpcs", []) as Array).size() == 1 and _entered.size() == 1,
+		"重复进屋幂等（名单仍 1 条，消息仍 1 条）")
+	# 非绑定 NPC 不能进这栋楼（名单外 variant）。
+	var _stranger := {"obj": {"id": "npc_9", "name": "商人", "type": "npc",
+		"variant": "1", "homeBuilding": [6, 6]}}
+	_view.OnNpcEnterBuilding(_stranger, Vector2i(6, 6))
+	Check((_building.get("insideNpcs", []) as Array).size() == 1 and _entered.size() == 1,
+		"不在建筑 npcs 名单里的 NPC 进不了屋")
+	# 切走 home 状态（AI 给出新意图）→ 出屋：名单 -1、显形、发 NPC_LEFT_BUILDING。
+	var _stub := ProbeAiStub.new()
+	AIMgr.Bind(_stub)
+	_unit["aiHold"] = 0.0
+	_brain.TickNpcAI(_unit, 0.1)
+	AIMgr.Unbind(_stub)
+	Check((_building.get("insideNpcs", []) as Array).is_empty(),
+		"切走 home 状态 → insideNpcs 名单 -1")
+	Check(not bool(_unit.get("insideBuilding", false)) and not bool(_unit.get("hidden", false))
+		and _token.visible and _layer.visible,
+		"出屋后 insideBuilding 清掉、人物贴图和黄环显形")
+	Check(_left.size() == 1, "出屋发一条 NPC_LEFT_BUILDING（%d）" % _left.size())
+	if _left.size() == 1:
+		var _leftPayload: Dictionary = _left[0]
+		Check(str(_leftPayload.get("npcId", "")) == "npc_1"
+			and str(_leftPayload.get("buildingName", "")) == "茅屋"
+			and int(_leftPayload.get("insideCount", -1)) == 0
+			and (_leftPayload.get("inside", [1]) as Array).is_empty(),
+			"出屋消息带 npcId 与 buildingName / insideCount 0 / inside 空")
+	# 不在屋时再出屋是空操作。
+	_brain.NpcLeaveBuilding(_unit)
+	Check(_left.size() == 1, "不在屋时再出屋不重复发消息")
+	Kernel.Events.UnsubscribeOwner(self)
+	_token.free()
+	_layer.free()
+	_view.queue_free()
+
+
+# —— 10) 进屋/出屋消息写进底栏：WorldHudBridge 订阅两条事件，推 PushEvent 文案 ——
+
+## 真 WorldHudBridge + fake 底栏：进屋推「XX进了XX」，出屋推「XX离开了XX」，退订后不再推。
+class HudSpy extends RefCounted:
+	var events: Array = []
+
+	func PushEvent(text: String) -> void:
+		events.append(text)
+
+
+func CheckBuildingMessagesToHud() -> void:
+	const WORLD_HUD_BRIDGE := preload("res://Assets/Scripts/Adventure/WorldHudBridge.gd")
+	var _hud := HudSpy.new()
+	var _bridge = WORLD_HUD_BRIDGE.new()
+	add_child(_bridge)
+	_bridge.Setup({})
+	_bridge.hud = _hud
+	Kernel.Events.Dispatch(Topics.NPC_ENTERED_BUILDING, {
+		"npcId": "npc_1", "npcName": "道人", "buildingId": "prop_probe1",
+		"buildingName": "茅屋", "buildingCell": [6, 6], "insideCount": 1, "inside": []})
+	Check(_hud.events.size() == 1 and str(_hud.events[0]) == "道人进了茅屋",
+		"进屋消息写进底栏（%s）" % str(_hud.events))
+	Kernel.Events.Dispatch(Topics.NPC_LEFT_BUILDING, {
+		"npcId": "npc_1", "npcName": "道人", "buildingId": "prop_probe1",
+		"buildingName": "茅屋", "buildingCell": [6, 6], "insideCount": 0, "inside": []})
+	Check(_hud.events.size() == 2 and str(_hud.events[1]) == "道人离开了茅屋",
+		"出屋消息写进底栏（%s）" % str(_hud.events))
+	_bridge.queue_free()
+	_bridge._exit_tree()
+	Kernel.Events.Dispatch(Topics.NPC_ENTERED_BUILDING, {
+		"npcId": "npc_2", "npcName": "商人", "buildingId": "prop_probe1",
+		"buildingName": "客栈", "buildingCell": [6, 6], "insideCount": 1, "inside": []})
+	Check(_hud.events.size() == 2, "退订后不再写底栏（%d）" % _hud.events.size())
+
+
+# —— 11) 地点库：装配开关 / 门面挂拔 / 落脚格 / 仓库变动清索引 ——
+
+## 真 WorldNpcView.SetupNpcPlace + 真 PlaceService + Kernel.Assets 真实地点表 + 真物件仓库：
+## 开关关保持空壳；开则挂上服务，Nearest 命中 prop 变体；落脚格客栈走大门，石灯贴锚点；
+## 仓库新增物件经信号清索引；TeardownNpcPlace 摘掉回空壳。
+func CheckPlaceLibrary() -> void:
+	# 设置开关：真实配置默认开；临时配置关掉读成关；没写 libraries 段缺省开
+	var _viewOn = WORLD_NPC_VIEW.new()
+	var _on: Dictionary = _viewOn.AISettings()
+	Check(bool((_on.get("libraries", {}) as Dictionary).get("place", false)),
+		"真实 aiSettings.json 的 libraries.place = true")
+	_viewOn.free()
+	var _tmpOff := "user://npc_group_place_off.json"
+	var _fileOff := FileAccess.open(_tmpOff, FileAccess.WRITE)
+	_fileOff.store_string("{\"libraries\": {\"place\": false}}")
+	_fileOff.close()
+	var _viewOff = WORLD_NPC_VIEW.new()
+	var _off: Dictionary = _viewOff.AISettings(_tmpOff)
+	Check(not bool((_off.get("libraries", {}) as Dictionary).get("place", true)),
+		"配置 libraries.place=false 读成关")
+	_viewOff.free()
+	var _tmpDef := "user://npc_group_place_def.json"
+	var _fileDef := FileAccess.open(_tmpDef, FileAccess.WRITE)
+	_fileDef.store_string("{\"enabled\": true}")
+	_fileDef.close()
+	var _viewDef = WORLD_NPC_VIEW.new()
+	var _def: Dictionary = _viewDef.AISettings(_tmpDef)
+	Check(bool((_def.get("libraries", {}) as Dictionary).get("place", false)),
+		"配置缺 libraries 段时地点库默认开")
+	_viewDef.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(_tmpOff))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(_tmpDef))
+	# 宿主夹具：客栈 + 石灯，占地按真实建筑表红格
+	var _shapes := GEN.INTERACT_SHAPES.LoadShapes()
+	var _inn := {"id": "probeInn", "type": "prop", "variant": "inn", "name": "客栈", "x": 8, "y": 8,
+		"block": true}
+	var _lamp := {"id": "probeLamp", "type": "prop", "variant": "lantern", "name": "石灯",
+		"x": 2, "y": 2, "block": true}
+	var _store = WORLD_STORE.new()
+	_store.LoadFrom([_inn, _lamp])
+	var _innOffsets: Array = GEN.BlockedOffsets("prop:inn", _shapes)
+	_store.SetFootprint(Vector2i(8, 8), _innOffsets)
+	var _grid := AStarGrid2D.new()
+	_grid.region = Rect2i(0, 0, 24, 24)
+	_grid.cell_size = Vector2(1, 1)
+	_grid.update()
+	var _innParts := {}
+	for _rawOffI in _innOffsets:
+		_innParts[Vector2i(8, 8) + (_rawOffI as Vector2i)] = true
+	for _rawPartI in _innParts.keys():
+		_grid.set_point_solid(_rawPartI, true)
+	var _view = WORLD_NPC_VIEW.new()
+	add_child(_view)
+	_view.Setup({
+		"refs": {},
+		"get__map_w": func() -> Variant: return 24,
+		"set__map_w": func(_value: Variant) -> void: pass,
+		"get__map_h": func() -> Variant: return 24,
+		"set__map_h": func(_value: Variant) -> void: pass,
+		"get__object_store": func() -> Variant: return _store,
+		"set__object_store": func(_value: Variant) -> void: pass,
+		"get__grid": func() -> Variant: return _grid,
+		"set__grid": func(_value: Variant) -> void: pass,
+		"get__interact_shapes": func() -> Variant: return _shapes,
+		"set__interact_shapes": func(_value: Variant) -> void: pass,
+	})
+	# 开关关：预置 aiLod 为 libraries.place=false，SetupNpcPlace 不挂服务
+	_view.set("aiLod", {"libraries": {"place": false}})
+	_view.SetupNpcPlace()
+	Check(not PLACE_MGR.IsLive() and _view.placeService == null, "开关关掉时地点库保持空壳")
+	# 开关开：清掉预置缓存读真实 aiSettings.json，SetupNpcPlace 挂上真实服务
+	_view.set("aiLod", {})
+	_view.SetupNpcPlace()
+	Check(PLACE_MGR.IsLive() and _view.placeService != null, "开关打开时 SetupNpcPlace 挂上真实地点服务")
+	var _hit: Dictionary = PLACE_MGR.Instance.Nearest("inn", Vector2i(6, 8))
+	Check(str(_hit.get("id", "")) == "probeInn" and _hit.get("cell", Vector2i(-1, -1)) == Vector2i(8, 8),
+		"经门面 Nearest(inn) 命中仓库里的客栈（%s）" % str(_hit))
+	Check(PLACE_MGR.Instance.Exists("lantern") and not PLACE_MGR.Instance.Exists("temple"),
+		"lantern 命中石灯，仓库没有庙宇")
+	# 客栈落脚格按大门算，和绑定 NPC 的家格一致
+	var _stand: Vector2i = _view.PlaceStandCell(_hit, {})
+	var _npcInn := {"id": "probeNpcInn", "type": "npc", "x": 1, "y": 1, "variant": "3",
+		"homeBuilding": [8, 8]}
+	Check(_stand == _view.NpcHomeCell(_npcInn, Vector2i(1, 1)),
+		"客栈落脚格 = 绑定 NPC 家格（实际 %s）" % str(_stand))
+	Check(_stand.x >= 0 and not _innParts.has(_stand) and not _grid.is_point_solid(_stand)
+		and not _store.Has(_stand), "客栈落脚格可站且不在占地里")
+	# 石灯没画红格：锚点被自己占着，落脚格退到紧贴锚点的可站格
+	var _lampHit: Dictionary = PLACE_MGR.Instance.Nearest("lantern", Vector2i(2, 2))
+	var _lampStand: Vector2i = _view.PlaceStandCell(_lampHit, {})
+	var _lampAdjacent := maxi(absi(_lampStand.x - 2), absi(_lampStand.y - 2)) <= 1
+	Check(_lampStand.x >= 0 and _lampStand != Vector2i(2, 2) and _lampAdjacent
+		and not _store.Has(_lampStand) and not _grid.is_point_solid(_lampStand),
+		"石灯落脚格紧贴锚点且可站（实际 %s）" % str(_lampStand))
+	# 仓库新增物件 → 信号清索引，门面立刻看到新客栈
+	Check(_store.Add({"id": "probeInn2", "type": "prop", "variant": "inn", "name": "客栈",
+		"x": 20, "y": 20}), "仓库新增一件客栈 probeInn2")
+	var _hit2: Dictionary = PLACE_MGR.Instance.Nearest("inn", Vector2i(20, 20))
+	Check(str(_hit2.get("id", "")) == "probeInn2", "仓库变动后门面立刻看到新客栈（%s）" % str(_hit2))
+	# 摘掉：门面回到空壳
+	_view.TeardownNpcPlace()
+	Check(not PLACE_MGR.IsLive() and _view.placeService == null, "TeardownNpcPlace 后门面回到空壳")
+	Check(PLACE_MGR.Instance.Nearest("inn", Vector2i(20, 20)).is_empty(), "摘掉后 Nearest 返回空")
+	_view.queue_free()

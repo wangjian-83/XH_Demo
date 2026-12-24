@@ -69,7 +69,7 @@ func ExpectItem(view: UIView, itemName: String, qty: int) -> String:
 		fail += 1
 		return ""
 	view.call("ShowItemDetail", _def, qty)
-	var _text := str(view.get("hintLabel")._text)
+	var _text := str(view.get("hintLabel").text)
 	Dump(itemName, _text)
 	return _text
 

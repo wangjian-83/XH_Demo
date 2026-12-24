@@ -132,6 +132,10 @@ var syncingSize := false
 @onready var dayMinutesSpin: SpinBox = %DaySpin
 # 夜晚现实分钟数输入框.
 @onready var nightMinutesSpin: SpinBox = %NightSpin
+# 天黑渐变起点钟点输入框.
+@onready var duskHourSpin: SpinBox = %DuskSpin
+# 天亮渐变起点钟点输入框.
+@onready var dawnHourSpin: SpinBox = %DawnSpin
 # 角色移动速度倍率输入框.
 @onready var heroSpeedSpin: SpinBox = %HeroSpeedSpin
 # 行走视野半径输入框.
@@ -1300,18 +1304,22 @@ func OnCellSelected(cell: Vector2i) -> void:
 
 # ------------------------------------------------------------------ 昼夜时长
 
-## 白天/夜晚各多少现实分钟, 跟着这张图存; 游戏每次进入按这两个值开表. 
+## 白天/夜晚各多少现实分钟, 天黑/天亮各从几点起渐变, 跟着这张图存; 游戏每次进入按这些值开表.
 func CollectClock() -> Dictionary:
 	return {
 		ConstDefine.FIELD_DAY_MINUTES: OneDecimal(dayMinutesSpin.value),
 		ConstDefine.FIELD_NIGHT_MINUTES: OneDecimal(nightMinutesSpin.value),
+		ConstDefine.FIELD_DUSK_HOUR: OneDecimal(duskHourSpin.value),
+		ConstDefine.FIELD_DAWN_HOUR: OneDecimal(dawnHourSpin.value),
 	}
 
 
-# 从地图数据回填昼夜时长输入框.
+# 从地图数据回填昼夜时长与天亮天黑起点输入框.
 func ApplyClock(data: Dictionary) -> void:
 	dayMinutesSpin.value = float(data.get(ConstDefine.FIELD_DAY_MINUTES, ClockModelDefine.DEFAULT_DAY_MINUTES))
 	nightMinutesSpin.value = float(data.get(ConstDefine.FIELD_NIGHT_MINUTES, ClockModelDefine.DEFAULT_NIGHT_MINUTES))
+	duskHourSpin.value = float(data.get(ConstDefine.FIELD_DUSK_HOUR, ClockModelDefine.DUSK_START_HOUR))
+	dawnHourSpin.value = float(data.get(ConstDefine.FIELD_DAWN_HOUR, ClockModelDefine.DAWN_START_HOUR))
 
 
 ## 手感参数 -- 角色移速 / 行走视野半径 / 移动揭雾间隔 / 两档风速倍率, 跟着地图存进 tuning 段. 
@@ -4943,8 +4951,9 @@ func FillGroupValueOption(option: OptionButton, kind: String) -> void:
 			var _npc: Dictionary = _raw
 			# 该 NPC 选项的下标.
 			var _index := option.item_count
-			option.add_item(str(_npc.get("name", _npc.get("id", ""))), _index)
-			option.set_item_metadata(_index, str(_npc.get("id", "")))
+			var _npcKey := ConstDefine.IdText(_npc.get("id", ""))
+			option.add_item(str(_npc.get("name", _npcKey)), _index)
+			option.set_item_metadata(_index, _npcKey)
 	elif kind == "monster":
 		# 遍历敌人队伍表添加怪物选项.
 		for _raw in EnemyList():
@@ -4980,8 +4989,9 @@ func FillGroupAttachOption(option: OptionButton) -> void:
 		var _npc: Dictionary = _raw
 		# 该 NPC 选项的下标.
 		var _index := option.item_count
-		option.add_item(str(_npc.get("name", _npc.get("id", ""))), _index)
-		option.set_item_metadata(_index, str(_npc.get("id", "")))
+		var _npcKey := ConstDefine.IdText(_npc.get("id", ""))
+		option.add_item(str(_npc.get("name", _npcKey)), _index)
+		option.set_item_metadata(_index, _npcKey)
 
 
 # 设置建筑成员的附加 NPC, 空值则抹掉键.

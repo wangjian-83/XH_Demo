@@ -11,12 +11,14 @@ extends Node
 ## 用法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NpcSocialWorldProbe.tscn
 
 const GROUP_ID := "grp_ai_test3"
+## 独立 AI 测试模板夹具（world.json 副本 + grp_ai_test3 + 精英测试组），不动正式世界模板。
+const FIXTURE_MAP := "res://tests/fixtures/world_ai_probe.json"
 const ANCHOR := Vector2i(132, 295)
 ## 与 world.json 组里的成员局部坐标一一对应（锚点 + local = 世界格）。
 const EXPECT := {
-	"npcAiWife": Vector2i(137, 297),
-	"npcAiRogue": Vector2i(139, 299),
-	"npcAiVendor": Vector2i(145, 304),
+	"5": Vector2i(137, 297),
+	"4": Vector2i(139, 299),
+	"6": Vector2i(145, 304),
 }
 
 var view: Node = null
@@ -28,10 +30,16 @@ var firstFail := ""
 
 
 func _ready() -> void:
+	Kernel.Saves.SlotId = "npcSocialWorldProbe"
+	Kernel.Saves.Data = Kernel.Saves.DefaultData()
+	Kernel.Saves.MarkDirty()
+	Kernel.Saves.Flush()
 	if not await Kernel.Boot():
 		push_error("Kernel 启动失败")
 		get_tree().quit(1)
 		return
+	if AdventureMgr.Instance != null:
+		AdventureMgr.Instance.SetPendingMapPath(FIXTURE_MAP)
 	var _packed := load("res://Assets/Scene/World/WorldView.tscn") as PackedScene
 	view = _packed.instantiate()
 	add_child(view)
@@ -94,20 +102,41 @@ func Run() -> void:
 	if _rogue.is_empty() or _wife.is_empty() or _vendor.is_empty():
 		Finish()
 		return
+	# 把主角传送到测试组旁，让三名 NPC 进入活跃窗，近邻扫描与真实 AI 拍才会跑。
+	var _heroSpot := FindHeroSpot(Vector2i(132, 295))
+	Check(_heroSpot.x >= 0, "测试组旁有可站落脚格")
+	if _heroSpot.x >= 0:
+		view.get("InputView").call("TeleportHero", _heroSpot)
+		await get_tree().process_frame
 	var _rogueUnit: Dictionary = _rogue["unit"]
 	var _wifeUnit: Dictionary = _wife["unit"]
 	var _vendorUnit: Dictionary = _vendor["unit"]
 
 	# ---- 3) 真近邻快照
-	var _rogueCtx: Dictionary = view.NpcCtx(_rogueUnit)
+	var _rogueCtx: Dictionary = view.get("npc").call("NpcCtx", _rogueUnit)
 	Check(float(_rogueCtx.get("npcDist", 9999.0)) < 9999.0,
 		"真近邻：泼皮扫到其他 NPC（npcDist=%.1f）" % float(_rogueCtx.get("npcDist", 9999.0)))
 	Check(float(_rogueCtx.get("propDist", 9999.0)) < 9999.0,
 		"真近邻：泼皮扫到可破坏物（propDist=%.1f）" % float(_rogueCtx.get("propDist", 9999.0)))
+	# 四类范围快照：受控角色（身份键 = 角色名）与怪/精英都在同一份范围名单/快照里
+	var _heroKey: String = str(view.get("npc").call("ControlledRoleScopeKey"))
+	var _nearKeys: Array = (_rogueCtx.get("npcDists", {}) as Dictionary).keys()
+	Check(not _heroKey.is_empty() and _nearKeys.has(_heroKey),
+		"真近邻：范围快照含受控角色（身份键=%s，%s）" % [_heroKey, str(_nearKeys)])
+	var _monRows: Array = view.get("npc").call("ScopeMonsterRows")
+	var _monOk := false
+	for _rawRow in _monRows:
+		if _rawRow is Dictionary and not str((_rawRow as Dictionary).get("variant", "")).is_empty() \
+				and not ((_rawRow as Dictionary).get("tags", []) as Array).is_empty():
+			_monOk = true
+			break
+	Check(not _monRows.is_empty() and _monOk,
+		"范围快照：怪物/精英行带身份键与类别（%d 行）" % _monRows.size())
 
 	# ---- 4a) 商贩安抚：先把贤妻摘出世界拍，避免她成为最近的怒者；
 	#       对泼皮发 taunt ×4 → angry，等世界拍让商贩切 soothe。
-	_units.erase(str(_wife["key"]))
+	var _activeWin = view.get("npc").get("npcActiveWindow")
+	_activeWin.call("removeUnit", str(_wife["key"]))
 	for _i in range(4):
 		Kernel.Events.Dispatch(Topics.EMOTION_EVENT,
 			{"event": "taunt", "npcId": str(_rogue["key"])})
@@ -120,8 +149,8 @@ func Run() -> void:
 		"商贩行为树：附近有怒者 → ai_state == soothe（实测 %s）" % str(_vendorUnit.get("aiState", "")))
 
 	# ---- 4b) 贤妻躲藏：放回贤妻，摘掉商贩，insult ×4 → hiding → hide（token 不可见）。
-	_units[str(_wife["key"])] = _wifeUnit
-	_units.erase(str(_vendor["key"]))
+	_activeWin.call("registerUnit", str(_wife["key"]), _wifeUnit)
+	_activeWin.call("removeUnit", str(_vendor["key"]))
 	for _i in range(4):
 		Kernel.Events.Dispatch(Topics.EMOTION_EVENT,
 			{"event": "insult", "npcId": str(_wife["key"])})
@@ -178,10 +207,28 @@ func WaitState(unit: Dictionary, wanted: String, seconds: float) -> bool:
 func EmotionOf(unit: Dictionary, emotion: String) -> float:
 	if not AIMgr.IsLive() or not AIMgr.Instance.has_method("EmotionValues"):
 		return 0.0
-	var _actor: Dictionary = view.NpcActor(unit)
+	var _actor: Dictionary = view.get("npc").call("NpcActor", unit)
 	var _reply: Variant = AIMgr.Instance.EmotionValues(_actor)
 	var _values: Dictionary = _reply as Dictionary if _reply is Dictionary else {}
 	return float(_values.get(emotion, 0.0))
+
+
+func FindHeroSpot(anchor: Vector2i) -> Vector2i:
+	var _loader = view.get("loader")
+	var _grid: AStarGrid2D = _loader.get("grid")
+	var _store = _loader.get("ObjectStore")
+	for _radius in range(0, 10):
+		for _dy in range(-_radius, _radius + 1):
+			for _dx in range(-_radius, _radius + 1):
+				if maxi(absi(_dx), absi(_dy)) != _radius:
+					continue
+				var _cell := anchor + Vector2i(_dx, _dy)
+				if _grid != null and _grid.is_point_solid(_cell):
+					continue
+				if _store != null and _store.Has(_cell):
+					continue
+				return _cell
+	return Vector2i(-1, -1)
 
 
 func PinClock(hour: float) -> void:

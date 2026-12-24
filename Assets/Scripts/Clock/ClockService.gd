@@ -30,12 +30,18 @@ var pausedForBattle := false
 var dayMinutes := ClockModelDefine.DEFAULT_DAY_MINUTES
 # 夜晚现实分钟 .
 var nightMinutes := ClockModelDefine.DEFAULT_NIGHT_MINUTES
+# 天黑渐变起点钟点 .
+var duskStartHour := ClockModelDefine.DUSK_START_HOUR
+# 天亮渐变起点钟点 .
+var dawnStartHour := ClockModelDefine.DAWN_START_HOUR
 # 每游戏小时现实秒 .
 var secondsPerHour := 0.0
 # 入夜钟点 .
 var nightHour := 0.0
-# 过渡小时数 .
-var transitionHours := 0.0
+# 黄昏渐暗小时数 .
+var duskHours := 0.0
+# 黎明渐亮小时数 .
+var dawnHours := 0.0
 
 # 接上的世界模拟 , 非空时本服务是纯显示壳 .
 var worldSim = null
@@ -99,11 +105,19 @@ func SetDayNight(dayMinutes: float, nightMinutes: float) -> void:
 		worldSim.SetDayNight(dayMinutes, nightMinutes)
 
 
+# 设置天亮/天黑渐变起点钟点并重算渐变长度 .
+func SetLightHours(duskHour: float, dawnHour: float) -> void:
+	duskStartHour = fposmod(duskHour, ClockModelDefine.HOURS_PER_DAY)
+	dawnStartHour = fposmod(dawnHour, ClockModelDefine.HOURS_PER_DAY)
+	RefreshCycle()
+
+
 # 重算昼夜换算量 .
 func RefreshCycle() -> void:
 	secondsPerHour = CLOCK_LOGIC.HourSecondsOf(dayMinutes, nightMinutes)
 	nightHour = CLOCK_LOGIC.NightHourOf(dayMinutes, nightMinutes)
-	transitionHours = CLOCK_LOGIC.TransitionHours(dayMinutes, nightMinutes)
+	duskHours = CLOCK_LOGIC.DuskHoursOf(dayMinutes, nightMinutes, duskStartHour)
+	dawnHours = CLOCK_LOGIC.DawnHoursOf(dayMinutes, nightMinutes, dawnStartHour)
 
 
 # 一个游戏小时多少现实秒 .
@@ -213,7 +227,7 @@ func IsDay() -> bool:
 
 # 0.0 白天全亮 , 1.0 夜晚全暗 .
 func Darkness() -> float:
-	return CLOCK_LOGIC.DarknessAt(TimeHours(), nightHour, transitionHours)
+	return CLOCK_LOGIC.DarknessAt(TimeHours(), nightHour, duskHours, dawnHours)
 
 
 # 24 小时制的小数小时 .

@@ -141,6 +141,9 @@ func Apply(snap: Dictionary) -> bool:
 		RestoreCraftCapabilities(snap.get("craftCapabilities", []))
 	if snap.has("dig"):
 		RestoreDigState(snap.get("dig", []))
+	# 各 AI 库的运行时数值: 有就灌回去, 没有就保持刚装载的初始状态
+	if snap.has("aiLibraries"):
+		RestoreAiLibraries(snap.get("aiLibraries", {}))
 	return _fogOk
 
 
@@ -311,6 +314,8 @@ func CaptureSnapshot() -> Dictionary:
 		"clock": _clockState,
 		"craftCapabilities": Call("craftCapabilities", []),
 		"dig": Call("digState", []),
+		# 各 AI 库运行时数值（情绪/记忆/关系/需求）随跑局存
+		"aiLibraries": Call("aiLibraries", {}),
 		"trees": RemovedTreeCells(_explored, _map, _size),
 		"debris": [],
 		"scorched": ScorchedCells(),
@@ -383,6 +388,14 @@ func RestoreCraftCapabilities(values: Variant) -> void:
 func RestoreDigState(values: Variant) -> void:
 	# 从宿主字典里取挖掘状态恢复回调 .
 	var _fn: Variant = host.get("restoreDigState", null)
+	if _fn is Callable and (_fn as Callable).is_valid():
+		(_fn as Callable).call(values)
+
+
+# 把快照里的 AI 库运行时数值交给宿主恢复 .
+func RestoreAiLibraries(values: Variant) -> void:
+	# 从宿主字典里取 AI 库恢复回调 .
+	var _fn: Variant = host.get("restoreAiLibraries", null)
 	if _fn is Callable and (_fn as Callable).is_valid():
 		(_fn as Callable).call(values)
 

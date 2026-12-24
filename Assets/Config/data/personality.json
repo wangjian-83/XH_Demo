@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "desc": "性格库规则表：axes 是性格维度（id int、name 中文名），scores 是每个 NPC 的性格分（id 为人物表 int id，items 每项 axisId/value 都是数字）。判断与打分时按 personality.<axisId> 读分，缺失轴按 0；加维度或改分只改这张表。",
+  "axes": [
+    {
+      "id": 1,
+      "name": "文雅"
+    },
+    {
+      "id": 2,
+      "name": "外向"
+    },
+    {
+      "id": 3,
+      "name": "胆大"
+    }
+  ],
+  "scores": [
+    {
+      "id": 1,
+      "items": [
+        {"axisId": 1, "value": 55},
+        {"axisId": 2, "value": 85},
+        {"axisId": 3, "value": 55}
+      ]
+    },
+    {
+      "id": 2,
+      "items": [
+        {"axisId": 1, "value": 30},
+        {"axisId": 2, "value": 80},
+        {"axisId": 3, "value": 65}
+      ]
+    },
+    {
+      "id": 3,
+      "items": [
+        {"axisId": 1, "value": 90},
+        {"axisId": 2, "value": 35},
+        {"axisId": 3, "value": 60}
+      ]
+    },
+    {
+      "id": 4,
+      "items": [
+        {"axisId": 1, "value": 10},
+        {"axisId": 2, "value": 85},
+        {"axisId": 3, "value": 90}
+      ]
+    },
+    {
+      "id": 5,
+      "items": [
+        {"axisId": 1, "value": 80},
+        {"axisId": 2, "value": 45},
+        {"axisId": 3, "value": 35}
+      ]
+    },
+    {
+      "id": 6,
+      "items": [
+        {"axisId": 1, "value": 55},
+        {"axisId": 2, "value": 95},
+        {"axisId": 3, "value": 40}
+      ]
+    },
+    {
+      "id": 7,
+      "items": [
+        {"axisId": 1, "value": 50},
+        {"axisId": 2, "value": 80},
+        {"axisId": 3, "value": 45}
+      ]
+    },
+    {
+      "id": 8,
+      "items": [
+        {"axisId": 1, "value": 85},
+        {"axisId": 2, "value": 35},
+        {"axisId": 3, "value": 40}
+      ]
+    },
+    {
+      "id": 9,
+      "items": [
+        {"axisId": 1, "value": 90},
+        {"axisId": 2, "value": 60},
+        {"axisId": 3, "value": 30}
+      ]
+    },
+    {
+      "id": 10,
+      "items": [
+        {"axisId": 1, "value": 85},
+        {"axisId": 2, "value": 40},
+        {"axisId": 3, "value": 75}
+      ]
+    },
+    {
+      "id": 11,
+      "items": [
+        {"axisId": 1, "value": 60},
+        {"axisId": 2, "value": 70},
+        {"axisId": 3, "value": 80}
+      ]
+    },
+    {
+      "id": 12,
+      "items": [
+        {"axisId": 1, "value": 25},
+        {"axisId": 2, "value": 90},
+        {"axisId": 3, "value": 95}
+      ]
+    },
+    {
+      "id": 13,
+      "items": [
+        {"axisId": 1, "value": 75},
+        {"axisId": 2, "value": 45},
+        {"axisId": 3, "value": 85}
+      ]
+    }
+  ]
+}

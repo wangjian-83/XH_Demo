@@ -19,5 +19,11 @@
   "npcDialogueEventTtl": 8.0,
   "npcDefaultAi": "城镇日常Bt",
   "monsterAiDefault": "monsterGuardBt",
-  "battleAiDefault": "enemyMelee"
+  "battleAiDefault": "enemyMelee",
+  "libraries": {
+    "place": true,
+    "relation": true,
+    "knowledge": true,
+    "personality": true
+  }
 }

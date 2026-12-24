@@ -5348,7 +5348,7 @@ func PlaceCaveNpc(entry: Dictionary, caveObj: Dictionary, caveCell: Vector2i, np
 		"type": "npc",
 		"x": _cell.x,
 		"y": _cell.y,
-		"variant": str(_row.get("id", _npcId)),
+		"variant": ConstDefine.IdText(_row.get("id", _npcId)),
 		"name": str(_row.get("name", "人物")),
 		"portrait": str(_row.get("portrait", "")),
 		"caveId": str(caveObj.get("caveId", "")),

@@ -20,6 +20,8 @@ extends RefCounted
 const DEFAULT_PATH := "res://Addons/DataEditor/fieldTypes.json"
 # 允许保存的字段类型集合.
 const TYPES := ["string", "int", "float", "enum"]
+# 字段类型的中文显示名, 存盘与校验仍用英文类型名
+const TYPE_LABELS := {"string": "文本", "int": "整数", "float": "小数", "enum": "枚举"}
 
 # 字段类型文件路径, 默认指向编辑器目录.
 var path := DEFAULT_PATH
@@ -221,3 +223,8 @@ func SaveTypes() -> Dictionary:
 		return {"ok": false, "error": "写入后回读内容与内存不一致：" + path}
 	dirty = false
 	return {"ok": true, "error": "", "path": path}
+
+
+# 返回字段类型的中文显示名, 未知类型原样返回
+static func TypeLabel(typeName: String) -> String:
+	return str(TYPE_LABELS.get(typeName, typeName))

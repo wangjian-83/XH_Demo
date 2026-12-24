@@ -1,101 +1,18 @@
-extends Node2D
-## TerrainRelief 的演示场景 , 自己拼了一份和大地图同规格的地面 , 用的是项目里的 IsoGround 着色器和 176 乘 88 的等距格 .
-## 上面摆了四块示例 , 看效果和遮挡 , 三层梯田配石阶 , 四层高崖带落脚平台 , 两层草山坡 , 还有直插水里的崖壁 .
-## 树和石头放在崖顶 , 崖前和坡上 , 角色能沿着石阶或山坡走上去 , 遮挡按脚底 y 排序后发 z index .
-## 左上角带一套刷子 , 能直接刷高度 , 石阶 , 山坡 , 地表和物件 .
-## 调试时可以加 --shot 截图 , --tour 批量取景 , --debug 看格子和层级 , 也可以把界面藏起来 .
-
-const RELIEF := preload("res://Modules/TerrainRelief/TerrainRelief.gd")
-# 地面着色器.
-const ISO_GROUND_SHADER: Shader = preload("res://Assets/Resources/Shaders/IsoGround.gdshader")
+extends "res://Modules/TerrainRelief/demo/ReliefViewerBase.gd"
+## TerrainRelief 的交互编辑与演示场景（继承公共基类 TerrainReliefViewerBase，复用地面/物件/Y排序/寻路/镜头）。
+## 左上角带一套刷子，能直接刷高度、石阶、山坡、地表和物件，也可按 [G]/[M] 随机生成单/多层有机高地、[V] 换样式。
+## 调试时可以加 --shot 截图，--tour 批量取景，--debug 看格子和层级，也可以把界面藏起来。
 
 # 演示地图格数.
 const MAP_SIZE := Vector2i(30, 30)
-# 单格像素尺寸.
-const TILE := Vector2(176.0, 88.0)
 # 存档文件路径.
 const SAVE_PATH := "user://terrain_relief_demo.json"
-# 寻路搜索的最大格数.
-const MAX_REACH := 1500
-# 角色行走速度, 格每秒.
-const WALK_SPEED := 3.4 # 格 / 秒
-# 键盘平移镜头速度.
-const PAN_SPEED := 1200.0 # 屏幕, 缩放前的像素 / 秒
-# 最小镜头缩放.
-const ZOOM_MIN := 0.25
-# 最大镜头缩放.
-const ZOOM_MAX := 2.0
-
-# 地形 id 与项目 IsoGround 一致
-const T_GRASS := 0
-# 泥土地形编号.
-const T_DIRT := 1
-# 林地地形编号.
-const T_FOREST := 2
-# 水面地形编号.
-const T_WATER := 3
-# 岩石地形编号.
-const T_ROCK := 4
-# 土路地形编号.
-const T_PATH := 5
-# 砖石路地形编号.
-const T_COBBLE := 6
-# 石阶地形编号.
-const T_STAIR := 7
-# 石板地地形编号.
-const T_SLAB := 8
-# 石桥地形编号.
-const T_BRIDGE := 9
-# 废墟地形编号.
-const T_RUIN := 10
-# 熔岩地形编号.
-const T_LAVA := 11
-# 地形编号对应的中文名称.
-const TERRAIN_NAMES: PackedStringArray = [
-	"草地", "泥土", "树林", "水面", "岩石", "土路", "砖石路", "石阶", "石板地", "石桥", "废墟", "熔岩",
-]
 # 刷子能刷的地表(Tab 轮换)
 const BRUSH_TERRAIN: Array[int] = [T_GRASS, T_DIRT, T_FOREST, T_WATER, T_ROCK, T_PATH, T_COBBLE, T_STAIR, T_SLAB, T_RUIN]
-# 走不上去的地表
-const BLOCKING_TERRAIN: Array[int] = [T_WATER, T_LAVA]
-
-# 项目贴图根目录.
-const TEX_ROOT := "res://Assets/Resources/Texture/"
-# 地面着色器的贴图参数名 到 项目里的文件(和 WorldView.tscn 里 Ground 用的是同一批)
-const GROUND_TEXTURES := {
-	"texGrassPlain": "tiles/grassPlain.webp",
-	"texGrassTufts": "tiles/grassTufts.webp",
-	"texGrassFlowers": "tiles/grassFlowers.webp",
-	"texDirt": "world/terrain/dirt.webp",
-	# 地表, 植被和路面贴图.
-	"texForest": "world/terrain/forest.webp",
-	"texRock": "world/terrain/rock.webp",
-	"texWater": "world/terrain/water.webp",
-	"texPathDirt": "world/terrain/dirtPath.webp",
-	"texPathCobble": "world/terrain/cobble.webp",
-	"texRuin": "world/terrain/ruin.webp",
-	"texLava": "world/terrain/lava.webp",
-	"texScorch": "world/terrain/scorch.webp",
-}
-# 物件 -- 名字 到 [项目里的立绘, 立绘高度](高度取自项目 AdventureModelDefine.PROP HEIGHTS)
-const PROPS := {
-	"treeGreen": ["world/props/treeGreen.webp", 240.0],
-	"treePineLarge": ["world/props/treePineLarge.webp", 300.0],
-	"treePine": ["world/props/treePine.webp", 250.0],
-	"treePink": ["world/props/treePink.webp", 230.0],
-	# 各类树木和石块.
-	"treeYellow": ["world/props/treeYellow.webp", 240.0],
-	"treeWillow": ["world/props/treeWillow.webp", 260.0],
-	"bushClump": ["world/props/bushClump.webp", 110.0],
-	"rockFormation": ["world/props/rockFormation.webp", 200.0],
-	"rocksA": ["world/props/rocksA.webp", 160.0],
-}
 # 物件切换顺序.
 const PROP_ORDER: PackedStringArray = [
 	"treeGreen", "treePineLarge", "treePink", "treeYellow", "bushClump", "rockFormation", "rocksA",
 ]
-# 演示角色贴图相对路径.
-const WALKER_TEXTURE := "units/battle/swordsmanMale.webp"
 
 # 观察工具.
 const TOOL_LOOK := 0
@@ -124,7 +41,7 @@ const TOOL_HINTS: PackedStringArray = [
 # 界面帮助文本.
 const HELP_TEXT := """[Q] 观察   [1] 抬升   [2] 石阶   [3] 山坡   [4] 地表   [5] 物件      [H] 收起说明
 滚轮 缩放    中键拖动 / WASD / 方向键 平移    [F] 镜头回到角色    [空格] 显示格子和层级
-[R] 重置成示例地形    [Ctrl+S] 保存    [Ctrl+L] 读取（user://terrain_relief_demo.json）"""
+[R] 重置示例   [G] 随机生成单/多层高地   [M] 随机多层叠台   [V] 换崖壁样式   [T] 切换轮廓模式   [Ctrl+S/L] 存读"""
 
 # 坡道码 到 高边在哪一侧(和 TerrainRelief.HIGH SIDE 一致, 画调试线用)
 const HIGH_SIDE: Array[Vector2i] = [
@@ -133,217 +50,53 @@ const HIGH_SIDE: Array[Vector2i] = [
 
 # --tour 批量截图时依次取的镜头 , 每项是名字 , 格坐标和缩放 .
 const TOUR: Array = [
-	["overview", 15, 12, 0.5],
-	["terraces", 6, 5, 1.0],
-	["cliff", 19, 9, 1.0],
-	["hill", 10, 20, 1.0],
-	["water", 4, 17, 1.0],
+	["overview", 15, 14, 0.48],
+	["pass", 13, 15, 0.92],
+	["cliff", 19, 15, 1.0],
+	["water", 9, 16, 1.0],
+	["back", 15, 8, 0.85],
 ]
 
-# 场景根节点.
-var world: Node2D
-# 地面节点.
-var ground: ColorRect
-# 物件与角色所在层.
-var objects_layer: Node2D
-# 地形起伏模块实例.
-var relief
-# 演示镜头.
-var camera: Camera2D
-# 鼠标悬停格填充多边形.
-var cursor_fill: Polygon2D
-# 鼠标悬停格轮廓线.
-var cursor_line: Line2D
-# 调试叠加层节点.
-var debug_layer
-# 帮助面板.
+# 帮助面板与交互刷状态(其余场景/角色/排序字段由基类 TerrainReliefViewerBase 提供).
 var help_panel: PanelContainer
-# 帮助文本标签.
 var help_label: Label
-# 当前工具提示标签.
 var tool_label: Label
-# 状态栏标签.
 var status_label: Label
 
-# 每格地表类型数组.
-var terrain := PackedByteArray()
-# 地表类型图像.
-var type_image: Image
-# 地表类型纹理.
-var type_tex: ImageTexture
-# 当前地表刷类型.
 var terrain_brush := T_DIRT
-# 当前物件刷下标.
 var prop_index := 0
-# 当前选中的工具.
 var tool := TOOL_LOOK
-# 是否显示调试叠加层.
-var debug_on := false
-
-# 所有物件的排序节点.
-var anchors: Array[Node2D] = [] # 物件的排序节点(position.y 等于 排序键), 立绘是它的子节点
-# 已占格到物件节点的映射.
-var occupied := {} # 格子 到 物件节点
-# 参与排序的全部节点.
-var sort_entries: Array[Node2D] = []
-# 演示角色排序节点.
-var walker: Node2D
-# 演示角色精灵.
-var walker_sprite: Sprite2D
-# 角色连续格坐标.
-var walker_pos := Vector2(14.0, 12.0) # 连续格坐标
-# 角色所在格.
-var walker_cell := Vector2i(14, 12)
-# 角色待走路径.
-var walk_path: Array[Vector2i] = []
-# 从角色所在格可达的格集合.
-var reach := {} # 从角色所在格走得到的所有格
-# 可达集合是否已算好.
-var reach_valid := false
-# 当前鼠标悬停格.
-var hover_cell := Vector2i(-1, -1)
-# 上一次连续刷过的格.
 var last_paint := Vector2i(-1, -1)
-# 是否正在拖动平移镜头.
-var panning := false
-# 世界里所有地名牌.
-var signs: Array = [] # 世界里的地名牌 [Label, 格坐标, 抬高]
-# 短暂提示文本.
-var flash_text := ""
-# 短暂提示的过期时间.
-var flash_until := 0
 
 # 启动参数
 var shot_path := ""
-# 批量取景输出路径前缀.
 var tour_prefix := ""
-# 截图前等待的帧数.
 var shot_wait := 20
-# 是否隐藏界面.
 var hide_ui := false
-# 启动时镜头对准的格.
 var start_cell := Vector2i(15, 11)
-# 启动时镜头缩放.
 var start_zoom := 0.5
-
-
-# 调试叠加层节点 , 重绘时交给演示脚本画线 .
-class DebugDraw:
-	extends Node2D
-	# 所属演示节点.
-	var demo
-
-	# 节点重绘时交给演示脚本画调试层.
-	func _draw() -> void:
-		if demo != null:
-			demo.draw_debug(self)
+var style_index := 0
+var cli_gen_seed := -1
+var cli_gen_layers := 0
+var cli_gen_style := ""
+var cli_gen_count := 1
 
 
 # 场景就绪后解析参数, 搭场景并跑演示流程.
 func _ready() -> void:
 	get_window().title = "TerrainRelief 地形起伏演示"
 	_parse_args()
-	_build_scene()
-	_reset_showcase()
+	_build_base_scene(MAP_SIZE, 102.0)
+	if cli_gen_seed >= 0 or cli_gen_layers > 0:
+		_generate_random_plateau(cli_gen_seed, maxi(cli_gen_layers, 1), cli_gen_count, cli_gen_style)
+	else:
+		_reset_showcase()
 	_build_ui()
 	_focus_cell(start_cell, start_zoom)
-	# 截图或批量取景模式下自动执行并退出.
 	if shot_path != "":
 		_take_shot()
 	elif tour_prefix != "":
 		_take_tour()
-
-
-#
-# 搭场景
-#
-func _build_scene() -> void:
-	world = Node2D.new()
-	world.name = "MapRoot"
-	add_child(world)
-
-	# 地面 -- 和项目大地图一样, 一整块 ColorRect 加 IsoGround 着色器
-	terrain.resize(MAP_SIZE.x * MAP_SIZE.y)
-	terrain.fill(T_GRASS)
-	type_image = Image.create(MAP_SIZE.x, MAP_SIZE.y, false, Image.FORMAT_RGBA8)
-	type_tex = ImageTexture.create_from_image(type_image)
-
-	ground = ColorRect.new()
-	ground.name = "Ground"
-	ground.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ground.size = Vector2(MAP_SIZE.x * TILE.x, MAP_SIZE.y * TILE.y)
-	# 新建地面材质.
-	var mat := ShaderMaterial.new()
-	mat.shader = ISO_GROUND_SHADER
-	mat.set_shader_parameter("typeMap", type_tex)
-	mat.set_shader_parameter("mapSize", Vector2(MAP_SIZE))
-	mat.set_shader_parameter("rectSize", ground.size)
-	mat.set_shader_parameter("originOffset", Vector2(MAP_SIZE.y * TILE.x * 0.5, TILE.y * 0.5))
-	mat.set_shader_parameter("halfW", TILE.x * 0.5)
-	mat.set_shader_parameter("halfH", TILE.y * 0.5)
-	# 地表融合和纹理参数.
-	mat.set_shader_parameter("texCells", 4.0)
-	mat.set_shader_parameter("blendRadius", 1.45)
-	mat.set_shader_parameter("warpAmount", 0.75)
-	mat.set_shader_parameter("brightness", 1.0)
-	mat.set_shader_parameter("regionSeed", 0.0)
-	# 逐项加载并绑定地面贴图.
-	for uniform_name in GROUND_TEXTURES:
-		# 当前贴图资源.
-		var tex := _load_tex(String(GROUND_TEXTURES[uniform_name]))
-		if tex != null:
-			mat.set_shader_parameter(uniform_name, tex)
-		else:
-			push_warning("地面贴图缺失: " + String(GROUND_TEXTURES[uniform_name]))
-	ground.material = mat
-	world.add_child(ground)
-
-	# 物件层 -- 起伏模块, 物件, 角色都放在这一层(和项目的 Objects 层对应)
-	objects_layer = Node2D.new()
-	objects_layer.name = "Objects"
-	world.add_child(objects_layer)
-
-	relief = RELIEF.new()
-	relief.name = "Relief"
-	objects_layer.add_child(relief)
-	relief.terrain_at = get_terrain
-	relief.setup(MAP_SIZE, TILE)
-	relief.bind_ground(ground.material)
-	relief.rebuilt.connect(_on_relief_rebuilt)
-
-	# 鼠标格子的框
-	cursor_fill = Polygon2D.new()
-	cursor_fill.z_index = 4050
-	cursor_fill.polygon = PackedVector2Array()
-	world.add_child(cursor_fill)
-	cursor_line = Line2D.new()
-	# 悬停格轮廓线节点.
-	cursor_line.z_index = 4051
-	cursor_line.width = 2.0
-	cursor_line.closed = true
-	cursor_line.antialiased = true
-	world.add_child(cursor_line)
-
-	debug_layer = DebugDraw.new()
-	debug_layer.name = "Debug"
-	debug_layer.demo = self
-	debug_layer.z_index = 4070
-	debug_layer.visible = debug_on
-	world.add_child(debug_layer)
-
-	# 角色 -- 一个排序节点 加 一张立绘, 立绘底边踩在地表上
-	walker = Node2D.new()
-	walker.name = "Walker"
-	walker_sprite = Sprite2D.new()
-	walker_sprite.texture = _load_tex(WALKER_TEXTURE)
-	walker_sprite.scale = Vector2(0.85, 0.85)
-	walker.add_child(walker_sprite)
-	objects_layer.add_child(walker)
-
-	camera = Camera2D.new()
-	camera.name = "Camera"
-	add_child(camera)
-	camera.make_current()
 
 
 # 构建左上角帮助和状态界面.
@@ -386,494 +139,199 @@ func _build_ui() -> void:
 	help_panel.visible = not hide_ui
 
 
-# 新建一个界面标签.
-func _make_label(text: String, font_size: int, color: Color) -> Label:
-	# 新建标签节点.
-	var label := Label.new()
-	label.text = text
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# 加载界面字体.
-	var font: Font = load("res://Assets/Fonts/ui.ttf")
-	if font != null:
-		label.add_theme_font_override("font", font)
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	return label
-
-
-# 世界里的地名牌(跟着镜头缩放)
-func _add_sign(text: String, cell: Vector2i, lift: float) -> void:
-	# 新建世界地名牌标签.
-	var label := _make_label(text, 22, Color(1.0, 0.96, 0.80))
-	label.add_theme_color_override("font_outline_color", Color(0.09, 0.07, 0.04, 0.95))
-	label.add_theme_constant_override("outline_size", 7)
-	label.z_index = 4080
-	label.z_as_relative = false
-	world.add_child(label)
-	signs.append([label, Vector2(cell), lift])
-	_place_sign(signs.size() - 1)
-
-
-# 把第 index 块地名牌摆到对应格上方.
-func _place_sign(index: int) -> void:
-	# 当前地名牌记录.
-	var entry: Array = signs[index]
-	# 当前地名牌标签.
-	var label: Label = entry[0]
-	# 地名牌对应格的屏幕位置.
-	var p: Vector2 = relief.surface_pos(entry[1])
-	# 标签自身的最小尺寸.
-	var ms := label.get_minimum_size()
-	label.position = p - Vector2(ms.x * 0.5, ms.y + entry[2])
-
-
-# 重新摆放所有地名牌.
-func _place_signs() -> void:
-	# 逐个刷新地名牌位置.
-	for i in signs.size():
-		_place_sign(i)
-
-
-# 按相对路径加载贴图.
-func _load_tex(rel_path: String) -> Texture2D:
-	# 完整贴图路径.
-	var path := TEX_ROOT + rel_path
-	# 先用资源系统加载贴图.
-	var tex: Variant = load(path)
-	if tex is Texture2D:
-		return tex
-	return RELIEF.load_texture(path)
-
-
 #
-# 示例地形
+# 示例地形 -- 按两张参考图风格构建: 平地上自然抬起的一层有机手绘高地,
+# 蜿蜒半岛与岩湾(无方方正正的错层块), 两侧崖壁平滑收矮过渡出的自然缓坡口,
+# 临水悬崖湾, 周围几处零散小岩台, 以及崖脚/坡口的草丛与岩块过渡.
 #
 func _reset_showcase() -> void:
 	_clear_objects()
+	for s in signs:
+		if is_instance_valid(s[0]):
+			s[0].queue_free()
+	signs.clear()
+	relief.organic_contours = true
 	relief.clear()
 	terrain.fill(T_GRASS)
 	walk_path.clear()
 
-	# ---- 地表 ----
-	for y in range(13, 24):
-		_set_terrain(Vector2i(6, y), T_WATER, false)
-	# 沿纵向铺一条水带.
-	for y in range(19, 24):
-		# 沿横向铺一片水面.
-		for x in range(1, 6):
-			_set_terrain(Vector2i(x, y), T_WATER, false)
-	# 摆一片林地.
-	for y in range(16, 25):
-		# 检查当前位置是否在林地范围内.
-		for x in range(17, 27):
-			if Vector2(x - 22, y - 20).length() < 3.8 and (x * 7 + y * 13) % 5 != 0:
-				_set_terrain(Vector2i(x, y), T_FOREST, false)
-	# 铺一条纵向土路.
-	for y in range(5, 11):
-		_set_terrain(Vector2i(12, y), T_PATH, false)
-	# 铺一条斜向土路.
-	for k in range(0, 7):
-		_set_terrain(Vector2i(12 + k, 10 + k), T_PATH, false)
-	# 继续铺纵向土路.
-	for y in range(13, 20):
-		_set_terrain(Vector2i(14, y), T_PATH, false)
-	# 铺一块砖石广场.
-	for y in range(4, 7):
-		# 逐格刷砖石路.
-		for x in range(18, 21):
+	# ---- ① 主体一层高地 -- 蜿蜒自然轮廓(参考图 1 的弧形大断崖 + 参考图 2 的不规则岩半岛与缓坡过渡) ----
+	for y in range(4, 20):
+		for x in range(4, 26):
+			var p := Vector2(float(x), float(y))
+			# 主台腹地
+			var in_main := Vector2((p.x - 15.2) / 6.5, (p.y - 10.6) / 4.4).length() <= 1.0
+			# 东南向探出的饱满大岩岬(正对镜头形成大幅完整崖壁, 展示手绘纵裂岩面与波浪草沿)
+			var in_cape := Vector2((p.x - 19.6) / 3.9, (p.y - 14.5) / 2.9).length() <= 1.0
+			# 西南临水岩台(崖壁直落水湾, 模拟参考图 1)
+			var in_water_ledge := Vector2((p.x - 9.0) / 3.3, (p.y - 13.6) / 2.4).length() <= 1.0
+			# 北侧延伸的不规则山脊与西角小突刺
+			var in_north := Vector2((p.x - 12.0) / 3.0, (p.y - 6.2) / 2.2).length() <= 1.0
+			var in_east_arm := Vector2((p.x - 22.0) / 2.5, (p.y - 10.2) / 1.9).length() <= 1.0
+			# 东侧内凹岩湾, 让轮廓更有起伏变化(告别椭圆形)
+			var in_east_bay := Vector2((p.x - 23.6) / 1.8, (p.y - 12.8) / 1.5).length() <= 1.0
+			if (in_main or in_cape or in_water_ledge or in_north or in_east_arm) and not in_east_bay:
+				relief.set_level(Vector2i(x, y), 1)
+
+	# ---- ② 周围不规则小高地 / 岩丘(参考图 2 周围散布的小台地, 刻意做成弯月/长条而非圆椭圆) ----
+	for y in range(20, 26):
+		for x in range(16, 25):
+			var p := Vector2(float(x), float(y))
+			var a := Vector2((p.x - 19.4) / 2.7, (p.y - 22.6) / 1.4).length() <= 1.0
+			var b := Vector2((p.x - 21.8) / 2.2, (p.y - 21.4) / 1.3).length() <= 1.0
+			var cut := Vector2((p.x - 21.6) / 1.4, (p.y - 23.8) / 1.1).length() <= 1.0
+			if (a or b) and not cut:
+				relief.set_level(Vector2i(x, y), 1)
+	for y in range(4, 10):
+		for x in range(3, 9):
+			var p := Vector2(float(x), float(y))
+			var a := Vector2((p.x - 5.4) / 2.3, (p.y - 6.8) / 1.3).length() <= 1.0
+			var b := Vector2((p.x - 4.4) / 1.4, (p.y - 8.0) / 1.3).length() <= 1.0
+			if a or b:
+				relief.set_level(Vector2i(x, y), 1)
+
+	# ---- ③ 自然缓坡过渡口(参考图 2 白圈: 崖壁顺着坡口两翼从完整崖高平滑收矮到 0, 无断崖切口) ----
+	# 主坡口: 坡脚正好落在高地外沿(13.4, 15.3), 两翼各 2.8 格渐变收矮至 0 融入平地, 顺着小路平缓升到(14.2, 11.4)
+	relief.add_pass(Vector2(13.4, 15.3), Vector2(14.2, 11.4), 2.2, 2.8, 1)
+
+	# ---- 地表: 临崖水湾(严格落在高地之外的崖脚, 模拟参考图 1)、柔和泥土小径、青石与林地 ----
+	for y in range(15, 25):
+		for x in range(3, 11):
+			var c := Vector2i(x, y)
+			if relief.get_level(c) > 0:
+				continue
+			var d := Vector2((float(x) - 6.8) * 0.90, (float(y) - 19.4) * 0.85).length()
+			if d < 3.3:
+				_set_terrain(c, T_WATER, false)
+	# 用自然错落的泥土(T_DIRT)铺出柔和盘山小径.
+	var trail_pts: Array[Vector2] = [
+		Vector2(11.4, 23.5), Vector2(12.4, 21.5), Vector2(13.0, 19.5), Vector2(13.2, 17.5),
+		Vector2(13.6, 15.6), Vector2(14.2, 13.8), Vector2(15.2, 12.4), Vector2(16.8, 11.8),
+	]
+	for y in range(10, 25):
+		for x in range(10, 19):
+			var p := Vector2(float(x), float(y))
+			var best := 99.0
+			for tp in trail_pts:
+				best = minf(best, p.distance_to(tp))
+			if best <= 0.85 and get_terrain(Vector2i(x, y)) != T_WATER:
+				_set_terrain(Vector2i(x, y), T_DIRT, false)
+	# 高地中央一片青石微迹与林地绿荫.
+	for y in range(9, 12):
+		for x in range(16, 19):
 			_set_terrain(Vector2i(x, y), T_COBBLE, false)
-	_set_terrain(Vector2i(21, 4), T_RUIN, false)
+	for y in range(18, 26):
+		for x in range(19, 27):
+			if Vector2(x - 23, y - 22).length() < 3.4 and (x * 7 + y * 13) % 4 != 0:
+				_set_terrain(Vector2i(x, y), T_FOREST, false)
 	_rebuild_type_image()
 
-	# ---- ① 三层梯田 -- x 越小越高, 一条石阶沿 x 穿过三层 ----
-	for y in range(2, 8):
-		# 逐列计算梯田层级.
-		for x in range(2, 11):
-			# 当前列对应的台层数.
-			var level := 3 - floori((x - 2) / 3.0)
-			relief.set_level(Vector2i(x, y), level)
-	relief.make_ramp(Vector2i(5, 4), relief.RAMP_LOW_X, true)
-	relief.make_ramp(Vector2i(8, 4), relief.RAMP_LOW_X, true)
-	relief.make_ramp(Vector2i(11, 4), relief.RAMP_LOW_X, true)
+	# 先重建一次标量场与地形高度, 再摆放草木岩块使位置与高度 100% 精确贴合.
+	relief.rebuild()
 
-	# ---- ② 四层高崖 -- 崖前一条石阶, 每隔一级带一个落脚平台 ----
-	for y in range(3, 9):
-		# 逐列抬高悬崖顶部.
-		for x in range(16, 23):
-			relief.set_level(Vector2i(x, y), 4)
-	relief.set_level(Vector2i(18, 9), 3)
-	relief.set_level(Vector2i(18, 11), 2)
-	relief.set_level(Vector2i(18, 13), 1)
-	relief.make_ramp(Vector2i(18, 8), relief.RAMP_LOW_Y, true)
-	relief.make_ramp(Vector2i(18, 10), relief.RAMP_LOW_Y, true)
-	relief.make_ramp(Vector2i(18, 12), relief.RAMP_LOW_Y, true)
-	relief.make_ramp(Vector2i(18, 14), relief.RAMP_LOW_Y, true)
-
-	# ---- ③ 两层草山坡 -- 中心一层高的土台, 四面山坡下来, 再一圈平台, 再四面山坡到地面 ----
-	# 山坡每道占两格(一格半层高) -- 1 格平顶 加 2 格坡 加 1 格平台 加 2 格坡; 四角空着, 成八边形
-	var hill := Vector2i(10, 20)
-	# 逐行生成山坡范围.
-	for y in range(16, 25):
-		# 逐格检查是否落在山坡菱形内.
-		for x in range(6, 15):
-			if absi(x - hill.x) + absi(y - hill.y) <= 4:
-				relief.set_level(Vector2i(x, y), 1)
-	relief.set_level(hill, 2)
-	# 内圈 -- 从一层平台升到两层平顶(坡脚在平台上, 朝中心爬升)
-	relief.make_slope(hill + Vector2i(2, 0), relief.RAMP_LOW_X)
-	relief.make_slope(hill + Vector2i(-2, 0), relief.RAMP_HIGH_X)
-	relief.make_slope(hill + Vector2i(0, -2), relief.RAMP_HIGH_Y)
-	relief.make_slope(hill + Vector2i(0, 2), relief.RAMP_LOW_Y)
-	# 外圈 -- 从地面升到一层平台(坡脚在地面, 朝中心爬升)
-	for y in range(hill.y - 1, hill.y + 2):
-		relief.make_slope(Vector2i(hill.x + 4, y), relief.RAMP_LOW_X)
-		relief.make_slope(Vector2i(hill.x - 4, y), relief.RAMP_HIGH_X)
-	# 沿横向补齐外圈山坡.
-	for x in range(hill.x - 1, hill.x + 2):
-		relief.make_slope(Vector2i(x, hill.y - 4), relief.RAMP_HIGH_Y)
-		relief.make_slope(Vector2i(x, hill.y + 4), relief.RAMP_LOW_Y)
-
-	# ---- ④ 临水崖壁 -- 两层高, 东边, 南边都是水 ----
-	for y in range(15, 19):
-		# 逐格抬高临水台地.
-		for x in range(2, 6):
-			relief.set_level(Vector2i(x, y), 2)
-
-	# ---- 物件 -- [名字, 格x, 格y] ----
+	# ---- 物件: 崖脚碎岩与灌木过渡(参考图 1/2)、高地林木、以及前后遮挡参照物 ----
 	var props := [
-		["treePineLarge", 16, 3], ["treeGreen", 17, 3], ["treePink", 20, 3], ["treePineLarge", 21, 3],
-		["treeGreen", 22, 3], ["treeYellow", 22, 4], ["bushClump", 22, 5], ["treeGreen", 22, 6],
-		["treePink", 22, 7], ["treeGreen", 16, 5], ["bushClump", 16, 6], ["treeYellow", 16, 7],
-		["treePineLarge", 16, 8], ["treeGreen", 17, 8], ["treePink", 19, 8], ["treePineLarge", 20, 8],
-		["treeGreen", 21, 8], ["treeYellow", 22, 8],
-		["treeGreen", 16, 10], ["treePineLarge", 20, 10], ["treeYellow", 22, 10], ["bushClump", 15, 9],
-		# 悬崖周边的树和石块.
-		["rocksA", 21, 12], ["treePink", 16, 12], ["treeGreen", 22, 13],
-		["treePineLarge", 2, 3], ["treeGreen", 3, 6], ["bushClump", 2, 7], ["treePink", 6, 2],
-		["treeGreen", 7, 6], ["treeYellow", 9, 2], ["treeGreen", 10, 7], ["bushClump", 9, 7],
-		["treePineLarge", 10, 20], ["treeGreen", 8, 20], ["treeGreen", 12, 21], ["bushClump", 8, 22],
-		["rocksA", 13, 20], ["treePink", 12, 18], ["treeGreen", 13, 23], ["bushClump", 7, 20],
-		["rocksA", 7, 18], ["treeYellow", 12, 23],
-		["treePineLarge", 3, 16], ["treeGreen", 4, 18],
-		# 山坡和水岸的树和石块.
-		["treeGreen", 19, 18], ["treePineLarge", 21, 20], ["treePink", 23, 19], ["treeGreen", 24, 22],
-		["treeYellow", 19, 22], ["bushClump", 22, 17], ["treeGreen", 25, 20], ["treeGreen", 13, 25],
-		["rocksA", 15, 17], ["bushClump", 9, 15], ["treeYellow", 2, 12], ["bushClump", 20, 14],
+		# 临水崖脚与水岸灌木石块(参考图 1, 避开池塘中心与陡崖切缝)
+		["bushClump", 10, 17], ["bushClump", 8, 17], ["rocksA", 11, 17],
+		["treeWillow", 4, 18], ["treePink", 11, 21],
+		# 正面大弧面崖脚的灌木、乱石与树(严格在外张岩脚外侧, 绝不穿插崖壁)
+		["bushClump", 17, 19], ["rocksA", 19, 19], ["bushClump", 21, 19],
+		["rockFormation", 23, 18], ["treeGreen", 18, 20], ["treeYellow", 16, 19],
+		# 主缓坡口两侧的点缀石块与灌木(参考图 2 坡口旁散落岩块)
+		["rocksA", 11, 19], ["bushClump", 15, 17],
+		# 主高地台顶上的树林与景致(测试台顶物件在崖壁与草沿之上)
+		["treePineLarge", 16, 8], ["treeGreen", 18, 8], ["treePink", 19, 10],
+		["treeYellow", 21, 14], ["treeGreen", 19, 14], ["bushClump", 18, 15],
+		["treePineLarge", 9, 12], ["treeGreen", 8, 13], ["bushClump", 7, 14],
+		["treePink", 12, 8], ["rocksA", 14, 9], ["bushClump", 15, 10],
+		["bushClump", 21, 15], ["rocksA", 22, 10],
+		# 高地背面平地的树(测试高地背面遮挡后方物件)
+		["treePineLarge", 14, 5], ["treeYellow", 18, 5], ["treeGreen", 21, 6],
+		# 卫星小高地及周边
+		["treePineLarge", 20, 22], ["bushClump", 22, 22], ["rocksA", 17, 24],
+		["treeGreen", 23, 24], ["treePink", 5, 6], ["bushClump", 6, 9],
+		["rocksA", 24, 13], ["treeGreen", 25, 18],
 	]
-	# 逐条摆放示例物件.
 	for entry in props:
 		_add_object(Vector2i(entry[1], entry[2]), String(entry[0]), false)
 
-	if signs.is_empty():
-		_add_sign("① 三层梯田 + 石阶", Vector2i(5, 2), 290.0)
-		_add_sign("② 四层高崖 + 石阶", Vector2i(19, 5), 350.0)
-		_add_sign("③ 两层山坡", Vector2i(10, 19), 330.0)
-		_add_sign("④ 临水崖壁", Vector2i(3, 16), 330.0)
+	_add_sign("自然缓坡过渡口", Vector2i(13, 15), 145.0)
+	_add_sign("一层有机高地", Vector2i(17, 11), 220.0)
+	_add_sign("临水崖湾", Vector2i(9, 14), 185.0)
 
-	walker_pos = Vector2(14.0, 12.0)
-	walker_cell = Vector2i(14, 12)
-	relief.rebuild()
-	_refresh_walker()
-	_resort()
-	_flash("已重置成示例地形")
-
-
-# 修改某格地表并刷新贴图.
-func _set_terrain(cell: Vector2i, t: int, flush := true) -> void:
-	if not relief.in_bounds(cell):
-		return
-	terrain[cell.y * MAP_SIZE.x + cell.x] = t
-	if flush:
-		type_image.set_pixel(cell.x, cell.y, Color8(t, 0, 0, 255))
-		type_tex.update(type_image)
-
-
-# 按当前地表数组重建类型图像.
-func _rebuild_type_image() -> void:
-	# 待写入图像的数据字节.
-	var bytes := PackedByteArray()
-	bytes.resize(MAP_SIZE.x * MAP_SIZE.y * 4)
-	# 逐格写入红色通道和透明度.
-	for i in terrain.size():
-		bytes[i * 4] = terrain[i]
-		bytes[i * 4 + 3] = 255
-	type_image = Image.create_from_data(MAP_SIZE.x, MAP_SIZE.y, false, Image.FORMAT_RGBA8, bytes)
-	type_tex.update(type_image)
-
-
-# 读取某格的地表类型.
-func get_terrain(cell: Vector2i) -> int:
-	if not relief.in_bounds(cell):
-		return T_GRASS
-	return terrain[cell.y * MAP_SIZE.x + cell.x]
-
-
-#
-# 物件与排序, 做法与项目 WorldObjectView 相同, 按脚底 y 排序后发 z index.
-#
-func _add_object(cell: Vector2i, prop_name: String, resort := true) -> Node2D:
-	if occupied.has(cell) or not relief.in_bounds(cell):
-		return null
-	# 读取物件配置.
-	var info: Array = PROPS.get(prop_name, [])
-	if info.is_empty():
-		return null
-	# 加载物件贴图.
-	var tex := _load_tex(String(info[0]))
-	if tex == null:
-		return null
-	# 物件立绘高度.
-	var height := float(info[1])
-	# 新建物件排序节点.
-	var anchor := Node2D.new()
-	anchor.name = "Prop"
-	anchor.set_meta("prop", prop_name)
-	anchor.set_meta("cell", cell)
-	# 新建物件精灵.
-	var sprite := Sprite2D.new()
-	sprite.texture = tex
-	sprite.scale = Vector2.ONE * (height / float(tex.get_height()))
-	anchor.add_child(sprite)
-	anchor.set_meta("lift", 6.0 if height >= 180.0 else 2.0)
-	# 挂进物件层并登记到排序表和占格表.
-	objects_layer.add_child(anchor)
-	anchors.append(anchor)
-	occupied[cell] = anchor
-	_place_anchor(anchor, Vector2(cell))
-	if resort:
-		_resort()
-	return anchor
-
-
-# 移除某格上的物件.
-func _remove_object(cell: Vector2i) -> bool:
-	if not occupied.has(cell):
-		return false
-	# 当前格上的物件节点.
-	var anchor: Node2D = occupied[cell]
-	occupied.erase(cell)
-	anchors.erase(anchor)
-	anchor.queue_free()
-	_resort()
-	return true
-
-
-# 清空全部物件.
-func _clear_objects() -> void:
-	# 逐个释放物件节点.
-	for anchor in anchors:
-		if is_instance_valid(anchor):
-			anchor.queue_free()
-	anchors.clear()
-	occupied.clear()
-
-
-# 排序节点的 y 是排序键; 立绘是它的子节点, 往下挪到地表的位置
-func _place_anchor(anchor: Node2D, p: Vector2) -> void:
-	anchor.position = relief.anchor_pos(p)
-	# 物件精灵节点.
-	var sprite: Sprite2D = anchor.get_child(0)
-	sprite.position = Vector2(0.0, relief.anchor_offset(p) - sprite.texture.get_height() * sprite.scale.y * 0.5
-		- float(anchor.get_meta("lift")))
-
-
-# 重新摆放全部物件.
-func _place_objects() -> void:
-	# 逐个刷新物件位置.
-	for anchor in anchors:
-		if is_instance_valid(anchor):
-			_place_anchor(anchor, Vector2(anchor.get_meta("cell")))
-
-
-# 排序比较规则, 先纵后横再按实例编号.
-func _compare_entries(a: Node2D, b: Node2D) -> bool:
-	if not is_equal_approx(a.position.y, b.position.y):
-		return a.position.y < b.position.y
-	if not is_equal_approx(a.position.x, b.position.x):
-		return a.position.x > b.position.x
-	return a.get_instance_id() < b.get_instance_id()
-
-
-# 把起伏条带和物件, 角色放进同一个序列排序, 再按名次发 z index.
-# 接入大地图时只需要把 relief.band nodes() 也加进 ResortSprites 的排序列表.
-func _resort() -> void:
-	sort_entries.clear()
-	# 把起伏条带加入排序列表.
-	for band in relief.band_nodes():
-		sort_entries.append(band)
-	# 把全部物件加入排序列表.
-	for anchor in anchors:
-		if is_instance_valid(anchor):
-			sort_entries.append(anchor)
-	if walker != null:
-		sort_entries.append(walker)
-	sort_entries.sort_custom(_compare_entries)
-	# 按名次给排序节点写层级.
-	for i in sort_entries.size():
-		sort_entries[i].z_index = mini(i + 2, 4096)
-
-
-# 起伏模块重建完成后刷新对象位置和排序.
-func _on_relief_rebuilt() -> void:
+	walker_pos = Vector2(13.0, 18.0)
+	walker_cell = Vector2i(13, 18)
 	reach_valid = false
-	if walker != null:
-		_place_objects()
-		_refresh_walker()
-		_resort()
-		_place_signs()
-		if debug_layer != null:
-			debug_layer.queue_redraw()
-
-
-#
-# 角色
-#
-func _refresh_walker() -> void:
-	# 当前角色所在的整格.
-	var cell := Vector2i(roundi(walker_pos.x), roundi(walker_pos.y))
-	if cell != walker_cell:
-		walker_cell = cell
-		reach_valid = false
-	walker.position = relief.anchor_pos(walker_pos)
-	if walker_sprite.texture != null:
-		walker_sprite.position = Vector2(0.0, relief.anchor_offset(walker_pos)
-			- walker_sprite.texture.get_height() * walker_sprite.scale.y * 0.5)
-
-
-# 判断某格是否不可通行.
-func _is_blocked(cell: Vector2i) -> bool:
-	if not relief.in_bounds(cell) or occupied.has(cell):
-		return true
-	return BLOCKING_TERRAIN.has(get_terrain(cell))
-
-
-# 返回某格的八个相邻格.
-func _neighbors(c: Vector2i) -> Array[Vector2i]:
-	return [
-		c + Vector2i(1, 0), c + Vector2i(-1, 0), c + Vector2i(0, 1), c + Vector2i(0, -1),
-		c + Vector2i(1, 1), c + Vector2i(1, -1), c + Vector2i(-1, 1), c + Vector2i(-1, -1),
-	]
-
-
-# 能不能从 cur 走到 n. 高差靠 relief.can step 判断; 斜穿时不许贴着物件拐过去.
-func _step_ok(cur: Vector2i, n: Vector2i) -> bool:
-	if _is_blocked(cur) or not relief.can_step(cur, n):
-		return false
-	# 目标格相对当前格的偏移.
-	var d := n - cur
-	if d.x != 0 and d.y != 0:
-		# 横向直角中间格.
-		var m1 := Vector2i(cur.x + d.x, cur.y)
-		# 纵向直角中间格.
-		var m2 := Vector2i(cur.x, cur.y + d.y)
-		# 横向直角路径是否可行.
-		var ok1: bool = (not _is_blocked(m1)) and relief.can_step(cur, m1) and relief.can_step(m1, n)
-		# 纵向直角路径是否可行.
-		var ok2: bool = (not _is_blocked(m2)) and relief.can_step(cur, m2) and relief.can_step(m2, n)
-		return ok1 or ok2
-	return true
-
-
-# 计算角色可达格集合.
-func _ensure_reach() -> void:
-	if reach_valid:
-		return
-	reach = {walker_cell: true}
-	# 广度优先搜索队列.
-	var queue: Array[Vector2i] = [walker_cell]
-	# 当前队列头下标.
-	var head := 0
-	while head < queue.size() and reach.size() < MAX_REACH:
-		# 当前取出的格.
-		var cur := queue[head]
-		head += 1
-		# 逐个检查相邻格.
-		for n in _neighbors(cur):
-			if reach.has(n) or _is_blocked(n):
-				continue
-			if _step_ok(cur, n):
-				reach[n] = true
-				queue.append(n)
-	reach_valid = true
-
-
-# 用广度优先搜索求两格之间的路径.
-func _find_path(from_cell: Vector2i, to_cell: Vector2i) -> Array[Vector2i]:
-	# 结果路径.
-	var path: Array[Vector2i] = []
-	if from_cell == to_cell:
-		return path
-	# 记录每个格的前驱格.
-	var prev := {from_cell: from_cell}
-	# 待搜索队列.
-	var queue: Array[Vector2i] = [from_cell]
-	# 当前队列头下标.
-	var head := 0
-	while head < queue.size() and prev.size() < MAX_REACH:
-		# 当前取出的格.
-		var cur := queue[head]
-		head += 1
-		# 逐个检查相邻格.
-		for n in _neighbors(cur):
-			if prev.has(n):
-				continue
-			if n != to_cell and _is_blocked(n):
-				continue
-			if not _step_ok(cur, n):
-				continue
-			# 记录前驱, 到达终点就停止搜索.
-			prev[n] = cur
-			if n == to_cell:
-				head = queue.size()
-				break
-			queue.append(n)
-	if not prev.has(to_cell):
-		return path
-	# 从终点格回溯到起点.
-	var c := to_cell
-	while c != from_cell:
-		path.append(c)
-		c = prev[c]
-	path.reverse()
-	return path
-
-
-# 下达让角色走到某格的指令.
-func _order_walk(cell: Vector2i) -> void:
-	if _is_blocked(cell) and cell != walker_cell:
-		_flash("那一格上有东西 / 是水，走不过去")
-		return
-	# 用广度优先搜索求路径.
-	var path := _find_path(walker_cell, cell)
-	if path.is_empty() and cell != walker_cell:
-		_flash("走不过去：中间隔着崖壁")
-		return
-	walk_path = path
-
-
-# 按时间推进角色沿路径行走.
-func _update_walk(delta: float) -> void:
-	if walk_path.is_empty():
-		return
-	# 这一帧最多走的格数.
-	var step := WALK_SPEED * delta
-	while step > 0.0 and not walk_path.is_empty():
-		# 当前要走向的目标格.
-		var target := Vector2(walk_path[0])
-		# 目标格相对当前位置的偏移.
-		var to_go := target - walker_pos
-		# 到目标格的距离.
-		var dist := to_go.length()
-		if dist <= step:
-			walker_pos = target
-			walk_path.remove_at(0)
-			step -= dist
-		# 走不到目标就半步逼近.
-		else:
-			walker_pos += to_go / dist * step
-			step = 0.0
 	_refresh_walker()
 	_resort()
+	_flash("已重置成有机高地示例（点击高地可沿缓坡走上去）")
+
+
+# 调用封装好的 TerrainPlateauGenerator 按任意随机参数生成高地、自动开缓坡口、并按语义分区自动铺路与点缀草石树林.
+func _generate_random_plateau(seed_v := -1, max_layers := 2, count := 1, style_override := "") -> void:
+	_clear_objects()
+	for s in signs:
+		if is_instance_valid(s[0]):
+			s[0].queue_free()
+	signs.clear()
+	terrain.fill(T_GRASS)
+	walk_path.clear()
+
+	# 先铺一小片随机水塘，测试生成器自动避让水面且缓坡口绝不通入水里.
+	var rng := RandomNumberGenerator.new()
+	if seed_v < 0:
+		rng.randomize()
+		seed_v = int(rng.seed)
+	else:
+		rng.seed = seed_v
+	var pond_c := Vector2(rng.randf_range(4.5, 8.5), rng.randf_range(17.5, 22.5))
+	for y in range(14, 26):
+		for x in range(2, 12):
+			if Vector2(float(x), float(y)).distance_to(pond_c) < 2.8:
+				_set_terrain(Vector2i(x, y), T_WATER, false)
+
+	var presets := STYLE_CLS.preset_names()
+	var st_id := style_override if style_override != "" else presets[style_index % presets.size()]
+	var cfg := {
+		"seed": seed_v,
+		"style": st_id,
+		"tile_size": TILE,
+		"plateau_count": count,
+		"radius_range": Vector2(5.2, 6.8) if max_layers <= 1 else Vector2(6.4, 7.8),
+		"layers_range": Vector2i(max_layers, max_layers),
+		"satellites": 2 if count == 1 else 1,
+		"passes_per_layer": 1,
+		"pass_width": 2.4,
+		"pass_taper": 2.5,
+		"pass_length": 3.8,
+		"min_terrace_margin": 2,
+	}
+	var ctx := {
+		"is_forbidden": func(c: Vector2i) -> bool: return get_terrain(c) == T_WATER,
+		"is_blocked": func(c: Vector2i) -> bool: return BLOCKING_TERRAIN.has(get_terrain(c)),
+	}
+	var data := GENERATOR.generate(MAP_SIZE, cfg, ctx)
+	relief.load_data(data)
+
+	_decorate_from_zones(rng, ctx.is_blocked, 10, 14)
+	_rebuild_type_image()
+
+	# 把演示角色放到第一个缓坡口外侧平地上，随时点高地就能直接走上去.
+	var spawn := Vector2i(14, 22)
+	if not data.passes.is_empty():
+		var ps0: Dictionary = data.passes[0]
+		var dir0: Vector2 = (Vector2(ps0.high) - Vector2(ps0.low)).normalized()
+		var cand := Vector2i(roundi(Vector2(ps0.low).x - dir0.x * 2.2), roundi(Vector2(ps0.low).y - dir0.y * 2.2))
+		if relief.in_bounds(cand) and not _is_blocked(cand):
+			spawn = cand
+	walker_pos = Vector2(spawn)
+	walker_cell = spawn
+	reach_valid = false
+	_refresh_walker()
+	_resort()
+	_flash("随机生成 %s | seed=%d | 最高 %d 层 | 缓坡口 %d 个" % [
+		data.style.display_name, data.seed_value, data.max_level(), data.passes.size()
+	])
 
 
 #
@@ -929,6 +387,28 @@ func _on_key(event: InputEventKey) -> void:
 		KEY_R:
 			_reset_showcase()
 			_update_cursor()
+		KEY_G:
+			_generate_random_plateau(-1, 1, 1)
+			_update_cursor()
+		KEY_M:
+			_generate_random_plateau(-1, 2, 1)
+			_update_cursor()
+		KEY_V:
+			var presets := STYLE_CLS.preset_names()
+			style_index = (style_index + 1) % presets.size()
+			relief.apply_style(presets[style_index])
+			_refresh_walker()
+			_resort()
+			_update_cursor()
+			_flash("崖壁样式：%s" % relief.style.display_name)
+		KEY_T:
+			relief.organic_contours = not relief.organic_contours
+			relief.rebuild()
+			reach_valid = false
+			_refresh_walker()
+			_resort()
+			_update_cursor()
+			_flash("轮廓模式：%s" % ("有机手绘轮廓" if relief.organic_contours else "旧方格模式"))
 		KEY_F:
 			_focus_cell(walker_cell, camera.zoom.x)
 		KEY_H:
@@ -1021,45 +501,9 @@ func _apply_tool(cell: Vector2i, right: bool) -> void:
 				_add_object(cell, PROP_ORDER[prop_index])
 
 
-# 以鼠标位置为锚点缩放镜头.
-func _zoom_by(factor: float) -> void:
-	# 视口中心点.
-	var centre := get_viewport_rect().size * 0.5
-	# 鼠标当前世界坐标.
-	var mouse := get_global_mouse_position()
-	# 鼠标相对镜头中心的偏移.
-	var offset := mouse - camera.position
-	# 缩放前的镜头缩放.
-	var old_zoom := camera.zoom.x
-	# 限制范围后的新缩放.
-	var z := clampf(old_zoom * factor, ZOOM_MIN, ZOOM_MAX)
-	camera.zoom = Vector2(z, z)
-	# 缩放后让镜头对着同一个世界点, 鼠标底下那一点不动
-	camera.position = mouse - offset * (old_zoom / z)
-
-
-# 让镜头对准指定格并设置缩放.
-func _focus_cell(cell: Vector2i, zoom: float) -> void:
-	camera.zoom = Vector2(zoom, zoom)
-	camera.position = relief.surface_pos(Vector2(cell))
-
-
 # 每帧处理键盘平移和角色行走.
 func _process(delta: float) -> void:
-	# 键盘平移方向.
-	var dir := Vector2.ZERO
-	if not Input.is_key_pressed(KEY_CTRL) and not Input.is_key_pressed(KEY_META):
-		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-			dir.x -= 1.0
-		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-			dir.x += 1.0
-		# 方向键和 WASD 控制镜头平移.
-		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-			dir.y -= 1.0
-		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-			dir.y += 1.0
-	if dir != Vector2.ZERO:
-		camera.position += dir.normalized() * PAN_SPEED * delta / camera.zoom.x
+	_pan_camera_step(delta)
 	_update_walk(delta)
 	_update_hover()
 
@@ -1182,12 +626,6 @@ func _update_status() -> void:
 	else:
 		text += "鼠标移到地图上可以查看格子信息"
 	status_label.text = text
-
-
-# 显示一条短暂提示.
-func _flash(message: String) -> void:
-	flash_text = message
-	flash_until = Time.get_ticks_msec() + 2600
 
 
 #
@@ -1335,6 +773,14 @@ func _parse_args() -> void:
 			debug_on = true
 		elif arg.begins_with("--wait="):
 			shot_wait = maxi(2, int(arg.trim_prefix("--wait=")))
+		elif arg.begins_with("--gen-seed="):
+			cli_gen_seed = int(arg.trim_prefix("--gen-seed="))
+		elif arg.begins_with("--gen-layers="):
+			cli_gen_layers = int(arg.trim_prefix("--gen-layers="))
+		elif arg.begins_with("--gen-style="):
+			cli_gen_style = arg.trim_prefix("--gen-style=")
+		elif arg.begins_with("--gen-count="):
+			cli_gen_count = maxi(1, int(arg.trim_prefix("--gen-count=")))
 
 
 # 等待画面稳定后截图退出.

@@ -99,10 +99,10 @@ func CheckDataShapes() -> void:
 	var _npcs: Array = ReadJson("res://Assets/Config/data/npcs.json")
 	var _dialogueOf := {}
 	for _row in _npcs:
-		_dialogueOf[str((_row as Dictionary).get("id", ""))] = str((_row as Dictionary).get("dialogue", ""))
-	Expect(_dialogueOf.get("npcXingjiao", "") == "npc1", "行脚商人应绑 npc1")
-	Expect(_dialogueOf.get("npcHuxiaocui", "") == "npc2", "小翠应绑 npc2（不再挂测试图）")
-	Expect(_dialogueOf.get("npcDaoren", "") == "npcTestTriggers", "道人挂测试触发图")
+		_dialogueOf[ConstDefine.IdText((_row as Dictionary).get("id", ""))] = str((_row as Dictionary).get("dialogue", ""))
+	Expect(_dialogueOf.get("1", "") == "npc1", "行脚商人应绑 npc1")
+	Expect(_dialogueOf.get("2", "") == "npc2", "小翠应绑 npc2（不再挂测试图）")
+	Expect(_dialogueOf.get("3", "") == "npcTestTriggers", "道人挂测试触发图")
 
 
 func ReadJson(path: String) -> Variant:

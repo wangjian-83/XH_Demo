@@ -23,6 +23,9 @@ static func Snapshot(view) -> Dictionary:
 		"restoreCraftCapabilities": Callable(view, "SnapshotRestoreCraftCapabilities"),
 		"digState": Callable(view, "SnapshotDigState"),
 		"restoreDigState": Callable(view, "SnapshotRestoreDigState"),
+		# 各 AI 库的运行时数值（情绪/记忆/关系/需求）, 存进跑局快照
+		"aiLibraries": Callable(view, "SnapshotAiLibraries"),
+		"restoreAiLibraries": Callable(view, "SnapshotRestoreAiLibraries"),
 		"accountUid": func() -> int: return Kernel.Account.AuthUid() if Kernel.Account != null else 0,
 	}
 
@@ -374,6 +377,9 @@ static func Npc(view) -> Dictionary:
 		"set__object_stream": func(value: Variant) -> void: view.loader.ObjectStream = value,
 		"get__sim": func() -> Variant: return view.loader.sim,
 		"set__sim": func(value: Variant) -> void: view.loader.sim = value,
+		# NPC 视图取建筑形状表（大门格在形状的 door 偏移里）
+		"get__interact_shapes": func() -> Variant: return view.loader.interactShapes,
+		"set__interact_shapes": func(_value: Variant) -> void: pass,
 		# 地面与地图裁剪和地图根及物件层读写
 		"getGround": func() -> Variant: return view.ground,
 		"setGround": func(value: Variant) -> void: view.ground = value,
@@ -558,6 +564,8 @@ static func Loader(view) -> Dictionary:
 		"fnInteractArtRect": Callable(view, "InteractArtRect"),
 		"fnInteractCellCenter": Callable(view, "InteractCellCenter"),
 		"fnInteractCellAt": Callable(view, "InteractCellAt"),
+		# 进屋的 NPC 不参与点击和按键交互, 交互服务用它拦人（装载器早于 NPC 模块创建, 取引用要延迟到调用时）
+		"fnNpcObjHidden": func(obj: Dictionary) -> bool: return view.npc.IsNpcObjHidden(obj),
 		"fnApplyRoomMode": Callable(view, "ApplyRoomMode"),
 		"fnSyncRangeScale": Callable(view, "SyncRangeScale"),
 		# 层装配要的 UI 节点,天气件与迷雾小地图件一次装配只读不写并直接持有活引用

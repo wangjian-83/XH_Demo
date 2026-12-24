@@ -636,6 +636,8 @@ func ApplyAffixDef(affixDef: Dictionary, stats: Dictionary, skillMods: Array, tr
 			_triggerSkills.append({
 				"skillId": _skillId,
 				"chance": clampf(float(_skillRow.get("chance", 0.3)), 0.0, 1.0),
+				# 触发技能等级只认附魔（词条）行，缺省或小于 1 按 1 .
+				"level": maxi(1, int(_skillRow["level"])) if _skillRow.has("level") else 1,
 			})
 	# 有触发时机和技能时记一条触发配置 .
 	if not _triggerTiming.is_empty() and not _triggerSkills.is_empty():
@@ -1419,8 +1421,40 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 	_stats["critDamage"] = float(_stats.get("critDamage", 1.5))
 	_stats["speed"] = float(_stats.get("speed", 10))
 	_stats["thorns"] = 0.0
-	# 先收角色自带技能 .
-	var _skillIds: Array = (_base.get("skills", []) as Array).duplicate()
+	# 先收角色自带技能：支持技能到等级映射与技能条目列表两种形状 .
+	var _skillIds: Array = []
+	# 角色自带技能等级表 .
+	var _baseSkillLevels: Dictionary = {}
+	# 角色技能配置原始值 .
+	var _baseSkillsRaw: Variant = _base.get("skills", {})
+	if _baseSkillsRaw is Dictionary:
+		for _rawSkillId in (_baseSkillsRaw as Dictionary).keys():
+			# 统一技能 id 文本 .
+			var _baseId := ConstDefine.IdText(_rawSkillId)
+			if _baseId.is_empty():
+				continue
+			if not _skillIds.has(_baseId):
+				_skillIds.append(_baseId)
+			_baseSkillLevels[_baseId] = maxi(int(_baseSkillLevels.get(_baseId, 0)),
+				maxi(1, int((_baseSkillsRaw as Dictionary)[_rawSkillId])))
+	elif _baseSkillsRaw is Array:
+		for _rawEntry in (_baseSkillsRaw as Array):
+			# 当前条目的技能 id 与显式等级 .
+			var _baseId := ""
+			var _entryLevel := 0
+			if _rawEntry is Dictionary:
+				var _entry: Dictionary = _rawEntry
+				_baseId = ConstDefine.IdText(_entry.get("skillId", _entry.get("id", "")))
+				if _entry.has("level"):
+					_entryLevel = maxi(1, int(_entry["level"]))
+			else:
+				_baseId = ConstDefine.IdText(_rawEntry)
+			if _baseId.is_empty():
+				continue
+			if not _skillIds.has(_baseId):
+				_skillIds.append(_baseId)
+			if _entryLevel > 0:
+				_baseSkillLevels[_baseId] = maxi(int(_baseSkillLevels.get(_baseId, 0)), _entryLevel)
 	# 存技能增伤等修正 .
 	var _skillMods: Array = []
 	# 存装备词条附带的触发效果 .
@@ -1510,7 +1544,7 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 					if _heartSkillId.is_empty():
 						continue
 					_talentSkillLevels[_heartSkillId] = maxi(
-						int(_talentSkillLevels.get(_heartSkillId, 0)), int((_skillGrant as Dictionary).get("level", 1)))
+						int(_talentSkillLevels.get(_heartSkillId, 0)), maxi(1, int((_skillGrant as Dictionary).get("level", 1))))
 					if not _skillIds.has(_heartSkillId):
 						_skillIds.append(_heartSkillId)
 	# 取角色对应的天赋树 id .
@@ -1542,7 +1576,7 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 					if _talentSkillId.is_empty():
 						continue
 					_talentSkillLevels[_talentSkillId] = maxi(
-						int(_talentSkillLevels.get(_talentSkillId, 0)), int(_bonus.get("level", 1)))
+						int(_talentSkillLevels.get(_talentSkillId, 0)), maxi(1, int(_bonus.get("level", 1))))
 					if not _skillIds.has(_talentSkillId):
 						_skillIds.append(_talentSkillId)
 	# 叠加全局生效天赋的修正 .
@@ -1570,9 +1604,15 @@ func BuildHeroUnit(heroId: String) -> Dictionary:
 	for _i in range(mini(_skillIds.size(), 8)):
 		# 统一技能 id 文本 .
 		var _skillId := ConstDefine.IdText(_skillIds[_i])
-		if Data.Skill(_skillId).is_empty():
+		# 技能定义 .
+		var _skillDef: Dictionary = Data.Skill(_skillId)
+		if _skillDef.is_empty():
 			continue
-		_skills.append({"id": _skillId, "level": int(_talentSkillLevels.get(_skillId, 1))})
+		# 有效等级取技能自身等级、角色配置等级与天赋心法授予等级的最高值 .
+		var _skillLevel := maxi(1, int(_skillDef.get("level", 1)))
+		_skillLevel = maxi(_skillLevel, int(_baseSkillLevels.get(_skillId, 0)))
+		_skillLevel = maxi(_skillLevel, int(_talentSkillLevels.get(_skillId, 0)))
+		_skills.append({"id": _skillId, "level": _skillLevel})
 	if _skills.is_empty():
 		_skills.append({"id": 1, "level": 1})
 	# 组装英雄战斗单位 .
@@ -1605,7 +1645,16 @@ func BuildEnemy(enemyId: String, levelOverride: int = 0, uid: String = "",
 	var _level := levelOverride if levelOverride > 0 else int(_base.get("level", 1))
 	# 没传 uid 时按敌人 id 和时间生成 .
 	var _unitUid := uid if not uid.is_empty() else "enemy:%s:%d" % [enemyId, Time.get_ticks_usec()]
-	return META_LOGIC.EnemyUnit(enemyId, _base, _level, _unitUid, equipment)
+	var _unit: Dictionary = META_LOGIC.EnemyUnit(enemyId, _base, _level, _unitUid, equipment)
+	# 敌人技能有效等级不低于技能自身等级 .
+	for _rawEntry in (_unit.get("skills", []) as Array):
+		if not (_rawEntry is Dictionary):
+			continue
+		var _entry: Dictionary = _rawEntry
+		var _entrySkillId := ConstDefine.IdText(_entry.get("id", ""))
+		var _defLevel := maxi(1, int(Data.Skill(_entrySkillId).get("level", 1)))
+		_entry["level"] = maxi(int(_entry.get("level", 1)), _defLevel)
+	return _unit
 
 
 

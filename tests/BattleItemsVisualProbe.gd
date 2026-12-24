@@ -65,11 +65,11 @@ func Run() -> void:
 				var _labels: Array = _child.find_children("*", "Label", true, false)
 				var _texts: Array = []
 				for _l in _labels:
-					_texts.append((_l as Label)._text)
+					_texts.append((_l as Label).text)
 				print("  行: ", _texts)
 				print("    行尺寸=", _child.size, " 可见=", _child.is_visible_in_tree())
 			elif _child is Label:
-				print("  文案: ", (_child as Label)._text)
+				print("  文案: ", (_child as Label).text)
 		# 面板整体可视图
 		print("  面板 size=", _panel.size, " 可见=", _panel.is_visible_in_tree())
 		print("  Board 子节点=", _panel.get("board").get_child_count())
@@ -88,7 +88,7 @@ func Run() -> void:
 				var _labels2: Array = _child.find_children("*", "Label", true, false)
 				var _texts2: Array = []
 				for _l in _labels2:
-					_texts2.append((_l as Label)._text)
+					_texts2.append((_l as Label).text)
 				print("  行: ", _texts2)
 		var _scroll := _panel.get("list").get_parent() as ScrollContainer
 		if _scroll != null:

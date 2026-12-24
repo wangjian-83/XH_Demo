@@ -427,7 +427,7 @@ func BonusText(bonuses: Variant) -> String:
 		# 单条加成配置 .
 		var _entry: Dictionary = _raw
 		if str(_entry.get("type", "")) == "skill":
-			_parts.append("习得 %s Lv.%d" % [str(_entry.get("skillId", "")), int(_entry.get("level", 1))])
+			_parts.append("习得 %s Lv.%d" % [str(_entry.get("skillId", "")), maxi(1, int(_entry.get("level", 1)))])
 			continue
 		# 属性键名 .
 		var _key := str(_entry.get("key", ""))

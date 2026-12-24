@@ -27,7 +27,7 @@ func Run() -> void:
 	var _agilityButton: Button = null
 	for _child in _view.get("recipeBox").get_children():
 		if _child is Button:
-			var _text := str((_child as Button)._text)
+			var _text := str((_child as Button).text)
 			_labels.append(_text)
 			if _text.contains("左手套") and _text == "左手套 · 属性":
 				_agilityButton = _child
@@ -43,9 +43,9 @@ func Run() -> void:
 	if _agilityButton != null:
 		_agilityButton.pressed.emit()
 		await get_tree().process_frame
-	Check(str(_view.get("detailName")._text).contains("左手套")
-		and str(_view.get("detailName")._text).contains("属性"), "详情显示部位与类型")
-	Check(str(_view.get("enchantTargetLabel")._text).contains("左手套"), "目标提示明确左手套")
+	Check(str(_view.get("detailName").text).contains("左手套")
+		and str(_view.get("detailName").text).contains("属性"), "详情显示部位与类型")
+	Check(str(_view.get("enchantTargetLabel").text).contains("左手套"), "目标提示明确左手套")
 	_view.Close()
 	Finish()
 

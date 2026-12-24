@@ -37,7 +37,7 @@ func Run() -> void:
 	var _map: Dictionary = view.get("loader").get("Map")
 	var _w := int(view.get("loader").get("MapW"))
 	var _h := int(view.get("loader").get("MapH"))
-	var _specs: Dictionary = view.get("loader").get("ObjectStream")._specs()
+	var _specs: Dictionary = view.get("loader").get("ObjectStream").Specs()
 	var _objs: Dictionary = view.get("loader").get("ObjectsByCell")
 	var _target := Vector2i(-1, -1)
 	for _y in range(0, _h):

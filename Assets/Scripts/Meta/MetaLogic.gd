@@ -422,12 +422,38 @@ static func EnemyUnit(enemyId: String, base: Dictionary, level: int, uid: String
 	_stats["thorns"] = float(_stats.get("thorns", 0.0))
 	# 收集去重后的技能 id .
 	var _skillIds: Array = []
-	# 先收敌人自带技能 .
-	for _skillId in base.get("skills", []):
-		# 统一技能 id 文本 .
-		var _key := ConstDefine.IdText(_skillId)
-		if not _skillIds.has(_key):
-			_skillIds.append(_key)
+	# 技能到显式等级映射 .
+	var _skillLevels: Dictionary = {}
+	# 敌人自带技能配置原始值：字典=技能到等级，数组=技能 id 或带等级条目 .
+	var _rawSkills: Variant = base.get("skills", {})
+	if _rawSkills is Dictionary:
+		for _rawId in (_rawSkills as Dictionary).keys():
+			# 统一技能 id 文本 .
+			var _key := ConstDefine.IdText(_rawId)
+			if _key.is_empty():
+				continue
+			if not _skillIds.has(_key):
+				_skillIds.append(_key)
+			_skillLevels[_key] = maxi(int(_skillLevels.get(_key, 0)),
+				maxi(1, int((_rawSkills as Dictionary)[_rawId])))
+	elif _rawSkills is Array:
+		for _rawEntry in (_rawSkills as Array):
+			# 当前条目的技能 id 与显式等级 .
+			var _key := ""
+			var _entryLevel := 0
+			if _rawEntry is Dictionary:
+				var _entry: Dictionary = _rawEntry
+				_key = ConstDefine.IdText(_entry.get("skillId", _entry.get("id", "")))
+				if _entry.has("level"):
+					_entryLevel = maxi(1, int(_entry["level"]))
+			else:
+				_key = ConstDefine.IdText(_rawEntry)
+			if _key.is_empty():
+				continue
+			if not _skillIds.has(_key):
+				_skillIds.append(_key)
+			if _entryLevel > 0:
+				_skillLevels[_key] = maxi(int(_skillLevels.get(_key, 0)), _entryLevel)
 	# 叠加敌方式神装备修正 .
 	for _raw in equipment:
 		if not (_raw is Dictionary):
@@ -443,7 +469,7 @@ static func EnemyUnit(enemyId: String, base: Dictionary, level: int, uid: String
 	var _skills: Array = []
 	# 每个技能转成带等级的条目 .
 	for _skillId in _skillIds:
-		_skills.append({"id": _skillId, "level": 1})
+		_skills.append({"id": _skillId, "level": maxi(1, int(_skillLevels.get(_skillId, 1)))})
 	# 按固定字段组装敌人单位 .
 	var _unit := {
 		"uid": uid,

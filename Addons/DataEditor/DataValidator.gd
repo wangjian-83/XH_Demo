@@ -200,6 +200,10 @@ static func BuildIndexes(tables: Dictionary, findings: Array) -> Dictionary:
 					continue
 				_index[_pool] = (_data as Dictionary)[_key]
 		else:
+			# 自定义编辑器规则表（值轴 / 知识库）不是行记录，没有行 id，不建行索引
+			if _kind == SCHEMA.KIND_SINGLE and not str(_table.get("editor", "")).is_empty():
+				_indexes[_tableId] = _index
+				continue
 			# 列表型表的行数组.
 			var _rows: Array = []
 			if _kind == SCHEMA.KIND_SINGLE:
@@ -931,6 +935,12 @@ static func ValidateSkills(rows: Array, indexes: Dictionary, findings: Array) ->
 		var _skill: Dictionary = _row
 		# 当前技能 id.
 		var _skillId := str(_skill.get("id", ""))
+		# 技能自身等级, 缺省 1, 最低 1 .
+		if _skill.has("level"):
+			if not IsNumber(_skill["level"]):
+				Add(findings, LEVEL_ERROR, "skills", _skillId, "level", "技能等级应为数字")
+			elif int(_skill["level"]) < 1:
+				Add(findings, LEVEL_WARNING, "skills", _skillId, "level", "技能等级应不小于 1：" + str(_skill["level"]))
 		# 最小射程.
 		var _minRange := int(_skill.get("minRange", 0))
 		# 最大射程.
@@ -1248,6 +1258,11 @@ static func ValidateAffixes(rows: Array, indexes: Dictionary, findings: Array) -
 				var _skillChance := float(_skillRow["chance"])
 				if _skillChance < 0.0 or _skillChance > 1.0:
 					Add(findings, LEVEL_WARNING, "affixes", _affixId, "skills", "技能触发几率应在 0~1：" + str(_skillChance))
+			if _skillRow.has("level"):
+				if not IsNumber(_skillRow["level"]):
+					Add(findings, LEVEL_ERROR, "affixes", _affixId, "skills", "技能等级应为数字")
+				elif int(_skillRow["level"]) < 1:
+					Add(findings, LEVEL_WARNING, "affixes", _affixId, "skills", "技能等级应不小于 1：" + str(_skillRow["level"]))
 		if not _skillRows.is_empty() and not KNOWN_TRIGGER_TYPES.has(_trigger):
 			Add(findings, LEVEL_ERROR, "affixes", _affixId, "trigger", "有附加技能时触发时机应为 attack 或 hit")
 		# 词条绑定的装备部位文本.
@@ -1314,7 +1329,7 @@ static func ValidateCombatRules(rules: Dictionary, findings: Array) -> void:
 	CheckRange(findings, "combatRules", _ruleId, rules, "minHitRate", "maxHitRate", "命中率")
 	CheckRange(findings, "combatRules", _ruleId, rules, "minCritRate", "maxCritRate", "暴击率")
 	# 遍历需要检查 0 到 1 范围的概率和比例键.
-	for _key in ["counterChance", "comboChanceBase", "comboChanceStep", "comboChanceMin", "reactChance", "comboMinRatio"]:
+	for _key in ["counterChance", "comboChanceBase", "comboChanceStep", "comboChanceMin", "reactChance", "comboMinRatio", "skillLevelBonus"]:
 		if rules.has(_key) and IsNumber(rules[_key]):
 			# 当前键对应的数值.
 			var _value := float(rules[_key])

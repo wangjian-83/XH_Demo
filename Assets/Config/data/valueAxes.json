@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "desc": "通用值轴规则表：关系库与需求库共用。axes 里加一条轴即生效，events 里加一条事件即生效，代码不点名任何轴。decayMode=toward 表示向 initial 回落/回涨，down 表示只向下衰减；decay 是这条轴是否随时间衰减的总开关（缺省 true）。seeds 是成对的初始关系（键为 持有者>对象，值为各轴初值），没列出的按各轴 initial。",
+  "axes": {
+    "affection": {
+      "label": "好感",
+      "min": -100,
+      "max": 100,
+      "initial": 0,
+      "decayPerMinute": 0.0,
+      "decayMode": "toward",
+      "decay": false
+    },
+    "trust": {
+      "label": "信任",
+      "min": -100,
+      "max": 100,
+      "initial": 0,
+      "decayPerMinute": 0.0,
+      "decayMode": "toward",
+      "decay": false
+    },
+    "fear": {
+      "label": "恐惧",
+      "min": 0,
+      "max": 100,
+      "initial": 0,
+      "decayPerMinute": 1.0,
+      "decayMode": "toward",
+      "decay": true
+    },
+    "grudge": {
+      "label": "怨气",
+      "min": 0,
+      "max": 100,
+      "initial": 0,
+      "decayPerMinute": 1.0,
+      "decayMode": "toward",
+      "decay": true
+    }
+  },
+  "events": {
+    "gift": {
+      "affection": 8,
+      "trust": 2
+    },
+    "insult": {
+      "affection": -10,
+      "grudge": 8
+    },
+    "taunt": {
+      "affection": -6,
+      "grudge": 6
+    },
+    "soothe": {
+      "affection": 4,
+      "grudge": -6
+    },
+    "attacked": {
+      "fear": 15,
+      "affection": -12,
+      "grudge": 10
+    },
+    "talk": {
+      "affection": 1
+    },
+    "reunion": {
+      "affection": 6,
+      "trust": 3
+    }
+  },
+  "seeds": {
+    "5>4": {
+      "grudge": 20,
+      "fear": 10
+    },
+    "6>4": {
+      "grudge": 10,
+      "fear": 5
+    },
+    "4>6": {
+      "grudge": 10
+    },
+    "4>5": {
+      "affection": -10,
+      "grudge": 5
+    },
+    "12>13": {
+      "affection": 10
+    },
+    "13>12": {
+      "affection": -15,
+      "grudge": 15
+    }
+  }
+}

@@ -2,7 +2,7 @@ class_name ClockLogic
 extends RefCounted
 
 # 时钟纯计算层：昼夜换算，小数小时，昼夜判定，压色系数，天数与日期文本。
-# 只做数学与格式化，不持有状态，不发信号，不碰节点；昼夜多长由调用方算好传进来。
+# 只做数学与格式化，不持有状态，不发信号，不碰节点；昼夜多长、天亮天黑几点起由调用方传进来。
 
 
 # 一个游戏小时多少现实秒：一圈 24 小时摊在「白天+夜晚」这段现实时间里。
@@ -19,15 +19,34 @@ static func NightHourOf(dayMinutes: float, nightMinutes: float) -> float:
 	return fmod(ClockModelDefine.DAY_HOUR + _share, ClockModelDefine.HOURS_PER_DAY)
 
 
-# 黄昏/黎明各占交界前这么多个游戏小时；白天或夜晚本身不足 1 小时就跟着缩，免得两段重叠。
-static func TransitionHours(dayMinutes: float, nightMinutes: float) -> float:
+# 黄昏渐暗的小时数：从 duskHour 到入夜点；duskHour 不在白天里时退回按比例过渡。
+static func DuskHoursOf(dayMinutes: float, nightMinutes: float, duskHour: float) -> float:
 	# 昼夜总现实分钟数 .
 	var _cycle := dayMinutes + nightMinutes
+	# 入夜钟点 .
+	var _nightHour := NightHourOf(dayMinutes, nightMinutes)
+	if IsDayAt(duskHour, _nightHour):
+		return maxf(Clockwise(duskHour, _nightHour), 0.0)
 	# 白天对应的小时数 .
 	var _dayHours := ClockModelDefine.HOURS_PER_DAY * dayMinutes / _cycle
 	# 夜晚对应的小时数 .
 	var _nightHours := ClockModelDefine.HOURS_PER_DAY * nightMinutes / _cycle
-	return minf(ClockModelDefine.TRANSITION_HOURS, minf(_dayHours, _nightHours))
+	return minf(ClockModelDefine.FALLBACK_TRANSITION_HOURS, minf(_dayHours, _nightHours))
+
+
+# 黎明渐亮的小时数：从 dawnHour 到白天起点；dawnHour 不在夜里时退回按比例过渡。
+static func DawnHoursOf(dayMinutes: float, nightMinutes: float, dawnHour: float) -> float:
+	# 昼夜总现实分钟数 .
+	var _cycle := dayMinutes + nightMinutes
+	# 入夜钟点 .
+	var _nightHour := NightHourOf(dayMinutes, nightMinutes)
+	if not IsDayAt(dawnHour, _nightHour):
+		return maxf(Clockwise(dawnHour, ClockModelDefine.DAY_HOUR), 0.0)
+	# 白天对应的小时数 .
+	var _dayHours := ClockModelDefine.HOURS_PER_DAY * dayMinutes / _cycle
+	# 夜晚对应的小时数 .
+	var _nightHours := ClockModelDefine.HOURS_PER_DAY * nightMinutes / _cycle
+	return minf(ClockModelDefine.FALLBACK_TRANSITION_HOURS, minf(_dayHours, _nightHours))
 
 
 # 从 from 顺时针走到 to 走了几个钟点。
@@ -46,23 +65,24 @@ static func IsDayAt(hour: float, nightHour: float) -> bool:
 		< Clockwise(ClockModelDefine.DAY_HOUR, nightHour)
 
 
-# 0.0 = 白天全亮，1.0 = 夜晚全暗；入夜前，天亮前各过渡 transition 个小时。
-static func DarknessAt(hour: float, nightHour: float, transition: float) -> float:
+# 0.0 = 白天全亮，1.0 = 夜晚全暗；入夜前 dusk 小时逐渐变暗，天亮前 dawn 小时逐渐变亮。
+static func DarknessAt(hour: float, nightHour: float, dusk: float, dawn: float) -> float:
 	# 白天持续小时数 .
 	var _dayLength := Clockwise(ClockModelDefine.DAY_HOUR, nightHour)
 	# 当前时间在昼夜循环里的位置 .
 	var _pos := Clockwise(ClockModelDefine.DAY_HOUR, hour)
-	# 没有过渡时间时直接按白天或黑夜返回 .
-	if transition <= 0.0:
-		return 0.0 if _pos < _dayLength else 1.0
 	if _pos >= _dayLength:
+		# 夜里：黎明过渡从夜晚收尾 dawn 小时处开始变亮，其余全暗 .
+		if dawn <= 0.0:
+			return 1.0
 		# 黎明过渡开始的小时位置 .
-		var _dawnStart := ClockModelDefine.HOURS_PER_DAY - transition
+		var _dawnStart := ClockModelDefine.HOURS_PER_DAY - dawn
 		if _pos >= _dawnStart:
-			return 1.0 - (_pos - _dawnStart) / transition
+			return clampf(1.0 - (_pos - _dawnStart) / dawn, 0.0, 1.0)
 		return 1.0
-	if _pos >= _dayLength - transition:
-		return (_pos - (_dayLength - transition)) / transition
+	# 白天：入夜前 dusk 小时从全亮渐变到全暗 .
+	if dusk > 0.0 and _pos >= _dayLength - dusk:
+		return clampf((_pos - (_dayLength - dusk)) / dusk, 0.0, 1.0)
 	return 0.0
 
 

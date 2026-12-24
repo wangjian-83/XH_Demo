@@ -19,6 +19,7 @@
   "randomRange": 0.05,
   "healRandomRange": 0.0,
   "minDamage": 1.0,
+  "skillLevelBonus": 0.1,
   "minAbnormalChance": 0.0,
   "maxAbnormalChance": 1.0,
   "frightenedDamageBonus": -0.5,

@@ -20,7 +20,7 @@ func Run() -> void:
 	Kernel.Saves.MarkDirty()
 	Kernel.Saves.Flush()
 	Check(await Kernel.Boot(), "Kernel.boot")
-	var _skills: Dictionary = (Kernel.GetService("skills") as SkillService).all()
+	var _skills: Dictionary = (Kernel.GetService("skills") as SkillService).All()
 	_skills["tShapeUi"] = {
 		"id": "tShapeUi", "name": "测试方阵", "desc": "形状测试",
 		"category": "special", "target": "enemy", "targetSide": "enemy",

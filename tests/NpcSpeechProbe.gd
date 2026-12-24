@@ -72,8 +72,8 @@ func Run() -> void:
 	var _vendorId := str((_vendorUnit.get("obj", {}) as Dictionary).get("id", ""))
 
 	# say_line：按 ID 取词 → 出泡泡；返回 expects_response / line_id。
+	# 不调 markers.Tick：无头下说话人 token 不可见, Tick 会把气泡当"看不见的人"丢掉。
 	var _meta: Dictionary = _speech.call("SayLine", _vendorId, "vendor.retort", _rogueId)
-	_markers.call("Tick", 0.01, {})
 	var _vendorText := BubbleText(_markers, _vendorId)
 	Check(not _vendorText.is_empty(), "say_line 按 ID 出泡泡")
 	Check(InLineVariants("vendor.retort", _vendorText),
@@ -81,11 +81,16 @@ func Run() -> void:
 	Check(bool(_meta.get("expectsResponse", false)), "回怼行 expects_response=true")
 	Check(str(_meta.get("lineId", "")) == "vendor.retort", "回传的是行 ID 不是文本")
 
-	# 未知 ID：走默认行，不崩。
+	# 未知 ID：先看说话人自己的分块有没有词, 没有才落 vendor.default; 总之不崩且有话说。
 	var _unknownMeta: Dictionary = _speech.call("SayLine", _rogueId, "no.such.line", "")
-	_markers.call("Tick", 0.01, {})
-	Check(str(_unknownMeta.get("lineId", "")) == "vendor.default", "未知 ID 走默认行")
-	Check(not BubbleText(_markers, _rogueId).is_empty(), "未知 ID 也有泡泡（默认行文本）")
+	var _unknownLine := str(_unknownMeta.get("lineId", ""))
+	Check(_unknownLine == "vendor.default" or _unknownLine == "no.such.line",
+		"未知 ID 走分块或兜底行（%s）" % _unknownLine)
+	Check(not BubbleText(_markers, _rogueId).is_empty(), "未知 ID 也有泡泡")
+	# 说话人没有分块词时, 未知 ID 必须落到 vendor.default
+	var _bareMeta: Dictionary = _speech.call("SayLine", "npcNoBlock", "no.such.line", "")
+	Check(str(_bareMeta.get("lineId", "")) == "vendor.default",
+		"无分块的说话人遇未知 ID 落 vendor.default（%s）" % str(_bareMeta.get("lineId", "")))
 
 	Finish()
 

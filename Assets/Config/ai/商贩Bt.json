@@ -154,9 +154,42 @@
                   "children": [
                     {
                       "id": "trInNight",
-                      "type": "isNight",
+                      "type": "condition",
                       "props": {
-                        "note": "天黑了"
+                        "any": [
+                          {
+                            "check": "isNight"
+                          },
+                          {
+                            "all": [
+                              {
+                                "check": "gte",
+                                "left": "hour",
+                                "value": 18.5
+                              },
+                              {
+                                "check": "lt",
+                                "left": "dayRoll",
+                                "value": 0.7
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "check": "gte",
+                                "left": "hour",
+                                "value": 20
+                              },
+                              {
+                                "check": "lt",
+                                "left": "dayRoll",
+                                "value": 0.9
+                              }
+                            ]
+                          }
+                        ],
+                        "note": "天黑回家：18:30 起按每人当天随机数先回约七成，20:00 再放到约九成，21:00 逻辑入夜由 isNight 全员兜底。"
                       }
                     },
                     {
@@ -195,7 +228,10 @@
                         "hold": 4,
                         "focus": 4.5,
                         "stateName": "soothe",
-                        "note": "切到安抚"
+                        "note": "切到安抚",
+                        "targetTags": [
+                          "npc"
+                        ]
                       }
                     }
                   ]
@@ -251,9 +287,42 @@
                   "children": [
                     {
                       "id": "trSnNight",
-                      "type": "isNight",
+                      "type": "condition",
                       "props": {
-                        "note": "天黑了"
+                        "any": [
+                          {
+                            "check": "isNight"
+                          },
+                          {
+                            "all": [
+                              {
+                                "check": "gte",
+                                "left": "hour",
+                                "value": 18.5
+                              },
+                              {
+                                "check": "lt",
+                                "left": "dayRoll",
+                                "value": 0.7
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "check": "gte",
+                                "left": "hour",
+                                "value": 20
+                              },
+                              {
+                                "check": "lt",
+                                "left": "dayRoll",
+                                "value": 0.9
+                              }
+                            ]
+                          }
+                        ],
+                        "note": "天黑回家：18:30 起按每人当天随机数先回约七成，20:00 再放到约九成，21:00 逻辑入夜由 isNight 全员兜底。"
                       }
                     },
                     {
@@ -318,7 +387,10 @@
                         "hold": 4,
                         "focus": 4.5,
                         "stateName": "soothe",
-                        "note": "走到发怒的人身边劝解"
+                        "note": "走到发怒的人身边劝解",
+                        "targetTags": [
+                          "npc"
+                        ]
                       }
                     }
                   ]

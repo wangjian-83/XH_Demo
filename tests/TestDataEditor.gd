@@ -146,8 +146,8 @@ func TestRoundtrip(store: STORE) -> void:
 		if _parsed.parse(_text) != OK:
 			_failed.append(_tableId + ":parse")
 			continue
-		SCHEMA.NormalizeIntData({_tableId: _parsed._data})
-		var _again := JSON.stringify(_parsed._data, "\t", false)
+		SCHEMA.NormalizeIntData({_tableId: _parsed.data})
+		var _again := JSON.stringify(_parsed.data, "\t", false)
 		if _again != _text:
 			_failed.append(_tableId + ":diff")
 	Check(_failed.is_empty(), "%d 张表序列化往返一致（失败：%s）" % [SCHEMA.AllTables().size(), " / ".join(_failed)])

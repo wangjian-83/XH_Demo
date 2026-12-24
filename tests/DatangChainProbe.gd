@@ -37,7 +37,7 @@ func _initialize() -> void:
 		"personality": "grumpy", "hp": 1.0, "maxHp": 1.0}
 	# 1) 寇仲夜行遇宋玉致 → perform/subdue，带第一句台词与 insult
 	var _ctx := {"isDay": false, "isNight": true, "stateTime": 0.0, "roll": 0.5,
-		"npcDists": {"npcSongYuzhi": 3.0}, "npcDist": 3.0, "selfState": ""}
+		"npcDists": {"13": 3.0}, "npcDist": 3.0, "selfState": ""}
 	var _first: Dictionary = _service.ChooseIntent(_kz, _ctx)
 	var _act: Dictionary = _first.get("action", {})
 	Check(str(_first.get("state", "")) == "subdue", "寇仲遇宋玉致 → 状态 subdue")
@@ -78,9 +78,9 @@ func _initialize() -> void:
 	var _npcAi := {}
 	for _row in _npcs:
 		if _row is Dictionary:
-			_npcAi[str((_row as Dictionary).get("id", ""))] = str((_row as Dictionary).get("ai", ""))
-	Check(str(_npcAi.get("npcKouZhong", "")) == "寇仲Bt", "npcs.json 寇仲 ai 引用 寇仲Bt")
-	Check(str(_npcAi.get("npcSongYuzhi", "")) == "宋玉致Bt", "npcs.json 宋玉致 ai 引用 宋玉致Bt")
+			_npcAi[ConstDefine.IdText((_row as Dictionary).get("id", ""))] = str((_row as Dictionary).get("ai", ""))
+	Check(str(_npcAi.get("12", "")) == "寇仲Bt", "npcs.json 寇仲 ai 引用 寇仲Bt")
+	Check(str(_npcAi.get("13", "")) == "宋玉致Bt", "npcs.json 宋玉致 ai 引用 宋玉致Bt")
 	var _world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
 		"res://Assets/Resources/MapData/world.json"))
 	var _inGroup: Array = []
@@ -89,7 +89,7 @@ func _initialize() -> void:
 			for _el in ((_raw as Dictionary).get("elements", []) as Array):
 				if _el is Dictionary and str((_el as Dictionary).get("kind", "")) == "npc":
 					_inGroup.append(str((_el as Dictionary).get("npc", "")))
-	Check(_inGroup.has("npcKouZhong") and _inGroup.has("npcSongYuzhi"),
+	Check(_inGroup.has("12") and _inGroup.has("13"),
 		"world.json 的 grp_datatang 里放了寇仲/宋玉致（%s）" % str(_inGroup))
 	# 5) 事件过期时钟：ExpireEvents 的参数要写进成员时钟；世界跑过 10 秒后投递的事件仍按 10+ttl 到期
 	var _svc2 = AISERVICE_SCRIPT.new()

@@ -65,8 +65,24 @@ const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
 const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
 # NPC 世界门面脚本预加载
 const NPC_WORLD := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
-# 世界标记脚本预加载
+# 地点库门面脚本预加载, 核心代码只拿门面, 不直接依赖库实现
+const PLACE_MGR := preload("res://Assets/Scripts/AI/libraries/place/PlaceMgr.gd")
+# 关系库门面, 供 NpcCtx 喂近邻关系轴快照
+const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
+# 知识库门面：念知识动作按 NPC int id 与知识类别 int id 取内容
+const KNOWLEDGE_MGR := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeMgr.gd")
+# 角色范围名单（四类角色 id→名称/类别），范围快照显示名用
+const ROLE_SCOPE := preload("res://Assets/Scripts/AI/RoleScope.gd")
+# 方位纯计算
+const DIRECTION_LOGIC := preload("res://Assets/Scripts/Adventure/DirectionLogic.gd")
+# 地点库真实实现脚本, 只在本视图装配地点库时创建, 开关关掉时门面保持空壳
+const PLACE_SERVICE := preload("res://Assets/Scripts/AI/libraries/place/PlaceService.gd")
+# NPC 世界标记脚本预加载
 const WORLD_MARKERS := preload("res://Assets/Scripts/Adventure/WorldMarkers.gd")
+# 交互形状脚本预加载, 取建筑大门格偏移
+const INTERACT_SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.gd")
+# 建筑在屋名单字段名（实例上的运行时列表：{id, name}）
+const BUILDING_INSIDE_KEY := "insideNpcs"
 
 const NAME_TAGS := preload("res://Assets/Scripts/Adventure/WorldNameTags.gd")
 # NPC 对白层脚本预加载
@@ -275,12 +291,188 @@ var grid:
 		CallArg("set__grid", value)
 
 
+# 建筑形状表, 转发到宿主读写, 取建筑大门格用
+var interactShapes:
+	get:
+		var _v: Variant = Call("get__interact_shapes")
+		return _v if _v is Dictionary else {}
+	set(value):
+		CallArg("set__interact_shapes", value)
+
+
 # 英雄当前格子, 转发到宿主读写
 var HeroCell:
 	get:
 		return Call("get__hero_cell")
 	set(value):
 		CallArg("set__hero_cell", value)
+
+# ---- 范围快照（关系 / 目标用，四类：受控角色、NPC、怪、精英）----
+# 怪物/精英范围缓存刷新间隔（秒）
+const SCOPE_SCAN_REFRESH_SECONDS := 0.5
+# 怪物/精英近邻缓存（来自物件仓库，type=monster）
+var scopeMonsterCache: Array = []
+# 怪物/精英按块分桶（块 32 格，与活跃窗口同一套块坐标），近邻扫描只查附近几块
+var scopeMonsterByBlock: Dictionary = {}
+# 缓存刷新时刻（毫秒）
+var scopeMonsterCacheAtMs := -100000
+# 敌人名 → 角色表 int id 文本（ScopeMonsterRows 刷新时建立一次）
+var scopeHeroIdByName: Dictionary = {}
+
+
+# 怪物/精英范围行：{id, variant=角色表 int id, name, cell, kind, tags}；每 0.5 秒从物件仓库重建一次 .
+func ScopeMonsterRows() -> Array:
+	var _now := Time.get_ticks_msec()
+	if _now - scopeMonsterCacheAtMs < int(SCOPE_SCAN_REFRESH_SECONDS * 1000.0):
+		return scopeMonsterCache
+	scopeMonsterCacheAtMs = _now
+	scopeMonsterCache = []
+	scopeMonsterByBlock = {}
+	if ObjectStore == null:
+		return scopeMonsterCache
+	# 角色表 名字→id（同名怪共享同一角色 id）
+	if scopeHeroIdByName.is_empty():
+		var _heroesPath := "res://Assets/Config/data/heroes.json"
+		if FileAccess.file_exists(_heroesPath):
+			var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(_heroesPath))
+			if _parsed is Array:
+				for _hraw in (_parsed as Array):
+					if _hraw is Dictionary:
+						var _hn := str((_hraw as Dictionary).get("name", "")).strip_edges()
+						if not _hn.is_empty():
+							scopeHeroIdByName[_hn] = ConstDefine.IdText((_hraw as Dictionary).get("id", ""))
+	for _raw in ObjectStore.All():
+		if not (_raw is Dictionary):
+			continue
+		var _obj: Dictionary = _raw
+		if str(_obj.get("type", "")) != "monster" or bool(_obj.get("hidden", false)):
+			continue
+		var _cell := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))
+		if _cell.x < 0 or _cell.y < 0:
+			continue
+		# 名字作显示；身份键 = 角色表 int id（查不到退回敌人编号）
+		var _identity := str(_obj.get("name", "")).strip_edges()
+		if _identity.is_empty():
+			_identity = str(_obj.get("enemyId", "")).strip_edges()
+		if _identity.is_empty():
+			continue
+		var _roleKey := str(scopeHeroIdByName.get(_identity, "")).strip_edges()
+		if _roleKey.is_empty():
+			_roleKey = ConstDefine.IdText(_obj.get("enemyId", _identity))
+		var _elite := str(_obj.get("teamKind", "")).strip_edges() == "elite"
+		var _row := {
+			"id": str(_obj.get("id", "")),
+			"variant": _roleKey,
+			"name": _identity,
+			"cell": _cell,
+			"kind": "elite" if _elite else "monster",
+			"tags": ["elite", "enemy"] if _elite else ["monster", "enemy"],
+			"angry": false,
+		}
+		scopeMonsterCache.append(_row)
+		# 按 32 格块分桶，供近邻扫描快速取附近块
+		var _block := Vector2i(_cell.x >> 5, _cell.y >> 5)
+		if not scopeMonsterByBlock.has(_block):
+			scopeMonsterByBlock[_block] = []
+		(scopeMonsterByBlock[_block] as Array).append(_row)
+	return scopeMonsterCache
+
+
+# 四类角色范围快照（供 NPC 与怪/精英共用）：附近 NPC / 受控角色 / 怪 / 精英，
+# 条目字段 id / variant(身份键) / cell / dist / angry / name / kind / tags .
+func ScopeScan(cell: Vector2i, radius: float) -> Array:
+	var _out: Array = []
+	if cell.x < 0:
+		return _out
+	# 社交查询只访问活跃窗口中的邻近单位。
+	refreshNpcActiveWindow()
+	for unit in npcActiveWindow.nearbyUnits(cell, radius):
+		var _unit: Dictionary = unit
+		if bool(_unit.get("hidden", false)):
+			continue
+		# NPC 当前所在格子
+		var _unitCell: Vector2i = _unit.get("cell", Vector2i(-1, -1))
+		if _unitCell.x < 0:
+			continue
+		# NPC 到扫描中心的距离
+		var _dist := Vector2(_unitCell - cell).length()
+		if _dist > radius:
+			continue
+		# 当前情绪是否为愤怒
+		var _angry := false
+		if AIMgr.IsLive() and AIMgr.Instance.has_method("CurrentEmotion"):
+			_angry = str(AIMgr.Instance.CurrentEmotion(NpcActor(_unit))) == "angry"
+		# NPC 对应的物件数据；身份键 = 人物表 int id（IdText）
+		var _obj: Dictionary = _unit.get("obj", {})
+		var _identity := ConstDefine.IdText(_obj.get("variant", ""))
+		_out.append({
+			# 快照字段, 编号/身份键(int id 文本)/格子/距离/是否愤怒/名字/类别
+			"id": str(_obj.get("id", "")),
+			"variant": _identity,
+			"cell": _unitCell,
+			"dist": _dist,
+			"angry": _angry,
+			"name": str(_obj.get("name", "")),
+			"kind": "npc",
+			"tags": ["npc"],
+		})
+	# 受控角色（玩家角色）：唯一身份，身份键 = 角色表 int id
+	var _heroCell: Vector2i = HeroCell
+	var _heroKey := ControlledRoleScopeKey()
+	if _heroCell.x >= 0 and not _heroKey.is_empty():
+		var _heroDist := Vector2(_heroCell - cell).length()
+		if _heroDist <= radius:
+			_out.append({
+				"id": "hero:" + _heroKey,
+				"variant": _heroKey,
+				"cell": _heroCell,
+				"dist": _heroDist,
+				"angry": false,
+				"name": ROLE_SCOPE.LabelOf(_heroKey),
+				"kind": "player",
+				"tags": ["player"],
+			})
+	# 怪 / 精英：按名字身份给条目（同名多只各自一条, 距离按最近那只生效）；只遍历半径覆盖到的 32 格块
+	ScopeMonsterRows()
+	var _span := maxi(int(ceilf(maxf(radius, 0.0))), 0)
+	var _minBlock := Vector2i((cell.x - _span) >> 5, (cell.y - _span) >> 5)
+	var _maxBlock := Vector2i((cell.x + _span) >> 5, (cell.y + _span) >> 5)
+	for _by in range(_minBlock.y, _maxBlock.y + 1):
+		for _bx in range(_minBlock.x, _maxBlock.x + 1):
+			var _bucket: Variant = scopeMonsterByBlock.get(Vector2i(_bx, _by), null)
+			if not (_bucket is Array):
+				continue
+			for _raw in (_bucket as Array):
+				var _entry: Dictionary = _raw
+				var _mcell: Vector2i = _entry.get("cell", Vector2i(-1, -1))
+				var _mdist := Vector2(_mcell - cell).length()
+				if _mdist > radius:
+					continue
+				_out.append({
+					"id": str(_entry.get("id", "")),
+					"variant": str(_entry.get("variant", "")),
+					"cell": _mcell,
+					"dist": _mdist,
+					"angry": false,
+					"name": str(_entry.get("name", "")),
+					"kind": str(_entry.get("kind", "monster")),
+					"tags": (_entry.get("tags", []) as Array).duplicate(),
+				})
+	return _out
+
+
+# 受控角色在关系库/范围名单里的身份键：角色表 int id（IdText）；保存里受控 id 可能是角色名，查表换 id .
+func ControlledRoleScopeKey() -> String:
+	var _roleId := ControlledRoleId()
+	if _roleId.is_empty():
+		return ""
+	if DataMgr.IsLive():
+		var _row: Dictionary = DataMgr.Instance.Hero(_roleId)
+		if not _row.is_empty():
+			return ConstDefine.IdText(_row.get("id", _roleId))
+	# 保存里已是数字 id 时直接归一，否则退回原名（避免空串）
+	var _numeric := ConstDefine.IdText(_roleId)
+	return _numeric
 
 
 # 英雄移动速度像素值, 转发到宿主读写
@@ -349,6 +541,13 @@ var npcRng = RandomNumberGenerator.new()
 
 # NPC 对白层实例
 var npcSpeech = null
+
+
+# 地点库真实服务实例, 没挂上时为空, 门面此时是空壳
+var placeService = null
+
+# 建筑表行缓存, 进屋校验模型 npcs 默认名单用, 首次访问时读一次
+var buildingRowsCache: Array = []
 
 
 # NPC 单位表, 按对象编号索引
@@ -454,6 +653,10 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 			"fearSpeedBonus": AI_MOD_FEAR_SPEED_DEFAULT,
 			"angerWanderRadiusBonus": AI_MOD_ANGER_RADIUS_DEFAULT,
 		},
+		# 扩展库开关段, 默认都开
+		"libraries": {
+			"place": true,
+		},
 	}
 	if FileAccess.file_exists(path):
 		# 解析 AI 配置文件内容
@@ -488,6 +691,14 @@ func AISettings(path: String = AI_SETTINGS_PATH) -> Dictionary:
 					if (_mod as Dictionary).has(_key) \
 							and ((_mod as Dictionary)[_key] is int or (_mod as Dictionary)[_key] is float):
 						_target[_key] = (_mod as Dictionary)[_key]
+			# 取出扩展库开关段, 逐项按布尔覆盖
+			var _libs: Variant = _data.get("libraries", null)
+			if _libs is Dictionary:
+				# 默认的扩展库开关字典
+				var _libTarget: Dictionary = _settings["libraries"]
+				for _key in _libTarget.keys():
+					if (_libs as Dictionary).has(_key) and ((_libs as Dictionary)[_key] is bool):
+						_libTarget[_key] = (_libs as Dictionary)[_key]
 	aiLod = _settings
 	aiLodHysteresis = maxi(int(_settings.get("viewHysteresisCells", AI_LOD_HYSTERESIS_DEFAULT)), 0)
 	return aiLod
@@ -518,6 +729,16 @@ func isNpcActive(unit: Dictionary) -> bool:
 	refreshNpcActiveWindow()
 	var obj: Dictionary = unit.get("obj", {})
 	return npcActiveWindow.activeUnits.has(str(obj.get("id", "")))
+
+
+# 按物件判 NPC 是否在屋里（隐藏中），交互服务用它拦住进屋的人。
+func IsNpcObjHidden(obj: Dictionary) -> bool:
+	if str(obj.get("type", "")) != "npc":
+		return false
+	var _unit: Variant = NpcUnits.get(str(obj.get("id", "")), null)
+	if not (_unit is Dictionary):
+		return false
+	return bool((_unit as Dictionary).get("hidden", false))
 
 
 # 感知只对活跃窗口内的 NPC 运行。
@@ -553,6 +774,7 @@ func NpcWitnessBattle() -> void:
 # 收尾, 退出场景树时收走 AI 大脑与气泡, 由组合根按顺序调用, 先于音频收尾
 func Teardown() -> void:
 	npcActiveWindow.clear()
+	TeardownNpcPlace()
 	if sim != null:
 		sim.DisposeNpcAI()
 	npcBrain = null
@@ -595,6 +817,14 @@ func SetupNpcBrain() -> void:
 		if not ClockMgr.IsLive() or clock == null:
 			return true
 		return bool(clock.IsDay())
+	# 注入游戏日序号回调, 行为树按它取 NPC 当天随机数
+	_world.DayIndex = func() -> int:
+		if not ClockMgr.IsLive() or clock == null:
+			return 0
+		return int(clock.DaysElapsed())
+	# 当前受控角色的角色编号（关系库按角色记录事件来源，不写 player/npc 类型字面量）
+	_world.ControlledRoleId = func() -> String:
+		return ControlledRoleScopeKey()
 	_world.InRain = func(cell: Vector2i) -> bool:
 		return fnCellInRain.call(cell)
 	# 数据缓存, 世界每秒刷新一份快照, 执行器读缓存而不扫仓库, 与怪物门面保持一致
@@ -608,42 +838,10 @@ func SetupNpcBrain() -> void:
 	_world.talk = func(payload: Dictionary) -> void:
 		Kernel.Events.Dispatch(Topics.NPC_TALK_REQUESTED, payload)
 	# 社交近邻快照, 执行器只判断最近是谁和距离多远, 这里负责产出快照,
-	# 是否愤怒取情绪层当前情绪, 阈值由情绪配置决定, 隐藏中的 NPC 不进入快照
+	# 是否愤怒取情绪层当前情绪, 阈值由情绪配置决定, 隐藏中的 NPC 不进入快照;
+	# 范围含四类：受控角色 / NPC / 怪 / 精英（怪同名多只给多条, 执行器按身份取最近）
 	_world.NpcScan = func(cell: Vector2i, radius: float) -> Array:
-		# 社交近邻快照结果列表
-		var _out: Array = []
-		if cell.x < 0:
-			return _out
-		# 社交查询只访问活跃窗口中的邻近单位。
-		refreshNpcActiveWindow()
-		for unit in npcActiveWindow.nearbyUnits(cell, radius):
-			var _unit: Dictionary = unit
-			if bool(_unit.get("hidden", false)):
-				continue
-			# NPC 当前所在格子
-			var _unitCell: Vector2i = _unit.get("cell", Vector2i(-1, -1))
-			if _unitCell.x < 0:
-				continue
-			# NPC 到扫描中心的距离
-			var _dist := Vector2(_unitCell - cell).length()
-			if _dist > radius:
-				continue
-			# 当前情绪是否为愤怒
-			var _angry := false
-			if AIMgr.IsLive() and AIMgr.Instance.has_method("CurrentEmotion"):
-				_angry = str(AIMgr.Instance.CurrentEmotion(NpcActor(_unit))) == "angry"
-			# NPC 对应的物件数据
-			var _obj: Dictionary = _unit.get("obj", {})
-			_out.append({
-				# 快照字段, 编号/变体/格子/距离/是否愤怒/名字
-				"id": str(_obj.get("id", "")),
-				"variant": str(_obj.get("variant", "")),
-				"cell": _unitCell,
-				"dist": _dist,
-				"angry": _angry,
-				"name": str(_obj.get("name", "")),
-			})
-		return _out
+		return ScopeScan(cell, radius)
 	# 可破坏物快照, 只认仓库里的物件, 建筑和树与石灯都算在内, 距离按锚点格计算, 不展开占地
 	_world.PropScan = func(cell: Vector2i, radius: float) -> Array:
 		# 可破坏物快照结果列表
@@ -702,6 +900,26 @@ func SetupNpcBrain() -> void:
 		return DrawsInFront(occ, token)
 	_world.AlphaAt = func(texture: Texture2D, drawn: Rect2, local: Vector2) -> float:
 		return objectsMod.AlphaAt(texture, drawn, local)
+	# 进屋/出屋：改绑定建筑的在屋名单并派发消息，执行器只发动作，名单和事件归视图
+	_world.NpcEnterBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
+		OnNpcEnterBuilding(unit, buildingCell)
+	_world.NpcLeaveBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
+		OnNpcLeaveBuilding(unit, buildingCell)
+	# 地点库回调：按种类找最近物件实例、求实例的可站落脚格、取各地点最近距离表
+	_world.PlaceNearest = func(kind: String, from: Vector2i) -> Dictionary:
+		return PLACE_MGR.Instance.Nearest(kind, from)
+	_world.PlaceStandCell = func(hit: Dictionary, selfObj: Dictionary) -> Vector2i:
+		return PlaceStandCell(hit, selfObj)
+	_world.PlaceDistances = func(from: Vector2i) -> Dictionary:
+		return PLACE_MGR.Instance.Distances(from)
+	# 关系库回调：按角色 id 取关系轴表，关系库拔掉时门面返回空表
+	_world.RelationValues = func(holder: String, target: String) -> Dictionary:
+		return RELATION_MGR.Instance.Values(holder, target)
+	# 知识库回调：按 NPC 表 int id 与类别 int id 取可念出的内容（同类别多候选按分值挑），拔库时返回空串
+	_world.KnowledgeText = func(npcId: int, typeId: int, scoreValues: Dictionary) -> String:
+		return KNOWLEDGE_MGR.Instance.PickText(npcId, typeId, scoreValues)
+	# 装配地点库, 开关关掉或仓库没就绪时门面保持空壳
+	SetupNpcPlace()
 	# AI 细节档位判定, 执行器带上一拍档位进来, 进退档位的滞回判断放在视图侧
 	_world.ViewTier = func(cell: Vector2i, wasNear: bool) -> int:
 		return AIViewTier(cell, wasNear)
@@ -730,6 +948,9 @@ func SetupNpcBrain() -> void:
 	# 台词显示闭包, 转调对白层按编号取词并显示, 执行器只读取返回的是否期待回应
 	_world.SayLine = func(speakerId: String, lineId: String, targetId: String) -> Dictionary:
 		return npcSpeech.SayLine(speakerId, lineId, targetId) if npcSpeech != null else {}
+	# 念知识显示闭包：直接说一段已取出的知识内容, 返回时长元数据
+	_world.SayText = func(speakerId: String, text: String, targetId: String) -> Dictionary:
+		return npcSpeech.SayText(speakerId, text, targetId) if npcSpeech != null else {}
 	# 对话等待: 说话人念完上一句前, 听话人也站住面向说话人, 不先走开
 	_world.HoldDialogue = func(npcId: String, seconds: float, sourceId: String) -> void:
 		var _unit: Dictionary = NpcUnits.get(npcId, {})
@@ -748,6 +969,104 @@ func SetupNpcBrain() -> void:
 		# actor 的 uid 格式为 npc 加视图编号加对象编号, 取出最后一段, 不属于本世界的 uid 返回空串
 		var _prefix := "npc:%d:" % get_instance_id()
 		return uid.trim_prefix(_prefix) if uid.begins_with(_prefix) else ""
+
+
+# 装配地点库：aiSettings 的 libraries.place 开关打开且物件仓库就绪时建服务并挂上门面, 否则保持空壳。
+func SetupNpcPlace() -> void:
+	TeardownNpcPlace()
+	# 地点库开关, 缺省开
+	var _on := true
+	var _libs: Variant = AISettings().get("libraries", null)
+	if _libs is Dictionary and (_libs as Dictionary).has("place"):
+		_on = bool((_libs as Dictionary)["place"])
+	if not _on or ObjectStore == null:
+		return
+	var _service = PLACE_SERVICE.new()
+	if not _service.Setup(Kernel.Assets, ObjectStore):
+		return
+	PLACE_MGR.Bind(_service)
+	placeService = _service
+	# 仓库里物件增删改后清掉地点索引, 地点查询跟仓库保持一致
+	if not ObjectStore.ObjectAdded.is_connected(OnPlaceStoreChanged):
+		ObjectStore.ObjectAdded.connect(OnPlaceStoreChanged)
+	if not ObjectStore.ObjectRemoved.is_connected(OnPlaceStoreChanged):
+		ObjectStore.ObjectRemoved.connect(OnPlaceStoreChanged)
+	if not ObjectStore.ObjectMoved.is_connected(OnPlaceStoreChanged):
+		ObjectStore.ObjectMoved.connect(OnPlaceStoreChanged)
+
+
+# 摘掉地点库：门面换回空壳, 地点查询自然返回空。
+func TeardownNpcPlace() -> void:
+	if placeService != null:
+		PLACE_MGR.Unbind(placeService)
+		placeService = null
+
+
+# 物件仓库变动回调, 只有物件类变动才清地点索引, NPC 走路不触发重建。
+func OnPlaceStoreChanged(obj: Variant = null, _second: Variant = null, _third: Variant = null) -> void:
+	if placeService == null or not (obj is Dictionary):
+		return
+	if str((obj as Dictionary).get("type", "")) == "prop":
+		placeService.Invalidate()
+
+
+# 取地点实例的可站落脚格：建筑走大门口, 没门或非建筑就贴占地一圈圈找可站格。
+# 说话人相对某类地点最近实例的方位描述, 例如「在东南边，大概 20 步远」。
+# 随机地图按当前真实布局算, 不能写死方位。
+func PlaceDirDesc(npcId: String, kind: String) -> String:
+	if npcId.is_empty() or kind.is_empty():
+		return ""
+	var _unit: Dictionary = NpcUnits.get(npcId, {}) if NpcUnits.has(npcId) else {}
+	if _unit.is_empty():
+		return ""
+	var _from: Vector2i = _unit.get("cell", Vector2i(-1, -1))
+	if _from.x < 0:
+		return ""
+	var _hit: Dictionary = PLACE_MGR.Instance.Nearest(kind, _from)
+	if _hit.is_empty():
+		return ""
+	var _to: Vector2i = _hit.get("cell", Vector2i(-1, -1))
+	return DIRECTION_LOGIC.Describe(_from, _to)
+
+
+func PlaceStandCell(hit: Dictionary, selfObj: Dictionary) -> Vector2i:
+	var _cell: Vector2i = hit.get("cell", Vector2i(-1, -1))
+	if _cell.x < 0 or ObjectStore == null:
+		return Vector2i(-1, -1)
+	var _obj: Dictionary = ObjectStore.At(_cell)
+	if _obj.is_empty():
+		return Vector2i(-1, -1)
+	# 建筑先按大门格算, 门格站不住时函数内部会退到门前最近可站格
+	var _door := BuildingDoorStandCell(_obj, _cell, selfObj)
+	if _door.x >= 0:
+		return _door
+	# 没有门的建筑和小件景物, 按占地（没登记占地就锚点一格）一圈圈往外找能站的格
+	var _parts: Dictionary = {}
+	var _offsets: Array = ObjectStore.FootprintAt(_cell)
+	if _offsets.is_empty():
+		_parts[_cell] = true
+	else:
+		for _rawOff in _offsets:
+			_parts[_cell + (_rawOff as Vector2i)] = true
+	for _ring in [1, 2, 3]:
+		var _best := Vector2i(-1, -1)
+		var _bestDist := INF
+		for _rawPart in _parts.keys():
+			var _part: Vector2i = _rawPart
+			for _dy in range(-_ring, _ring + 1):
+				for _dx in range(-_ring, _ring + 1):
+					if maxi(absi(_dx), absi(_dy)) != _ring:
+						continue
+					var _cand := _part + Vector2i(_dx, _dy)
+					if _parts.has(_cand) or not HomeCellFree(_cand, selfObj):
+						continue
+					var _dist := Vector2(_cand - _cell).length()
+					if _dist < _bestDist:
+						_bestDist = _dist
+						_best = _cand
+		if _best.x >= 0:
+			return _best
+	return Vector2i(-1, -1)
 
 
 # 装配 NPC 单位, 遍历仓库里的 NPC 物件并生成棋子与控制器
@@ -799,7 +1118,7 @@ func SetupNpcUnits() -> void:
 		# 组装 NPC 单位数据字典
 		var _unit := {
 			"obj": _obj, "row": _row, "token": _token, "sprite": _token.get_meta("sprite", null),
-			"control": _control, "cell": _cell, "home": _cell, "facing": 0,
+			"control": _control, "cell": _cell, "home": NpcHomeCell(_obj, _cell), "facing": 0,
 			# 立绘朝向, 取自 NPC 表的 artFace 字段, 缺省向左, 朝右画的图翻转方向要取反
 			"facesRight": str(_row.get("artFace", "left")).strip_edges().to_lower() == "right",
 			"timer": npcRng.randf_range(0.6, 3.2), "walking": false,
@@ -825,6 +1144,198 @@ func SetupNpcUnits() -> void:
 		npcActiveWindow.registerUnit(npcId, _unit)
 		BuildNpcXray(_unit)
 	refreshNpcActiveWindow()
+
+
+# 取 NPC 的家格：物件记了绑定建筑就取建筑占地旁的可站格, 没记或找不到时回退出生格 .
+func NpcHomeCell(obj: Dictionary, spawnCell: Vector2i) -> Vector2i:
+	# 物件记的绑定建筑锚点格, 没有绑定的独立 NPC 家就是出生格 .
+	var _bound: Variant = obj.get("homeBuilding", null)
+	if not (_bound is Array) or (_bound as Array).size() < 2:
+		return spawnCell
+	var _buildingCell := Vector2i(int((_bound as Array)[0]), int((_bound as Array)[1]))
+	if _buildingCell.x < 0 or _buildingCell.y < 0 or ObjectStore == null or grid == null:
+		return spawnCell
+	# 建筑物件不在仓库里（旧数据或被拆）时回退出生格 .
+	var _building: Dictionary = ObjectStore.At(_buildingCell)
+	var _buildingType := str(_building.get("type", ""))
+	if _buildingType != "prop" and _buildingType != "town" and _buildingType != "building":
+		return spawnCell
+	# 家 = 绑定建筑的大门口：取建筑形状里画的门格，门格不可站就退门前半平面找可站格（与点击进屋落点同口径）。
+	var _doorCell := BuildingDoorStandCell(_building, _buildingCell, obj)
+	if _doorCell.x >= 0:
+		return _doorCell
+	# 建筑没画门或门格被占/不可走时，退回贴着建筑占地一圈圈往外找能站的格 .
+	var _parts := {}
+	var _offsets: Array = ObjectStore.FootprintAt(_buildingCell)
+	if _offsets.is_empty():
+		_parts[_buildingCell] = true
+	else:
+		for _rawOff in _offsets:
+			_parts[_buildingCell + (_rawOff as Vector2i)] = true
+	# 出生格本来就贴着建筑且能站时沿用出生格, 旧数据行为不变 .
+	if HomeCellFree(spawnCell, obj) and HomeNearBuilding(spawnCell, _parts):
+		return spawnCell
+	# 贴着建筑占地一圈圈往外找能站的格, 先一圈再两圈 .
+	for _ring in [1, 2]:
+		for _rawPart in _parts.keys():
+			var _part: Vector2i = _rawPart
+			for _dy in range(-_ring, _ring + 1):
+				for _dx in range(-_ring, _ring + 1):
+					if maxi(absi(_dx), absi(_dy)) != _ring:
+						continue
+					var _cand := _part + Vector2i(_dx, _dy)
+					if _parts.has(_cand):
+						continue
+					if HomeCellFree(_cand, obj):
+						return _cand
+	return spawnCell
+
+
+# 取建筑物件大门口可站的格：门格可站就用门格，门格在障碍脚印里（画在门板上）就退到门前最近的可站格 .
+func BuildingDoorStandCell(building: Dictionary, buildingCell: Vector2i, selfObj: Dictionary) -> Vector2i:
+	if interactShapes.is_empty():
+		return Vector2i(-1, -1)
+	var _shape: Dictionary = INTERACT_SHAPES.ShapeOf(interactShapes, INTERACT_SHAPES.KeyOf(building))
+	if _shape.is_empty():
+		return Vector2i(-1, -1)
+	var _door: Variant = INTERACT_SHAPES.DoorOf(_shape)
+	if not (_door is Vector2):
+		return Vector2i(-1, -1)
+	var _doorCell := Vector2i(roundi((_door as Vector2).x), roundi((_door as Vector2).y)) + buildingCell
+	if HomeCellFree(_doorCell, selfObj):
+		return _doorCell
+	# 门格站不住（门板红格）时，在门格周围一圈圈找可站格，优先门前方向（画面下方 dy >= 0）
+	for _ring in [1, 2, 3]:
+		var _best := Vector2i(-1, -1)
+		var _bestFront := false
+		var _bestSide := 1 << 30
+		for _dy in range(-_ring, _ring + 1):
+			for _dx in range(-_ring, _ring + 1):
+				if maxi(absi(_dx), absi(_dy)) != _ring:
+					continue
+				var _cand := _doorCell + Vector2i(_dx, _dy)
+				if not HomeCellFree(_cand, selfObj):
+					continue
+				var _front := _dy >= 0
+				var _side := absi(_dx)
+				if _best.x < 0 or (_front and not _bestFront) or (_front == _bestFront and _side < _bestSide):
+					_best = _cand
+					_bestFront = _front
+					_bestSide = _side
+		if _best.x >= 0:
+			return _best
+	return Vector2i(-1, -1)
+
+
+# 建筑模型行的 npcs 默认名单（数据编辑器建筑表按类型填的 NPC 列表）是否允许这个 NPC 进入。
+func BuildingModelAllows(building: Dictionary, npcVariant: String) -> bool:
+	if npcVariant.is_empty():
+		return false
+	if buildingRowsCache.is_empty():
+		buildingRowsCache = INTERACT_SHAPES.LoadBuildingRows()
+	var _variant := str(building.get("variant", "")).strip_edges()
+	var _key := INTERACT_SHAPES.KeyOf(building)
+	for _raw in buildingRowsCache:
+		if not (_raw is Dictionary):
+			continue
+		var _row: Dictionary = _raw
+		var _rowVariant := str(_row.get("variant", "")).strip_edges()
+		var _rowTag := str(_row.get("tag", "")).strip_edges()
+		var _rowName := str(_row.get("name", "")).strip_edges()
+		if _rowVariant != _variant and _rowTag != _key and _rowName != _key:
+			continue
+		var _list: Variant = _row.get("npcs", [])
+		return _list is Array and (_list as Array).has(npcVariant)
+	return false
+
+
+# 进屋：在绑定建筑的在屋名单里记一条（id + 名字），列出当前在屋的 NPC，并发进屋消息。
+func OnNpcEnterBuilding(unit: Dictionary, buildingCell: Vector2i) -> void:
+	if ObjectStore == null:
+		return
+	var _building: Dictionary = ObjectStore.At(buildingCell)
+	if _building.is_empty():
+		return
+	# 只有建筑模型 npcs 绑定名单里的 NPC 才能进这栋楼（实例绑定名单 + 建筑模型行的默认名单）。
+	var _obj: Dictionary = unit.get("obj", {})
+	var _variant := str(_obj.get("variant", ""))
+	var _bound: Array = _building.get("npcs", []) if _building.get("npcs", []) is Array else []
+	if not _bound.has(_variant) and not BuildingModelAllows(_building, _variant):
+		return
+	# 在屋名单记 {id, name}，同一个 id 只记一条。
+	var _inside: Array = _building.get(BUILDING_INSIDE_KEY, [])
+	if not (_inside is Array):
+		_inside = []
+	# 遍历已有条目，已存在就直接返回（幂等）
+	var _npcId := str(_obj.get("id", ""))
+	for _raw in _inside:
+		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == _npcId:
+			return
+	_inside.append({"id": _npcId, "name": str(_obj.get("name", "")),
+		"variant": _variant})
+	_building[BUILDING_INSIDE_KEY] = _inside
+	# 进屋消息
+	Kernel.Events.Dispatch(Topics.NPC_ENTERED_BUILDING, {
+		"npcId": _npcId, "npcName": str(_obj.get("name", "")),
+		"buildingId": str(_building.get("id", "")),
+		"buildingName": str(_building.get("name", "")),
+		"buildingCell": [buildingCell.x, buildingCell.y],
+		"insideCount": _inside.size(),
+		"inside": _inside.duplicate(true),
+	})
+
+
+# 出屋：从绑定建筑的在屋名单里移除并发出门消息，进过屋才会走到这里。
+func OnNpcLeaveBuilding(unit: Dictionary, buildingCell: Vector2i) -> void:
+	if ObjectStore == null:
+		return
+	var _building: Dictionary = ObjectStore.At(buildingCell)
+	if _building.is_empty():
+		return
+	var _obj: Dictionary = unit.get("obj", {})
+	var _npcId := str(_obj.get("id", ""))
+	var _inside: Array = _building.get(BUILDING_INSIDE_KEY, [])
+	if not (_inside is Array) or _inside.is_empty():
+		return
+	var _removed := false
+	for _i in range(_inside.size() - 1, -1, -1):
+		var _raw: Variant = _inside[_i]
+		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == _npcId:
+			_inside.remove_at(_i)
+			_removed = true
+	if not _removed:
+		return
+	_building[BUILDING_INSIDE_KEY] = _inside
+	Kernel.Events.Dispatch(Topics.NPC_LEFT_BUILDING, {
+		"npcId": _npcId, "npcName": str(_obj.get("name", "")),
+		"buildingId": str(_building.get("id", "")),
+		"buildingName": str(_building.get("name", "")),
+		"buildingCell": [buildingCell.x, buildingCell.y],
+		"insideCount": _inside.size(),
+		"inside": _inside.duplicate(true),
+	})
+
+
+# 判断格子是不是贴着建筑占地格（切比雪夫距离 ≤ 1） .
+func HomeNearBuilding(cell: Vector2i, parts: Dictionary) -> bool:
+	for _rawPart in parts.keys():
+		var _part: Vector2i = _rawPart
+		if maxi(absi(cell.x - _part.x), absi(cell.y - _part.y)) <= 1:
+			return true
+	return false
+
+
+# 判断格子能不能当家的落点：界内, 不在寻路障碍里, 也没被别的物件占着 .
+func HomeCellFree(cell: Vector2i, selfObj: Dictionary) -> bool:
+	if not WORLD_LOGIC.InBounds(cell, MapW, MapH):
+		return false
+	if grid != null and grid.is_point_solid(cell):
+		return false
+	if ObjectStore != null:
+		var _at: Variant = ObjectStore.At(cell)
+		if _at is Dictionary and not (_at as Dictionary).is_empty() and not is_same(_at, selfObj):
+			return false
+	return true
 
 
 # NPC 黄色透视环, 与玩家白环共用同一份轮廓补齐算法, 只更换颜色与宿主
@@ -1178,6 +1689,20 @@ func NpcAIIdOf(obj: Dictionary, row: Dictionary) -> String:
 	return npcBrain.NpcAIIdOf(obj, row)
 
 
+# 内景关闭后一次性对齐：每个 NPC 下一拍强制向 AI 要一次意图，按当前时间与天气重新决策，
+# 冻结期间没走的短冷却一并清掉，长时长动作（坐/睡/工作剩余时间）保留。
+func AlignNpcIntentAfterInterior() -> void:
+	for _key in NpcUnits.keys():
+		var _unit: Dictionary = NpcUnits[_key]
+		if _unit.is_empty():
+			continue
+		_unit["aiHold"] = 0.0
+		_unit["aiIdle"] = 0.0
+		_unit["aiRepath"] = 0.0
+		_unit["aiAskNow"] = true
+		_unit["aiAskAcc"] = 0.0
+
+
 # 每拍向 AI 服务要一次意图, 把动作翻成挑目标格并交给点击移动控制器寻路
 func TickNpcAI(unit: Dictionary, delta: float) -> void:
 	if sim != null:
@@ -1202,6 +1727,14 @@ func NpcWalkTo(unit: Dictionary, target: Vector2i) -> bool:
 # 取日常 AI 的 actor, uid 带世界实例前缀, 行为树进度按 uid 记录
 func NpcActor(unit: Dictionary) -> Dictionary:
 	return npcBrain.NpcActor(unit)
+
+
+# 当前受控角色的角色编号（角色表 id）；没有队伍模块或未选角色时为空串
+func ControlledRoleId() -> String:
+	var _team = teamMod
+	if _team == null or not is_instance_valid(_team):
+		return ""
+	return str(_team.ControlledId).strip_edges()
 
 
 # 取日常 AI 的上下文, 距离按格计算, 时钟取顶部时钟, 对话状态记录是否正在对话
@@ -1403,9 +1936,11 @@ func OnDialogueStarted(payload: Variant = null) -> void:
 	if AIMgr.IsLive() and AIMgr.Instance.has_method("ApplyEmotionEvent"):
 		# 取该 NPC 对应的 actor
 		var _actor := NpcActor(_unit)
+		# 关系对象 = 玩家当前受控角色（按角色表 int id 记，与范围名单/种子同一身份键）
+		var _roleId := ControlledRoleScopeKey()
 		if _today >= 0 and _lastDay >= 0 and _today - _lastDay >= ReunionDays():
-			AIMgr.Instance.ApplyEmotionEvent(_actor, "reunion")
-		AIMgr.Instance.ApplyEmotionEvent(_actor, "talk")
+			AIMgr.Instance.ApplyEmotionEvent(_actor, "reunion", _roleId)
+		AIMgr.Instance.ApplyEmotionEvent(_actor, "talk", _roleId)
 	if _today >= 0:
 		_unit["lastTalkDay"] = _today
 
@@ -1437,7 +1972,13 @@ func OnEmotionEvent(payload: Variant = null) -> void:
 			_unit = NpcUnits[_npcId] as Dictionary
 	if _unit.is_empty() or not isNpcActive(_unit) or not AIMgr.IsLive() or not AIMgr.Instance.has_method("ApplyEmotionEvent"):
 		return
-	AIMgr.Instance.ApplyEmotionEvent(NpcActor(_unit), _eventId)
+	# 来源角色 id：sourceId 是来源 NPC 的对象编号，换算成 NPC 表 id，关系库按角色记账
+	var _sourceRole := ""
+	var _payloadSourceId := str((payload as Dictionary).get("sourceId", "")).strip_edges()
+	if not _payloadSourceId.is_empty() and NpcUnits.has(_payloadSourceId):
+		var _sourceUnit: Dictionary = NpcUnits[_payloadSourceId]
+		_sourceRole = str(NpcActor(_sourceUnit).get("npcId", "")).strip_edges()
+	AIMgr.Instance.ApplyEmotionEvent(NpcActor(_unit), _eventId, _sourceRole)
 	# 被搭话或被安抚时记下说话方, 执行器停住并面向对方, 对话不是各说各话
 	if payload is Dictionary:
 		# 说话方编号
@@ -1671,7 +2212,7 @@ func isNpcInPlayerSight(npcId: String) -> bool:
 	return Rect2(Vector2.ZERO, MapClip.size).intersects(tokenRect)
 
 
-# 装配 NPC 对白层, 台词表来自 data/npcSpeech.json 的 lines 段
+# 装配 NPC 对白层, 台词表来自 data/npcSpeech.json (按 NPC 分块 + lines 公共兜底)
 func SetupNpcSpeech() -> void:
 	if npcSpeech != null:
 		npcSpeech.clear()
@@ -1687,6 +2228,26 @@ func SetupNpcSpeech() -> void:
 	print("NPC_SPEECH active lines=%d" % (
 			(_lines as Dictionary).size() if _lines is Dictionary else 0))
 	npcSpeech = NPC_SPEECH.new()
+	# 当前状态名回调, 取单位字典里的行为状态名
+	var _stateOf := func(npcId: String) -> String:
+		var _unit: Dictionary = NpcUnits.get(npcId, {})
+		return str(_unit.get("aiState", ""))
+	# 当前情绪回调, 取情绪层的当前情绪
+	var _emotionOf := func(npcId: String) -> String:
+		if not AIMgr.IsLive():
+			return "calm"
+		var _unit: Dictionary = NpcUnits.get(npcId, {})
+		if _unit.is_empty() or npcBrain == null:
+			return "calm"
+		return str(AIMgr.Instance.CurrentEmotion(npcBrain.NpcActor(_unit)))
+	# 当前情绪分值回调，供对白候选权重打分
+	var _emotionValuesOf := func(npcId: String) -> Dictionary:
+		if not AIMgr.IsLive():
+			return {}
+		var _unit: Dictionary = NpcUnits.get(npcId, {})
+		if _unit.is_empty() or npcBrain == null:
+			return {}
+		return AIMgr.Instance.EmotionValues(npcBrain.NpcActor(_unit))
 	npcSpeech.Setup(NpcUnits, _data,
 		func(npcId: String, text: String, seconds: float, tone: String,
 				speakerName: String, targetName: String, targetId: String) -> void:
@@ -1698,7 +2259,9 @@ func SetupNpcSpeech() -> void:
 			var _who := speakerName if not speakerName.is_empty() else npcId
 			if not targetName.is_empty():
 				_who += "对" + targetName
-			hudMod.PushChat(_who + "：" + text, "world", "", speakerName, targetName))
+			hudMod.PushChat(_who + "：" + text, "world", "", speakerName, targetName),
+		_emotionOf, _stateOf, func(npcId: String, kind: String) -> String:
+			return PlaceDirDesc(npcId, kind), _emotionValuesOf)
 
 
 ## 物件事件接线, 封格与解封和占地规则已在模拟层处理完再外发,

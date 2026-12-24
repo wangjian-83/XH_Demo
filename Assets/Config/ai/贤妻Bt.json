@@ -73,6 +73,39 @@
           ]
         },
         {
+          "id": "relAvoidGrudge",
+          "type": "sequence",
+          "props": {
+            "note": "关系驱动：对附近某人怨气够高就躲开（relationNear 命中把目标记到黑板 target.npc，flee 沿用目标）"
+          },
+          "children": [
+            {
+              "id": "relAvoidNear",
+              "type": "relationNear",
+              "props": {
+                "axis": "grudge",
+                "compare": "gte",
+                "value": 30,
+                "radius": 8,
+                "direction": "self",
+                "key": "",
+                "writeTarget": true,
+                "note": "我对他怨气 ≥ 30（默认种子低于 30 不触发；反复被羞辱/攻击后怨气上来才躲开，附近有关系的对象同名怪取最近）"
+              }
+            },
+            {
+              "id": "relAvoidAct",
+              "type": "action",
+              "props": {
+                "action": "flee",
+                "speed": 140,
+                "stateName": "avoid",
+                "note": "远离这个目标（目标随黑板 target.npc）"
+              }
+            }
+          ]
+        },
+        {
           "id": "lineCalm",
           "type": "sequence",
           "props": {

@@ -161,6 +161,12 @@ const FIELD_DAY_MINUTES := "dayMinutes"
 # 夜晚时长字段键 .
 const FIELD_NIGHT_MINUTES := "nightMinutes"
 
+# 天黑渐变起点钟点字段键 .
+const FIELD_DUSK_HOUR := "duskHour"
+
+# 天亮渐变起点钟点字段键 .
+const FIELD_DAWN_HOUR := "dawnHour"
+
 
 
 # 调参字段键 .

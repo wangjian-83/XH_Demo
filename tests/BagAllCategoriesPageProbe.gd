@@ -52,7 +52,7 @@ func Run() -> void:
 	for _cat in ["blueprint", "material", "character", "skill", "artifact", "talent", "heart"]:
 		var _added := 0
 		for _f in _fillers:
-			if str(_f._cat) != _cat:
+			if str(_f["cat"]) != _cat:
 				continue
 			_holey.AddItem(str(_f.tag), 1)
 			_added += 1

@@ -25,6 +25,13 @@
         "desc": "优先级选择：和选择一样，但子节点按「优先级」数字从大到小排，数字相同才看连线顺序。"
       },
       {
+        "id": "scoreSelector",
+        "label": "按分选择",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "按分选择：先淘汰条件不成立的分支，再按候选自己的基础分 + 性格/心情权重算分，取最高分或按分加权随机；同一阶段用同一个随机 roll，结果稳定。"
+      },
+      {
         "id": "condition",
         "label": "条件",
         "group": "叶子",
@@ -100,6 +107,24 @@
     "叶子"
   ],
   "nodeFields": {
+    "scoreSelector": [
+      {
+        "key": "mode",
+        "label": "选择方式",
+        "type": "enum",
+        "default": "max",
+        "options": [
+          {
+            "value": "max",
+            "label": "取分最高"
+          },
+          {
+            "value": "weighted",
+            "label": "按分加权随机"
+          }
+        ]
+      }
+    ],
     "repeat": [
       {
         "key": "times",
@@ -145,6 +170,23 @@
     "min": -999,
     "max": 999
   },
+  "btScoreFields": [
+    {
+      "key": "baseScore",
+      "label": "基础分（候选本身自带的分数）",
+      "type": "float",
+      "default": 0,
+      "min": -9999,
+      "max": 9999,
+      "step": 0.1
+    },
+    {
+      "key": "scoreWeights",
+      "label": "性格 / 心情权重（合得来正数，合不来负数）",
+      "type": "scoreWeights",
+      "default": {}
+    }
+  ],
   "checks": [
     {
       "id": "gt",
@@ -566,12 +608,34 @@
               "label": "威胁者"
             }
           ]
+        },
+        {
+          "key": "target",
+          "label": "威胁目标（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
         }
       ],
       "units": [
         "daily"
       ],
-      "desc": "逃跑：背向威胁或雨区高速飞离一段时长，不触发战斗。"
+      "desc": "逃跑：背离目标（或雨区）高速飞离一段时长，不触发战斗；目标写身份或类别（多选）或沿用黑板目标。"
     },
     {
       "id": "wander",
@@ -585,6 +649,22 @@
           "min": 1,
           "max": 60,
           "suffix": "格"
+        },
+        {
+          "key": "radiusRef",
+          "label": "半径随分值变化（留空 = 固定半径）",
+          "type": "scoreRef",
+          "default": ""
+        },
+        {
+          "key": "radiusScale",
+          "label": "每分增减格数",
+          "type": "float",
+          "default": 0.0,
+          "min": -5,
+          "max": 5,
+          "step": 0.05,
+          "suffix": "格/分"
         },
         {
           "key": "anchor",
@@ -629,12 +709,34 @@
       "units": [
         "daily"
       ],
-      "desc": "闲逛：在给定半径内挑一个能站的格子走过去，到了歇一会儿再挑下一格。中心可以是出生格或当前位置。"
+      "desc": "闲逛：在给定半径内挑一个能站的格子走过去，到了歇一会儿再挑下一格。半径可填固定值，也可填「随分值变化」引用情绪分（如开心越大走得越远，没分值回退固定半径）。"
     },
     {
       "id": "chase",
       "label": "追踪",
       "fields": [
+        {
+          "key": "target",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
         {
           "key": "speed",
           "label": "速度",
@@ -686,6 +788,28 @@
       "label": "顶上去开战",
       "fields": [
         {
+          "key": "target",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
           "key": "speed",
           "label": "速度",
           "type": "float",
@@ -735,6 +859,13 @@
           "defaultY": 0
         },
         {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
+        },
+        {
           "key": "arrive",
           "label": "到达半径",
           "type": "float",
@@ -764,6 +895,28 @@
       "id": "follow",
       "label": "跟随",
       "fields": [
+        {
+          "key": "target",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
         {
           "key": "stop",
           "label": "贴身距离",
@@ -891,6 +1044,28 @@
       "label": "驻点",
       "fields": [
         {
+          "key": "target",
+          "label": "警戒目标（留空 = 黑板目标 / 怪物门面目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
           "key": "point",
           "label": "驻守点（格）",
           "type": "point",
@@ -923,7 +1098,7 @@
       "units": [
         "daily"
       ],
-      "desc": "驻点：走到指定点站住，并在警戒半径内转向。"
+      "desc": "驻点：走到指定点站住，并在警戒半径内转向目标（身份 / 类别多选 / 黑板目标）；没写目标时怪沿用怪物门面目标，居民不转向。"
     },
     {
       "id": "face",
@@ -931,23 +1106,29 @@
       "fields": [
         {
           "key": "target",
-          "label": "朝向",
-          "type": "enum",
-          "default": "actor",
-          "options": [
-            {
-              "value": "actor",
-              "label": "主角"
-            },
-            {
-              "value": "point",
-              "label": "指定点"
-            }
-          ]
+          "label": "朝向对象（留空 = 黑板目标 / 当前目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
         },
         {
           "key": "point",
-          "label": "指定点（朝向选「指定点」时生效）",
+          "label": "指定点（可选，填了就一直朝这个点）",
           "type": "point",
           "xKey": "x",
           "yKey": "y",
@@ -959,7 +1140,7 @@
       "units": [
         "daily"
       ],
-      "desc": "转向：朝向主角或指定格点，不移动。"
+      "desc": "转向：朝向动作目标（身份 / 类别多选 / 黑板目标 / 当前目标）或指定格点，不移动；都没写就不动。"
     },
     {
       "id": "sit",
@@ -974,6 +1155,13 @@
           "optional": true,
           "defaultX": 0,
           "defaultY": 0
+        },
+        {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
         },
         {
           "key": "duration",
@@ -1009,6 +1197,13 @@
           "defaultY": 0
         },
         {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
+        },
+        {
           "key": "duration",
           "label": "睡多久",
           "type": "range",
@@ -1040,6 +1235,13 @@
           "optional": true,
           "defaultX": 0,
           "defaultY": 0
+        },
+        {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
         },
         {
           "key": "duration",
@@ -1075,6 +1277,13 @@
           "defaultY": 0
         },
         {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
+        },
+        {
           "key": "duration",
           "label": "吃多久",
           "type": "range",
@@ -1106,6 +1315,13 @@
           "optional": true,
           "defaultX": 0,
           "defaultY": 0
+        },
+        {
+          "key": "place",
+          "label": "地点种类（留空 = 按坐标点）",
+          "type": "place",
+          "default": "",
+          "auto": false
         },
         {
           "key": "duration",
@@ -1149,9 +1365,69 @@
       "desc": "说一句：按台词 ID 从台词池取文本、语气和时长，显示头顶泡泡并进聊天框。回应时目标留空 = 当前事件来源；主动开口时选一个目标；没有目标就是独白。AI 层只存 ID，不存文本。"
     },
     {
+      "id": "recite",
+      "label": "念知识",
+      "fields": [
+        {
+          "key": "category",
+          "label": "知识类型",
+          "type": "knowledgeType",
+          "default": 0
+        },
+        {
+          "key": "target",
+          "label": "对谁说（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "hold",
+          "label": "念完停留",
+          "type": "float",
+          "default": 3,
+          "min": 0,
+          "max": 3600,
+          "step": 0.5,
+          "suffix": "秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "念知识：按知识类型查说话人自己的类别→条目索引，有就说该条目的公共内容（气泡/聊天），面向可选目标；没配该类型就不说，动作失败，树继续走下一分支。什么时候念哪类由树上的条件决定，动作本身不判断情景。"
+    },
+    {
       "id": "talk",
       "label": "交谈",
       "fields": [
+        {
+          "key": "target",
+          "label": "交谈对象（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
         {
           "key": "dist",
           "label": "触发距离",
@@ -1166,7 +1442,7 @@
       "units": [
         "daily"
       ],
-      "desc": "交谈：主角靠近到给定距离时发出搭话请求；地面怪只转向。"
+      "desc": "交谈：目标靠近到触发距离时发出搭话请求（身份 / 类别多选 / 黑板目标）；地面怪只转向。"
     },
     {
       "id": "provoke",
@@ -1174,9 +1450,15 @@
       "fields": [
         {
           "key": "target",
-          "label": "目标 NPC（留空 = 黑板目标 / 最近）",
-          "type": "npc",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
           "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
         },
         {
           "key": "dist",
@@ -1252,7 +1534,7 @@
       "units": [
         "daily"
       ],
-      "desc": "挑衅：走到目标 NPC 面前挑逗，目标收到 insult 事件（涨怒），自己收到 taunt。目标留空则在搜索半径内找最近的。"
+      "desc": "挑衅：走到目标 NPC 面前挑逗，目标收到 insult 事件（涨怒），自己收到 taunt。目标可写身份或类别（多选）在搜索半径内找最近的；都没写就沿用黑板目标，都没有就不动。"
     },
     {
       "id": "soothe",
@@ -1260,9 +1542,15 @@
       "fields": [
         {
           "key": "target",
-          "label": "目标 NPC（留空 = 黑板目标 / 最近发怒者）",
-          "type": "npc",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
           "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
         },
         {
           "key": "dist",
@@ -1366,9 +1654,15 @@
         },
         {
           "key": "target",
-          "label": "目标 NPC（留空 = 黑板目标 / 最近）",
-          "type": "npc",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
           "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
         },
         {
           "key": "targetFilter",
@@ -1740,6 +2034,58 @@
         "daily"
       ],
       "desc": "轨迹：按画好的路线或形状飞一条完整航段。点侧栏「轨迹编辑面板」可以手画路线。飞鸟专用。"
+    },
+    {
+      "id": "approach",
+      "label": "走近某人",
+      "fields": [
+        {
+          "key": "target",
+          "label": "目标（留空 = 黑板目标）",
+          "type": "scopeRole",
+          "default": ""
+        },
+        {
+          "key": "targetTags",
+          "label": "目标类别（可多选，取最近的匹配）",
+          "type": "scopeTags",
+          "default": []
+        },
+        {
+          "key": "dist",
+          "label": "搜索半径",
+          "type": "float",
+          "default": 6,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "reach",
+          "label": "到位距离",
+          "type": "float",
+          "default": 2,
+          "min": 0.5,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "speed",
+          "label": "速度",
+          "type": "float",
+          "default": 90,
+          "min": 0,
+          "max": 4000,
+          "step": 5,
+          "suffix": "像素/秒"
+        }
+      ],
+      "units": [
+        "daily"
+      ],
+      "desc": "走近某人：走到目标（身份 / 类别多选 / 黑板目标）到位距离内站住并面向对方，不发任何情绪事件也不开口；都没写/没命中就不动。"
     }
   ],
   "knownKeyNames": {
@@ -1789,6 +2135,10 @@
     {
       "key": "cd.*",
       "label": "冷却标记（冷却节点自己写）"
+    },
+    {
+      "key": "relation.*",
+      "label": "对社交目标的关系值（关系库每拍写入，轴名来自数据表 valueAxes.json，行为图只读）"
     }
   ],
   "unitTypes": [
@@ -1912,6 +2262,14 @@
     {
       "id": "hour",
       "label": "当前小时（0~24）",
+      "type": "number",
+      "units": [
+        "daily"
+      ]
+    },
+    {
+      "id": "dayRoll",
+      "label": "当天随机数（0~1，每人每天固定）",
       "type": "number",
       "units": [
         "daily"

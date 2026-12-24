@@ -72,33 +72,36 @@ func Interact(service, obj: Dictionary, heroCell: Vector2i) -> bool:
 
 # 取建筑表行, 先查地图物件里的 buildings, 再查数据表 .
 func BuildingEntry(service, obj: Dictionary) -> Dictionary:
-	# 优先用道具变体名当建筑编号 .
-	var _id := str(obj.get("variant", ""))
-	if _id.is_empty():
-		_id = str(obj.get("type", ""))
+	# 物件上的身份键: 变体名, 类型, 显示名 (随机地图面板存的是建筑行的 tag 或名称)
+	var _ids: Array = []
+	for _rawKey in [obj.get("variant", ""), obj.get("type", ""), obj.get("name", "")]:
+		var _keyText := str(_rawKey).strip_edges()
+		if not _keyText.is_empty() and not _ids.has(_keyText):
+			_ids.append(_keyText)
 	# 取地图物件里的建筑列表 .
 	var _rows: Variant = service.Interactables().get("buildings", [])
 	if _rows is Array:
 		# 遍历地图物件里的建筑条目 .
 		for _raw in _rows:
-			if _raw is Dictionary and str((_raw as Dictionary).get("buildingId", "")) == _id:
+			if _raw is Dictionary and _ids.has(str((_raw as Dictionary).get("buildingId", "")).strip_edges()):
 				# 当前建筑条目 .
 				var _entry: Dictionary = _raw
 				if not str(_entry.get("sceneId", "")).is_empty():
 					return _entry
-				break
 	# 再遍历数据表里的建筑行 .
 	for _raw in service.DataBuildings():
 		if not (_raw is Dictionary):
 			continue
 		# 当前建筑行 .
 		var _row: Dictionary = _raw
-		# 取建筑行的变体名 .
-		var _variant := str(_row.get("variant", ""))
-		# 行的身份键, 优先变体名, 其次 tag 和名称 .
-		var _rowKey := _variant if not _variant.is_empty() else str(_row.get("tag", _row.get("name", "")))
+		# 行的身份键任一与物件身份对上即可: 变体名, tag, 名称, id
+		var _matched := false
+		for _rowField in ["variant", "tag", "name", "id"]:
+			if _ids.has(str(_row.get(_rowField, "")).strip_edges()):
+				_matched = true
+				break
 		# 没配室内场景的行不算可访问, 避免入口挂上去又说没场景 .
-		if _rowKey == _id and not str(_row.get("sceneId", "")).is_empty():
+		if _matched and not str(_row.get("sceneId", "")).is_empty():
 			return _row
 	return {}
 

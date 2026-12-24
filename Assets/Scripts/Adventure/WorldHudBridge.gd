@@ -143,6 +143,36 @@ var host: Dictionary = {}
 # 注入 host 字典完成装配
 func Setup(host: Dictionary) -> void:
 	self.host = host
+	# 进屋/出屋消息写进底栏事件框
+	Kernel.Events.Subscribe(Topics.NPC_ENTERED_BUILDING, OnNpcEnteredBuilding, 0, false, self)
+	Kernel.Events.Subscribe(Topics.NPC_LEFT_BUILDING, OnNpcLeftBuilding, 0, false, self)
+
+
+# 退树时退掉本模块的订阅
+func _exit_tree() -> void:
+	Kernel.Events.UnsubscribeOwner(self)
+
+
+# 进屋消息写进底栏事件框
+func OnNpcEnteredBuilding(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _p: Dictionary = payload
+	PushEvent("%s进了%s" % [str(_p.get("npcName", "")), _BuildingName(_p)])
+
+
+# 出屋消息写进底栏事件框
+func OnNpcLeftBuilding(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _p: Dictionary = payload
+	PushEvent("%s离开了%s" % [str(_p.get("npcName", "")), _BuildingName(_p)])
+
+
+# 取消息里的建筑名, 缺失时用建筑兜底
+func _BuildingName(p: Dictionary) -> String:
+	var _name := str(p.get("buildingName", ""))
+	return _name if not _name.is_empty() else "建筑"
 
 
 # 无参调用 host 里的回调

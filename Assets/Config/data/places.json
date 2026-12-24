@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "desc": "地点库种类表：每个地点种类对应物件表里的一组变体，物件仓库里 type 为 prop 且 variant 命中的实例即该地点。世界地图上不另画地点层。",
+  "kinds": [
+    {
+      "kind": "inn",
+      "name": "客栈",
+      "variants": [
+        "inn"
+      ]
+    },
+    {
+      "kind": "cottage",
+      "name": "茅屋",
+      "variants": [
+        "cottage"
+      ]
+    },
+    {
+      "kind": "pavilion",
+      "name": "茅亭",
+      "variants": [
+        "pavilion"
+      ]
+    },
+    {
+      "kind": "temple",
+      "name": "庙宇",
+      "variants": [
+        "temple"
+      ]
+    },
+    {
+      "kind": "tower",
+      "name": "楼阁",
+      "variants": [
+        "tower"
+      ]
+    },
+    {
+      "kind": "watchtower",
+      "name": "瞭望塔",
+      "variants": [
+        "watchtower"
+      ]
+    },
+    {
+      "kind": "paifang",
+      "name": "牌坊",
+      "variants": [
+        "paifang"
+      ]
+    },
+    {
+      "kind": "shrine",
+      "name": "石龛",
+      "variants": [
+        "shrine"
+      ]
+    },
+    {
+      "kind": "lantern",
+      "name": "石灯",
+      "variants": [
+        "lantern",
+        "streetLamp"
+      ]
+    },
+    {
+      "kind": "bonfire",
+      "name": "火堆",
+      "variants": [
+        "bonfire"
+      ]
+    },
+    {
+      "kind": "haystack",
+      "name": "草堆",
+      "variants": [
+        "haystack"
+      ]
+    }
+  ]
+}

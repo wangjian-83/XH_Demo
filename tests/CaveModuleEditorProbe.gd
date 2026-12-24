@@ -111,14 +111,14 @@ func TestPanel() -> void:
 	_toggle.emit_signal("pressed")
 	Check(not _body.visible, "再点折叠开关收起洞模块")
 	_toggle.emit_signal("pressed")
-	_panel.call("ApplyCaves", [{"caveId": "测试洞", "npc": "npcXingjiao", "x": 12, "y": 34, "npcX": 1, "npcY": 2}])
+	_panel.call("ApplyCaves", [{"caveId": "测试洞", "npc": "1", "x": 12, "y": 34, "npcX": 1, "npcY": 2}])
 	Check(_list.get_child_count() == 1, "ApplyCaves 回填 1 条洞元素")
 	var _rows: Array = _panel.call("CollectCaveRows")
 	Check(_rows.size() == 1, "CollectCaveRows 收集 1 条")
 	if _rows.size() == 1:
 		var _row: Dictionary = _rows[0]
 		Check(str(_row.get("caveId", "")) == "测试洞", "收集 caveId")
-		Check(str(_row.get("npc", "")) == "npcXingjiao", "收集附加 NPC")
+		Check(str(_row.get("npc", "")) == "1", "收集附加 NPC")
 		Check(int(_row.get("x", -1)) == 12 and int(_row.get("y", -1)) == 34, "收集洞固定坐标 X/Y")
 		Check(int(_row.get("npcX", -1)) == 1 and int(_row.get("npcY", -1)) == 2, "收集附加 NPC 局部坐标")
 	var _card = _list.get_child(0)

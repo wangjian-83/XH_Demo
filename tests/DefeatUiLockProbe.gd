@@ -24,12 +24,13 @@ class FakeData extends DataService:
 		return true
 
 
-class StubWorldView extends Node:
-	var roomMode := false
-	var loaded := false
-
-	func SetWorldFrozen(_value: bool) -> void:
-		pass
+class StubModule extends Node:
+	func Events() -> Variant:
+		return Kernel.Events
+	func Assets() -> Variant:
+		return Kernel.Assets
+	func Svc(_key: StringName) -> Variant:
+		return null
 
 
 func _ready() -> void:
@@ -60,7 +61,7 @@ func Run() -> void:
 func TestOverlayBusy() -> void:
 	var _node := DEFEAT_SCENE.instantiate()
 	add_child(_node)
-	var _hasMethod: bool = _node._hasMethod("SetBusy")
+	var _hasMethod: bool = _node.has_method("SetBusy")
 	if _hasMethod:
 		_node.SetBusy(true)
 	Check(_hasMethod and _node.reviveButton.disabled and _node.backButton.disabled,
@@ -80,8 +81,9 @@ func TestBattleEscape(_data: FakeData) -> void:
 	_tactics.defeatOverlay = _overlay
 	_tactics.finished = true
 	var _service := BATTLE_SERVICE.new()
+	_service.set("ModuleRef", StubModule.new())
 	_service.prepared = true
-	_tactics._service = _service
+	_tactics.service = _service
 	_tactics.OnBack()
 	Check(not _tactics.is_queued_for_deletion(), "战败面板存在时 Esc 不关闭战斗视图")
 	_tactics.queue_free()
@@ -97,8 +99,9 @@ func TestBattleDoubleRevive(data: FakeData) -> void:
 	_tactics.defeatOverlay = _overlay
 	_tactics.finished = true
 	var _service := BATTLE_SERVICE.new()
+	_service.set("ModuleRef", StubModule.new())
 	_service.prepared = true
-	_tactics._service = _service
+	_tactics.service = _service
 	_tactics.OnDefeatRevive()
 	_tactics.OnDefeatRevive()
 	Check(data.takeCalls == 1, "战斗复活同帧连点只扣一次（实际 %d）" % data.takeCalls)
@@ -108,10 +111,11 @@ func TestPendingDoubleRevive(data: FakeData) -> void:
 	data.takeCalls = 0
 	var _loader := WORLD_LOADER.new()
 	add_child(_loader)
-	var _stub := StubWorldView.new()
-	add_child(_stub)
-	_loader._v = _stub
-	_loader.RoomMode = true
+	_loader.Setup({
+		"getRoomMode": func() -> Variant: return true,
+		"setRoomMode": func(_value: Variant) -> void: pass,
+		"fnSetWorldFrozen": func(_value: Variant) -> void: pass,
+	})
 	var _overlay := DEFEAT_SCENE.instantiate()
 	add_child(_overlay)
 	_loader.pendingDefeatOverlay = _overlay

@@ -4,10 +4,10 @@
 # 改下面的 CAM_CELL / ZOOM / SCREEN_POINTS 换观察点。
 extends SceneTree
 
-const CAM_CELL := Vector2(9.4, 19.9)
-const ZOOM := 4.0
+const CAM_CELL := Vector2(18.0, 10.0)
+const ZOOM := 3.0
 const OUT := "E:/GodotProject/WebGameGD/XunHuanGD/Modules/TerrainRelief/shots/_probe_render.png"
-const SCREEN_POINTS: Array[Vector2] = [Vector2(150, 560), Vector2(450, 560), Vector2(650, 600)]
+const SCREEN_POINTS: Array[Vector2] = [Vector2(865, 390), Vector2(880, 336), Vector2(790, 270)]
 
 var _demo: Node = null
 var _done := false
@@ -75,8 +75,12 @@ func _process(_delta: float) -> bool:
 			var col := Color(0.45, 0.78, 0.36)
 			if c.r < 0.125:
 				var qc := Vector2i(int(floorf(uvs[ids[0]].x + 0.5)), int(floorf(uvs[ids[0]].y + 0.5)))
-				if relief.call("is_stair", qc):
-					col = Color(0.2, 0.4, 1.0)
+				if c.b > 0.5:
+					# 石阶格里的梯道
+					col = Color(0.35, 0.65, 1.0)
+				elif relief.call("is_stair", qc):
+					# 石阶格里的肩台
+					col = Color(0.2, 0.35, 0.6)
 				elif relief.call("is_ramp", qc):
 					col = Color(1.0, 0.1, 0.1)
 			elif c.r < 0.375:

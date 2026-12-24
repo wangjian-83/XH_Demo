@@ -50,7 +50,7 @@ func Run() -> void:
 	var _hero: Vector2i = view.get("HeroView").get("HeroCell")
 	var _w := int(view.get("loader").get("MapW"))
 	var _h := int(view.get("loader").get("MapH"))
-	var _specs: Dictionary = view.get("loader").get("ObjectStream")._specs()
+	var _specs: Dictionary = view.get("loader").get("ObjectStream").Specs()
 	var _target := Vector2i(-1, -1)
 	for _i in range(8000):
 		var _c := Vector2i(randi_range(0, _w - 1), randi_range(0, _h - 1))

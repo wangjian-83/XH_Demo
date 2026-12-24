@@ -1,6 +1,7 @@
 [
   {
-    "id": "npcXingjiao",
+    "id": 1,
+    "tag": "npcXingjiao",
     "name": "行脚商人",
     "desc": "挑着担子走南闯北的货郎，见多识广。",
     "portrait": "art/units/00050.webp",
@@ -10,7 +11,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcHuxiaocui",
+    "id": 2,
+    "tag": "npcHuxiaocui",
     "name": "狐妖·小翠",
     "desc": "守在山道旁的小狐妖，爱打听过路人的事。",
     "portrait": "art/units/foxSpirit.webp",
@@ -20,7 +22,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcDaoren",
+    "id": 3,
+    "tag": "npcDaoren",
     "name": "游方道人",
     "desc": "背着拂尘云游四方的老道，说话总是留半句。",
     "portrait": "art/units/dizang.webp",
@@ -30,7 +33,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcAiRogue",
+    "id": 4,
+    "tag": "npcAiRogue",
     "name": "泼皮·癞三",
     "desc": "游手好闲的街面泼皮，最爱挑事看人跳脚。",
     "portrait": "art/units/battle/jinjiao.webp",
@@ -40,7 +44,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcAiWife",
+    "id": 5,
+    "tag": "npcAiWife",
     "name": "浣衣娘子·柳氏",
     "desc": "守着自家屋门的贤妻，最见不得泼皮撒野。",
     "portrait": "art/units/battle/changE.webp",
@@ -50,7 +55,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcAiVendor",
+    "id": 6,
+    "tag": "npcAiVendor",
     "name": "货郎·王二",
     "desc": "见人三分笑的走街货郎，嘴甜手快，谁也不得罪。",
     "portrait": "art/units/00050.webp",
@@ -60,7 +66,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcMedicineMerchant",
+    "id": 7,
+    "tag": "npcMedicineMerchant",
     "name": "药商·李掌柜",
     "desc": "挑着药担的行脚药商，卖各门各派的药方图纸。",
     "portrait": "art/units/00050.webp",
@@ -71,7 +78,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcHerbMaster",
+    "id": 8,
+    "tag": "npcHerbMaster",
     "name": "百草堂·沈药师",
     "desc": "坐堂授艺的老药师，收金币传方。",
     "portrait": "art/units/mengpo.webp",
@@ -82,7 +90,8 @@
     "artFace": "right"
   },
   {
-    "id": "npcScholar",
+    "id": 9,
+    "tag": "npcScholar",
     "name": "游学书生·顾言",
     "desc": "爱聊本草方剂的读书人，知道不少门路。",
     "portrait": "art/units/tangseng.webp",
@@ -92,7 +101,8 @@
     "artFace": "left"
   },
   {
-    "id": "npcHeartGrant",
+    "id": 10,
+    "tag": "npcHeartGrant",
     "name": "传功长老·玄尘",
     "desc": "身负绝学的传功长老，愿意直接把心法传予有缘人。",
     "personality": "kind",
@@ -100,11 +110,11 @@
     "artFace": "left",
     "dialogue": "npcHeartGrant",
     "directTrigger": "",
-    "ai": "城镇日常Bt",
-    "tag": ""
+    "ai": "城镇日常Bt"
   },
   {
-    "id": "npcHeartTeach",
+    "id": 11,
+    "tag": "npcHeartTeach",
     "name": "武学师父·青岚",
     "desc": "开馆授徒的武学师父，心法只亲自传给本队队长。",
     "personality": "default",
@@ -112,11 +122,11 @@
     "artFace": "left",
     "dialogue": "npcHeartTeach",
     "directTrigger": "",
-    "ai": "城镇日常Bt",
-    "tag": ""
+    "ai": "城镇日常Bt"
   },
   {
-    "id": "npcKouZhong",
+    "id": 12,
+    "tag": "npcKouZhong",
     "name": "寇仲",
     "desc": "嬉皮笑脸的少年高手，夜行时最爱找宋玉致的麻烦。",
     "personality": "rogue",
@@ -124,11 +134,11 @@
     "artFace": "left",
     "dialogue": "",
     "directTrigger": "",
-    "ai": "寇仲Bt",
-    "tag": ""
+    "ai": "寇仲Bt"
   },
   {
-    "id": "npcSongYuzhi",
+    "id": 13,
+    "tag": "npcSongYuzhi",
     "name": "宋玉致",
     "desc": "宋家三小姐，嘴硬心软的性子，夜里独行也不肯示弱。",
     "personality": "grumpy",
@@ -136,7 +146,6 @@
     "artFace": "left",
     "dialogue": "",
     "directTrigger": "",
-    "ai": "宋玉致Bt",
-    "tag": ""
+    "ai": "宋玉致Bt"
   }
 ]

@@ -23,6 +23,8 @@ const DATA_DIR := "res://Assets/Config/data"
 const PATH_WINDOW := preload("res://Addons/AiGraph/PathPresetWindow.gd")
 ## 树形画布, 隐藏左右端口曲线, 改画底部到总线再到顶部的直角连线.
 const TREE_GRAPH := preload("res://Addons/AiGraph/TreeGraph.gd")
+## 角色范围名单（受控角色 / NPC / 怪 / 精英）与目标类别：从数据表汇总, 面板下拉的唯一来源.
+const ROLE_SCOPE := preload("res://Assets/Scripts/AI/RoleScope.gd")
 ## 页签二与页签三的子面板脚本 (用户定案 2026.11.15, 两面板并入本面板页签, 不再注册独立 dock).
 ## 子面板保持独立脚本文件, 可被单独 new 供探针测试; 嵌入只加容器层, 不改其对外接口.
 const EMOTION_PANEL_SCRIPT := preload("res://Addons/AiGraph/EmotionTuningPanel.gd")
@@ -571,8 +573,11 @@ func NpcOptions() -> Array:
 	var _out: Array = [{"value": "", "label": "（留空 = 最近任意）"}]
 	# 遍历人物表生成选项
 	for _row in DataRows("npcs.json"):
-		if _row is Dictionary and not str(_row.get("id", "")).is_empty():
-			_out.append({"value": str(_row.get("id", "")), "label": str(_row.get("name", _row.get("id", "")))})
+		if _row is Dictionary:
+			var _key := ConstDefine.IdText((_row as Dictionary).get("id", ""))
+			if _key.is_empty():
+				continue
+			_out.append({"value": _key, "label": str((_row as Dictionary).get("name", _key))})
 	return _out
 
 
@@ -707,6 +712,43 @@ func SpeechLinePreview(row: Dictionary) -> String:
 	return _first if not _first.is_empty() else "（无文本）"
 
 
+## 知识类别下拉，选项来自 knowledge.json 的 types（id int + 中文名）。
+func KnowledgeTypeOptions() -> Array:
+	var _out: Array = [{"value": 0, "label": "（未选择知识类型）"}]
+	for _raw in AsArray(DataDict("knowledge.json").get("types", [])):
+		if not (_raw is Dictionary):
+			continue
+		var _row: Dictionary = _raw
+		var _typeId := int(_row.get("id", 0))
+		if _typeId <= 0:
+			continue
+		_out.append({"value": _typeId, "label": str(_row.get("name", _typeId))})
+	return _out
+
+
+## 地点种类下拉, 选项来自地点库表 data/places.json 的 kinds; 留空表示按坐标点.
+func PlaceOptions() -> Array:
+	# 地点选项结果
+	var _out: Array = [{"value": "", "label": "（留空 = 按坐标点）"}]
+	# 逐个读地点库表的 kinds
+	for _raw in AsArray(DataDict("places.json").get("kinds", [])):
+		if _raw is Dictionary:
+			# 当前地点种类 id
+			var _kind := str((_raw as Dictionary).get("kind", "")).strip_edges()
+			if not _kind.is_empty():
+				_out.append({"value": _kind, "label": str((_raw as Dictionary).get("name", _kind))})
+	return _out
+
+
+# 关系轴下拉选项，来自关系规则表 valueAxes.json 的 axes
+func RelationAxisOptions() -> Array:
+	var _out: Array = [{"value": "", "label": "（未选择）"}]
+	for _axisRaw in AxisIdsOf("valueAxes.json"):
+		var _axisId := str(_axisRaw)
+		_out.append({"value": _axisId, "label": AxisLabelOf("valueAxes.json", _axisId)})
+	return _out
+
+
 # 黑板变量下拉选项, 首项为未选择
 func BbOptions() -> Array:
 	# 变量选项结果
@@ -739,6 +781,14 @@ func SystemKeyLabel(key: String) -> String:
 		return "社交目标"
 	if key.begins_with("cd."):
 		return "冷却键"
+	# 关系值的中文名来自规则数据表
+	if key.begins_with("relation."):
+		var _relationAxis := key.trim_prefix("relation.")
+		return "%s（对目标的关系）" % str(AxisLabelOf("valueAxes.json", _relationAxis))
+	# 性格分的中文名来自性格库数据表
+	if key.begins_with("personality."):
+		var _axisId := int(str(key).trim_prefix("personality.").to_int())
+		return "%s（性格）" % PersonalityAxisName(_axisId)
 	return ""
 
 
@@ -770,7 +820,42 @@ func SystemKeyOptions() -> Array:
 			_label = "未命名情绪 %d" % _unnamed
 		_out.append({"value": "emotion." + _name, "label": "%s（情绪）" % _label})
 	_out.append({"value": "target.npc", "label": "社交目标"})
+	# 关系库的轴来自规则数据表, 数据里加一条轴这里自动出现
+	for _relationAxis in AxisIdsOf("valueAxes.json"):
+		_out.append({"value": "relation." + str(_relationAxis),
+			"label": "%s（对目标的关系）" % str(AxisLabelOf("valueAxes.json", str(_relationAxis)))})
+	# 性格维度来自 personality.json
+	for _rawAxis in PersonalityAxes():
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisId := int((_rawAxis as Dictionary).get("id", 0))
+		if _axisId <= 0:
+			continue
+		_out.append({"value": "personality." + str(_axisId),
+			"label": "%s（性格）" % PersonalityAxisName(_axisId)})
 	return _out
+
+
+## 规则表(valueAxes.json)里的轴 id 列表, 按数据表顺序.
+func AxisIdsOf(fileName: String) -> Array:
+	# 规则表里的轴定义段
+	var _axes: Variant = DataDict(fileName).get("axes", null)
+	if not (_axes is Dictionary):
+		return []
+	return (_axes as Dictionary).keys()
+
+
+## 规则表里某条轴的中文名, 没配回退轴 id.
+func AxisLabelOf(fileName: String, axis: String) -> String:
+	# 规则表里的轴定义段
+	var _axes: Variant = DataDict(fileName).get("axes", null)
+	if not (_axes is Dictionary) or not (_axes as Dictionary).has(axis):
+		return axis
+	# 该轴的定义
+	var _def: Variant = (_axes as Dictionary)[axis]
+	if _def is Dictionary:
+		return str((_def as Dictionary).get("label", axis))
+	return axis
 
 
 ## 情绪名单来自数据表 emotions.json (数据编辑器加情绪, 这里自动出现).
@@ -780,6 +865,30 @@ func EmotionList() -> Array:
 	if _names.is_empty():
 		return emotionNames.keys()
 	return _names
+
+
+## 性格库维度列表：来自 personality.json 的 axes（id int + name）.
+func PersonalityAxes() -> Array:
+	return AsArray(DataDict("personality.json").get("axes", []))
+
+
+## 性格维度中文名，查不到回退 id 文本 .
+func PersonalityAxisName(axisId: int) -> String:
+	for _raw in PersonalityAxes():
+		if _raw is Dictionary and int((_raw as Dictionary).get("id", 0)) == axisId:
+			return str((_raw as Dictionary).get("name", str(axisId)))
+	return str(axisId)
+
+
+## 数值参数的分值引用下拉：只列当前可读镜像的分值键（情绪分 / 性格分），留空 = 用固定值 .
+func ScoreRefOptions() -> Array:
+	var _out: Array = [{"value": "", "label": "（不引用，用固定值）"}]
+	for _raw in SystemKeyOptions():
+		var _opt: Dictionary = _raw
+		var _value := str(_opt.get("value", ""))
+		if _value.begins_with("emotion.") or _value.begins_with("personality."):
+			_out.append(_opt)
+	return _out
 
 
 ## 技能标签下拉, 选项来自 skills.json 的 tags, 中文名来自参数表 (缺名显示未命名).
@@ -2027,8 +2136,8 @@ func RefreshUsageLabel() -> void:
 		# 人物显示名
 		var _npcName := str((_row as Dictionary).get("name", (_row as Dictionary).get("id", "")))
 		_names.append(_npcName)
-		# 人物 id
-		var _npcId := str((_row as Dictionary).get("id", ""))
+		# 人物 id（数值编号归一成字符串, 对白表按它分块）
+		var _npcId := ConstDefine.IdText((_row as Dictionary).get("id", ""))
 		# 该人物的对白行
 		var _speechRow := AsDict(_speech.get(_npcId, {}))
 		if _speechRow.is_empty():
@@ -2916,6 +3025,46 @@ func BtMeasure(nodeId: String, children: Dictionary, memo: Dictionary, visiting:
 	return _size
 
 
+## 以子树左上角为原点, 该节点卡片中心的横坐标偏移.
+## 叶子取自身卡宽的一半; 有孩子时取首尾孩子卡片中心的中点, 与 BtPlace 的居中规则一致.
+func BtCardCenterX(nodeId: String, children: Dictionary, memo: Dictionary, visiting: Dictionary) -> float:
+	# 卡片中心偏移缓存键, 和子树尺寸的键区分开
+	var _cacheKey := "center:" + nodeId
+	if memo.has(_cacheKey):
+		return float(memo[_cacheKey])
+	if visiting.has(nodeId):
+		return BtCardSize(nodeId).x * 0.5
+	visiting[nodeId] = true
+	# 本节点卡片尺寸
+	var _own := BtCardSize(nodeId)
+	# 卡片中心偏移默认取自身卡宽的一半
+	var _center := _own.x * 0.5
+	# 直接子节点 id 列表
+	var _kids := AsArray(children.get(nodeId, []))
+	if not _kids.is_empty():
+		# 首个子节点卡片中心横偏移
+		var _firstCenter := BtCardCenterX(str(_kids[0]), children, memo, visiting)
+		# 最后一个子节点 id
+		var _lastId := str(_kids[_kids.size() - 1])
+		# 所有子节点加间距后的总宽度
+		var _totalW := 0.0
+		# 累加每个子节点宽度与间距
+		for _kid in _kids:
+			_totalW += (memo.get(str(_kid), BtCardSize(str(_kid))) as Vector2).x + BT_H_GAP
+		_totalW -= BT_H_GAP
+		# 末个子节点起点横偏移
+		var _lastX := _totalW - (memo.get(_lastId, BtCardSize(_lastId)) as Vector2).x
+		# 末个子节点卡片中心横偏移
+		var _lastCenter := _lastX + BtCardCenterX(_lastId, children, memo, visiting)
+		_center = (_firstCenter + _lastCenter) * 0.5
+		# 卡片不能超出本子树块
+		var _size: Vector2 = memo.get(nodeId, _own)
+		_center = clampf(_center, _own.x * 0.5, maxf(_size.x - _own.x * 0.5, _own.x * 0.5))
+	visiting.erase(nodeId)
+	memo[_cacheKey] = _center
+	return _center
+
+
 ## 以 origin 作为这棵子树左上角落位; 父节点在块内水平居中, 子节点按链或分支规则摆.
 func BtPlace(nodeId: String, origin: Vector2, children: Dictionary,
 		memo: Dictionary, placed: Dictionary) -> void:
@@ -2931,22 +3080,23 @@ func BtPlace(nodeId: String, origin: Vector2, children: Dictionary,
 	# 父节点默认水平位置居中
 	var _posX := origin.x + (_size.x - _own.x) * 0.5
 	if not _kids.is_empty():
-		# 居中于首尾子节点的中心 (窄子块不会把父节点拉偏).
-		var _firstW: float = (memo.get(str(_kids[0]), BtCardSize(str(_kids[0]))) as Vector2).x
-		# 最后一个子节点的宽度
-		var _lastW: float = (memo.get(str(_kids[_kids.size() - 1]),
-			BtCardSize(str(_kids[_kids.size() - 1]))) as Vector2).x
+		# 居中于首尾子节点卡片中心的中点 (窄子块不会把父节点拉偏).
+		var _firstCenter := BtCardCenterX(str(_kids[0]), children, memo, {})
+		# 最后一个子节点的 id
+		var _lastId := str(_kids[_kids.size() - 1])
 		# 所有子节点加间距后的总宽度
 		var _totalW := 0.0
 		# 累加每个子节点宽度与间距
 		for _kid in _kids:
 			_totalW += (memo.get(str(_kid), BtCardSize(str(_kid))) as Vector2).x + BT_H_GAP
 		_totalW -= BT_H_GAP
-		# 首个子节点中心横坐标
-		var _firstCenter := origin.x + _firstW * 0.5
-		# 末个子节点中心横坐标
-		var _lastCenter := origin.x + _totalW - _lastW * 0.5
-		_posX = (_firstCenter + _lastCenter) * 0.5 - _own.x * 0.5
+		# 末个子节点起点横偏移
+		var _lastX := _totalW - (memo.get(_lastId, BtCardSize(_lastId)) as Vector2).x
+		# 末个子节点卡片中心横偏移
+		var _lastCenter := _lastX + BtCardCenterX(_lastId, children, memo, {})
+		var _mid := (_firstCenter + _lastCenter) * 0.5
+		_posX = clampf(origin.x + _mid - _own.x * 0.5, origin.x,
+			origin.x + maxf(_size.x - _own.x, 0.0))
 	if nodes.has(nodeId):
 		(nodes[nodeId] as Dictionary)["pos"] = Vector2(roundf(_posX), roundf(origin.y))
 	if _kids.is_empty():
@@ -3542,6 +3692,8 @@ func NodeSummary(nodeId: String, nodeData: Dictionary) -> String:
 			return "从上往下试 %d 个分支：命中一个就停" % _childCount
 		"prioritySelector":
 			return "按优先级从大到小选（%d 个分支）" % _childCount
+		"scoreSelector":
+			return "先筛条件，再按分挑 1 个分支（共 %d 个）" % _childCount
 		"parallel":
 			return "同时跑 %d 个分支（动作只取第一个）" % _childCount
 		# 随机选择 取反 冷却与强制成功节点的摘要文案
@@ -3729,6 +3881,55 @@ func ValueDisplay(field: Dictionary, value: Variant) -> String:
 			return "未知台词"
 		"skillTag":
 			return SkillTagLabel(str(value))
+		"place":
+			# 地点种类下拉取值对应中文名, 留空显示按坐标
+			for _option in PlaceOptions():
+				if _option is Dictionary and SameValue((_option as Dictionary).get("value", ""), value):
+					return str((_option as Dictionary).get("label", "未知地点"))
+			return "未知地点"
+		"relationAxis":
+			# 关系轴下拉取值对应中文名, 留空显示未选择
+			if str(value).is_empty():
+				return "（未选择）"
+			return AxisLabelOf("valueAxes.json", str(value))
+		"scopeRole":
+			# 角色范围身份中文名
+			var _roleKey := str(value)
+			if _roleKey.is_empty():
+				return "（未指定）"
+			return ROLE_SCOPE.LabelOf(_roleKey)
+		"knowledgeType":
+			# 知识类别中文名，id 为 int
+			var _typeId := int(value) if (value is int or value is float) else 0
+			if _typeId <= 0:
+				return "（未选择知识类型）"
+			for _typeRow in AsArray(DataDict("knowledge.json").get("types", [])):
+				if _typeRow is Dictionary and int((_typeRow as Dictionary).get("id", 0)) == _typeId:
+					return str((_typeRow as Dictionary).get("name", _typeId))
+			return str(_typeId)
+		"scopeTags":
+			# 目标类别多选中文名
+			var _tagNames: Array = []
+			for _tagRaw in AsArray(value):
+				var _tagKey := str(_tagRaw)
+				var _tagLabel := _tagKey
+				for _optRaw in ROLE_SCOPE.TagOptions():
+					if str((_optRaw as Dictionary).get("value", "")) == _tagKey:
+						_tagLabel = str((_optRaw as Dictionary).get("label", _tagKey))
+						break
+				_tagNames.append(_tagLabel)
+			if _tagNames.is_empty():
+				return "（未指定类别）"
+			return " / ".join(_tagNames)
+		"scoreRef":
+			# 分值引用中文名（留空 = 固定值）
+			var _refKey := str(value)
+			if _refKey.is_empty():
+				return "（固定值）"
+			for _refOpt in ScoreRefOptions():
+				if _refOpt is Dictionary and SameValue((_refOpt as Dictionary).get("value", ""), _refKey):
+					return str((_refOpt as Dictionary).get("label", _refKey))
+			return _refKey
 		"enum":
 			# 枚举字段取值对应中文名
 			for _option in AsArray(field.get("options", [])):
@@ -4178,6 +4379,75 @@ func AddPriorityField(ownerId: String, props: Dictionary, nodeType: String) -> v
 	AddField(_field, props, ownerId, nodeType)
 
 
+## 只有 "按分选择" 的直接子节点才显示基础分与权重; 其它节点不出现这些字段.
+func AddScoreFields(ownerId: String, props: Dictionary, nodeType: String) -> void:
+	if kind != "behaviorTree":
+		return
+	var _parentId := ParentOf(ownerId)
+	if _parentId.is_empty() or not nodes.has(_parentId):
+		return
+	if str((nodes[_parentId] as Dictionary).get("type", "")) != "scoreSelector":
+		return
+	for _rawField in AsArray(schema.get("btScoreFields", [])):
+		if _rawField is Dictionary:
+			AddField(_rawField, props, ownerId, nodeType)
+
+
+# 性格 / 心情权重控件：按数据表列出的全部维度逐行一个数值框，写回 {维度键: 系数}
+func AddScoreWeightsField(field: Dictionary, values: Dictionary, ownerId: String, nodeType: String) -> void:
+	var _key := str(field.get("key", "scoreWeights"))
+	var _current := AsDict(values.get(_key, {}))
+	var _dimensions: Array = []
+	for _rawAxis in PersonalityAxes():
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisId := int((_rawAxis as Dictionary).get("id", 0))
+		if _axisId <= 0:
+			continue
+		_dimensions.append({"value": "personality." + str(_axisId),
+			"label": "%s（性格）" % PersonalityAxisName(_axisId)})
+	for _rawEmotion in EmotionList():
+		var _emotion := str(_rawEmotion)
+		if _emotion.is_empty():
+			continue
+		var _emotionLabel := str(emotionNames.get(_emotion, _emotion))
+		_dimensions.append({"value": "emotion." + _emotion,
+			"label": "%s（情绪）" % _emotionLabel})
+	if _dimensions.is_empty():
+		AddNotice("没有可用的性格 / 情绪维度；请先在数据编辑器配置性格库与情绪表。")
+		return
+	for _rawDim in _dimensions:
+		var _dim: Dictionary = _rawDim
+		var _dimKey := str(_dim.get("value", ""))
+		var _row := HBoxContainer.new()
+		_row.add_theme_constant_override("separation", 6)
+		var _label := Label.new()
+		_label.text = str(_dim.get("label", _dimKey))
+		_label.custom_minimum_size = Vector2(112, 0)
+		_label.clip_text = true
+		_row.add_child(_label)
+		var _spin := SpinBox.new()
+		_spin.name = FieldControlName(_key) + "_" + _dimKey.replace(".", "_")
+		_spin.min_value = -5.0
+		_spin.max_value = 5.0
+		_spin.step = 0.1
+		_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_spin.value = float(_current.get(_dimKey, 0.0))
+		_spin.value_changed.connect(func(valueNow: float) -> void:
+			if structuredSyncing or not nodes.has(ownerId):
+				return
+			var _nodeData: Dictionary = nodes[ownerId]
+			var _props := AsDict(_nodeData.get("props", {}))
+			var _next := AsDict(_props.get(_key, {})).duplicate(true)
+			if absf(valueNow) < 0.0001:
+				_next.erase(_dimKey)
+			else:
+				_next[_dimKey] = valueNow
+			WriteField(ownerId, nodeType, _key, _next, false))
+		_row.add_child(_spin)
+		paramsBox.add_child(_row)
+
+
 ## 过渡的来源与目标状态由下拉决定, 先清同类连线, 再按选择接上.
 func RebuildParams(nodeType: String, props: Dictionary) -> void:
 	ClearParams()
@@ -4189,6 +4459,8 @@ func RebuildParams(nodeType: String, props: Dictionary) -> void:
 	formCheckIds = UnitCheckIds()
 	# 所有节点通用的 "说明", 写一句这个节点在做什么. 改完立刻落到画布卡片上.
 	RenderNodeNote(_ownerId)
+	# 作为「按分选择」子节点时，带出候选自身的基础分与性格/心情权重
+	AddScoreFields(_ownerId, props, nodeType)
 	match nodeType:
 		"condition":
 			AddPriorityField(_ownerId, props, nodeType)
@@ -4206,6 +4478,8 @@ func RebuildParams(nodeType: String, props: Dictionary) -> void:
 			AddPriorityField(_ownerId, props, nodeType)
 			if nodeType == "prioritySelector":
 				AddNotice("优先级选择：子节点按「优先级」从大到小依次判断；数字相同按连线顺序。选中子节点可改优先级。")
+			if nodeType == "scoreSelector":
+				AddNotice("按分选择：先淘汰条件不成立的候选，再按各子节点的基础分 + 性格/心情权重算分。选中子节点可改基础分与权重。")
 			RenderFields(AsArray(nodeFields.get(nodeType, [])), props, _ownerId, nodeType)
 
 
@@ -5076,6 +5350,27 @@ func AddField(field: Dictionary, values: Dictionary, ownerId: String, nodeType: 
 			AddDataPicker(_key, EventOptions(), _current, ownerId, nodeType, _refresh, "")
 		"speechLine":
 			AddDataPicker(_key, SpeechLineOptions(), _current, ownerId, nodeType, _refresh, "")
+		# 地点种类下拉, 数据来自地点库表 places.json
+		"place":
+			AddDataPicker(_key, PlaceOptions(), _current, ownerId, nodeType, _refresh, "")
+		# 关系轴下拉, 数据来自关系规则表 valueAxes.json 的 axes
+		"relationAxis":
+			AddDataPicker(_key, RelationAxisOptions(), _current, ownerId, nodeType, _refresh, "")
+		# 角色范围身份下拉（受控角色 / NPC / 怪 / 精英）
+		"scopeRole":
+			AddDataPicker(_key, ROLE_SCOPE.Options(), _current, ownerId, nodeType, _refresh, str(field.get("emptyLabel", "")))
+		# 知识类别下拉（来自 knowledge.json 的 types）
+		"knowledgeType":
+			AddDataPicker(_key, KnowledgeTypeOptions(), _current, ownerId, nodeType, _refresh, "")
+		# 目标类别（tag）多选
+		"scopeTags":
+			AddScopeTagsField(field, values, ownerId, nodeType)
+		# 分值引用下拉（数值参数随库值/镜像值变化）
+		"scoreRef":
+			AddDataPicker(_key, ScoreRefOptions(), _current, ownerId, nodeType, _refresh, "")
+		# 性格 / 心情权重表（键为 personality.<轴id> / emotion.<情绪名>）
+		"scoreWeights":
+			AddScoreWeightsField(field, values, ownerId, nodeType)
 		# 引用图与黑板变量下拉
 		"tree":
 			AddTreePicker(_key, _current, ownerId, nodeType)
@@ -5625,9 +5920,39 @@ func AddLandKindsField(field: Dictionary, values: Dictionary, ownerId: String, n
 		_flow.add_child(_check)
 
 
+# 目标类别（tag）多选控件, 勾选结果写回数组（选项来自 RoleScope）.
+func AddScopeTagsField(field: Dictionary, values: Dictionary, ownerId: String, nodeType: String) -> void:
+	# 字段名
+	var _key := str(field.get("key", "targetTags"))
+	# 当前已选类别
+	var _current := AsArray(values.get(_key, []))
+	# 自动换行容器
+	var _flow := HFlowContainer.new()
+	_flow.add_theme_constant_override("h_separation", 8)
+	paramsBox.add_child(_flow)
+	# 每个类别生成一个勾选按钮
+	for _rawOption in ROLE_SCOPE.TagOptions():
+		var _option: Dictionary = _rawOption
+		var _tag := str(_option.get("value", ""))
+		var _check := CheckButton.new()
+		_check.name = FieldControlName(_key) + _tag
+		_check.text = str(_option.get("label", _tag))
+		_check.button_pressed = _current.has(_tag)
+		# 闭包捕获的字段名
+		var _fieldKey := _key
+		_check.toggled.connect(func(_on: bool) -> void:
+			# 重新收集的已选类别
+			var _picked: Array = []
+			for _child in _flow.get_children():
+				if _child is CheckButton and (_child as CheckButton).button_pressed:
+					_picked.append(str((_child as CheckButton).name).trim_prefix(FieldControlName(_fieldKey)))
+			WriteField(ownerId, nodeType, _fieldKey, _picked, false))
+		_flow.add_child(_check)
+
+
 # 该字段变化后是否需要整块刷新图面以更新摘要
 func SummaryRefreshes(fieldType: String, key: String) -> bool:
-	if fieldType in ["npc", "status", "skill", "item", "quest", "tree", "bbKey", "event", "enum", "speechLine"]:
+	if fieldType in ["npc", "scopeRole", "scopeTags", "scoreRef", "scoreWeights", "knowledgeType", "status", "skill", "item", "quest", "tree", "bbKey", "event", "enum", "speechLine", "place", "relationAxis"]:
 		return true
 	if key == "value" or key == "key":
 		return true

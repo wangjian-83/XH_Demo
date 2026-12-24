@@ -204,7 +204,7 @@ func ProbeRealIntegration(erasedKey: String, erasedUnit: Dictionary) -> void:
 		_moodUnit = _units[_moodKey]
 	if _moodUnit.is_empty():
 		print("PROBE SKIP 小翠Bt 换分支段：当前地图没有挂 小翠Bt 的 NPC" +
-			"（unit 表 ai=小翠Bt 的行是 npcHuxiaocui/小翠，本次进图未刷出）")
+			"（unit 表 ai=小翠Bt 的行是 id=2/小翠，本次进图未刷出）")
 	if not _moodUnit.is_empty():
 		await ProbeMoodMapSwitch(_moodUnit)
 	# 恢复英雄格（传送只动探针内存，不写存档）。

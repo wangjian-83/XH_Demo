@@ -91,7 +91,7 @@ func Run() -> void:
 
 func Sample(center: Vector2i, radius: int) -> Dictionary:
 	var _tokens: Dictionary = stream.CellTokens()
-	var _specs: Dictionary = stream._specs()
+	var _specs: Dictionary = stream.Specs()
 	var _streamCells: Dictionary = stream.StreamCells()
 	var _fog = view.get("FogLayer")
 	var _mapW := int(view.get("loader").get("MapW"))

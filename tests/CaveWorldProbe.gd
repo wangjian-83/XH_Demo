@@ -36,7 +36,7 @@ func Run() -> void:
 		"players": 1,
 		"options": {"water": 0.12, "rock": 0.08, "forest": 0.16, "sea": 0.0},
 		"groups": [],
-		"caves": [{"caveId": _caveId, "x": 20, "y": 20, "npc": "npcXingjiao", "npcX": 1, "npcY": 0}],
+		"caves": [{"caveId": _caveId, "x": 20, "y": 20, "npc": "1", "npcX": 1, "npcY": 0}],
 		"interactables": {"buildings": [], "chests": [], "eventBoxes": []},
 		"dig": {},
 		"clock": {},
