@@ -2,6 +2,7 @@
 extends Control
 # 任务目标选择器脚本预加载
 const QUESTTARGETPICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd")
+const EMOTION_PANEL_SCRIPT := preload("res://Addons/AiGraph/EmotionTuningPanel.gd")
 # 角色范围名单（受控角色 / NPC / 怪 / 精英）：初始关系的对象名单从这里来
 const ROLE_SCOPE := preload("res://Assets/Scripts/AI/RoleScope.gd")
 
@@ -2348,7 +2349,7 @@ func RebuildConfigRows(rowsBox: VBoxContainer, row: Dictionary, field: Dictionar
 		_line.add_child(_picker)
 		# 等级文字标签
 		var _levelLabel := Label.new()
-		_levelLabel.text = "Lv."
+		_levelLabel.text = "等级"
 		_levelLabel.add_theme_color_override("font_color", COLOR_MUTED)
 		_line.add_child(_levelLabel)
 		# 等级数值输入框
@@ -2362,7 +2363,7 @@ func RebuildConfigRows(rowsBox: VBoxContainer, row: Dictionary, field: Dictionar
 		_line.add_child(_levelSpin)
 		# 删除当前条目的按钮
 		var _remove := Button.new()
-		_remove.text = "X"
+		_remove.text = "×"
 		_remove.tooltip_text = "删除这一条"
 		_remove.pressed.connect(OnConfigRowRemoved.bind(_map, _entryKey, rowsBox, row, field))
 		_line.add_child(_remove)
@@ -3232,9 +3233,7 @@ func BuildTalentGridField(row: Dictionary, field: Dictionary) -> void:
 	var _editor := TALENTGRIDEDITOR.new()
 	# 天赋节点候选项列表
 	var _candidates := PickerCandidates(str(field.get("ref", "talentNodes")), {}, str(field.get("refKey", "")))
-	# 激活等级定义列表
-	var _levels: Array = field.get("levels", []) if field.get("levels") is Array else []
-	_editor.Setup(row.get(_key, []), _candidates, _levels)
+	_editor.Setup(row.get(_key, []), _candidates)
 	_editor.Changed.connect(func(value: Variant) -> void:
 		if not binding:
 			SetFieldValue(row, _key, value))
@@ -5463,33 +5462,21 @@ func KnowledgeInt(raw: Variant) -> int:
 
 # 知识权重可选的打分维度：性格轴（personality.<轴id>）与情绪名（emotion.<情绪名>）.
 func ScoreWeightDimensions() -> Array:
-	var _out: Array = []
-	var _personality: Variant = store.GetData("personality")
-	if _personality is Dictionary:
-		for _rawAxis in (_personality as Dictionary).get("axes", []):
-			if not (_rawAxis is Dictionary):
-				continue
-			var _axisId := KnowledgeInt((_rawAxis as Dictionary).get("id", 0))
-			if _axisId <= 0:
-				continue
-			_out.append({"key": "personality." + str(_axisId),
-				"label": "%s（性格）" % str((_rawAxis as Dictionary).get("name", str(_axisId)))})
-	var _emotions: Variant = store.GetData("emotions")
-	if not (_emotions is Dictionary):
-		var _emoPath := "res://Assets/Config/data/emotions.json"
-		if store != null and not str(store.baseDir).is_empty():
-			var _tmpPath := str(store.baseDir).path_join("emotions.json")
-			if FileAccess.file_exists(_tmpPath):
-				_emoPath = _tmpPath
-		if FileAccess.file_exists(_emoPath):
-			_emotions = JSON.parse_string(FileAccess.get_file_as_string(_emoPath))
-	if _emotions is Dictionary:
-		for _rawName in (_emotions as Dictionary).get("emotions", []):
-			var _name := str(_rawName).strip_edges()
-			if _name.is_empty():
-				continue
-			_out.append({"key": "emotion." + _name, "label": "%s（情绪）" % _name})
-	return _out
+	var _personality: Dictionary = {}
+	var _pr: Variant = store.GetData("personality")
+	if _pr is Dictionary:
+		_personality = _pr
+	var _emotions: Dictionary = {}
+	var _emoPath := "res://Assets/Config/data/emotions.json"
+	if store != null and not str(store.baseDir).is_empty():
+		var _tmpPath := str(store.baseDir).path_join("emotions.json")
+		if FileAccess.file_exists(_tmpPath):
+			_emoPath = _tmpPath
+	if FileAccess.file_exists(_emoPath):
+		var _rawEmotions: Variant = JSON.parse_string(FileAccess.get_file_as_string(_emoPath))
+		if _rawEmotions is Dictionary:
+			_emotions = _rawEmotions
+	return EMOTION_PANEL_SCRIPT.ScoreDimensions(_personality, _emotions)
 
 
 # 在容器里追加一组权重数值框，直接写回 target[weightsKey] 的 {维度键: 系数}.
@@ -5505,41 +5492,21 @@ func AddScoreWeightsEditor(parent: Control, target: Dictionary, weightsKey: Stri
 	_title.add_theme_color_override("font_color", COLOR_MUTED)
 	_box.add_child(_title)
 	var _current: Variant = target.get(weightsKey, null)
-	if not (_current is Dictionary):
-		_current = {}
-	var _map: Dictionary = _current
-	for _rawDim in _dims:
-		if not (_rawDim is Dictionary):
-			continue
-		var _dim: Dictionary = _rawDim
-		var _dimKey := str(_dim.get("key", ""))
-		var _row := HBoxContainer.new()
-		_row.add_theme_constant_override("separation", 4)
-		var _label := Label.new()
-		_label.text = str(_dim.get("label", _dimKey))
-		_label.custom_minimum_size = Vector2(132, 0)
-		_row.add_child(_label)
-		var _spin := SpinBox.new()
-		_spin.min_value = -5.0
-		_spin.max_value = 5.0
-		_spin.step = 0.1
-		_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_spin.value = float(_map.get(_dimKey, 0.0))
-		_spin.value_changed.connect(func(valueNow: float) -> void:
-			if binding:
-				return
-			var _cur: Variant = target.get(weightsKey, null)
-			if not (_cur is Dictionary):
-				_cur = {}
-				target[weightsKey] = _cur
-			if absf(valueNow) < 0.0001:
-				(_cur as Dictionary).erase(_dimKey)
-			else:
-				(_cur as Dictionary)[_dimKey] = valueNow
-			MarkDirty()
-			UpdateSaveButton())
-		_row.add_child(_spin)
-		_box.add_child(_row)
+	var _currentMap: Dictionary = _current if _current is Dictionary else {}
+	var _onChange := func(dimKey: String, valueNow: float) -> void:
+		if binding:
+			return
+		var _cur: Variant = target.get(weightsKey, null)
+		if not (_cur is Dictionary):
+			_cur = {}
+			target[weightsKey] = _cur
+		if absf(valueNow) < 0.0001:
+			(_cur as Dictionary).erase(dimKey)
+		else:
+			(_cur as Dictionary)[dimKey] = valueNow
+		MarkDirty()
+		UpdateSaveButton()
+	EMOTION_PANEL_SCRIPT.BuildScoreWeightsRows(_box, _dims, _currentMap, _onChange)
 	parent.add_child(_box)
 
 
@@ -5632,7 +5599,7 @@ func BuildKnowledgeItemTab(items: Array, types: Array, knowers: Array, rules: Di
 			UpdateSaveButton())
 		_head.add_child(_nameEdit)
 		var _keyHint := Label.new()
-		_keyHint.text = "ID %d" % _itemId
+		_keyHint.text = "编号 %d" % _itemId
 		_keyHint.add_theme_font_size_override("font_size", 11)
 		_keyHint.add_theme_color_override("font_color", COLOR_MUTED)
 		_head.add_child(_keyHint)
@@ -5765,7 +5732,7 @@ func BuildKnowledgeTypeTab(types: Array, items: Array, knowers: Array) -> void:
 			UpdateSaveButton())
 		_head.add_child(_nameEdit)
 		var _idHint := Label.new()
-		_idHint.text = "ID %d" % _typeId
+		_idHint.text = "编号 %d" % _typeId
 		_idHint.add_theme_font_size_override("font_size", 11)
 		_idHint.add_theme_color_override("font_color", COLOR_MUTED)
 		_head.add_child(_idHint)
@@ -6404,7 +6371,7 @@ func BuildPersonalityAxesTab(axes: Array, scores: Array) -> void:
 			UpdateSaveButton())
 		_head.add_child(_nameEdit)
 		var _idHint := Label.new()
-		_idHint.text = "ID %d" % _axisId
+		_idHint.text = "编号 %d" % _axisId
 		_idHint.add_theme_font_size_override("font_size", 11)
 		_idHint.add_theme_color_override("font_color", COLOR_MUTED)
 		_head.add_child(_idHint)
@@ -7597,10 +7564,14 @@ func NormalizeTableTypes(tableId: String) -> void:
 	var _data: Variant = store.GetData(tableId)
 	if _table.is_empty() or _data == null:
 		return
-	# 需要规范化的行列表
-	var _rows: Array = []
 	# 当前表的存储类型
 	var _kind := str(_table.get("kind", ""))
+	# 知识库 / 性格库自定义单例表：全部 id 字段与分值强制整型，避免 JSON 往返写出 1.0
+	if _kind == SCHEMA.KIND_SINGLE and tableId in ["knowledge", "personality"]:
+		NormalizeIntFieldsDeep(_data as Dictionary)
+		return
+	# 需要规范化的行列表
+	var _rows: Array = []
 	if _kind == SCHEMA.KIND_SINGLE:
 		_rows = [_data]
 	elif _kind == SCHEMA.KIND_LIST:
@@ -7631,6 +7602,27 @@ func NormalizeTableTypes(tableId: String) -> void:
 					(_map as Dictionary)[_mapKey] = int(roundf(float(_value)))
 				elif _typeName == "float" and _value is int:
 					(_map as Dictionary)[_mapKey] = float(_value)
+
+
+# 递归把整数字段里的浮点整数转回 int（id / typeId / axisId / value / itemIds / version）
+func NormalizeIntFieldsDeep(value: Variant, parentKey: String = "") -> void:
+	if value is Dictionary:
+		for _key in (value as Dictionary).keys():
+			var _k := str(_key)
+			var _child: Variant = (value as Dictionary)[_key]
+			if _child is Dictionary or _child is Array:
+				NormalizeIntFieldsDeep(_child, _k)
+			elif _child is float and _k in ["id", "typeId", "axisId", "value", "version"] and is_equal_approx(float(_child), roundf(float(_child))):
+				(value as Dictionary)[_key] = int(roundf(float(_child)))
+	elif value is Array:
+		if parentKey == "itemIds":
+			for _i in range((value as Array).size()):
+				var _v: Variant = (value as Array)[_i]
+				if _v is float and is_equal_approx(float(_v), roundf(float(_v))):
+					(value as Array)[_i] = int(roundf(float(_v)))
+		else:
+			for _item in (value as Array):
+				NormalizeIntFieldsDeep(_item, parentKey)
 
 
 # 重读前确认是否丢弃未保存修改

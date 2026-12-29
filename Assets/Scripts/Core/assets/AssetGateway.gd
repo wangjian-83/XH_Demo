@@ -70,13 +70,23 @@ func Refresh() -> void:
 			var _parser := JSON.new()
 			if _parser.parse(_text) == OK and _parser.data is Dictionary:
 				manifest = _parser.data as Dictionary
-				# 清单版本号 .
-				var _version := str(manifest.get("version", ""))
-				if not _version.is_empty():
+				# 清单版本号（白名单校验防本地 current.json 被篡改拼接非法路径）.
+				var _version := str(manifest.get("version", "")).strip_edges()
+				if IsValidVersion(_version):
 					remoteRoot = REMOTE_BASE.path_join(_version)
 	textureCache.clear()
 	jsonCache.clear()
 	fontCache.clear()
+
+
+# 校验内容版本号仅含安全字符且不含路径穿越片段 .
+static func IsValidVersion(version: String) -> bool:
+	if version.is_empty() or version.length() > 64 or version.contains(".."):
+		return false
+	var _re := RegEx.new()
+	if _re.compile("^[A-Za-z0-9._-]+$") != OK:
+		return false
+	return _re.search(version) != null
 
 
 # 当前远端内容版本号 .

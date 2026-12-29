@@ -6,6 +6,8 @@ extends PanelContainer
 # 底栏发出去的聊天行 .
 # channel 是主频道, subchannel 是世界子频道或密语对象 .
 signal ChatSubmitted(line: String, channel: String, subchannel: String)
+# 聊天弹窗打开/关闭信号（用于通知 SocialService 按面板开合订阅/退订）.
+signal ChatPanelToggled(open: bool)
 
 # 底栏输入单元脚本 .
 const HUD_INPUT := preload("res://Assets/Scripts/UI/HudInput.gd")
@@ -592,6 +594,7 @@ func ToggleChatPanel() -> void:
 		chatInput.call_deferred("grab_focus")
 	else:
 		chatInput.release_focus()
+	ChatPanelToggled.emit(chatPopup.visible)
 
 
 # 聊天弹窗是否开着 .
@@ -648,10 +651,13 @@ func onChatScrollChanged(value: float) -> void:
 
 
 func queueChatLayout() -> void:
-	if chatLayoutPending:
+	if chatLayoutPending or not is_inside_tree():
 		return
 	chatLayoutPending = true
 	await get_tree().process_frame
+	if not is_inside_tree():
+		chatLayoutPending = false
+		return
 	if chatAutoFollow:
 		chatScroll.scroll_vertical = int(chatScroll.get_v_scroll_bar().max_value)
 	elif chatRemovedHeight > 0.0:
@@ -666,9 +672,11 @@ var chatLayoutPending := false
 
 # 滚到滚动区底部 .
 func ScrollToBottom(scroll: ScrollContainer) -> void:
-	if scroll == null:
+	if scroll == null or not is_inside_tree():
 		return
 	await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(scroll):
+		return
 	scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
 
 

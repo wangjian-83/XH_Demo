@@ -177,13 +177,16 @@ func CaseConflictLastWriterWins() -> void:
 
 
 func CaseSocialDisabled() -> void:
-	print("---- 五服务默认全关 ----")
-	for _feature in ["chat", "rank", "mail", "achievementOnline"]:
+	print("---- 功能开关（一期：公屏聊天开，其余关） ----")
+	Check("chat开", Kernel.Social.IsEnabled("chat"))
+	for _feature in ["rank", "mail", "achievementOnline"]:
 		Check("默认关_" + _feature, not Kernel.Social.IsEnabled(_feature))
 	var _sent: Dictionary = Kernel.Social.ChatSend("你好")
-	Check("chatSendDisabled", not bool(_sent.get("ok", true)) and str(_sent.get("error", "")) == "disabled")
+	Check("chatSend不再disabled", str(_sent.get("error", "")) != "disabled")
 	Kernel.Social.ChatSubscribe(7)
-	Check("关闭时不改频道", Kernel.Social.ActiveChannel() == -1)
+	Check("订阅记录频道7", Kernel.Social.ActiveChannel() == 7)
+	Kernel.Social.ChatUnsubscribe()
+	Check("退订清频道", Kernel.Social.ActiveChannel() == -1)
 	var _submitted: Dictionary = Kernel.Social.RankSubmit(100, "level")
 	Check("rankSubmitDisabled", str(_submitted.get("error", "")) == "disabled")
 	var _claimed: Dictionary = Kernel.Social.MailClaim("m1")

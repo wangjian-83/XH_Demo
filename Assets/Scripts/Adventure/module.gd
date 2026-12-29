@@ -10,6 +10,7 @@ const NPC_DIALOGUE_HOST := preload("res://Assets/Scripts/Adventure/NpcDialogueHo
 # 装配冒险服务并登记到服务注册表 .
 func Setup() -> bool:
 	adventure = AdventureService.new()
+	adventure.BindEvents(Events())
 	RegisterService(ConstDefine.SERVICE_ADVENTURE, adventure)
 	AdventureMgr.Bind(adventure)
 	return true
@@ -28,6 +29,8 @@ func Activate() -> bool:
 
 # 卸载时解绑冒险服务 .
 func Teardown() -> void:
+	if adventure != null:
+		adventure.BindEvents(null)
 	AdventureMgr.Unbind(adventure)
 	adventure = null
 	super.Teardown()

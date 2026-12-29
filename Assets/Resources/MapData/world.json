@@ -1,7 +1,9 @@
 {
 	"caves": [],
 	"clock": {
+		"dawnHour": 3.5,
 		"dayMinutes": 4.0,
+		"duskHour": 18.0,
 		"nightMinutes": 2.0
 	},
 	"contentMode": "partial",
@@ -57,50 +59,67 @@
 					"kind": "building",
 					"npc": "1",
 					"variant": "inn",
-					"x": 63.0,
-					"y": 63.0
+					"x": 81,
+					"y": 73
 				},
 				{
 					"kind": "building",
 					"npc": "3",
-					"variant": "cottage"
+					"variant": "cottage",
+					"x": 82,
+					"y": 64
 				},
 				{
 					"kind": "building",
 					"npc": "6",
-					"variant": "inn"
+					"variant": "inn",
+					"x": 87,
+					"y": 68
 				},
 				{
 					"kind": "building",
 					"npc": "8",
-					"variant": "temple"
+					"variant": "temple",
+					"x": 89,
+					"y": 74
 				},
 				{
 					"kind": "building",
 					"npc": "4",
-					"variant": "watchtower"
+					"variant": "watchtower",
+					"x": 93,
+					"y": 69
 				},
 				{
 					"kind": "building",
 					"npc": "5",
-					"variant": "tower"
+					"variant": "tower",
+					"x": 98,
+					"y": 66
 				},
 				{
 					"kind": "building",
 					"npc": "9",
-					"variant": "pavilion"
+					"variant": "pavilion",
+					"x": 105,
+					"y": 67
 				},
 				{
 					"kind": "building",
 					"npc": "2",
-					"variant": "cottage"
+					"variant": "cottage",
+					"x": 98,
+					"y": 75
 				},
 				{
 					"kind": "building",
 					"npc": "7",
-					"variant": "pavilion"
+					"variant": "pavilion",
+					"x": 104,
+					"y": 75
 				}
 			],
+			"fixedLayout": true,
 			"id": "grp_63636",
 			"name": "新组"
 		},
@@ -145,10 +164,37 @@
 			"name": "大唐双龙：寇仲/宋玉致",
 			"x": 500.0,
 			"y": 510.0
+		},
+		{
+			"battleCountMax": 1.0,
+			"battleCountMin": 1.0,
+			"elements": [
+				{
+					"kind": "building",
+					"npc": "14",
+					"variant": "cottage"
+				},
+				{
+					"kind": "building",
+					"npc": "15",
+					"variant": "inn"
+				},
+				{
+					"kind": "building",
+					"npc": "16",
+					"variant": "watchtower"
+				},
+				{
+					"kind": "building",
+					"variant": "pavilion"
+				}
+			],
+			"id": "grp_5830",
+			"name": "性情居民小院（组内建筑附挂）"
 		}
 	],
 	"height": 1024,
-	"id": "map_669432",
+	"id": "map_140593",
 	"interactables": {
 		"buildings": [
 			{
@@ -292,20 +338,20 @@
 			"respawnDays": 5
 		}
 	],
-	"name": "随机地图 669432",
+	"name": "随机地图 140593",
 	"options": {
 		"forest": 0.17,
 		"minePerZone": 1,
 		"mineSpacing": 4,
 		"ridgeMergeGap": 2,
-		"rock": 0.08,
+		"rock": 0.09,
 		"sea": 0.01,
 		"showWeatherDebug": true,
-		"water": 0.11,
+		"water": 0.1,
 		"zoneLandCells": 10000
 	},
 	"players": 1,
-	"seed": 669432,
+	"seed": 140593,
 	"tuning": {
 		"heroSpeed": 1.0,
 		"revealRadius": 6,
@@ -485,7 +531,7 @@
 				"typhoon"
 			],
 			"thunder": {
-				"chance": 0.07
+				"chance": 0.08
 			},
 			"weather": {
 				"cloud": {
@@ -520,7 +566,7 @@
 				"fog"
 			]
 		},
-		"seed": 738528,
+		"seed": 395176,
 		"weatherSets": []
 	}
 }

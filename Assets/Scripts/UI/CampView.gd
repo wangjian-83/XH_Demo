@@ -77,18 +77,20 @@ func openShop() -> void:
 	if UIMgr.Instance.IsViewOpen(&"shop"):
 		return
 	selectedRun = AdventureMgr.Instance.runForCharacter(selectedSaveId)
-	Kernel.Roster.storeActiveCharacter()
 	var previousData: Dictionary = Kernel.Saves.Data.duplicate(true)
 	if not Kernel.Roster.Select(selectedSaveId):
 		return
 	var ready := false
-	var state: Dictionary = Kernel.Roster.characterState(selectedSaveId)
-	if state.is_empty() and not selectedRun.is_empty():
-		state = selectedRun.get("characterState", {}) as Dictionary
-	if not state.is_empty():
-		ready = Kernel.Roster.restoreCharacterState(selectedSaveId, state)
+	if Kernel.Roster.boundCharacterId == selectedSaveId:
+		ready = true
 	else:
-		ready = Kernel.Roster.startFreshCharacter(selectedSaveId)
+		var state: Dictionary = Kernel.Roster.characterState(selectedSaveId)
+		if state.is_empty() and not selectedRun.is_empty():
+			state = selectedRun.get("characterState", {}) as Dictionary
+		if not state.is_empty():
+			ready = Kernel.Roster.restoreCharacterState(selectedSaveId, state)
+		else:
+			ready = Kernel.Roster.startFreshCharacter(selectedSaveId)
 	if not ready:
 		Kernel.Saves.Data = previousData
 		Kernel.Roster.prepareLoadedCharacters(false)
@@ -126,6 +128,9 @@ func commitShopChange(previousState: Dictionary) -> bool:
 	if not saved:
 		var shared: Dictionary = previousState.get("sharedCurrencies", {})
 		if not shared.is_empty():
+			if DataMgr.IsLive() and DataMgr.Instance.IsFeatherRemote():
+				shared = shared.duplicate(true)
+				shared["feather"] = DataMgr.Instance.GetCurrency("feather")
 			Kernel.Roster.sharedCurrencies().assign(shared)
 		Kernel.Roster.restoreCharacterState(selectedSaveId, previousState)
 	return saved
@@ -314,7 +319,6 @@ func enterSelectedScene(replaceRun: bool) -> void:
 		if not Kernel.Roster.restoreCharacterState(selectedSaveId, selectedRun.get("characterState", {}) as Dictionary):
 			enterSceneButton.disabled = false
 			return
-		Kernel.Roster.storeActiveCharacter()
 	if not Kernel.Roster.startFreshCharacter(selectedSaveId):
 		enterSceneButton.disabled = false
 		if UIMgr.IsLive():

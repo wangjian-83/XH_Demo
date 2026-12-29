@@ -51,5 +51,19 @@ const PATH_LOGIN_PHONE := "/loginPhone"
 const PATH_BIND_PHONE := "/bindPhone"
 # 提交实名信息接口。
 const PATH_REALNAME := "/realname"
+# 续期令牌接口。
+const PATH_TOKEN_REFRESH := "/token/refresh"
+# 主动登出吊销接口。
+const PATH_LOGOUT := "/logout"
+# 独立昵称设置接口。
+const PATH_NICKNAME := "/nickname"
+# 注销账号接口。
+const PATH_ACCOUNT_DELETE := "/account/delete"
 # 查当前账号概况接口。
 const PATH_ME := "/me"
+# 账号级羽毛钱包查询接口。
+const PATH_WALLET := "/wallet"
+# 激励视频奖励入账接口。
+const PATH_WALLET_FEATHER_AD := "/wallet/feather/adReward"
+# 羽毛消费意图事务接口。
+const PATH_WALLET_FEATHER_SPEND := "/wallet/feather/spend"

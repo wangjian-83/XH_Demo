@@ -26,16 +26,8 @@ func _ready() -> void:
 	# 游戏配置 .
 	var _gameConfig: Dictionary = Kernel.Config.Config()
 	versionLabel.text = "v%s  /  主包启动器" % str(_gameConfig.get("version", "0.0.0"))
-	# 抖音 tt 节点 .
-	var _tt: Node = get_node_or_null("/root/tt")
-	if _tt != null and _tt.has_signal("on_hide"):
-		_tt.connect("on_hide", OnHideFlush)
+	# 切后台/回前台回调已统一迁移到常驻 Kernel，避免切换场景后失效 .
 	Run()
-
-
-# 切后台时立刻把存档改动传上去 , 桌面 mock 不触发 .
-func OnHideFlush() -> void:
-	await Kernel.Saves.FlushAsync()
 
 
 # 启动主流程：热更 → 模块装载 → 进登录页 .

@@ -26,25 +26,25 @@ func Run() -> void:
 
 	_store.Quests().append(Quest("chanceZero", [{"type": "gold", "value": 100, "chance": 0.0}]))
 	Check(bool(_quests.AcceptQuest("chanceZero").get("ok", false)), "0% 奖励任务接取")
-	var _zeroLines: Array = _quests.ClaimRewards("chanceZero")
+	var _zeroLines: Array = await _quests.ClaimRewards("chanceZero")
 	Check(_zeroLines.is_empty(), "0% 爆率不发奖励")
 	Check(int(_data.GetCurrency("gold")) == _goldBefore, "0% 爆率金币不变")
 
 	_store.Quests().append(Quest("chanceFull", [{"type": "gold", "value": 50, "chance": 1.0}]))
 	Check(bool(_quests.AcceptQuest("chanceFull").get("ok", false)), "100% 奖励任务接取")
-	var _fullLines: Array = _quests.ClaimRewards("chanceFull")
+	var _fullLines: Array = await _quests.ClaimRewards("chanceFull")
 	Check(_fullLines == ["金币 ×50"], "100% 爆率正常发放")
 	Check(int(_data.GetCurrency("gold")) == _goldBefore + 50, "100% 爆率金币到账")
 
 	_store.Quests().append(Quest("chanceDefault", [{"type": "gold", "value": 30}]))
 	Check(bool(_quests.AcceptQuest("chanceDefault").get("ok", false)), "未配爆率任务接取")
-	_quests.ClaimRewards("chanceDefault")
+	await _quests.ClaimRewards("chanceDefault")
 	Check(int(_data.GetCurrency("gold")) == _goldBefore + 80, "未配 chance 按 100% 发放")
 
 	var _itemBefore := int(_data.CountItem("木材"))
 	_store.Quests().append(Quest("chanceItem", [{"type": "item", "id": "木材", "value": 3, "chance": 1.0}]))
 	Check(bool(_quests.AcceptQuest("chanceItem").get("ok", false)), "物品奖励任务接取")
-	_quests.ClaimRewards("chanceItem")
+	await _quests.ClaimRewards("chanceItem")
 	Check(int(_data.CountItem("木材")) == _itemBefore + 3, "物品奖励按爆率发放")
 
 	var _preview := Quest("chancePreview", [

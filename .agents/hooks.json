@@ -1,0 +1,39 @@
+{
+  "pre-tool-boundary-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/pre_tool_gate.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "post-tool-change-tracker": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/post_tool_tracker.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "stop-verification-gate": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python scripts/stop_verification_gate.py",
+        "timeout": 30
+      }
+    ]
+  }
+}

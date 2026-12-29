@@ -23,6 +23,7 @@ func runProbe() -> void:
 	Kernel.Account.token = "probe"
 	var config: Dictionary = Kernel.Config.LoadJson("res://Assets/Config/game.json")
 	config["debug"]["craftTestSeed"] = false
+	Kernel.Saves.FeatherAuthorityOverride = "local"
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	Kernel.Saves.hydrated = true
 	Kernel.Saves.offline = true
@@ -71,7 +72,8 @@ func runProbe() -> void:
 	checkResult(DataMgr.Instance.GetCurrency("shard") == 37, "first personal currency restored")
 	checkResult(DataMgr.Instance.GetCurrency("gold") == gold - 5 and DataMgr.Instance.GetCurrency("feather") == feather - 3, "shared spending visible to first")
 	checkResult(Kernel.Saves.Data["flags"].get("firstFlag", false) and Kernel.Roster.CharacterQuests().has("firstQuest"), "first flags and quests restored")
-	checkResult(Kernel.Saves.Data["battlefield"]["cleared"].has("firstBattle"), "first battle progress restored")
+	# D4: battlefield 不进入 characterState / 上传体，切角色时重置为空内存结构。
+	checkResult(not Kernel.Saves.Data["battlefield"]["cleared"].has("firstBattle"), "battlefield excluded from characterState (D4)")
 	var state: Dictionary = Kernel.Roster.characterState(firstId)
 	checkResult(not (state["profile"]["currencies"] as Dictionary).has("gold") and not (state["profile"]["currencies"] as Dictionary).has("feather"), "shared balances excluded from character state")
 	Kernel.Roster.Select(secondId)

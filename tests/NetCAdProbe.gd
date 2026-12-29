@@ -44,6 +44,14 @@ class FakeData extends DataService:
 	func CountItem(_defId: String) -> int:
 		return 0
 
+	func IsFeatherRemote() -> bool:
+		return false
+
+	func ClaimFeatherAdRewardAsync(_requestId: String = "") -> Dictionary:
+		await DataAuthority.YieldAsync()
+		AddItem("羽毛", 1)
+		return {"ok": true, "granted": 1, "balance": added}
+
 
 func _ready() -> void:
 	call_deferred("Run")
@@ -51,6 +59,7 @@ func _ready() -> void:
 
 func Run() -> void:
 	await TestRewardedSuccess()
+	await TestAsyncRewardBeforeFlush()
 	await TestDuplicateClose()
 	await TestMissingUnit()
 	await TestMockFallback()
@@ -80,6 +89,41 @@ func TestRewardedSuccess() -> void:
 	Check(_granted.size() == 1 and str(_granted[0]) == "r1", "奖励回调恰好一次")
 	Check(_signalIds.size() == 1 and str(_signalIds[0]) == "r1", "reward_granted 信号一次")
 	Check(not _service.IsBusy(), "完成后 is_busy=false")
+
+
+func TestAsyncRewardBeforeFlush() -> void:
+	var _events: Array = []
+	var _save := FakeSave.new()
+	var _service := NewService(AD_CONFIG, _save)
+	var _onFlush := func() -> void:
+		_events.append("flush")
+	var _saveObj := RecordingSave.new(_events)
+	_service.kernel.Saves = _saveObj
+	_service.SetRewardHandler(func(_rid: String) -> void:
+		_events.append("rewardStart")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_events.append("rewardDone")
+	)
+	var _result: Dictionary = await _service.ShowRewarded("asyncR1")
+	Check(bool(_result.get("ok", false)) and bool(_result.get("granted", false)), "异步发奖回调激励成功")
+	var _doneIdx := _events.find("rewardDone")
+	var _lastFlushIdx := _events.rfind("flush")
+	Check(_doneIdx >= 0 and _lastFlushIdx > _doneIdx, "异步发奖完成后才执行最终 FlushSave")
+	Check(not _service.IsBusy(), "异步发奖完成后才释放 busy")
+
+
+class RecordingSave extends RefCounted:
+	var logRef: Array
+	var flushes := 0
+
+	func _init(eventsRef: Array) -> void:
+		logRef = eventsRef
+
+	func Flush() -> bool:
+		flushes += 1
+		logRef.append("flush")
+		return true
 
 
 func TestDuplicateClose() -> void:

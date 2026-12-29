@@ -466,7 +466,9 @@ func TestReciteKnowledgeAction() -> void:
 	var _cat := page.DebugField("fieldCategory") as OptionButton
 	Check(_cat != null and _cat.visible, "recite 有知识类型下拉")
 	if _cat != null:
-		Check(_cat.item_count == 4, "知识类型下拉来自 knowledge.json types（%d 项）" % _cat.item_count)
+		var _kt: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://Assets/Config/data/knowledge.json"))
+		var _ktCount := (_kt.get("types", []) as Array).size() if _kt is Dictionary else 0
+		Check(_cat.item_count == _ktCount + 1, "知识类型下拉来自 knowledge.json types（%d 项）" % _cat.item_count)
 		var _hit := -1
 		for _i in range(_cat.item_count):
 			if int(_cat.get_item_metadata(_i)) == 1 and str(_cat.get_item_text(_i)) == "本地传闻":

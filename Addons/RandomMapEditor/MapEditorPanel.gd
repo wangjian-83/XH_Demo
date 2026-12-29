@@ -210,6 +210,10 @@ var syncingSize := false
 @onready var groupFixX: SpinBox = %GroupFixX
 # 组固定位置 Y 坐标输入框.
 @onready var groupFixY: SpinBox = %GroupFixY
+# 组「独立布置」开关（开启即弹出独立布置窗口 , 全组按外接边界刚性落图） .
+@onready var groupLayoutCheck: CheckBox = %GroupLayoutCheck
+# 打开组独立布置窗口的按钮 .
+@onready var groupLayoutButton: Button = %GroupLayoutButton
 # 当前地图模板的组选择下拉框.
 @onready var groupSelect: OptionButton = %GroupSelect
 # 新建组的按钮.
@@ -348,6 +352,12 @@ var birdTracks: Array = []
 var trackList: ItemList = null
 # 自定义飞行轨迹编辑窗口实例.
 var trackWindow: Window = null
+# 当前打开的组独立布置窗口实例（懒加载复用） .
+var layoutWindow: Window = null
+# 当前独立布置窗口正在编辑的组 id .
+var layoutWindowGroupId := ""
+# 探针用：非空时把「保存布置」写到指定测试路径，避免覆盖真实地图模板 .
+var layoutSavePathOverride := ""
 # 当前正在编辑的轨迹下标, 负一表示新增.
 var trackEditIndex := -1
 ## 轨迹勾选 -- 面板上的中文名在 tscn 里, 键用存盘的稳定 id, 顺序跟 ConstDefine.BIRD SHAPE IDS 一对一. 
@@ -987,6 +997,10 @@ func Generate(rollWorld: bool = true) -> void:
 	# 补充提示文案并恢复生成按钮状态.
 	infoLabel.text = "点下面地图里的格子查看地形和物件；点「保存」才会写入 MapData。"
 	statusLabel.text += " · 仅预览，不写盘"
+	var _layoutMisses := CheckFixedLayoutPreviewMissing(map, groups)
+	if not _layoutMisses.is_empty():
+		statusLabel.text += "\n【独立布置警告】" + "；".join(PackedStringArray(_layoutMisses))
+		infoLabel.text = "有独立布置组未在预览图中落位：" + " / ".join(PackedStringArray(_layoutMisses))
 	SetActionStatus("预览已生成 %d×%d · %d 区 · %d 物件 · 种子 %d（不写盘）" % [
 		int(_stats["width"]), int(_stats["height"]), int(_stats["zones"]),
 		int(_stats["objects"]), _seedValue,
@@ -3885,6 +3899,11 @@ func WireGroupBlock() -> void:
 	groupNameEdit.text_changed.connect(func(_text: String) -> void: SyncGroupMeta())
 	# 固定位置 -- 开关控制 X/Y 输入框显隐, 勾上即写入组定义(改动即时落盘). 
 	groupFixCheck.toggled.connect(OnGroupFixToggled)
+	if groupLayoutCheck != null:
+		groupLayoutCheck.toggled.connect(OnGroupLayoutToggled)
+	if groupLayoutButton != null:
+		groupLayoutButton.pressed.connect(func() -> void:
+			OpenGroupLayoutWindow(editingGroupId))
 	groupFixX.value_changed.connect(func(_value: float) -> void: SyncGroupFix())
 	groupFixY.value_changed.connect(func(_value: float) -> void: SyncGroupFix())
 	# 组 == 盒子 -- 成员的格位是生成时在框内随机掷的, 编辑器里钉坐标没有意义; 
@@ -4069,6 +4088,8 @@ func OnGroupDelete() -> void:
 func ClearGroupEditor() -> void:
 	groupNameEdit.text = ""
 	groupFixCheck.set_pressed_no_signal(false)
+	if groupLayoutCheck != null:
+		groupLayoutCheck.set_pressed_no_signal(false)
 	groupFixX.set_value_no_signal(0.0)
 	groupFixY.set_value_no_signal(0.0)
 	groupFixX.visible = false
@@ -4123,6 +4144,8 @@ func LoadGroupIntoEditor(groupId: String) -> void:
 	groupFixY.set_value_no_signal(float(maxi(0, int(_def.get("y", 0)))))
 	groupFixX.visible = _fixed
 	groupFixY.visible = _fixed
+	if groupLayoutCheck != null:
+		groupLayoutCheck.set_pressed_no_signal(bool(_def.get("fixedLayout", false)))
 	# 组内怪物成员数量.
 	var _monsterCount := 0
 	# 遍历元素统计怪物成员数量.
@@ -4193,6 +4216,125 @@ func OnGroupFixToggled(pressed: bool) -> void:
 	if not pressed:
 		_def.erase("x")
 		_def.erase("y")
+
+
+## 独立布置开关 : 只写/清 fixedLayout 决定本组是否按独立布置落图 , 不打开也不关闭布置窗口 .
+func OnGroupLayoutToggled(pressed: bool) -> void:
+	var _def := GroupDef(editingGroupId)
+	if _def.is_empty():
+		if groupLayoutCheck != null:
+			groupLayoutCheck.set_pressed_no_signal(false)
+		return
+	if pressed:
+		_def["fixedLayout"] = true
+	else:
+		_def.erase("fixedLayout")
+	RefreshGroupBox()
+	RefreshGroupElementRows()
+	MarkGroupsDirty()
+
+
+## 懒加载并打开独立布置窗口（场景文件承载 , 按组 id 绑定组字典本体） .
+func OpenGroupLayoutWindow(groupId: String) -> void:
+	var _def := GroupDef(groupId)
+	if _def.is_empty():
+		return
+	if layoutWindow == null or not is_instance_valid(layoutWindow):
+		var _packed := load("res://Addons/RandomMapEditor/GroupLayoutWindow.tscn") as PackedScene
+		if _packed == null:
+			statusLabel.text = "布置窗口场景加载失败：GroupLayoutWindow.tscn"
+			return
+		layoutWindow = _packed.instantiate() as Window
+		layoutWindow.name = "GroupLayoutWindow"
+		add_child(layoutWindow)
+		layoutWindow.LayoutEdited.connect(OnLayoutWindowEdited)
+		layoutWindow.visibility_changed.connect(OnLayoutWindowVisibility)
+		layoutWindow.SaveRequested.connect(OnLayoutSaveRequested)
+	layoutWindowGroupId = groupId
+	layoutWindow.OpenForGroup(_def)
+
+
+func OnLayoutWindowEdited() -> void:
+	if is_inside_tree():
+		RefreshGroupBox()
+
+
+func OnLayoutWindowVisibility() -> void:
+	if layoutWindow != null and is_instance_valid(layoutWindow) and not layoutWindow.visible:
+		# 窗口关闭后同步主面板成员行与容量文案（新坐标/新部件立即反映在下面列表里） .
+		RefreshGroupElementRows()
+		RefreshGroupBox()
+		MarkGroupsDirty()
+
+
+## 当前模板将要写入的文件路径 , 与主面板 Save 同规则（world.json 或自定义文件名） .
+func CurrentTemplateSavePath() -> String:
+	var _name := CleanName(saveNameEdit.text)
+	if not _name.is_empty():
+		return SAVE_DIR.path_join(_name + ".json")
+	return WORLD_MAP_PATH
+
+
+## 布置窗口点「保存布置」：只把当前参数模板（含本组 elements 坐标）写盘 , 不经预览签名校验 .
+func OnLayoutSaveRequested() -> void:
+	if layoutWindowGroupId.is_empty():
+		return
+	var _ok := SaveGroupLayoutToDisk(layoutWindowGroupId)
+	if layoutWindow != null and is_instance_valid(layoutWindow):
+		layoutWindow.NotifySaveResult(_ok, statusLabel.text)
+
+
+## 把当前内存里的地图模板（含最新组数据）直接写入地图模板 JSON 文件 .
+## targetPath 留空时按 CurrentTemplateSavePath 决定；不写入预览文件 , 不改 previewSignature .
+func SaveGroupLayoutToDisk(groupId: String, targetPath: String = "") -> bool:
+	var _def := GroupDef(groupId)
+	if _def.is_empty():
+		statusLabel.text = "保存失败：找不到当前组"
+		SetActionStatus(statusLabel.text)
+		return false
+	ApplyParamsToMap()
+	map[ConstDefine.FIELD_WORLD_EVENTS] = CollectWorldEvents()
+	map["clock"] = CollectClock()
+	map[ConstDefine.FIELD_TUNING] = CollectTuning()
+	map[ConstDefine.FIELD_INTERACTABLES] = CollectInteractables()
+	var _path := targetPath
+	if _path.is_empty():
+		_path = layoutSavePathOverride if not layoutSavePathOverride.is_empty() else CurrentTemplateSavePath()
+	var _doc := TemplateDoc()
+	var _id := "map_%d" % int(seedSpin.value)
+	var _name := CleanName(saveNameEdit.text)
+	if not _name.is_empty():
+		_id = _name
+	_doc["id"] = _id
+	if not GEN.SaveMap(_doc, _path):
+		statusLabel.text = "保存失败：无法写入 %s" % _path
+		SetActionStatus(statusLabel.text)
+		return false
+	var _groupName := str(_def.get("name", groupId))
+	var _count := GroupElementsArray().size()
+	var _warn := "" if bool(_def.get("fixedLayout", false)) else "（提示：未勾「独立布置」开关时本组生成仍走普通组规则）"
+	statusLabel.text = "已保存独立布置组「%s」（%d 个部件）→ %s%s" % [_groupName, _count, _path, _warn]
+	SetActionStatus(statusLabel.text)
+	if Engine.is_editor_hint():
+		EditorInterface.get_resource_filesystem().scan()
+	return true
+
+
+## 检查预览图里独立布置组是否落下（按物件 group 字段归属核对 , 给出明确未落原因） .
+func CheckFixedLayoutPreviewMissing(previewMap: Dictionary, groupDefs: Array) -> Array:
+	var _out: Array = []
+	var _objs: Array = previewMap.get("objects", []) if previewMap.get("objects", []) is Array else []
+	for _raw in groupDefs:
+		if not (_raw is Dictionary) or not bool((_raw as Dictionary).get("fixedLayout", false)):
+			continue
+		var _gid := str((_raw as Dictionary).get("id", ""))
+		var _found := 0
+		for _oRaw in _objs:
+			if _oRaw is Dictionary and str((_oRaw as Dictionary).get("group", "")) == _gid:
+				_found += 1
+		if _found == 0:
+			_out.append("组「%s」在预览图上未落位（找不到能装下整组的外接空地，请减小尺寸或取消「固定位置」）" % str((_raw as Dictionary).get("name", _gid)))
+	return _out
 
 
 # 组固定坐标改变时写回组定义.
@@ -4559,6 +4701,77 @@ func RefreshGroupElementRows() -> void:
 		AddGroupElementRow(_elements[_i] as Dictionary, _i)
 
 
+## 成员是否带仅独立布置识别的字段（worldKey / heroSingle） : 避免普通行下拉显示空白选项 .
+func HasLayoutOnlyFields(element: Dictionary) -> bool:
+	return not str(element.get("worldKey", "")).is_empty() or bool(element.get("heroSingle", false))
+
+
+## 独立布置组成员精简行：显示类型与名称 / 组内局部格坐标 / 覆盖项（房间 / AI / 附加 NPC / 等级） / 删除 .
+func AddLayoutElementRow(element: Dictionary, index: int) -> Control:
+	var _row := HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 4)
+	groupElementList.add_child(_row)
+	var _sh := groupShapes if not groupShapes.is_empty() else GEN.INTERACT_SHAPES.LoadShapes()
+	var _part := GEN.GROUP_LAYOUT.DescribePart(element, _sh)
+	var _typeText := "建筑"
+	if not str(element.get("worldKey", "")).is_empty():
+		_typeText = "场景"
+	elif bool(element.get("heroSingle", false)):
+		_typeText = "角色"
+	elif str(element.get("kind", "")) == "npc":
+		_typeText = "人物"
+	elif str(element.get("kind", "")) == "monster":
+		_typeText = "队伍"
+	var _nameText := str(_part.get("name", "")) if bool(_part.get("valid", false)) else "(已失效)"
+	var _label := TinyLabel("%s·%s (%d,%d)" % [_typeText, _nameText, int(element.get("x", 0)), int(element.get("y", 0))])
+	_label.custom_minimum_size = Vector2(180, 0)
+	_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_label.clip_text = true
+	_row.add_child(_label)
+	var _pType := str(_part.get("type", ""))
+	if _pType == "prop" or _pType == "town":
+		var _room := OptionButton.new()
+		_room.custom_minimum_size = Vector2(104, 0)
+		_room.tooltip_text = "进入房间覆盖"
+		FillGroupRoomOption(_room)
+		SelectGroupOption(_room, str(element.get("sceneId", "")))
+		_room.item_selected.connect(func(_i: int) -> void:
+			SetGroupElementScene(index, str(_room.get_item_metadata(_room.selected))))
+		_row.add_child(_room)
+		if _pType == "prop":
+			var _attach := OptionButton.new()
+			_attach.custom_minimum_size = Vector2(90, 0)
+			_attach.tooltip_text = "附加NPC（精确定位在布置窗口右侧）"
+			FillGroupAttachOption(_attach)
+			SelectGroupOption(_attach, str(element.get("npc", "")))
+			_attach.item_selected.connect(func(_i: int) -> void:
+				SetGroupElementAttach(index, str(_attach.get_item_metadata(_attach.selected)))
+				MarkGroupsDirty())
+			_row.add_child(_attach)
+	elif _pType == "npc":
+		var _aiOpt := OptionButton.new()
+		_aiOpt.custom_minimum_size = Vector2(88, 0)
+		_aiOpt.tooltip_text = "AI 树覆盖"
+		FillGroupAiOption(_aiOpt)
+		SelectGroupOption(_aiOpt, str(element.get("ai", "")))
+		_aiOpt.item_selected.connect(func(_i: int) -> void:
+			SetGroupElementAi(index, str(_aiOpt.get_item_metadata(_aiOpt.selected))))
+		_row.add_child(_aiOpt)
+	elif _pType == "monster":
+		var _lv := TinySpin("Lv")
+		_lv.set_value_no_signal(float(maxi(1, int(element.get("level", 1)))))
+		_row.add_child(_lv)
+		_lv.value_changed.connect(func(v: float) -> void:
+			element["level"] = maxi(1, int(v))
+			MarkGroupsDirty())
+	var _del := Button.new()
+	_del.text = "×"
+	_del.pressed.connect(func() -> void: RemoveGroupElement(index))
+	_row.add_child(_del)
+	_row.set_meta("elementIndex", index)
+	return _row
+
+
 ## 生成占地说明文字 , 尺寸由成员自动计算 , 与生成器使用同一规则 ,
 ## 落位随机, 整组必现的语义直接写进文案. 
 func RefreshGroupBox() -> void:
@@ -4571,6 +4784,13 @@ func RefreshGroupBox() -> void:
 		return
 	# 按成员自动算出的组盒子尺寸.
 	var _box := GEN.GroupBoxSize(_def, groupShapes)
+	if bool(_def.get("fixedLayout", false)):
+		var _b := GEN.GROUP_LAYOUT.LayoutBounds(_def, groupShapes)
+		var _r: Rect2i = _b["rect"]
+		groupCapacity.text = "独立布置：外接边界 %d×%d（X[%d ~ %d]，Y[%d ~ %d]）· 部件 %d 个 · 组内位置全固定" % [
+			_r.size.x, _r.size.y, _r.position.x, _r.end.x - 1, _r.position.y, _r.end.y - 1, int(_b["count"])]
+		groupCapacity.text += "\n落图方式：%s。" % ("固定地图坐标（外接框左上角 X/Y）" if bool(_def.get("fixed", false)) else "随机地图找合适空地整组落位")
+		return
 	groupCapacity.text = "成员 %d · 占地 %d×%d（随成员自动；定位成员按组框内局部坐标落位，其余盒内随机）" % [
 		GroupElementsArray().size(), _box.x, _box.y]
 	# 该组是否为精英队.
@@ -4720,6 +4940,8 @@ func RemoveGroupElement(index: int) -> void:
 ## 组元素一行 == 种类(建筑/NPC/怪物),  对象 ,  (建筑行)附加NPC ,  定位(组框内局部坐标),  删除. 
 ## 不勾定位 == 生成时在组框内随机掷格; 勾了 == 按局部坐标刚性落位(随组走). 
 func AddGroupElementRow(element: Dictionary, index: int) -> Control:
+	if bool(GroupDef(editingGroupId).get("fixedLayout", false)) or HasLayoutOnlyFields(element):
+		return AddLayoutElementRow(element, index)
 	# 行容器用 VBox -- 建筑行可能有第二行(附加NPC的定位开关). 
 	var _row := VBoxContainer.new()
 	_row.add_theme_constant_override("separation", 2)

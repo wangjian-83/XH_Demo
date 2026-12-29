@@ -520,6 +520,27 @@ static func PassageOf(shape: Dictionary) -> Array:
 	return CellsOf(shape, "passage")
 
 
+# 整块占地（红格/通道/交互点）是否避开一组临时预约格，同组落位规划用 .
+static func FootprintFree(key: String, shapes: Dictionary, cell: Vector2i,
+		blocked: Dictionary, walk: Dictionary) -> bool:
+	# 取该物件的交互形状 .
+	var _shape := ShapeOf(shapes, key)
+	# 红格与通道合并后的整块占地 .
+	var _offsets: Array = FootprintOf(_shape)
+	# 逐个占地格检查 .
+	for _rawOff in _offsets:
+		var _at: Vector2i = cell + (_rawOff as Vector2i)
+		if blocked.has(_at) or walk.has(_at):
+			return false
+	# 交互点和点击点也算可走格，不能压到别人的占地 .
+	for _rawPoint in [PointOf(_shape), ClickPointOf(_shape)]:
+		if _rawPoint is Vector2:
+			var _ptCell := PointCell(_rawPoint)
+			if blocked.has(cell + _ptCell) or walk.has(cell + _ptCell):
+				return false
+	return not blocked.has(cell) and not walk.has(cell)
+
+
 # 整块占地, 手画障碍和手画通道合并后的格子, 坐标相对锚点格 .
 static func FootprintOf(shape: Dictionary) -> Array:
 	# 合并后的占地格列表 .

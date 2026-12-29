@@ -103,7 +103,9 @@ func TestFeatureFlags() -> void:
 		Check(str(AUTHORITY_MODEL_SCRIPT.ModeFromFlags(_flagsDict, _key)) == "local", str(_key) + " 经 mode_from_flags = local")
 	for _key in LEGACY_FLAG_KEYS:
 		Check(_flagsDict.has(_key), "旧键仍在 " + str(_key))
-		Check(bool(_flagsDict.get(_key, true)) == false, "旧键 " + str(_key) + " 仍为 false")
+		# 一期开公屏聊天, 其余旧功能开关仍关 .
+		var _expect: bool = str(_key) == "chatEnabled"
+		Check(bool(_flagsDict.get(_key, not _expect)) == _expect, "旧键 " + str(_key) + (" 为 true" if _expect else " 仍为 false"))
 
 
 func TestSignalShape() -> void:

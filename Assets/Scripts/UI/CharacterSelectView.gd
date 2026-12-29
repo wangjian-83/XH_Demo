@@ -59,6 +59,9 @@ func showHeroPage() -> void:
 
 func backToLogin() -> void:
 	if not deletingCharacter:
+		# 回登录页先断开会话长连接, 避免旧会话挂着占线 .
+		if is_instance_valid(Kernel) and Kernel.Social != null and Kernel.Social.has_method("DisconnectChat"):
+			Kernel.Social.DisconnectChat("returnLogin")
 		await Kernel.Scene.ChangeScene(ConstDefine.SCENE_LOGIN)
 
 

@@ -38,8 +38,8 @@ func Run() -> void:
 	ProbeAffixCount()
 	ProbeAffixRollAndWear(_meta)
 	ProbeSuccessCurve(_data)
-	ProbeComponents(_data)
-	ProbeLandingEquipment(_data, _meta)
+	await ProbeComponents(_data)
+	await ProbeLandingEquipment(_data, _meta)
 	await ProbePanelComponents(_data)
 	Finish()
 
@@ -164,7 +164,7 @@ func ProbeComponents(data) -> void:
 	Check(bool(_multiAnalysis.get("ok", false)) and is_equal_approx(float(_multiAnalysis.get("chance", 0.0)), 1.0),
 		"合成：同一类型放多件照样算，总和封顶 100%%（实测 %.2f）" % float(_multiAnalysis.get("chance", 0.0)))
 	Check(int((_multiAnalysis.get("points", []) as Array)[0]) == 2, "合成：同类型多件按品质累加")
-	var _result: Dictionary = LANDING_BAG.new().Run(data, _recipe, [], {"synthPicks": _picks})
+	var _result: Dictionary = await LANDING_BAG.new().Run(data, _recipe, [], {"synthPicks": _picks})
 	Check(bool(_result.get("ok", false)), "合成：总成功率 100% 必成")
 	Check(int(data.CountItem("铁矿石")) == 1 and int(data.CountItem("青锋剑")) == 0, "合成：只扣放进去的两件")
 	Check(int(data.CountItem("青锋剑粗胚")) == 1 and int(data.CountItem("铁盔")) == 1, "合成：没放进盒子的物品不动")
@@ -183,7 +183,7 @@ func ProbeComponents(data) -> void:
 		{"kind": "stack", "uid": FindUid(data, "铁矿石"), "defId": "铁矿石", "quality": 1},
 		{"kind": "instance", "uid": "probeSlotInst", "defId": _stub.get("defId", "probeBlade"), "quality": 3},
 	]
-	var _instanceResult: Dictionary = LANDING_BAG.new().Run(data, _instanceRecipe, [], {"synthPicks": _instancePicks})
+	var _instanceResult: Dictionary = await LANDING_BAG.new().Run(data, _instanceRecipe, [], {"synthPicks": _instancePicks})
 	Check(bool(_instanceResult.get("ok", false)), "合成：装备实例可以当材料")
 	Check(_meta.EquipmentInstance("probeSlotInst").is_empty(), "合成：装备实例材料被吞掉")
 
@@ -209,7 +209,7 @@ func ProbeLandingEquipment(data, meta) -> void:
 	}
 	var _beforeEquipment := (meta.Meta().get("equipment", {}) as Dictionary).size()
 	var _beforeStacks := (data.Board() as Array).size()
-	var _result: Dictionary = LANDING_BAG.new().Run(data, _recipe, [])
+	var _result: Dictionary = await LANDING_BAG.new().Run(data, _recipe, [])
 	Check(bool(_result.get("ok", false)), "合成装备：制作成功（点数=阈值必成）")
 	Check(int(data.CountItem("青锋剑")) == 2, "合成装备进背包（×2）")
 	Check((data.Board() as Array).size() == _beforeStacks + 2, "两件装备各占一格，不堆叠")
@@ -227,7 +227,7 @@ func ProbeLandingEquipment(data, meta) -> void:
 	Check(not _payload.is_empty(), "背包格子带装备实例数据")
 	Check(int(_payload.get("quality", 0)) == 1 and (_payload.get("affixes", []) as Array).is_empty(),
 		"白装实例 0 词条，词条随物品写入")
-	var _worn: Dictionary = meta.EquipFromStack("剑客", str(_stack.get("uid", "")))
+	var _worn: Dictionary = await meta.EquipFromStack("剑客", str(_stack.get("uid", "")))
 	Check(bool(_worn.get("ok", false)), "背包物品能直接穿上")
 	Check(int(data.CountItem("青锋剑")) == 1, "穿上后背包少一件")
 	var _instance: Dictionary = meta.EquipmentInstance(str(_payload.get("uid", "")))
@@ -376,7 +376,9 @@ func ProbePanelComponents(data) -> void:
 		_craft.call("CubeDrop", Vector2.ZERO, {"kind": "stack", "uid": FindUid(data, "铁矿石"), "defId": "铁矿石"})
 		_craft.call("CubeDrop", Vector2.ZERO, {"kind": "stack", "uid": FindUid(data, "青锋剑"), "defId": "青锋剑"})
 	_craft.call("StartCraft")
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.55).timeout
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var _hint: Label = _craft.get("hint")
 	Check(_hint != null and _hint.text.contains("合成失败") and _hint.text.contains("损失 2 件"),
 		"合成：失败提示带损失件数（实测 %s）" % (_hint.text if _hint != null else ""))

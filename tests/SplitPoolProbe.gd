@@ -102,7 +102,7 @@ func TestSplitDefeat() -> void:
 	_service.set("meta", meta)
 	_service.set("request", {"title": "分裂队战败探针", "level": 1, "source": "probe"})
 	_service.set("Runtime", FakeRuntime.new())
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	Check(bool(_result.get("partyWiped", false)), "分裂队战斗按全灭结算")
 	Check(meta.Team() == ["剑客"], "分裂队战败不改变主队编成")
 	Check(meta.SplitTeam().is_empty(), "分裂队战败先收回整支队伍")

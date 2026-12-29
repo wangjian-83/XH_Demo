@@ -408,7 +408,292 @@ func Run() -> void:
 	Check(_real is Dictionary and is_equal_approx(float(((_real as Dictionary).get("axes", {})
 		as Dictionary).get("affection", {}).get("max", 0.0)), 100.0),
 		"真实 valueAxes.json 未被改动（最大值仍 100）")
+
+	await TestKnowledgeRuleTab()
+	await TestPersonalityRuleTab()
 	Finish()
+
+
+func TestKnowledgeRuleTab() -> void:
+	Check(page.call("DebugSelectTable", "knowledge"), "选中 knowledge 表")
+	await get_tree().process_frame
+	Check(not page.get("store").loadErrors.has("knowledge"), "knowledge 读取无错")
+	var _rules: Dictionary = page.get("store").GetData("knowledge")
+	var _typeCount0 := (_rules.get("types", []) as Array).size()
+	var _itemCount0 := (_rules.get("knowledge", []) as Array).size()
+	var _knowerCount0 := (_rules.get("knowers", []) as Array).size()
+	Check(_rules.get("types", null) is Array and _typeCount0 >= 3,
+		"类别是数组（%s）" % str(_typeCount0))
+	Check(_rules.get("knowledge", null) is Array and _itemCount0 >= 6,
+		"条目是数组（%s）" % str(_itemCount0))
+	Check(_rules.get("knowers", null) is Array and _knowerCount0 >= 8,
+		"NPC 索引是数组（%s）" % str(_knowerCount0))
+	# 三页签
+	Check(FindButton(page.get("formFooter"), "知识类别（%d）" % _typeCount0) != null, "底栏有知识类别页签")
+	Check(FindButton(page.get("formFooter"), "知识条目（%d）" % _itemCount0) != null, "底栏有知识条目页签")
+	Check(FindButton(page.get("formFooter"), "NPC 掌握（%d）" % _knowerCount0) != null, "底栏有 NPC 掌握页签")
+	# 知识类别页：改名 + 添加类别（int id 递增）
+	(FindButton(page.get("formFooter"), "知识类别（%d）" % _typeCount0) as Button).pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Check(page.get("ruleTab") == "knowledgeTypes", "点页签切到知识类别页")
+	var _typeNameEdit := FindLineByText(page.get("form"), "本地传闻")
+	Check(_typeNameEdit != null, "类别卡片有名称输入框")
+	if _typeNameEdit != null:
+		_typeNameEdit.text = "小镇传闻"
+		_typeNameEdit.text_changed.emit("小镇传闻")
+		await get_tree().process_frame
+		Check(str((_rules["types"] as Array)[0].get("name", "")) == "小镇传闻",
+			"改类别名写回数据（%s）" % str((_rules["types"] as Array)[0].get("name", "")))
+		_typeNameEdit.text = "本地传闻"
+		_typeNameEdit.text_changed.emit("本地传闻")
+		await get_tree().process_frame
+	var _addType := FindButton(page.get("formFooter"), "添加类别")
+	Check(_addType != null, "类别页有添加类别按钮")
+	if _addType != null:
+		_addType.pressed.emit()
+		await get_tree().process_frame
+		var _dlg: AcceptDialog = page.get("textDialog")
+		var _edit: LineEdit = page.get("textDialogEdit")
+		Check(_dlg != null and _edit != null, "添加类别弹出输入框")
+		if _dlg != null and _edit != null:
+			_edit.text = "情诗"
+			_dlg.confirmed.emit()
+			await get_tree().process_frame
+			await get_tree().process_frame
+		var _newRow: Dictionary = (_rules["types"] as Array)[_typeCount0]
+		Check((_rules["types"] as Array).size() == _typeCount0 + 1
+			and int(_newRow.get("id", 0)) > int((_rules["types"] as Array)[0].get("id", 0))
+			and str(_newRow.get("name", "")) == "情诗",
+			"添加类别给 int id 并追加（%s）" % str(_newRow))
+	# 知识条目页：类别下拉选项值与 int id 一致
+	(FindButton(page.get("formFooter"), "知识条目（%d）" % _itemCount0) as Button).pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Check(page.get("ruleTab") == "knowledgeItems", "点页签切到知识条目页")
+	var _picks := FindOptBtns(page.get("form"))
+	Check(_picks.size() == _itemCount0, "每个条目卡片有一个类别下拉（%d）" % _picks.size())
+	if not _picks.is_empty():
+		var _firstPick: OptionButton = _picks[0]
+		Check(_firstPick.item_count == _typeCount0 + 2, "类别下拉含未选 + 全部类别（%d）" % _firstPick.item_count)
+		Check(int(_firstPick.get_item_metadata(1)) == 1 and str(_firstPick.get_item_text(1)) == "本地传闻",
+			"类别下拉值是 int id、文字是名称（%s=%s）" % [
+				str(_firstPick.get_item_metadata(1)), str(_firstPick.get_item_text(1))])
+		Check(_firstPick.selected >= 0 and int(_firstPick.get_item_metadata(_firstPick.selected)) == 1,
+			"首个条目的当前类别为本地传闻")
+	# 条目权重编辑：性格/情绪维度逐行数值框，改一个写回该条目的 weights
+	var _spins := FindSpins(page.get("form"))
+	Check(_spins.size() >= 42, "条目权重按维度逐行生成数值框（%d）" % _spins.size())
+	if not _spins.is_empty():
+		var _firstSpin: SpinBox = _spins[0]
+		_firstSpin.value = 1.0
+		_firstSpin.value_changed.emit(1.0)
+		await get_tree().process_frame
+		var _itemWeights: Variant = ((_rules["knowledge"] as Array)[0] as Dictionary).get("weights", {})
+		Check(_itemWeights is Dictionary and is_equal_approx(float((_itemWeights as Dictionary).get("personality.1", 0.0)), 1.0),
+			"改条目权重写回 weights（%s）" % str(_itemWeights))
+	# NPC 掌握页：按类别选条目、筛选、写回 int 索引
+	(FindButton(page.get("formFooter"), "NPC 掌握（%d）" % _knowerCount0) as Button).pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Check(page.get("ruleTab") == "knowers", "点页签切到 NPC 掌握页")
+	var _summaryBtn := FindBtnPrefix(page.get("form"), "已会")
+	Check(_summaryBtn != null, "NPC 卡片有已会摘要按钮")
+	if _summaryBtn != null:
+		_summaryBtn.pressed.emit()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var _popup: PopupPanel = page.get("knowerItemsPopup")
+		Check(_popup != null, "点摘要按钮打开类别索引弹框")
+		var _rows: VBoxContainer = page.get("knowerItemsList")
+		Check(_rows != null and _rows.get_child_count() == _typeCount0 + 1,
+			"弹框按类别逐行（%d 行）" % (_rows.get_child_count() if _rows != null else 0))
+		# 筛选「人物」只剩 1 行
+		var _filter: LineEdit = page.get("knowerItemsFilter")
+		if _filter != null:
+			_filter.text = "人物"
+			_filter.text_changed.emit("人物")
+			await get_tree().process_frame
+			await get_tree().process_frame
+			Check(_rows.get_child_count() == 1, "筛选按类别/条目名过滤（%d 行）" % _rows.get_child_count())
+			_filter.text = ""
+			_filter.text_changed.emit("")
+			await get_tree().process_frame
+			await get_tree().process_frame
+		Check(_rows.get_child_count() == _typeCount0 + 1, "清空筛选恢复全部类别")
+		if _rows.get_child_count() >= 1:
+			var _firstBlock: Node = _rows.get_child(0)
+			var _checks := FindChecks(_firstBlock)
+			Check(_checks.size() == 2, "本地传闻类别列出两条候选勾选框（%d）" % _checks.size())
+			Check(_checks.size() == 2 and (_checks[0] as CheckBox).button_pressed
+				and (_checks[1] as CheckBox).button_pressed,
+				"第 1 个 NPC 的本地传闻已勾选 [1, 5]")
+			# 取消「客栈在哪」的勾 -> 候选只剩庙里的传闻
+			for _rawCheck in _checks:
+				var _check := _rawCheck as CheckBox
+				if _check != null and _check.text == "客栈在哪":
+					_check.button_pressed = false
+					_check.toggled.emit(false)
+					break
+			await get_tree().process_frame
+			var _row1: Dictionary = (_rules["knowers"] as Array)[0]
+			var _map: Dictionary = page.call("KnowledgeKnowerMap", _row1)
+			Check(_map.get(1, []) == [5], "取消勾选写回候选数组（%s）" % str(_map))
+			Check(str((_summaryBtn as Button).text).contains("庙里的传闻"),
+				"摘要按钮跟着更新（%s）" % (_summaryBtn as Button).text)
+		(_popup as PopupPanel).hide()
+	# 保存写盘回读：临时目录副本
+	page.call("OnSaveCurrentPressed")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var _saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(TMP_DIR.path_join("knowledge.json")))
+	Check(_saved is Dictionary, "保存后 knowledge.json 可解析")
+	if _saved is Dictionary:
+		var _savedRules: Dictionary = _saved
+		Check(_savedRules.get("types", null) is Array and (_savedRules["types"] as Array).size() == _typeCount0 + 1,
+			"保存保留新增类别（%d）" % ((_savedRules.get("types", []) as Array).size()))
+		var _savedKnowers: Array = _savedRules.get("knowers", [])
+		Check(_savedKnowers.size() == _knowerCount0, "保存保留 NPC 索引行")
+		if _savedKnowers.size() > 0:
+			var _savedMap: Dictionary = page.call("KnowledgeKnowerMap", _savedKnowers[0])
+			Check(_savedMap.get(1, []) == [5], "保存保留 NPC 候选选择（%s）" % str(_savedMap))
+
+
+func TestPersonalityRuleTab() -> void:
+	var _ids: Array = SCHEMA.TableIds()
+	Check(_ids.has("personality"), "DataSchema 登记 personality 表")
+	var _table: Dictionary = SCHEMA.GetTable("personality")
+	Check(str(_table.get("kind", "")) == SCHEMA.KIND_SINGLE, "personality 是单例表")
+	Check(str(_table.get("editor", "")) == "personality", "personality 走专用表单")
+	Check(page.call("DebugSelectTable", "personality"), "选中 personality 表")
+	await get_tree().process_frame
+	Check(not page.get("store").loadErrors.has("personality"), "personality 读取无错")
+	var _rules: Dictionary = page.get("store").GetData("personality")
+	Check(_rules.get("axes", null) is Array and (_rules["axes"] as Array).size() == 3,
+		"性格维度是数组（%d）" % ((_rules.get("axes", []) as Array).size()))
+	var _axisCount0 := (_rules.get("axes", []) as Array).size()
+	var _scoreCount0 := (_rules.get("scores", []) as Array).size()
+	Check(_rules.get("scores", null) is Array and _scoreCount0 >= 13,
+		"NPC 分数是数组（%d）" % _scoreCount0)
+	Check(FindButton(page.get("formFooter"), "性格维度（%d）" % _axisCount0) != null, "底栏有性格维度页签")
+	Check(FindButton(page.get("formFooter"), "NPC 分数（%d）" % _scoreCount0) != null, "底栏有 NPC 分数页签")
+	# 维度页：改名 + 添加维度
+	var _axisNameEdit := FindLineByText(page.get("form"), "文雅")
+	Check(_axisNameEdit != null, "维度卡片名称输入框")
+	if _axisNameEdit != null:
+		_axisNameEdit.text = "雅致"
+		_axisNameEdit.text_changed.emit("雅致")
+		await get_tree().process_frame
+		Check(str((_rules["axes"] as Array)[0].get("name", "")) == "雅致",
+			"改维度名写回数据（%s）" % str((_rules["axes"] as Array)[0].get("name", "")))
+	var _addAxis := FindButton(page.get("formFooter"), "添加维度")
+	Check(_addAxis != null, "维度页有添加维度按钮")
+	if _addAxis != null:
+		_addAxis.pressed.emit()
+		await get_tree().process_frame
+		var _dlg: AcceptDialog = page.get("textDialog")
+		var _edit: LineEdit = page.get("textDialogEdit")
+		Check(_dlg != null and _edit != null, "添加维度弹出输入框")
+		if _dlg != null and _edit != null:
+			_edit.text = "好奇"
+			_dlg.confirmed.emit()
+			await get_tree().process_frame
+			await get_tree().process_frame
+		var _newAxis: Dictionary = (_rules["axes"] as Array)[_axisCount0]
+		Check((_rules["axes"] as Array).size() == _axisCount0 + 1
+			and int(_newAxis.get("id", 0)) > 0
+			and str(_newAxis.get("name", "")) == "好奇",
+			"添加维度给 int id 并追加（%s）" % str(_newAxis))
+	# NPC 分数页：逐行数值框 + 改分写回
+	(FindButton(page.get("formFooter"), "NPC 分数（%d）" % _scoreCount0) as Button).pressed.emit()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	Check(page.get("ruleTab") == "personalityScores", "点页签切到 NPC 分数页")
+	var _spins := FindSpins(page.get("form"))
+	Check(_spins.size() == _scoreCount0 * (_axisCount0 + 1), "全部 NPC × 全部维度逐行数值框（%d）" % _spins.size())
+	if not _spins.is_empty():
+		var _firstSpin: SpinBox = _spins[0]
+		Check(is_equal_approx(_firstSpin.value, 55.0), "NPC 1 文雅初值 55（%s）" % str(_firstSpin.value))
+		_firstSpin.value = 70.0
+		_firstSpin.value_changed.emit(70.0)
+		await get_tree().process_frame
+		var _row0: Dictionary = (_rules["scores"] as Array)[0]
+		var _map: Dictionary = page.call("PersonalityScoreMap", _row0)
+		Check(int(_map.get(1, 0)) == 70, "改分写回维度 1（%s）" % str(_map))
+		Check(int(_map.get(2, 0)) == 85 and int(_map.get(3, 0)) == 55,
+			"其余维度分保持不变（%s）" % str(_map))
+	# 保存写盘回读
+	page.call("OnSaveCurrentPressed")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var _saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(TMP_DIR.path_join("personality.json")))
+	Check(_saved is Dictionary, "保存后 personality.json 可解析")
+	if _saved is Dictionary:
+		var _savedRules: Dictionary = _saved
+		Check(_savedRules.get("axes", null) is Array and (_savedRules["axes"] as Array).size() == _axisCount0 + 1,
+			"保存保留新增维度（%d）" % ((_savedRules.get("axes", []) as Array).size()))
+		var _savedScores: Array = _savedRules.get("scores", [])
+		if _savedScores.size() > 0:
+			var _savedMap: Dictionary = page.call("PersonalityScoreMap", _savedScores[0])
+			Check(int(_savedMap.get(1, 0)) == 70, "保存保留 NPC 分数修改（%s）" % str(_savedMap))
+
+
+func FindBtnPrefix(node: Node, prefix: String) -> Button:
+	if node == null:
+		return null
+	if node is Button and str((node as Button).text).strip_edges().begins_with(prefix):
+		return node as Button
+	for _child in node.get_children():
+		var _found := FindBtnPrefix(_child, prefix)
+		if _found != null:
+			return _found
+	return null
+
+
+func FindLineByText(node: Node, text: String) -> LineEdit:
+	if node == null:
+		return null
+	if node is LineEdit and str((node as LineEdit).text) == text:
+		return node as LineEdit
+	for _child in node.get_children():
+		var _found := FindLineByText(_child, text)
+		if _found != null:
+			return _found
+	return null
+
+
+func FindOptBtns(node: Node) -> Array:
+	var _out: Array = []
+	if node == null:
+		return _out
+	if node is OptionButton:
+		_out.append(node)
+	for _child in node.get_children():
+		_out.append_array(FindOptBtns(_child))
+	return _out
+
+
+func FindSpins(node: Node) -> Array:
+	var _out: Array = []
+	if node == null:
+		return _out
+	if node is SpinBox:
+		_out.append(node)
+	for _child in node.get_children():
+		_out.append_array(FindSpins(_child))
+	return _out
+
+
+func FindChecks(node: Node) -> Array:
+	var _out: Array = []
+	if node == null:
+		return _out
+	if node is CheckBox:
+		_out.append(node)
+	for _child in node.get_children():
+		_out.append_array(FindChecks(_child))
+	return _out
+
 
 
 func CountControls(node: Node) -> Dictionary:

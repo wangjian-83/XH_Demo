@@ -24,7 +24,7 @@ func Run() -> void:
 	var _meta = Kernel.GetService("meta")
 	_data.AddItem("青锋剑", 1)
 	var _uid := FindUid(_data, "青锋剑")
-	var _worn: Dictionary = _meta.EquipFromStack("剑客", _uid)
+	var _worn: Dictionary = await _meta.EquipFromStack("剑客", _uid)
 	Check(bool(_worn.get("ok", false)), "测试装备已穿上")
 	var _weaponUid := str(_meta.Equipped("剑客").get("weapon", ""))
 	Check(not _weaponUid.is_empty(), "武器槽有装备")

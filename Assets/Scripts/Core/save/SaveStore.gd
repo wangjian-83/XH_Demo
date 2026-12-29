@@ -23,11 +23,31 @@ const REMOTE_PATH := "remote://save"
 
 
 # 允许上传的顶层字段白名单 .
-const UPLOAD_KEYS := ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield", "settings", "version"]
+const UPLOAD_KEYS := ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "settings", "version"]
+
+# 上传遇到后必须停止自动重试的终态错误码（防覆写云端或死循环刷接口）.
+const TERMINAL_UPLOAD_ERRORS := [
+	"tooLarge",
+	"sessionReplaced",
+	"revConflict",
+	"accountSwitched",
+	"accountBanned",
+	"accountDeleted",
+	"minorRestricted",
+	"realnameRequired",
+	"invalidToken",
+]
 
 
 # 默认远端后端脚本 .
 const REMOTE_BACKEND := preload("res://Assets/Scripts/Core/save/RemoteBackend.gd")
+
+# 本地待上传快照目录与格式版本 .
+const PENDING_DIR := "user://pendingSaves"
+const PENDING_VERSION := 2
+
+# 单个待上传快照文件上限 , 信封里正文再转义一层 , 留足余量 .
+const PENDING_FILE_LIMIT := 1048576
 
 
 # 内存中的存档数据 .
@@ -86,6 +106,39 @@ var offline := false
 # 上次上传是否成功 , 用于避免重复弹失败提示 .
 var uploadWasOk := true
 
+# 当前在途的幂等请求号 , 重试同一份改动时复用 .
+var pendingRequestId := ""
+
+# 当前幂等请求号对应的改动序号 .
+var pendingChangeSeq := -1
+
+# 幂等请求号自增序号 , 避免同微秒重号 .
+var requestSeq := 0
+
+# 当前存档绑定的账号 uid , 用于换号防串档 .
+var boundUid := 0
+
+# 调试与离线单元测试覆盖羽毛权威模式（正式包代码层忽略）。
+var FeatherAuthorityOverride := ""
+
+# 上一个已发出但尚未被 200/409 回显确认的 requestId .
+var lastUnsettledRequestId := ""
+
+# 每次启动生成的随机会话 nonce（替代进程时钟）.
+var sessionNonce := ""
+
+# 他机冲突时保留的本地未上传存档备份 .
+var conflictBackupData: Dictionary = {}
+
+# 当前会话是否已被其他设备顶掉（409 sessionReplaced）.
+var sessionReplaced := false
+
+# 活体场景遇到真正他机版本冲突后冻结自动上传，防止旧存档静默覆写云端新档 .
+var revConflictFrozen := false
+
+# 本帧是否已经排入一次本地待上传快照落盘 .
+var pendingSnapshotQueued := false
+
 
 
 # 建远端后端与防抖定时器 , 并订阅关键存档事件 .
@@ -102,6 +155,155 @@ func _ready() -> void:
 # 返回远端存档路径 .
 func SavePath() -> String:
 	return REMOTE_PATH
+
+
+# 当前账号的本地待上传快照路径 .
+func PendingSnapshotPath(uid: int) -> String:
+	return "%s/%d.json" % [PENDING_DIR, uid]
+
+
+# 删除指定账号的本地待上传快照 , uid 缺省用当前登录账号 .
+func ClearPendingSnapshot(uid: int = 0) -> void:
+	var _uid: int = uid if uid != 0 else ResolveCurrentUid()
+	if _uid <= 0:
+		return
+	var _path := PendingSnapshotPath(_uid)
+	if FileAccess.file_exists(_path):
+		DirAccess.remove_absolute(_path)
+	var _tmp := _path + ".tmp"
+	if FileAccess.file_exists(_tmp):
+		DirAccess.remove_absolute(_tmp)
+
+
+# 指定账号是否存在本地待上传快照 .
+func HasPendingSnapshot(uid: int = 0) -> bool:
+	var _uid: int = uid if uid != 0 else ResolveCurrentUid()
+	if _uid <= 0:
+		return false
+	return FileAccess.file_exists(PendingSnapshotPath(_uid))
+
+
+# 读取指定账号的本地待上传快照 , 损坏或超限直接清理并返回空 .
+func ReadPendingSnapshot(uid: int) -> Dictionary:
+	if uid <= 0:
+		return {}
+	var _path := PendingSnapshotPath(uid)
+	if not FileAccess.file_exists(_path):
+		return {}
+	var _file := FileAccess.open(_path, FileAccess.READ)
+	if _file == null:
+		return {}
+	var _length := _file.get_length()
+	if _length <= 0 or _length > PENDING_FILE_LIMIT:
+		_file.close()
+		ClearPendingSnapshot(uid)
+		return {}
+	var _text := _file.get_as_text()
+	_file.close()
+	var _parser := JSON.new()
+	if _parser.parse(_text) != OK or not (_parser.data is Dictionary):
+		ClearPendingSnapshot(uid)
+		return {}
+	var _record: Dictionary = _parser.data
+	var _dataText: Variant = _record.get("data", null)
+	var _md5 := str(_record.get("md5", ""))
+	if int(_record.get("version", 0)) != PENDING_VERSION or int(_record.get("uid", 0)) != uid \
+			or not (_dataText is String) or _md5.is_empty() \
+			or str(_record.get("requestId", "")).is_empty() \
+			or not _record.has("saveRev") or int(_record.get("saveRev", -1)) < 0:
+		ClearPendingSnapshot(uid)
+		return {}
+	var _bodyText := str(_dataText)
+	if _bodyText.md5_text() != _md5:
+		ClearPendingSnapshot(uid)
+		return {}
+	if _bodyText.to_utf8_buffer().size() > ConstDefine.SAVE_BODY_LIMIT:
+		ClearPendingSnapshot(uid)
+		return {}
+	var _bodyParser := JSON.new()
+	if _bodyParser.parse(_bodyText) != OK or not (_bodyParser.data is Dictionary):
+		ClearPendingSnapshot(uid)
+		return {}
+	return {
+		"uid": uid,
+		"saveRev": int(_record.get("saveRev", 0)),
+		"requestId": str(_record.get("requestId", "")),
+		"md5": _md5,
+		"data": _bodyParser.data,
+	}
+
+
+# 把当前未上传数据同步写成本地待上传快照 , 不依赖网络 .
+func PersistPendingSnapshot() -> bool:
+	if offline or not hydrated or Data.is_empty() or not Dirty:
+		return false
+	if sessionReplaced or revConflictFrozen:
+		return false
+	var _uid := ResolveCurrentUid()
+	if _uid <= 0:
+		return false
+	if boundUid != 0 and boundUid != _uid:
+		return false
+	var _body := UploadBody()
+	if JSON.stringify(_body).to_utf8_buffer().size() > ConstDefine.SAVE_BODY_LIMIT:
+		return false
+	if pendingRequestId.is_empty() or pendingChangeSeq != changeSeq:
+		pendingRequestId = NextSaveRequestId(_uid)
+		pendingChangeSeq = changeSeq
+	return WritePendingSnapshotFile(_uid, SaveRev, pendingRequestId, _body)
+
+
+# 原子写入待上传快照和正文 MD5 码 , 先写临时文件再改名 .
+func WritePendingSnapshotFile(uid: int, saveRev: int, requestId: String, body: Dictionary) -> bool:
+	if uid <= 0 or requestId.is_empty():
+		return false
+	var _bodyText := JSON.stringify(body)
+	var _text := JSON.stringify({
+		"version": PENDING_VERSION,
+		"uid": uid,
+		"saveRev": saveRev,
+		"requestId": requestId,
+		"md5": _bodyText.md5_text(),
+		"data": _bodyText,
+	})
+	if not DirAccess.dir_exists_absolute(PENDING_DIR):
+		if DirAccess.make_dir_recursive_absolute(PENDING_DIR) != OK:
+			return false
+	var _path := PendingSnapshotPath(uid)
+	var _tmp := _path + ".tmp"
+	if FileAccess.file_exists(_tmp):
+		DirAccess.remove_absolute(_tmp)
+	var _file := FileAccess.open(_tmp, FileAccess.WRITE)
+	if _file == null:
+		return false
+	_file.store_string(_text)
+	_file.close()
+	if FileAccess.file_exists(_path):
+		DirAccess.remove_absolute(_path)
+	if DirAccess.rename_absolute(_tmp, _path) != OK:
+		var _fallback := FileAccess.open(_path, FileAccess.WRITE)
+		if _fallback == null:
+			DirAccess.remove_absolute(_tmp)
+			return false
+		_fallback.store_string(_text)
+		_fallback.close()
+		DirAccess.remove_absolute(_tmp)
+	return FileAccess.file_exists(_path)
+
+
+# 本帧有改动就排一次收尾落盘 , 同帧多次改动只写一次 .
+func QueuePendingSnapshot() -> void:
+	if pendingSnapshotQueued:
+		return
+	pendingSnapshotQueued = true
+	call_deferred("FlushQueuedPendingSnapshot")
+
+
+# 执行排队的本地待上传快照落盘 .
+func FlushQueuedPendingSnapshot() -> void:
+	pendingSnapshotQueued = false
+	if Dirty:
+		PersistPendingSnapshot()
 
 
 
@@ -131,6 +333,8 @@ func LoadRemote() -> Dictionary:
 		Data = DefaultData()
 		Dirty = false
 		SaveRev = 0
+		pendingRequestId = ""
+		pendingChangeSeq = -1
 		hydrated = true
 		offline = true
 		print("[OFFLINE] default save")
@@ -140,11 +344,43 @@ func LoadRemote() -> Dictionary:
 	# 测试模式关闭但后端不可用时返回离线错误 .
 	if Backend == null:
 		return {"ok": false, "error": "offline"}
+	# 换号防串档：若 uid 发生变化，严禁用新账号 token 去 Flush 旧账号的脏档 .
+	var _curUid := ResolveCurrentUid()
+	if boundUid != 0 and _curUid != 0 and _curUid != boundUid:
+		ResetForAccountSwitch(_curUid)
+	# 本机上次没传完的待上传快照先恢复进内存 , 由下面的 FlushAsync 补传后再拉云端终态 .
+	if _curUid > 0 and not hydrated:
+		var _pending := ReadPendingSnapshot(_curUid)
+		if not _pending.is_empty():
+			var _pendingData: Dictionary = _pending.get("data", {})
+			Data = MergeDefaults(DefaultData(), _pendingData)
+			var _pendingVersion := int(Data.get("version", 0))
+			SaveRev = int(_pending.get("saveRev", 0))
+			boundUid = _curUid
+			sessionReplaced = false
+			revConflictFrozen = false
+			conflictBackupData = {}
+			hydrated = true
+			changeSeq = 0
+			Dirty = false
+			pendingRequestId = ""
+			pendingChangeSeq = -1
+			lastUnsettledRequestId = ""
+			Migrate()
+			var _reqId := str(_pending.get("requestId", ""))
+			if int(Data.get("version", 0)) != _pendingVersion:
+				_reqId = ""
+			Touch()
+			pendingRequestId = _reqId if not _reqId.is_empty() else NextSaveRequestId(_curUid)
+			pendingChangeSeq = changeSeq
+			lastUnsettledRequestId = pendingRequestId
 	if Dirty and hydrated:
 		# 推档结果 .
 		var _pushed: Dictionary = await FlushAsync()
 		if not bool(_pushed.get("ok", false)):
 			return {"ok": false, "error": str(_pushed.get("error", "uploadFailed"))}
+		if not Dirty:
+			ClearPendingSnapshot(_curUid)
 	debounce.stop()
 	# 拉档响应 .
 	var _resp: Dictionary = await Backend.LoadRemote()
@@ -159,8 +395,18 @@ func LoadRemote() -> Dictionary:
 		Data = MergeDefaults(DefaultData(), _cloud)
 		Dirty = false
 		SaveRev = int(_resp.get("saveRev", 0))
+		pendingRequestId = ""
+		pendingChangeSeq = -1
+		lastUnsettledRequestId = ""
+		sessionReplaced = false
+		revConflictFrozen = false
+		if _curUid != 0:
+			boundUid = _curUid
 		hydrated = true
 		Migrate()
+		var _walletSyncOk: Dictionary = await SyncFeatherWalletIfActive()
+		if not bool(_walletSyncOk.get("ok", true)):
+			return {"ok": false, "error": str(_walletSyncOk.get("error", "walletSyncFailed"))}
 		Loaded.emit(Data)
 		DispatchPlayerLoaded(false)
 		return {"ok": true, "created": false, "saveRev": SaveRev, "data": Data}
@@ -171,7 +417,17 @@ func LoadRemote() -> Dictionary:
 		Data = DefaultData()
 		Dirty = false
 		SaveRev = 0
+		pendingRequestId = ""
+		pendingChangeSeq = -1
+		lastUnsettledRequestId = ""
+		sessionReplaced = false
+		revConflictFrozen = false
+		if _curUid != 0:
+			boundUid = _curUid
 		hydrated = true
+		var _walletSyncNew: Dictionary = await SyncFeatherWalletIfActive()
+		if not bool(_walletSyncNew.get("ok", true)):
+			return {"ok": false, "error": str(_walletSyncNew.get("error", "walletSyncFailed"))}
 		Loaded.emit(Data)
 		DispatchPlayerLoaded(true)
 		return {"ok": true, "created": true, "saveRev": 0, "data": Data}
@@ -198,6 +454,7 @@ func Flush() -> bool:
 	var _encoded := JSON.stringify(UploadBody())
 	# 检查序列化后的存档大小是否超过上限 .
 	if _encoded.to_utf8_buffer().size() > ConstDefine.SAVE_BODY_LIMIT:
+		debounce.stop()
 		push_error("存档超过 256KB，已阻止上传")
 		Toast("存档过大，无法上传，请清理背包", "error")
 		return false
@@ -211,8 +468,7 @@ func Flush() -> bool:
 
 # 等待当前改动全部上传落地 , 最多循环 8 轮 .
 func FlushAsync() -> Dictionary:
-	if Kernel.Roster != null and Kernel.Roster.saves == self:
-		Kernel.Roster.storeActiveCharacter()
+	# 激活角色以顶层 Data 为准 , 不在此处写入 meta.characters 重复快照 .
 	if offline:
 		return {"ok": true, "uploaded": false, "saveRev": SaveRev}
 	debounce.stop()
@@ -252,6 +508,9 @@ func Reset() -> void:
 	Data = DefaultData()
 	Dirty = true
 	changeSeq += 1
+	pendingRequestId = ""
+	pendingChangeSeq = -1
+	revConflictFrozen = false
 	hydrated = true
 	Flush()
 	Loaded.emit(Data)
@@ -294,24 +553,194 @@ func SetValue(path: String, value: Variant) -> void:
 
 
 
-# 按上传白名单裁出存档体 .
+# 当前有效上传键列表（经济权威切 remote 后自动排除 inventory，防与权威双写互盖）.
+func ActiveUploadKeys() -> Array:
+	var _mode := "local"
+	if DataMgr.IsLive() and DataMgr.Instance.has_method("AuthorityMode"):
+		_mode = str(DataMgr.Instance.AuthorityMode())
+	if _mode != "remote":
+		return UPLOAD_KEYS
+	var _keys: Array = []
+	for _k in UPLOAD_KEYS:
+		if str(_k) != "inventory":
+			_keys.append(_k)
+	return _keys
+
+
+# 按上传白名单裁出存档体（纯序列化，无副作用）.
 func UploadBody() -> Dictionary:
-	if Kernel.Roster != null and Kernel.Roster.saves == self:
-		Kernel.Roster.storeActiveCharacter()
 	# 按白名单裁出的存档体 .
 	var _body: Dictionary = {}
+	var _activeKeys: Array = ActiveUploadKeys()
 	# 收集允许上传的字段 .
-	for _key in UPLOAD_KEYS:
+	for _key in _activeKeys:
 		if Data.has(_key):
 			_body[_key] = Data[_key]
-	return _body.duplicate(true)
+	var _result: Dictionary = _body.duplicate(true)
+	# remote 经济权威模式下剔除副本中的 profile.currencies（不修改内存 Data）.
+	if not _activeKeys.has("inventory") and _result.get("profile") is Dictionary:
+		(_result["profile"] as Dictionary).erase("currencies")
+	# 账号级羽毛权威为 remote 时剔除副本内全部位置的 feather , 防整包覆写或伪造 .
+	if IsFeatherRemote():
+		StripFeatherCopy(_result)
+	# 兜底确保已绑定的激活角色不在上传体 meta.characters 中重复携带快照，并剔除已迁移完成的历史 legacyCharacterData .
+	if _result.get("meta") is Dictionary:
+		var _metaDict := _result["meta"] as Dictionary
+		var _chars: Variant = _metaDict.get("characters", null)
+		if _chars is Array and not (_chars as Array).is_empty():
+			_metaDict.erase("legacyCharacterData")
+		if Kernel.Roster != null and Kernel.Roster.saves == self:
+			var _activeId: String = Kernel.Roster.boundCharacterId
+			if not _activeId.is_empty() and _chars is Array:
+				for _row in _chars:
+					if _row is Dictionary and str((_row as Dictionary).get("id", "")) == _activeId:
+						(_row as Dictionary).erase("characterState")
+						(_row as Dictionary).erase("campState")
+	return _result
+
+
+# 统计上传体各顶层键的 UTF-8 字节数 , 供探针与诊断日志使用 .
+func UploadBodyKeySizes(body: Dictionary = {}) -> Dictionary:
+	var _target: Dictionary = body if not body.is_empty() else UploadBody()
+	var _sizes: Dictionary = {}
+	for _key in _target.keys():
+		_sizes[str(_key)] = JSON.stringify(_target[_key]).to_utf8_buffer().size()
+	return _sizes
+
+
+# 当前是否启用服务端账号级羽毛钱包权威 .
+func IsFeatherRemote() -> bool:
+	if OS.is_debug_build() and not FeatherAuthorityOverride.is_empty():
+		return FeatherAuthorityOverride == "remote"
+	if not is_instance_valid(Kernel) or Kernel.Assets == null:
+		return false
+	var _raw: Variant = Kernel.Assets.LoadJson("data/featureFlags.json", {})
+	if _raw is Dictionary:
+		return str((_raw as Dictionary).get("featherAuthority", "local")) == "remote"
+	return false
+
+
+# 在上传体副本上剥离全部嵌套位置的 feather 字段（纯函数辅助，不修改内存 Data）.
+func StripFeatherCopy(copyDict: Dictionary) -> void:
+	if copyDict.get("profile") is Dictionary:
+		var _prof := copyDict["profile"] as Dictionary
+		if _prof.get("currencies") is Dictionary:
+			(_prof["currencies"] as Dictionary).erase("feather")
+	if copyDict.get("meta") is Dictionary:
+		var _meta := copyDict["meta"] as Dictionary
+		if _meta.get("sharedCurrencies") is Dictionary:
+			(_meta["sharedCurrencies"] as Dictionary).erase("feather")
+		if _meta.get("legacyCharacterData") is Dictionary:
+			var _legacy := _meta["legacyCharacterData"] as Dictionary
+			if _legacy.get("profile") is Dictionary:
+				var _legacyProf := _legacy["profile"] as Dictionary
+				if _legacyProf.get("currencies") is Dictionary:
+					(_legacyProf["currencies"] as Dictionary).erase("feather")
+		if _meta.get("characters") is Array:
+			for _row in (_meta["characters"] as Array):
+				if not (_row is Dictionary):
+					continue
+				for _snapKey in ["characterState", "campState"]:
+					var _snap: Variant = (_row as Dictionary).get(_snapKey, null)
+					if _snap is Dictionary and (_snap as Dictionary).get("profile") is Dictionary:
+						var _snapProf := (_snap as Dictionary)["profile"] as Dictionary
+						if _snapProf.get("currencies") is Dictionary:
+							(_snapProf["currencies"] as Dictionary).erase("feather")
+
+
+# 取带钱包接口且已登录的网络服务 , 否则返回 null .
+func ResolveWalletNet() -> Variant:
+	if not is_instance_valid(Kernel) or Kernel.Services == null:
+		return null
+	if not Kernel.Services.Has(ConstDefine.SERVICE_NET):
+		return null
+	var _net: Variant = Kernel.Services.Require(ConstDefine.SERVICE_NET)
+	if _net == null or not _net.has_method("GetWallet") or not _net.has_method("IsAuthed"):
+		return null
+	return _net
+
+
+# 将服务端权威羽毛余额及复活状态写入内存镜像（不标脏，避免反推存档）.
+func ApplyServerFeatherState(balance: int, reviveCost: int = -1, lastReviveTsMs: int = -1) -> void:
+	var _safeBalance := maxi(0, balance)
+	var _meta: Dictionary = Data.get("meta", {}) if Data.get("meta") is Dictionary else {}
+	var _shared: Dictionary = _meta.get("sharedCurrencies", {}) if _meta.get("sharedCurrencies") is Dictionary else {}
+	_shared["feather"] = _safeBalance
+	_meta["sharedCurrencies"] = _shared
+	if reviveCost > 0:
+		var _revive: Dictionary = _meta.get("revive", {}) if _meta.get("revive") is Dictionary else {}
+		_revive["cost"] = reviveCost
+		if lastReviveTsMs >= 0:
+			_revive["lastReviveTs"] = int(lastReviveTsMs / 1000)
+		_revive["pendingSince"] = 0
+		_meta["revive"] = _revive
+	Data["meta"] = _meta
+	var _profile: Dictionary = Data.get("profile", {}) if Data.get("profile") is Dictionary else {}
+	var _currencies: Dictionary = _profile.get("currencies", {}) if _profile.get("currencies") is Dictionary else {}
+	_currencies["feather"] = _safeBalance
+	_profile["currencies"] = _currencies
+	Data["profile"] = _profile
+	if is_instance_valid(Kernel) and Kernel.Events != null:
+		Kernel.Events.Dispatch(Topics.CURRENCY_CHANGED, {"key": "feather", "value": _safeBalance, "source": "server"})
+
+
+# 拉档后仅在启用远端羽毛且网络服务具备钱包接口时同步权威余额 .
+func SyncFeatherWalletIfActive() -> Dictionary:
+	if not IsFeatherRemote():
+		return {"ok": true, "skipped": true}
+	var _net: Variant = ResolveWalletNet()
+	if _net == null or not bool(_net.call("IsAuthed")):
+		return {"ok": true, "skipped": true}
+	return await SyncFeatherWallet()
+
+
+# 主动从服务端拉取账号级羽毛钱包并刷新本地镜像 .
+func SyncFeatherWallet() -> Dictionary:
+	var _net: Variant = ResolveWalletNet()
+	if _net == null or not bool(_net.call("IsAuthed")):
+		return {"ok": false, "error": "notAuthed"}
+	var _res: Dictionary = await _net.call("GetWallet")
+	if bool(_res.get("ok", false)):
+		ApplyServerFeatherState(
+			int(_res.get("balance", 0)),
+			int(_res.get("reviveCost", -1)),
+			int(_res.get("lastReviveTs", -1))
+		)
+	return _res
+
+
+# 经服务端意图接口消费羽毛并同步最新权威余额 .
+func SpendFeatherRemote(action: String, requestId: String, goodsId: String = "") -> Dictionary:
+	var _net: Variant = ResolveWalletNet()
+	if _net == null or not bool(_net.call("IsAuthed")):
+		return {"ok": false, "error": "notAuthed"}
+	var _res: Dictionary = await _net.call("SpendFeather", action, requestId, goodsId)
+	if _res.has("balance"):
+		ApplyServerFeatherState(
+			int(_res.get("balance", 0)),
+			int(_res.get("reviveCost", -1)),
+			int(_res.get("lastReviveTs", -1))
+		)
+	return _res
+
+
+# 经服务端领取激励视频羽毛奖励并同步最新权威余额 .
+func ClaimFeatherAdRewardRemote(requestId: String) -> Dictionary:
+	var _net: Variant = ResolveWalletNet()
+	if _net == null or not bool(_net.call("IsAuthed")):
+		return {"ok": false, "error": "notAuthed"}
+	var _res: Dictionary = await _net.call("ClaimFeatherAdReward", requestId)
+	if _res.has("balance"):
+		ApplyServerFeatherState(int(_res.get("balance", 0)), -1, -1)
+	return _res
 
 
 
-# 标记脏并递增改动序号 .
+# 标记脏并递增改动序号 , 同帧收尾时写一份本地待上传快照 .
 func Touch() -> void:
 	Dirty = true
 	changeSeq += 1
+	QueuePendingSnapshot()
 
 
 
@@ -332,8 +761,14 @@ func SubscribeKeyEvents() -> void:
 
 
 
-# 关键事件回调 , 标脏并排紧急上传 .
-func OnKeyEvent(_payload: Variant) -> void:
+# 关键事件回调 , 标脏并排紧急上传（服务端同步的羽毛镜像变化不触发反推存档）.
+func OnKeyEvent(payload: Variant) -> void:
+	if payload is Dictionary:
+		var _evt := payload as Dictionary
+		if str(_evt.get("source", "")) == "server":
+			return
+		if str(_evt.get("key", "")) == "feather" and IsFeatherRemote():
+			return
 	Touch()
 	Schedule(UrgentDebounceSeconds)
 
@@ -379,7 +814,7 @@ func UploadDriver() -> void:
 	if not Dirty:
 		return
 	
-	if str(_result.get("error", "")) == "tooLarge":
+	if TERMINAL_UPLOAD_ERRORS.has(str(_result.get("error", ""))):
 		return
 	
 	if bool(_result.get("queued", false)):
@@ -395,8 +830,19 @@ func UploadOnce() -> Dictionary:
 		return {"ok": true, "uploaded": false, "saveRev": SaveRev}
 	if not Dirty:
 		return {"ok": true, "uploaded": false, "saveRev": SaveRev}
+	if sessionReplaced:
+		return {"ok": false, "error": "sessionReplaced", "saveRev": SaveRev}
+	if revConflictFrozen:
+		return {"ok": false, "error": "revConflict", "conflict": true, "saveRev": SaveRev}
+	var _curUid := ResolveCurrentUid()
+	if boundUid != 0 and _curUid != 0 and _curUid != boundUid:
+		return {"ok": false, "error": "accountSwitched", "saveRev": SaveRev}
 	# 待上传存档体 .
 	var _seq := changeSeq
+	# 同一份改动重试复用同一 requestId , 新改动才重新生成（基于 Crypto 会话 nonce）.
+	if pendingRequestId.is_empty() or pendingChangeSeq != _seq:
+		pendingRequestId = NextSaveRequestId(_curUid)
+		pendingChangeSeq = _seq
 	var _body := UploadBody()
 	# 序列化后的存档文本 .
 	var _encoded := JSON.stringify(_body)
@@ -404,44 +850,88 @@ func UploadOnce() -> Dictionary:
 		push_error("存档超过 256KB，已阻止上传")
 		Toast("存档过大，无法上传，请清理背包", "error")
 		return {"ok": false, "error": "tooLarge", "saveRev": SaveRev}
+	# 发起网络前先落本地待传快照 , 上传途中被杀也能下次启动补传 .
+	if _curUid > 0:
+		WritePendingSnapshotFile(_curUid, SaveRev, pendingRequestId, _body)
 	if Backend == null or not Backend.Available():
 		return {"ok": false, "error": "offline", "saveRev": SaveRev}
 	# 需等待的节流毫秒数 .
 	var _waitMsec := ThrottleRemainingMsec()
 	if _waitMsec > 0:
 		await WaitMsec(_waitMsec)
-	# 上传开始时的改动序号 .
+	# 记录本次在途幂等号，供 409 回显判断是否是自己的旧写入 .
+	lastUnsettledRequestId = pendingRequestId
+	# 上传开始时的节流时间戳 .
 	lastPutMsec = Time.get_ticks_msec()
 	# 上传响应 .
-	var _resp: Dictionary = await Backend.Upload(SaveRev, _body)
+	var _resp: Dictionary = await UploadWithRequestId(SaveRev, _body, pendingRequestId)
 	if bool(_resp.get("ok", false)):
 		SaveRev = int(_resp.get("saveRev", SaveRev + 1))
 		if changeSeq == _seq:
 			Dirty = false
+			pendingRequestId = ""
+			pendingChangeSeq = -1
+			lastUnsettledRequestId = ""
+			ClearPendingSnapshot(_curUid)
+		else:
+			# 上传期间又有新改动 , 用新版本号重写本地待传快照 .
+			PersistPendingSnapshot()
 		Written.emit(REMOTE_PATH)
 		return {"ok": true, "uploaded": true, "saveRev": SaveRev}
 	# 上传错误码 .
 	var _error := str(_resp.get("error", "unknown"))
+	if _error == "sessionReplaced":
+		sessionReplaced = true
+		debounce.stop()
+		ClearPendingSnapshot(_curUid)
+		Toast("账号已在其他设备登录，请重新登录", "error")
+		if is_instance_valid(Kernel) and Kernel.Events != null:
+			Kernel.Events.Dispatch(Topics.CHAT_SYSTEM_NOTICE, {
+				"type": "system.kicked",
+				"reason": "sessionReplaced",
+				"payload": {"reason": "sessionReplaced"},
+			})
+		return {"ok": false, "error": "sessionReplaced", "saveRev": SaveRev}
 	if _error == "revConflict":
 		# 冲突后重拉结果 .
 		var _pulled: Dictionary = await Backend.LoadRemote()
 		if not bool(_pulled.get("ok", false)):
 			return {"ok": false, "error": str(_pulled.get("error", "unknown")), "saveRev": SaveRev}
-		# 响应里的存档原始值 .
+		var _remoteLastReqId := str(_pulled.get("lastRequestId", ""))
+		# 若云端 lastRequestId 等于本地未结清的 requestId，说明是自己丢回包的旧写入：采纳 rev、保留本地数据继续重传 .
+		if not lastUnsettledRequestId.is_empty() and _remoteLastReqId == lastUnsettledRequestId:
+			SaveRev = int(_pulled.get("saveRev", SaveRev))
+			lastUnsettledRequestId = ""
+			pendingRequestId = ""
+			pendingChangeSeq = -1
+			Dirty = true
+			return {"ok": false, "error": "revSyncedRetry", "queued": true, "saveRev": SaveRev}
+		# 确系他机写入：保留本地未传备份并提醒，绝不在活体游戏场景中途静默重放 PLAYER_LOADED，也不偷推 SaveRev 覆写云端 .
+		conflictBackupData = Data.duplicate(true)
+		ClearPendingSnapshot(_curUid)
+		Toast("云端存档已在其他设备更新", "warn")
+		if IsInLiveGameScene():
+			revConflictFrozen = true
+			debounce.stop()
+			lastUnsettledRequestId = ""
+			pendingRequestId = ""
+			pendingChangeSeq = -1
+			return {"ok": false, "error": "revConflict", "conflict": true, "saveRev": SaveRev}
+		# 非活体游戏场景（如启动/选角/单测）：同步云端存档但不重放 PLAYER_LOADED .
 		var _raw: Variant = _pulled.get("data", {})
-		# 云端存档字典 .
 		var _cloud: Dictionary = {}
 		if _raw is Dictionary:
 			_cloud = _raw as Dictionary
-		# 用重新拉到的云端存档覆盖本地数据并标记冲突 .
 		Data = MergeDefaults(DefaultData(), _cloud)
 		Dirty = false
 		SaveRev = int(_pulled.get("saveRev", 0))
+		pendingRequestId = ""
+		pendingChangeSeq = -1
+		lastUnsettledRequestId = ""
 		hydrated = true
 		Migrate()
-		# 重新整理存档并通知界面刷新 .
+		await SyncFeatherWalletIfActive()
 		Loaded.emit(Data)
-		DispatchPlayerLoaded(false)
 		return {"ok": true, "uploaded": false, "conflict": true, "saveRev": SaveRev}
 	if _error == "rateLimited":
 		return {"ok": false, "error": "rateLimited", "queued": true, "saveRev": SaveRev}
@@ -449,24 +939,91 @@ func UploadOnce() -> Dictionary:
 		# 重新登录是否成功 .
 		var _relogged := await TryRelogin()
 		if _relogged:
-			# 重试上传响应 .
-			var _retry: Dictionary = await Backend.Upload(SaveRev, _body)
+			# 重试上传响应 , 重登后仍复用同一个 requestId .
+			var _retry: Dictionary = await UploadWithRequestId(SaveRev, _body, pendingRequestId)
 			if bool(_retry.get("ok", false)):
 				SaveRev = int(_retry.get("saveRev", SaveRev + 1))
 				if changeSeq == _seq:
 					Dirty = false
+					pendingRequestId = ""
+					pendingChangeSeq = -1
+					lastUnsettledRequestId = ""
+					ClearPendingSnapshot(_curUid)
+				else:
+					PersistPendingSnapshot()
 				Written.emit(REMOTE_PATH)
 				return {"ok": true, "uploaded": true, "saveRev": SaveRev, "relogged": true}
 			return {"ok": false, "error": str(_retry.get("error", "invalidToken")), "saveRev": SaveRev}
 		return {"ok": false, "error": "invalidToken", "saveRev": SaveRev}
-	
+
 	if _error == "tooLarge":
 		Toast("存档过大，无法上传，请清理背包", "error")
 	return {"ok": false, "error": _error, "saveRev": SaveRev}
 
 
+# 生成基于 Crypto 会话 nonce 的存档上传幂等请求号（禁止使用进程时钟）.
+func NextSaveRequestId(uidHint: int = 0) -> String:
+	if sessionNonce.is_empty():
+		var _crypto := Crypto.new()
+		sessionNonce = _crypto.generate_random_bytes(8).hex_encode()
+	var _uid := uidHint if uidHint != 0 else ResolveCurrentUid()
+	requestSeq += 1
+	return "save_%d_%s_%d" % [_uid, sessionNonce, requestSeq]
 
-# 鉴权失效时经账号服务重新登录 .
+
+# 读取当前登录账号 uid（优先 Account，其次 Net）.
+func ResolveCurrentUid() -> int:
+	if not is_instance_valid(Kernel):
+		return 0
+	if Kernel.Account != null and Kernel.Account.has_method("AuthUid"):
+		var _aUid := int(Kernel.Account.AuthUid())
+		if _aUid != 0:
+			return _aUid
+	if Kernel.Net != null and Kernel.Net.has_method("AuthUid"):
+		return int(Kernel.Net.AuthUid())
+	return 0
+
+
+# 切换账号时彻底清理旧账号内存档、幂等凭据与社交连接缓存（防串档）.
+func ResetForAccountSwitch(nextUid: int) -> void:
+	debounce.stop()
+	pendingSnapshotQueued = false
+	Data = {}
+	Dirty = false
+	SaveRev = 0
+	pendingRequestId = ""
+	pendingChangeSeq = -1
+	lastUnsettledRequestId = ""
+	conflictBackupData = {}
+	sessionReplaced = false
+	revConflictFrozen = false
+	hydrated = false
+	boundUid = nextUid
+	if is_instance_valid(Kernel) and Kernel.Social != null:
+		if Kernel.Social.has_method("DisconnectChat"):
+			Kernel.Social.DisconnectChat("accountSwitch")
+		var _hist: Variant = Kernel.Social.get("chatHistoryByChannel")
+		if _hist is Dictionary:
+			(_hist as Dictionary).clear()
+
+
+# 当前是否处于活体世界或战斗场景（避免中途静默覆盖存档）.
+func IsInLiveGameScene() -> bool:
+	var _tree := get_tree()
+	if _tree == null or _tree.current_scene == null:
+		return false
+	var _path := str(_tree.current_scene.scene_file_path)
+	return _path.contains("World") or _path.contains("Battle") or _path.contains("Camp")
+
+
+
+# 调后端上传（统一 3 参数签名，不再使用 get_method_list 反射）.
+func UploadWithRequestId(rev: int, body: Dictionary, requestId: String) -> Dictionary:
+	return await Backend.Upload(rev, body, requestId)
+
+
+
+# 鉴权失效时经账号服务重新登录（非平台账号不盲目调用平台一键登录） .
 func TryRelogin() -> bool:
 	if not is_instance_valid(Kernel) or Kernel.Services == null:
 		return false
@@ -475,6 +1032,15 @@ func TryRelogin() -> bool:
 	# 账号服务实例 .
 	var _account: Variant = Kernel.Services.Require(ConstDefine.SERVICE_ACCOUNT)
 	if _account == null or not _account.has_method("Login"):
+		return false
+	if _account.has_method("CanSilentRelogin") and not bool(_account.call("CanSilentRelogin")):
+		if Kernel.Events != null:
+			Kernel.Events.Dispatch(Topics.CHAT_SYSTEM_NOTICE, {
+				"type": "auth.expired",
+				"reason": "authExpired",
+				"terminal": true,
+				"payload": {"ok": false, "error": "authExpired"},
+			})
 		return false
 	# 登录结果 .
 	var _res: Dictionary = await _account.call("Login")

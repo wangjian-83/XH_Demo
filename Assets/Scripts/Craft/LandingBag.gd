@@ -49,6 +49,8 @@ func Settle(data, recipe: Dictionary, context: Dictionary = {}) -> Dictionary:
 		_prepared[_i] = _instances
 	# 已入包实例 uid 列表 .
 	var _addedUids: Array = []
+	# 已入包普通物品增量记录（用于后续失败时精确回滚） .
+	var _addedNormalEntries: Array = []
 	# 新获得物品 uid 列表 .
 	var _newUids: Array = []
 	# 产出文本行 .
@@ -68,12 +70,16 @@ func Settle(data, recipe: Dictionary, context: Dictionary = {}) -> Dictionary:
 		if _prepared.has(_i):
 			# 逐个加入预构建实例 .
 			for _instance in (_prepared[_i] as Array):
+				# TODO: 中期升级为意图事务 CraftAsync（服务端单事务扣料并发货）。
 				# 入包结果 .
-				var _added: Dictionary = data.AddInstanceItem(_instance)
+				var _added: Dictionary = await data.AddInstanceItemAsync(_instance, -1, data.NextRequestId("craftInst"))
 				if not bool(_added.get("ok", false)):
-					# 回滚已入包实例 .
+					# 回滚已入包实例与普通物品 .
 					for _uid in _addedUids:
-						data.RemoveUid(str(_uid), 1)
+						await data.RemoveUidAsync(str(_uid), 1, data.NextRequestId("craftRollback"))
+					for _ne in _addedNormalEntries:
+						var _neDict := _ne as Dictionary
+						await data.RemoveUidAsync(str(_neDict.get("uid", "")), int(_neDict.get("qty", 0)), data.NextRequestId("craftRollback"))
 					return {"ok": false, "error": str(_added.get("error", "bagFull")),
 						"message": "背包放不下装备"}
 				# 入包后的堆叠 uid .
@@ -83,16 +89,27 @@ func Settle(data, recipe: Dictionary, context: Dictionary = {}) -> Dictionary:
 					_newUids.append(_uid)
 			_lines.append("%s ×%d" % [_display, _qty])
 		else:
-			# 普通物品发放结果 .
-			var _granted: Variant = data.AddItem(_itemId, _qty)
-			if _granted is Dictionary:
-				# 收集新堆叠 uid .
-				for _rawStack in ((_granted as Dictionary).get("stacks", []) as Array):
-					if _rawStack is Dictionary:
-						# 堆叠 uid .
-						var _stackUid := str((_rawStack as Dictionary).get("uid", ""))
-						if not _stackUid.is_empty():
-							_newUids.append(_stackUid)
+			# 普通物品发放结果（必须检查 ok，满包+满溢出栏时回滚并退料，防止吞材料） .
+			var _granted: Variant = await data.AddItemAsync(_itemId, _qty, -1, data.NextRequestId("craftGrant"))
+			if not (_granted is Dictionary) or not bool((_granted as Dictionary).get("ok", false)):
+				for _uid in _addedUids:
+					await data.RemoveUidAsync(str(_uid), 1, data.NextRequestId("craftRollback"))
+				for _ne in _addedNormalEntries:
+					var _neDict := _ne as Dictionary
+					await data.RemoveUidAsync(str(_neDict.get("uid", "")), int(_neDict.get("qty", 0)), data.NextRequestId("craftRollback"))
+				var _err := str((_granted as Dictionary).get("error", "grantFailed")) if _granted is Dictionary else "grantFailed"
+				return {"ok": false, "error": _err, "message": "背包及溢出栏已满"}
+			var _gDict: Dictionary = _granted
+			for _aeRaw in (_gDict.get("added", []) as Array):
+				if _aeRaw is Dictionary:
+					_addedNormalEntries.append((_aeRaw as Dictionary).duplicate())
+			# 收集新堆叠 uid .
+			for _rawStack in (_gDict.get("stacks", []) as Array):
+				if _rawStack is Dictionary:
+					# 堆叠 uid .
+					var _stackUid := str((_rawStack as Dictionary).get("uid", ""))
+					if not _stackUid.is_empty():
+						_newUids.append(_stackUid)
 			_lines.append("%s ×%d" % [_display, _qty])
 	# 制作完成提示 .
 	var _text := "制作完成：%s" % (" / ".join(_lines) if not _lines.is_empty() else "无产出")

@@ -50,9 +50,28 @@ func Run() -> void:
 	if _units.is_empty():
 		Finish()
 		return
-	var _key := str(_units.keys()[0])
+	# 只挑当前活跃窗口内（会真被世界 TickNpcAI 推进）离英雄最近的 NPC，避开远档休眠组 NPC
+	var _heroCell0: Vector2i = view.get("HeroView").get("HeroCell")
+	var _key := ""
+	var _bestDist := INF
+	for _k in _units.keys():
+		var _u0: Dictionary = _units[_k]
+		if not bool(view.get("npc").call("isNpcActive", _u0)):
+			continue
+		var _d0 := Vector2((_u0.get("cell", Vector2i(-1, -1)) as Vector2i) - _heroCell0).length()
+		if _d0 < _bestDist:
+			_bestDist = _d0
+			_key = str(_k)
+	if _key.is_empty():
+		_key = str(_units.keys()[0])
 	var _unit: Dictionary = _units[_key]
 	Check(not str(_unit.get("ai", "")).is_empty(), "NPC 挂上了 AI 图（%s）" % str(_unit.get("ai")))
+	# 活跃窗口按英雄格算（worldActiveWindowBlocks=1）：先把英雄传到该 NPC 附近激活，确保世界逐帧 TickNpcAI 真推进它
+	var _uCell0: Vector2i = _unit.get("cell", Vector2i(-1, -1))
+	var _nearHero: Vector2i = _uCell0 + Vector2i(6, 0)
+	if _uCell0.x >= 0 and not bool(view.get("npc").call("isNpcActive", _unit)):
+		view.get("InputView").call("TeleportHero", _nearHero)
+		await get_tree().create_timer(0.2).timeout
 	await get_tree().create_timer(2.5).timeout
 	Check(not str(_unit.get("aiState", "")).is_empty(),
 		"AI 给出了状态（%s / %s）" % [str(_unit.get("aiState", "")), str(_unit.get("aiKind", ""))])
@@ -107,6 +126,9 @@ func Run() -> void:
 	# 状态切换接线：把该 NPC 摘出世界拍（消除每帧真 AI 竞争），伪装在睡挂上视觉，
 	# 手动驱动一次 _tick_npc_ai（真 AI 回 wander/home/wait）→ 切换块必须清掉旧视觉。
 	view.get("npc").get("NpcUnits").erase(_key)
+	var _win = view.get("npc").get("npcActiveWindow")
+	if _win != null:
+		_win.call("removeUnit", _key)
 	_unit["aiKind"] = "sleep"
 	view.get("npc").call("NpcLifeVisualEnter", _unit, "sleep")
 	Check(_token.get_node_or_null("LifeActionMark") != null, "伪装 sleep 视觉已挂（前置）")

@@ -90,7 +90,7 @@ func runProbe() -> void:
 	var shopView = (UIMgr.Instance.stack.back() as Dictionary).get("view")
 	DataMgr.Instance.AddCurrency("feather", 100)
 	var inventoryBefore: int = DataMgr.Instance.CountItem("玄铁甲粗胚")
-	shopView.OnGoodsPressed(shopView.grid.get_node("ShopGoods1"))
+	await shopView.OnGoodsPressed(shopView.grid.get_node("ShopGoods1"))
 	checkResult(DataMgr.Instance.CountItem("玄铁甲粗胚") == inventoryBefore + 1, "shop purchase updates selected inventory")
 	checkResult(not Kernel.Roster.characterState(secondId).is_empty(), "purchase persists selected character")
 	var secondState: Dictionary = secondCamp.beginShopChange()

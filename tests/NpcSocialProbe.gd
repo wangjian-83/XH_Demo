@@ -74,6 +74,7 @@ func Check(cond: bool, label: String) -> void:
 func _initialize() -> void:
 	TestConditions()
 	TestSocialActions()
+	TestSayTarget()
 	TestFollowAndSpeed()
 	TestCtxScan()
 	TestGraphs()
@@ -470,6 +471,52 @@ func TestSpeechSelector() -> void:
 		and _spoken.size() == 6 and (_data["lines"]["vendor.default"]["text"] as Array).has(
 			(_spoken[5] as Dictionary).get("text", "")),
 		"未知 ID 走公共默认行兜底（%s）" % str(_unknown))
+
+
+# ------------------------------------------------------------------ 2b) 说话目标校验
+
+func TestSayTarget() -> void:
+	var _said: Array = []
+	var _world = MakeWorld()
+	_world.SayLine = func(speakerId: String, lineId: String, targetId: String) -> Dictionary:
+		_said.append({"speaker": speakerId, "line": lineId, "target": targetId})
+		return {"seconds": 1.0}
+	var _brain = NPC_BRAIN.new()
+	_brain.Setup(_world)
+	scanNpcs = [
+		{"id": "me", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "me", "tags": ["npc"]},
+		{"id": "npc_friend", "cell": Vector2i(52, 50), "dist": 2.0, "angry": false, "variant": "14", "tags": ["npc"]},
+	]
+	# 需要听众但周围没人：不说空话，直接收住本步
+	var _u1 := Unit("me", Vector2i(50, 50))
+	_u1["obj"]["variant"] = "15"
+	_u1["aiAction"] = {"action": "say", "line": "greet", "target": "", "dist": 4, "needTarget": true}
+	_brain.TickNpcSay(_u1)
+	Check(_said.is_empty() and bool(_u1.get("sayFired", false)),
+		"say needTarget=true 且无目标：不说空话（实际 %d 句）" % _said.size())
+	# 有明确目标且在距离内：面向并说给对方
+	var _u2 := Unit("me", Vector2i(50, 50))
+	_u2["obj"]["variant"] = "15"
+	_u2["aiAction"] = {"action": "say", "line": "greet", "target": "14", "dist": 4, "needTarget": true}
+	_brain.TickNpcSay(_u2)
+	Check(_said.size() == 1 and str((_said[0] as Dictionary).get("target", "")) == "npc_friend",
+		"say 写了目标且距离内：对目标说（%s）" % str(_said))
+	# 目标超出距离：不算有听众，不说
+	_said.clear()
+	var _u3 := Unit("me", Vector2i(50, 50))
+	_u3["obj"]["variant"] = "15"
+	_u3["aiAction"] = {"action": "say", "line": "greet", "target": "14", "dist": 1, "needTarget": true}
+	_brain.TickNpcSay(_u3)
+	Check(_said.is_empty() and bool(_u3.get("sayFired", false)),
+		"say 目标超出 dist：不开口（实际 %d 句）" % _said.size())
+	# 旧口径兼容：不需要听众且没目标时仍独白
+	_said.clear()
+	var _u4 := Unit("me", Vector2i(50, 50))
+	_u4["obj"]["variant"] = "15"
+	_u4["aiAction"] = {"action": "say", "line": "npc.default", "target": ""}
+	_brain.TickNpcSay(_u4)
+	Check(_said.size() == 1 and str((_said[0] as Dictionary).get("target", "")) == "",
+		"say 未要求听众且无目标：保留独白行为（%s）" % str(_said))
 
 
 # ------------------------------------------------------------------ 工具

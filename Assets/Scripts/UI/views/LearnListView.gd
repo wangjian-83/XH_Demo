@@ -27,6 +27,8 @@ var balance: Label
 var rows: VBoxContainer
 # 提示行 .
 var hint: Label
+# 学习扣费在途防重入锁 .
+var learnInFlight := false
 
 
 # 读参数建面板并首轮刷新 .
@@ -201,8 +203,10 @@ func AddOfferRow(entry: Dictionary) -> void:
 	rows.add_child(_row)
 
 
-# 付货币学会一张配方 .
+# 付货币学会一张配方（失败原额退款并防连点重入） .
 func Learn(entry: Dictionary, recipe: Dictionary) -> void:
+	if learnInFlight or data == null:
+		return
 	# 取配方图纸 id .
 	var _blueprint := str(recipe.get("blueprint", "")).strip_edges()
 	if _blueprint.is_empty():
@@ -216,14 +220,28 @@ func Learn(entry: Dictionary, recipe: Dictionary) -> void:
 	var _price := maxi(0, int(entry.get("price", 0)))
 	# 传授表指定的货币 .
 	var _currency := str(teach.get("currency", "gold"))
-	if not data.SpendCurrency(_currency, _price):
-		hint.text = CurrencyName(_currency) + "不足"
+	learnInFlight = true
+	var _spendRes: Dictionary = await data.SpendCurrencyAsync(_currency, _price, data.NextRequestId("npcTeach"))
+	if not is_instance_valid(self):
+		return
+	if not bool(_spendRes.get("ok", false)):
+		learnInFlight = false
+		if is_instance_valid(hint):
+			hint.text = CurrencyName(_currency) + "不足"
 		return
 	if not data.LearnRecipe(_blueprint):
-		hint.text = "学习失败"
+		if _price > 0:
+			await data.AddCurrencyAsync(_currency, _price, data.NextRequestId("npcTeachRefund"))
+		if not is_instance_valid(self):
+			return
+		learnInFlight = false
+		if is_instance_valid(hint):
+			hint.text = "学习失败，已退款"
 		return
+	learnInFlight = false
 	# 清空提示并广播背包变化 .
-	hint.text = ""
+	if is_instance_valid(hint):
+		hint.text = ""
 	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "npcTeach", "tag": _blueprint})
 	Refresh()
 

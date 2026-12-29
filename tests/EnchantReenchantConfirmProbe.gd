@@ -27,7 +27,7 @@ func Run() -> void:
 	var _meta = Kernel.GetService("meta")
 	_data.AddItem("equipGloveL1", 1)
 	var _uid := FindUid(_data, "equipGloveL1")
-	var _worn: Dictionary = _meta.EquipFromStack("剑客", _uid)
+	var _worn: Dictionary = await _meta.EquipFromStack("剑客", _uid)
 	Check(bool(_worn.get("ok", false)), "测试装备已穿上")
 	var _gloveUid := str(_meta.Equipped("剑客").get("gloveL", ""))
 	_meta.ApplyEnchant(_gloveUid, "enchantGloveLEffect")

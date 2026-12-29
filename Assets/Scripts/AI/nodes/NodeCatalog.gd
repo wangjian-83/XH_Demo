@@ -53,6 +53,8 @@ const BUSINESS_SCRIPTS := {
 	"enemyTypeHealer": "EnemyTypeHealer.gd",
 	# 关系库: 附近有满足关系阈值的人
 	"relationNear": "RelationNear.gd",
+	# 当前动作是否已完成（普通流程推进用）
+	"actionDone": "ActionDone.gd",
 }
 
 # 框架条件实例缓存 .

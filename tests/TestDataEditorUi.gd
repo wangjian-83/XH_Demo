@@ -319,11 +319,11 @@ func TestRefLevelConfig() -> void:
 			if _spin != null:
 				_spin.value = 3
 				Check(int(_map.get(_key, 0)) == 3, "等级写入")
-			var _remove := FindButton(_rowsBox, "X")
-			Check(_remove != null, "行尾有 X 删除")
+			var _remove := FindButton(_rowsBox, "×")
+			Check(_remove != null, "行尾有 × 删除")
 			if _remove != null:
 				_remove.pressed.emit()
-				Check((_row.get("skills", {}) as Dictionary).is_empty(), "X 删除该行")
+				Check((_row.get("skills", {}) as Dictionary).is_empty(), "× 删除该行")
 			_add.pressed.emit()
 			_add.pressed.emit()
 			var _clear := FindButton(_rowsBox.get_parent(), "清空")

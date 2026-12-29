@@ -1,0 +1,17 @@
+{
+  "backend": "taptap",
+  "region": "cn",
+  "compliance": {
+    "requireRealname": true,
+    "requireContentAudit": true
+  },
+  "mockLogin": false,
+  "forceMockLogin": false,
+  "appId": "",
+  "rewardAdUnitId": "",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": false,
+  "adForceMock": false,
+  "cdnBaseUrl": ""
+}

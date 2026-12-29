@@ -1461,7 +1461,8 @@ func DataCaves() -> Array:
 	return dataCaves
 
 
-# 发放单条奖励的具体实现, 支持金币, 道具和各类点数货币
+# 发放单条奖励的具体实现（返回显示文案，经济写入经 deferred 协程 DispatchRewardAsync await 兑现）
+# TODO: InteractionGateway 异步化后，将 GrantRewards / GrantRewardImpl 整链改为 await。
 func GrantRewardImpl(row: Dictionary) -> String:
 	# 奖励类型: 原样优先匹配驼峰写法, 全小写写法兜底
 	var _typeRaw := str(row.get("Type", row.get("type", ""))).strip_edges()
@@ -1472,21 +1473,37 @@ func GrantRewardImpl(row: Dictionary) -> String:
 	var _id := str(row.get("Id", row.get("id", "")))
 	if data == null or _value <= 0:
 		return ""
-	# 按奖励类型分别发放金币, 道具或点数货币
+	# 按奖励类型校验并异步派发金币, 道具或点数货币
 	match _type:
 		"gold":
-			data.AddCurrency("gold", _value)
+			call_deferred("DispatchRewardAsync", _type, _id, _value)
 			return "金币 %d" % _value
 		"item":
 			if _id.is_empty():
 				return ""
-			data.AddItem(_id, _value)
+			call_deferred("DispatchRewardAsync", _type, _id, _value)
 			return "%s ×%d" % [ItemName(_id), _value]
 		# 点数货币直接加到对应货币余额并返回文案
 		"talentPoint", "manualPoint", "spirit":
-			data.AddCurrency(_type, _value)
+			call_deferred("DispatchRewardAsync", _type, _id, _value)
 			return "%s %d" % [_type, _value]
 	return ""
+
+
+# 异步执行单条交互奖励发放，确保所有 *Async 调用均经过 await。
+func DispatchRewardAsync(rewardType: String, itemId: String, value: int) -> Dictionary:
+	if data == null or value <= 0:
+		return {"ok": false, "error": "invalidReward"}
+	match rewardType:
+		"gold":
+			return await data.AddCurrencyAsync("gold", value, data.NextRequestId("interactReward"))
+		"item":
+			if itemId.is_empty():
+				return {"ok": false, "error": "missingItem"}
+			return await data.AddItemAsync(itemId, value, -1, data.NextRequestId("interactReward"))
+		"talentPoint", "manualPoint", "spirit":
+			return await data.AddCurrencyAsync(rewardType, value, data.NextRequestId("interactReward"))
+	return {"ok": false, "error": "unknownRewardType"}
 
 
 # 从物件仓库移除指定物件, 返回是否移除成功

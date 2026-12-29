@@ -121,6 +121,28 @@ const NPC_LEFT_BUILDING := &"npc.leftBuilding"
 const NETWORK_STATE := &"network.state"
 # 事件话题：network.error。
 const NETWORK_ERROR := &"network.error"
+# 事件话题：social.chatStateChanged。
+const CHAT_STATE_CHANGED := &"social.chatStateChanged"
+# 事件话题：social.chatMessageReceived。
+const CHAT_MESSAGE_RECEIVED := &"social.chatMessageReceived"
+# 事件话题：social.chatSendAck。
+const CHAT_SEND_ACK := &"social.chatSendAck"
+# 事件话题：social.chatChannelChanged。
+const CHAT_CHANNEL_CHANGED := &"social.chatChannelChanged"
+# 事件话题：social.chatChannelsUpdated。
+const CHAT_CHANNELS_UPDATED := &"social.chatChannelsUpdated"
+# 事件话题：social.chatHistoryUpdated。
+const CHAT_HISTORY_UPDATED := &"social.chatHistoryUpdated"
+# 事件话题：social.chatSystemNotice。
+const CHAT_SYSTEM_NOTICE := &"social.chatSystemNotice"
+# 事件话题（UI→Social）：打开/关闭聊天面板 {open: bool}。
+const CHAT_UI_PANEL_TOGGLED := &"social.chatUiPanelToggled"
+# 事件话题（UI→Social）：发送聊天请求 {text, channel, subchannel, handled: bool}。
+const CHAT_UI_SEND_REQUEST := &"social.chatUiSendRequest"
+# 事件话题（UI→Social）：切换公屏分线 {channelId: int}。
+const CHAT_UI_SWITCH_LINE := &"social.chatUiSwitchLine"
+# 应用回到前台（小游戏 tt.onShow / 桌面原生 APPLICATION_RESUMED）。
+const APP_RESUMED := &"app.resumed"
 
 # 怪物死亡（世界侧）：payload = {id, enemy_id, level, cell:[x,y], group?}。
 # 战斗结算时发。账本收到后记下死亡时间，并按 despawn_object 的规则从仓库里拆掉对应的件。同一条消息重复收到也不会重复处理。

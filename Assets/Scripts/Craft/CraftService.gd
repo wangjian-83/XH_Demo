@@ -132,44 +132,58 @@ func OnPlayerLoaded(_payload: Variant) -> void:
 	ClearStash()
 
 
-# 把进行中制作的投入物清单写进存档 .
+# 把进行中制作的投入物清单写进存档（放入白名单 flags/craftCube，确保能随云存档上传防丢） .
 func PersistStash(picks: Array) -> void:
 	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return
-	_saves.Data["craftCube"] = picks.duplicate(true)
+	var _flags: Dictionary = _saves.Data.get("flags", {}) if _saves.Data.get("flags", null) is Dictionary else {}
+	_flags["craftCube"] = picks.duplicate(true)
+	_saves.Data["flags"] = _flags
+	_saves.Data.erase("craftCube")
 	_saves.MarkDirty()
 
 
-# 结算完成后清空未完成保护 .
+# 结算完成后清空未完成保护（同时清除兼容旧顶层键） .
 func ClearStash() -> void:
 	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return
+	var _flags: Variant = _saves.Data.get("flags", null)
+	if _flags is Dictionary and (_flags as Dictionary).has("craftCube"):
+		(_flags as Dictionary).erase("craftCube")
 	if _saves.Data.has("craftCube"):
-		_saves.Data["craftCube"] = []
+		_saves.Data.erase("craftCube")
 
 
-# 把未完成的投入物原样还回背包并广播库存变化 .
+# 把未完成的投入物原样还回背包并广播库存变化（优先读 flags/craftCube，兼容旧顶层键） .
 func RecoverUnfinished() -> int:
 	# 存档仓库 .
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return 0
-	# 未完成投入物清单 .
-	var _stash: Variant = _saves.Data.get("craftCube", [])
-	if not (_stash is Array) or (_stash as Array).is_empty():
+	var _merged: Array = []
+	var _flags: Variant = _saves.Data.get("flags", null)
+	if _flags is Dictionary:
+		var _flagStash: Variant = (_flags as Dictionary).get("craftCube", [])
+		if _flagStash is Array:
+			_merged.append_array(_flagStash)
+	# 兼容历史旧版顶层键 .
+	var _legacyStash: Variant = _saves.Data.get("craftCube", [])
+	if _legacyStash is Array:
+		_merged.append_array(_legacyStash)
+	if _merged.is_empty():
 		return 0
 	# 已退回件数 .
 	var _restored := 0
 	# 逐件退回投入物 .
-	for _raw in (_stash as Array):
+	for _raw in _merged:
 		if _raw is Dictionary and not (_raw as Dictionary).is_empty():
 			RestoreStashUnit(_raw as Dictionary)
 			_restored += 1
-	_saves.Data["craftCube"] = []
+	ClearStash()
 	_saves.MarkDirty()
 	if _restored > 0:
 		Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "craftUnfinishedRecover"})
@@ -209,9 +223,9 @@ func OnJudged(payload: Variant) -> void:
 	# 结算结果 .
 	var _result: Dictionary
 	if _enchant:
-		_result = LANDING_ENCHANT.new().Run(dataService, _recipe, _capabilities, _context, _verdict)
+		_result = await LANDING_ENCHANT.new().Run(dataService, _recipe, _capabilities, _context, _verdict)
 	else:
-		_result = ExecutorFor(_recipe).Run(dataService, _recipe, _capabilities, _context, _verdict)
+		_result = await ExecutorFor(_recipe).Run(dataService, _recipe, _capabilities, _context, _verdict)
 	# 结果提示文案 .
 	var _message := str(_result.get("message", ""))
 	# 失败损失件数 .

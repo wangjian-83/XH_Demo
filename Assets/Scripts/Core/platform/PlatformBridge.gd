@@ -129,3 +129,28 @@ func GetConfig() -> Dictionary:
 # 取当前后端 .
 func GetBackend() -> Variant:
 	return backend
+
+
+# 取当前区域标识 , 归一小写且空值回退 cn .
+func Region() -> String:
+	# 归一化区域名 .
+	var _region := str(gameConfig.get("region", "cn")).strip_edges().to_lower()
+	return _region if not _region.is_empty() else "cn"
+
+
+# 是否要求实名认证 , 缺省按区域判断（国内 true / 海外 false） .
+func RequireRealname() -> bool:
+	# 合规配置段 .
+	var _compliance: Dictionary = {}
+	if gameConfig.get("compliance") is Dictionary:
+		_compliance = gameConfig["compliance"]
+	return bool(_compliance.get("requireRealname", Region() == "cn"))
+
+
+# 是否要求内容审核 , 缺省按区域判断（国内 true / 海外 false） .
+func RequireContentAudit() -> bool:
+	# 合规配置段 .
+	var _compliance: Dictionary = {}
+	if gameConfig.get("compliance") is Dictionary:
+		_compliance = gameConfig["compliance"]
+	return bool(_compliance.get("requireContentAudit", Region() == "cn"))

@@ -19,6 +19,7 @@ func Run() -> void:
 	if not _bootOk:
 		Finish()
 		return
+	Kernel.Saves.FeatherAuthorityOverride = "local"
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	Kernel.Saves.Dirty = false
 	DataMgr.Instance.AddCurrency("feather", 100)
@@ -38,22 +39,22 @@ func Run() -> void:
 	var _price1 := _card1.get_node_or_null("%Price") as Label
 	Check("card1Name", _name1 != null and _name1.text == "玄铁甲粗胚")
 	Check("card1Price", _price1 != null and _price1.text == "3")
-	var _before := Qty("equipArmor1")
+	var _before := Qty("玄铁甲粗胚")
 	_card1.pressed.emit()
 	await get_tree().process_frame
 	Check("buyDeduct", DataMgr.Instance.GetCurrency("feather") == 97)
-	Check("buyItem", Qty("equipArmor1") == _before + 1)
+	Check("buyItem", Qty("玄铁甲粗胚") == _before + 1)
 	_card1.pressed.emit()
 	await get_tree().process_frame
-	Check("buyTwice", DataMgr.Instance.GetCurrency("feather") == 94 and Qty("equipArmor1") == _before + 2)
+	Check("buyTwice", DataMgr.Instance.GetCurrency("feather") == 94 and Qty("玄铁甲粗胚") == _before + 2)
 	# 羽毛不足
 	DataMgr.Instance.AddCurrency("feather", -(DataMgr.Instance.GetCurrency("feather") - 1))
 	toasts.clear()
-	var _qtyBefore := Qty("equipArmor1")
+	var _qtyBefore := Qty("玄铁甲粗胚")
 	_card1.pressed.emit()
 	await get_tree().process_frame
 	Check("poorNoDeduct", DataMgr.Instance.GetCurrency("feather") == 1)
-	Check("poorNoItem", Qty("equipArmor1") == _qtyBefore)
+	Check("poorNoItem", Qty("玄铁甲粗胚") == _qtyBefore)
 	Check("poorToast", HasToast("羽毛不足"))
 	# 未配置商品
 	var _card9: Button = FindCard(_shop, "ShopGoods9")

@@ -77,6 +77,10 @@ func EmotionValues(_actor: Dictionary) -> Dictionary:
 	return {}
 
 
+func PersonalityValues(_actor: Dictionary) -> Dictionary:
+	return {}
+
+
 func CurrentEmotion(_actor: Dictionary) -> String:
 	return "calm"
 

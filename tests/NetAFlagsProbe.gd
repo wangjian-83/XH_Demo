@@ -1,6 +1,6 @@
 extends Node
 
-## A6 探针：二期功能开关已挪进可热更的 data/featureFlags.json；热更保留能力但一期关闭不执行。
+## A6 探针：功能开关已挪进可热更的 data/featureFlags.json；一期开公屏聊天，排行/邮箱/在线成就关闭。
 ## 真 Kernel（autoload，带真 config/Assets）验产品配置；桩 kernel/Assets 验 gateway 优先级与 game_config 回退。
 ## 跑法：Godot_v4.5.2-stable_win64_console.exe --headless --path . res://tests/NetAFlagsProbe.tscn
 
@@ -71,14 +71,16 @@ func TestFeatureFlagsViaGateway() -> void:
 	var _flagsDict := _flags as Dictionary
 	for _key in FLAG_KEYS:
 		Check(_flagsDict.has(_key), "feature_flags 含 " + str(_key))
-		Check(bool(_flagsDict.get(_key, true)) == false, str(_key) + " = false")
+		# 一期开公屏聊天, 其余二期功能保持关闭 .
+		var _expect: bool = str(_key) == "chatEnabled"
+		Check(bool(_flagsDict.get(_key, not _expect)) == _expect, str(_key) + (" = true" if _expect else " = false"))
 
 
 func TestSocialReadsGateway() -> void:
 	var _service: Node = SOCIAL_SERVICE_SCRIPT.new()
 	add_child(_service)
 	_service.call("Setup", Kernel, {})
-	Check(bool(_service.call("IsEnabled", "chat")) == false, "game_config 空，真 Kernel → chat 关")
+	Check(bool(_service.call("IsEnabled", "chat")) == true, "game_config 空，真 Kernel → chat 开")
 	Check(bool(_service.call("IsEnabled", "rank")) == false, "game_config 空，真 Kernel → rank 关")
 	Check(bool(_service.call("IsEnabled", "mail")) == false, "game_config 空，真 Kernel → mail 关")
 	Check(bool(_service.call("IsEnabled", "achievementOnline")) == false, "game_config 空，真 Kernel → achievement_online 关")

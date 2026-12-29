@@ -31,7 +31,7 @@ class FakeBackend extends RefCounted:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		return getResponse.duplicate(true)
 
-	func Upload(rev: int, body: Dictionary) -> Dictionary:
+	func Upload(rev: int, body: Dictionary, _requestId: String = "") -> Dictionary:
 		uploadCalls += 1
 		lastUploadRev = rev
 		lastUploadBody = body.duplicate(true)

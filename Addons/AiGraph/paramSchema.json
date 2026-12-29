@@ -32,6 +32,13 @@
         "desc": "按分选择：先淘汰条件不成立的分支，再按候选自己的基础分 + 性格/心情权重算分，取最高分或按分加权随机；同一阶段用同一个随机 roll，结果稳定。"
       },
       {
+        "id": "stepSequence",
+        "label": "流程步骤",
+        "group": "基础逻辑",
+        "canParent": true,
+        "desc": "流程步骤：按顺序做完下面每一步再进下一步（每步用一个动作或条件+动作序列），当前步骤的完成由 ctx.actionDone 判定。子节点可写「打断后」：接着做（保留进度）、重做当前步（清零进度）、作罢（放弃整件事交给上层重选）。全部做完后本节点失败结束，让上层选择下一件事。"
+      },
+      {
         "id": "condition",
         "label": "条件",
         "group": "叶子",
@@ -107,6 +114,35 @@
     "叶子"
   ],
   "nodeFields": {
+    "stepSequence": [
+      {
+        "key": "flowKey",
+        "label": "流程标识（留空 = 用节点 id）",
+        "type": "text",
+        "default": "",
+        "auto": false
+      },
+      {
+        "key": "interrupt",
+        "label": "打断后默认策略",
+        "type": "enum",
+        "default": "continue",
+        "options": [
+          {
+            "value": "continue",
+            "label": "接着做（保留当前步进度）"
+          },
+          {
+            "value": "restart",
+            "label": "重做当前步"
+          },
+          {
+            "value": "drop",
+            "label": "作罢（放弃这件事）"
+          }
+        ]
+      }
+    ],
     "scoreSelector": [
       {
         "key": "mode",
@@ -1357,12 +1393,28 @@
           "label": "说给谁（留空 = 回应当前事件来源 / 独白）",
           "type": "npc",
           "default": ""
+        },
+        {
+          "key": "dist",
+          "label": "目标距离（格）",
+          "type": "float",
+          "default": 12,
+          "min": 0,
+          "max": 999,
+          "step": 0.5,
+          "suffix": "格"
+        },
+        {
+          "key": "needTarget",
+          "label": "必须有听众（没人就不说）",
+          "type": "bool",
+          "default": false
         }
       ],
       "units": [
         "daily"
       ],
-      "desc": "说一句：按台词 ID 从台词池取文本、语气和时长，显示头顶泡泡并进聊天框。回应时目标留空 = 当前事件来源；主动开口时选一个目标；没有目标就是独白。AI 层只存 ID，不存文本。"
+      "desc": "说一句：按台词 ID 从台词池取文本、语气和时长，显示头顶泡泡并进聊天框。回应时目标留空 = 当前事件来源；主动开口时可选目标（写身份键，或由关系条件写入的黑板 target.npc），目标必须在 dist 格内；needTarget 开时没人听就不说。AI 层只存 ID，不存文本。"
     },
     {
       "id": "recite",
@@ -2165,10 +2217,46 @@
         "auto": false
       },
       {
+        "key": "timeout",
+        "label": "流程步超时（秒，0=不限）",
+        "type": "float",
+        "default": 60,
+        "min": 0,
+        "max": 3600,
+        "step": 1,
+        "suffix": "秒",
+        "auto": false
+      },
+      {
         "key": "stateName",
         "label": "对外状态名（留空 = 用节点名）",
         "type": "text",
         "default": "",
+        "auto": false
+      },
+      {
+        "key": "onInterrupt",
+        "label": "被打断后（覆盖流程默认策略）",
+        "type": "enum",
+        "default": "",
+        "options": [
+          {
+            "value": "",
+            "label": "跟随流程默认"
+          },
+          {
+            "value": "continue",
+            "label": "接着做"
+          },
+          {
+            "value": "restart",
+            "label": "重做当前步"
+          },
+          {
+            "value": "drop",
+            "label": "作罢"
+          }
+        ],
         "auto": false
       }
     ],

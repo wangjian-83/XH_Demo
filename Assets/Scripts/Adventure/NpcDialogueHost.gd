@@ -170,7 +170,9 @@ func RunRequest(doc: Dictionary, trigger: Dictionary) -> void:
 		if _itemId.is_empty() or _qty <= 0:
 			continue
 		if not DataMgr.IsLive() or DataMgr.Instance.CountItem(_itemId) < _qty:
-			ShowRequestNode(doc, str(trigger.get("PoorNodeId", "")))
+			# 物品不足分支, 空值或 null 都视为未配置
+			var _poorRaw: Variant = trigger.get("PoorNodeId", null)
+			ShowRequestNode(doc, str(_poorRaw) if _poorRaw != null else "")
 			return
 	# 校验通过后正式扣除需求物品
 	for _raw in _required:
@@ -184,12 +186,18 @@ func RunRequest(doc: Dictionary, trigger: Dictionary) -> void:
 			DataMgr.Instance.TakeItem(_itemId, _qty)
 			QuestMgr.AdvanceCollect(_questId, _itemId, _qty)
 	# 领取任务奖励列表
-	var _rewards := QuestMgr.ClaimRewards(_questId)
+	var _rewards: Array = await QuestMgr.ClaimRewards(_questId)
 	if not _rewards.is_empty():
 		Toast("交付完成：" + " / ".join(_rewards))
 	else:
 		Toast("物资已交付")
-	ShowRequestNode(doc, str(trigger.get("DoneNodeId", trigger.get("NextNodeId", ""))))
+	# 交付完成分支, DoneNodeId 空或 null 时回退到 NextNodeId
+	var _doneRaw: Variant = trigger.get("DoneNodeId", null)
+	var _doneId := str(_doneRaw) if _doneRaw != null else ""
+	if _doneId.strip_edges().is_empty():
+		var _nextRaw: Variant = trigger.get("NextNodeId", null)
+		_doneId = str(_nextRaw) if _nextRaw != null else ""
+	ShowRequestNode(doc, _doneId)
 
 
 # 打开交付结果对话节点, 并接好后续选项与继续的回调

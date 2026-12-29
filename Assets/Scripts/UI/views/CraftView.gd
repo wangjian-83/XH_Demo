@@ -1142,7 +1142,7 @@ func OnViewClosed(_view: UIView, _result: Dictionary) -> void:
 	RestoreCube()
 
 
-# 非读条状态把合成盒写进存档 .
+# 非读条状态把合成盒写进存档（放入白名单 flags/craftCube，确保随云存档上传防丢） .
 func PersistCube() -> void:
 	if ServiceActive():
 		return
@@ -1150,7 +1150,13 @@ func PersistCube() -> void:
 	var _saves = Kernel.Saves
 	if _saves == null:
 		return
-	_saves.Data["craftCube"] = synthPicks.duplicate(true)
+	var _flags: Dictionary = _saves.Data.get("flags", {}) if _saves.Data.get("flags", null) is Dictionary else {}
+	if synthPicks.is_empty():
+		_flags.erase("craftCube")
+	else:
+		_flags["craftCube"] = synthPicks.duplicate(true)
+	_saves.Data["flags"] = _flags
+	_saves.Data.erase("craftCube")
 	_saves.MarkDirty()
 
 

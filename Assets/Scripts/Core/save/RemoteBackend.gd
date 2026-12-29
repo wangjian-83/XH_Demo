@@ -21,14 +21,14 @@ func LoadRemote() -> Dictionary:
 	return _resp as Dictionary
 
 
-# 上传存档 .
-func Upload(rev: int, body: Dictionary) -> Dictionary:
+# 上传存档（统一 3 参数签名，不再使用 get_method_list 反射）.
+func Upload(rev: int, body: Dictionary, requestId: String = "") -> Dictionary:
 	# 网络服务 .
 	var _net: Variant = ResolveNet()
 	if _net == null:
 		return {"ok": false, "error": "offline"}
 	# 推档响应 .
-	var _resp: Variant = await _net.PutSave(rev, body)
+	var _resp: Variant = await _net.PutSave(rev, body, requestId)
 	if not (_resp is Dictionary):
 		return {"ok": false, "error": "badResponse"}
 	return _resp as Dictionary

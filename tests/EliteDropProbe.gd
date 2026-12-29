@@ -89,7 +89,7 @@ func Run() -> void:
 	Check(DecoratedFull(_units), "穿戴条目带完整实例字段（def_id/stats/affixes）")
 
 	var _before: int = _meta.OwnedEquipment().size()
-	var _result: Dictionary = PlayerVictory(_meta, _units, "elite", 1.0)
+	var _result: Dictionary = await PlayerVictory(_meta, _units, "elite", 1.0)
 	var _afterItems: Array = _meta.OwnedEquipment()
 	Check(_afterItems.size() == _before + _wornTotal,
 		"击败精英：穿戴按 100%% 概率进入玩家装备库（%d→%d）" % [_before, _afterItems.size()])
@@ -109,12 +109,12 @@ func Run() -> void:
 	Check(not _imported.is_empty() and not _imported.has("mods"), "玩家实例不带敌方预解析 mods")
 
 	var _beforeZero: int = _meta.OwnedEquipment().size()
-	var _zeroResult: Dictionary = PlayerVictory(_meta, _units, "elite", 0.0)
+	var _zeroResult: Dictionary = await PlayerVictory(_meta, _units, "elite", 0.0)
 	Check(_meta.OwnedEquipment().size() == _beforeZero, "掉落率 0：一件不掉")
 	Check(((_zeroResult.get("eliteEquipTaken", {}) as Dictionary).get("uids", []) as Array).is_empty(),
 		"掉落率 0：没有可扣除的敌方实例")
 	var _beforeWild: int = _meta.OwnedEquipment().size()
-	PlayerVictory(_meta, _units, "enemy", 1.0)
+	await PlayerVictory(_meta, _units, "enemy", 1.0)
 	Check(_meta.OwnedEquipment().size() == _beforeWild, "非精英队伍：不掉装备")
 	# 掉走的件从敌方容器移除（桥接侧同一出口），补刷不会带着同一件装备回来。
 	var _taken: Dictionary = _result.get("eliteEquipTaken", {})
@@ -194,7 +194,7 @@ func PlayerVictory(meta, enemyUnits: Array, kind: String, chance: float) -> Dict
 		"damageDealt": 100, "healingDone": 0,
 	}]
 	_service.set("Runtime", _fake)
-	return _service.PrepareResult()
+	return await _service.PrepareResult()
 
 
 func FindImported(items: Array, source: Dictionary) -> Dictionary:

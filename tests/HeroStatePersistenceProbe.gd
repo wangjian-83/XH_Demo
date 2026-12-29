@@ -82,18 +82,18 @@ func Run() -> void:
 
 	ResetState(_meta)
 	var _service = MakeService(_meta)
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	Check(bool(_result.get("victory", false)), "战后结算探针战斗胜利")
 	Check(float(_meta.HeroHp("剑客")) == 123.0, "胜利后写回当前生命（含战后 1% 恢复）")
 	if _meta.has_method("HeroMp"):
 		Check(float(_meta.HeroMp("剑客")) == 15.0, "胜利后写回当前法力")
 	var _hpBefore := float(_meta.HeroHp("剑客"))
-	_service.PrepareResult()
+	await _service.PrepareResult()
 	Check(float(_meta.HeroHp("剑客")) == _hpBefore, "重复结算不重复写状态")
 
 	ResetState(_meta)
 	var _defeat = MakeService(_meta, "red", "blueDead")
-	_defeat.PrepareResult()
+	await _defeat.PrepareResult()
 	Check(float(_meta.HeroHp("剑客")) == 0.0, "失败后保留剩余生命")
 	if _meta.has_method("HeroMp"):
 		Check(float(_meta.HeroMp("剑客")) == 0.0, "失败后保留剩余法力")

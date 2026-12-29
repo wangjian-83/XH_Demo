@@ -12,6 +12,9 @@ var fail := 0
 
 class FakeKernel extends Node:
 	var Events: EventBus
+	var Social: Variant = null
+	var Account: Variant = null
+	var Scene: Variant = null
 
 
 class ToastSink extends RefCounted:
@@ -28,8 +31,27 @@ func _ready() -> void:
 func Run() -> void:
 	TestStateFlow()
 	TestErrorSkip()
+	TestTerminalNotices()
 	print("[NETA_NOTIFIER] RESULT pass=%d fail=%d" % [passCount, fail])
 	get_tree().quit(0 if fail == 0 else 1)
+
+
+func TestTerminalNotices() -> void:
+	var _scene: Dictionary = Make()
+	var _bus: EventBus = _scene["Events"]
+	var _toasts: Array = _scene["toasts"]
+	for _pair in [
+		["accountBanned", "封禁"],
+		["accountDeleted", "注销"],
+		["minorRestricted", "防沉迷"],
+		["realnameRequired", "实名"],
+		["replaced", "其他设备"],
+	]:
+		_toasts.clear()
+		_bus.Dispatch(Topics.CHAT_SYSTEM_NOTICE, {"type": "system.kicked", "reason": _pair[0]})
+		var _msg := str((_toasts[0] as Dictionary).get("text", "")) if not _toasts.is_empty() else ""
+		Check(_msg.contains(_pair[1]), "notice %s 包含 %s" % [_pair[0], _pair[1]])
+	FreeScene(_scene)
 
 
 func TestStateFlow() -> void:

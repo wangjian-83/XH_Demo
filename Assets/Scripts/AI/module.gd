@@ -10,10 +10,6 @@ const RELATION_SERVICE := preload("res://Assets/Scripts/AI/libraries/relation/Re
 const KNOWLEDGE_MGR := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeMgr.gd")
 # 知识库实现 .
 const KNOWLEDGE_SERVICE := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeService.gd")
-# 性格库入口 .
-const PERSONALITY_MGR := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityMgr.gd")
-# 性格库实现 .
-const PERSONALITY_SERVICE := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityService.gd")
 
 # 开关配置路径 .
 const SETTINGS_PATH := "data/aiSettings.json"
@@ -24,8 +20,6 @@ var Service: AIService
 var Relation = null
 # 知识库实例 .
 var Knowledge = null
-# 性格库实例 .
-var Personality = null
 # 扩展库开关（aiSettings.json 的 libraries 段） .
 var libraries: Dictionary = {}
 
@@ -39,7 +33,7 @@ func Setup() -> bool:
 	RegisterService(ConstDefine.SERVICE_AI, Service)
 	AIMgr.Bind(Service)
 	# 读取扩展库开关, 缺省全开
-	libraries = {"relation": true, "knowledge": true, "personality": true}
+	libraries = {"relation": true, "knowledge": true}
 	var _raw: Variant = Assets().LoadJson(SETTINGS_PATH, {})
 	if _raw is Dictionary and (_raw as Dictionary).get("libraries", null) is Dictionary:
 		var _libs: Dictionary = (_raw as Dictionary)["libraries"]
@@ -62,21 +56,11 @@ func Setup() -> bool:
 		else:
 			push_warning("KnowledgeService 初始化失败，知识库保持拔出（AI 行为不变）")
 			Knowledge = null
-	# 性格库：独立可拔；拔出时没有性格分, 镜像与打分自然落空
-	if bool(libraries.get("personality", true)):
-		Personality = PERSONALITY_SERVICE.new()
-		if Personality.Setup(Assets()):
-			PERSONALITY_MGR.Bind(Personality)
-		else:
-			push_warning("PersonalityService 初始化失败，性格库保持拔出（AI 行为不变）")
-			Personality = null
 	return true
 
 
 # 摘掉 AI 与各扩展库 .
 func Teardown() -> void:
-	PERSONALITY_MGR.Unbind(Personality)
-	Personality = null
 	KNOWLEDGE_MGR.Unbind(Knowledge)
 	Knowledge = null
 	RELATION_MGR.Unbind(Relation)

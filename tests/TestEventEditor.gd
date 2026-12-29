@@ -332,7 +332,7 @@ func TestValidationErrors() -> void:
 	var _badType: Dictionary = Fresh()
 	_badType["EditorTriggers"]["t1"]["Type"] = "summon"
 	Check(HasIssue(store.Validate(_badType), "类型非法"), "触发类型非法能报错")
-	Check(HasIssue(store.Validate(_badType), "应为 战斗 / 奖励 / 传送 / 禁锢 / 任务 / 打开功能面板 / 初始"), "类型非法提示用中文类型表")
+	Check(HasIssue(store.Validate(_badType), "应为 战斗 / 奖励 / 传送 / 禁锢 / 任务 / 交付请求 / 打开功能面板 / 初始"), "类型非法提示用中文类型表")
 
 	var _emptyReward: Dictionary = Fresh()
 	var _reward: Dictionary = store.NewTrigger("t3", "reward", "空奖励", [460, 520])

@@ -18,6 +18,9 @@ const NPC_SPEECH := preload("res://Assets/Scripts/Adventure/NpcSpeech.gd")
 const NPC_BRAIN := preload("res://Assets/Scripts/Adventure/NpcBrain.gd")
 const NPC_WORLD := preload("res://Assets/Scripts/Adventure/NpcWorld.gd")
 const AISERVICE := preload("res://Assets/Scripts/AI/AIService.gd")
+const RELATION_SERVICE := preload("res://Assets/Scripts/AI/libraries/relation/RelationService.gd")
+const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
+const AIMGR := preload("res://Assets/Scripts/AI/AIMgr.gd")
 
 var passCount := 0
 var fail := 0
@@ -49,31 +52,27 @@ func Run() -> void:
 	TestSpeech()
 	TestDirection()
 	TestReciteAction()
+	TestDialogueScoring()
 	Finish()
 
 
 func TestService() -> void:
 	var _svc = KNOWLEDGE_SERVICE.new()
 	Check(_svc.Setup(RealAssets.new()), "KnowledgeService.Setup 成功（真实 knowledge.json）")
-	Check(_svc.TypeIds() == [1, 2, 3], "知识类别来自数据表（%s）" % str(_svc.TypeIds()))
-	Check(_svc.TypeName(1) == "本地传闻" and _svc.TypeName(2) == "人物" and _svc.TypeName(3) == "常识",
-		"类别中文名来自数据（1=%s 2=%s 3=%s）" % [_svc.TypeName(1), _svc.TypeName(2), _svc.TypeName(3)])
-	var _ids: Array = _svc.ItemIds()
-	Check(_ids.has(1) and _ids.has(6) and _ids.size() == 6, "知识条目 id 来自数据表（%s）" % str(_ids))
-	Check(_svc.ItemLabel(1) == "客栈在哪", "条目中文名来自数据（%s）" % _svc.ItemLabel(1))
-	Check(_svc.ItemText(1).contains("客栈"), "条目内容来自数据（%s）" % _svc.ItemText(1))
-	Check(_svc.ItemTypeId(1) == 1 and _svc.ItemTypeId(3) == 2, "条目类别是 int id")
-	Check(_svc.ItemIdsOfType(1) == [1, 5] and _svc.ItemIdsOfType(2) == [2, 3, 4],
-		"同类别下单类别条目列表（本地传闻=%s 人物=%s）" % [str(_svc.ItemIdsOfType(1)), str(_svc.ItemIdsOfType(2))])
+	Check(_svc.types.size() == 4 and _svc.ItemDef(1).size() > 0 and _svc.ItemDef(6).size() > 0 and _svc.ItemDef(7).size() > 0,
+		"知识类别与条目来自数据表（%d 类）" % _svc.types.size())
+	Check(_svc.types.get(1, {}).get("name") == "本地传闻" and _svc.types.get(3, {}).get("name") == "常识",
+		"类别中文名来自数据")
+	Check(str(_svc.ItemDef(1).get("name", "")) == "客栈在哪", "条目中文名来自数据")
+	Check(_svc.ItemText(1).contains("客栈"), "条目内容来自数据")
+	Check(int(_svc.ItemDef(1).get("typeId", 0)) == 1 and int(_svc.ItemDef(3).get("typeId", 0)) == 2, "条目类别是 int id")
 	Check(_svc.UnknownLine() == "这个我可说不上来。", "未知兜底句来自数据（%s）" % _svc.UnknownLine())
 	# 每个 NPC 的类别→条目索引（同类别可按自己的索引选不同条目）
-	Check(_svc.ItemOfType(5, 1) == 1 and _svc.ItemOfType(6, 1) == 5,
-		"柳氏与商贩的本地传闻各选各的条目（%d / %d）" % [_svc.ItemOfType(5, 1), _svc.ItemOfType(6, 1)])
-	Check(_svc.KnowsType(6, 2) and _svc.ItemOfType(6, 2) == 3, "商贩的人物类别指向柳氏其人")
-	Check(_svc.KnowsType(8, 3) and not _svc.KnowsType(8, 1), "沈药师会常识但不会本地传闻")
-	Check(not _svc.KnowsType(999, 1) and _svc.ItemOfType(999, 1) == 0, "未知 NPC 什么都不掌握")
-	Check(_svc.KnownOf(1).size() == 3 and (_svc.KnownOf(1).get(1, []) as Array) == [1, 5],
-		"行脚商人的本地传闻有 2 条候选（%s）" % str(_svc.KnownOf(1)))
+	Check(_svc.CandidatesOf(5, 1)[0] == 1 and _svc.CandidatesOf(6, 1)[0] == 5,
+		"柳氏与商贩的本地传闻候选首位各不同（%s / %s）" % [str(_svc.CandidatesOf(5, 1)), str(_svc.CandidatesOf(6, 1))])
+	Check(_svc.CandidatesOf(6, 2)[0] == 3, "商贩的人物类别首选柳氏其人")
+	Check(_svc.CandidatesOf(8, 3) == [6] and _svc.CandidatesOf(8, 1).is_empty(), "沈药师会常识但不会本地传闻")
+	Check(_svc.CandidatesOf(999, 1).is_empty() and _svc.TextOfType(999, 1) == "", "未知 NPC 什么都不掌握")
 	Check(_svc.CandidatesOf(6, 1) == [5, 1] and _svc.CandidatesOf(6, 2) == [3, 4],
 		"商贩同类别保留多条候选且保序（%s / %s）" % [str(_svc.CandidatesOf(6, 1)), str(_svc.CandidatesOf(6, 2))])
 	# 展开占位符：按类别查说话人自己的索引
@@ -119,7 +118,7 @@ func TestService() -> void:
 	}
 	var _moreSvc = KNOWLEDGE_SERVICE.new()
 	Check(_moreSvc.Setup(_more), "自定义类别/条目规则表 Setup 成功")
-	Check(_moreSvc.TypeIds() == [1, 4] and _moreSvc.TypeName(4) == "夕阳诗", "新增类别即生效")
+	Check(_moreSvc.types.size() == 2 and _moreSvc.types.get(4, {}).get("name") == "夕阳诗", "新增类别即生效")
 	Check(_moreSvc.Expand(99, "{knowledge:4}") == "落日熔金。"
 		and _moreSvc.Expand(100, "{knowledge:4}") == "晚霞满天。",
 		"同类别不同 NPC 索引说不同条目")
@@ -171,17 +170,15 @@ func _collectKnowledgeLines(node: Variant) -> Array:
 func TestFacade() -> void:
 	Check(not KNOWLEDGE_MGR.IsLive(), "知识门面初始未挂")
 	Check(KNOWLEDGE_MGR.Instance is NULL_KNOWLEDGE, "知识门面初始是空壳")
-	Check(not KNOWLEDGE_MGR.Instance.KnowsType(1, 1) and KNOWLEDGE_MGR.Instance.TextOfType(1, 1) == "",
-		"空壳谁都不掌握")
-	Check(KNOWLEDGE_MGR.Instance.TypeIds().is_empty() and KNOWLEDGE_MGR.Instance.ItemIds().is_empty(),
-		"空壳类别/条目都为空")
+	Check(KNOWLEDGE_MGR.Instance.TextOfType(1, 1) == ""
+		and KNOWLEDGE_MGR.Instance.CandidatesOf(1, 1).is_empty(), "空壳谁都不掌握")
 	var _token := "问：{knowledge:1}"
 	Check(KNOWLEDGE_MGR.Instance.Expand(5, _token) == _token, "空壳占位符原样保留")
 	var _svc = KNOWLEDGE_SERVICE.new()
 	_svc.Setup(RealAssets.new())
 	KNOWLEDGE_MGR.Bind(_svc)
 	Check(KNOWLEDGE_MGR.IsLive(), "Bind 后 live")
-	Check(KNOWLEDGE_MGR.Instance.KnowsType(5, 1), "Bind 后类别索引判定正常")
+	Check(KNOWLEDGE_MGR.Instance.TextOfType(5, 1) != "", "Bind 后类别索引可取到内容")
 	KNOWLEDGE_MGR.Unbind(_svc)
 	Check(not KNOWLEDGE_MGR.IsLive() and KNOWLEDGE_MGR.Instance is NULL_KNOWLEDGE, "Unbind 回空壳")
 
@@ -333,15 +330,15 @@ func TestReciteAction() -> void:
 	Check(_said.size() == 1 and str(_said[0].get("target", "")) == "npc9",
 		"recite 执行：targetTags 解析到最近目标（%s）" % str(_said))
 	Check(not _faced.is_empty(), "recite 执行：有目标时面向目标")
-	# 写了目标但附近没匹配：不说
+	# 写了目标但附近没匹配：转为独白念出，保证流程能往下走
 	_scan.clear()
 	_scan.append({"id": "npc6", "cell": Vector2i(50, 50), "dist": 0.0, "angry": false, "variant": "6", "kind": "npc", "tags": ["npc"]})
 	var _missing := MakeUnit("npc6", "6", Vector2i(50, 50))
 	_missing["aiAction"] = {"action": "recite", "category": 1, "target": "999", "dist": 8}
 	_said.clear()
 	_brain.TickNpcRecite(_missing)
-	Check(_said.is_empty() and not bool(_missing.get("sayFired", false)),
-		"recite 执行：指定目标没找到就不说")
+	Check(_said.size() == 1 and str(_said[0].get("target", "")) == "" and bool(_missing.get("sayFired", false)),
+		"recite 执行：指定目标没找到时独白兜底念出")
 	# hold：进入状态的最短持续时间由通用 Enter 读取
 	var _hold := MakeUnit("npc6d", "6", Vector2i(50, 50))
 	_brain.Enter(_hold, "reciteHold", {"action": "recite", "category": 1, "hold": 2.5})
@@ -363,6 +360,57 @@ func MakeUnit(objId: String, variant: String, cell: Vector2i) -> Dictionary:
 		"socialPartner": "",
 		"socialRole": "",
 	}
+
+
+func TestDialogueScoring() -> void:
+	var _rel = RELATION_SERVICE.new()
+	Check(_rel.Setup(RealAssets.new()), "对白打分：关系服务 Setup 成功")
+	RELATION_MGR.Bind(_rel)
+	var _ai = AISERVICE.new()
+	_ai.LoadPersonalityRules(JSON.parse_string(FileAccess.get_file_as_string(
+		"res://Assets/Config/data/personality.json")))
+	AIMGR.Bind(_ai)
+	var _units := {
+		"npc4": {"obj": {"id": "npc4", "name": "泼皮", "variant": "4"}, "row": {"id": 4}},
+		"npc6": {"obj": {"id": "npc6", "name": "王二", "variant": "6"}, "row": {"id": 6}},
+	}
+	var _data := {"lines": {
+		"lineWeight": {"text": [
+			"普通句",
+			{"text": "开心句", "weights": {"emotion.happy": 2.0}},
+			{"text": "文雅句", "weights": {"personality.1": 10.0}},
+		], "seconds": 3.0},
+		"lineRelPass": {"text": [
+			{"text": "关系近句", "baseScore": 100.0,
+				"relation": {"axis": "grudge", "compare": "gte", "value": 5}},
+			{"text": "兜底句", "baseScore": 1.0},
+		], "seconds": 3.0},
+		"lineRelFail": {"text": [
+			{"text": "关系近句", "baseScore": 100.0,
+				"relation": {"axis": "grudge", "compare": "gte", "value": 99}},
+			{"text": "兜底句", "baseScore": 1.0},
+		], "seconds": 3.0},
+	}}
+	var _said: Array = []
+	var _emotions := {"happy": 60.0}
+	var _speech = NPC_SPEECH.new()
+	_speech.Setup(_units, _data,
+		func(_speaker: String, text: String, _sec: float, _tone: String,
+				_sn: String, _tn: String, _tid: String) -> void:
+			_said.append(text),
+		Callable(), Callable(), Callable(),
+		func(_npcId: String) -> Dictionary: return _emotions)
+	_speech.SayLine("npc4", "lineWeight", "")
+	Check(str(_said.back()) == "开心句", "对白按情绪权重算分取最高（%s）" % str(_said.back()))
+	_emotions["happy"] = 0.0
+	_speech.SayLine("npc4", "lineWeight", "")
+	Check(str(_said.back()) == "文雅句", "对白按性格权重算分取最高（%s）" % str(_said.back()))
+	_speech.SayLine("npc4", "lineRelPass", "npc6")
+	Check(str(_said.back()) == "关系近句", "对白关系条件通过参与打分（%s）" % str(_said.back()))
+	_speech.SayLine("npc4", "lineRelFail", "npc6")
+	Check(str(_said.back()) == "兜底句", "对白关系条件不满足被淘汰（%s）" % str(_said.back()))
+	AIMGR.Unbind(_ai)
+	RELATION_MGR.Unbind(_rel)
 
 
 func Check(condition: bool, label: String, detail: String = "") -> void:

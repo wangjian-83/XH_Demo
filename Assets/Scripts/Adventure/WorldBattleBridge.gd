@@ -5,6 +5,8 @@ extends Node
 @warning_ignore("shadowed_global_identifier")
 # 预加载冒险模型定义脚本,取道具高度等静态表.
 const ADVENTURE_MODEL_DEFINE := preload("res://Assets/Scripts/Adventure/AdventureModelDefine.gd")
+# 世界模拟模型定义脚本,取统一命令类型常量.
+const SIM_MODEL := preload('res://Assets/Scripts/Adventure/sim/WorldSimModelDefine.gd')
 # 玩家角色身上的遭遇触发件,怪看见玩家的消息后唤醒,0.1 秒后贴上判定.
 const PLAYER_ENCOUNTER := preload("res://Assets/Scripts/Adventure/PlayerEncounterModule.gd")
 @warning_ignore("shadowed_global_identifier")
@@ -284,7 +286,10 @@ func OnBattleStarted(_payload: Variant = null) -> void:
 	fnSetFrozen.call(true)
 	# 战斗时停表,时钟状态归模拟,暂停翻牌也进模拟,时钟服务自己订阅同一消息同样生效.
 	if sim != null:
-		sim.SetBattlePaused(true)
+		if sim.has_method("ApplyCommand"):
+			sim.ApplyCommand({"kind": SIM_MODEL.WCMD_CLOCK_CONTROL, "action": "battlePause", "paused": true})
+		else:
+			sim.SetBattlePaused(true)
 	SetBattleMode(true)
 	# 目睹开战,开战位置即英雄格,感知半径内的 NPC 记一次被袭击.
 	npcMod.NpcWitnessBattle()
@@ -295,7 +300,10 @@ func OnBattleFinished(payload: Variant = null) -> void:
 	BattleActive = false
 	fnSetFrozen.call(false)
 	if sim != null:
-		sim.SetBattlePaused(false)
+		if sim.has_method("ApplyCommand"):
+			sim.ApplyCommand({"kind": SIM_MODEL.WCMD_CLOCK_CONTROL, "action": "battlePause", "paused": false})
+		else:
+			sim.SetBattlePaused(false)
 	SetBattleMode(false)
 	ApplyEliteEquipTaken(payload)
 	# 玩家战败时先记待处理战败,若玩家没复活也没回营就下线,下次上线直接弹战败界面.

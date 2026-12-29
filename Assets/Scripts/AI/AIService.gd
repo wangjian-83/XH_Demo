@@ -15,8 +15,6 @@ const EMOTION_MODEL := preload("res://Assets/Scripts/AI/EmotionModel.gd")
 const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
 # 知识库入口：Instance 永远是有效对象，拔掉时谁都不掌握知识。
 const KNOWLEDGE_MGR := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeMgr.gd")
-# 性格库入口：Instance 永远是有效对象，拔掉时没有性格分。
-const PERSONALITY_MGR := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityMgr.gd")
 # 节点注册表：框架条件（比较算子）+ 业务条件节点（在雨中 / 靠近主角 …）都按类型 id 派发。
 const NODE_CATALOG := preload("res://Assets/Scripts/AI/nodes/NodeCatalog.gd")
 
@@ -66,6 +64,9 @@ var blackboards: Dictionary = {}
 var nowSeconds := 0.0
 # 情绪层（data/emotions.json 没配时为 null，所有情绪条件读不到值自然落空）。
 var emotionModel = null
+# 性格维度（axisId int -> name）与每个 NPC 的性格分（npcId int -> {axisId: value}）；来自 data/personality.json
+var personalityAxes: Dictionary = {}
+var personalityScores: Dictionary = {}
 # 战斗兜底行为树 id（data/aiSettings.json 的 battleAiDefault，未配置为空）。
 var battleFallbackAi := ""
 # 随机数发生器 .
@@ -98,6 +99,12 @@ func Setup(module: Variant) -> bool:
 	if _rules is Dictionary and not (_rules as Dictionary).is_empty():
 		emotionModel = EMOTION_MODEL.new()
 		emotionModel.Setup(_rules)
+	# 读性格分规则表：与情绪分同属分值层，读不到时性格分按空处理（不阻断 AI）
+	personalityAxes = {}
+	personalityScores = {}
+	var _personalityRules: Variant = _assets.LoadJson("data/personality.json", {})
+	if _personalityRules is Dictionary:
+		LoadPersonalityRules(_personalityRules)
 	# 读 AI 运行设置里的战斗兜底行为树名，未配置为空
 	var _settings: Variant = _assets.LoadJson("data/aiSettings.json", {})
 	if _settings is Dictionary:
@@ -367,19 +374,16 @@ func ContextWithBb(actor: Dictionary, context: Dictionary) -> Dictionary:
 			# 遍历情绪名, 写入对应 emotion.* 键
 			for _name in _values.keys():
 				_board["emotion." + str(_name)] = _values[_name]
-		# 性格分镜像成只读 personality.<轴id>；换人/拔库后旧键清掉
-		var _personalityScores: Dictionary = {}
-		var _personalityIdText := str(actor.get("npcId", "")).strip_edges()
-		if not _personalityIdText.is_empty() and _personalityIdText.is_valid_int():
-			_personalityScores = PERSONALITY_MGR.Instance.Scores(int(_personalityIdText))
+		# 性格分镜像成只读 personality.<轴id>；未配/换人后旧键清掉
+		var _pscores := PersonalityValues(actor)
 		var _stalePersonalityKeys: Array = []
 		for _anyKey in _board.keys():
 			if str(_anyKey).begins_with("personality."):
 				_stalePersonalityKeys.append(_anyKey)
 		for _anyKey in _stalePersonalityKeys:
 			_board.erase(_anyKey)
-		for _axisId in _personalityScores.keys():
-			_board["personality." + str(_axisId)] = float(_personalityScores[_axisId])
+		for _axisId in _pscores.keys():
+			_board["personality." + str(_axisId)] = float(_pscores[_axisId])
 		_board["self.state"] = str(_ctx.get("selfState", ""))
 		# 关系按 NPC 表 id 存, actor 带 npcId 时用它, 否则退回黑板键
 		var _owner := str(actor.get("npcId", "")).strip_edges()
@@ -594,7 +598,7 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 	# 类型原名优先匹配内置节点, 全小写写法兜底
 	var _nodeType := _nodeTypeRaw if _nodeTypeRaw in [
 		"sequence", "selector", "prioritySelector", "condition", "action", "wait", "skip",
-		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "cooldown",
+		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "stepSequence", "cooldown",
 		"forceSuccess", "forceFail"] else _nodeTypeRaw.to_lower()
 	# 取节点 id, 作为叶子状态名的兜底
 	var _nodeId := str(_dictNode.get("id", "")).strip_edges()
@@ -608,7 +612,10 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 	if _bizNode == null:
 		_bizNode = NODE_CATALOG.Business(_nodeType)
 	if _bizNode != null:
-		return BtResult(_bizNode.Evaluate(_props, actor, ctx, LOW_HP_RATIO), {}, false, _nodeId)
+		var _bizHit: bool = _bizNode.Evaluate(_props, actor, ctx, LOW_HP_RATIO)
+		if bool(_props.get("invert", false)):
+			_bizHit = not _bizHit
+		return BtResult(_bizHit, {}, false, _nodeId)
 	match _nodeType:
 		"sequence":
 			# 记录已走到的分支声明的对外状态名
@@ -745,6 +752,8 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 			# 按随机数映射到子节点下标, 只执行被选中的那一支
 			var _index := mini(int(floor(_roll * float(_children.size()))), _children.size() - 1)
 			return RunBtNode(_children[_index], actor, ctx, depth + 1, budget)
+		"stepSequence":
+			return RunStepSequence(_nodeId, _props, _children, actor, ctx, depth, budget)
 		"scoreSelector":
 			# 按分选择：先用纯条件预判淘汰做不到的分支，再按 基础分 + Σ(当前分值 × 权重) 选
 			if _children.is_empty():
@@ -842,6 +851,149 @@ func RunBtNode(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int, bu
 			return BtResult(false, {}, false, _nodeId)
 
 
+# 流程步骤节点（stepSequence）：把多个动作串成一件能从头走到尾的事，进度存在黑板 flow.<flowKey>。
+# 每步做完（ctx.actionDone）才推进下一步；纯条件步当场判定；全部走完清进度并停一小拍交给上层选下一件事。
+# 打断处理：interrupted（对话按住 / 中断代数变化）时按动作 onInterrupt（留空用节点 interrupt）决定：
+#   continue 保留当前步号继续；restart 重发当前步并触发执行器重新计时；drop 清进度并失败退出本流程。
+func RunStepSequence(nodeId: String, props: Dictionary, children: Array, actor: Dictionary, ctx: Dictionary,
+		depth: int, budget: Dictionary) -> Dictionary:
+	var _flowKey := str(props.get("flowKey", nodeId)).strip_edges()
+	if _flowKey.is_empty():
+		_flowKey = nodeId if not nodeId.is_empty() else "flow"
+	var _key := "flow." + _flowKey
+	var _board: Dictionary = AILogic.BlackboardOf(ctx)
+	# 同一人同一时刻只做一件事：另一件流程正在进行时本流程让位（含 scoreSelector 预判）
+	var _otherFlow := str(_board.get("flow.current", "")).strip_edges()
+	if not _otherFlow.is_empty() and _otherFlow != _flowKey:
+		return BtResult(false)
+	# 标记这件流程正在进行：上层分支用 flow.current 续命，不会被随机选择每拍换事
+	_board["flow.current"] = _flowKey
+	var _curGen := int(Num(ctx.get("interruptGen", 0), 0.0))
+	var _st: Dictionary = {}
+	var _hadState := false
+	if _board.get(_key, null) is Dictionary:
+		_st = (_board[_key] as Dictionary).duplicate(true)
+		_hadState = _st.has("lastOut")
+	# 对话按住中：原地等，保留进度与打断前的中断代数，恢复后靠 gen 变化识别这次打断并套用策略
+	if bool(ctx.get("dialogue", false)):
+		if _st.is_empty():
+			_st = {"i": 0, "gen": _curGen}
+		_board[_key] = _st
+		var _waitState := str(_st.get("lastOut", "")).strip_edges()
+		if _waitState.is_empty():
+			_waitState = nodeId + "_talk"
+		return WithStateName(BtResult(true, {"action": "wait", "hold": 0.2}, true, nodeId), _waitState)
+	# 被外部打断：中断代数变化（玩家交互/对话按住）或上次离开后执行了别的状态（高优分支/对话分支抢占）
+	var _genChanged := _st.has("gen") and int(_st.get("gen", _curGen)) != _curGen
+	var _outChanged := _hadState and str(_st.get("lastOut", "")) != str(ctx.get("selfState", ""))
+	var _restartStep := false
+	if _genChanged or _outChanged:
+		_st["gen"] = _curGen
+		var _policy := FlowInterruptPolicy(children, int(_st.get("i", 0)), str(props.get("interrupt", "continue")))
+		if _policy == "drop":
+			_board.erase(_key)
+			if str(_board.get("flow.current", "")) == _flowKey:
+				_board.erase("flow.current")
+			_board["flow.last"] = _flowKey
+			_board["flow.done"] = _flowKey
+			_board["flow.outcome"] = "drop"
+			# 返回 halt 歇拍而不是失败：防止外层选择器同一拍立刻另起新事，把「作罢」结算分支盖掉
+			return WithStateName(BtResult(true, {"action": "wait", "hold": 0.5}, true, nodeId), nodeId + "_drop")
+		if _policy == "restart":
+			_restartStep = true
+	_st["gen"] = _curGen
+	var _idx := int(_st.get("i", 0))
+	_idx = clampi(_idx, 0, maxi(0, children.size()))
+	var _count := children.size()
+	var _guard := 0
+	while _idx < _count and _guard <= _count * 3 + 4:
+		_guard += 1
+		var _child: Variant = children[_idx]
+		var _res := RunBtNode(_child, actor, ctx, depth + 1, budget)
+		if not bool(_res.get("success", false)):
+			# 本步做不了（如不会该类知识）→ 跳过本步继续下一步，不把整件事卡死
+			_idx += 1
+			continue
+		var _act: Dictionary = _res.get("action", {}) if _res.get("action", null) is Dictionary else {}
+		if _act.is_empty():
+			# set / add 这类非 halt 步骤已当场生效，直接推进下一步
+			_idx += 1
+			continue
+		var _stateName := str(_res.get("stateName", "")).strip_edges()
+		if _stateName.is_empty():
+			_stateName = str(_act.get("stateName", "")).strip_edges()
+		if _stateName.is_empty():
+			_stateName = str(_res.get("node", "")).strip_edges()
+		# 只有已经在跑的这一步才能按 actionDone 推进，刚切到的新步不能把旧步的完成态带过来
+		var _sameAsCurrent := _stateName == str(ctx.get("selfState", "")) and _stateName == str(_st.get("lastOut", ""))
+		if _sameAsCurrent and not _restartStep and AILogic.CtxFlag(ctx, "actionDone"):
+			_idx += 1
+			continue
+		_st["i"] = _idx
+		_st["lastOut"] = _stateName
+		_board[_key] = _st
+		if _restartStep:
+			_act["_restartStep"] = true
+			_res["action"] = _act
+		return _res
+	# 全部步走完：清本流程进度与当前标记，记下刚做完的流程防止马上原地重摇同一件，交回上层选下一件事
+	_board.erase(_key)
+	if str(_board.get("flow.current", "")) == _flowKey:
+		_board.erase("flow.current")
+	_board["flow.last"] = _flowKey
+	_board["flow.done"] = _flowKey
+	_board["flow.outcome"] = "done"
+	return WithStateName(BtResult(true, {"action": "wait", "hold": 0.5}, true, nodeId), nodeId + "_rest")
+
+
+static func WithStateName(result: Dictionary, stateName: String) -> Dictionary:
+	result["stateName"] = stateName
+	return result
+
+
+# 取当前步骤动作的 onInterrupt（步骤本身是 action 或 sequence 里第一个 action），空则回退流程默认策略 .
+static func FlowInterruptPolicy(children: Array, idx: int, fallback: String) -> String:
+	var _policy := fallback.strip_edges().to_lower()
+	if idx < 0 or idx >= children.size() or not (children[idx] is Dictionary):
+		return _policy if _policy in ["continue", "restart", "drop"] else "continue"
+	var _node: Dictionary = children[idx]
+	var _stepProps: Dictionary = AsDictStatic(_node.get("props", {}))
+	var _override := ""
+	if str(_node.get("type", "")) == "action":
+		_override = str(_stepProps.get("onInterrupt", "")).strip_edges().to_lower()
+	elif _node.get("children", null) is Array:
+		for _sub in (_node.get("children", []) as Array):
+			if _sub is Dictionary and str((_sub as Dictionary).get("type", "")) == "action":
+				_override = str(AsDictStatic((_sub as Dictionary).get("props", {})).get("onInterrupt", "")).strip_edges().to_lower()
+				break
+	if _override in ["continue", "restart", "drop"]:
+		return _override
+	return _policy if _policy in ["continue", "restart", "drop"] else "continue"
+
+
+static func AsDictStatic(value: Variant) -> Dictionary:
+	return value if value is Dictionary else {}
+
+
+# 流程当前步的硬条件预判（供 scoreSelector 等外部筛选用）：当前步条件不成立 → 整支流程当前不可选 .
+func FlowCurrentStepPossible(_nodeId: String, props: Dictionary, children: Array, actor: Dictionary, ctx: Dictionary,
+		depth: int) -> bool:
+	if depth > MAX_DEPTH:
+		return false
+	var _flowKey := str(props.get("flowKey", _nodeId)).strip_edges()
+	var _key := "flow." + (_flowKey if not _flowKey.is_empty() else "flow")
+	var _board: Dictionary = AILogic.BlackboardOf(ctx)
+	var _otherFlow := str(_board.get("flow.current", "")).strip_edges()
+	if not _otherFlow.is_empty() and _otherFlow != _flowKey:
+		return false
+	var _idx := 0
+	if _board.get(_key, null) is Dictionary:
+		_idx = int((_board[_key] as Dictionary).get("i", 0))
+	if _idx < 0 or _idx >= children.size():
+		return true
+	return BtCandidatePossible(children[_idx], actor, ctx, depth + 1)
+
+
 # 候选分支硬条件预判：只跑条件 / 组合结构，不执行动作、不写黑板。
 # 候选分支里条件成立、动作叶子视为“可执行”，用来在做打分前淘汰做不到的分支。
 func BtCandidatePossible(node: Variant, actor: Dictionary, ctx: Dictionary, depth: int) -> bool:
@@ -851,7 +1003,7 @@ func BtCandidatePossible(node: Variant, actor: Dictionary, ctx: Dictionary, dept
 	var _typeRaw := str(_dictNode.get("type", "")).strip_edges()
 	var _nodeType := _typeRaw if _typeRaw in [
 		"sequence", "selector", "prioritySelector", "condition", "action", "wait", "skip",
-		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "cooldown",
+		"inverter", "repeat", "subtree", "parallel", "randomSelector", "scoreSelector", "stepSequence", "cooldown",
 		"forceSuccess", "forceFail"] else _typeRaw.to_lower()
 	var _props := AsDict(_dictNode.get("props", {}))
 	var _children := AsArray(_dictNode.get("children", []))
@@ -859,11 +1011,18 @@ func BtCandidatePossible(node: Variant, actor: Dictionary, ctx: Dictionary, dept
 	if _bizNode == null:
 		_bizNode = NODE_CATALOG.Business(_nodeType)
 	if _bizNode != null:
-		return _bizNode.Evaluate(_props, actor, ctx, LOW_HP_RATIO)
+		var _bizHit: bool = _bizNode.Evaluate(_props, actor, ctx, LOW_HP_RATIO)
+		if bool(_props.get("invert", false)):
+			_bizHit = not _bizHit
+		return _bizHit
 	match _nodeType:
 		"condition":
 			return CheckCondition(_props, actor, ctx)
-		"action", "wait", "skip":
+		"action":
+			if str(_props.get("action", "")).to_lower() == "recite":
+				return RecitePossible(_props, actor)
+			return true
+		"wait", "skip":
 			return true
 		"sequence":
 			if _children.is_empty():
@@ -872,6 +1031,9 @@ func BtCandidatePossible(node: Variant, actor: Dictionary, ctx: Dictionary, dept
 				if not BtCandidatePossible(_child, actor, ctx, depth + 1):
 					return false
 			return true
+		"stepSequence":
+			# 流程可推进判定：当前进度步的条件成立即可，不要求整条流程当前就能一气跑完
+			return FlowCurrentStepPossible(str(_dictNode.get("id", "")), _props, _children, actor, ctx, depth)
 		"selector", "prioritySelector", "randomSelector", "scoreSelector":
 			for _child in _children:
 				if BtCandidatePossible(_child, actor, ctx, depth + 1):
@@ -994,14 +1156,18 @@ func RunActionNode(props: Dictionary, actor: Dictionary, ctx: Dictionary) -> Dic
 					if _board is Dictionary and (_board as Dictionary).has("target.npc"):
 						_worldAction["target"] = str((_board as Dictionary).get("target.npc", ""))
 				# 念知识：先看说话人自己的类别→条目索引，没有这类内容就不说，动作失败让父选择器继续下一分支。
-				if _actionKind == "recite":
-					var _speakerId := int(Num(actor.get("npcId", 0), 0.0))
-					var _typeId := int(Num(_worldAction.get("category", 0), 0.0))
-					if _speakerId <= 0 or _typeId <= 0 \
-							or KNOWLEDGE_MGR.Instance.TextOfType(_speakerId, _typeId).is_empty():
-						return BtResult(false)
+				if _actionKind == "recite" and not RecitePossible(_worldAction, actor):
+					return BtResult(false)
 				return BtResult(true, _worldAction, true)
 			return BtResult(false)
+
+
+# 念知识可行性（纯只读）：说话人必须掌握该类别的内容，供候选预判与动作执行共用。
+func RecitePossible(props: Dictionary, actor: Dictionary) -> bool:
+	var _speakerId := int(Num(actor.get("npcId", 0), 0.0))
+	var _typeId := int(Num(props.get("category", 0), 0.0))
+	return _speakerId > 0 and _typeId > 0 \
+		and not KNOWLEDGE_MGR.Instance.TextOfType(_speakerId, _typeId).is_empty()
 
 
 # 交给执行器的动作字典：深拷贝去掉 AI 层专用元属性（stateName 只给 AI 层识别状态用）。
@@ -1043,7 +1209,6 @@ func ExportLibrariesState() -> Dictionary:
 		_out["emotion"] = {"values": emotionModel.values.duplicate(true)}
 	_out["relation"] = RELATION_MGR.Instance.ExportState()
 	_out["knowledge"] = KNOWLEDGE_MGR.Instance.ExportState()
-	_out["personality"] = PERSONALITY_MGR.Instance.ExportState()
 	return _out
 
 
@@ -1061,7 +1226,6 @@ func ImportLibrariesState(state: Dictionary) -> void:
 						emotionModel.values[str(_key)] = (_board as Dictionary).duplicate(true)
 	RELATION_MGR.Instance.ImportState(state.get("relation", {}) if state.get("relation", null) is Dictionary else {})
 	KNOWLEDGE_MGR.Instance.ImportState(state.get("knowledge", {}) if state.get("knowledge", null) is Dictionary else {})
-	PERSONALITY_MGR.Instance.ImportState(state.get("personality", {}) if state.get("personality", null) is Dictionary else {})
 
 
 # 情绪节拍：世界侧每个逻辑拍调一次（现实秒）。
@@ -1100,6 +1264,64 @@ func EmotionValues(actor: Dictionary) -> Dictionary:
 	if emotionModel == null:
 		return {}
 	return emotionModel.Values(ActorKey(actor)).duplicate(true)
+
+
+# 读性格库规则（axes / scores 全是 int id）；供 Setup 与测试灌规则调用
+func LoadPersonalityRules(rules: Dictionary) -> void:
+	personalityAxes.clear()
+	personalityScores.clear()
+	var _axes: Variant = rules.get("axes", null)
+	if not (_axes is Array):
+		return
+	for _rawAxis in (_axes as Array):
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisId := _IntId((_rawAxis as Dictionary).get("id", 0))
+		if _axisId <= 0:
+			continue
+		var _name := str((_rawAxis as Dictionary).get("name", str(_axisId))).strip_edges()
+		personalityAxes[_axisId] = _name if not _name.is_empty() else str(_axisId)
+	var _scores: Variant = rules.get("scores", null)
+	if _scores is Array:
+		for _rawScore in (_scores as Array):
+			if not (_rawScore is Dictionary):
+				continue
+			var _npcId := _IntId((_rawScore as Dictionary).get("id", 0))
+			if _npcId <= 0:
+				continue
+			var _map: Dictionary = personalityScores.get(_npcId, {})
+			for _rawEntry in (_rawScore.get("items", []) as Array) if (_rawScore.get("items", null) is Array) else []:
+				if not (_rawEntry is Dictionary):
+					continue
+				var _axisId := _IntId((_rawEntry as Dictionary).get("axisId", 0))
+				var _rawValue: Variant = (_rawEntry as Dictionary).get("value", 0)
+				if personalityAxes.has(_axisId) and (_rawValue is int or _rawValue is float):
+					_map[_axisId] = float(_rawValue)
+			if not _map.is_empty():
+				personalityScores[_npcId] = _map
+
+
+# 某个单位的性格分（{axisId int: value}）：按 actor.npcId 查表，未配维度补 0，无维度或无 npcId 返回空表
+func PersonalityValues(actor: Dictionary) -> Dictionary:
+	var _npcId := _IntId(actor.get("npcId", 0))
+	if _npcId <= 0 or personalityAxes.is_empty():
+		return {}
+	var _stored: Variant = personalityScores.get(_npcId, null)
+	var _out: Dictionary = {}
+	for _rawAxisId in personalityAxes.keys():
+		var _axisId := int(_rawAxisId)
+		_out[_axisId] = float((_stored as Dictionary).get(_axisId, 0.0)) if _stored is Dictionary else 0.0
+	return _out
+
+
+static func _IntId(raw: Variant) -> int:
+	if raw is int or raw is float:
+		return int(raw)
+	if raw is String:
+		var _text := str(raw).strip_edges()
+		if _text.is_valid_int():
+			return int(_text)
+	return 0
 
 
 # 当前情绪名（calm / angry / moved / …）；没有情绪层时 calm。

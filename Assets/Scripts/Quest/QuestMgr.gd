@@ -91,5 +91,5 @@ static func CanTurnIn(questId: String) -> bool:
 # 结算奖励, 返回中文文案行 .
 static func ClaimRewards(questId: String) -> Array:
 	# 奖励结算结果 .
-	var _result: Variant = Instance.ClaimRewards(questId)
+	var _result: Variant = await Instance.ClaimRewards(questId)
 	return _result if _result is Array else []

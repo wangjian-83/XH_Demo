@@ -76,6 +76,17 @@ class FakeData extends RefCounted:
 		if type == "gold":
 			gold += value
 
+	func NextRequestId(_domain: String) -> String:
+		return "probe-req"
+
+	func AddCurrencyAsync(type: String, value: int, _reqId: String) -> Dictionary:
+		AddCurrency(type, value)
+		return {"ok": true}
+
+	func AddItemAsync(id: String, value: int, _bagIndex: int, _reqId: String) -> Dictionary:
+		AddItem(id, value)
+		return {"ok": true}
+
 	func GrantLoot(key: String, count: int) -> Array:
 		lootCalls.append([key, count])
 		return [{"name": "表掉落"}]
@@ -105,7 +116,7 @@ func Run() -> void:
 	CheckNullMembers()
 	CheckAttachNpc()
 	CheckAttachLocalAndOverrides()
-	CheckChestRewardOverride()
+	await CheckChestRewardOverride()
 	CheckFixedGroup()
 	CheckLocalMembers()
 	CheckHomeCell()
@@ -434,6 +445,9 @@ func CheckChestRewardOverride() -> void:
 	_store.objects = [_chest]
 	_service.RebuildCover()
 	Check(_service.Interact(_chest, Vector2i(4, 3)), "带奖励覆盖的宝箱可交互")
+	# 奖励经 call_deferred(DispatchRewardAsync) 异步派发，等两帧落账后再核账
+	await get_tree().process_frame
+	await get_tree().process_frame
 	Check(int(_data.items.get("matWood", 0)) == 3 and _data.gold == 10,
 		"params.rewards 直接发奖（物品×3 + 金币10）")
 	Check(_data.lootCalls.is_empty(), "有奖励覆盖时不读宝箱表掉落")

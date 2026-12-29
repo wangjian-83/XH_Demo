@@ -62,7 +62,7 @@ func Run() -> void:
 		var _price := int(_prices.get(str(_recipeTag), 0))
 		var _before: int = _data.GetCurrency("gold")
 		var _entry := {"recipe": str(_recipeTag), "price": _price}
-		_view.call("Learn", _entry, _recipe)
+		await _view.call("Learn", _entry, _recipe)
 		Check(_data.IsRecipeLearned(_blueprint), "NPC 学习写入已学会：" + _blueprint)
 		Check(int(_data.GetCurrency("gold")) == _before - _price, "NPC 学习扣金币：" + _blueprint)
 		var _check: Dictionary = CRAFT_RULES.Check(_data, _recipe, [])

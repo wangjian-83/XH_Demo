@@ -51,11 +51,19 @@ var indexes: Dictionary = {}
 # 物品实例 uid 的自增序号 .
 var uidCounter := 0
 
+# 事务请求序号 .
+var txSeq := 0
+# 会话级随机 nonce（Crypto 8 字节 hex），避免跨进程启动 requestId 碰撞 .
+var sessionNonce := ""
+
 # 任务掉落加成装饰器实例 .
 var taskLoot = TASK_LOOT_DECORATOR.new()
 
 # 新获得物品的 uid 列表 , 供界面红点提示 .
 var newItemUids: Array = []
+
+# 溢出栏自动回填防重入标记 .
+var drainingOverflow := false
 
 
 
@@ -139,8 +147,10 @@ const CRAFT_TEST_UNLEARN := [
 
 
 
-# debug.craftTestSeed 开启时 , 按各个一次性标记补发制作与调试物资 .
+# debug.craftTestSeed 开启时 , 按各个一次性标记补发制作与调试物资（正式包代码层物理锁死）.
 func SeedCraftTestIfNeeded() -> void:
+	if not OS.is_debug_build():
+		return
 	# 底座节点 .
 	var _kernel: Variant = ModuleRef.KernelRef if ModuleRef != null else null
 	if _kernel == null or _kernel.Config == null:
@@ -213,7 +223,7 @@ func SeedCraftTestIfNeeded() -> void:
 		_flags["craftTestBpV1"] = true
 		_changed = true
 		print("[CRAFT_TEST] 已发放测试图纸 %d 张" % _granted)
-	if not bool(sharedFlags.get("debugGrantFeatherV1", false)):
+	if not IsFeatherRemote() and not bool(sharedFlags.get("debugGrantFeatherV1", false)):
 		AddItem("羽毛", 1000)
 		sharedFlags["debugGrantFeatherV1"] = true
 		_changed = true
@@ -678,6 +688,37 @@ func CanAcceptItem(defId: String, qty: int = 1) -> bool:
 	return FreeBagSlotCount() >= _needed
 
 
+# 判断背包加溢出栏能否放下指定数量物品（远端扣羽毛前预检，防扣币后本地满包吞物）.
+func CanAcceptItemIncludingOverflow(defId: String, qty: int = 1) -> bool:
+	if qty <= 0 or Item(defId).is_empty():
+		return false
+	if CanAcceptItem(defId, qty):
+		return true
+	var _key := ItemStackKey(defId)
+	var _remaining := qty
+	for _stack in Board():
+		if _stack.has("equip") or str(_stack.get("defId", "")) != _key:
+			continue
+		_remaining -= maxi(0, DataModelDefine.MAX_STACK - int(_stack.get("qty", 0)))
+		if _remaining <= 0:
+			return true
+	_remaining -= FreeBagSlotCount() * DataModelDefine.MAX_STACK
+	if _remaining <= 0:
+		return true
+	var _overflow: Array = Saves.Data.get("inventory", []) if Saves.Data.get("inventory", []) is Array else []
+	var _ovAvailable := 0
+	for _rawCheck in _overflow:
+		if not (_rawCheck is Dictionary):
+			continue
+		var _chk := _rawCheck as Dictionary
+		if _chk.has("equip"):
+			continue
+		if str(_chk.get("defId", "")) == _key and int(_chk.get("qty", 0)) < DataModelDefine.MAX_STACK:
+			_ovAvailable += DataModelDefine.MAX_STACK - int(_chk.get("qty", 0))
+	_ovAvailable += maxi(0, DataModelDefine.OVERFLOW_MAX_STACKS - _overflow.size()) * DataModelDefine.MAX_STACK
+	return _remaining <= _ovAvailable
+
+
 
 # 按 uid 找堆叠 , 含溢出背包 .
 func StackByUid(uid: String) -> Dictionary:
@@ -744,6 +785,7 @@ func MoveBoardToCube(fromSlot: int, toCubeSlot: int) -> Dictionary:
 	Board().erase(_source)
 	_source["slot"] = toCubeSlot
 	Cube().append(_source)
+	DrainOverflowToBoard()
 	AfterChange("cubeIn", {"from": fromSlot, "to": toCubeSlot})
 	return {"ok": true, "stack": _source}
 
@@ -961,6 +1003,126 @@ func CubeTransmute() -> Dictionary:
 
 
 
+# 生成全局唯一幂等事务请求 id：<prefix>_<uid>_<8字节随机nonce hex>_<seq>（不再依赖 ticks） .
+func NextRequestId(prefix: String = "tx") -> String:
+	if sessionNonce.is_empty():
+		var _crypto := Crypto.new()
+		sessionNonce = _crypto.generate_random_bytes(8).hex_encode()
+	var _uid := "0"
+	if is_instance_valid(Kernel) and Kernel.Account != null and Kernel.Account.has_method("AuthUid"):
+		_uid = str(Kernel.Account.AuthUid())
+	txSeq += 1
+	return "%s_%s_%s_%d" % [prefix, _uid, sessionNonce, txSeq]
+
+
+# 经数据权威执行意图购买事务（扣 → 发 → 失败回滚） .
+func PurchaseAsync(offer: Dictionary, requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("purchase")
+	return await authority.call("PurchaseAsync", self, offer, _reqId)
+
+
+# 经数据权威执行意图领奖事务 .
+func ClaimRewardAsync(sourceType: String, sourceId: String, grants: Array, requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("claim")
+	return await authority.call("ClaimRewardAsync", self, sourceType, sourceId, grants, _reqId)
+
+
+# 经数据权威执行意图合成事务 .
+func CraftAsync(recipe: Dictionary, requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("craft")
+	return await authority.call("CraftAsync", self, recipe, _reqId)
+
+
+# 经数据权威按冻结结算包发奖 .
+func SettleBattleAsync(packet: Dictionary, requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("battleSettle")
+	return await authority.call("SettleBattleAsync", self, packet, _reqId)
+
+
+# 当前是否启用账号级服务端羽毛钱包权威（不直连 Kernel，经 Saves 桥接）.
+func IsFeatherRemote() -> bool:
+	if Saves != null and Saves.has_method("IsFeatherRemote"):
+		return bool(Saves.IsFeatherRemote())
+	if Assets != null:
+		var _raw: Variant = Assets.LoadJson("data/featureFlags.json", {})
+		if _raw is Dictionary:
+			return str((_raw as Dictionary).get("featherAuthority", "local")) == "remote"
+	return false
+
+
+# 消费羽毛（远端模式下强制走服务端意图事务；本地模式下走 SpendCurrencyAsync 供离线探针使用）.
+func SpendFeatherAsync(action: String, requestId: String = "", goodsId: String = "", fallbackCost: int = 1) -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("feather_" + action)
+	if IsFeatherRemote():
+		if Saves == null or not Saves.has_method("SpendFeatherRemote"):
+			await DataAuthority.YieldAsync()
+			return {"ok": false, "error": "notAuthed", "requestId": _reqId}
+		return await Saves.SpendFeatherRemote(action, _reqId, goodsId)
+	if authority == null:
+		await DataAuthority.YieldAsync()
+		return {"ok": false, "error": "authorityMissing", "requestId": _reqId}
+	var _safeCost := maxi(0, fallbackCost)
+	var _res: Dictionary = await SpendCurrencyAsync("feather", _safeCost, _reqId)
+	_res["spent"] = _safeCost if bool(_res.get("ok", false)) else 0
+	_res["balance"] = GetCurrency("feather")
+	return _res
+
+
+# 领取激励视频羽毛奖励（远端模式下经服务端幂等/日限/冷却校验入账）.
+func ClaimFeatherAdRewardAsync(requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("adReward")
+	if IsFeatherRemote():
+		if Saves == null or not Saves.has_method("ClaimFeatherAdRewardRemote"):
+			await DataAuthority.YieldAsync()
+			return {"ok": false, "error": "notAuthed", "requestId": _reqId}
+		return await Saves.ClaimFeatherAdRewardRemote(_reqId)
+	if authority == null:
+		await DataAuthority.YieldAsync()
+		return {"ok": false, "error": "authorityMissing", "requestId": _reqId}
+	var _amount := 1
+	if Assets != null:
+		var _flags: Variant = Assets.LoadJson("data/featureFlags.json", {})
+		if _flags is Dictionary:
+			_amount = maxi(1, int((_flags as Dictionary).get("adRewardAmount", 1)))
+	var _res: Dictionary = await AddCurrencyAsync("feather", _amount, _reqId)
+	_res["granted"] = _amount if bool(_res.get("ok", false)) else 0
+	_res["balance"] = GetCurrency("feather")
+	return _res
+
+
+# 羽毛商城购买（远端模式下价格/物品/数量全由服务端决定，扣款成功才按服务端回包发货）.
+func PurchaseFeatherGoodsAsync(offer: Dictionary, requestId: String = "") -> Dictionary:
+	var _reqId: String = requestId if not requestId.is_empty() else NextRequestId("shopBuy")
+	if not IsFeatherRemote():
+		return await PurchaseAsync(offer, _reqId)
+	var _previewItem := str(offer.get("itemId", offer.get("item", "")))
+	var _previewQty := maxi(1, int(offer.get("qty", 1)))
+	if not _previewItem.is_empty() and not Item(_previewItem).is_empty() and not CanAcceptItemIncludingOverflow(_previewItem, _previewQty):
+		await DataAuthority.YieldAsync()
+		return {"ok": false, "error": "overflowFull", "requestId": _reqId}
+	if Saves == null or not Saves.has_method("SpendFeatherRemote"):
+		await DataAuthority.YieldAsync()
+		return {"ok": false, "error": "notAuthed", "requestId": _reqId}
+	var _spendRes: Dictionary = await Saves.SpendFeatherRemote("shopBuy", _reqId, str(offer.get("goodsId", "")))
+	if not bool(_spendRes.get("ok", false)):
+		return _spendRes
+	var _grantedItem := str(_spendRes.get("item", ""))
+	var _grantedQty := maxi(1, int(_spendRes.get("qty", 1)))
+	var _granted: Dictionary = ApplyGrantItem(_grantedItem, _grantedQty, -1)
+	if not bool(_granted.get("ok", false)):
+		return {
+			"ok": false,
+			"error": str(_granted.get("error", "grantFailed")),
+			"charged": true,
+			"balance": int(_spendRes.get("balance", GetCurrency("feather"))),
+			"requestId": _reqId,
+		}
+	var _out := _spendRes.duplicate(true)
+	_out["granted"] = _granted.duplicate(true)
+	return _out
+
+
+
 # 经数据权威发普通物品 .
 func AddItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictionary:
 	if ItemStackKey(defId) == "羽毛":
@@ -972,9 +1134,38 @@ func AddItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictionary:
 
 
 
+# 经数据权威异步发普通物品（真协程） .
+func AddItemAsync(defId: String, qty: int = 1, targetSlot: int = -1, requestId: String = "") -> Dictionary:
+	# 请求 id , 为空时自动生成 .
+	var _reqId: String = requestId
+	if _reqId.is_empty():
+		_reqId = NextRequestId("grantItem")
+	if ItemStackKey(defId) == "羽毛":
+		if qty <= 0:
+			await DataAuthority.YieldAsync()
+			return {"ok": false, "error": "qty", "requestId": _reqId, "delta": {}, "state": {}}
+		# 货币发放结果 .
+		var _result: Dictionary = await AddCurrencyAsync("feather", qty, _reqId)
+		_result["currency"] = "feather"
+		_result["qty"] = qty
+		return _result
+	return await authority.call("GrantItemAsync", self, defId, qty, targetSlot, _reqId)
+
+
+
 # 经数据权威发带实例数据的物品 .
 func AddInstanceItem(instance: Dictionary, targetSlot: int = -1) -> Dictionary:
 	return authority.call("GrantInstance", self, instance, targetSlot)
+
+
+
+# 经数据权威异步发带实例数据的物品（真协程） .
+func AddInstanceItemAsync(instance: Dictionary, targetSlot: int = -1, requestId: String = "") -> Dictionary:
+	# 请求 id , 为空时自动生成 .
+	var _reqId: String = requestId
+	if _reqId.is_empty():
+		_reqId = NextRequestId("grantInst")
+	return await authority.call("GrantInstanceAsync", self, instance, targetSlot, _reqId)
 
 
 
@@ -1024,18 +1215,24 @@ func ApplyGrantItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictio
 	defId = ItemStackKey(defId)
 	# 背包堆叠列表 .
 	var _stacks: Array = Board()
-	
 	# 本次改动到的堆叠 .
 	var _touched: Array = []
+	# 本次实际增量明细（供意图事务精确回滚）.
+	var _added: Array = []
 	if targetSlot >= 0 and targetSlot < DataModelDefine.BAG_TOTAL:
 		# 目标槽已有堆叠 .
 		var _existing := StackAt(targetSlot)
 		if _existing.is_empty():
-			# 新建堆叠 .
-			var _newStack := MakeStack(defId, qty, targetSlot)
+			# 目标空槽单格不得超过堆叠上限，剩余数量继续走后续分堆/溢出栏逻辑 .
+			var _slotQty := mini(qty, DataModelDefine.MAX_STACK)
+			var _newStack := MakeStack(defId, _slotQty, targetSlot)
 			_stacks.append(_newStack)
-			AfterChange("add", _newStack)
-			return {"ok": true, "stack": _newStack, "stacks": [_newStack], "overflow": false}
+			_touched.append(_newStack)
+			_added.append({"uid": str(_newStack.get("uid", "")), "qty": _slotQty})
+			qty -= _slotQty
+			if qty <= 0:
+				AfterChange("add", _newStack)
+				return {"ok": true, "stack": _newStack, "stacks": [_newStack], "added": _added, "overflow": false}
 		if str(_existing.get("defId", "")) == defId and not _existing.has("equip"):
 			# 目标槽可叠加数量 .
 			var _addCount := mini(qty, DataModelDefine.MAX_STACK - int(_existing.get("qty", 1)))
@@ -1043,9 +1240,10 @@ func ApplyGrantItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictio
 				_existing["qty"] = int(_existing.get("qty", 1)) + _addCount
 				qty -= _addCount
 				_touched.append(_existing)
+				_added.append({"uid": str(_existing.get("uid", "")), "qty": _addCount})
 				if qty <= 0:
 					AfterChange("stack", _existing)
-					return {"ok": true, "stack": _existing, "stacks": _touched, "overflow": false}
+					return {"ok": true, "stack": _existing, "stacks": _touched, "added": _added, "overflow": false}
 	# 先补已有同物堆叠 .
 	for _stack in _stacks:
 		if _stack.has("equip"):
@@ -1056,28 +1254,73 @@ func ApplyGrantItem(defId: String, qty: int = 1, targetSlot: int = -1) -> Dictio
 			_stack["qty"] = int(_stack.get("qty", 0)) + _canAdd
 			qty -= _canAdd
 			_touched.append(_stack)
+			_added.append({"uid": str(_stack.get("uid", "")), "qty": _canAdd})
 			if qty <= 0:
 				AfterChange("stack", _stack)
-				return {"ok": true, "stack": _stack, "stacks": _touched, "overflow": false}
+				return {"ok": true, "stack": _stack, "stacks": _touched, "added": _added, "overflow": false}
 	while qty > 0:
 		# 找到的空槽 .
 		var _free := FindFreeSlot()
 		if _free < 0:
-			# 溢出背包列表 .
-			var _overflow: Array = Saves.Data.get("inventory", [])
-			_overflow.append(MakeStack(defId, qty, -1))
+			# 溢出背包列表 , 非数组时重建 .
+			var _overflow: Array = Saves.Data.get("inventory", []) if Saves.Data.get("inventory", []) is Array else []
+			# 写入溢出栏前先预检总可用容量，避免半途写入溢出栏后失败未回滚 .
+			var _ovAvailable := 0
+			for _rawCheck in _overflow:
+				if not (_rawCheck is Dictionary):
+					continue
+				var _chk: Dictionary = _rawCheck
+				if _chk.has("equip"):
+					continue
+				if str(_chk.get("defId", "")) == defId and int(_chk.get("qty", 0)) < DataModelDefine.MAX_STACK:
+					_ovAvailable += DataModelDefine.MAX_STACK - int(_chk.get("qty", 0))
+			_ovAvailable += maxi(0, DataModelDefine.OVERFLOW_MAX_STACKS - _overflow.size()) * DataModelDefine.MAX_STACK
+			if qty > _ovAvailable:
+				# 精确回滚本次已写入背包的增量 .
+				for _entry in _added:
+					var _rb := _entry as Dictionary
+					ApplyRemoveItem(str(_rb.get("uid", "")), int(_rb.get("qty", 0)))
+				AfterChange("overflowFull", {"defId": defId, "droppedQty": qty})
+				if ModuleRef != null and ModuleRef.Events() != null:
+					ModuleRef.Events().Dispatch(Topics.UI_TOAST, {"text": "背包溢出栏已满，请先清理背包", "kind": "warn"})
+				return {"ok": false, "error": "overflowFull", "stacks": [], "added": [], "overflow": true, "overflowFull": true, "droppedQty": qty}
+			# 本次计划放进溢出栏的总数量 .
+			var _overflowAdded := qty
+			# 先合并进溢出栏里同 defId 且未满的非装备堆叠 .
+			for _rawOverflow in _overflow:
+				if qty <= 0:
+					break
+				if not (_rawOverflow is Dictionary):
+					continue
+				var _ovStack: Dictionary = _rawOverflow
+				if _ovStack.has("equip"):
+					continue
+				if str(_ovStack.get("defId", "")) != defId or int(_ovStack.get("qty", 0)) >= DataModelDefine.MAX_STACK:
+					continue
+				var _ovCanAdd := mini(qty, DataModelDefine.MAX_STACK - int(_ovStack.get("qty", 0)))
+				_ovStack["qty"] = int(_ovStack.get("qty", 0)) + _ovCanAdd
+				qty -= _ovCanAdd
+				_added.append({"uid": str(_ovStack.get("uid", "")), "qty": _ovCanAdd})
+			# 合并后仍有剩余时按堆叠上限追加新条 .
+			while qty > 0:
+				var _ovChunk := mini(qty, DataModelDefine.MAX_STACK)
+				var _ovNew := MakeStack(defId, _ovChunk, -1)
+				_overflow.append(_ovNew)
+				_added.append({"uid": str(_ovNew.get("uid", "")), "qty": _ovChunk})
+				qty -= _ovChunk
 			Saves.Data["inventory"] = _overflow
-			AfterChange("overflow", {"defId": defId, "qty": qty})
-			return {"ok": true, "stacks": _touched, "overflow": true}
+			AfterChange("overflow", {"defId": defId, "qty": _overflowAdded})
+			return {"ok": true, "stacks": _touched, "added": _added, "overflow": true}
 		# 本次新堆叠数量 .
 		var _chunk := mini(qty, DataModelDefine.MAX_STACK)
 		# 新建堆叠 .
 		var _newStack := MakeStack(defId, _chunk, _free)
 		_stacks.append(_newStack)
 		_touched.append(_newStack)
+		_added.append({"uid": str(_newStack.get("uid", "")), "qty": _chunk})
 		qty -= _chunk
 	AfterChange("add", {})
-	return {"ok": true, "stacks": _touched, "overflow": false}
+	return {"ok": true, "stacks": _touched, "added": _added, "overflow": false}
 
 
 
@@ -1096,12 +1339,22 @@ func ApplyGrantInstance(instance: Dictionary, targetSlot: int = -1) -> Dictionar
 		return {"ok": false, "error": "unknownItem:" + _defId}
 	if str((instance as Dictionary).get("name", "")).strip_edges().is_empty():
 		return {"ok": false, "error": "badInstance"}
-	# 最终落点槽位 .
+	# 最终落点槽位（棋盘满格时改落溢出栏，防合成失败退装或发装静默丢失） .
 	var _slot := targetSlot
 	if _slot < 0 or _slot >= DataModelDefine.BAG_TOTAL or not StackAt(_slot).is_empty():
 		_slot = FindFreeSlot()
 	if _slot < 0:
-		return {"ok": false, "error": "bagFull"}
+		var _overflow: Array = Saves.Data.get("inventory", []) if Saves.Data.get("inventory", []) is Array else []
+		if _overflow.size() >= DataModelDefine.OVERFLOW_MAX_STACKS:
+			if ModuleRef != null and ModuleRef.Events() != null:
+				ModuleRef.Events().Dispatch(Topics.UI_TOAST, {"text": "背包溢出栏已满，请先清理背包", "kind": "warn"})
+			return {"ok": false, "error": "overflowFull", "overflow": true, "overflowFull": true}
+		var _ovStack := MakeStack(_defId, 1, -1)
+		_ovStack["equip"] = (instance as Dictionary).duplicate(true)
+		_overflow.append(_ovStack)
+		Saves.Data["inventory"] = _overflow
+		AfterChange("addInstanceOverflow", _ovStack)
+		return {"ok": true, "stack": _ovStack, "overflow": true}
 	# 新实例堆叠 .
 	var _stack := MakeStack(_defId, 1, _slot)
 	_stack["equip"] = (instance as Dictionary).duplicate(true)
@@ -1114,6 +1367,18 @@ func ApplyGrantInstance(instance: Dictionary, targetSlot: int = -1) -> Dictionar
 # 经数据权威按 uid 删物品 .
 func RemoveUid(uid: String, qty: int = 1) -> bool:
 	return bool(authority.call("RemoveItem", self, uid, qty))
+
+
+
+# 经数据权威异步按 uid 删物品（真协程） .
+func RemoveUidAsync(uid: Variant, qty: int = 1, requestId: String = "") -> Dictionary:
+	# 统一转成字符串的 uid .
+	var _uidStr: String = str(uid)
+	# 请求 id , 为空时自动生成 .
+	var _reqId: String = requestId
+	if _reqId.is_empty():
+		_reqId = NextRequestId("removeItem")
+	return await authority.call("RemoveItemAsync", self, _uidStr, qty, _reqId)
 
 
 
@@ -1236,6 +1501,7 @@ func DecreaseStack(stack: Dictionary, qty: int) -> bool:
 		return false
 	if _current == qty:
 		Board().erase(stack)
+		DrainOverflowToBoard()
 	else:
 		stack["qty"] = _current - qty
 	AfterChange("remove", stack)
@@ -1469,11 +1735,19 @@ func GrantItems(entries: Array) -> Array:
 
 
 
+# 生成带来源命名空间的客户端物品 uid（Crypto 会话 nonce + 自增序号，禁用进程时钟）.
+func NextItemUid() -> String:
+	if sessionNonce.is_empty():
+		var _crypto := Crypto.new()
+		sessionNonce = _crypto.generate_random_bytes(8).hex_encode()
+	uidCounter += 1
+	return "c:%s:%d" % [sessionNonce, uidCounter]
+
+
 # 生成一个新堆叠 , 分配唯一 uid .
 func MakeStack(defId: String, qty: int, slot: int) -> Dictionary:
-	uidCounter += 1
 	return {
-		"uid": "%d_%d" % [Time.get_ticks_usec(), uidCounter],
+		"uid": NextItemUid(),
 		"defId": defId,
 		"qty": qty,
 		"slot": slot,
@@ -1509,11 +1783,96 @@ func NormalizeBoard() -> void:
 		_seenSlots[_slot] = true
 		_stack["qty"] = clampi(int(_stack.get("qty", 1)), 1, DataModelDefine.MAX_STACK)
 		if str(_stack.get("uid", "")).is_empty():
-			uidCounter += 1
-			_stack["uid"] = "%d_%d" % [Time.get_ticks_usec(), uidCounter]
+			_stack["uid"] = NextItemUid()
 		_clean.append(_stack)
 	Saves.Data["board"] = _clean
+	DrainOverflowToBoard()
 	Saves.MarkDirty()
+
+
+# 将溢出栏（inventory）中的物品自动回填至背包空位或同 defId 未满堆叠，防止“只进不出”变成隐形物品 .
+func DrainOverflowToBoard() -> int:
+	if drainingOverflow or Saves == null:
+		return 0
+	var _rawOv: Variant = Saves.Data.get("inventory", null)
+	if not (_rawOv is Array) or (_rawOv as Array).is_empty():
+		return 0
+	drainingOverflow = true
+	var _overflow: Array = _rawOv
+	var _board: Array = Board()
+	var _moved := 0
+	var _idx := 0
+	while _idx < _overflow.size():
+		var _rawEntry: Variant = _overflow[_idx]
+		if not (_rawEntry is Dictionary):
+			_overflow.remove_at(_idx)
+			continue
+		var _entry: Dictionary = _rawEntry
+		var _defId := str(_entry.get("defId", ""))
+		var _isEquip := _entry.has("equip") and (_entry.get("equip") is Dictionary) and not (_entry.get("equip") as Dictionary).is_empty()
+		if _isEquip:
+			var _freeEq := FindFreeSlot()
+			if _freeEq < 0:
+				_idx += 1
+				continue
+			_entry["slot"] = _freeEq
+			_board.append(_entry)
+			_overflow.remove_at(_idx)
+			_moved += 1
+			continue
+		var _qty := int(_entry.get("qty", 0))
+		if _qty <= 0:
+			_overflow.remove_at(_idx)
+			continue
+		# 先合并进背包已有的同 defId 未满非装备堆叠 .
+		for _bRaw in _board:
+			if _qty <= 0:
+				break
+			if not (_bRaw is Dictionary):
+				continue
+			var _bStack: Dictionary = _bRaw
+			if _bStack.has("equip"):
+				continue
+			if str(_bStack.get("defId", "")) != _defId:
+				continue
+			var _room := DataModelDefine.MAX_STACK - int(_bStack.get("qty", 0))
+			if _room <= 0:
+				continue
+			var _take := mini(_qty, _room)
+			_bStack["qty"] = int(_bStack.get("qty", 0)) + _take
+			_qty -= _take
+			_moved += _take
+		# 仍有剩余时尝试放进背包空槽 .
+		var _removed := false
+		while _qty > 0:
+			var _freeSlot := FindFreeSlot()
+			if _freeSlot < 0:
+				break
+			var _chunk := mini(_qty, DataModelDefine.MAX_STACK)
+			if _chunk == _qty and _idx < _overflow.size() and _overflow[_idx] == _entry:
+				_entry["slot"] = _freeSlot
+				_entry["qty"] = _chunk
+				_board.append(_entry)
+				_qty = 0
+				_moved += _chunk
+				_overflow.remove_at(_idx)
+				_removed = true
+				break
+			var _newStack := MakeStack(_defId, _chunk, _freeSlot)
+			_board.append(_newStack)
+			_qty -= _chunk
+			_moved += _chunk
+		if _qty <= 0:
+			if not _removed and _idx < _overflow.size() and _overflow[_idx] == _entry:
+				_overflow.remove_at(_idx)
+		else:
+			_entry["qty"] = _qty
+			_idx += 1
+	Saves.Data["inventory"] = _overflow
+	drainingOverflow = false
+	if _moved > 0:
+		Saves.MarkDirty()
+	return _moved
 
 
 
@@ -1539,8 +1898,7 @@ func NormalizeCube() -> void:
 		_seenSlots[_slot] = true
 		_stack["qty"] = clampi(int(_stack.get("qty", 1)), 1, DataModelDefine.MAX_STACK)
 		if str(_stack.get("uid", "")).is_empty():
-			uidCounter += 1
-			_stack["uid"] = "%d_%d" % [Time.get_ticks_usec(), uidCounter]
+			_stack["uid"] = NextItemUid()
 		_clean.append(_stack)
 	Saves.Data["cube"] = _clean
 	Saves.MarkDirty()
@@ -1570,6 +1928,16 @@ func AddCurrency(key: String, amount: int) -> void:
 
 
 
+# 经数据权威异步加货币（真协程） .
+func AddCurrencyAsync(key: String, amount: int, requestId: String = "") -> Dictionary:
+	# 请求 id , 为空时自动生成 .
+	var _reqId: String = requestId
+	if _reqId.is_empty():
+		_reqId = NextRequestId("grantCur")
+	return await authority.call("GrantCurrencyAsync", self, key, amount, _reqId)
+
+
+
 # 本地改货币余额 , 不低于 0 , 标脏并广播货币变化 .
 func ApplyCurrencyDelta(key: String, amount: int) -> void:
 	if amount == 0:
@@ -1594,6 +1962,16 @@ func ApplyCurrencyDelta(key: String, amount: int) -> void:
 # 经数据权威扣货币 .
 func SpendCurrency(key: String, amount: int) -> bool:
 	return bool(authority.call("SpendCurrency", self, key, amount))
+
+
+
+# 经数据权威异步扣货币（真协程） .
+func SpendCurrencyAsync(key: String, amount: int, requestId: String = "") -> Dictionary:
+	# 请求 id , 为空时自动生成 .
+	var _reqId: String = requestId
+	if _reqId.is_empty():
+		_reqId = NextRequestId("spendCur")
+	return await authority.call("SpendCurrencyAsync", self, key, amount, _reqId)
 
 
 

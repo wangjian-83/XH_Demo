@@ -317,18 +317,23 @@ func _exit_tree() -> void:
 		get_tree().paused = false
 
 
-# 弹一条浮动提示 .
-func Toast(text: String, duration: float = 2.0) -> void:
+# 弹一条浮动提示, kind 取 info/warn/error 决定文字颜色 .
+func Toast(text: String, duration: float = 2.0, kind: String = "info") -> void:
 	EnsureLayers()
 	# 提示底板, 不挡鼠标且水平居中
 	var _panel := PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	# 提示文字
+	# 提示文字, 颜色按类型区分
+	var _color := COLOR_TEXT
+	if kind == "error":
+		_color = COLOR_RED
+	elif kind == "warn":
+		_color = COLOR_GOLD
 	var _label := Label.new()
 	_label.text = text
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.add_theme_color_override("font_color", COLOR_TEXT)
+	_label.add_theme_color_override("font_color", _color)
 	_label.add_theme_font_size_override("font_size", 24)
 	_panel.add_child(_label)
 	# 取带边距的容器, 把提示排到底部

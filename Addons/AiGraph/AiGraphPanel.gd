@@ -886,7 +886,7 @@ func ScoreRefOptions() -> Array:
 	for _raw in SystemKeyOptions():
 		var _opt: Dictionary = _raw
 		var _value := str(_opt.get("value", ""))
-		if _value.begins_with("emotion.") or _value.begins_with("personality."):
+		if _value.begins_with("emotion.") or _value.begins_with("personality.") or _value.begins_with("relation."):
 			_out.append(_opt)
 	return _out
 
@@ -3694,6 +3694,8 @@ func NodeSummary(nodeId: String, nodeData: Dictionary) -> String:
 			return "按优先级从大到小选（%d 个分支）" % _childCount
 		"scoreSelector":
 			return "先筛条件，再按分挑 1 个分支（共 %d 个）" % _childCount
+		"stepSequence":
+			return "按顺序做完 %d 步：被打断后按设置恢复" % _childCount
 		"parallel":
 			return "同时跑 %d 个分支（动作只取第一个）" % _childCount
 		# 随机选择 取反 冷却与强制成功节点的摘要文案
@@ -4396,56 +4398,24 @@ func AddScoreFields(ownerId: String, props: Dictionary, nodeType: String) -> voi
 # 性格 / 心情权重控件：按数据表列出的全部维度逐行一个数值框，写回 {维度键: 系数}
 func AddScoreWeightsField(field: Dictionary, values: Dictionary, ownerId: String, nodeType: String) -> void:
 	var _key := str(field.get("key", "scoreWeights"))
-	var _current := AsDict(values.get(_key, {}))
-	var _dimensions: Array = []
-	for _rawAxis in PersonalityAxes():
-		if not (_rawAxis is Dictionary):
-			continue
-		var _axisId := int((_rawAxis as Dictionary).get("id", 0))
-		if _axisId <= 0:
-			continue
-		_dimensions.append({"value": "personality." + str(_axisId),
-			"label": "%s（性格）" % PersonalityAxisName(_axisId)})
-	for _rawEmotion in EmotionList():
-		var _emotion := str(_rawEmotion)
-		if _emotion.is_empty():
-			continue
-		var _emotionLabel := str(emotionNames.get(_emotion, _emotion))
-		_dimensions.append({"value": "emotion." + _emotion,
-			"label": "%s（情绪）" % _emotionLabel})
-	if _dimensions.is_empty():
+	var _dims := EMOTION_PANEL_SCRIPT.ScoreDimensions(
+		AsDict(DataDict("personality.json")), AsDict(DataDict("emotions.json")))
+	if _dims.is_empty():
 		AddNotice("没有可用的性格 / 情绪维度；请先在数据编辑器配置性格库与情绪表。")
 		return
-	for _rawDim in _dimensions:
-		var _dim: Dictionary = _rawDim
-		var _dimKey := str(_dim.get("value", ""))
-		var _row := HBoxContainer.new()
-		_row.add_theme_constant_override("separation", 6)
-		var _label := Label.new()
-		_label.text = str(_dim.get("label", _dimKey))
-		_label.custom_minimum_size = Vector2(112, 0)
-		_label.clip_text = true
-		_row.add_child(_label)
-		var _spin := SpinBox.new()
-		_spin.name = FieldControlName(_key) + "_" + _dimKey.replace(".", "_")
-		_spin.min_value = -5.0
-		_spin.max_value = 5.0
-		_spin.step = 0.1
-		_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_spin.value = float(_current.get(_dimKey, 0.0))
-		_spin.value_changed.connect(func(valueNow: float) -> void:
-			if structuredSyncing or not nodes.has(ownerId):
-				return
-			var _nodeData: Dictionary = nodes[ownerId]
-			var _props := AsDict(_nodeData.get("props", {}))
-			var _next := AsDict(_props.get(_key, {})).duplicate(true)
-			if absf(valueNow) < 0.0001:
-				_next.erase(_dimKey)
-			else:
-				_next[_dimKey] = valueNow
-			WriteField(ownerId, nodeType, _key, _next, false))
-		_row.add_child(_spin)
-		paramsBox.add_child(_row)
+	var _onChange := func(dimKey: String, valueNow: float) -> void:
+		if structuredSyncing or not nodes.has(ownerId):
+			return
+		var _nodeData: Dictionary = nodes[ownerId]
+		var _props := AsDict(_nodeData.get("props", {}))
+		var _next := AsDict(_props.get(_key, {})).duplicate(true)
+		if absf(valueNow) < 0.0001:
+			_next.erase(dimKey)
+		else:
+			_next[dimKey] = valueNow
+		WriteField(ownerId, nodeType, _key, _next, false)
+	EMOTION_PANEL_SCRIPT.BuildScoreWeightsRows(paramsBox, _dims, AsDict(values.get(_key, {})),
+		_onChange, FieldControlName(_key))
 
 
 ## 过渡的来源与目标状态由下拉决定, 先清同类连线, 再按选择接上.

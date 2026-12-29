@@ -23,7 +23,6 @@
   "libraries": {
     "place": true,
     "relation": true,
-    "knowledge": true,
-    "personality": true
+    "knowledge": true
   }
 }

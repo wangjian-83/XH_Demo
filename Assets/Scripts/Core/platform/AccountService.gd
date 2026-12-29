@@ -12,6 +12,9 @@ const OFFLINE_UID := 1
 # 离线测试 token .
 const OFFLINE_TOKEN := "offlineTest"
 
+# 登录完成信号（供并发调用者共享同一在途登录结果）。
+signal LoginFinished(result: Dictionary)
+
 # 底座引用 .
 var kernel: Node = null
 # 客户端版本 .
@@ -24,6 +27,8 @@ var token := ""
 var loginRunning := false
 # 是否离线测试 .
 var offlineTest := false
+# 当前会话的登录来源（platform / password / phone / ""）.
+var loginMode := ""
 
 
 # 设置底座和客户端版本。
@@ -40,7 +45,8 @@ func Login() -> Dictionary:
 	if offlineTest:
 		return OfflineShell()
 	if loginRunning:
-		return {"ok": false, "error": "loginInFlight"}
+		var _shared: Variant = await LoginFinished
+		return _shared if _shared is Dictionary else Fail("loginFailed")
 	# 平台桥 .
 	var _platform: Variant = RequirePlatform()
 	if _platform == null:
@@ -58,14 +64,18 @@ func Login() -> Dictionary:
 		var _platformResult: Dictionary = await _platform.call("Login")
 		if not bool(_platformResult.get("ok", false)):
 			loginRunning = false
-			return Fail(str(_platformResult.get("error", "platformLoginFailed")))
+			var _platFail := Fail(str(_platformResult.get("error", "platformLoginFailed")))
+			LoginFinished.emit(_platFail)
+			return _platFail
 		# 平台授权码 .
 		var _code := MOCK_CODE if bool(_platformResult.get("mock", false)) else str(_platformResult.get("code", ""))
 		# 匿名登录码 .
 		var _anonymousCode := str(_platformResult.get("anonymousCode", ""))
 		if _code.is_empty():
 			loginRunning = false
-			return Fail("emptyLoginCode")
+			var _emptyFail := Fail("emptyLoginCode")
+			LoginFinished.emit(_emptyFail)
+			return _emptyFail
 		if _attempt > 0 and _net.has_method("ClearAuth"):
 			_net.call("ClearAuth")
 		# 平台名 .
@@ -79,8 +89,9 @@ func Login() -> Dictionary:
 			loginRunning = false
 			uid = int(_response.get("uid", 0))
 			token = str(_response.get("token", ""))
+			loginMode = "platform"
 			# 返回登录结果 , 包含版本号，实名状态和身份信息 .
-			return {
+			var _okRes := {
 				"ok": true,
 				"uid": uid,
 				"token": token,
@@ -88,18 +99,26 @@ func Login() -> Dictionary:
 				"saveRev": int(_response.get("saveRev", 0)),
 				"hasSave": bool(_response.get("hasSave", false)),
 				"realnameVerified": bool(_response.get("realnameVerified", false)),
+				"requireRealname": bool(_response.get("requireRealname", true)) if _response.has("requireRealname") else true,
+				"hasRequireRealname": _response.has("requireRealname"),
 				"ageBand": str(_response.get("ageBand", "")),
 				"identities": _response.get("identities", []),
 			}
+			LoginFinished.emit(_okRes)
+			return _okRes
 		# 保存错误码 , 判断是否需要重试 .
 		_error = str(_response.get("error", "loginFailed"))
 		# code 一次性 , 失效时重新拿一次再试 .
 		if _error == "invalidCode" or _error == "invalidToken":
 			continue
 		loginRunning = false
-		return Fail(_error)
+		var _finalFail := Fail(_error)
+		LoginFinished.emit(_finalFail)
+		return _finalFail
 	loginRunning = false
-	return Fail(_error)
+	var _retryFail := Fail(_error)
+	LoginFinished.emit(_retryFail)
+	return _retryFail
 
 
 # 账号密码注册 , 注册即登录 .
@@ -186,18 +205,60 @@ func CredentialSession(op: String, args: Array) -> Dictionary:
 	if bool(_response.get("ok", false)):
 		uid = int(_response.get("uid", 0))
 		token = str(_response.get("token", ""))
+		loginMode = "phone" if op == "LoginPhone" else "password"
 		return _response
 	return Fail(str(_response.get("error", "authFailed")))
+
+
+# 续期令牌 , 需已登录 .
+func RefreshToken() -> Dictionary:
+	var _net: Variant = RequireNet()
+	if _net == null or not IsLoggedIn() or not (_net as Object).has_method("RefreshToken"):
+		return Fail("notAuthed")
+	var _response: Dictionary = await _net.call("RefreshToken")
+	if bool(_response.get("ok", false)):
+		token = str(_response.get("token", token))
+		return _response
+	return Fail(str(_response.get("error", "refreshFailed")))
+
+
+# 主动登出 , 吊销服务端会话并清空存档与聊天状态 .
+func Logout() -> Dictionary:
+	var _net: Variant = RequireNet()
+	var _res: Dictionary = {"ok": true}
+	if _net != null and (_net as Object).has_method("Logout"):
+		_res = await _net.call("Logout")
+	elif _net != null and (_net as Object).has_method("ClearAuth"):
+		_net.call("ClearAuth")
+	uid = 0
+	token = ""
+	loginMode = ""
+	if kernel != null:
+		var _saves: Variant = kernel.get("Saves")
+		if _saves is Object and (_saves as Object).has_method("ResetForAccountSwitch"):
+			(_saves as Object).call("ResetForAccountSwitch", 0)
+	return _res
 
 
 # 登出 , 清本地身份并通知网络层 .
 func Clear() -> void:
 	uid = 0
 	token = ""
+	loginMode = ""
 	# 网络服务 .
 	var _net: Variant = RequireNet()
 	if _net != null and _net.has_method("ClearAuth"):
 		_net.call("ClearAuth")
+
+
+# 当前会话登录来源（platform / password / phone / ""）.
+func LoginMode() -> String:
+	return loginMode
+
+
+# 是否允许在令牌失效时无感重登（仅平台一键账号允许，密码/手机账号回登录屏重登）.
+func CanSilentRelogin() -> bool:
+	return loginMode.is_empty() or loginMode == "platform"
 
 
 # 是否已登录 .

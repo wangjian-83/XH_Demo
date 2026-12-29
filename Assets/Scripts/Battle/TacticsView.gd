@@ -1296,7 +1296,7 @@ func ShowResult() -> void:
 	board.ClearHighlights()
 	cancelButton.hide()
 	# 让服务生成结算结果
-	var _result := service.PrepareResult()
+	var _result: Dictionary = await service.PrepareResult()
 	
 	# 结算结果类型
 	var _outcome := str(_result.get("outcome", ""))
@@ -1467,11 +1467,23 @@ func OnDefeatRevive() -> void:
 		return
 	# 数据服务
 	var _data := Kernel.GetService("data")
-	if _data == null or not _data.TakeItem(REVIVE_FEATHER, _cost):
+	if _data == null:
+		SetDefeatBusy(false)
+		return
+	var _isRemoteFeather := bool(_data.IsFeatherRemote()) if _data.has_method("IsFeatherRemote") else false
+	var _spendRes: Dictionary = await _data.SpendFeatherAsync("revive", "", "", _cost)
+	if not is_instance_valid(self):
+		return
+	if not bool(_spendRes.get("ok", false)):
+		RefreshDefeatCost()
+		if UIMgr.IsLive():
+			var _err := str(_spendRes.get("error", ""))
+			UIMgr.Instance.Toast("羽毛不足，请先获取羽毛。" if _err == "insufficientFunds" else "复活请求失败，请稍后重试。")
 		SetDefeatBusy(false)
 		return
 	if MetaMgr.IsLive():
-		MetaMgr.Instance.MarkRevive()
+		if not _isRemoteFeather:
+			MetaMgr.Instance.MarkRevive()
 		MetaMgr.Instance.SetPendingDefeat(false)
 	# 当前世界场景
 	var _world := get_tree().current_scene
@@ -1496,6 +1508,8 @@ func PromptFeatherAd(owned: int, cost: int) -> void:
 func OnFeatherAdConfirmed() -> void:
 	# 请求播放激励广告
 	var _result: Dictionary = await Kernel.Ads.ShowRewarded()
+	if not is_instance_valid(self):
+		return
 	if not (bool(_result.get("ok", false)) and bool(_result.get("rewarded", false)) and bool(_result.get("granted", false))):
 		if UIMgr.IsLive():
 			UIMgr.Instance.Toast("广告未能完成，请稍后再试。")
@@ -1504,7 +1518,18 @@ func OnFeatherAdConfirmed() -> void:
 	# 数据服务
 	var _data := Kernel.GetService("data")
 	if _data != null:
-		_data.AddItem(REVIVE_FEATHER, 1)
+		var _adRes: Dictionary = await _data.ClaimFeatherAdRewardAsync(str(_result.get("requestId", "")))
+		if not is_instance_valid(self):
+			return
+		if not bool(_adRes.get("ok", false)) and UIMgr.IsLive():
+			var _adErr := str(_adRes.get("error", ""))
+			if _adErr == "adDailyLimit":
+				UIMgr.Instance.Toast("今日广告奖励已达上限。")
+			elif _adErr == "adCooldown":
+				var _waitSec := maxi(1, int(ceil(float(_adRes.get("retryAfterMs", 1000)) / 1000.0)))
+				UIMgr.Instance.Toast("广告冷却中，请 %d 秒后再试。" % _waitSec)
+			else:
+				UIMgr.Instance.Toast("奖励领取失败，请稍后再试。")
 	RefreshDefeatCost()
 	SetDefeatBusy(false)
 

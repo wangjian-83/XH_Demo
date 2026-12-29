@@ -138,19 +138,45 @@ const SPAWN_SHIFT_RING := 8
 
 # 窄接口 host,只认组合根递进来的读与写和动作,不拿整个 WorldView
 var host: Dictionary = {}
+# 已渲染过的在线聊天消息 id 集合（避免历史与批量广播重复显示）
+var seenChatMsgIds: Dictionary = {}
+# 事件总线句柄（优先取 host 注入，否则取冒险模块服务暴露的 Events）
+var chatEventBus: Variant = null
+
+
+# 取事件总线引用（零全局底座耦合）
+func ResolveEventBus() -> Variant:
+	if chatEventBus != null:
+		return chatEventBus
+	var _injected: Variant = host.get("events", null)
+	if _injected != null:
+		chatEventBus = _injected
+		return chatEventBus
+	if AdventureMgr.IsLive() and AdventureMgr.Instance.has_method("Events"):
+		chatEventBus = AdventureMgr.Instance.Events()
+	return chatEventBus
 
 
 # 注入 host 字典完成装配
 func Setup(host: Dictionary) -> void:
 	self.host = host
-	# 进屋/出屋消息写进底栏事件框
-	Kernel.Events.Subscribe(Topics.NPC_ENTERED_BUILDING, OnNpcEnteredBuilding, 0, false, self)
-	Kernel.Events.Subscribe(Topics.NPC_LEFT_BUILDING, OnNpcLeftBuilding, 0, false, self)
+	# 进屋/出屋与公屏聊天事件统一走事件总线订阅
+	var _bus: Variant = ResolveEventBus()
+	if _bus is Object and (_bus as Object).has_method("Subscribe"):
+		(_bus as Object).call("Subscribe", Topics.NPC_ENTERED_BUILDING, OnNpcEnteredBuilding, 0, false, self)
+		(_bus as Object).call("Subscribe", Topics.NPC_LEFT_BUILDING, OnNpcLeftBuilding, 0, false, self)
+		(_bus as Object).call("Subscribe", Topics.CHAT_MESSAGE_RECEIVED, OnRemoteChatMessages, 0, false, self)
+		(_bus as Object).call("Subscribe", Topics.CHAT_HISTORY_UPDATED, OnRemoteChatHistory, 0, false, self)
+		(_bus as Object).call("Subscribe", Topics.CHAT_SEND_ACK, OnRemoteChatSendAck, 0, false, self)
+		(_bus as Object).call("Subscribe", Topics.CHAT_SYSTEM_NOTICE, OnRemoteChatSystemNotice, 0, false, self)
 
 
 # 退树时退掉本模块的订阅
 func _exit_tree() -> void:
-	Kernel.Events.UnsubscribeOwner(self)
+	var _bus: Variant = ResolveEventBus()
+	if _bus is Object and (_bus as Object).has_method("UnsubscribeOwner"):
+		(_bus as Object).call("UnsubscribeOwner", self)
+	seenChatMsgIds.clear()
 
 
 # 进屋消息写进底栏事件框
@@ -526,6 +552,8 @@ func InstallUIScenes() -> void:
 	hud = BottomBar
 	if hud != null and hud.has_signal("ChatSubmitted"):
 		hud.ChatSubmitted.connect(Callable(self, "OnChatSubmitted"))
+	if hud != null and hud.has_signal("ChatPanelToggled"):
+		hud.ChatPanelToggled.connect(Callable(self, "OnChatPanelToggled"))
 	# 接线设置,商店,背包,制作与挖掘按钮
 	SettingsButton.pressed.connect(Callable(self, "OpenSettings"))
 	ShopButton.pressed.connect(Callable(self, "OpenShop"))
@@ -911,15 +939,116 @@ func PushChat(text: String, channel: String = "", subchannel: String = "", speak
 		hud.PushChat(text, channel, subchannel, speakerName, targetName)
 
 
-# UI 底栏发上来的聊天行,斜杠命令是世界的活,普通行回显进对应频道与子频道
+# 聊天面板开合转发给 SocialService（打开才订阅本线、关闭即退订）
+func OnChatPanelToggled(open: bool) -> void:
+	var _bus: Variant = ResolveEventBus()
+	if _bus is Object and (_bus as Object).has_method("Dispatch"):
+		(_bus as Object).call("Dispatch", Topics.CHAT_UI_PANEL_TOGGLED, {"open": open})
+
+
+# UI 底栏发上来的聊天行,斜杠命令是世界的活,世界频道优先交给 SocialService 发送
 func OnChatSubmitted(line: String, channel: String = "world", subchannel: String = "") -> void:
 	if TryDebugCommand(line):
 		return
+	if channel == "world":
+		var _bus: Variant = ResolveEventBus()
+		if _bus is Object and (_bus as Object).has_method("Dispatch"):
+			var _req: Dictionary = {
+				"text": line,
+				"channel": channel,
+				"subchannel": subchannel,
+				"handled": false,
+			}
+			(_bus as Object).call("Dispatch", Topics.CHAT_UI_SEND_REQUEST, _req)
+			if bool(_req.get("handled", false)):
+				return
 	PushChat("我：" + line, channel, subchannel, "我")
 
 
-# 输入框命令,斜杠 m 按坐标传送,坐标从 1 起,中英文逗号都认
+# 收到公屏聊天批量推送
+func OnRemoteChatMessages(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _msgs: Variant = (payload as Dictionary).get("messages", [])
+	if _msgs is Array:
+		RenderRemoteChatList(_msgs as Array)
+
+
+# 收到频道历史消息
+func OnRemoteChatHistory(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _msgs: Variant = (payload as Dictionary).get("messages", [])
+	if _msgs is Array:
+		RenderRemoteChatList(_msgs as Array)
+
+
+# 去重渲染远端聊天消息（昵称与正文经 PushChat 内的 add_text 输出，防 BBCode 注入）
+func RenderRemoteChatList(messages: Array) -> void:
+	for _raw in messages:
+		if not (_raw is Dictionary):
+			continue
+		var _msg: Dictionary = _raw
+		var _id: String = str(_msg.get("id", ""))
+		if not _id.is_empty():
+			if seenChatMsgIds.has(_id):
+				continue
+			seenChatMsgIds[_id] = true
+			if seenChatMsgIds.size() > 300:
+				seenChatMsgIds.clear()
+		var _nick: String = str(_msg.get("nickname", "玩家"))
+		var _text: String = str(_msg.get("text", ""))
+		if not _text.is_empty():
+			PushChat("%s：%s" % [_nick, _text], "world", "综合", _nick)
+
+
+# 发送回执失败时展示明确中文提示
+func OnRemoteChatSendAck(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _ack: Dictionary = payload
+	if bool(_ack.get("ok", false)):
+		return
+	var _err: String = str(_ack.get("error", ""))
+	var _hint := "消息发送失败，请稍后再试"
+	match _err:
+		"sensitiveWord", "contentBlocked":
+			_hint = "消息包含违规内容，未发送"
+		"rateLimited":
+			_hint = "发言过快，请稍后再发"
+		"messageTooLong":
+			_hint = "消息过长，请精简后再发"
+		"notSubscribed":
+			_hint = "尚未接入聊天频道，请重新打开面板"
+		"auditUnavailable":
+			_hint = "内容审核服务暂不可用，请稍后再试"
+	PushChat("[系统] " + _hint)
+
+
+# 顶号或鉴权失效等系统通知展示
+func OnRemoteChatSystemNotice(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	var _type: String = str((payload as Dictionary).get("type", ""))
+	var _reason: String = str((payload as Dictionary).get("reason", ""))
+	if _reason == "accountBanned":
+		PushChat("[系统] 账号已被封禁，聊天已断开")
+	elif _reason == "accountDeleted":
+		PushChat("[系统] 账号已注销，聊天已断开")
+	elif _reason == "minorRestricted":
+		PushChat("[系统] 当前处于未成年人防沉迷限制时段，聊天已断开")
+	elif _reason == "realnameRequired":
+		PushChat("[系统] 请先完成实名认证")
+	elif _type == "system.kicked" or _reason == "replaced":
+		PushChat("[系统] 账号已在其他设备登录，聊天已断开")
+	elif _type == "auth.expired" or _reason == "authExpired":
+		PushChat("[系统] 登录状态已过期，请重新登录")
+
+
+# 输入框命令,斜杠 m 按坐标传送,坐标从 1 起,中英文逗号都认（仅调试构建开放）
 func TryDebugCommand(line: String) -> bool:
+	if not OS.is_debug_build():
+		return false
 	# 去掉聊天行首尾空白
 	var _trimmed := line.strip_edges()
 	# 转成小写便于匹配命令

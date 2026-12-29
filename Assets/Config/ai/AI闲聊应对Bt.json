@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "type": "behaviorTree",
+  "unit": "daily",
+  "id": "AI闲聊应对Bt",
+  "name": "性格挑选问候方式",
+  "tree": {
+    "root": {
+      "id": "root",
+      "type": "selector",
+      "props": {
+
+      },
+      "children": [
+        {
+          "id": "sequence1",
+          "type": "sequence",
+          "props": {
+            "note": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。"
+          },
+          "children": [
+            {
+              "id": "isNight1",
+              "type": "isNight",
+              "props": {
+                "note": "现在是夜晚成立（是 isDay 的反面）。"
+              }
+            },
+            {
+              "id": "action1",
+              "type": "action",
+              "props": {
+                "action": "home",
+                "speed": 110,
+                "stateName": "home",
+                "timeout": 60
+              }
+            }
+          ]
+        },
+        {
+          "id": "sequence12",
+          "type": "sequence",
+          "props": {
+            "note": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。"
+          },
+          "children": [
+            {
+              "id": "isDay1",
+              "type": "isDay",
+              "props": {
+                "note": "现在是白天成立（时钟由世界侧喂）。"
+              }
+            },
+            {
+              "id": "scoreSelector1",
+              "type": "scoreSelector",
+              "props": {
+                "note": "按分选择：先淘汰条件不成立的分支，再按候选自己的基础分 + 性格/心情权重算分，取最高分或按分加权随机；同一阶段用同一个随机 roll，结果稳定。",
+                "mode": "weighted"
+              },
+              "children": [
+                {
+                  "id": "sequence13",
+                  "type": "sequence",
+                  "props": {
+                    "note": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。",
+                    "baseScore": 4.0,
+                    "scoreWeights": {
+                      "personality.1": 0.5
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "condition1",
+                      "type": "condition",
+                      "props": {
+                        "all": [
+                          {
+                            "check": "gte",
+                            "left": "bb",
+                            "key": "personality.1",
+                            "value": 60
+                          },
+                          {
+                            "any": [
+                              {
+                                "check": "placeNear",
+                                "place": "pavilion",
+                                "value": 4
+                              },
+                              {
+                                "check": "gte",
+                                "left": "bb",
+                                "key": "emotion.happy",
+                                "value": 10
+                              },
+                              {
+                                "check": "gte",
+                                "left": "bb",
+                                "key": "emotion.moved",
+                                "value": 10
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "action12",
+                      "type": "action",
+                      "props": {
+                        "action": "recite",
+                        "category": 4,
+                        "target": "",
+                        "targetTags": [
+                          "npc",
+                          "player"
+                        ],
+                        "dist": 10,
+                        "hold": 3.0,
+                        "timeout": 15,
+                        "stateName": "recitePoem"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "sequence14",
+                  "type": "sequence",
+                  "props": {
+                    "note": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。",
+                    "baseScore": 5.0,
+                    "scoreWeights": {
+                      "personality.2": 0.35,
+                      "personality.3": 0.3
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "relationNear1",
+                      "type": "relationNear",
+                      "props": {
+                        "axis": "affection",
+                        "compare": "gt",
+                        "value": 0,
+                        "radius": 6,
+                        "direction": "self",
+                        "key": "",
+                        "writeTarget": true,
+                        "note": "附近有满足关系阈值的对象时成立（我对对方/对方对我）；范围含受控角色/NPC/怪/精英，同名怪共享一条关系、距离取最近；填了指定对象就只认那一个；writeTarget 开时把最近命中对象的身份记到黑板 target.npc；关系库拔掉或缺少上下文时判否。"
+                      }
+                    },
+                    {
+                      "id": "action13",
+                      "type": "action",
+                      "props": {
+                        "action": "say",
+                        "line": "greet",
+                        "target": "",
+                        "dist": 6,
+                        "needTarget": true,
+                        "hold": 2.5,
+                        "timeout": 10,
+                        "stateName": "greet"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "sequence15",
+                  "type": "sequence",
+                  "props": {
+                    "note": "顺序：从左到右逐个执行，全部成功才算成功；中途有一个失败就整条失败。用来表达“先…再…”。",
+                    "baseScore": 5.0,
+                    "scoreWeights": {
+                      "personality.3": -0.3,
+                      "personality.2": -0.2
+                    }
+                  },
+                  "children": [
+                    {
+                      "id": "action14",
+                      "type": "action",
+                      "props": {
+                        "action": "wander",
+                        "radius": 3,
+                        "radiusRef": "",
+                        "radiusScale": 0.0,
+                        "anchor": "home",
+                        "pause": [
+                          1.2,
+                          3.2
+                        ],
+                        "speed": 90.0,
+                        "hold": 1.0,
+                        "timeout": 12,
+                        "stateName": "wander"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "editor": {
+    "positions": {
+      "root": [
+        575.0,
+        80.0
+      ],
+      "sequence1": [
+        200.0,
+        240.0
+      ],
+      "isNight1": [
+        80.0,
+        400.0
+      ],
+      "action1": [
+        320.0,
+        400.0
+      ],
+      "sequence12": [
+        950.0,
+        240.0
+      ],
+      "isDay1": [
+        560.0,
+        400.0
+      ],
+      "scoreSelector1": [
+        1340.0,
+        400.0
+      ],
+      "sequence13": [
+        920.0,
+        560.0
+      ],
+      "condition1": [
+        800.0,
+        720.0
+      ],
+      "action12": [
+        1040.0,
+        720.0
+      ],
+      "sequence14": [
+        1400.0,
+        560.0
+      ],
+      "relationNear1": [
+        1280.0,
+        720.0
+      ],
+      "action13": [
+        1520.0,
+        720.0
+      ],
+      "sequence15": [
+        1760.0,
+        560.0
+      ],
+      "action14": [
+        1760.0,
+        720.0
+      ]
+    },
+    "layoutManual": false
+  }
+}

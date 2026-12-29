@@ -133,6 +133,15 @@ func isUniqueId(id: String) -> bool:
 	return count == 1
 
 
+# 角色快照键列表 , 单源衍生自 SaveStore.UPLOAD_KEYS（排除账号级 settings/version , 不含 battlefield） .
+func characterStateKeys() -> Array:
+	var _keys: Array = []
+	for _key in SaveStore.UPLOAD_KEYS:
+		if _key != "settings" and _key != "version":
+			_keys.append(_key)
+	return _keys
+
+
 # 删除唯一编号对应的角色，保留编号以防旧地图被新角色误读。
 func deleteCharacter(id: String) -> bool:
 	if saves == null or not isUniqueId(id):
@@ -152,8 +161,10 @@ func deleteCharacter(id: String) -> bool:
 		var sharedFlags := accountFlags().duplicate(true)
 		var legacy: Variant = saves.GetValue("meta/legacyCharacterData", null)
 		var defaults: Dictionary = saves.DefaultData()
-		for key in ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield"]:
+		for key in characterStateKeys():
 			saves.Data[key] = defaults[key]
+		# battlefield 仅留在内存 , 不进上传和 characterState .
+		saves.Data["battlefield"] = defaults["battlefield"]
 		saves.Data["meta"]["currentCharacter"] = ""
 		saves.Data["meta"]["sharedCurrencies"] = shared
 		if legacy != null:
@@ -167,12 +178,12 @@ func deleteCharacter(id: String) -> bool:
 	return true
 
 
-# 只打包当前角色实际使用的游戏数据，名册和账号设置保持独立。
+# 只打包当前角色实际使用的游戏数据，名册和账号设置保持独立（不含 battlefield）。
 func captureCharacterState(id: String) -> Dictionary:
 	if saves == null or not isUniqueId(id) or CurrentId() != id or boundCharacterId != id:
 		return {}
 	var state := {}
-	for key in ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield"]:
+	for key in characterStateKeys():
 		if saves.Data.has(key):
 			var value: Variant = saves.Data[key]
 			state[key] = value.duplicate(true) if value is Dictionary or value is Array else value
@@ -197,12 +208,17 @@ func characterState(id: String) -> Dictionary:
 	if not isUniqueId(id):
 		return {}
 	var entry := EntryOf(id)
-	var state: Variant = entry.get("characterState", entry.get("campState", {}))
-	if not (state is Dictionary) or not validCharacterState(state):
-		return {}
-	if state.get("characterId") != id or state.get("accountId") != str(Kernel.Account.AuthUid()):
-		return {}
-	return (state as Dictionary).duplicate(true)
+	var raw: Variant = entry.get("characterState", entry.get("campState", null))
+	if raw is Dictionary and validCharacterState(raw):
+		var state := raw as Dictionary
+		if state.get("characterId") == id and state.get("accountId") == str(Kernel.Account.AuthUid()):
+			var copy := state.duplicate(true)
+			copy.erase("battlefield")
+			return copy
+	# 激活角色以顶层 saves.Data 为唯一真相 , 不在 meta.characters[i] 中重复存储 .
+	if id == boundCharacterId and CurrentId() == id:
+		return captureCharacterState(id)
+	return {}
 
 
 func saveCharacterState(id: String, state: Dictionary) -> bool:
@@ -213,8 +229,15 @@ func saveCharacterState(id: String, state: Dictionary) -> bool:
 	var characters := List().duplicate(true)
 	for entry in characters:
 		if str((entry as Dictionary).get("id", "")) == id:
-			(entry as Dictionary)["characterState"] = state.duplicate(true)
-			(entry as Dictionary).erase("campState")
+			if id == boundCharacterId:
+				# 激活角色不重复写 characterState , 以顶层为准 .
+				(entry as Dictionary).erase("characterState")
+				(entry as Dictionary).erase("campState")
+			else:
+				var copy := state.duplicate(true)
+				copy.erase("battlefield")
+				(entry as Dictionary)["characterState"] = copy
+				(entry as Dictionary).erase("campState")
 			saves.SetValue(KEY, characters)
 			return true
 	return false
@@ -285,6 +308,10 @@ func prepareLoadedCharacters(legacy: bool) -> void:
 	var profile: Dictionary = saves.Data.get("profile", {})
 	if legacy and HasAny() and str(profile.get("name", "")) != id:
 		archiveLegacyCharacterData()
+	# 清理旧归档和角色快照中残留的 battlefield .
+	var _metaObj: Dictionary = saves.Data.get("meta", {})
+	if _metaObj.get("legacyCharacterData") is Dictionary:
+		(_metaObj["legacyCharacterData"] as Dictionary).erase("battlefield")
 	if legacy:
 		var shared := sharedCurrencies()
 		var oldFlags: Dictionary = saves.Data.get("flags", {})
@@ -311,17 +338,32 @@ func prepareLoadedCharacters(legacy: bool) -> void:
 				if bool(characterFlags.get("debugGrantXrayFeatherV1", false)):
 					flags["debugGrantFeatherV1"] = true
 				shared["feather"] = int(shared.get("feather", 0)) + extractFeathers(state)
+				state.erase("battlefield")
 				row["characterState"] = state
 				row.erase("campState")
+	else:
+		for entry in List():
+			if not (entry is Dictionary):
+				continue
+			var row := entry as Dictionary
+			if row.get("characterState") is Dictionary:
+				(row["characterState"] as Dictionary).erase("battlefield")
+			if row.get("campState") is Dictionary:
+				(row["campState"] as Dictionary).erase("battlefield")
 	if id.is_empty() or not isUniqueId(id):
 		return
 	var stored := characterState(id)
-	# 旧版只有当前角色的全局投影，名称吻合时才迁移给该角色。
+	# 旧版只有当前角色的全局投影，名称吻合时直接绑定顶层并清除重复快照。
 	if legacy and str(profile.get("name", "")) == id:
 		boundCharacterId = id
-		storeActiveCharacter()
+		var activeEntry := EntryOf(id)
+		activeEntry.erase("characterState")
+		activeEntry.erase("campState")
 	elif not stored.is_empty():
 		restoreCharacterState(id, stored, false)
+	else:
+		# 当前激活角色仅存在于顶层数据 , 直接绑定即可 .
+		boundCharacterId = id
 
 
 func archiveLegacyCharacterData() -> void:
@@ -329,7 +371,7 @@ func archiveLegacyCharacterData() -> void:
 	if meta.has("legacyCharacterData"):
 		return
 	var archive := {}
-	for key in ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield"]:
+	for key in characterStateKeys():
 		if saves.Data.has(key):
 			var value: Variant = saves.Data[key]
 			archive[key] = value.duplicate(true) if value is Dictionary or value is Array else value
@@ -362,7 +404,6 @@ func startFreshCharacter(id: String) -> bool:
 		"profile": profile, "inventory": defaults["inventory"],
 		"board": defaults["board"], "cube": defaults["cube"],
 		"meta": meta, "flags": defaults["flags"], "statistics": defaults["statistics"],
-		"battlefield": defaults["battlefield"],
 		"quests": {}, "characterId": id, "accountId": str(Kernel.Account.AuthUid()),
 	}
 	return restoreCharacterState(id, state)
@@ -378,17 +419,22 @@ func restoreCharacterState(id: String, state: Dictionary, notify := true) -> boo
 	var flags := accountFlags().duplicate(true)
 	var legacy: Variant = saves.GetValue("meta/legacyCharacterData", null)
 	var normalized := state.duplicate(true)
+	normalized.erase("battlefield")
+	var hadStored := EntryOf(id).has("characterState") or EntryOf(id).has("campState")
 	var feathers := extractFeathers(normalized)
-	if feathers > 0 and characterState(id).is_empty():
+	if feathers > 0 and not hadStored and boundCharacterId != id:
 		shared["feather"] = int(shared.get("feather", 0)) + feathers
 	var characters := List()
 	var deletedIds: Array = saves.GetValue("meta/deletedCharacterIds", [])
-	for key in ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "battlefield"]:
+	for key in characterStateKeys():
 		if normalized.has(key):
 			var value: Variant = normalized[key]
 			saves.Data[key] = value.duplicate(true) if value is Dictionary or value is Array else value
 		else:
 			saves.Data.erase(key)
+	# battlefield 仅保留在内存（不上传、不入快照）；切角色时清空为默认空结构 .
+	if boundCharacterId != id:
+		saves.Data["battlefield"] = saves.DefaultData()["battlefield"]
 	var meta: Dictionary = saves.Data["meta"]
 	meta.erase("legacyCharacterData")
 	meta["characters"] = characters
@@ -396,8 +442,7 @@ func restoreCharacterState(id: String, state: Dictionary, notify := true) -> boo
 	meta["deletedCharacterIds"] = deletedIds
 	meta["sharedCurrencies"] = shared
 	meta["sharedFlags"] = flags
-	if legacy != null:
-		meta["legacyCharacterData"] = legacy
+	# 角色已进入新名册结构后不再把 legacyCharacterData 反复写回存档占用 256KB 配额 .
 	var profile: Dictionary = saves.Data["profile"]
 	var currencies: Dictionary = profile.get("currencies", {})
 	for key in ["gold", "feather"]:
@@ -406,10 +451,12 @@ func restoreCharacterState(id: String, state: Dictionary, notify := true) -> boo
 	boundCharacterId = id
 	var entry := EntryOf(id)
 	entry[QUESTS_KEY] = (state.get("quests", {}) as Dictionary).duplicate(true)
-	if feathers > 0:
-		storeActiveCharacter()
-	if notify:
+	# 激活角色以顶层 saves.Data 为唯一真相 , 移除 meta.characters[i] 重复快照 .
+	entry.erase("characterState")
+	entry.erase("campState")
+	if notify or feathers > 0:
 		saves.MarkDirty()
+	if notify:
 		saves.DispatchPlayerLoaded(false)
 	return true
 

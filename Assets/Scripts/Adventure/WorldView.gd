@@ -292,7 +292,6 @@ func _ready() -> void:
 	snapshot.markPlaying()
 	if snapshot.snapshotEnabled and not snapshot.RoomMode():
 		Kernel.exitSaveHandler = saveForExit
-		Kernel.exitCancelHandler = cancelExitSave
 	# 世界数据装载完成,激活快照并刷新队伍显示
 	snapshot.Activate()
 	team.RefreshFollowers()
@@ -424,7 +423,6 @@ func _process(delta: float) -> void:
 # 退出场景树时依次收尾各模块并释放世界资源
 func saveForExit() -> bool:
 	if not loaded or snapshot == null or not snapshot.snapshotEnabled or snapshot.RoomMode() or snapshot.runEnded:
-		Kernel.exitCancelHandler = Callable()
 		return true
 	SetWorldFrozen(true)
 	if QuestMgr.IsLive():
@@ -438,18 +436,9 @@ func saveForExit() -> bool:
 	return false
 
 
-func cancelExitSave() -> void:
-	var exitResumeStore = load("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
-	exitResumeStore.clear(Kernel.Account.AuthUid(), Kernel.Roster.CurrentId())
-	SetWorldFrozen(false)
-	if UIMgr.IsLive():
-		UIMgr.Instance.Toast("退出存档未完成，请检查网络后重试")
-
-
 func _exit_tree() -> void:
 	if Kernel.exitSaveHandler == saveForExit:
 		Kernel.exitSaveHandler = Callable()
-		Kernel.exitCancelHandler = Callable()
 	# 跑局快照退树写盘必须早于各件收尾,模块内部先写盘再断订阅
 	if snapshot != null:
 		snapshot.Teardown()

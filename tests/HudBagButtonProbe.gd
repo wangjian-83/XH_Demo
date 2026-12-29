@@ -115,7 +115,7 @@ func Run() -> void:
 			if _stack is Dictionary and str((_stack as Dictionary).get("defId", "")) == "透视符":
 				_uid = str((_stack as Dictionary).get("uid", ""))
 				break
-	var _use: Dictionary = MetaMgr.Instance.UseFinalItem(_uid)
+	var _use: Dictionary = await MetaMgr.Instance.UseFinalItem(_uid)
 	var _remain: float = MetaMgr.Instance.BuffRemain("reveal")
 	print("BAG use_ok=%s remain=%.1f" % [str(_use.get("ok", false)), _remain])
 	Check(_remain > 590.0, "使用后剩余 %.0f 秒（≥590）" % _remain)

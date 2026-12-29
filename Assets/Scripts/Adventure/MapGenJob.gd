@@ -4120,7 +4120,8 @@ func BuildVillageBlocked() -> void:
 			continue
 		# 当前组配置
 		var _def: Dictionary = _rawDef
-		if not bool(_def.get("fixed", false)) or not GEN.GroupIsSettlement(_def):
+		if not bool(_def.get("fixed", false)) or not GEN.GroupIsSettlement(_def) \
+				or bool(_def.get("fixedLayout", false)):
 			continue
 		# 固定组的锚点坐标
 		var _anchor := Vector2i(int(_def.get("x", -1)), int(_def.get("y", -1)))
@@ -5019,32 +5020,23 @@ func PassageRemovable(obj: Dictionary, shapes: Dictionary) -> bool:
 
 # 落组阶段一次跑完, 组数少且只是查表挑点, 不值得拆成状态机
 func StepGroups() -> void:
-	# 本次落组用的组配置副本
-	var _groups := groups
-	if dynamicLevelBase > 0:
-		_groups = _groups.duplicate(true)
-		# 动态等级时遍历组配置改写怪物等级
-		for _rawDef in _groups:
-			if not (_rawDef is Dictionary):
-				continue
-			# 遍历组内每个元素
-			for _rawElement in (_rawDef as Dictionary).get("elements", []):
-				if not (_rawElement is Dictionary):
-					continue
-				# 当前组元素
-				var _element: Dictionary = _rawElement
-				if str(_element.get("kind", "")) != "monster":
-					continue
-				# 该怪物元素的原始等级
-				var _level := maxi(1, int(_element.get("level", 1)))
-				_element["level"] = RollMonsterLevel(_level, _level)
-	# 交给生成器把组落到地图上, 返回落组数量
+	var _hasLayout := false
+	for _d0 in groups:
+		if _d0 is Dictionary and bool((_d0 as Dictionary).get("fixedLayout", false)):
+			_hasLayout = true
+			break
+	# 有独立布置组时刷新山石覆盖表 , 供刚性外接框精确避让已有山体立绘 .
+	if _hasLayout:
+		RebuildRockCover(false)
+		BuildMonsterArtBlocked()
+	var _groups := GEN.GROUP_LAYOUT.ApplyDynamicLevelsToGroups(groups, RollMonsterLevel) if dynamicLevelBase > 0 else groups
 	var _placed := GEN.PlaceGroups(tiles, width, height, objects, occupied,
 		reservedBlocked, reservedWalk, interactShapes, rng, _groups,
 		monsterRespawnDays, monsterArtBlocked)
+	if _hasLayout:
+		GEN.GROUP_LAYOUT.MarkLayoutReservedZones(objects, groups, interactShapes, width, height, villageBlocked)
 	if _placed > 0:
 		Status = "落组 %d 处" % _placed
-	# 组里至少 3 栋主建筑算村庄, 先清掉组框内已有的随机怪, 组怪在落组时已跳过
 	StripVillageGroupMonsters()
 
 
@@ -5058,7 +5050,7 @@ func StripVillageGroupMonsters() -> void:
 			continue
 		# 当前组配置
 		var _def: Dictionary = _rawDef
-		if not GEN.GroupIsSettlement(_def):
+		if not GEN.GroupIsSettlement(_def) or bool(_def.get("fixedLayout", false)):
 			continue
 		# 当前组的编号
 		var _groupId := str(_def.get("id", ""))
@@ -5296,7 +5288,8 @@ func ClearCaveRect(rect: Rect2i) -> void:
 		# 当前物件字典
 		var _obj: Dictionary = _raw
 		var _objType := str(_obj.get("type", ""))
-		if _objType == "mountain" or _objType == "mine" or _objType == "town":
+		if _objType == "mountain" or _objType == "mine" or _objType == "town" \
+				or GEN.GROUP_LAYOUT.IsObjInFixedLayout(_obj, groups):
 			_keep.append(_obj)
 			continue
 		var _cell := Vector2i(int(_obj.get("x", -1)), int(_obj.get("y", -1)))

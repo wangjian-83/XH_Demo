@@ -901,8 +901,8 @@ func SetupNpcBrain() -> void:
 	_world.AlphaAt = func(texture: Texture2D, drawn: Rect2, local: Vector2) -> float:
 		return objectsMod.AlphaAt(texture, drawn, local)
 	# 进屋/出屋：改绑定建筑的在屋名单并派发消息，执行器只发动作，名单和事件归视图
-	_world.NpcEnterBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
-		OnNpcEnterBuilding(unit, buildingCell)
+	_world.NpcEnterBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> bool:
+		return OnNpcEnterBuilding(unit, buildingCell)
 	_world.NpcLeaveBuilding = func(unit: Dictionary, buildingCell: Vector2i) -> void:
 		OnNpcLeaveBuilding(unit, buildingCell)
 	# 地点库回调：按种类找最近物件实例、求实例的可站落脚格、取各地点最近距离表
@@ -1250,18 +1250,18 @@ func BuildingModelAllows(building: Dictionary, npcVariant: String) -> bool:
 
 
 # 进屋：在绑定建筑的在屋名单里记一条（id + 名字），列出当前在屋的 NPC，并发进屋消息。
-func OnNpcEnterBuilding(unit: Dictionary, buildingCell: Vector2i) -> void:
+func OnNpcEnterBuilding(unit: Dictionary, buildingCell: Vector2i) -> bool:
 	if ObjectStore == null:
-		return
+		return false
 	var _building: Dictionary = ObjectStore.At(buildingCell)
 	if _building.is_empty():
-		return
+		return false
 	# 只有建筑模型 npcs 绑定名单里的 NPC 才能进这栋楼（实例绑定名单 + 建筑模型行的默认名单）。
 	var _obj: Dictionary = unit.get("obj", {})
 	var _variant := str(_obj.get("variant", ""))
 	var _bound: Array = _building.get("npcs", []) if _building.get("npcs", []) is Array else []
 	if not _bound.has(_variant) and not BuildingModelAllows(_building, _variant):
-		return
+		return false
 	# 在屋名单记 {id, name}，同一个 id 只记一条。
 	var _inside: Array = _building.get(BUILDING_INSIDE_KEY, [])
 	if not (_inside is Array):
@@ -1270,7 +1270,7 @@ func OnNpcEnterBuilding(unit: Dictionary, buildingCell: Vector2i) -> void:
 	var _npcId := str(_obj.get("id", ""))
 	for _raw in _inside:
 		if _raw is Dictionary and str((_raw as Dictionary).get("id", "")) == _npcId:
-			return
+			return true
 	_inside.append({"id": _npcId, "name": str(_obj.get("name", "")),
 		"variant": _variant})
 	_building[BUILDING_INSIDE_KEY] = _inside
@@ -1283,6 +1283,7 @@ func OnNpcEnterBuilding(unit: Dictionary, buildingCell: Vector2i) -> void:
 		"insideCount": _inside.size(),
 		"inside": _inside.duplicate(true),
 	})
+	return true
 
 
 # 出屋：从绑定建筑的在屋名单里移除并发出门消息，进过屋才会走到这里。
@@ -1904,6 +1905,9 @@ func NpcPickTarget(unit: Dictionary, radius := 3) -> Vector2i:
 func HoldNpcForPlayer(unit: Dictionary) -> void:
 	if unit.is_empty() or not npcPauseOnDialogue or not isNpcActive(unit):
 		return
+	# 进入按住时递增中断代数（事件沿，不轮询）：流程步骤据此识别被玩家打断
+	if not bool(unit.get("aiPaused", false)):
+		unit["interruptGen"] = int(unit.get("interruptGen", 0)) + 1
 	unit["aiPaused"] = true
 	unit["holdByPlayer"] = true
 	unit["holdWait"] = npcResumeBuffer

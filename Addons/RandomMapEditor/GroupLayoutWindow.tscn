@@ -1,0 +1,330 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Addons/RandomMapEditor/GroupLayoutWindow.gd" id="1_win"]
+[ext_resource type="Script" path="res://Addons/RandomMapEditor/GroupLayoutCanvas.gd" id="2_canvas"]
+
+[node name="GroupLayoutWindow" type="Window"]
+title = "组独立布置"
+size = Vector2i(1180, 740)
+script = ExtResource("1_win")
+
+[node name="Root" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 6
+
+[node name="TopBar" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GroupNameLabel" type="Label" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "组："
+
+[node name="FitButton" type="Button" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "居中适配"
+
+[node name="ClearButton" type="Button" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "清空组内"
+
+[node name="RemoveSelectedButton" type="Button" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "删除选中"
+disabled = true
+
+[node name="SaveButton" type="Button" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "直接把这个组当前的布局数据（成员局部坐标与开关状态）写入地图模板 JSON 文件 , 不需要先生成预览"
+text = "保存布置"
+
+[node name="CloseButton" type="Button" parent="Root/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "关闭窗口"
+
+[node name="HintLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "操作：左侧点选素材 → 画布左键放置（或直接从列表拖入画布）；按住画布部件拖动换位（自动对齐格）；右键部件删除/取消待放；中键平移画布；滚轮缩放；Delete 删除选中。"
+autowrap_mode = 2
+
+[node name="MainSplit" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="LeftPanel" type="VBoxContainer" parent="Root/MainSplit"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SearchLabel" type="Label" parent="Root/MainSplit/LeftPanel"]
+layout_mode = 2
+text = "搜索素材（名称）"
+
+[node name="SearchEdit" type="LineEdit" parent="Root/MainSplit/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "输入关键字过滤..."
+
+[node name="CatalogTabs" type="TabContainer" parent="Root/MainSplit/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="建筑" type="VBoxContainer" parent="Root/MainSplit/LeftPanel/CatalogTabs"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatalogBuildingList" type="ItemList" parent="Root/MainSplit/LeftPanel/CatalogTabs/建筑"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="场景物体" type="VBoxContainer" parent="Root/MainSplit/LeftPanel/CatalogTabs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatalogSceneList" type="ItemList" parent="Root/MainSplit/LeftPanel/CatalogTabs/场景物体"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="角色" type="VBoxContainer" parent="Root/MainSplit/LeftPanel/CatalogTabs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatalogHeroList" type="ItemList" parent="Root/MainSplit/LeftPanel/CatalogTabs/角色"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="人物与队伍" type="VBoxContainer" parent="Root/MainSplit/LeftPanel/CatalogTabs"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CatalogNpcList" type="ItemList" parent="Root/MainSplit/LeftPanel/CatalogTabs/人物与队伍"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CenterColumn" type="VBoxContainer" parent="Root/MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="BoundsLabel" type="Label" parent="Root/MainSplit/CenterColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="CanvasFrame" type="PanelContainer" parent="Root/MainSplit/CenterColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Canvas" type="Control" parent="Root/MainSplit/CenterColumn/CanvasFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 380)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_canvas")
+
+[node name="RightPanel" type="VBoxContainer" parent="Root/MainSplit"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SelectedNameLabel" type="Label" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "选中部件：未选中"
+autowrap_mode = 2
+
+[node name="CoordTitle" type="Label" parent="Root/MainSplit/RightPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "组内局部格坐标（随组整体移动）"
+
+[node name="CoordRow" type="HBoxContainer" parent="Root/MainSplit/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="XL" type="Label" parent="Root/MainSplit/RightPanel/CoordRow"]
+layout_mode = 2
+text = "X"
+
+[node name="PosXSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/CoordRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+min_value = -500.0
+max_value = 500.0
+
+[node name="YL" type="Label" parent="Root/MainSplit/RightPanel/CoordRow"]
+layout_mode = 2
+text = "Y"
+
+[node name="PosYSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/CoordRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+min_value = -500.0
+max_value = 500.0
+
+[node name="LevelRow" type="HBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/LevelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "等级"
+
+[node name="LevelSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/LevelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+min_value = 1.0
+max_value = 65535.0
+
+[node name="RespawnRow" type="HBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/RespawnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "刷新天数（0=模板默认）"
+
+[node name="RespawnSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/RespawnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+max_value = 999.0
+
+[node name="RoomRow" type="VBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/RoomRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "进入房间（覆盖建筑数据）"
+
+[node name="RoomOption" type="OptionButton" parent="Root/MainSplit/RightPanel/RoomRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AiRow" type="VBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/AiRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "AI 树覆盖"
+
+[node name="AiOption" type="OptionButton" parent="Root/MainSplit/RightPanel/AiRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DialogueRow" type="VBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/DialogueRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "对话/事件覆盖"
+
+[node name="DialogueOption" type="OptionButton" parent="Root/MainSplit/RightPanel/DialogueRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AttachRow" type="VBoxContainer" parent="Root/MainSplit/RightPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="L" type="Label" parent="Root/MainSplit/RightPanel/AttachRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "建筑附加 NPC"
+
+[node name="AttachOption" type="OptionButton" parent="Root/MainSplit/RightPanel/AttachRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="AttachFixCheck" type="CheckBox" parent="Root/MainSplit/RightPanel/AttachRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "定位附加"
+
+[node name="AttachFixRow" type="HBoxContainer" parent="Root/MainSplit/RightPanel/AttachRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="XL" type="Label" parent="Root/MainSplit/RightPanel/AttachRow/AttachFixRow"]
+layout_mode = 2
+text = "X"
+
+[node name="AttachXSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/AttachRow/AttachFixRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+min_value = -500.0
+max_value = 500.0
+
+[node name="YL" type="Label" parent="Root/MainSplit/RightPanel/AttachRow/AttachFixRow"]
+layout_mode = 2
+text = "Y"
+
+[node name="AttachYSpin" type="SpinBox" parent="Root/MainSplit/RightPanel/AttachRow/AttachFixRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+min_value = -500.0
+max_value = 500.0
+
+[node name="BottomBar" type="HBoxContainer" parent="Root"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Root/BottomBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "改动实时写回当前组；点顶部「保存布置」直接把本组数据写进地图模板 JSON，下次打开/重启不丢。点地图面板「生成预览」可看落图效果。"
+autowrap_mode = 2

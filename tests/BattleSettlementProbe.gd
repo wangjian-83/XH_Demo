@@ -66,7 +66,7 @@ func Run() -> void:
 	var _winService = MakeService({"worldMonsterId": "monster7",
 		"title": "遭遇「白泽」", "level": 2, "loot": "battleCommon", "lootCount": 1,
 		"source": "worldMonster"}, "blue", "redDead")
-	var _winResult: Dictionary = _winService.PrepareResult()
+	var _winResult: Dictionary = await _winService.PrepareResult()
 	Check(str(_winResult.get("outcome", "")) == "victory", "胜利口径：outcome = victory")
 	Check(bool(_winResult.get("victory", false)), "胜利口径：victory = true")
 	Check(str(_winResult.get("reason", "")) == "redDead", "胜利口径：reason 透传")
@@ -82,7 +82,7 @@ func Run() -> void:
 	# 2) 败退 + world_monster_id → outcome = defeat，不发 MONSTER_DIED，怪留在原地。
 	var _loseService = MakeService({"worldMonsterId": "monster8",
 		"title": "遭遇", "level": 1, "source": "worldMonster"}, "red", "blueDead")
-	var _loseResult: Dictionary = _loseService.PrepareResult()
+	var _loseResult: Dictionary = await _loseService.PrepareResult()
 	Check(str(_loseResult.get("outcome", "")) == "defeat", "败退口径：outcome = defeat")
 	Check(not bool(_loseResult.get("victory", true)), "败退口径：victory = false")
 	Check(deaths.size() == 1, "败退口径：不发 MONSTER_DIED")
@@ -90,7 +90,7 @@ func Run() -> void:
 	# 3) 胜利但没有 world_monster_id（对话触发器/营地）→ 不发 MONSTER_DIED。
 	var _plainService = MakeService({"title": "测试战斗", "level": 1,
 		"loot": "battleCommon", "lootCount": 1, "source": "dialogue"}, "blue", "redDead")
-	var _plainResult: Dictionary = _plainService.PrepareResult()
+	var _plainResult: Dictionary = await _plainService.PrepareResult()
 	Check(str(_plainResult.get("outcome", "")) == "victory", "非世界遭遇：胜利照常")
 	Check(deaths.size() == 1, "非世界遭遇：不发 MONSTER_DIED")
 
@@ -98,7 +98,7 @@ func Run() -> void:
 	#    不算胜利，不发奖励，不判世界怪死亡。这就是"必须输/必须打满回合"契约的关键口径。
 	var _timeoutService = MakeService({"worldMonsterId": "monster9",
 		"title": "遭遇", "level": 1, "source": "worldMonster"}, "blue", "timeout")
-	var _timeoutResult: Dictionary = _timeoutService.PrepareResult()
+	var _timeoutResult: Dictionary = await _timeoutService.PrepareResult()
 	Check(str(_timeoutResult.get("outcome", "")) == "timeout", "超时口径：outcome = timeout")
 	Check(not bool(_timeoutResult.get("victory", true)), "超时口径：victory = false（蓝方血多也不算赢）")
 	Check((_timeoutResult.get("rewards", ["x"]) as Array).is_empty(), "超时口径：不发奖励")

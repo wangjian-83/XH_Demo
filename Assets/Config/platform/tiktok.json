@@ -1,0 +1,17 @@
+{
+  "backend": "tiktok",
+  "region": "global",
+  "compliance": {
+    "requireRealname": false,
+    "requireContentAudit": false
+  },
+  "mockLogin": false,
+  "forceMockLogin": false,
+  "appId": "",
+  "rewardAdUnitId": "",
+  "interstitialAdUnitId": "",
+  "bannerAdUnitId": "",
+  "adMockFallback": false,
+  "adForceMock": false,
+  "cdnBaseUrl": ""
+}

@@ -22,6 +22,8 @@ class StubNet extends RefCounted:
 	var putCount := 0
 	var lastPutRev := -1
 	var lastPutBody: Dictionary = {}
+	var lastPutRequestId := ""
+	var putRequestIds: Array = []
 	var serverRev := 0
 
 	func GetSave() -> Dictionary:
@@ -30,11 +32,13 @@ class StubNet extends RefCounted:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		return getResponse.duplicate(true)
 
-	func PutSave(rev: int, data: Dictionary) -> Dictionary:
+	func PutSave(rev: int, data: Dictionary, requestId: String = "") -> Dictionary:
 		putCount += 1
 		ops.append("put")
 		lastPutRev = rev
 		lastPutBody = data.duplicate(true)
+		lastPutRequestId = requestId
+		putRequestIds.append(requestId)
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		if not putResponses.is_empty():
 			var _scripted: Dictionary = putResponses.pop_front() as Dictionary
@@ -90,6 +94,8 @@ func Run() -> void:
 	await CaseTooLargeLocal(_saves)
 	await CasedebounceCoalesce(_saves)
 	await CaseThrottle(_saves)
+	await CaseTimeoutRetryIdempotent(_saves)
+	await CaseRevConflictFrozenGuard(_saves)
 	await CaseNoNet(_saves)
 
 	var _filesAfter := SaveFiles()
@@ -118,7 +124,7 @@ func CaseGet200(saves: SaveStore) -> void:
 	Check("get200DataOverwritten", str(_profile.get("name", "")) == "cloud")
 	Check("get200NestedMerged", int(_profile.get("level", 0)) == 9)
 	Check("get200DefaultsMerged", saves.Data.has("settings") and saves.Data.has("meta"))
-	Check("get200VersionKept", int(saves.Data.get("version", 0)) == 3)
+	Check("get200VersionKept", int(saves.Data.get("version", 0)) == SaveStore.SAVE_VERSION)
 	Check("get200SingleGet", net.getCount == 1)
 	Check("get200NotDirty", not saves.Dirty)
 	Check("get200Hydrated", saves.hydrated)
@@ -133,7 +139,7 @@ func CaseGet404(saves: SaveStore) -> void:
 	Check("get404Created", bool(_result.get("created", false)))
 	Check("get404Rev", saves.SaveRev == 0)
 	Check("get404DefaultName", str(_profile.get("name", "")) == "领主")
-	Check("get404Version", int(saves.Data.get("version", 0)) == 3)
+	Check("get404Version", int(saves.Data.get("version", 0)) == SaveStore.SAVE_VERSION)
 	Check("get404SingleGet", net.getCount == 1)
 
 
@@ -162,11 +168,11 @@ func CaseMigration(saves: SaveStore) -> void:
 	var _result: Dictionary = await saves.LoadRemote()
 	var _board: Array = saves.Data.get("board", [])
 	Check("migrateOk", bool(_result.get("ok", false)))
-	Check("migrateVersion", int(saves.Data.get("version", 0)) == 3)
+	Check("migrateVersion", int(saves.Data.get("version", 0)) == SaveStore.SAVE_VERSION)
 	Check("migrateBag1", int((_board[0] as Dictionary).get("slot", -1)) == 45)
 	Check("migrateBag7", int((_board[1] as Dictionary).get("slot", -1)) == 354)
 	Check("migrateMarksDirty", saves.Dirty)
-	Check("migrateUploadVersion", int(saves.UploadBody().get("version", 0)) == 3)
+	Check("migrateUploadVersion", int(saves.UploadBody().get("version", 0)) == SaveStore.SAVE_VERSION)
 	saves.debounce.stop()
 	saves.Dirty = false
 
@@ -187,7 +193,8 @@ func CaseWhitelistPut(saves: SaveStore) -> void:
 	Check("whitelistCube", _body.has("cube"))
 	for _key in ["profile", "inventory", "board", "cube", "meta", "flags", "statistics", "settings", "version"]:
 		Check("whitelist_has_" + str(_key), _body.has(_key))
-	Check("whitelistVersionValue", int(_body.get("version", 0)) == 3)
+	Check("whitelistVersionValue", int(_body.get("version", 0)) == SaveStore.SAVE_VERSION)
+	Check("whitelistKeyCount9", _body.size() == 9)
 	Check("whitelistNoBattlefield", not _body.has("battlefield"))
 	Check("writtenRemotePath", written.has("remote://save"))
 
@@ -302,6 +309,33 @@ func CaseThrottle(saves: SaveStore) -> void:
 	saves.MinPutInterval = 0.0
 
 
+func CaseTimeoutRetryIdempotent(saves: SaveStore) -> void:
+	Reset(saves)
+	saves.MinPutInterval = 0.0
+	saves.SetValue("flags/idempotent", 1)
+	saves.debounce.stop()
+	net.putResponses = [{"ok": false, "error": "timeout"}]
+	var _first: Dictionary = await saves.FlushAsync()
+	saves.debounce.stop()
+	Check("idemTimeoutFirstFailed", not bool(_first.get("ok", true)))
+	Check("idemTimeoutFirstCount", net.putCount == 1)
+	var _second: Dictionary = await saves.FlushAsync()
+	saves.debounce.stop()
+	Check("idemTimeoutSecondOk", bool(_second.get("ok", false)))
+	Check("idemTimeoutTwoPuts", net.putCount == 2)
+	Check("idemTimeoutIdsNonEmpty", net.putRequestIds.size() == 2 and str(net.putRequestIds[0]) != "" and str(net.putRequestIds[1]) != "")
+	Check("idemTimeoutSameId", net.putRequestIds.size() == 2 and str(net.putRequestIds[0]) == str(net.putRequestIds[1]))
+	Check("idemTimeoutEditKept", int((saves.Data.get("flags", {}) as Dictionary).get("idempotent", 0)) == 1)
+	Check("idemTimeoutRevOne", saves.SaveRev == 1)
+	Check("idemTimeoutNotDirty", not saves.Dirty)
+	saves.SetValue("flags/idempotent", 2)
+	saves.debounce.stop()
+	var _third: Dictionary = await saves.FlushAsync()
+	saves.debounce.stop()
+	Check("idemNewEditOk", bool(_third.get("ok", false)))
+	Check("idemNewEditNewId", net.putRequestIds.size() == 3 and str(net.putRequestIds[2]) != "" and str(net.putRequestIds[2]) != str(net.putRequestIds[0]))
+
+
 func CaseNoNet(saves: SaveStore) -> void:
 	Reset(saves)
 	Kernel.Services.Unregister(NET_ID)
@@ -316,6 +350,19 @@ func CaseNoNet(saves: SaveStore) -> void:
 	Kernel.Services.Register(NET_ID, net)
 
 
+func CaseRevConflictFrozenGuard(saves: SaveStore) -> void:
+	Reset(saves)
+	saves.SetValue("profile/name", "staleLocal")
+	saves.revConflictFrozen = true
+	var _res: Dictionary = await saves.FlushAsync()
+	Check("frozenBlocksUpload", not bool(_res.get("ok", true)) and str(_res.get("error", "")) == "revConflict")
+	Check("frozenZeroPuts", net.putCount == 0)
+	Check("terminalErrorsContainsRevConflict", SaveStore.TERMINAL_UPLOAD_ERRORS.has("revConflict"))
+	Check("terminalErrorsContainsAccountBanned", SaveStore.TERMINAL_UPLOAD_ERRORS.has("accountBanned"))
+	Check("terminalErrorsContainsMinorRestricted", SaveStore.TERMINAL_UPLOAD_ERRORS.has("minorRestricted"))
+	saves.revConflictFrozen = false
+
+
 func Reset(saves: SaveStore, hydrated := true) -> void:
 	saves.debounce.stop()
 	saves.Data = saves.DefaultData()
@@ -325,6 +372,9 @@ func Reset(saves: SaveStore, hydrated := true) -> void:
 	saves.changeSeq = 0
 	saves.lastPutMsec = -1000000
 	saves.uploading = false
+	saves.pendingRequestId = ""
+	saves.pendingChangeSeq = -1
+	saves.revConflictFrozen = false
 	net.getResponse = {"ok": false, "error": "noSave"}
 	net.putResponses.clear()
 	net.ops.clear()
@@ -332,6 +382,8 @@ func Reset(saves: SaveStore, hydrated := true) -> void:
 	net.putCount = 0
 	net.lastPutRev = -1
 	net.lastPutBody = {}
+	net.lastPutRequestId = ""
+	net.putRequestIds.clear()
 	net.serverRev = 0
 
 

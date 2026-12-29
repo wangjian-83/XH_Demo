@@ -16,6 +16,11 @@ extends Node
 ##   Godot_v4.5.2-stable_win64_console.exe --headless --path <项目> res://tests/NetReplayProbe.tscn
 
 const BATTLE_SCRIPT := preload("res://Assets/Scripts/Battle/core/GridBattle.gd")
+const BATTLE_AUTHORITY_SCRIPT := preload("res://Assets/Scripts/Core/authority/BattleAuthority.gd")
+const CORE_FORBIDDEN_PATTERNS := [
+	"(?<![.\\w])(randf|randi|randf_range|randi_range|randomize)\\s*\\(",
+	"(?<![.\\w])(Time|OS)\\.",
+]
 
 const SEED_A := 20261116
 const SEED_B := 20261117
@@ -39,6 +44,47 @@ func Run() -> void:
 	Check(Digest(_trace1) == Digest(_trace2), "同 seed 两次复跑逐字节一致（可复现）")
 	Check(Digest(_trace1) != Digest(_trace3), "不同 seed 结果不同（seed 真的驱动随机）")
 	Check(HasAction(_trace1), "外部可逐步下指令驱动内核（服务端复算可行）")
+
+	var _roster: Dictionary = {"enemies": ["e1"]}
+	var _resultData: Dictionary = {"victory": true}
+	var _pkt1: Dictionary = BATTLE_AUTHORITY_SCRIPT.BuildSettlementPacket(SEED_A, _roster, _trace1, _resultData)
+	var _pkt2: Dictionary = BATTLE_AUTHORITY_SCRIPT.BuildSettlementPacket(SEED_A, _roster, _trace2, _resultData)
+	var _pkt3: Dictionary = BATTLE_AUTHORITY_SCRIPT.BuildSettlementPacket(SEED_B, _roster, _trace3, _resultData)
+	var _pktVerdict: Dictionary = BATTLE_AUTHORITY_SCRIPT.ValidateSettlementPacket(_pkt1)
+	Check(bool(_pktVerdict.get("ok", false)), "冻结结算包校验通过")
+	Check(BATTLE_AUTHORITY_SCRIPT.CanonicalJson(_pkt1) == BATTLE_AUTHORITY_SCRIPT.CanonicalJson(_pkt2), "同 seed 结算包规范化逐字节一致")
+	Check(str(_pkt1.get("digest", "")) != str(_pkt3.get("digest", "")), "不同 seed 结算包摘要不同")
+
+	# 跨语言对拍（必须与 XunHuanServer/test/settlement_parity_test.js 输出的 SHA-256 逐字节一致）
+	var _paritySeed := 20261227
+	var _parityRoster: Dictionary = {
+		"enemies": [{"id": "slime", "hp": 100}],
+		"party": [{"id": "hero", "hp": 120, "extra": null}],
+	}
+	var _parityActions: Array = [
+		{"round": 1, "skill": "strike", "target": "slime", "dmg": 35, "crit": true},
+		{"round": 2, "skill": "中文技能", "target": "slime", "dmg": 65, "crit": false},
+	]
+	var _parityResult: Dictionary = {
+		"ruleVersion": 1,
+		"victory": true,
+		"winner": "blue",
+		"rounds": 2,
+		"rewardPlan": {
+			"grants": [
+				{"type": "currency", "key": "gold", "amount": 50},
+				{"type": "currency", "key": "enchantDust", "amount": 3},
+			],
+		},
+	}
+	var _parityPkt: Dictionary = BATTLE_AUTHORITY_SCRIPT.BuildSettlementPacket(_paritySeed, _parityRoster, _parityActions, _parityResult)
+	const EXPECTED_PARITY_DIGEST := "3e6343b199c7e9b6ab417a18e7ffb244c94688c9a948a02e243464b8387863d6"
+	Check(str(_parityPkt.get("digest", "")) == EXPECTED_PARITY_DIGEST, "GDScript ↔ Node 结算包 SHA-256 跨语言对拍一致")
+	Check(bool(BATTLE_AUTHORITY_SCRIPT.ValidateSettlementPacket(_parityPkt).get("ok", false)), "纯整型对拍包校验通过")
+	var _floatPkt: Dictionary = _parityPkt.duplicate(true)
+	(_floatPkt["result"] as Dictionary)["mult"] = 1.5
+	var _floatVerdict: Dictionary = BATTLE_AUTHORITY_SCRIPT.ValidateSettlementPacket(_floatPkt)
+	Check(not bool(_floatVerdict.get("ok", true)) and str(_floatVerdict.get("error", "")) == "floatNotAllowed", "含浮点结算包被拒 (floatNotAllowed)")
 
 	print("DIGEST_A=", Digest(_trace1))
 	print("DIGEST_B=", Digest(_trace3))
@@ -86,6 +132,52 @@ func CheckIsolated() -> void:
 	Check(not _src.contains("get_node("), "内核不调用 get_node(")
 	Check(not _src.contains("Kernel."), "内核不引用 Kernel 全局")
 	Check(AiTreesAreReplayable(), "AI 行为树不含未固定种子的随机选敌")
+	var _coreHits: Array = CoreForbiddenHits()
+	if not _coreHits.is_empty():
+		print("    内核含禁词: ", _coreHits)
+	Check(_coreHits.is_empty(), "Battle/core 全部脚本不含随机/时间/环境禁词")
+
+
+func CoreForbiddenHits() -> Array:
+	var _hits: Array = []
+	var _patterns: Array = []
+	for _pattern in CORE_FORBIDDEN_PATTERNS:
+		var _regex := RegEx.new()
+		_regex.compile(str(_pattern))
+		_patterns.append(_regex)
+	ScanCoreDir("res://Assets/Scripts/Battle/core", _hits, _patterns)
+	return _hits
+
+
+func ScanCoreDir(path: String, hits: Array, patterns: Array) -> void:
+	var _dir := DirAccess.open(path)
+	if _dir == null:
+		return
+	_dir.list_dir_begin()
+	while true:
+		var _name := _dir.get_next()
+		if _name.is_empty():
+			break
+		if _name == "." or _name == "..":
+			continue
+		if _dir.current_is_dir():
+			ScanCoreDir(path + "/" + _name, hits, patterns)
+			continue
+		if _name.get_extension().to_lower() != "gd":
+			continue
+		var _src := FileAccess.get_file_as_string(path + "/" + _name)
+		var _lineNo := 0
+		for _rawLine in _src.split("\n"):
+			_lineNo += 1
+			var _line := str(_rawLine)
+			var _hashPos := _line.find("#")
+			if _hashPos >= 0:
+				_line = _line.substr(0, _hashPos)
+			for _regex in patterns:
+				var _match: RegExMatch = (_regex as RegEx).search(_line)
+				if _match != null:
+					hits.append("%s:%d:%s" % [_name, _lineNo, _match.get_string()])
+	_dir.list_dir_end()
 
 
 ## 用固定策略驱动一场完整战斗，返回动作轨迹（每步一条）。

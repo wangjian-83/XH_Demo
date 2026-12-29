@@ -23,7 +23,7 @@
       ],
       "EditorPos": [
         120,
-        120
+        100
       ]
     },
     "n_thanks": {
@@ -41,8 +41,8 @@
         }
       ],
       "EditorPos": [
-        420,
-        120
+        880,
+        -20
       ]
     },
     "n_bye": {
@@ -60,7 +60,7 @@
         }
       ],
       "EditorPos": [
-        420,
+        500,
         320
       ]
     },
@@ -109,23 +109,88 @@
       "Type": "request",
       "Name": "交付山货",
       "QuestId": "4",
+      "NextNodeId": "n_thanks",
+      "NextTriggerId": null,
+      "EditorPos": [
+        880,
+        180
+      ],
       "ReqItems": [
         {
           "Id": "兽肉",
-          "Value": 3
+          "Value": 3.0
         },
         {
           "Id": "木材",
-          "Value": 4
+          "Value": 4.0
         }
       ],
       "PoorNodeId": "n_poor",
-      "DoneNodeId": "n_done",
-      "NextNodeId": "n_thanks",
+      "DoneNodeId": "n_done"
+    },
+    "root": {
+      "Id": "root",
+      "Type": "root",
+      "Name": "初始",
+      "Constraints": [],
+      "NextNodeId": "n1",
+      "NextTriggerId": null,
       "EditorPos": [
-        720,
-        120
+        -280,
+        60
       ]
     }
+  },
+  "EditorRoutes": {
+    "dialogue:n1:0>dialogue:n_thanks:0": [
+      [
+        441,
+        215
+      ],
+      [
+        441,
+        45
+      ]
+    ],
+    "dialogue:n1:0>trigger:t_request:0": [
+      [
+        713,
+        215
+      ],
+      [
+        713,
+        245
+      ]
+    ],
+    "dialogue:n1:1>dialogue:n_bye:0": [
+      [
+        439,
+        245
+      ],
+      [
+        439,
+        385
+      ]
+    ],
+    "trigger:root:0>dialogue:n1:0": [
+      [
+        38,
+        113
+      ],
+      [
+        38,
+        229
+      ]
+    ],
+    "trigger:t_request:0>dialogue:n_thanks:0": [
+      [
+        1307,
+        385
+      ],
+      [
+        1307,
+        45
+      ]
+    ]
   }
 }

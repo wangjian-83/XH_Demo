@@ -1,0 +1,14 @@
+{
+  "name": "md-workstation-bots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "企业微信 MD工作站 - 9角色多Agent智能机器人长连接调度中心",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "test-connect": "node test_connect.js"
+  },
+  "dependencies": {
+    "@wecom/aibot-node-sdk": "^1.0.7"
+  }
+}

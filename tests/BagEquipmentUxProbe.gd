@@ -38,7 +38,7 @@ func Run() -> void:
 		_data.AddItem(str(_tag), 1)
 	_data.AddItem("青锋剑", 1)
 	var _uid := FindUid(_data, "青锋剑")
-	_meta.EquipFromStack("剑客", _uid)
+	await _meta.EquipFromStack("剑客", _uid)
 	var _view = load("res://Assets/Resources/UI/Views/CharacterView.tscn").instantiate()
 	add_child(_view)
 	_view.Open({"heroId": "剑客"}, Kernel.GetService("ui"))

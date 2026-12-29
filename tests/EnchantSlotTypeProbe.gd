@@ -72,7 +72,7 @@ func Run() -> void:
 
 	_data.AddItem("皮手套·左", 1)
 	var _gloveUid := FindUid(_data, "皮手套·左")
-	var _gloveWorn: Dictionary = _meta.EquipFromStack("剑客", _gloveUid)
+	var _gloveWorn: Dictionary = await _meta.EquipFromStack("剑客", _gloveUid)
 	var _gloveInstance := str(_gloveWorn.get("uid", ""))
 	var _agility: Dictionary = _data.Affix("左手套·属性附魔")
 	var _agilitySkills: Array = _agility.get("skills", [])
@@ -84,7 +84,7 @@ func Run() -> void:
 
 	_data.AddItem("玄铁甲", 1)
 	var _armorUid := FindUid(_data, "玄铁甲")
-	var _armorWorn: Dictionary = _meta.EquipFromStack("剑客", _armorUid)
+	var _armorWorn: Dictionary = await _meta.EquipFromStack("剑客", _armorUid)
 	var _armorInstance := str(_armorWorn.get("uid", ""))
 	var _wrong: Dictionary = _meta.ApplyEnchant(_armorInstance, "左手套·属性附魔")
 	Check(str(_wrong.get("error", "")) == "slotMismatch", "左手套附魔不能附到胸甲")

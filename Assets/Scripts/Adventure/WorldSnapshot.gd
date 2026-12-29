@@ -246,7 +246,8 @@ func saveForExit() -> bool:
 	data["characterId"] = characterId()
 	data["characterState"] = Kernel.Roster.captureCharacterState(characterId())
 	data["exitResume"] = true
-	return exitResumeStore.save(AccountUid(), characterId(), data)
+	var _saveRev := int(DataMgr.Instance.Saves.SaveRev) if DataMgr.IsLive() and DataMgr.Instance.Saves != null else -1
+	return exitResumeStore.Save(AccountUid(), characterId(), data, _saveRev)
 
 
 func characterId() -> String:

@@ -52,7 +52,7 @@ const FIELDS := {
 		"event", "selfEvent", "line", "once", "repeat"],
 	"vandalize": ["dist", "reach", "hold", "witness", "event", "once", "repeat"],
 	"hide": [],
-	"say": ["line", "target"],
+	"say": ["line", "target", "dist", "needTarget"],
 	"recite": ["category", "target", "targetTags", "dist", "hold"],
 	"defend": [],
 	"retreat": [],

@@ -7,6 +7,8 @@ const BACKENDS := {
 	"douyin": "res://Assets/Scripts/Core/platform/DouyinPlatformBackend.gd",
 	"wechat": "res://Assets/Scripts/Core/platform/WechatPlatformBackend.gd",
 	"android": "res://Assets/Scripts/Core/platform/AndroidPlatformBackend.gd",
+	"tiktok": "res://Assets/Scripts/Core/platform/TiktokPlatformBackend.gd",
+	"taptap": "res://Assets/Scripts/Core/platform/TaptapPlatformBackend.gd",
 }
 
 

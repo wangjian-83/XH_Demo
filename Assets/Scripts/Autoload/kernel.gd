@@ -76,8 +76,9 @@ var booting := false
 # 是否正在退出 , 防止重复触发关窗流程 .
 var quitting := false
 var exitSaveHandler := Callable()
-var exitCancelHandler := Callable()
 var quitSequence := 0
+# 后台切出存档防重入锁 .
+var backgroundFlushInFlight := false
 
 
 # Godot 就绪回调：创建全部底座服务，模块先保持待装载状态。
@@ -94,6 +95,7 @@ func _ready() -> void:
 	Saves = SaveStore.new()
 	Saves.name = "SaveStore"
 	add_child(Saves)
+	Saves.UploadSettled.connect(OnSaveUploadSettled)
 	# 创建角色名册并绑定存档仓库 .
 	Roster = ROSTER.new()
 	Roster.name = "CharacterRoster"
@@ -118,6 +120,7 @@ func _ready() -> void:
 	Net.name = "NetService"
 	add_child(Net)
 	Net.Setup(self, _gameConfig)
+	BindPlatformLifecycle()
 	# 创建社交服务 .
 	Social = SOCIAL.new()
 	Social.name = "SocialService"
@@ -387,13 +390,50 @@ func Shutdown() -> void:
 	Events.clear()
 
 
-# Godot 通知回调：拦关窗请求走带上传的退出流程 .
+# Godot 通知回调：拦关窗与全平台切后台挂起走防重入存档上传，回到前台派发 APP_RESUMED .
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		OnCloseRequest()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:
+		OnBackgroundFlush()
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		OnForegroundResume("notification")
 
 
-# 接住关窗请求 , 触发一次带超时的上传退出 .
+# 在常驻底座挂载小游戏切后台/回前台回调，避免随 Boot 场景释放而失效 .
+func BindPlatformLifecycle() -> void:
+	var _tt: Node = get_node_or_null("/root/tt")
+	if _tt != null:
+		if _tt.has_signal("on_hide") and not _tt.is_connected("on_hide", OnBackgroundFlush):
+			_tt.connect("on_hide", OnBackgroundFlush)
+		if _tt.has_signal("on_show") and not _tt.is_connected("on_show", OnTtShowResume):
+			_tt.connect("on_show", OnTtShowResume)
+
+
+# 抖音回前台回调 .
+func OnTtShowResume() -> void:
+	OnForegroundResume("tt.onShow")
+
+
+# 切后台时先同步写本地待传快照 , 再防重入尝试后台上传 .
+func OnBackgroundFlush() -> void:
+	if Saves == null:
+		return
+	Saves.PersistPendingSnapshot()
+	if backgroundFlushInFlight:
+		return
+	backgroundFlushInFlight = true
+	await Saves.FlushAsync()
+	backgroundFlushInFlight = false
+
+
+# 回到前台广播恢复事件，供长连接重置退避重连 .
+func OnForegroundResume(source: String) -> void:
+	if Events != null:
+		Events.Dispatch(Topics.APP_RESUMED, {"source": source})
+
+
+# 接住关窗请求：先把未上传数据同步落本地待传快照 , 再按平台决定退出方式 .
 func OnCloseRequest() -> void:
 	if quitting:
 		return
@@ -402,35 +442,61 @@ func OnCloseRequest() -> void:
 	quitting = true
 	quitSequence += 1
 	var sequence := quitSequence
+	if Saves != null:
+		Saves.PersistPendingSnapshot()
+	if not IsDesktopRuntime():
+		# 手机小游戏关闭时进程会被平台回收 , 不等待网络 , 下次启动用本地快照补传 .
+		QuitNow()
+		return
+	# 桌面端先隐藏窗口让玩家看到已经关闭 , 进程留后台继续上传 .
+	HideWindowForClose()
 	FlushAndQuit(sequence)
 	get_tree().create_timer(QUIT_FLUSH_TIMEOUT).timeout.connect(onQuitTimeout.bind(sequence), CONNECT_ONE_SHOT)
 
 
-# 等存档上传落地后再退出 .
-func FlushAndQuit(sequence: int) -> void:
-	var result: Dictionary = await Saves.FlushAsync()
-	if not quitting or sequence != quitSequence:
+# 是否桌面端运行时 , 用来区分关窗后要不要隐藏窗口等待后台上传 .
+func IsDesktopRuntime() -> bool:
+	if OS.has_feature("web") or OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios"):
+		return false
+	return OS.has_feature("pc")
+
+
+# 桌面关窗时立即最小化隐藏窗口 , 主窗口不能直接 hide , 随后进程在后台传完退出 .
+func HideWindowForClose() -> void:
+	if DisplayServer.get_name() == "headless":
 		return
-	if not bool(result.get("ok", false)) and exitCancelHandler.is_valid():
-		cancelQuit()
+	if not IsDesktopRuntime():
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MINIMIZED)
+
+
+# 后台上传存档 , 成功或失败都退出 ; 失败时本地待传快照留给下次启动补传 .
+func FlushAndQuit(sequence: int) -> void:
+	var _result: Dictionary = await Saves.FlushAsync()
+	if not quitting or sequence != quitSequence:
 		return
 	QuitNow()
 
 
+# 关窗上传超时兜底 , 超时也退出 , 本地待传快照仍在 .
 func onQuitTimeout(sequence: int) -> void:
 	if not quitting or sequence != quitSequence:
 		return
-	if exitCancelHandler.is_valid():
-		cancelQuit()
-	else:
-		QuitNow()
+	QuitNow()
 
 
-func cancelQuit() -> void:
-	quitting = false
-	quitSequence += 1
-	if exitCancelHandler.is_valid():
-		exitCancelHandler.call()
+# 存档上传成功后刷新本机退出快照指针版本 , 同机重登不会被误判成跨设备旧快照 .
+func OnSaveUploadSettled(result: Dictionary) -> void:
+	if not bool(result.get("ok", false)) or not bool(result.get("uploaded", false)):
+		return
+	if Account == null or Saves == null:
+		return
+	var _uid := int(Account.AuthUid())
+	if _uid <= 0:
+		return
+	var _exitStore := load("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
+	if _exitStore != null:
+		_exitStore.StampSaveRev(_uid, int(Saves.SaveRev))
 
 
 # 真正退出进程 .

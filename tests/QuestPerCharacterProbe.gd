@@ -21,7 +21,7 @@ class FakeBackend extends RefCounted:
 		await (Engine.get_main_loop() as SceneTree).process_frame
 		return {"ok": true, "saveRev": 3, "data": cloud.duplicate(true)}
 
-	func Upload(_rev: int, _body: Dictionary) -> Dictionary:
+	func Upload(_rev: int, _body: Dictionary, _requestId: String = "") -> Dictionary:
 		return {"ok": true, "saveRev": 4}
 
 

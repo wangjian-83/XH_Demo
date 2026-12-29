@@ -9,6 +9,7 @@ const PROTOCOL = preload("res://Assets/Scripts/Core/authority/AuthorityModel.gd"
 
 var passCount := 0
 var fail := 0
+var finishedCount := 0
 
 
 class FakeService extends RefCounted:
@@ -40,6 +41,23 @@ func Run() -> void:
 	Check(_svc.calls.size() == 1 and str(_svc.calls[0].get("title", "")) == "probe", "请求透传给服务")
 	Check(str(_local.GetState().get("request", {}).get("title", "")) == "probe", "状态记录请求")
 
+	_local.Finished.connect(OnFinished)
+	_local.RecordAction({"step": 1, "skill": "1"})
+	var _settle: Dictionary = _local.Settle({"seed": 42, "roster": {"enemies": ["e1"]}, "result": {"victory": true}})
+	Check(bool(_settle.get("ok", false)), "Settle 返回 ok")
+	Check(finishedCount > 0, "Settle 触发 Finished 信号")
+	var _packet: Dictionary = _settle.get("packet", {})
+	var _packetKeys: Array = _packet.keys()
+	_packetKeys.sort()
+	Check(_packetKeys == ["actions", "digest", "result", "roster", "seed"], "结算包严格含 seed/roster/actions/result/digest 5 键")
+	var _valid: Dictionary = BASE_SCRIPT.ValidateSettlementPacket(_packet)
+	Check(bool(_valid.get("ok", false)), "结算包校验通过")
+	var _packetResult: Dictionary = _packet.get("result", {})
+	_packetResult["victory"] = false
+	_packet["result"] = _packetResult
+	var _mismatch: Dictionary = BASE_SCRIPT.ValidateSettlementPacket(_packet)
+	Check(not bool(_mismatch.get("ok", false)) and str(_mismatch.get("error", "")) == "digestMismatch", "篡改结果返回 digestMismatch")
+
 	var _remote = REMOTE_SCRIPT.new()
 	Check(_remote.AuthorityMode() == PROTOCOL.AUTH_REMOTE, "远端块 mode=remote")
 	Check(str(_remote.Start({}).get("error", "")) == "notImplemented", "远端块本轮不实现")
@@ -48,6 +66,10 @@ func Run() -> void:
 	Check(PROTOCOL.ModeFromFlags({}, "battleAuthority") == "local", "缺键默认 local")
 	print("[NETE_BATTLE_AUTHORITY] RESULT pass=%d fail=%d" % [passCount, fail])
 	get_tree().quit(0 if fail == 0 else 1)
+
+
+func OnFinished(_arg1: Variant = null, _arg2: Variant = null) -> void:
+	finishedCount += 1
 
 
 func Check(condition: bool, label: String) -> void:

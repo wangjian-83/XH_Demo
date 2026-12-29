@@ -20,6 +20,8 @@ const CUBE_ROWS := 4
 const CUBE_SIZE := 12
 # 单格堆叠上限 .
 const MAX_STACK := 99
+# 溢出背包最大堆叠条数 , 防单玩家存档突破 256KB .
+const OVERFLOW_MAX_STACKS := 50
 # 物品分类列表 .
 const CATEGORIES := [
 	"character", "equipment", "skill", "artifact", "talent", "heart",

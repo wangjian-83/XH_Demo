@@ -15,6 +15,8 @@ const INTERACT_SHAPES := preload("res://Assets/Scripts/Adventure/InteractShapes.
 @warning_ignore("shadowed_global_identifier")
 # 预载世界逻辑脚本, 用于树哈希等判断
 const WORLD_LOGIC := preload("res://Assets/Scripts/Adventure/WorldLogic.gd")
+# 独立布置组的纯规则脚本（编辑器窗口与生成器共用） .
+const GROUP_LAYOUT := preload("res://Assets/Scripts/Adventure/GroupLayoutPlanner.gd")
 
 # 组配置数据的 JSON 路径
 const GROUPS_PATH := "res://Assets/Resources/MapData/groups.json"
@@ -2781,6 +2783,9 @@ static func GroupMajorBuildingCount(def: Dictionary) -> int:
 
 # 按组内成员自动算组盒尺寸, 正方形, 不用手填宽高
 static func GroupBoxSize(def: Dictionary, shapes: Dictionary = {}) -> Vector2i:
+	# 开启独立布置的组：尺寸完全按已摆放部件实际占地的外接矩形贴边计算（无预设大小） .
+	if GROUP_LAYOUT.IsFixedLayout(def):
+		return GROUP_LAYOUT.LayoutBoxSize(def, shapes)
 	# 盒子大约要容纳的格数
 	var _needed := 0
 	# 由局部定位成员撑出的最小边长
@@ -3009,39 +3014,33 @@ static func RandomNpcKey(npcs: Array, rng: RandomNumberGenerator) -> String:
 
 
 # 把组摆到地图上, 先放固定组再放随机组
+# 把组摆到地图上, 独立布置组先刚性落位 , 再放普通固定组与普通随机组
 static func PlaceGroups(tiles: Array, width: int, height: int, objects: Array, occupied: Dictionary,
 		reservedBlocked: Dictionary, reservedWalk: Dictionary, shapes: Dictionary,
 		rng: RandomNumberGenerator, groups: Array, monsterRespawnDays: int = 0,
 		monsterArtBlocked: Dictionary = {}) -> int:
-	# 先读一次 NPC 表, 后面反复用
 	var _npcs := LoadNpcs()
-	# 成功落下的组数
 	var _placed := 0
-	# 先放固定位置的组
-	for _defRaw in groups:
-		if not (_defRaw is Dictionary) or not bool((_defRaw as Dictionary).get("fixed", false)):
+	# 开启独立布置的组优先按外接矩形刚性落位 , 未找到空地时不拆散并打印原因 .
+	for _layoutDef in groups:
+		if not (_layoutDef is Dictionary) or not GROUP_LAYOUT.IsFixedLayout(_layoutDef):
 			continue
+		var _res := GROUP_LAYOUT.PlaceFixedLayoutGroup(tiles, width, height, objects, occupied,
+			reservedBlocked, reservedWalk, shapes, RockCover, rng, _layoutDef, monsterRespawnDays)
+		_placed += 1 if bool(_res.get("ok", false)) else 0
+		if not bool(_res.get("ok", false)):
+			print("GROUP_LAYOUT_MISS 独立布置组 %s 未落图：%s" % [str((_layoutDef as Dictionary).get("name", _layoutDef.get("id", ""))), str(_res.get("reason", ""))])
+	for _fixedDef in GROUP_LAYOUT.FilterGroupBatch(groups, true, true):
 		if PlaceFixedGroup(tiles, width, height, objects, occupied,
-				reservedBlocked, reservedWalk, shapes, rng, _defRaw, _npcs,
+				reservedBlocked, reservedWalk, shapes, rng, _fixedDef, _npcs,
 				monsterRespawnDays, monsterArtBlocked):
 			_placed += 1
-	# 再放随机挑锚点的组
-	for _defRaw in groups:
-		if not (_defRaw is Dictionary) or bool((_defRaw as Dictionary).get("fixed", false)):
-			continue
+	for _randDef in GROUP_LAYOUT.FilterGroupBatch(groups, false, true):
 		if PlaceGroupInstance(tiles, width, height, objects, occupied,
-				reservedBlocked, reservedWalk, shapes, rng, _defRaw, _npcs,
+				reservedBlocked, reservedWalk, shapes, rng, _randDef, _npcs,
 				Vector2i(-1, -1), monsterRespawnDays, monsterArtBlocked):
 			_placed += 1
-	# 临时调试：组落位坐标打到控制台（1 基），方便进图后用 /m 传送；不要时删掉这段。
-	for _raw in objects:
-		if _raw is Dictionary and not str((_raw as Dictionary).get("group", "")).is_empty():
-			# 当前物件
-			var _obj: Dictionary = _raw
-			print("GROUP_OBJ %s %s group=%s (%d,%d)" % [
-				str(_obj.get("type", "")), str(_obj.get("variant", "")),
-				str(_obj.get("group", "")),
-				int(_obj.get("x", -1)) + 1, int(_obj.get("y", -1)) + 1])
+	GROUP_LAYOUT.PrintGroupObjects(objects)
 	return _placed
 
 
@@ -3325,25 +3324,19 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 		_cells[_j] = _tmp
 	# 组内已占用的格
 	var _taken: Dictionary = {}
-	# 成员落位计划
+	# 同组落位规划期内生效的红/蓝格预约，口径同全局 reservedBlocked/reservedWalk
+	var _plannedBlocked: Dictionary = {}
+	var _plannedWalk: Dictionary = {}
 	var _plan: Array = []
-	# 待挑位的建筑附加 NPC
 	var _pendingAttaches: Array = []
 	# 逐个成员挑落位格
 	for _rawMember in members:
-		# 当前成员
 		var _member: Dictionary = _rawMember
-		# 是不是 NPC
 		var _isNpc := bool(_member.get("npc", false))
-		# 是不是怪物
 		var _isMonster := bool(_member.get("monster", false))
-		# 其余都当建筑处理
 		var _isBuilding := not _isNpc and not _isMonster
-		# 成员对象键
 		var _key := str(_member.get("key", ""))
-		# 成员局部坐标
 		var _local: Vector2i = _member.get("local", Vector2i(-1, -1))
-		# 挑好的落位格
 		var _cell := Vector2i(-1, -1)
 		if _local.x >= 0:
 			# 局部定位成员 , 格子位置等于组锚点加局部坐标 , 属于组内刚性布局 .
@@ -3353,7 +3346,7 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 			if not _taken.has(_want):
 				if GroupCellOk(tiles, width, height, occupied, reservedBlocked,
 						reservedWalk, shapes, _want, _key, _isBuilding, fixed, _isMonster,
-						monsterArtBlocked):
+						monsterArtBlocked, _plannedBlocked, _plannedWalk):
 					_cell = _want
 				else:
 					return false
@@ -3366,7 +3359,7 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 					continue
 				if not GroupCellOk(tiles, width, height, occupied, reservedBlocked,
 						reservedWalk, shapes, _candidate, _key, _isBuilding, fixed, _isMonster,
-						monsterArtBlocked):
+						monsterArtBlocked, _plannedBlocked, _plannedWalk):
 					continue
 				_cell = _candidate
 				break
@@ -3378,13 +3371,14 @@ static func TryGroupAtAnchor(tiles: Array, width: int, height: int, objects: Arr
 			# 建筑把脚下占地一起占掉：同组后面的成员不许落进这栋楼的脚印。
 			for _rawOff in ShapeOffsets("prop:%s" % _key, shapes):
 				_taken[_cell + (_rawOff as Vector2i)] = true
+			# 同组后落的建筑按全局同一口径避开这栋楼的红格和蓝格（含通道与交互点）。
+			ReserveShapeCells(_plannedBlocked, _plannedWalk, _cell, "prop:%s" % _key, "planned_%d" % _plan.size(), shapes)
 			# 附加NPC排到建筑全部落定后再挑位：先落的人不会被后落配楼的红格压住，
 			# 挑选位置时会自然避开所有建筑的整块占地 , 包括红格和蓝格 .
 			var _attach := str(_member.get("attach", ""))
 			if not _attach.is_empty():
 				_pendingAttaches.append({"key": _attach, "buildCell": _cell, "buildKey": _key,
 					"local": _member.get("attachLocal", Vector2i(-1, -1))})
-		# 成员落位计划项
 		var _item := {
 			"npc": _isNpc, "monster": _isMonster, "key": _key, "cell": _cell,
 			"ai": str(_member.get("ai", "")), "dialogue": str(_member.get("dialogue", "")),
@@ -3557,7 +3551,8 @@ static func NearShape(cell: Vector2i, base: Vector2i, key: String, shapes: Dicti
 static func GroupCellOk(tiles: Array, width: int, height: int, occupied: Dictionary,
 		reservedBlocked: Dictionary, reservedWalk: Dictionary, shapes: Dictionary,
 		cell: Vector2i, key: String, isBuilding: bool, relaxed: bool = false,
-		noTree: bool = false, extraBlocked: Dictionary = {}) -> bool:
+		noTree: bool = false, extraBlocked: Dictionary = {},
+		localBlocked: Dictionary = {}, localWalk: Dictionary = {}) -> bool:
 	if cell.x < 1 or cell.y < 1 or cell.x >= width - 1 or cell.y >= height - 1:
 		return false
 	# 目标格地形
@@ -3568,10 +3563,13 @@ static func GroupCellOk(tiles: Array, width: int, height: int, occupied: Diction
 	# 组内怪物成员不会落在森林树格和山石立绘足迹上 , 与随机怪使用同一规则 .
 	if noTree and (WORLD_LOGIC.ForestTreeHashOf(_terrain, cell) >= 0 or extraBlocked.has(cell)):
 		return false
-	if occupied.has(cell) or reservedBlocked.has(cell):
+	if occupied.has(cell) or reservedBlocked.has(cell) or localBlocked.has(cell):
 		return false
 	if not isBuilding:
 		return true
+	# 同组内已落建筑的整块占地（红/蓝格与交互点）不许再被后落建筑压到，否则会堵住先落建筑的门。
+	if not INTERACT_SHAPES.FootprintFree("prop:%s" % key, shapes, cell, localBlocked, localWalk):
+		return false
 	if relaxed:
 		return true
 	# 建筑还要避开蓝格, 整块占地能放下并且离水离路

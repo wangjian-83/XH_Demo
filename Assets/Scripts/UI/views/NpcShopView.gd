@@ -25,6 +25,8 @@ var balance: Label
 var rows: VBoxContainer
 # 提示行 .
 var hint: Label
+# 购买请求在途防重入闸门 .
+var buyInFlight := false
 
 
 # 读参数建面板并首轮刷新 .
@@ -212,13 +214,15 @@ func AddGoodsRow(entry: Dictionary) -> void:
 	var _buy := Button.new()
 	_buy.text = "购买"
 	_buy.focus_mode = Control.FOCUS_NONE
-	_buy.pressed.connect(Buy.bind(entry, _def))
+	_buy.pressed.connect(Buy.bind(entry, _def, _buy))
 	_row.add_child(_buy)
 	rows.add_child(_row)
 
 
-# 购买一件商品, 失败退款 .
-func Buy(entry: Dictionary, _def: Dictionary) -> void:
+# 购买一件商品（走意图事务 PurchaseAsync，等待期间禁用按钮并防重入） .
+func Buy(entry: Dictionary, _def: Dictionary, buyButton: Button = null) -> void:
+	if buyInFlight:
+		return
 	# 取商品物品 id .
 	var _itemId := str(entry.get("item", ""))
 	# 数量至少为 1 .
@@ -234,17 +238,35 @@ func Buy(entry: Dictionary, _def: Dictionary) -> void:
 	if not data.CanAcceptItem(_itemId, _qty):
 		hint.text = "背包放不下，未购买"
 		return
-	if not data.SpendCurrency(_currency, _price):
-		hint.text = CurrencyName(_currency) + "不足"
+	buyInFlight = true
+	if buyButton != null and is_instance_valid(buyButton):
+		buyButton.disabled = true
+	var _txId: String = data.NextRequestId("npcShop")
+	var _res: Dictionary = await data.PurchaseAsync({
+		"goodsId": str(entry.get("goodsId", _itemId)),
+		"itemId": _itemId,
+		"qty": _qty,
+		"price": _price,
+		"currency": _currency,
+		"requireBagFit": true,
+	}, _txId)
+	if buyButton != null and is_instance_valid(buyButton):
+		buyButton.disabled = false
+	if not is_instance_valid(self):
 		return
-	# 写入物品并检查发货结果 .
-	var _result: Dictionary = data.AddItem(_itemId, _qty)
-	if not bool(_result.get("ok", false)) or bool(_result.get("overflow", false)):
-		data.TakeItem(_itemId, _qty)
-		data.AddCurrency(_currency, _price)
-		hint.text = "发货失败，已退款"
+	buyInFlight = false
+	if not bool(_res.get("ok", false)):
+		var _err := str(_res.get("error", ""))
+		if is_instance_valid(hint):
+			if _err == "insufficientFunds":
+				hint.text = CurrencyName(_currency) + "不足"
+			elif _err == "bagFull":
+				hint.text = "背包放不下，未购买"
+			else:
+				hint.text = "发货失败，已退款"
 		return
-	hint.text = ""
+	if is_instance_valid(hint):
+		hint.text = ""
 	Kernel.Events.Dispatch(Topics.INVENTORY_CHANGED, {"source": "npcShop", "item": _itemId, "qty": _qty})
 	Refresh()
 

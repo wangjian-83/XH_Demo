@@ -176,7 +176,7 @@ func MigrateHeartProgress() -> void:
 func OnPlayerLoaded() -> void:
 	EnsureStructure()
 	ApplyOfflineReviveDecay()
-	SeedSwordStarterLoadout()
+	await SeedSwordStarterLoadout()
 	Saves.MarkDirty()
 
 
@@ -279,7 +279,8 @@ func UseFinalItem(uid: String) -> Dictionary:
 	var _granted := ApplyFinalGrant(_def)
 	if not bool(_granted.get("ok", false)):
 		return _granted
-	if not Data.RemoveUid(uid, 1):
+	var _removeRes: Dictionary = await Data.RemoveUidAsync(str(uid), 1, Data.NextRequestId("metaFinal"))
+	if not bool(_removeRes.get("ok", false)):
 		return {"ok": false, "error": "consumeFailed", "message": "扣除材料失败"}
 	After("useFinal", _granted.get("result", {}))
 	return _granted
@@ -565,7 +566,7 @@ func SeedSwordStarterLoadout() -> void:
 			if _stackUid.is_empty():
 				continue
 			# 从背包穿上这件装备 .
-			var _worn: Dictionary = EquipFromStack("剑客", _stackUid)
+			var _worn: Dictionary = await EquipFromStack("剑客", _stackUid)
 			if not bool(_worn.get("ok", false)):
 				continue
 			_uid = str(_worn.get("uid", ""))
@@ -1100,7 +1101,8 @@ func EquipFromStack(heroId: String, stackUid: String) -> Dictionary:
 	else:
 		_instance = CreateEquipment(_def, _grant)
 	Meta()["equipment"][_instance["uid"]] = _instance
-	if not Data.RemoveUid(stackUid, 1):
+	var _removeRes: Dictionary = await Data.RemoveUidAsync(str(stackUid), 1, Data.NextRequestId("equipConsume"))
+	if not bool(_removeRes.get("ok", false)):
 		Meta()["equipment"].erase(_instance["uid"])
 		return {"ok": false, "error": "consumeFailed", "message": "扣除装备失败"}
 	# 把实例穿到角色身上 .
@@ -1109,9 +1111,9 @@ func EquipFromStack(heroId: String, stackUid: String) -> Dictionary:
 	if not bool(_worn.get("ok", false)):
 		Meta()["equipment"].erase(_instance["uid"])
 		if _payload is Dictionary and not (_payload as Dictionary).is_empty():
-			Data.AddInstanceItem(_payload)
+			await Data.AddInstanceItemAsync(_payload, -1, Data.NextRequestId("equipRollback"))
 		else:
-			Data.AddItem(str(_stack.get("defId", "")), 1)
+			await Data.AddItemAsync(str(_stack.get("defId", "")), 1, -1, Data.NextRequestId("equipRollback"))
 		return _worn
 	# 穿戴成功返回装备摘要 .
 	return {
@@ -1260,7 +1262,7 @@ func CraftEnchant(equipmentUid: String, recipeId: String) -> Dictionary:
 		return {"ok": false, "error": "recipeMissing"}
 	# 加载附魔落点规则脚本 .
 	var _landingEnchant := load("res://Assets/Scripts/Craft/LandingEnchant.gd")
-	return _landingEnchant.new().Run(Data, _recipe, [], {"equipmentUid": equipmentUid})
+	return await _landingEnchant.new().Run(Data, _recipe, [], {"equipmentUid": equipmentUid})
 
 
 

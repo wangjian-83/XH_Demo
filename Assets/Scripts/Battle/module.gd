@@ -1,11 +1,16 @@
 extends GameModule
 
+# 本地战斗权威脚本 .
+const LOCAL_BATTLE_AUTHORITY_SCRIPT := preload("res://Assets/Scripts/Core/authority/LocalBattleAuthority.gd")
+
 # 战斗模块: 装配技能与战斗服务, 订阅开战请求并预热资源 .
 
 # 技能服务 .
 var Skills: SkillService
 # 战斗服务 .
 var Battles: BattleService
+# 战斗权威 .
+var Authority: BattleAuthority = null
 # 开战预热资产引用, 必须持住防缓存回收 .
 var warmAssets: Array = []
 
@@ -23,6 +28,10 @@ func Setup() -> bool:
 	if not Battles.Setup(self):
 		push_error("BattleService 初始化失败")
 		return false
+	# 本地战斗权威并绑定战斗服务 .
+	Authority = LOCAL_BATTLE_AUTHORITY_SCRIPT.new()
+	Authority.Bind(Battles)
+	Battles.SetAuthority(Authority)
 	RegisterService(ConstDefine.SERVICE_BATTLE, Battles)
 	BattleMgr.Bind(Battles)
 	return true
@@ -60,12 +69,16 @@ func OnBattleRequested(payload: Variant) -> void:
 	var _request: Dictionary = payload if payload is Dictionary else {}
 	if _request.is_empty() or Battles == null:
 		return
-	await Battles.StartBattle(_request)
+	if Authority != null:
+		await Authority.StartAsync(_request)
+	else:
+		await Battles.StartBattle(_request)
 
 
 # 摘掉战斗与技能服务 .
 func Teardown() -> void:
 	BattleMgr.Unbind(Battles)
+	Authority = null
 	Battles = null
 	Skills = null
 	warmAssets.clear()

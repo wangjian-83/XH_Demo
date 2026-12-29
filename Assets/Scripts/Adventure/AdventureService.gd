@@ -4,6 +4,8 @@ extends RefCounted
 # 冒险模块服务 , 负责管理跑局快照和下一张待加载地图的路径 , 外部统一通过 AdventureMgr.Instance 调用 .
 # 跑局快照脚本 .
 const RUN_SNAPSHOT_SCRIPT := preload("res://Assets/Scripts/Adventure/RunSnapshot.gd")
+# 世界模拟模型定义脚本 .
+const SIM_MODEL := preload('res://Assets/Scripts/Adventure/sim/WorldSimModelDefine.gd')
 
 # 待处理地图路径 .
 var pendingMapPath := ""
@@ -29,6 +31,18 @@ func takeExitResumeRequest() -> bool:
 	return requested
 # 当前绑定的世界模拟对象 .
 var worldSim = null
+# 模块事件总线引用（供同模块子脚本使用，避免业务层直连全局底座） .
+var eventBus: Variant = null
+
+
+# 绑定模块事件总线 .
+func BindEvents(bus: Variant) -> void:
+	eventBus = bus
+
+
+# 取模块事件总线 .
+func Events() -> Variant:
+	return eventBus
 
 
 # 绑定世界模拟 .
@@ -53,8 +67,25 @@ func HasCraftCapability(capability: String) -> bool:
 	return CraftCapabilities().has(capability.strip_edges())
 
 
+# 转发世界命令给模拟对象,未绑定时返回错误字典 .
+func ApplyWorldCommand(cmd: Dictionary) -> Dictionary:
+	if worldSim != null and worldSim.has_method("ApplyCommand"):
+		# 命令返回值按字典读取 .
+		var _res: Dictionary = worldSim.ApplyCommand(cmd)
+		return _res
+	return {"ok": false, "error": "notBound"}
+
+
 # 向当前世界添加制作能力 .
 func AddCraftCapability(capability: String) -> bool:
+	if worldSim != null and worldSim.has_method("ApplyCommand"):
+		# 去掉首尾空白后的能力名 .
+		var _name := capability.strip_edges()
+		if _name.is_empty() or HasCraftCapability(_name):
+			return false
+		# 通过统一命令入口添加制作能力 .
+		var _res: Dictionary = ApplyWorldCommand({"kind": SIM_MODEL.WCMD_CRAFT_CAPABILITY, "action": "add", "capability": _name})
+		return bool(_res.get("ok", false))
 	if worldSim == null or not worldSim.has_method("AddCraftCapability"):
 		return false
 	return worldSim.AddCraftCapability(capability)
@@ -62,6 +93,14 @@ func AddCraftCapability(capability: String) -> bool:
 
 # 从当前世界移除制作能力 .
 func RemoveCraftCapability(capability: String) -> bool:
+	if worldSim != null and worldSim.has_method("ApplyCommand"):
+		if not HasCraftCapability(capability):
+			return false
+		# 去掉首尾空白后的能力名 .
+		var _name := capability.strip_edges()
+		# 通过统一命令入口移除制作能力 .
+		var _res: Dictionary = ApplyWorldCommand({"kind": SIM_MODEL.WCMD_CRAFT_CAPABILITY, "action": "remove", "capability": _name})
+		return bool(_res.get("ok", false))
 	if worldSim == null or not worldSim.has_method("RemoveCraftCapability"):
 		return false
 	return worldSim.RemoveCraftCapability(capability)
@@ -69,6 +108,12 @@ func RemoveCraftCapability(capability: String) -> bool:
 
 # 清空当前世界的全部制作能力 .
 func ClearCraftCapabilities() -> bool:
+	if worldSim != null and worldSim.has_method("ApplyCommand"):
+		if CraftCapabilities().is_empty():
+			return false
+		# 通过统一命令入口清空制作能力 .
+		var _res: Dictionary = ApplyWorldCommand({"kind": SIM_MODEL.WCMD_CRAFT_CAPABILITY, "action": "clear"})
+		return bool(_res.get("ok", false))
 	if worldSim == null or not worldSim.has_method("ClearCraftCapabilities"):
 		return false
 	return worldSim.ClearCraftCapabilities()

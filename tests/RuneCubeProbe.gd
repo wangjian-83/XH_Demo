@@ -37,7 +37,7 @@ func Run() -> void:
 		return
 	ProbeSlotTypeRule()
 	ProbeSlotGuards(_data)
-	ProbeGeneratedCategory(_data)
+	await ProbeGeneratedCategory(_data)
 	await ProbeDataChecks(_data)
 	await ProbePanelFlow(_data, _ui)
 	ProbeUnfinishedRecover()
@@ -93,7 +93,7 @@ func ProbeGeneratedCategory(data) -> void:
 		Check(bool(_added.get("ok", false)), "类型：非装备可入包")
 		Check(int(data.CountItem("specialPotion")) == 1, "机制：按特殊标识数得到（%d）" % int(data.CountItem("specialPotion")))
 		var _stackUid := str((_added.get("stack", {}) as Dictionary).get("uid", ""))
-		var _worn: Dictionary = _meta.EquipFromStack("剑客", _stackUid)
+		var _worn: Dictionary = await _meta.EquipFromStack("剑客", _stackUid)
 		Check(not bool(_worn.get("ok", false)) and str(_worn.get("error", "")) == "slotMissing",
 			"类型：非装备不能穿戴（%s）" % str(_worn.get("error", "")))
 		Check(data.TakeItem("specialPotion", 1), "机制：按特殊标识扣得掉")
@@ -188,7 +188,7 @@ func ProbeDataChecks(data) -> void:
 		if not bool(_check.get("ok", false)):
 			continue
 		var _executor = LANDING_BAG.new()
-		var _result: Dictionary = _executor.Run(data, _recipe, [], {"synthPicks": _picks})
+		var _result: Dictionary = await _executor.Run(data, _recipe, [], {"synthPicks": _picks})
 		Check(bool(_result.get("ok", false)),
 			"结算：%s 成功（%s）" % [_recipeName, str(_result.get("error", ""))])
 		if str(_recipe.get("outputMode", "")) == "generated":
@@ -239,9 +239,10 @@ func ProbePanelFlow(data, ui) -> void:
 	await get_tree().process_frame
 	var _picks: Array = _craft.get("synthPicks")
 	Check(_picks.size() == 5, "正例：5 件投入合成盒（实测 %d）" % _picks.size())
-	var _stashAfterDrop: Variant = Kernel.Saves.Data.get("craftCube", [])
+	var _flagsAfterDrop: Variant = Kernel.Saves.Data.get("flags", {})
+	var _stashAfterDrop: Variant = (_flagsAfterDrop as Dictionary).get("craftCube", []) if _flagsAfterDrop is Dictionary else []
 	Check(_stashAfterDrop is Array and (_stashAfterDrop as Array).size() == 5,
-		"未完成保护：投放后 craft_cube 暂存 5 件（实测 %d）" % ((_stashAfterDrop as Array).size() if _stashAfterDrop is Array else -1))
+		"未完成保护：投放后 flags/craftCube 暂存 5 件（实测 %d）" % ((_stashAfterDrop as Array).size() if _stashAfterDrop is Array else -1))
 	var _matched: Variant = _craft.call("MatchSynthRecipe")
 	Check(_matched is Dictionary and str((_matched as Dictionary).get("name", "")) == "合成·雷纹皮甲",
 		"正例：合成盒反查到配方（实测 %s）" % str((_matched as Dictionary).get("name", "") if _matched is Dictionary else ""))
@@ -273,7 +274,7 @@ func ProbePanelFlow(data, ui) -> void:
 		Check(int(_genStats.get("def", 0)) == 14 and int(_genStats.get("maxHp", 0)) == 85,
 			"正例：护甲绿档基础属性（%s）" % str(_genStats))
 		var _meta = Kernel.GetService("meta")
-		var _worn: Dictionary = _meta.EquipFromStack("剑客", str(_produced.get("uid", "")))
+		var _worn: Dictionary = await _meta.EquipFromStack("剑客", str(_produced.get("uid", "")))
 		Check(bool(_worn.get("ok", false)), "正例：生成装备可穿戴（%s）" % str(_worn.get("error", "")))
 	_craft.Close()
 	await get_tree().process_frame
@@ -298,13 +299,15 @@ func ProbePanelFlow(data, ui) -> void:
 	_craft.Close()
 	await get_tree().create_timer(0.2).timeout
 	Check(int(data.CountItem("铁矿石")) == 0, "关面板：读条中关闭不立刻退回")
-	var _stashInCraft: Variant = Kernel.Saves.Data.get("craftCube", [])
+	var _flagsInCraft: Variant = Kernel.Saves.Data.get("flags", {})
+	var _stashInCraft: Variant = (_flagsInCraft as Dictionary).get("craftCube", []) if _flagsInCraft is Dictionary else []
 	Check(_stashInCraft is Array and not (_stashInCraft as Array).is_empty(),
 		"关面板：读条中暂存保留（被杀=未完成可退回）")
 	await get_tree().create_timer(2.2).timeout
 	var _service = Kernel.GetService("craft")
 	Check(_service != null and not bool(_service.IsActive()), "关面板：读条读完（服务空闲）")
-	var _stashAfterDone: Variant = Kernel.Saves.Data.get("craftCube", [])
+	var _flagsAfterDone: Variant = Kernel.Saves.Data.get("flags", {})
+	var _stashAfterDone: Variant = (_flagsAfterDone as Dictionary).get("craftCube", []) if _flagsAfterDone is Dictionary else []
 	Check(_stashAfterDone is Array and (_stashAfterDone as Array).is_empty(),
 		"关面板：结算后暂存清空（不再退回）")
 	Check(int(data.CountItem("铁矿石")) == 0, "关面板：材料照扣")

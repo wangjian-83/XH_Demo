@@ -3,6 +3,7 @@ extends "res://Assets/Scripts/Craft/RecipeExecutor.gd"
 # 产出落点：把附魔写进选中的装备实例。扣料走父类流程，这里改成扣货币成本。
 
 
+# TODO: 中期升级为意图事务 EnchantAsync（服务端单事务扣费并写附魔）。
 func Consume(data, recipe: Dictionary, _picks: Array = []) -> Variant:
 	# 附魔货币成本 .
 	var _cost: Dictionary = recipe.get("cost", {})
@@ -16,8 +17,9 @@ func Consume(data, recipe: Dictionary, _picks: Array = []) -> Variant:
 		var _qty := int(_cost[_key])
 		if _qty <= 0:
 			continue
-		if not data.SpendCurrency(_currency, _qty):
-			Refund(data, recipe, _consumed, 1.0)
+		var _spendRes: Dictionary = await data.SpendCurrencyAsync(_currency, _qty, data.NextRequestId("enchantSpend"))
+		if not bool(_spendRes.get("ok", false)):
+			await Refund(data, recipe, _consumed, 1.0)
 			return null
 		_consumed.append({"currency": _currency, "qty": _qty})
 	return _consumed
@@ -32,7 +34,7 @@ func Refund(data, _recipe: Dictionary, consumed: Array, ratio: float) -> void:
 		# 应退数量 .
 		var _refund := int(floor(_qty * clampf(ratio, 0.0, 1.0) + 0.0001))
 		if _refund > 0:
-			data.AddCurrency(str(_done.get("currency", "")), _refund)
+			await data.AddCurrencyAsync(str(_done.get("currency", "")), _refund, data.NextRequestId("enchantRefund"))
 
 
 # 把附魔写进选中的装备实例 .

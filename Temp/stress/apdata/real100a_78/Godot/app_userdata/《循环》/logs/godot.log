@@ -1,0 +1,10 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+BOT_RESULT {"bot":78,"feather0":100,"featherAfterShop":97,"featherFinal":97,"flushOk":true,"flushUploaded":true,"goldAfterNpc":119,"goldFinal":118,"npcShopError":"","npcShopOk":true,"ok":true,"phase":"done","recipeLearned":"四君子汤·图纸","run":"real100a","saveRev":2,"shopError":"","shopOk":true,"skillError":"","skillName":"烈焰斩","skillOk":true,"uid":1145963067288}
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

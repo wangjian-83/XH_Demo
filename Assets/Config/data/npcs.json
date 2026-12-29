@@ -147,5 +147,41 @@
     "dialogue": "",
     "directTrigger": "",
     "ai": "宋玉致Bt"
+  },
+  {
+    "id": 14,
+    "tag": "",
+    "name": "说书人·柳青衣",
+    "desc": "常在客栈茶座说书解闷的文雅女子，性情温和、喜欢谈古论今。",
+    "personality": "kind",
+    "portrait": "art/units/tangseng.webp",
+    "artFace": "left",
+    "dialogue": "npc1",
+    "directTrigger": "",
+    "ai": "AI居民日常Bt"
+  },
+  {
+    "id": 15,
+    "tag": "",
+    "name": "采药郎·阿石",
+    "desc": "常在田埂和庙门之间走动收药的青年药郎，朴实胆大、乐于助人。",
+    "personality": "kind",
+    "portrait": "art/units/mengpo.webp",
+    "artFace": "right",
+    "dialogue": "npc1",
+    "directTrigger": "",
+    "ai": "AI居民日常Bt"
+  },
+  {
+    "id": 16,
+    "tag": "",
+    "name": "游侠·秦无锋",
+    "desc": "佩剑游历四方的年轻侠客，胆大外向，爱听市井传闻也爱管闲事。",
+    "personality": "rogue",
+    "portrait": "art/units/battle/jinjiao.webp",
+    "artFace": "left",
+    "dialogue": "npc1",
+    "directTrigger": "",
+    "ai": "AI居民日常Bt"
   }
 ]

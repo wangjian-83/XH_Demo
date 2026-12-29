@@ -51,6 +51,22 @@ func Setup(kernelRef: Node, gameConfig: Dictionary) -> void:
 		backendKind = _backendName
 
 
+# 按请求 id 发一次奖 , 重复请求不重发（异步版：等待发奖回调完成后再发出完成信号，防止先推档后加币） .
+func GrantRewardAsync(requestId: String) -> Dictionary:
+	if requestId.is_empty():
+		return {"ok": false, "error": "missingRequestId"}
+	if granted.has(requestId):
+		return {"ok": true, "granted": false, "duplicate": true, "requestId": requestId}
+	if granted.size() >= MAX_GRANTED:
+		granted.erase(granted.keys()[0])
+	granted[requestId] = true
+	if rewardHandler.is_valid():
+		await rewardHandler.call(requestId)
+	if is_instance_valid(self):
+		RewardGranted.emit(requestId)
+	return {"ok": true, "granted": true, "duplicate": false, "requestId": requestId}
+
+
 # 按请求 id 发一次奖 , 重复请求不重发 .
 func GrantReward(requestId: String) -> Dictionary:
 	if requestId.is_empty():
@@ -175,7 +191,6 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 		# 环境与配置类错误重试也不会变好 .
 		if IsTerminalError(str(_outcome.get("error", ""))):
 			break
-	busy = false
 	# 返回结果 .
 	var _result := {
 		"ok": bool(_outcome.get("ok", false)),
@@ -190,6 +205,7 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 		_result["error"] = str(_outcome.get("error", "adFailed"))
 		AdFailed.emit(kind, str(_result["error"]))
 		FlushSave()
+		busy = false
 		return _result
 	if kind == "rewarded":
 		# 是否应发奖励 .
@@ -197,13 +213,14 @@ func ShowAd(kind: String, requestId: String) -> Dictionary:
 		_result["rewarded"] = _rewarded
 		_result["granted"] = false
 		if _rewarded:
-			# 发奖结果 .
-			var _grant := GrantReward(_rid)
+			# 先完整等待发奖回调落进内存存档，再立即推档并释放忙锁 .
+			var _grant: Dictionary = await GrantRewardAsync(_rid)
 			_result["granted"] = bool(_grant.get("granted", false))
 			_result["duplicate"] = bool(_grant.get("duplicate", false))
 	else:
 		_result["closed"] = true
 	FlushSave()
+	busy = false
 	return _result
 
 
@@ -247,13 +264,17 @@ func ShowOnce(kind: String, unit: String) -> Dictionary:
 	# 已等待秒数 .
 	var _waited := 0.0
 	while not _done[0]:
+		if not is_instance_valid(self) or not is_inside_tree():
+			return {"ok": false, "error": "adServiceDisposed"}
 		await get_tree().process_frame
+		if not is_instance_valid(self) or not is_instance_valid(backend):
+			return {"ok": false, "error": "adBackendUnavailable"}
 		# 引擎挂起恢复时的超大 delta 不能一次打满超时 .
 		_waited += minf(float(get_process_delta_time()), 0.1)
 		if _waited >= AD_TIMEOUT_SECONDS:
 			_done[0] = true
 			_box[0] = {"ok": false, "error": "adTimeout"}
-	if backend.Shown.is_connected(_onShown):
+	if backend != null and is_instance_valid(backend) and backend.Shown.is_connected(_onShown):
 		backend.Shown.disconnect(_onShown)
 	return _box[0]
 
@@ -294,9 +315,13 @@ func Preload(kind: String) -> Dictionary:
 	else:
 		backend.PreloadInterstitial(_unit)
 	while not _done[0]:
+		if not is_instance_valid(self) or not is_inside_tree():
+			return {"ok": false, "kind": kind, "error": "adServiceDisposed"}
 		await get_tree().process_frame
+		if not is_instance_valid(self) or not is_instance_valid(backend):
+			return {"ok": false, "kind": kind, "error": "adBackendUnavailable"}
 	# 等待预加载结束并清理信号和计时器 .
-	if backend.LoadState.is_connected(_onState):
+	if backend != null and is_instance_valid(backend) and backend.LoadState.is_connected(_onState):
 		backend.LoadState.disconnect(_onState)
 	if _timer.timeout.is_connected(_onTimeout):
 		_timer.timeout.disconnect(_onTimeout)
@@ -339,9 +364,18 @@ func FlushSave() -> void:
 		(_saves as Object).call("Flush")
 
 
-# 生成一个请求 id .
+# 每次启动生成的随机会话 nonce 与请求序号（替代进程时钟）.
+var sessionNonce := ""
+var requestSeq := 0
+
+
+# 生成一个基于 Crypto 会话 nonce 的幂等请求 id（禁止使用进程时钟）.
 func MakeRequestId(kind: String) -> String:
-	return "%s_%d_%d" % [kind, Time.get_ticks_msec(), randi() % 100000]
+	if sessionNonce.is_empty():
+		var _crypto := Crypto.new()
+		sessionNonce = _crypto.generate_random_bytes(8).hex_encode()
+	requestSeq += 1
+	return "%s_%s_%d" % [kind, sessionNonce, requestSeq]
 
 
 # 从字典或对象里读布尔 .

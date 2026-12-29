@@ -34,13 +34,13 @@ func Run() -> void:
 		"workbench": "none", "landing": "none",
 	}
 	var _before := int(_data.CountItem("铁矿石"))
-	var _result: Dictionary = EXECUTOR.new().Run(_data, _recipe, [])
+	var _result: Dictionary = await EXECUTOR.new().Run(_data, _recipe, [])
 	Check(not bool(_result.get("ok", false)), "无落点配方会失败")
 	Check(int(_data.CountItem("铁矿石")) == _before, "未配置退还比例时材料全退（不吞）")
 
 	_recipe["refundRatio"] = 0.5
 	_before = int(_data.CountItem("铁矿石"))
-	_result = EXECUTOR.new().Run(_data, _recipe, [])
+	_result = await EXECUTOR.new().Run(_data, _recipe, [])
 	Check(not bool(_result.get("ok", false)), "仍失败")
 	Check(int(_data.CountItem("铁矿石")) == _before - 2,
 		"按 50%% 退还：应退回 2（实测退回 %d）" % (int(_data.CountItem("铁矿石")) - _before + 4))
@@ -73,12 +73,12 @@ func Run() -> void:
 		"blueprint": "bpSword", "durationSeconds": 0.1,
 		"workbench": "none", "successChance": 0.0, "refundRatio": 1.0,
 	}
-	var _r0: Dictionary = LANDING_BAG.new().Run(_data, _noneRecipe, [])
+	var _r0: Dictionary = await LANDING_BAG.new().Run(_data, _noneRecipe, [])
 	Check(not bool(_r0.get("ok", false)), "成功率 0 必失败")
 	var _sureRecipe := _noneRecipe.duplicate(true)
 	_sureRecipe["tag"] = "probeRate100"
 	_sureRecipe["successChance"] = 1.0
-	var _r1: Dictionary = LANDING_BAG.new().Run(_data, _sureRecipe, [])
+	var _r1: Dictionary = await LANDING_BAG.new().Run(_data, _sureRecipe, [])
 	Check(bool(_r1.get("ok", false)), "成功率 100 必成功")
 	Finish()
 

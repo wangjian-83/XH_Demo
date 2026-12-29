@@ -31,9 +31,19 @@ var completed := false
 var result: Dictionary = {}
 # 敌方出战快照 .
 var enemyRoster: Dictionary = {}
+# 战斗权威 .
+var authority: BattleAuthority = null
+# 已记录的战斗动作 .
+var recordedActions: Array = []
+# 最近一次结算包 .
+var lastSettlementPacket: Dictionary = {}
+# 战斗随机种子 .
+var battleSeed: int = 0
 # 无头战斗队伍锁 .
 static var headlessTeamLocks: Dictionary = {}
 
+# 战斗权威脚本 .
+const BATTLE_AUTHORITY_SCRIPT := preload("res://Assets/Scripts/Core/authority/BattleAuthority.gd")
 # 战斗内核脚本路径 .
 const RUNTIME_PATH := "res://Assets/Scripts/Battle/core/GridBattle.gd"
 # 无头驱动器路径 .
@@ -54,6 +64,29 @@ func Setup(module: Node) -> bool:
 	ui = UIMgr.Instance
 	skills = module.call("Svc", &"skills")
 	return data != null and meta != null and ui != null
+
+
+# 设置战斗权威 .
+func SetAuthority(authRef: BattleAuthority) -> void:
+	authority = authRef
+
+
+# 取战斗权威 .
+func Authority() -> BattleAuthority:
+	return authority
+
+
+# 记录一次战斗动作（有 BattleAuthority 时只归属权威一方，避免双份记录） .
+func RecordBattleAction(action: Dictionary) -> void:
+	if authority != null:
+		authority.RecordAction(action)
+	else:
+		recordedActions.append(action)
+
+
+# 取最近一次结算包 .
+func LastSettlementPacket() -> Dictionary:
+	return lastSettlementPacket
 
 
 # 是否战斗中 .
@@ -249,6 +282,9 @@ func StartBattle(request: Dictionary) -> Dictionary:
 	prepared = false
 	completed = false
 	result = {}
+	recordedActions.clear()
+	lastSettlementPacket = {}
+	battleSeed = int(request.get("seed", 0))
 	# 玩家参战: 先关已开面板, 战斗界面独占画面 .
 	ui.CloseAll()
 	# 打开战斗界面 .
@@ -518,8 +554,12 @@ func PrepareResult() -> Dictionary:
 	var _partyWiped := IsPartyWiped(_partyAfter)
 	# 精英装备掉落记录 .
 	var _eliteTaken: Dictionary = {}
+	# 货币奖励计划（先组装纯整型计划，等结算包冻结后再经 SettleBattleAsync 落账） .
+	var _pendingBattleGold := 0
+	var _pendingBattleDust := 0
+	var _battleVictoryReward := HasPlayerTeam(request) and _victory
 	# 蓝方赢就按玩家发奖, owner_team 只表示发起方 .
-	if HasPlayerTeam(request) and _victory:
+	if _battleVictoryReward:
 		# 奖励计划 .
 		var _rewardPlan := RewardPlan(request)
 		# 掉落列表集合 .
@@ -532,13 +572,10 @@ func PrepareResult() -> Dictionary:
 		else:
 			_rewards = data.GrantLoot(str(_rewardPlan.get("loot", "battleCommon")),
 				int(_rewardPlan.get("lootCount", 1)))
-		# 金币奖励数量 .
-		var _gold := int(_rewardPlan.get("gold", 0))
-		# 附魔尘奖励数量 .
-		var _dust := int(_rewardPlan.get("enchantDust", 0))
-		data.AddCurrency("gold", _gold)
-		data.AddCurrency("enchantDust", _dust)
-		_currencyRewards = {"gold": _gold, "enchantDust": _dust}
+		# 金币与附魔尘奖励数量（整数，写入冻结结算包后统一落账） .
+		_pendingBattleGold = int(_rewardPlan.get("gold", 0))
+		_pendingBattleDust = int(_rewardPlan.get("enchantDust", 0))
+		_currencyRewards = {"gold": _pendingBattleGold, "enchantDust": _pendingBattleDust}
 		# 精英装备掉落结果 .
 		var _eliteDrop: Dictionary = GrantEliteEquipmentDrop(request)
 		_rewards.append_array(_eliteDrop.get("rewards", []))
@@ -613,6 +650,61 @@ func PrepareResult() -> Dictionary:
 		# 战败处置交给战败结算画面 .
 		"defeatChoice": bool(request.get("defeatChoice", false)),
 	}
+	# 结算用的敌方阵容快照 .
+	var _roster := {"enemies": enemyRoster.duplicate(true)}
+	# 整数奖励计划写入冻结结算包（因果序：先权威裁定出包，再经 SettleBattleAsync 落账） .
+	var _battleId := str(request.get("battleId", ""))
+	var _rewardGrants: Array = []
+	if _battleVictoryReward:
+		_rewardGrants = [
+			{"type": "currency", "key": "gold", "amount": _pendingBattleGold},
+			{"type": "currency", "key": "enchantDust", "amount": _pendingBattleDust},
+		]
+	# 结算摘要 .
+	var _summary := {
+		"ruleVersion": 1,
+		"battleId": _battleId,
+		"outcome": _outcome,
+		"reason": _reason,
+		"victory": _victory,
+		"winner": _winner,
+		"rounds": int(_coreResult.get("rounds", 0)),
+		"rewardPlan": {"grants": _rewardGrants},
+	}
+	# 结算包 .
+	var _packet: Dictionary = {}
+	if authority != null:
+		var _settleRes: Dictionary = authority.Settle({
+			"seed": battleSeed,
+			"roster": _roster,
+			"result": _summary,
+		})
+		if _settleRes.has("packet") and _settleRes.get("packet") is Dictionary:
+			_packet = _settleRes["packet"]
+		else:
+			_packet = _settleRes
+	else:
+		_packet = BATTLE_AUTHORITY_SCRIPT.BuildSettlementPacket(battleSeed, _roster, recordedActions, _summary)
+	# 因果序落地：胜利货币奖励在冻结结算包生成后才交由 DataAuthority 落账 .
+	if _battleVictoryReward:
+		var _txRes: Dictionary = {"ok": true}
+		if data.has_method("SettleBattleAsync"):
+			_txRes = await data.SettleBattleAsync(_packet, data.NextRequestId("battleSettle"))
+		elif data.has_method("ClaimRewardAsync"):
+			_txRes = await data.ClaimRewardAsync("battle", _battleId, _rewardGrants, data.NextRequestId("battleReward"))
+		elif data.has_method("AddCurrencyAsync"):
+			var _gRes: Dictionary = await data.AddCurrencyAsync("gold", _pendingBattleGold, data.NextRequestId("battleGold"))
+			var _dRes: Dictionary = await data.AddCurrencyAsync("enchantDust", _pendingBattleDust, data.NextRequestId("battleDust"))
+			_txRes = _gRes if not bool(_gRes.get("ok", false)) else _dRes
+		else:
+			data.AddCurrency("gold", _pendingBattleGold)
+			data.AddCurrency("enchantDust", _pendingBattleDust)
+		if not bool(_txRes.get("ok", false)):
+			var _txErr := str(_txRes.get("error", "settleFailed"))
+			push_warning("战斗结算奖励落账失败: %s" % _txErr)
+			result["settlementError"] = _txErr
+	lastSettlementPacket = _packet
+	result["settlementPacket"] = lastSettlementPacket
 	ModuleRef.Events().Dispatch(Topics.BATTLE_FINISHED, result)
 	return result
 
@@ -622,7 +714,7 @@ func CompleteBattle() -> void:
 	if completed:
 		return
 	if not prepared:
-		PrepareResult()
+		await PrepareResult()
 	completed = true
 	active = false
 	BattleFinished.emit(result)

@@ -113,6 +113,13 @@ func Run() -> void:
 	Check("badNotInstalled", not FileAccess.file_exists("user://content/%s/data/probe_a.json" % BAD))
 	Check("badMarkerUntouched", MarkerVersion() == R3, MarkerVersion())
 
+	# 安全护栏：路径穿越版本号 / 缺失 sha256 / 越权第三方 host
+	Check("rejectTraversalVersion", not HotUpdateService.IsValidVersion("../evil"))
+	Check("allowNormalVersion", HotUpdateService.IsValidVersion("1.2.3-rc1"))
+	Check("rejectEmptyShaMatch", not _svc.FileMatches("user://content/%s/data/probe_a.json" % R3, ""))
+	Check("rejectUntrustedHost", not HotUpdateService.IsAllowedFileUrl("https://evil.example.net/a.json", "http://127.0.0.1:%d" % PORT, ""))
+	Check("allowSameHost", HotUpdateService.IsAllowedFileUrl("http://127.0.0.1:%d/a.json" % PORT, "http://127.0.0.1:%d" % PORT, ""))
+
 
 func MarkerVersion() -> String:
 	if not FileAccess.file_exists("user://content/current.json"):
@@ -125,7 +132,7 @@ func MarkerVersion() -> String:
 
 func WriteSourceFiles() -> void:
 	DirAccess.make_dir_recursive_absolute(SRC.path_join("data"))
-	for _name in ["probeA", "probeB", "probeC", "probeD"]:
+	for _name in ["probe_a", "probe_b", "probe_c", "probe_d"]:
 		var _out := FileAccess.open(SRC.path_join("data/%s.json" % _name), FileAccess.WRITE)
 		if _out != null:
 			_out.store_string('{"marker":"%s"}' % _name.replace("_", "-"))

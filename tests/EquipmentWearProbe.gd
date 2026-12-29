@@ -54,6 +54,7 @@ func ProbeUi(data, meta) -> void:
 	if _cell >= 0:
 		_view.call("OnBagCellPressed", _cell)
 		_view.call("OnBagCellPressed", _cell)
+		await get_tree().process_frame
 		var _equipped: Dictionary = meta.Equipped("剑客")
 		Check(not str(_equipped.get("weapon", "")).is_empty(), "面板：双击背包装备后武器槽有实例")
 		Check(float((meta.HeroSummary("剑客") as Dictionary).get("atk", 0.0)) > _beforeAtk,
@@ -91,7 +92,7 @@ func ProbeLogic(data, meta) -> void:
 	var _helmetUid := FindUid(data, "铁盔")
 	var _rawUid := FindUid(data, "青锋剑粗胚")
 
-	var _first: Dictionary = meta.EquipFromStack(_hero, _swordUid)
+	var _first: Dictionary = await meta.EquipFromStack(_hero, _swordUid)
 	Check(bool(_first.get("ok", false)), "养成：完整形态穿上有返回 ok")
 	var _firstUid := str(_first.get("uid", ""))
 	Check(not _firstUid.is_empty() and not (meta.EquipmentInstance(_firstUid) as Dictionary).is_empty(),
@@ -102,12 +103,12 @@ func ProbeLogic(data, meta) -> void:
 	Check(float(_after.get("atk", 0.0)) > float(_before.get("atk", 0.0)), "养成：属性立即变高")
 	Check(str((meta.Equipped(_hero) as Dictionary).get("weapon", "")) == _firstUid, "养成：武器槽记录实例 uid")
 
-	var _helmet: Dictionary = meta.EquipFromStack(_hero, _helmetUid)
+	var _helmet: Dictionary = await meta.EquipFromStack(_hero, _helmetUid)
 	Check(bool(_helmet.get("ok", false)), "养成：不同槽位可以再穿一件")
 	Check(not str((meta.Equipped(_hero) as Dictionary).get("helmet", "")).is_empty(), "养成：头盔槽有实例")
 
 	var _secondUid := FindUid(data, "青锋剑")
-	var _second: Dictionary = meta.EquipFromStack(_hero, _secondUid)
+	var _second: Dictionary = await meta.EquipFromStack(_hero, _secondUid)
 	Check(bool(_second.get("ok", false)), "养成：同槽第二件可以换")
 	Check(str((meta.Equipped(_hero) as Dictionary).get("weapon", "")) == str(_second.get("uid", "")),
 		"养成：武器槽换成新实例")
@@ -124,7 +125,7 @@ func ProbeLogic(data, meta) -> void:
 	Check(str((_summary.get("equipped", {}) as Dictionary).get("weapon", "")) == _firstUid,
 		"养成：角色摘要带当前穿戴")
 
-	var _rawResult: Dictionary = meta.EquipFromStack(_hero, _rawUid)
+	var _rawResult: Dictionary = await meta.EquipFromStack(_hero, _rawUid)
 	Check(not bool(_rawResult.get("ok", false)), "养成：未完成形态拒绝穿戴")
 	Check(str(_rawResult.get("error", "")) == "notFinal", "养成：拒绝原因是 not_final")
 	Check(int((data.StackByUid(_rawUid) as Dictionary).get("qty", 0)) == 1, "养成：拒绝后背包不扣")

@@ -67,10 +67,10 @@ func Run() -> void:
 		Finish()
 		return
 	ProbeCoreDamage()
-	ProbeVictory(_meta)
-	ProbeNoReward(_meta)
-	ProbeLevelDiff(_meta)
-	ProbeLevelUp(_meta)
+	await ProbeVictory(_meta)
+	await ProbeNoReward(_meta)
+	await ProbeLevelDiff(_meta)
+	await ProbeLevelUp(_meta)
 	Finish()
 
 
@@ -99,7 +99,7 @@ func ProbeVictory(meta) -> void:
 		Unit("enemy:e1", "", 0.0, 100.0, "red", 3),
 	]
 	var _service = MakeService("blue", "redDead", _units)
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	Check(bool(_result.get("victory", false)), "胜利：outcome = victory")
 	var _rows: Array = _result.get("expRewards", [])
 	Check(_rows.size() == 3, "胜利：参战三人都有经验（%d）" % _rows.size())
@@ -122,7 +122,7 @@ func ProbeVictory(meta) -> void:
 	Check(int(_mageAfter.get("level", 0)) == 1 and _mageAfter.has("exp"), "party_after 带 level/exp")
 	Check(Kernel.Saves.Dirty, "发经验后存档标脏")
 	var _expBefore := int(meta.HeroExp("剑客"))
-	_service.PrepareResult()
+	await _service.PrepareResult()
 	Check(int(meta.HeroExp("剑客")) == _expBefore, "同一场结算重复调用不重复发经验")
 
 
@@ -133,7 +133,7 @@ func ProbeNoReward(meta) -> void:
 		Unit("enemy:e1", "", 50.0, 100.0, "red", 3),
 	]
 	var _defeat = MakeService("red", "blueDead", _units)
-	var _defeatResult: Dictionary = _defeat.PrepareResult()
+	var _defeatResult: Dictionary = await _defeat.PrepareResult()
 	Check((_defeatResult.get("expRewards", []) as Array).is_empty(), "失败：不发经验")
 	Check(int(meta.HeroExp("剑客")) == 0, "失败：存档经验为零")
 	var _defeatParty: Array = _defeatResult.get("partyAfter", [])
@@ -144,7 +144,7 @@ func ProbeNoReward(meta) -> void:
 
 	ResetSave()
 	var _timeout = MakeService("blue", "timeout", _units)
-	var _timeoutResult: Dictionary = _timeout.PrepareResult()
+	var _timeoutResult: Dictionary = await _timeout.PrepareResult()
 	Check((_timeoutResult.get("expRewards", []) as Array).is_empty(), "超时：不发经验")
 	Check(int(meta.HeroExp("剑客")) == 0, "超时：存档经验为零")
 
@@ -156,7 +156,7 @@ func ProbeLevelDiff(meta) -> void:
 		Unit("hero:heroSword", "剑客", 100.0, 100.0, "blue", 5, 40, 0),
 		Unit("enemy:e1", "", 0.0, 100.0, "red", 1),
 	]
-	var _lowResult: Dictionary = MakeService("blue", "redDead", _lowUnits).PrepareResult()
+	var _lowResult: Dictionary = await MakeService("blue", "redDead", _lowUnits).PrepareResult()
 	var _lowTotal := SumExp(_lowResult.get("expRewards", []))
 	ResetSave()
 	SetHeroLevels(meta, 5)
@@ -164,7 +164,7 @@ func ProbeLevelDiff(meta) -> void:
 		Unit("hero:heroSword", "剑客", 100.0, 100.0, "blue", 5, 40, 0),
 		Unit("enemy:e1", "", 0.0, 100.0, "red", 9),
 	]
-	var _highResult: Dictionary = MakeService("blue", "redDead", _highUnits).PrepareResult()
+	var _highResult: Dictionary = await MakeService("blue", "redDead", _highUnits).PrepareResult()
 	var _highTotal := SumExp(_highResult.get("expRewards", []))
 	Check(_lowTotal >= 1, "等级差：低等级敌人也给经验（%d）" % _lowTotal)
 	Check(_highTotal > _lowTotal, "等级差：高级敌人经验更多（%d > %d）" % [_highTotal, _lowTotal])
@@ -177,7 +177,7 @@ func ProbeLevelUp(meta) -> void:
 		Unit("hero:heroSword", "剑客", 100.0, 100.0, "blue", 1, 40, 0),
 		Unit("enemy:e1", "", 0.0, 100.0, "red", 1),
 	]
-	var _result: Dictionary = MakeService("blue", "redDead", _units).PrepareResult()
+	var _result: Dictionary = await MakeService("blue", "redDead", _units).PrepareResult()
 	var _row := Row(_result.get("expRewards", []), "剑客")
 	Check(bool(_row.get("levelUp", false)), "升级：经验跨阈值触发升级")
 	Check(int(_row.get("levelAfter", 0)) == 2, "升级：等级到 2")

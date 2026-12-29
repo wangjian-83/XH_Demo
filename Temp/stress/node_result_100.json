@@ -1,0 +1,54 @@
+{
+  "run": "st100c",
+  "users": 100,
+  "base": "http://127.0.0.1:8791",
+  "phases": {
+    "login": {
+      "ok": 100,
+      "errors": 0,
+      "elapsedMs": 142,
+      "p50": 99,
+      "p95": 120,
+      "p99": 121
+    },
+    "seed": {
+      "ok": 100,
+      "errors": 0,
+      "elapsedMs": 228,
+      "p50": 216,
+      "p95": 224,
+      "p99": 224
+    },
+    "purchaseWrite": {
+      "ok": 100,
+      "errors": 0,
+      "elapsedMs": 50,
+      "p50": 38,
+      "p95": 45,
+      "p99": 47
+    },
+    "chat": {
+      "connected": 100,
+      "subscribed": 100,
+      "ackOk": 100,
+      "ackFail": 0,
+      "wsErrors": 0,
+      "sendErrorSamples": [],
+      "lineCounts": {
+        "1": 100
+      },
+      "perClientReceived": 10000,
+      "expectedDeliveries": 10000,
+      "deliveredPairs": 10000,
+      "missingDeliveries": 0,
+      "elapsedMs": 296,
+      "allLinesSettled": true
+    },
+    "readBack": {
+      "bad": 0,
+      "ok": 100
+    }
+  },
+  "totalElapsedMs": 1063,
+  "ok": true
+}

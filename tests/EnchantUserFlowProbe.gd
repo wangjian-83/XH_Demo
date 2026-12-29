@@ -35,7 +35,7 @@ func Run() -> void:
 		Check(int(_data.CountItem(str(_bp))) == 1, "测试种子背包有图纸：" + str(_bp))
 	_data.AddCurrency("gold", 100)
 	_data.AddItem("皮手套·左", 1)
-	var _worn: Dictionary = _meta.EquipFromStack("剑客", FindUid(_data, "皮手套·左"))
+	var _worn: Dictionary = await _meta.EquipFromStack("剑客", FindUid(_data, "皮手套·左"))
 	Check(bool(_worn.get("ok", false)), "测试装备已穿上")
 
 	var _shopDef: Dictionary = _data.NpcShop(SHOP)

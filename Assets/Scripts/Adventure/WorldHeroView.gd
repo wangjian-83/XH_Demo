@@ -193,6 +193,14 @@ var heroXray = null
 var leaderId := ""
 
 
+# 多人渲染表,键是 actorId,值是带 actorId,node,cell,facing,name,isLocal 的字典.
+var actors: Dictionary = {}
+
+
+# 本地操控角色在渲染表里的 id.
+var localActorId: String = 'local'
+
+
 # 英雄是否在走,起步,到点,中断,定身都由输入件经 host 写这里.
 var moving := false
 
@@ -289,6 +297,66 @@ func InitControlledId(roster) -> void:
 	CallArg("initControlledId", roster)
 
 
+# 当前本地操控角色的 id,优先世界主角,其次操控角色,都没有就落到 local.
+func LocalActorId() -> String:
+	if not leaderId.is_empty():
+		return leaderId
+	# 操控角色的原始 id,host 未接上时是 null.
+	var _cidRaw: Variant = ControlledId
+	if _cidRaw != null:
+		# 转成去掉首尾空白的字符串再判空.
+		var _cid := str(_cidRaw).strip_edges()
+		if not _cid.is_empty():
+			return _cid
+	return 'local'
+
+
+# 把一名角色登记的渲染信息浅拷贝后写入渲染表,actorId 为空时不登记.
+func RegisterActor(actorId: String, entry: Dictionary) -> Dictionary:
+	if actorId.is_empty():
+		return {}
+	# 角色渲染信息的浅拷贝,补上 actorId 字段.
+	var _copy := entry.duplicate()
+	_copy["actorId"] = actorId
+	actors[actorId] = _copy
+	return _copy
+
+
+# 从渲染表里移除一名角色.
+func UnregisterActor(actorId: String) -> void:
+	actors.erase(actorId)
+
+
+# 取一名角色的渲染信息,没有时返回空字典.
+func GetActor(actorId: String) -> Dictionary:
+	return actors.get(actorId, {})
+
+
+# 按字典序排好的全部角色 id.
+func ActorIds() -> Array:
+	# 渲染表里的全部角色 id,排好序再返回.
+	var _ids := actors.keys()
+	_ids.sort()
+	return _ids
+
+
+# 把本地操控角色的渲染快照同步进渲染表,换 id 时擦掉旧键.
+func SyncLocalActor() -> void:
+	# 本地操控角色当前的 id.
+	var _id := LocalActorId()
+	if localActorId != _id and actors.has(localActorId):
+		actors.erase(localActorId)
+	localActorId = _id
+	actors[localActorId] = {
+		'actorId': localActorId,
+		'node': HeroToken,
+		'cell': HeroCell,
+		'facing': HeroFacing,
+		'name': HeroName,
+		'isLocal': true,
+	}
+
+
 # 重排精灵层级,保证遮挡顺序正确.
 func ResortSprites() -> void:
 	Call("resortSprites")
@@ -321,13 +389,23 @@ func WorldRoster() -> Array:
 	return _roster if _roster is Array else []
 
 
+# 从渲染表读取本地操控角色节点（消费 actors 表，未登记时回退 HeroToken）.
+func LocalActorNode() -> Node2D:
+	var _entry: Dictionary = GetActor(LocalActorId())
+	var _node: Variant = _entry.get("node", null)
+	if _node is Node2D and is_instance_valid(_node):
+		return _node as Node2D
+	return HeroToken
+
+
 # 按这一帧走过的比例推进走路相位.
 func AdvanceWalkPhase() -> void:
 	if HeroController == null:
 		return
 	if HeroController.ActiveKind() == ConstDefine.MOVE_MODE_DIRECT:
 		# 自由移动没有格子段,按像素位移折算,走一个名义格长迈一步.
-		var _freePos: Vector2 = HeroToken.position
+		var _freeNode: Node2D = LocalActorNode()
+		var _freePos: Vector2 = _freeNode.position if _freeNode != null else Vector2.ZERO
 		# 这一帧自由移动的像素位移,超过阈值才推进相位.
 		var _freeMoved := _freePos.distance_to(WalkLastPos)
 		if _freeMoved > 0.001:
@@ -459,6 +537,7 @@ func BuildHero() -> void:
 	ObjectsLayer.add_child(HeroToken)
 	# 玩家角色专属,遭遇触发件挂在角色 token 上,换人重建时随 token 一起换新.
 	CallArg("mountPlayerEncounter", HeroToken)
+	SyncLocalActor()
 
 
 # 编队变更后重建英雄,回到 1 号队长.
@@ -481,6 +560,7 @@ func RebuildHero() -> void:
 	UpdateHeroLabel()
 	UpdateMinimap()
 	SyncHeroXray()
+	SyncLocalActor()
 
 
 # 释放英雄的全部表现节点和缓存引用.
@@ -524,6 +604,7 @@ func DisposeHeroArt() -> void:
 	HeroPoints = PackedVector2Array()
 	heroPointsBase = PackedVector2Array()
 	HeroLocalRect = Rect2()
+	actors.erase(localActorId)
 
 
 # 从父节点摘下并释放一个英雄表现节点.
@@ -640,6 +721,7 @@ func Teardown() -> void:
 	if HeroController != null:
 		HeroController.Teardown()
 		HeroController = null
+	actors.clear()
 
 
 # 算立绘的胯部点,取实际绘制矩形中线纵向 0.62 处.
@@ -965,6 +1047,7 @@ func SetHeroFacing(direction: int) -> void:
 	UpdateOcclusion()
 	if fishingRig != null and is_instance_valid(fishingRig):
 		UpdateFishingRig()
+	SyncLocalActor()
 
 
 # 三层立绘各自镜像,三块画布一样大,合起来就是整张图翻面.

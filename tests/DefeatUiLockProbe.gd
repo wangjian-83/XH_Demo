@@ -23,6 +23,15 @@ class FakeData extends DataService:
 		feathers -= qty
 		return true
 
+	func IsFeatherRemote() -> bool:
+		return false
+
+	func SpendFeatherAsync(_action: String, _requestId: String = "", _goodsId: String = "", fallbackCost: int = 1) -> Dictionary:
+		await DataAuthority.YieldAsync()
+		if not TakeItem("羽毛", fallbackCost):
+			return {"ok": false, "error": "insufficientFunds", "balance": feathers}
+		return {"ok": true, "spent": fallbackCost, "balance": feathers}
+
 
 class StubModule extends Node:
 	func Events() -> Variant:
@@ -104,6 +113,8 @@ func TestBattleDoubleRevive(data: FakeData) -> void:
 	_tactics.service = _service
 	_tactics.OnDefeatRevive()
 	_tactics.OnDefeatRevive()
+	await get_tree().process_frame
+	await get_tree().process_frame
 	Check(data.takeCalls == 1, "战斗复活同帧连点只扣一次（实际 %d）" % data.takeCalls)
 
 
@@ -121,6 +132,8 @@ func TestPendingDoubleRevive(data: FakeData) -> void:
 	_loader.pendingDefeatOverlay = _overlay
 	_loader.PendingDefeatRevive(_overlay)
 	_loader.PendingDefeatRevive(_overlay)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	Check(data.takeCalls == 1, "待处理战败复活同帧连点只扣一次（实际 %d）" % data.takeCalls)
 
 

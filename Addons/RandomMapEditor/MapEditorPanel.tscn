@@ -1649,6 +1649,18 @@ custom_minimum_size = Vector2(76, 0)
 prefix = "Y"
 max_value = 4096.0
 
+[node name="GroupLayoutCheck" type="CheckBox" parent="Layout/Scroll/Box/GroupBody/GroupFixRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "只决定本组是否按独立布置落图（组内所有部件位置固定，组大小按部件实际边界算，整组找空地落位）。点击不弹窗；编辑布局请点右侧「布置…」。"
+text = "独立布置"
+
+[node name="GroupLayoutButton" type="Button" parent="Layout/Scroll/Box/GroupBody/GroupFixRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "打开当前组的独立布置窗口拖拽摆放（不改变左侧独立布置开关状态）"
+text = "布置…"
+
 [node name="GroupElementList" type="VBoxContainer" parent="Layout/Scroll/Box/GroupBody"]
 unique_name_in_owner = true
 layout_mode = 2

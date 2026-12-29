@@ -160,37 +160,18 @@ static func _IntOf(raw: Variant, fallback: int = 0) -> int:
 
 
 # 全部知识类别 id（按数据表顺序） .
-func TypeIds() -> Array:
-	return typeOrder.duplicate()
 
 
 # 类别定义 .
-func TypeDef(typeId: int) -> Dictionary:
-	var _def: Variant = types.get(typeId, null)
-	return _def if _def is Dictionary else {}
 
 
 # 类别中文名，没配回退 id 文本 .
-func TypeName(typeId: int) -> String:
-	var _def := TypeDef(typeId)
-	if _def.is_empty():
-		return str(typeId)
-	return str(_def.get("name", typeId))
 
 
 # 某类别下的全部公共条目 id（按数据表顺序） .
-func ItemIdsOfType(typeId: int) -> Array:
-	var _out: Array = []
-	for _rawItemId in itemOrder:
-		var _itemId := int(_rawItemId)
-		if int((items[_itemId] as Dictionary).get("typeId", 0)) == typeId:
-			_out.append(_itemId)
-	return _out
 
 
 # 全部知识条目 id .
-func ItemIds() -> Array:
-	return itemOrder.duplicate()
 
 
 # 单条知识定义 .
@@ -200,9 +181,6 @@ func ItemDef(itemId: int) -> Dictionary:
 
 
 # 条目中文名 .
-func ItemLabel(itemId: int) -> String:
-	var _def := ItemDef(itemId)
-	return str(_def.get("name", itemId)) if not _def.is_empty() else str(itemId)
 
 
 # 条目内容（NPC 说出来时替换进去的文本） .
@@ -212,9 +190,6 @@ func ItemText(itemId: int) -> String:
 
 
 # 条目所属的类别 id（不存在返回 0） .
-func ItemTypeId(itemId: int) -> int:
-	var _def := ItemDef(itemId)
-	return int(_def.get("typeId", 0)) if not _def.is_empty() else 0
 
 
 # 某 NPC 在某类别下的全部候选条目 id（保序；无候选返回空数组） .
@@ -237,14 +212,9 @@ func CandidatesOf(npcId: int, typeId: int) -> Array:
 
 
 # 某 NPC 在某类别下的第一个候选条目 id（台词占位符默认取第一条）；没有返回 0 .
-func ItemOfType(npcId: int, typeId: int) -> int:
-	var _candidates := CandidatesOf(npcId, typeId)
-	return int(_candidates[0]) if not _candidates.is_empty() else 0
 
 
 # 某 NPC 是否在某类别下配了有效候选 .
-func KnowsType(npcId: int, typeId: int) -> bool:
-	return not CandidatesOf(npcId, typeId).is_empty()
 
 
 # 某 NPC 在某类别下能说出的第一段非空内容；没有或内容为空返回空串 .
@@ -277,14 +247,6 @@ func PickText(npcId: int, typeId: int, scoreValues: Dictionary = {}) -> String:
 
 
 # 某 NPC 的类别→候选条目索引副本 .
-func KnownOf(npcId: int) -> Dictionary:
-	var _map: Variant = knowers.get(npcId, null)
-	if not (_map is Dictionary):
-		return {}
-	var _out: Dictionary = {}
-	for _rawTypeId in (_map as Dictionary).keys():
-		_out[int(_rawTypeId)] = ((_map as Dictionary)[_rawTypeId] as Array).duplicate()
-	return _out
 
 
 # 说不上来时用的那句 .
@@ -323,21 +285,9 @@ func HasToken(text: String) -> bool:
 
 
 # 快照（某 NPC 的类别→候选条目索引, 调试用） .
-func Snapshot(npcId: int) -> Dictionary:
-	var _known := KnownOf(npcId)
-	var _labels: Dictionary = {}
-	for _rawTypeId in _known.keys():
-		var _typeId := int(_rawTypeId)
-		var _names: Array = []
-		for _rawItemId in (_known[_rawTypeId] as Array):
-			_names.append(ItemLabel(int(_rawItemId)))
-		_labels[TypeName(_typeId)] = _names
-	return {"known": _known, "labels": _labels}
 
 
 # 清空（规则保留） .
-func Clear() -> void:
-	pass
 
 
 # 知识索引来自规则表, 运行期不改, 因此没有运行时状态要存。

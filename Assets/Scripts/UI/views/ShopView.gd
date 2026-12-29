@@ -21,6 +21,10 @@ const GOODS_PREFIX := "ShopGoods"
 
 # 广告是否处理中 .
 var adBusy := false
+# 购买请求在途防重入闸门 .
+var purchaseInFlight := false
+# 最近一次广告发奖接口返回结果 .
+var lastAdRewardResult: Dictionary = {}
 # 商品配置 .
 var goods: Dictionary = {}
 # 广告状态行 .
@@ -56,24 +60,33 @@ func OnAdPressed() -> void:
 		SetAdStatus("广告服务未就绪")
 		return
 	adBusy = true
+	lastAdRewardResult = {}
 	SetAdStatus("广告请求中…")
 	# 等激励视频返回结果 .
 	var _result: Dictionary = await Kernel.Ads.ShowRewarded()
+	if not is_instance_valid(self):
+		return
 	adBusy = false
 	print("[SHOP] ad result=%s" % str(_result))
 	if not bool(_result.get("ok", false)):
 		SetAdStatus("广告失败：" + str(_result.get("error", "unknown")))
 		ShowToast("广告加载失败", "warn")
 		return
-	# 根据是否看完显示结果 .
+	# 根据是否看完以及服务端入账结果更新状态 .
 	if bool(_result.get("rewarded", false)):
-		SetAdStatus("广告完成，已发奖")
+		if not lastAdRewardResult.is_empty() and not bool(lastAdRewardResult.get("ok", false)):
+			var _adErr := str(lastAdRewardResult.get("error", "unknown"))
+			SetAdStatus("领奖失败：" + AdErrorText(_adErr, lastAdRewardResult))
+		else:
+			SetAdStatus("广告完成，已发奖")
 	else:
 		SetAdStatus("广告未看完，未发奖")
 
 
 # 广告发奖回调 .
 func OnAdReward(_requestId: String) -> void:
+	if not is_instance_valid(self) or not is_visible_in_tree():
+		return
 	# 读广告奖励配置 .
 	var _reward := RewardConfig()
 	# 取奖励数量 .
@@ -82,12 +95,38 @@ func OnAdReward(_requestId: String) -> void:
 		return
 	var previous := beginShopChange()
 	if Args.has("beginChange") and previous.is_empty():
+		lastAdRewardResult = {"ok": false, "error": "roleUnavailable"}
 		return
-	DataMgr.Instance.AddCurrency(str(_reward.get("currency", FEATHER_FALLBACK)), _amount)
+	var _reqId: String = _requestId if not _requestId.is_empty() else DataMgr.Instance.NextRequestId("adReward")
+	var _currency := str(_reward.get("currency", FEATHER_FALLBACK))
+	var _adRes: Dictionary = {}
+	if _currency == FEATHER_FALLBACK:
+		_adRes = await DataMgr.Instance.ClaimFeatherAdRewardAsync(_reqId)
+	else:
+		_adRes = await DataMgr.Instance.AddCurrencyAsync(_currency, _amount, _reqId)
+	if not is_instance_valid(self):
+		return
+	lastAdRewardResult = _adRes
+	if not bool(_adRes.get("ok", false)):
+		RefreshFeatherLabel()
+		ShowToast(AdErrorText(str(_adRes.get("error", "")), _adRes), "warn")
+		return
 	if not commitShopChange(previous):
 		ShowToast("角色数据保存失败", "warn")
 		return
 	RefreshFeatherLabel()
+
+
+# 将服务端广告领奖错误码转为可读提示 .
+func AdErrorText(errorCode: String, result: Dictionary) -> String:
+	if errorCode == "adDailyLimit":
+		return "今日广告奖励已达上限"
+	if errorCode == "adCooldown":
+		var _waitSec := maxi(1, int(ceil(float(result.get("retryAfterMs", 1000)) / 1000.0)))
+		return "广告冷却中，请 %d 秒后再试" % _waitSec
+	if errorCode == "notAuthed":
+		return "请先登录后领取"
+	return "奖励领取失败"
 
 
 # 商品卡接线, 写名字价格并接购买 .
@@ -121,9 +160,9 @@ func WireGoods() -> void:
 			_card.pressed.connect(OnGoodsPressed.bind(_card))
 
 
-# 点商品卡购买 .
+# 点商品卡购买（走意图事务 PurchaseAsync，等待期间禁用按钮并防重入） .
 func OnGoodsPressed(card: Button) -> void:
-	if not DataMgr.IsLive():
+	if purchaseInFlight or not DataMgr.IsLive():
 		return
 	# 读商品卡配置 .
 	var _cfg: Dictionary = goods.get(str(card.name), {})
@@ -142,19 +181,49 @@ func OnGoodsPressed(card: Button) -> void:
 	if Args.has("beginChange") and previous.is_empty():
 		ShowToast("角色数据不可用", "warn")
 		return
-	if not DataMgr.Instance.SpendCurrency(_currency, _price):
-		ShowToast("羽毛不足", "warn")
+	purchaseInFlight = true
+	card.disabled = true
+	var _txId: String = DataMgr.Instance.NextRequestId("shopBuy")
+	var _offer := {
+		"goodsId": str(card.name),
+		"itemId": _itemId,
+		"qty": _qty,
+		"price": _price,
+		"currency": _currency,
+		"requireBagFit": false,
+	}
+	var _res: Dictionary = {}
+	if _currency == FEATHER_FALLBACK:
+		_res = await DataMgr.Instance.PurchaseFeatherGoodsAsync(_offer, _txId)
+	else:
+		_res = await DataMgr.Instance.PurchaseAsync(_offer, _txId)
+	if is_instance_valid(card):
+		card.disabled = false
+	if not is_instance_valid(self):
 		return
-	var granted: Dictionary = DataMgr.Instance.AddItem(_itemId, _qty)
-	if not bool(granted.get("ok", false)):
-		DataMgr.Instance.AddCurrency(_currency, _price)
-		ShowToast("物品发放失败", "warn")
+	purchaseInFlight = false
+	if not bool(_res.get("ok", false)):
+		RefreshFeatherLabel()
+		var _err := str(_res.get("error", ""))
+		if _err == "insufficientFunds":
+			ShowToast("羽毛不足", "warn")
+		elif _err == "overflowFull":
+			ShowToast("背包已满，无法购买", "warn")
+		elif _err == "invalidGoods":
+			ShowToast("该商品未配置", "warn")
+		elif _err == "notAuthed":
+			ShowToast("请先登录后购买", "warn")
+		elif bool(_res.get("charged", false)):
+			ShowToast("扣费成功但发放失败，请联系客服", "warn")
+		else:
+			ShowToast("物品发放失败", "warn")
 		return
 	if not commitShopChange(previous):
 		ShowToast("角色数据保存失败", "warn")
 		return
 	RefreshFeatherLabel()
-	ShowToast("已购买：" + str(DataMgr.Instance.Item(_itemId).get("name", _itemId)), "info")
+	var _grantedId := str(_res.get("item", _itemId))
+	ShowToast("已购买：" + str(DataMgr.Instance.Item(_grantedId).get("name", _grantedId)), "info")
 
 
 func beginShopChange() -> Dictionary:

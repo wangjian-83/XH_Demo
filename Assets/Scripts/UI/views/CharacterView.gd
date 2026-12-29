@@ -1493,7 +1493,7 @@ func IsUsableBuff(def: Dictionary) -> bool:
 # 使用增益或揭示物品 .
 func UseBuffItem(stack: Dictionary, def: Dictionary) -> void:
 	# 使用物品的结果 .
-	var _result: Dictionary = meta.UseFinalItem(str(stack.get("uid", "")))
+	var _result: Dictionary = await meta.UseFinalItem(str(stack.get("uid", "")))
 	if not bool(_result.get("ok", false)):
 		hintLabel.text = str(_result.get("message", "使用失败"))
 		Refresh()
@@ -1526,7 +1526,7 @@ func EquipStack(stack: Dictionary, def: Dictionary) -> void:
 	# 堆叠 uid .
 	var _uid := str(stack.get("uid", ""))
 	# 穿戴结果 .
-	var _result: Dictionary = meta.EquipFromStack(heroId, _uid)
+	var _result: Dictionary = await meta.EquipFromStack(heroId, _uid)
 	if not bool(_result.get("ok", false)):
 		hintLabel.text = str(_result.get("message", "穿戴失败"))
 		Refresh()

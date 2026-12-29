@@ -6,6 +6,8 @@ extends VBoxContainer
 ## 插件只在编辑器内工作, 游戏运行时不会加载这里.
 
 const STORE_SCRIPT := preload("res://Addons/EventEditor/EventGraphStore.gd")
+# 事件图画布脚本, 直角折线连线
+const EVENT_GRAPH_CANVAS := preload("res://Addons/EventEditor/EventGraphCanvas.gd")
 # 可搜索选择器, 与数据编辑器/随机地图面板同一款.
 const PICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd")
 
@@ -16,9 +18,9 @@ const KIND_DIALOGUE := "dialogue"
 # 动作节点在键与元数据里使用的种类名.
 const KIND_TRIGGER := "trigger"
 # 添加节点下拉可创建的类型顺序表.
-const ADD_TYPES := ["dialogue", "battle", "reward", "teleport", "imprison", "quest", "panel"]
+const ADD_TYPES := ["dialogue", "battle", "reward", "teleport", "imprison", "quest", "panel", "request"]
 # 与添加类型顺序对应的中文标签.
-const ADD_TYPE_LABELS := ["对话节点", "战斗触发", "奖励触发", "传送节点", "禁锢节点", "任务触发", "打开功能面板"]
+const ADD_TYPE_LABELS := ["对话节点", "战斗触发", "奖励触发", "传送节点", "禁锢节点", "任务触发", "打开功能面板", "交付请求"]
 ## 事件"打开功能面板", 面板编号 对应 参数键 与 候选来源表.
 ## 候选都读数据编辑器维护的 data 表; 事件里只做下拉选择.
 const PANEL_DEFS := {
@@ -121,6 +123,12 @@ var fTurns: SpinBox = null
 var fQuestId: Button = null
 # 任务属性栏, 材料爆率倍率数值框.
 var fLootBonus: SpinBox = null
+# 交付请求属性栏, 需求物品行容器与各行状态.
+var fReqItemsBox: VBoxContainer = null
+var fReqItemRows: Array = []
+# 交付请求属性栏, 物品不足与交付完成分支的对话选择器.
+var fPoorNode: Button = null
+var fDoneNode: Button = null
 # 面板属性栏, 面板编号下拉.
 var fPanelId: OptionButton = null
 # 面板属性栏, 面板参数候选下拉.
@@ -224,7 +232,7 @@ func BuildUi() -> void:
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(split)
 
-	graphEdit = GraphEdit.new()
+	graphEdit = EVENT_GRAPH_CANVAS.new() as GraphEdit
 	graphEdit.custom_minimum_size = Vector2(230, 260)
 	graphEdit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	graphEdit.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -243,6 +251,8 @@ func BuildUi() -> void:
 	graphEdit.node_selected.connect(OnNodeSelected)
 	graphEdit.node_deselected.connect(OnNodeDeselected)
 	graphEdit.end_node_move.connect(OnEndNodeMove)
+	graphEdit.connect("RouteEdited", Callable(self, "OnRouteEdited"))
+	graphEdit.connect("AnchorEdited", Callable(self, "OnAnchorEdited"))
 	split.add_child(graphEdit)
 
 	# 创建右侧属性栏的滚动容器.
@@ -523,6 +533,62 @@ func OnAddItem() -> void:
 		AddItemRow("", 1)
 
 
+## 交付请求需求物品一条 -- 物品选择器 + 数量 + 删除, 记录到 fReqItemRows.
+func AddReqItemRow(itemId: String, qty: int) -> void:
+	var _row := HBoxContainer.new()
+	_row.add_theme_constant_override("separation", 4)
+	# 物品选择器.
+	var _picker := PICKER.new()
+	_picker.Setup(TableCandidates("items"), itemId)
+	_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_picker.tooltip_text = "需求物品，来自数据编辑器的物品表"
+	_row.add_child(_picker)
+	# 需求数量输入框.
+	var _qty := SpinBox.new()
+	_qty.min_value = 1
+	_qty.max_value = 9999
+	_qty.step = 1.0
+	_qty.value = maxi(1, qty)
+	_qty.custom_minimum_size = Vector2(64, 0)
+	_row.add_child(_qty)
+	# 删除该需求行.
+	var _remove := Button.new()
+	_remove.text = "×"
+	_remove.pressed.connect(func() -> void:
+		if is_instance_valid(_row):
+			_row.get_parent().remove_child(_row)
+			_row.queue_free())
+	_row.add_child(_remove)
+	fReqItemsBox.add_child(_row)
+	fReqItemRows.append({"row": _row, "picker": _picker, "qty": _qty})
+
+
+# 添加一条空白需求物品行.
+func OnAddReqItem() -> void:
+	if fReqItemsBox != null:
+		AddReqItemRow("", 1)
+
+
+# 收集交付请求需求物品行, 空选择跳过.
+func CollectReqItems() -> Array:
+	var _out: Array = []
+	for _rawRow in fReqItemRows:
+		# 当前行状态字典
+		var _row := AsDict(_rawRow)
+		var _picker = _row.get("picker", null)
+		var _picked := ""
+		if _picker != null and _picker.has_method("GetCurrent"):
+			_picked = str(_picker.GetCurrent()).strip_edges()
+		if _picked.is_empty():
+			continue
+		var _qtyNode = _row.get("qty", null)
+		var _qty := 1
+		if _qtyNode is SpinBox:
+			_qty = maxi(1, int((_qtyNode as SpinBox).value))
+		_out.append({"Id": _picked, "Value": _qty})
+	return _out
+
+
 ## 当前事件图里的对话节点候选, key 为节点编号.
 func DialogueNodeCandidates() -> Array:
 	var _out: Array = []
@@ -682,6 +748,8 @@ func RebuildGraph() -> void:
 	for _rawKey in _triggers.keys():
 		_index = AddTriggerGraphNode(str(_rawKey), AsDict(_triggers[_rawKey]), _index)
 	ConnectFromData()
+	graphEdit.call("SetEdgeRoutes", AsDict(data.get("EditorRoutes", {})))
+	graphEdit.call("SetEdgeAnchors", AsDict(data.get("EditorAnchors", {})))
 	UpdateFileLabel()
 	SetStatus("节点 %d 个，动作 %d 个。" % [_nodes.size(), _triggers.size()])
 
@@ -750,7 +818,17 @@ func AddTriggerGraphNode(id: String, trigger: Dictionary, index: int) -> int:
 	_body.custom_minimum_size = Vector2(LABEL_WIDTH, 0)
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_graphNode.add_child(_body)
-	_graphNode.set_slot(0, _typeText != "root", 0, INPUT_COLOR, true, 0, OUTPUT_COLOR)
+	# 交付请求有三个输出分支, 其它动作节点只有一个输出口
+	var _requestOutput := _typeText == "request"
+	_graphNode.set_slot(0, _typeText != "root", 0, INPUT_COLOR, not _requestOutput, 0, OUTPUT_COLOR)
+	if _requestOutput:
+		# 读取三个分支目标文本
+		var _poorText := IdText(trigger.get("PoorNodeId", null))
+		var _doneText := IdText(trigger.get("DoneNodeId", null))
+		var _nextText := IdText(trigger.get("NextNodeId", null))
+		AddOutputRow(_graphNode, 1, "物品不足 → " + (_poorText if not _poorText.is_empty() else "（未连线）"))
+		AddOutputRow(_graphNode, 2, "交付完成 → " + (_doneText if not _doneText.is_empty() else "（未连线）"))
+		AddOutputRow(_graphNode, 3, "下一步 → " + (_nextText if not _nextText.is_empty() else "（未连线）"))
 	return RegisterGraphNode(_graphNode, KIND_TRIGGER, id, index)
 
 
@@ -831,6 +909,14 @@ func ConnectFromData() -> void:
 		# 查动作节点对应的图节点名字.
 		var _fromName := str(keyToName.get(MakeKey(KIND_TRIGGER, _triggerId), ""))
 		if _fromName.is_empty():
+			continue
+		# 交付请求按三个输出口连: 0 物品不足 / 1 交付完成 / 2 下一步
+		if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+			for _pair in [[0, "PoorNodeId"], [1, "DoneNodeId"], [2, "NextNodeId"]]:
+				# 当前分支的目标对话编号
+				var _branchId := IdText(_trigger.get(str(_pair[1]), null))
+				if not _branchId.is_empty():
+					ConnectNames(_fromName, int(_pair[0]), str(keyToName.get(MakeKey(KIND_DIALOGUE, _branchId), "")))
 			continue
 		# 读取动作的下一跳对话编号.
 		var _nextNode := IdText(_trigger.get("NextNodeId", null))
@@ -917,6 +1003,23 @@ func TriggerSummary(trigger: Dictionary) -> String:
 			# 读取任务编号.
 			var _questId := str(trigger.get("QuestId", "")).strip_edges()
 			_lines.append("任务编号：" + (_questId if not _questId.is_empty() else "（未配置）"))
+		"request":
+			# 交付请求摘要: 任务, 需求物品与两个结果分支
+			var _requestQuest := str(trigger.get("QuestId", "")).strip_edges()
+			_lines.append("任务编号：" + (_requestQuest if not _requestQuest.is_empty() else "（未配置）"))
+			var _reqTexts: Array = []
+			for _entry in AsArray(trigger.get("ReqItems", [])):
+				# 单条需求物品
+				var _reqRow := AsDict(_entry)
+				var _reqId := str(_reqRow.get("Id", "")).strip_edges()
+				if _reqId.is_empty():
+					continue
+				_reqTexts.append("%s×%d" % [_reqId, maxi(1, int(_reqRow.get("Value", 1)))])
+			_lines.append("需求物品：" + (" / ".join(_reqTexts) if not _reqTexts.is_empty() else "（按任务自身需求）"))
+			var _poorId := IdText(trigger.get("PoorNodeId", null))
+			var _doneId := IdText(trigger.get("DoneNodeId", null))
+			_lines.append("物品不足：" + (_poorId if not _poorId.is_empty() else "（未配置）"))
+			_lines.append("交付完成：" + (_doneId if not _doneId.is_empty() else "（未配置）"))
 		"constraint":
 			# 读取约束条目数组.
 			var _constraints := AsArray(trigger.get("Constraints", []))
@@ -1034,15 +1137,29 @@ func OnConnectionRequest(fromNode: StringName, fromPort: int, toNode: StringName
 		return
 	# from port 是输出口序号 (0 起, 跳过无输出的槽), 不是 GraphNode 的槽位号.
 	if _sourceKind == KIND_TRIGGER:
-		if fromPort != 0:
-			return
 		# 读取动作节点表.
 		var _triggers := AsDict(data.get("EditorTriggers", {}))
 		if not _triggers.has(_sourceId):
 			return
 		# 取源动作节点数据.
 		var _trigger := AsDict(_triggers[_sourceId])
-		if _targetKind == KIND_DIALOGUE:
+		if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+			# 交付请求三个输出口分别写物品不足 / 交付完成 / 下一步
+			if _targetKind != KIND_DIALOGUE:
+				SetStatus("交付请求的分支只能连到对话节点。")
+				return
+			match fromPort:
+				0:
+					_trigger["PoorNodeId"] = _targetId
+				1:
+					_trigger["DoneNodeId"] = _targetId
+				2:
+					_trigger["NextNodeId"] = _targetId
+				_:
+					return
+		elif fromPort != 0:
+			return
+		elif _targetKind == KIND_DIALOGUE:
 			_trigger["NextNodeId"] = _targetId
 			_trigger["NextTriggerId"] = null
 		# 目标为动作节点时写入下一跳动作并清空对话编号.
@@ -1117,10 +1234,23 @@ func OnDisconnectionRequest(fromNode: StringName, fromPort: int, toNode: StringN
 		if _triggers.has(_triggerId):
 			# 取源动作节点数据.
 			var _trigger := AsDict(_triggers[_triggerId])
-			if _targetKind == KIND_DIALOGUE and IdText(_trigger.get("NextNodeId", null)) == _targetId:
-				_trigger["NextNodeId"] = null
-			if _targetKind == KIND_TRIGGER and IdText(_trigger.get("NextTriggerId", null)) == _targetId:
-				_trigger["NextTriggerId"] = null
+			if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+				# 交付请求按输出口清掉对应分支
+				match fromPort:
+					0:
+						if IdText(_trigger.get("PoorNodeId", null)) == _targetId:
+							_trigger["PoorNodeId"] = null
+					1:
+						if IdText(_trigger.get("DoneNodeId", null)) == _targetId:
+							_trigger["DoneNodeId"] = null
+					2:
+						if IdText(_trigger.get("NextNodeId", null)) == _targetId:
+							_trigger["NextNodeId"] = null
+			else:
+				if _targetKind == KIND_DIALOGUE and IdText(_trigger.get("NextNodeId", null)) == _targetId:
+					_trigger["NextNodeId"] = null
+				if _targetKind == KIND_TRIGGER and IdText(_trigger.get("NextTriggerId", null)) == _targetId:
+					_trigger["NextTriggerId"] = null
 		# 断开图上连线并刷新侧栏, 非对话节点在此返回.
 		DisconnectConnection({"fromNode": fromNode, "fromPort": fromPort, "toNode": toNode, "toPort": toPort})
 		RefreshSidebar()
@@ -1326,6 +1456,10 @@ func DeleteKeys(keys: Array) -> void:
 		var _trigger := AsDict(_triggers[_rawKey])
 		if _removedNodes.has(IdText(_trigger.get("NextNodeId", null))):
 			_trigger["NextNodeId"] = null
+		if _removedNodes.has(IdText(_trigger.get("PoorNodeId", null))):
+			_trigger["PoorNodeId"] = null
+		if _removedNodes.has(IdText(_trigger.get("DoneNodeId", null))):
+			_trigger["DoneNodeId"] = null
 		if _removedTriggers.has(IdText(_trigger.get("NextTriggerId", null))):
 			_trigger["NextTriggerId"] = null
 	# 起始节点被删或失效时改选第一个对话节点.
@@ -1375,6 +1509,11 @@ func ClearSidebar() -> void:
 	fTurns = null
 	fQuestId = null
 	fLootBonus = null
+	# 清空交付请求属性栏的字段引用.
+	fReqItemsBox = null
+	fReqItemRows.clear()
+	fPoorNode = null
+	fDoneNode = null
 	fPanelId = null	# 清空面板属性栏的参数相关引用.
 	fPanelArg = null
 	fPanelArgBox = null
@@ -2188,6 +2327,42 @@ func BuildTriggerSidebar() -> void:
 			fLootBonus.step = 0.1
 			fLootBonus.value = maxf(1.0, snappedf(float(_trigger.get("LootBonus", 2.0)), 0.1))
 			propsBox.add_child(fLootBonus)
+		"request":
+			# 交付请求节点的说明标签.
+			var _reqHint := Label.new()
+			_reqHint.text = "触发后校验任务与需求物品：背包不足走物品不足分支，交付成功走交付完成分支；需求物品留空时按任务自身收集需求。"
+			_reqHint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_reqHint.add_theme_font_size_override("font_size", 12)
+			_reqHint.modulate = Color(0.7, 0.8, 0.9)
+			propsBox.add_child(_reqHint)
+			# 任务选择器上方的标签.
+			var _questLabel := Label.new()
+			_questLabel.text = "任务"
+			_questLabel.add_theme_font_size_override("font_size", 13)
+			propsBox.add_child(_questLabel)
+			fQuestId = AddTablePicker("quests", str(_trigger.get("QuestId", "")), "任务")
+			# 物品不足分支选择器.
+			var _poorLabel := Label.new()
+			_poorLabel.text = "物品不足分支（对话节点）"
+			_poorLabel.add_theme_font_size_override("font_size", 13)
+			propsBox.add_child(_poorLabel)
+			fPoorNode = AddDialoguePicker(IdText(_trigger.get("PoorNodeId", null)))
+			# 交付完成分支选择器.
+			var _doneLabel := Label.new()
+			_doneLabel.text = "交付完成分支（对话节点）"
+			_doneLabel.add_theme_font_size_override("font_size", 13)
+			propsBox.add_child(_doneLabel)
+			fDoneNode = AddDialoguePicker(IdText(_trigger.get("DoneNodeId", null)))
+			# 需求物品行容器与每行选择器.
+			AddRowSectionTitle("需求物品（留空按任务收集需求）")
+			fReqItemsBox = VBoxContainer.new()
+			fReqItemsBox.add_theme_constant_override("separation", 4)
+			propsBox.add_child(fReqItemsBox)
+			for _entry in AsArray(_trigger.get("ReqItems", [])):
+				# 当前需求物品行
+				var _reqRow := AsDict(_entry)
+				AddReqItemRow(str(_reqRow.get("Id", "")), maxi(1, int(_reqRow.get("Value", 1))))
+			AddButton(propsBox, "添加需求物品", OnAddReqItem)
 		"panel":
 			# 功能面板节点的说明标签.
 			var _panelHint := Label.new()
@@ -2342,6 +2517,14 @@ func ApplyTrigger() -> void:
 		"quest":
 			_trigger["QuestId"] = PickerValue(fQuestId)
 			_trigger["LootBonus"] = maxf(1.0, snappedf(float(fLootBonus.value) if fLootBonus != null else 2.0, 0.1))
+		"request":
+			# 写回交付请求的任务, 需求物品与两个分支
+			_trigger["QuestId"] = PickerValue(fQuestId)
+			_trigger["ReqItems"] = CollectReqItems()
+			var _poorId := PickerValue(fPoorNode)
+			_trigger["PoorNodeId"] = null if _poorId.is_empty() else _poorId
+			var _doneId := PickerValue(fDoneNode)
+			_trigger["DoneNodeId"] = null if _doneId.is_empty() else _doneId
 		"panel":
 			# 从面板编号下拉读取当前选中的面板标识.
 			var _panelId := ""
@@ -2444,6 +2627,97 @@ func OnSaveFileSelected(filePath: String) -> void:
 	WriteFile(filePath)
 
 
+# 画布上拖拽调整连线走向后写回图数据
+func OnRouteEdited(edgeKey: String, points: Array) -> void:
+	# 当前事件图数据
+	var _routes := AsDict(data.get("EditorRoutes", {}))
+	if points.is_empty():
+		_routes.erase(edgeKey)
+	else:
+		_routes[edgeKey] = points
+	if _routes.is_empty():
+		data.erase("EditorRoutes")
+	else:
+		data["EditorRoutes"] = _routes
+	SetStatus("已调整连线走向，保存后生效。")
+
+
+# 画布上拖拽连线端点锚点后写回图数据
+func OnAnchorEdited(edgeKey: String, anchors: Dictionary) -> void:
+	# 当前锚点表
+	var _all := AsDict(data.get("EditorAnchors", {}))
+	if anchors.is_empty():
+		_all.erase(edgeKey)
+	else:
+		_all[edgeKey] = anchors
+	if _all.is_empty():
+		data.erase("EditorAnchors")
+	else:
+		data["EditorAnchors"] = _all
+	SetStatus("已调整连线连接点，保存后生效。")
+
+
+# 清理已不存在连线对应的手工走向与端点锚点
+func PruneEdgeRoutes() -> void:
+	# 当前手工走向表
+	var _routes := AsDict(data.get("EditorRoutes", {}))
+	# 当前端点锚点表
+	var _anchors := AsDict(data.get("EditorAnchors", {}))
+	if _routes.is_empty() and _anchors.is_empty():
+		return
+	# 当前数据里仍存在的连线键集合
+	var _valid: Dictionary = {}
+	var _nodes := AsDict(data.get("Nodes", {}))
+	for _rawKey in _nodes.keys():
+		var _id := str(_rawKey)
+		var _node := AsDict(_nodes[_rawKey])
+		var _options := AsArray(_node.get("Options", []))
+		if _options.is_empty():
+			var _next := IdText(_node.get("NextNodeId", null))
+			if not _next.is_empty():
+				_valid[STORE_SCRIPT.EdgeRouteKey("dialogue", _id, 0, "dialogue", _next, 0)] = true
+		else:
+			for _i in range(_options.size()):
+				var _option := AsDict(_options[_i])
+				var _nextNode := IdText(_option.get("NextNodeId", null))
+				if not _nextNode.is_empty():
+					_valid[STORE_SCRIPT.EdgeRouteKey("dialogue", _id, _i, "dialogue", _nextNode, 0)] = true
+				var _nextTrigger := IdText(_option.get("TriggerEventId", null))
+				if not _nextTrigger.is_empty():
+					_valid[STORE_SCRIPT.EdgeRouteKey("dialogue", _id, _i, "trigger", _nextTrigger, 0)] = true
+	var _triggers := AsDict(data.get("EditorTriggers", {}))
+	for _rawKey in _triggers.keys():
+		var _id := str(_rawKey)
+		var _trigger := AsDict(_triggers[_rawKey])
+		# 交付请求的三个分支各占一个输出口
+		if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+			for _pair in [[0, "PoorNodeId"], [1, "DoneNodeId"], [2, "NextNodeId"]]:
+				var _branchId := IdText(_trigger.get(str(_pair[1]), null))
+				if not _branchId.is_empty():
+					_valid[STORE_SCRIPT.EdgeRouteKey("trigger", _id, int(_pair[0]), "dialogue", _branchId, 0)] = true
+			continue
+		var _nextNode := IdText(_trigger.get("NextNodeId", null))
+		if not _nextNode.is_empty():
+			_valid[STORE_SCRIPT.EdgeRouteKey("trigger", _id, 0, "dialogue", _nextNode, 0)] = true
+		var _nextTrigger := IdText(_trigger.get("NextTriggerId", null))
+		if not _nextTrigger.is_empty():
+			_valid[STORE_SCRIPT.EdgeRouteKey("trigger", _id, 0, "trigger", _nextTrigger, 0)] = true
+	for _routeKey in _routes.keys():
+		if not _valid.has(str(_routeKey)):
+			_routes.erase(_routeKey)
+	if _routes.is_empty():
+		data.erase("EditorRoutes")
+	else:
+		data["EditorRoutes"] = _routes
+	for _anchorKey in _anchors.keys():
+		if not _valid.has(str(_anchorKey)):
+			_anchors.erase(_anchorKey)
+	if _anchors.is_empty():
+		data.erase("EditorAnchors")
+	else:
+		data["EditorAnchors"] = _anchors
+
+
 # 校验目标路径后写入事件图, 并展示校验结果.
 func WriteFile(filePath: String) -> void:
 	# 统一目标路径的斜杠分隔符.
@@ -2454,6 +2728,8 @@ func WriteFile(filePath: String) -> void:
 	if not _normalized.to_lower().ends_with(".json"):
 		_normalized += ".json"
 	SyncPositions()
+	# 写盘前清掉已断开连线残留的手工走向
+	PruneEdgeRoutes()
 	# 写文件前把当前标签同步到数据与输入框.
 	var _tag := CurrentTag()
 	tagEdit.text = _tag

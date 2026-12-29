@@ -95,7 +95,7 @@ func Run() -> void:
 		]],
 		"lootCount": 1,
 	})
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	Check(bool(_result.get("victory", false)), "防守方胜利")
 	Check(bool(_result.get("playerVictory", false)), "标记为玩家胜利")
 	Check((_result.get("rewards", []) as Array).size() == 2, "防守胜利也发战利品")

@@ -1,7 +1,9 @@
 @tool
 extends VBoxContainer
 
-## 天赋节点网格. 一行一个激活等级, 5 个节点格, 以及添加和删除按钮.
+## 天赋节点网格. 一行一个激活等级加 5 个节点格.
+## 等级行不写死: 按数据里的等级升序排出, 网格下方的按钮可新增等级行.
+## 点击节点格直接打开节点选择面板: 已填格换节点, 空格补节点, 面板首项可清空该格.
 ## 数据形状是数组, 每项包含 level 和 nodeIds 两个键, 只保存有节点的行.
 
 signal Changed(value: Variant)
@@ -11,44 +13,50 @@ const QUESTTARGETPICKER := preload("res://Addons/DataEditor/QuestTargetPicker.gd
 
 # 每行最多可放的节点格数量
 const SLOT_COUNT := 5
-# 未提供等级列表时使用的默认激活等级
-const DEFAULT_LEVELS := [1, 4, 7, 10, 13, 16, 20, 24, 28, 30]
 
-# 选中状态的金色
+# 清空当前格选项的存储键
+const CLEAR_KEY := ""
+# 清空当前格选项的显示文字
+const CLEAR_LABEL := "（清空此格）"
+
+# 节点格背景色
+const C_CELL := Color(0.13, 0.15, 0.19)
+# 悬停节点格背景色
+const C_HOVER := Color(0.19, 0.21, 0.26)
+# 按下节点格背景色
+const C_PRESSED := Color(0.36, 0.31, 0.15)
+# 普通边框色
+const C_BORDER := Color(0.28, 0.31, 0.36)
+# 悬停与按下时的金色边框
 const C_GOLD := Color(0.85, 0.75, 0.45)
 # 普通文字颜色
 const C_TEXT := Color(0.85, 0.87, 0.9)
-# 节点格背景色
-const C_CELL := Color(0.13, 0.15, 0.19)
-# 选中节点格背景色
-const C_SELECTED := Color(0.36, 0.31, 0.15)
-# 节点格边框色
-const C_BORDER := Color(0.28, 0.31, 0.36)
+# 空格占位文字颜色
+const C_MUTED := Color(0.5, 0.53, 0.58)
 
 # 当前编辑的天赋行数据数组
 var value: Array = []
 # 可选天赋节点候选列表
 var candidates: Array = []
-# 要显示的激活等级列表
-var levels: Array = []
 
+# 等级行容器
+var rowsBox: VBoxContainer = null
+# 网格下方的新增等级行按钮
+var addRowButton: Button = null
 # 已构建的行控件信息列表
 var rows: Array = []
-# 当前选中节点所在行索引, 负数为未选中
-var selectedRow := -1
-# 当前选中节点所在格索引, 负数为未选中
-var selectedSlot := -1
 # 节点选择弹窗实例
 var picker = null
 # 等待接收选择结果的行索引
 var pendingRow := -1
+# 等待接收选择结果的格索引
+var pendingSlot := -1
 
 
-# 初始化编辑器, 保存候选节点和等级列表后重建界面
-func Setup(pvalue: Variant, pcandidates: Array, plevels: Array) -> void:
+# 初始化编辑器, 保存候选节点后重建界面
+func Setup(pvalue: Variant, pcandidates: Array) -> void:
 	value = NormalizeValue(pvalue)
 	candidates = (pcandidates as Array).duplicate() if pcandidates is Array else []
-	levels = (plevels as Array).duplicate() if plevels is Array and not (plevels as Array).is_empty() else DEFAULT_LEVELS.duplicate()
 	Rebuild()
 
 
@@ -84,53 +92,61 @@ func Rebuild() -> void:
 		remove_child(_child)
 		_child.queue_free()
 	rows.clear()
-	selectedRow = -1
-	selectedSlot = -1
+	rowsBox = null
+	addRowButton = null
 	picker = null
 	pendingRow = -1
-	add_theme_constant_override("separation", 3)
+	pendingSlot = -1
+	add_theme_constant_override("separation", 6)
+	# 等级行容器, 新增行也加到这里
+	rowsBox = VBoxContainer.new()
+	rowsBox.add_theme_constant_override("separation", 3)
+	rowsBox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(rowsBox)
 	# 按等级整理好的行状态列表
 	var _states := BuildRowStates()
 	# 按下标逐行构建界面
 	for _index in range(_states.size()):
 		BuildRow(_index, _states[_index])
+	# 网格下方的新增等级行按钮
+	addRowButton = Button.new()
+	addRowButton.text = "＋ 新增等级行"
+	addRowButton.tooltip_text = "新增一行激活等级和天赋节点，等级和节点都可改"
+	addRowButton.focus_mode = Control.FOCUS_NONE
+	addRowButton.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	addRowButton.pressed.connect(OnAddRowPressed)
+	add_child(addRowButton)
 	BuildPicker()
 	RefreshAll()
 
 
-# 按等级列表和额外等级整理每一行的初始状态
+# 按数据里已有的等级升序整理每一行的初始状态
 func BuildRowStates() -> Array:
 	# 等级到节点编号数组的映射
 	var _byLevel: Dictionary = {}
 	# 遍历已有数据, 按等级收集节点编号
 	for _row in value:
 		_byLevel[int((_row as Dictionary).get("level", 1))] = ((_row as Dictionary).get("nodeIds", []) as Array).duplicate()
+	# 已有等级升序排列
+	var _keys: Array = _byLevel.keys()
+	_keys.sort()
 	# 最终的行状态数组
 	var _states: Array = []
-	# 先按等级列表顺序生成行
-	for _level in levels:
-		# 当前等级的整数键
-		var _key := int(_level)
-		# 该等级对应的节点编号副本
-		var _ids: Array = _byLevel.get(_key, [])
-		_byLevel.erase(_key)
-		_states.append({"level": _key, "nodeIds": _ids})
-	# 追加不在等级列表里的额外等级行
-	for _key in _byLevel.keys():
+	for _key in _keys:
 		_states.append({"level": int(_key), "nodeIds": _byLevel[_key]})
 	return _states
 
 
-# 构建单行控件, 含等级输入框, 节点格和添加删除按钮
+# 构建单行控件, 含等级输入框和 5 个可点选的节点格
 func BuildRow(index: int, state: Dictionary) -> void:
 	# 行容器
 	var _line := HBoxContainer.new()
 	_line.add_theme_constant_override("separation", 4)
-	add_child(_line)
+	rowsBox.add_child(_line)
 	# 激活等级输入框
 	var _levelEdit := LineEdit.new()
 	_levelEdit.text = str(int(state.get("level", 1)))
-	_levelEdit.custom_minimum_size = Vector2(56, 0)
+	_levelEdit.custom_minimum_size = Vector2(46, 0)
 	_levelEdit.max_length = 3
 	_levelEdit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_levelEdit.tooltip_text = "激活等级"
@@ -146,7 +162,7 @@ func BuildRow(index: int, state: Dictionary) -> void:
 	_line.add_child(_levelEdit)
 	# 本行的节点格按钮数组
 	var _slots: Array = []
-	# 按固定数量创建节点格
+	# 按固定数量创建节点格, 点格子直接打开节点选择面板
 	for _slotIndex in range(SLOT_COUNT):
 		# 当前节点格按钮
 		var _slot := Button.new()
@@ -156,21 +172,13 @@ func BuildRow(index: int, state: Dictionary) -> void:
 		_slot.pressed.connect(OnSlotPressed.bind(index, _slotIndex))
 		_line.add_child(_slot)
 		_slots.append(_slot)
-	# 添加节点按钮
-	var _add := Button.new()
-	_add.text = "+"
-	_add.tooltip_text = "添加天赋节点（每行最多 5 个）"
-	_add.custom_minimum_size = Vector2(30, 0)
-	_add.focus_mode = Control.FOCUS_NONE
-	_add.pressed.connect(OnAddPressed.bind(index))
-	_line.add_child(_add)
-	# 删除选中节点按钮
+	# 删除整行按钮
 	var _remove := Button.new()
-	_remove.text = "X"
-	_remove.tooltip_text = "删除选中的天赋节点"
-	_remove.custom_minimum_size = Vector2(30, 0)
+	_remove.text = "×"
+	_remove.tooltip_text = "删除该等级行"
+	_remove.custom_minimum_size = Vector2(24, 0)
 	_remove.focus_mode = Control.FOCUS_NONE
-	_remove.pressed.connect(OnRemovePressed.bind(index))
+	_remove.pressed.connect(OnRemoveRowPressed.bind(index))
 	_line.add_child(_remove)
 	# 记录本行控件引用, 供刷新和事件处理使用
 	rows.append({
@@ -178,7 +186,6 @@ func BuildRow(index: int, state: Dictionary) -> void:
 		"nodeIds": (state.get("nodeIds", []) as Array).duplicate(),
 		"levelEdit": _levelEdit,
 		"slots": _slots,
-		"add": _add,
 		"remove": _remove,
 	})
 
@@ -200,63 +207,97 @@ func BuildPicker() -> void:
 	_holder.add_child(picker)
 
 
-# 点击添加按钮时打开节点选择弹窗
-func OnAddPressed(index: int) -> void:
-	# 当前行控件信息
-	var _row: Dictionary = rows[index]
-	if (_row.get("nodeIds", []) as Array).size() >= SLOT_COUNT or picker == null:
+# 点击行尾 × 时删除整行等级和节点
+func OnRemoveRowPressed(index: int) -> void:
+	if index < 0 or index >= rows.size():
 		return
-	# 当前行的添加按钮
-	var _button: Button = _row.get("add")
+	rows.remove_at(index)
+	EmitValue()
+	Rebuild()
+
+
+# 点击网格下方按钮时新增一行空的等级行
+func OnAddRowPressed() -> void:
+	if rowsBox == null:
+		return
+	# 新行默认等级取现有最大等级加一
+	var _maxLevel := 0
+	for _row in rows:
+		_maxLevel = maxi(_maxLevel, int((_row as Dictionary).get("level", 1)))
+	# 新行下标
+	var _index := rows.size()
+	BuildRow(_index, {"level": _maxLevel + 1, "nodeIds": []})
+	RefreshRow(_index)
+
+
+# 点击节点格时按该格行列打开节点选择面板
+func OnSlotPressed(index: int, slotIndex: int) -> void:
+	if picker == null:
+		return
+	# 当前行的控件信息
+	var _row: Dictionary = rows[index]
+	# 当前行的节点编号数组
+	var _ids: Array = _row.get("nodeIds", [])
+	# 点已填格换该格节点, 点空格补到行尾
+	var _targetSlot := mini(slotIndex, _ids.size())
+	# 本行其它格已占用的节点编号, 不重复提供
+	var _used: Array = []
+	for _slotNumber in range(_ids.size()):
+		if _slotNumber != _targetSlot:
+			_used.append(str(_ids[_slotNumber]))
+	# 本次弹窗的候选列表
+	var _options: Array = []
+	if _targetSlot < _ids.size():
+		_options.append({"key": CLEAR_KEY, "id": "", "tag": "", "label": CLEAR_LABEL, "row": {}})
+	for _candidate in candidates:
+		if not (_candidate is Dictionary):
+			continue
+		# 候选节点的存储键
+		var _candidateKey := str((_candidate as Dictionary).get("key", ""))
+		if not _used.has(_candidateKey):
+			_options.append(_candidate)
 	pendingRow = index
-	picker.global_position = _button.get_screen_position() + Vector2(0, _button.size.y + 2)
+	pendingSlot = _targetSlot
+	picker.candidates = _options
+	picker.current = str(_ids[_targetSlot]) if _targetSlot < _ids.size() else ""
+	# 面板贴在被点击的节点格下方
+	var _slot: Button = _row.get("slots")[slotIndex]
+	picker.global_position = _slot.get_screen_position() + Vector2(0, _slot.size.y + 2)
 	picker.Open()
 
 
-# 选择节点后追加到对应行并刷新
+# 选择节点后替换或追加到对应行并刷新
 func OnNodePicked(pickedKey: String) -> void:
-	# 记录选择前等待的行索引
+	# 记录选择前等待的行和格索引
 	var _rowIndex := pendingRow
+	var _slotIndex := pendingSlot
 	pendingRow = -1
-	if _rowIndex < 0 or _rowIndex >= rows.size() or pickedKey.is_empty():
+	pendingSlot = -1
+	if _rowIndex < 0 or _rowIndex >= rows.size():
 		return
 	# 目标行的控件信息
 	var _row: Dictionary = rows[_rowIndex]
 	# 目标行的节点编号数组
 	var _ids: Array = _row.get("nodeIds", [])
-	if _ids.size() >= SLOT_COUNT or _ids.has(pickedKey):
+	# 目标格是否已有节点
+	var _hasSlot := _slotIndex >= 0 and _slotIndex < _ids.size()
+	# 选了清空项时移除该格节点
+	if pickedKey.is_empty():
+		if _hasSlot:
+			_ids.remove_at(_slotIndex)
+			EmitValue()
+			RefreshRow(_rowIndex)
 		return
-	_ids.append(pickedKey)
+	if _hasSlot:
+		if str(_ids[_slotIndex]) == pickedKey:
+			return
+		_ids[_slotIndex] = pickedKey
+	elif _ids.size() < SLOT_COUNT and not _ids.has(pickedKey):
+		_ids.append(pickedKey)
+	else:
+		return
 	EmitValue()
 	RefreshRow(_rowIndex)
-
-
-# 点击节点格时切换选中状态
-func OnSlotPressed(rowIndex: int, slotIndex: int) -> void:
-	# 当前行的控件信息
-	var _row: Dictionary = rows[rowIndex]
-	if slotIndex >= (_row.get("nodeIds", []) as Array).size():
-		return
-	selectedRow = rowIndex
-	selectedSlot = slotIndex
-	RefreshAll()
-
-
-# 删除当前行选中的节点并刷新
-func OnRemovePressed(rowIndex: int) -> void:
-	if selectedRow != rowIndex or selectedSlot < 0:
-		return
-	# 当前行的控件信息
-	var _row: Dictionary = rows[rowIndex]
-	# 当前行的节点编号数组
-	var _ids: Array = _row.get("nodeIds", [])
-	if selectedSlot >= _ids.size():
-		return
-	_ids.remove_at(selectedSlot)
-	selectedRow = -1
-	selectedSlot = -1
-	EmitValue()
-	RefreshAll()
 
 
 # 刷新所有行的显示状态
@@ -266,7 +307,7 @@ func RefreshAll() -> void:
 		RefreshRow(_index)
 
 
-# 刷新单行的节点格文字, 样式和按钮可用状态
+# 刷新单行的节点格文字, 样式和提示
 func RefreshRow(index: int) -> void:
 	if index < 0 or index >= rows.size():
 		return
@@ -282,32 +323,37 @@ func RefreshRow(index: int) -> void:
 		var _slot: Button = _slots[_slotIndex]
 		# 该格是否已有节点
 		var _filled := _slotIndex < _ids.size()
-		_slot.disabled = not _filled
-		_slot.text = NodeLabel(str(_ids[_slotIndex])) if _filled else ""
-		# 该格是否处于选中状态
-		var _selected := _filled and selectedRow == index and selectedSlot == _slotIndex
-		ApplySlotStyle(_slot, _selected)
-	# 本行是否存在有效选中格
-	var _hasSelection := selectedRow == index and selectedSlot >= 0 and selectedSlot < _ids.size()
-	(_row.get("add") as Button).disabled = _ids.size() >= SLOT_COUNT
-	(_row.get("remove") as Button).disabled = not _hasSelection
+		# 该格已有节点时显示的节点名称
+		var _label := NodeLabel(str(_ids[_slotIndex])) if _filled else ""
+		_slot.disabled = false
+		_slot.text = _label if _filled else "＋"
+		_slot.tooltip_text = (_label + "\n点击更换节点，可选清空此格") if _filled else "点击选择天赋节点"
+		ApplySlotStyle(_slot, _filled)
 
 
-# 根据选中状态给节点格应用背景边框和文字颜色
-func ApplySlotStyle(button: Button, selected: bool) -> void:
+# 按已填或空格状态给节点格应用背景, 边框和文字颜色
+func ApplySlotStyle(button: Button, filled: bool) -> void:
+	button.add_theme_stylebox_override("normal", SlotStyle(C_CELL, C_BORDER))
+	button.add_theme_stylebox_override("hover", SlotStyle(C_HOVER, C_GOLD))
+	button.add_theme_stylebox_override("pressed", SlotStyle(C_PRESSED, C_GOLD))
+	button.add_theme_stylebox_override("focus", SlotStyle(C_CELL, C_BORDER))
+	button.add_theme_color_override("font_color", C_TEXT if filled else C_MUTED)
+	button.add_theme_color_override("font_hover_color", C_TEXT if filled else C_GOLD)
+	button.add_theme_color_override("font_pressed_color", C_GOLD)
+
+
+# 生成指定背景和边框颜色的节点格样式盒
+func SlotStyle(background: Color, border: Color) -> StyleBoxFlat:
 	# 节点格样式盒
 	var _style := StyleBoxFlat.new()
-	_style.bg_color = C_SELECTED if selected else C_CELL
-	_style.border_color = C_GOLD if selected else C_BORDER
+	_style.bg_color = background
+	_style.border_color = border
 	_style.set_border_width_all(1)
 	_style.set_corner_radius_all(3)
-	# 四种状态统一使用同一套样式盒, 选中文字金色, 禁用文字透明
-	button.add_theme_stylebox_override("normal", _style)
-	button.add_theme_stylebox_override("disabled", _style)
-	button.add_theme_stylebox_override("hover", _style)
-	button.add_theme_stylebox_override("pressed", _style)
-	button.add_theme_color_override("font_color", C_GOLD if selected else C_TEXT)
-	button.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0))
+	# 收窄左右内边距, 给 4 字节点名留出显示宽度
+	_style.content_margin_left = 2.0
+	_style.content_margin_right = 2.0
+	return _style
 
 
 # 按节点编号查找显示名称, 找不到时返回编号本身

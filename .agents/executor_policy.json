@@ -1,0 +1,12 @@
+{
+  "comment": "执行者严格模式策略。mode=strictUnlessTrusted：模型名命中 trustedModelPatterns 的走普通门禁，其余（含未知/auto）一律走严格门禁（fail-safe）。",
+  "mode": "strictUnlessTrusted",
+  "trustedModelPatterns": ["claude", "opus", "sonnet", "gpt"],
+  "strictModelPatterns": ["gemini", "helium"],
+  "contractReinjectEvery": 15,
+  "scopeFileName": "scope.json",
+  "reportFileName": "round_report.md",
+  "reportRequiredSections": ["基线", "改动文件", "测试结果", "未完成", "需拍板"],
+  "forbiddenBroadScopePatterns": ["*", "**", "**/*", "Assets/**", "Assets/*", "Assets/Scripts/**", "Assets/Scripts/*", "XunHuanServer/**", "XunHuanServer/src/**", "XunHuanServer/src/*"],
+  "runtimePrefixes": ["Assets/", "Addons/", "Modules/", "XunHuanServer/src/"]
+}

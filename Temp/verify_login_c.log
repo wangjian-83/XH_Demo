@@ -1,0 +1,11 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 616.92 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5060 Ti
+
+PERF 记录器开 f=0 log=E:/GodotProject/WebGameGD/XunHuanGD/Temp/verify_login_c/Godot/app_userdata/《循环》/perf/hitch_2026-12-27 22-29-09.csv 调试器=false 打印=false
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+PERF 统计 帧=10033 平时=16.67ms 窗口最差=16.86ms 尖峰=4 抖动=1 log=E:/GodotProject/WebGameGD/XunHuanGD/Temp/verify_login_c/Godot/app_userdata/《循环》/perf/hitch_2026-12-27 22-29-09.csv
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 15 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)

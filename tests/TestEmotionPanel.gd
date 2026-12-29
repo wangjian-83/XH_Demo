@@ -160,11 +160,11 @@ func TestSaveAndBackup(page: Control, realText: String) -> void:
 	Check(int(_savedThresholds.get("happy", -1)) == 77, "写回后 thresholds.happy = 77")
 	Check(int(_savedThresholds.get("angry", -1)) == 60, "其它阈值原样保留（angry 60）")
 	Check(typeof(_savedDict.get("decayPerMinute", null)) == TYPE_FLOAT,
-		"decay_per_minute 仍按浮点写盘")
+		"decayPerMinute 仍按浮点写盘")
 	# JSON.parse_string 看不出整数（4.5 把所有数字读成 float），类型保持直接断言写盘文本：
 	# 整数字段不带 .0，浮点字段保留 .0， untouched 字段的数字格式原样。
-	Check(_savedText.contains("\"reunion_days\": 3\n"), "reunion_days 写盘仍是整数 3（无 .0 漂移）")
-	Check(_savedText.contains("\"decay_per_minute\": 2.0"), "decay_per_minute 写盘仍是 2.0")
+	Check(_savedText.contains("\"reunionDays\": 3\n"), "reunionDays 写盘仍是整数 3（无 .0 漂移）")
+	Check(_savedText.contains("\"decayPerMinute\": 2.0"), "decayPerMinute 写盘仍是 2.0")
 	Check(_savedText.contains("\"angry\": 60,"), "thresholds 整数写盘不带 .0（angry 60）")
 	var _savedEvents: Dictionary = _savedDict.get("events", {})
 	var _gift: Dictionary = _savedEvents.get("gift", {})

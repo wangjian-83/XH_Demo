@@ -13,6 +13,6 @@ func LoadRemote() -> Dictionary:
 	return {"ok": false, "error": "notImplemented"}
 
 
-# 上传存档 .
-func Upload(_rev: int, _body: Dictionary) -> Dictionary:
+# 上传存档 , requestId 为可选幂等请求号 .
+func Upload(_rev: int, _body: Dictionary, _requestId: String = "") -> Dictionary:
 	return {"ok": false, "error": "notImplemented"}

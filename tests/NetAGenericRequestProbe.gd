@@ -171,7 +171,7 @@ func TestLegacyEndpoints() -> void:
 	var _calls := _transport.calls
 	Check(_calls.size() == 3, "三端点共三条调用")
 	if _calls.size() == 3:
-		Check(int(_calls[1].get("method", -1)) == HTTPClient.METHOD_GET and str(_calls[1].get("path")) == "/save", "get_save GET /save")
+		Check(int(_calls[1].get("method", -1)) == HTTPClient.METHOD_GET and (str(_calls[1].get("path")) == "/save" or str(_calls[1].get("path")).begins_with("/save?")), "get_save GET /save")
 		Check(int(_calls[2].get("method", -1)) == HTTPClient.METHOD_PUT and str(_calls[2].get("path")) == "/save", "put_save PUT /save")
 
 

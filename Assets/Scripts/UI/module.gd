@@ -43,6 +43,8 @@ func Activate() -> bool:
 	Events().Subscribe(Topics.PANEL_OPEN_REQUESTED, OnPanelOpenRequested, 0, false, self)
 	# 制作或附魔结算提示, 面板关着也弹 .
 	Events().Subscribe(Topics.CRAFT_FINISHED, OnCraftFinished, 0, false, self)
+	# 全局提示事件, 转到底部浮动提示层显示 .
+	Events().Subscribe(Topics.UI_TOAST, OnUiToast, 0, false, self)
 	return true
 
 
@@ -55,6 +57,22 @@ func OnCraftFinished(payload: Variant) -> void:
 	if _message.is_empty():
 		return
 	Ui.Toast(_message)
+
+
+# 把 UI_TOAST 事件显示为底部浮动提示, kind 决定文字颜色 .
+func OnUiToast(payload: Variant) -> void:
+	if not (payload is Dictionary):
+		return
+	# 提示数据 .
+	var _data: Dictionary = payload
+	# 去掉首尾空白的提示文本 .
+	var _text := str(_data.get("text", "")).strip_edges()
+	if _text.is_empty():
+		return
+	# 提示类型, 决定停留时长与文字颜色 .
+	var _kind := str(_data.get("kind", "info"))
+	var _duration := 3.0 if _kind == "error" or _kind == "warn" else 2.0
+	Ui.Toast(_text, _duration, _kind)
 
 
 # 角色按钮请求, 开着就关, 没开就开 .

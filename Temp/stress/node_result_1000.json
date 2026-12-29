@@ -1,0 +1,60 @@
+{
+  "run": "st1000e",
+  "users": 1000,
+  "base": "http://127.0.0.1:8791",
+  "phases": {
+    "login": {
+      "ok": 1000,
+      "errors": 0,
+      "elapsedMs": 1258,
+      "p50": 35,
+      "p95": 53,
+      "p99": 65
+    },
+    "seed": {
+      "ok": 1000,
+      "errors": 0,
+      "elapsedMs": 459,
+      "p50": 14,
+      "p95": 18,
+      "p99": 20
+    },
+    "purchaseWrite": {
+      "ok": 1000,
+      "errors": 0,
+      "elapsedMs": 650,
+      "p50": 17,
+      "p95": 43,
+      "p99": 50
+    },
+    "chat": {
+      "connected": 1000,
+      "subscribed": 714,
+      "ackOk": 714,
+      "ackFail": 0,
+      "wsErrors": 0,
+      "closeCodes": {
+        "4401:authExpired": 286,
+        "1000:": 714
+      },
+      "sendErrorSamples": [],
+      "lineCounts": {
+        "1": 300,
+        "2": 300,
+        "3": 114
+      },
+      "perClientReceived": 192996,
+      "expectedDeliveries": 192996,
+      "deliveredPairs": 192996,
+      "missingDeliveries": 0,
+      "elapsedMs": 12627,
+      "allLinesSettled": false
+    },
+    "readBack": {
+      "bad": 0,
+      "ok": 1000
+    }
+  },
+  "totalElapsedMs": 15575,
+  "ok": false
+}

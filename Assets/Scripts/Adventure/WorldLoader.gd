@@ -63,6 +63,8 @@ const GEN := preload("res://Assets/Scripts/Adventure/MapGenerator.gd")
 const MAP_DOC := preload("res://Assets/Scripts/Adventure/MapDocument.gd")
 # 世界模拟服务脚本,负责物件仓库,账本和网格构建.
 const WORLD_SIM_SCRIPT := preload("res://Assets/Scripts/Adventure/sim/WorldSim.gd")
+# 本地世界会话脚本,负责装配模拟服务与权威服务.
+const LOCAL_WORLD_SESSION_SCRIPT := preload('res://Assets/Scripts/Core/authority/LocalWorldSession.gd')
 # 战败界面场景.
 const DEFEAT_SCENE := preload("res://Assets/Resources/UI/Battle/BattleDefeat.tscn")
 # 复活所需道具的标识名.
@@ -263,7 +265,12 @@ func ReleaseWorldCore() -> void:
 	# 解绑冒险管理器和模拟服务,释放世界核心状态.
 	if AdventureMgr.IsLive():
 		AdventureMgr.Instance.UnbindWorldSim()
-	if sim != null:
+	if worldSession != null:
+		worldSession.Leave('release')
+		worldSession = null
+		worldAuthority = null
+		sim = null
+	elif sim != null:
 		sim.Teardown()
 		sim = null
 
@@ -647,8 +654,16 @@ var typeTexture: ImageTexture = null
 var WeatherDebugAllowed := true
 
 
+# 世界权威服务实例,负责接收物件刷出与移除命令.
+var worldAuthority: WorldAuthority = null
+
+
 # 世界事件运行器.
 var worldEvents = null
+
+
+# 世界会话实例,负责装配模拟服务与权威服务.
+var worldSession: Variant = null
 
 
 # 返回按钮.
@@ -1092,11 +1107,19 @@ func SimBoot() -> void:
 		"areaHasTree": _treePort,
 		"windLiftable": _liftPort,
 	}
-	# 创建模拟服务实例,依次注入配置,世界数据,交互形状和管理器绑定.
-	sim = WORLD_SIM_SCRIPT.new()
-	sim.Setup(_config, _ports)
-	sim.AttachWorld(Map, MapW, MapH)
-	sim.SetInteractShapes(interactShapes)
+	# 通过本地世界会话装配模拟服务与权威服务,再取出模拟服务实例.
+	worldSession = LOCAL_WORLD_SESSION_SCRIPT.new()
+	worldSession.Enter({
+		"sim": WORLD_SIM_SCRIPT.new(),
+		"config": _config,
+		"ports": _ports,
+		"map": Map,
+		"mapW": MapW,
+		"mapH": MapH,
+		"interactShapes": interactShapes,
+	})
+	sim = worldSession.call("Sim") if worldSession.has_method("Sim") else null
+	worldAuthority = worldSession.Authority()
 	if AdventureMgr.IsLive():
 		AdventureMgr.Instance.BindWorldSim(sim)
 	if FogLayer != null and FogLayer.has_method("BindSim"):
@@ -1578,6 +1601,14 @@ func OnStoreFootprintChanged(_cell: Vector2i, _offsets: Array) -> void:
 
 # 请求模拟服务在指定格刷出物件.
 func SpawnObject(kind: StringName, cell: Vector2i, data: Dictionary = {}) -> bool:
+	if worldAuthority != null:
+		var _res: Dictionary = worldAuthority.ApplyCommand({
+			"kind": SIM_MODEL.WCMD_SPAWN,
+			"objectKind": str(kind),
+			"cell": [cell.x, cell.y],
+			"data": data,
+		})
+		return bool(_res.get("ok", false))
 	if sim == null:
 		return false
 	return sim.SpawnObject(kind, cell, data)
@@ -1585,6 +1616,12 @@ func SpawnObject(kind: StringName, cell: Vector2i, data: Dictionary = {}) -> boo
 
 # 请求模拟服务移除指定格的物件.
 func DespawnObject(cell: Vector2i) -> bool:
+	if worldAuthority != null:
+		var _res: Dictionary = worldAuthority.ApplyCommand({
+			"kind": SIM_MODEL.WCMD_DESPAWN,
+			"cell": [cell.x, cell.y],
+		})
+		return bool(_res.get("ok", false))
 	if sim == null:
 		return false
 	return sim.DespawnObject(cell)
@@ -1927,11 +1964,23 @@ func PendingDefeatRevive(node: Control) -> void:
 		return
 	# 取数据服务,用来扣除复活羽毛.
 	var _data := Kernel.GetService("data")
-	if _data == null or not _data.TakeItem(REVIVE_FEATHER, _cost):
+	if _data == null:
+		SetPendingReviveBusy(node, false)
+		return
+	var _isRemoteFeather := bool(_data.IsFeatherRemote()) if _data.has_method("IsFeatherRemote") else false
+	var _spendRes: Dictionary = await _data.SpendFeatherAsync("revive", "", "", _cost)
+	if not is_instance_valid(self) or not is_instance_valid(node):
+		return
+	if not bool(_spendRes.get("ok", false)):
+		RefreshPendingCost(node)
+		if UIMgr.IsLive():
+			var _err := str(_spendRes.get("error", ""))
+			UIMgr.Instance.Toast("羽毛不足，请先获取羽毛。" if _err == "insufficientFunds" else "复活请求失败，请稍后重试。")
 		SetPendingReviveBusy(node, false)
 		return
 	if MetaMgr.IsLive():
-		MetaMgr.Instance.MarkRevive()
+		if not _isRemoteFeather:
+			MetaMgr.Instance.MarkRevive()
 		MetaMgr.Instance.SetPendingDefeat(false)
 	ClosePendingOverlay(node)
 	ReviveAtStart()
@@ -1941,6 +1990,8 @@ func PendingDefeatRevive(node: Control) -> void:
 func OnPendingFeatherAd(node: Control) -> void:
 	# 播放激励视频广告并等待结果.
 	var _result: Dictionary = await Kernel.Ads.ShowRewarded()
+	if not is_instance_valid(self):
+		return
 	if not (bool(_result.get("ok", false)) and bool(_result.get("rewarded", false)) and bool(_result.get("granted", false))):
 		if UIMgr.IsLive():
 			UIMgr.Instance.Toast("广告未能完成，请稍后再试。")
@@ -1949,7 +2000,18 @@ func OnPendingFeatherAd(node: Control) -> void:
 	# 取数据服务,用来发放羽毛奖励.
 	var _data := Kernel.GetService("data")
 	if _data != null:
-		_data.AddItem(REVIVE_FEATHER, 1)
+		var _adRes: Dictionary = await _data.ClaimFeatherAdRewardAsync(str(_result.get("requestId", "")))
+		if not is_instance_valid(self):
+			return
+		if not bool(_adRes.get("ok", false)) and UIMgr.IsLive():
+			var _adErr := str(_adRes.get("error", ""))
+			if _adErr == "adDailyLimit":
+				UIMgr.Instance.Toast("今日广告奖励已达上限。")
+			elif _adErr == "adCooldown":
+				var _waitSec := maxi(1, int(ceil(float(_adRes.get("retryAfterMs", 1000)) / 1000.0)))
+				UIMgr.Instance.Toast("广告冷却中，请 %d 秒后再试。" % _waitSec)
+			else:
+				UIMgr.Instance.Toast("奖励领取失败，请稍后再试。")
 	if is_instance_valid(node):
 		RefreshPendingCost(node)
 	SetPendingReviveBusy(node, false)
@@ -2021,7 +2083,7 @@ func EndRunAndBack() -> void:
 	await get_tree().process_frame
 	if QuestMgr.IsLive():
 		QuestMgr.Instance.PersistCharacterProgress()
-	Kernel.Roster.storeActiveCharacter()
+	# 回营地保持同一角色激活，无需重复写入 characterState 快照 .
 	Kernel.Saves.MarkDirty()
 	snapshot.EndRun()
 	if AdventureMgr.IsLive():

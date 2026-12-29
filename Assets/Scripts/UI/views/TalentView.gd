@@ -56,6 +56,8 @@ var panelDrag = null
 
 # 当前角色 .
 var heroId := "剑客"
+# 重置请求在途防重入标记 .
+var resetInFlight := false
 # 角色等级（决定档位解锁） .
 var heroLevel := 1
 # 品质截断的最高档位 .
@@ -363,6 +365,8 @@ func OnActivate() -> void:
 
 # 重置：最后点选的正是该档已激活的节点才允许，消耗羽毛物品，仅重置这一档 .
 func OnReset() -> void:
+	if resetInFlight:
+		return
 	if lastTier < 0 or lastTier >= tiers.size():
 		detailBody.text = "先点选要重置的档位"
 		return
@@ -378,15 +382,28 @@ func OnReset() -> void:
 	if _data.CountItem("羽毛") < 1:
 		detailBody.text = "羽毛不足：重置需要 1 个羽毛"
 		return
-	if not _data.TakeItem("羽毛", 1):
-		detailBody.text = "羽毛不足：重置需要 1 个羽毛"
+	var _targetTier := lastTier
+	var _targetLevel := int((tiers[_targetTier] as Dictionary).get("level", 0))
+	resetInFlight = true
+	if is_instance_valid(resetButton):
+		resetButton.disabled = true
+	var _spendRes: Dictionary = await _data.SpendFeatherAsync("talentReset", "", "", 1)
+	if not is_instance_valid(self):
+		return
+	resetInFlight = false
+	if is_instance_valid(resetButton):
+		resetButton.disabled = false
+	if not bool(_spendRes.get("ok", false)):
+		var _err := str(_spendRes.get("error", ""))
+		detailBody.text = "羽毛不足：重置需要 1 个羽毛" if _err == "insufficientFunds" else "重置请求失败，请稍后重试"
 		return
 	# 清掉存档选择并复位界面状态与提示 .
 	if MetaMgr.IsLive():
-		MetaMgr.Instance.ClearHeroTalentPick(heroId, int((tiers[lastTier] as Dictionary).get("level", 0)))
-	chosenState[lastTier] = -1
-	pendingByTier[lastTier] = -1
-	lastTier = -1
+		MetaMgr.Instance.ClearHeroTalentPick(heroId, _targetLevel)
+	chosenState[_targetTier] = -1
+	pendingByTier[_targetTier] = -1
+	if lastTier == _targetTier:
+		lastTier = -1
 	detailBody.text = "已重置该档位（消耗羽毛 ×1）"
 	RefreshRows()
 

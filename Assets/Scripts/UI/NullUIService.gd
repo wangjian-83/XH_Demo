@@ -77,7 +77,7 @@ func CloseView(_viewId: StringName) -> bool:
 
 
 # 浮动提示, 空转 .
-func Toast(_text: String, _duration: float = 2.0) -> void:
+func Toast(_text: String, _duration: float = 2.0, _kind: String = "info") -> void:
 	pass
 
 

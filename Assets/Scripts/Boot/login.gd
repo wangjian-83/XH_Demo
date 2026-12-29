@@ -1,22 +1,49 @@
-# 登录页 , 负责账号密码，手机验证码，抖音一键三种登录与实名闸门 .
+# 登录页 , 负责账号密码，手机验证码，平台一键三种登录与实名闸门 .
 extends Control
 
 # 验证码重发冷却秒数 .
 const SMS_COOLDOWN_SECONDS := 60
 # 启动屏脚本 , 只取它的登录失败文案 .
 const BOOT_SCRIPT := preload("res://Assets/Scripts/Boot/Boot.gd")
+# 平台一键登录入口表 , 键为平台名 .
+const PLATFORM_ENTRIES := {
+	"douyin": {
+		"tabText": "抖音一键",
+		"buttonText": "抖音一键登录",
+		"hintText": "使用抖音账号授权，首次进入自动创建游戏账号",
+		"preferOneClick": true,
+	},
+	"wechat": {
+		"tabText": "微信一键",
+		"buttonText": "微信一键登录",
+		"hintText": "使用微信账号授权，首次进入自动创建游戏账号",
+		"preferOneClick": true,
+	},
+	"taptap": {
+		"tabText": "TapTap 一键",
+		"buttonText": "TapTap 一键登录",
+		"hintText": "使用 TapTap 账号授权，首次进入自动创建游戏账号",
+		"preferOneClick": false,
+	},
+	"tiktok": {
+		"tabText": "TikTok 一键",
+		"buttonText": "TikTok 一键登录",
+		"hintText": "使用 TikTok 账号授权，首次进入自动创建游戏账号",
+		"preferOneClick": false,
+	},
+}
 
 # 账号密码页签 .
 @onready var tabPassword: Button = %TabPassword
 # 手机验证码页签 .
 @onready var tabPhone: Button = %TabPhone
-# 抖音一键页签 .
+# 平台一键页签 .
 @onready var tabDouyin: Button = %TabDouyin
 # 账号密码页 .
 @onready var pagePassword: Control = %PagePassword
 # 手机验证码页 .
 @onready var pagePhone: Control = %PagePhone
-# 抖音一键页 .
+# 平台一键页 .
 @onready var pageDouyin: Control = %PageDouyin
 # 账号输入框 .
 @onready var accountEdit: LineEdit = %AccountEdit
@@ -34,7 +61,7 @@ const BOOT_SCRIPT := preload("res://Assets/Scripts/Boot/Boot.gd")
 @onready var sendCodeButton: Button = %SendCodeBtn
 # 手机验证码登录按钮 .
 @onready var phoneLoginButton: Button = %PhoneLoginBtn
-# 抖音一键登录按钮 .
+# 平台一键登录按钮 .
 @onready var douyinButton: Button = %DouyinBtn
 # 状态文字 .
 @onready var statusLabel: Label = %LoginStatus
@@ -52,8 +79,8 @@ const BOOT_SCRIPT := preload("res://Assets/Scripts/Boot/Boot.gd")
 # 实名弹层关闭时发出的信号，由弹层内提交触发。
 signal RealnameFinished(ok: bool)
 
-# 验证码冷却剩余秒数 .
-var smsCooldown := 0
+# 验证码冷却剩余秒数（浮点秒，避免每帧整数减 1 导致 1 秒跑完）.
+var smsCooldown := 0.0
 
 
 # Godot 就绪回调：接按钮，切默认页并显示版本 .
@@ -61,15 +88,14 @@ func _ready() -> void:
 	# 把页签，登录按钮和实名提交按钮接到对应处理方法 .
 	tabPassword.pressed.connect(SwitchPage.bind("password"))
 	tabPhone.pressed.connect(SwitchPage.bind("phone"))
-	tabDouyin.pressed.connect(SwitchPage.bind("douyin"))
+	tabDouyin.pressed.connect(SwitchPage.bind("platform"))
 	loginButton.pressed.connect(OnLoginPasswordPressed)
 	registerButton.pressed.connect(OnRegisterPressed)
 	sendCodeButton.pressed.connect(OnSendCodePressed)
 	phoneLoginButton.pressed.connect(OnPhoneLoginPressed)
-	douyinButton.pressed.connect(OnDouyinPressed)
+	douyinButton.pressed.connect(OnPlatformLoginPressed)
 	realnameSubmit.pressed.connect(OnRealnameSubmitPressed)
 	# 默认打开账号密码页并应用平台入口配置 .
-	tabPassword.button_pressed = true
 	SwitchPage("password")
 	ApplyPlatformEntry()
 	# 构建版本号 .
@@ -85,37 +111,66 @@ func _ready() -> void:
 			SetStatus("构建 " + _buildVersion + " · 内容 " + _contentVersion)
 
 
-# 按平台决定是否显示抖音一键入口 .
-func ApplyPlatformEntry() -> void:
-	# 平台名 .
-	var _platformName := "desktop"
-	if is_instance_valid(Kernel) and Kernel.Platform != null and Kernel.Platform.has_method("PlatformName"):
-		_platformName = str(Kernel.Platform.PlatformName())
-	# 是否显示抖音登录按钮 .
-	var _showDouyin := _platformName == "douyin"
-	tabDouyin.visible = _showDouyin
-	if not _showDouyin and pageDouyin.visible:
-		tabPassword.button_pressed = true
+# 按平台名查一键登录入口配置 , 返回深拷贝 , 未命中返回空表 .
+static func PlatformEntryFor(platformName: String) -> Dictionary:
+	# 归一化平台名 .
+	var _key := platformName.strip_edges().to_lower()
+	if not PLATFORM_ENTRIES.has(_key):
+		return {}
+	return (PLATFORM_ENTRIES[_key] as Dictionary).duplicate(true)
+
+
+# 按平台决定是否显示平台一键入口与默认页 .
+func ApplyPlatformEntry(platformNameOverride: String = "") -> void:
+	# 平台名 , 优先用外部指定值 , 否则取平台桥当前后端名 .
+	var _platformName := platformNameOverride.strip_edges().to_lower()
+	if _platformName.is_empty():
+		_platformName = "desktop"
+		if is_instance_valid(Kernel) and Kernel.Platform != null and Kernel.Platform.has_method("PlatformName"):
+			_platformName = str(Kernel.Platform.PlatformName()).strip_edges().to_lower()
+	# 当前平台的一键入口配置 .
+	var _entry := PlatformEntryFor(_platformName)
+	if _entry.is_empty():
+		tabDouyin.visible = false
+		SwitchPage("password")
+		return
+	tabDouyin.visible = true
+	tabDouyin.text = str(_entry.get("tabText", ""))
+	douyinButton.text = str(_entry.get("buttonText", ""))
+	# 一键页提示文字 .
+	var _hint := pageDouyin.get_node_or_null("DouyinHint")
+	if _hint is Label:
+		_hint.text = str(_entry.get("hintText", ""))
+	if bool(_entry.get("preferOneClick", false)):
+		SwitchPage("platform")
+	else:
 		SwitchPage("password")
 
 
 # Godot 每帧回调：推进验证码冷却显示 .
 func _process(delta: float) -> void:
-	if smsCooldown <= 0:
+	if smsCooldown <= 0.0:
 		return
-	smsCooldown = maxi(0, smsCooldown - int(ceil(delta)))
-	if smsCooldown <= 0:
+	smsCooldown = maxf(0.0, smsCooldown - delta)
+	if smsCooldown <= 0.0:
 		sendCodeButton.disabled = false
 		sendCodeButton.text = "获取验证码"
 	else:
-		sendCodeButton.text = "重发(%ds)" % smsCooldown
+		sendCodeButton.text = "重发(%ds)" % int(ceil(smsCooldown))
 
 
-# 切换登录方式页 .
+# 切换登录方式页 , douyin 作为 platform 的兼容别名 .
 func SwitchPage(page: String) -> void:
-	pagePassword.visible = page == "password"
-	pagePhone.visible = page == "phone"
-	pageDouyin.visible = page == "douyin"
+	# 目标页名 .
+	var _target := page.strip_edges().to_lower()
+	if _target == "douyin":
+		_target = "platform"
+	pagePassword.visible = _target == "password"
+	tabPassword.button_pressed = _target == "password"
+	pagePhone.visible = _target == "phone"
+	tabPhone.button_pressed = _target == "phone"
+	pageDouyin.visible = _target == "platform"
+	tabDouyin.button_pressed = _target == "platform"
 
 
 # 账号密码登录 .
@@ -161,11 +216,11 @@ func OnSendCodePressed() -> void:
 	var _result: Dictionary = await Kernel.Account.SendSmsCode(_phone)
 	if not bool(_result.get("ok", false)):
 		SetStatus(AuthErrorText(str(_result.get("error", "smsFailed"))))
-		smsCooldown = 0
+		smsCooldown = 0.0
 		sendCodeButton.disabled = false
 		sendCodeButton.text = "获取验证码"
 		return
-	smsCooldown = SMS_COOLDOWN_SECONDS
+	smsCooldown = float(SMS_COOLDOWN_SECONDS)
 	# 开发环境验证码 .
 	var _devCode := str(_result.get("devCode", ""))
 	if _devCode.is_empty():
@@ -189,8 +244,13 @@ func OnPhoneLoginPressed() -> void:
 	await AfterAuth(_result)
 
 
-# 抖音一键登录 .
+# 兼容旧引用 , 转交平台一键登录 .
 func OnDouyinPressed() -> void:
+	OnPlatformLoginPressed()
+
+
+# 平台一键登录 .
+func OnPlatformLoginPressed() -> void:
 	SetBusy(true)
 	# 平台登录结果 .
 	var _result: Dictionary = await Kernel.Account.Login()
@@ -204,11 +264,15 @@ func AfterAuth(result: Dictionary) -> void:
 		SetStatus(AuthErrorText(str(result.get("error", "authFailed"))))
 		return
 	# 离线模式下跳过实名和云存档检查 .
-	if bool(result.get("offline", false)):
+	var _isOffline: bool = bool(result.get("offline", false))
+	if _isOffline:
 		SetStatus("离线测试模式：跳过服务器")
 	else:
 		SetStatus("登录成功，检查实名状态…")
-	if not bool(result.get("realnameVerified", false)):
+	var _needRealname: bool = RequiresRealname()
+	if bool(result.get("hasRequireRealname", false)):
+		_needRealname = bool(result.get("requireRealname", _needRealname))
+	if not _isOffline and _needRealname and not bool(result.get("realnameVerified", false)):
 		# 实名认证是否通过 .
 		var _verified: bool = await AwaitRealname()
 		if not _verified:
@@ -224,7 +288,8 @@ func AfterAuth(result: Dictionary) -> void:
 		return
 	SetStatus("进入游戏…")
 	var exitResumeStore = load("res://Assets/Scripts/Adventure/ExitResumeStore.gd")
-	var exitRecord: Dictionary = exitResumeStore.prepare(Kernel.Account.AuthUid())
+	var _cloudRev := int(Kernel.Saves.SaveRev) if is_instance_valid(Kernel) and Kernel.Saves != null else -1
+	var exitRecord: Dictionary = exitResumeStore.Prepare(Kernel.Account.AuthUid(), _cloudRev)
 	if not exitRecord.is_empty():
 		var savedMap: Dictionary = exitRecord.get("map", {})
 		var scenePath := "user://scenes/scene_%d.json" % int(savedMap.get("width", 0))
@@ -241,6 +306,21 @@ func AfterAuth(result: Dictionary) -> void:
 	var _changed: bool = await Kernel.Scene.ChangeScene(ConstDefine.SCENE_CHARACTER_SELECT)
 	if not _changed:
 		SetBusy(false)
+
+
+# 是否要求实名认证 , 优先读平台桥合规开关 , 否则读配置合规段 , 默认保国内合规底线 .
+func RequiresRealname() -> bool:
+	if is_instance_valid(Kernel) and Kernel.Platform != null and Kernel.Platform.has_method("RequireRealname"):
+		return bool(Kernel.Platform.RequireRealname())
+	if is_instance_valid(Kernel) and Kernel.Config != null:
+		# 游戏配置 .
+		var _cfg: Dictionary = Kernel.Config.Config()
+		# 合规配置段 .
+		var _compliance: Dictionary = {}
+		if _cfg.get("compliance") is Dictionary:
+			_compliance = _cfg["compliance"]
+		return bool(_compliance.get("requireRealname", true))
+	return true
 
 
 # 打开实名弹层，等它关闭。
@@ -318,6 +398,20 @@ func AuthErrorText(error: String) -> String:
 			return "姓名格式不对"
 		"badIdNumber":
 			return "身份证号格式不对"
+		"alreadyVerified":
+			return "当前账号已完成实名认证"
+		"realnameRequired":
+			return "请先完成实名认证"
+		"realnameMismatch":
+			return "姓名与身份证号不匹配"
+		"realnameUnavailable":
+			return "实名核验服务暂不可用，请稍后重试"
+		"minorRestricted":
+			return "当前处于未成年人防沉迷限制时段（周五至周日及法定节假日 20:00–21:00 可游玩）"
+		"accountBanned":
+			return "账号已被封禁，请联系客服"
+		"accountDeleted":
+			return "账号已注销，请重新注册"
 		# 其他错误交给启动屏统一翻译 .
 		_:
 			return BOOT_SCRIPT.LoginFailMessage(error)

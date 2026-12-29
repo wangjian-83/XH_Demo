@@ -1,0 +1,53 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+  PASS AUTH_LOCAL = local
+  PASS AUTH_REMOTE = remote
+  PASS 命令 kinds 齐全
+  PASS 事件 kinds 齐全
+  PASS 状态键齐全
+  PASS 基类默认 local
+  PASS 基类信号 events_out/state_changed 齐全
+  PASS 基类 apply_command not_implemented
+  PASS 基类 get_state 空
+  PASS 基类 tick 空
+  PASS 本地块继承权威基类
+  PASS 本地块 authority_mode=local
+  PASS 本地块保留同名信号
+  PASS 本地块 apply_command not_implemented
+  PASS 本地块 get_state 空
+  PASS 本地块 tick 空
+  PASS 远端块继承权威基类
+  PASS 远端块 authority_mode=remote
+  PASS 远端块保留同名信号
+  PASS 远端块 apply_command not_implemented
+  PASS 远端块 get_state 空
+  PASS 远端块 tick 空
+  PASS mode_from_flags 读到 remote
+  PASS mode_from_flags 读到 local
+  PASS 缺键默认 local
+  PASS 非法值回 local
+  PASS 空串回 local
+  PASS 只认指定 key，别键 remote 不影响
+  PASS feature_flags.json 经 gateway 读到 Dictionary
+  PASS feature_flags 含 worldAuthority
+  PASS worldAuthority = local
+  PASS worldAuthority 经 mode_from_flags = local
+  PASS feature_flags 含 battleAuthority
+  PASS battleAuthority = local
+  PASS battleAuthority 经 mode_from_flags = local
+  PASS 旧键仍在 chatEnabled
+  PASS 旧键 chatEnabled 为 true
+  PASS 旧键仍在 rankEnabled
+  PASS 旧键 rankEnabled 仍为 false
+  PASS 旧键仍在 mailEnabled
+  PASS 旧键 mailEnabled 仍为 false
+  PASS 旧键仍在 achievementOnline
+  PASS 旧键 achievementOnline 仍为 false
+  PASS FakeAuthority apply_command ok=true
+  PASS state_changed 订阅收到 1 次
+  PASS FakeAuthority tick 返回 1 条事件
+  PASS events_out 订阅收到 1 次
+  PASS events_out 载荷是事件数组
+[NETE_AUTHORITY] RESULT pass=48 fail=0

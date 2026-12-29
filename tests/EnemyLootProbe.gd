@@ -53,8 +53,8 @@ func Run() -> void:
 		Finish()
 		return
 	ProbeEnemyRows(_data)
-	ProbeSingleDrop(_data, _meta)
-	ProbeTwoEnemies(_data, _meta)
+	await ProbeSingleDrop(_data, _meta)
+	await ProbeTwoEnemies(_data, _meta)
 	ProbeBridgeLists(_data)
 	Finish()
 
@@ -88,7 +88,7 @@ func ProbeSingleDrop(data, meta) -> void:
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	Kernel.Saves.Dirty = false
 	var _service = MakeService({"enemies": ["妖姬"]})
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	var _rewards: Array = _result.get("rewards", [])
 	Check(_rewards.size() == 1, "玩家胜利：一只敌人抽一次（%d）" % _rewards.size())
 	var _bossIds := PoolIds(data.Enemy("妖姬").get("loot", []))
@@ -101,7 +101,7 @@ func ProbeTwoEnemies(data, meta) -> void:
 	Kernel.Saves.Data = Kernel.Saves.DefaultData()
 	Kernel.Saves.Dirty = false
 	var _service = MakeService({"enemies": ["妖姬", "白泽"]})
-	var _result: Dictionary = _service.PrepareResult()
+	var _result: Dictionary = await _service.PrepareResult()
 	var _rewards: Array = _result.get("rewards", [])
 	Check(_rewards.size() == 2, "两只敌人抽两次（%d）" % _rewards.size())
 	if _rewards.size() == 2:

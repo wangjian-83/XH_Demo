@@ -12,7 +12,6 @@ const WALK_LOGIC := preload("res://Assets/Scripts/Adventure/WalkLogic.gd")
 const ROLE_SCOPE := preload("res://Assets/Scripts/AI/RoleScope.gd")
 # 公共打分纯计算（念知识候选按性格/心情权重挑）与性格库门面
 const AILOGIC := preload("res://Assets/Scripts/AI/AILogic.gd")
-const PERSONALITY_MGR := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityMgr.gd")
 
 # 没有动作 / 动作不认识时按待机处理 .
 const FALLBACK_KIND := "wait"
@@ -767,6 +766,8 @@ func Ctx(unit: Dictionary) -> Dictionary:
 		"npcRelationsReverse": _npcRelationsReverse,
 		"propDist": _propDist,
 		"stateTime": float(unit.get("aiStateTime", 0.0)),
+		"actionDone": ActionDone(unit),
+		"interruptGen": int(unit.get("interruptGen", 0)),
 		"selfState": StateOf(unit),
 		"hour": CtxHour(),
 		"isDay": CtxIsDay(),
@@ -1272,12 +1273,10 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 	unit["aiHold"] = maxf(float(unit.get("aiHold", 0.0)) - delta, 0.0)
 	unit["actRepeatLeft"] = maxf(float(unit.get("actRepeatLeft", 0.0)) - delta, 0.0)
 	var _holdLeft := float(unit.get("aiHold", 0.0))
-	var _ask := ShouldAsk(unit, delta)
-	var _asked := _ask and _holdLeft <= 0.0
-	var _reply: Dictionary = {}
-	if _asked:
-		_reply = Ask(unit)
-	if _asked:
+	# 流程步骤处于最短停留 hold 期间不问行为树，保证 stepSequence 不在同一动作内每帧重入
+	var _ask := _holdLeft <= 0.0 and ShouldAsk(unit, delta)
+	if _ask:
+		var _reply := Ask(unit)
 		var _state := str(_reply.get("state", "")).strip_edges()
 		var _action: Dictionary = {}
 		if _reply.get("action") is Dictionary:
@@ -1289,7 +1288,7 @@ func TickNpcAI(unit: Dictionary, delta: float) -> void:
 			NpcLifeVisualExit(unit)
 			NpcAIFallback(unit, delta)
 			return
-		if _state != StateOf(unit) or _nextKindRaw != KindOf(unit):
+		if _state != StateOf(unit) or _nextKindRaw != KindOf(unit) or bool(_action.get("_restartStep", false)):
 			Enter(unit, _state, _action)
 	unit["aiStateTime"] = float(unit.get("aiStateTime", 0.0)) + delta
 	if float(unit.get("aiRepath", 0.0)) > 0.0:
@@ -1351,6 +1350,7 @@ func Enter(unit: Dictionary, state: String, action: Dictionary) -> void:
 	unit["aiState"] = state
 	unit["aiStateTime"] = 0.0
 	unit["aiKind"] = _kind
+	unit["aiStepDone"] = false
 	UpdateChaseOrigin(unit, _previousKind)
 	unit["aiAction"] = action.duplicate(true)
 	unit["aiIdle"] = 0.0
@@ -1470,6 +1470,62 @@ func ExecKind(unit: Dictionary) -> void:
 			# wait / skip / pass / none 或不认识的动作, 步进模式收住剩下的路, 控制器模式站住等下一步.
 			if StepMode(unit):
 				StopWalk(unit)
+
+
+# 当前动作是否已完成（供流程步骤 / 业务条件 actionDone 用）：
+# 移动类看“到位且不在走”，说/念/表演看“已触发且对话停顿结束”，定时生活动作看计时剩余耗尽；最短停留 hold 未到一律未完。
+func ActionDone(unit: Dictionary) -> bool:
+	# 单步超时兜底：动作可写 timeout（秒，默认 20；<=0 不限）防没词可说/找不到路把整件事卡死
+	var _timeout := Param(unit, "timeout", 20.0)
+	if _timeout > 0.0 and float(unit.get("aiStateTime", 0.0)) >= _timeout:
+		return true
+	if float(unit.get("aiHold", 0.0)) > 0.0:
+		return false
+	if bool(unit.get("aiStepDone", false)):
+		return true
+	if float(unit.get("socialUntil", 0.0)) > 0.0 or float(unit.get("aiTalkWait", 0.0)) > 0.0:
+		return false
+	var _cell := CellOf(unit)
+	if _cell.x < 0:
+		return false
+	match KindOf(unit):
+		"say", "recite":
+			return bool(unit.get("sayFired", false))
+		"talk":
+			return bool(unit.get("talkFired", false))
+		"provoke", "soothe", "perform", "vandalize":
+			return bool(unit.get("actFired", false))
+		"goto":
+			var _point: Vector2i = unit.get("gotoTarget", Vector2i(-1, -1))
+			if _point.x < 0:
+				return false
+			return not IsMoving(unit) and Vector2(_point - _cell).length() \
+				<= maxf(Param(unit, "arrive", GOTO_ARRIVE_DEFAULT), 0.05)
+		"approach":
+			if IsMoving(unit):
+				return false
+			var _target := ResolveTargetEntity(unit, ActionOf(unit))
+			if _target.is_empty():
+				return false
+			var _reach := maxf(Param(unit, "reach", 2.0), 0.5)
+			return Vector2((_target.get("cell", _cell) as Vector2i) - _cell).length() <= _reach
+		"home":
+			return bool(unit.get("insideBuilding", false))
+		"sit", "sleep", "work", "eat", "useobject":
+			var _point: Vector2i = unit.get("aiPoint", Vector2i(-1, -1))
+			if _point.x >= 0 and Vector2(_point - _cell).length() > Param(unit, "arrive", 1.0):
+				return false
+			return not IsMoving(unit) and float(unit.get("aiActLeft", 0.0)) <= 0.0
+		"wander":
+			return not IsMoving(unit) and float(unit.get("aiIdle", 0.0)) > 0.0
+		"hide":
+			return bool(unit.get("hidden", false)) or bool(unit.get("insideBuilding", false))
+		"face":
+			return true
+		"wait", "skip", "pass", "none":
+			return not IsMoving(unit)
+		_:
+			return not IsMoving(unit)
 
 
 # 没有 AI 结果时的旧行为, 计时到就在出生格附近挑一格走, 保证 NPC 照样活着.
@@ -1973,6 +2029,8 @@ func TickNpcTimed(unit: Dictionary, fallback: Vector2) -> void:
 			unit["aiRepath"] = RETRY_SECONDS
 		return
 	if float(unit.get("aiActLeft", 0.0)) <= 0.0:
+		# 记一次本轮完成锁存，防止决策节拍晚于计时归零时错过完成瞬间
+		unit["aiStepDone"] = true
 		unit["aiActLeft"] = NpcDuration(_action, fallback)
 
 
@@ -2078,18 +2136,49 @@ func TickNpcSay(unit: Dictionary) -> void:
 	var _sayFn := WorldFn("SayLine")
 	if _sayFn.is_null():
 		return
-	unit["sayFired"] = true
+	var _dist := maxf(NpcNum(_action.get("dist"), SOCIAL_SCAN_RADIUS), 0.5)
+	var _needTarget := bool(_action.get("needTarget", false))
 	var _speakerId := str((unit.get("obj", {}) as Dictionary).get("id", ""))
-	var _targetId := str(_action.get("target", "")).strip_edges()
-	if _targetId.is_empty() and AIMgr.IsLive() and AIMgr.Instance.has_method("PendingEventSource"):
+	var _targetId := ""
+	var _targetCell := Vector2i(-1, -1)
+	# 显式写了目标（身份键）：按附近实体解析，目标不在附近就不认
+	var _rawTarget := str(_action.get("target", "")).strip_edges()
+	if _rawTarget == "actor":
+		_rawTarget = ""
+	if not _rawTarget.is_empty():
+		var _hit := ResolveTargetEntity(unit, {"target": _rawTarget, "dist": _dist})
+		if not _hit.is_empty():
+			_targetId = str(_hit.get("id", ""))
+			_targetCell = _hit.get("cell", Vector2i(-1, -1))
+	# 没写目标：优先回应事件来源（被搭话 / 对话事件驱动）
+	if _targetId.is_empty() and _rawTarget.is_empty() and AIMgr.IsLive() \
+			and AIMgr.Instance.has_method("PendingEventSource"):
 		var _sourceUid := str(AIMgr.Instance.PendingEventSource(Actor(unit))).strip_edges()
 		var _idFn := WorldFn("NpcIdOfUid")
 		if not _sourceUid.is_empty() and not _idFn.is_null():
 			_targetId = str(_idFn.call(_sourceUid)).strip_edges()
+	# 再退到行为树黑板当前目标（relationNear 等条件写入的 target.npc），同样要求真在附近
+	if _targetId.is_empty() and _rawTarget.is_empty() and AIMgr.IsLive() \
+			and AIMgr.Instance.has_method("Blackboard"):
+		var _bb: Dictionary = AIMgr.Instance.Blackboard(Actor(unit))
+		var _bbTarget := str(_bb.get("target.npc", "")).strip_edges()
+		if not _bbTarget.is_empty():
+			var _hit2 := ResolveTargetEntity(unit, {"target": _bbTarget, "dist": _dist})
+			if not _hit2.is_empty():
+				_targetId = str(_hit2.get("id", ""))
+				_targetCell = _hit2.get("cell", Vector2i(-1, -1))
+	# 需要明确目标但周围没有这个人：不说空话，直接收住本步
+	if _needTarget and _targetId.is_empty():
+		unit["sayFired"] = true
+		return
+	unit["sayFired"] = true
 	if not _targetId.is_empty():
-		var _target := NpcPartnerById(unit, _targetId)
-		if not _target.is_empty():
-			FaceTo(unit, _target.get("cell", Vector2i(-1, -1)))
+		if _targetCell.x >= 0:
+			FaceTo(unit, _targetCell)
+		else:
+			var _target := NpcPartnerById(unit, _targetId)
+			if not _target.is_empty():
+				FaceTo(unit, _target.get("cell", Vector2i(-1, -1)))
 	var _meta: Dictionary = {}
 	var _raw: Variant = _sayFn.call(_speakerId, _lineId, _targetId)
 	if _raw is Dictionary:
@@ -2129,8 +2218,8 @@ func TickNpcRecite(unit: Dictionary) -> void:
 	if AIMgr.IsLive():
 		_emotionValues = AIMgr.Instance.EmotionValues(Actor(unit))
 	var _personalityValues: Dictionary = {}
-	if PERSONALITY_MGR.IsLive():
-		_personalityValues = PERSONALITY_MGR.Instance.Scores(_npcId)
+	if AIMgr.IsLive():
+		_personalityValues = AIMgr.Instance.PersonalityValues({"npcId": _npcId})
 	var _scoreValues := AILOGIC.ScoreValuesOf(_emotionValues, _personalityValues)
 	var _text := str(_textFn.call(_npcId, _typeId, _scoreValues)).strip_edges()
 	if _text.is_empty():
@@ -2141,10 +2230,10 @@ func TickNpcRecite(unit: Dictionary) -> void:
 	var _targetId := ""
 	if _hasTargetSpec:
 		var _target := ResolveTargetEntity(unit, _action)
-		if _target.is_empty():
-			return
-		_targetId = str(_target.get("id", ""))
-		FaceTo(unit, _target.get("cell", Vector2i(-1, -1)))
+		# 目标不在附近时不把流程卡死：转为独白念出（面向不变），有目标才面向对方
+		if not _target.is_empty():
+			_targetId = str(_target.get("id", ""))
+			FaceTo(unit, _target.get("cell", Vector2i(-1, -1)))
 	unit["sayFired"] = true
 	var _selfId := str(_obj.get("id", ""))
 	var _raw: Variant = _sayTextFn.call(_selfId, _text, _targetId)
@@ -2571,7 +2660,9 @@ func NpcEnterBuilding(unit: Dictionary) -> void:
 	var _buildingCell := Vector2i(int((_bound as Array)[0]), int((_bound as Array)[1]))
 	var _enterFn := WorldFn("NpcEnterBuilding")
 	if not _enterFn.is_null():
-		_enterFn.call(unit, _buildingCell)
+		var _ok: Variant = _enterFn.call(unit, _buildingCell)
+		if _ok is bool and not bool(_ok):
+			return
 	NpcHiddenEnter(unit)
 	unit["insideBuilding"] = true
 

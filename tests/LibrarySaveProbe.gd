@@ -75,7 +75,7 @@ func TestStaticLibraries() -> void:
 	_know.Setup(RealAssets.new())
 	Check((_know.ExportState() as Dictionary).is_empty(), "知识导出为空（运行期不改）")
 	_know.ImportState({"x": 1})
-	Check(_know.KnowsType(1, 1), "知识导入不影响掌握表")
+	Check(_know.TextOfType(1, 1) != "", "知识导入不影响掌握表")
 
 
 func TestUnifiedState() -> void:

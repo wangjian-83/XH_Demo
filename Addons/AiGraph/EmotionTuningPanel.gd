@@ -32,28 +32,51 @@ const KEY_LABELS := {
 	"personalities": "性格系数",
 	"reunionDays": "重逢判定天数",
 }
-## 情绪通道中文表, 阈值/冲量/系数的子键, 图例, 当前情绪名共用 (calm 是模型的默认档).
-const EMOTION_LABELS := {
-	"angry": "愤怒",
-	"moved": "感动",
-	"fear": "恐惧",
-	"happy": "开心",
-	"calm": "平静",
-}
-## 性格中文表 (性格下拉显示名 / 行名 / 状态提示共用).
+## 性格中文表 (性格下拉显示名 / 行名 / 状态提示共用; 与数据编辑器人物表性格枚举译文一致).
 const PERSONALITY_LABELS := {
 	"default": "默认",
 	"grumpy": "暴躁",
-	"kind": "温和",
+	"kind": "和善",
+	"rogue": "泼皮",
+	"shrewd": "精明",
 }
-## 事件中文表 (事件下拉显示名 / 行名 / 状态提示共用).
-const EVENT_LABELS := {
-	"gift": "送礼",
-	"talk": "交谈",
-	"reunion": "重逢",
-	"attacked": "受威胁",
-	"insult": "被侮辱",
-}
+## 参数表路径: 情绪名与情绪事件的显示中文统一从参数表取 (与数据编辑器 / 行为图面板同源).
+const PARAM_SCHEMA_PATH := "res://Addons/AiGraph/paramSchema.json"
+## 参数表显示名缓存: {emotion: {英文键: 中文}, event: {英文键: 中文}}.
+static var schemaLabelCache: Dictionary = {}
+
+
+## 取参数表里的情绪 / 事件显示中文 (缺文件时退空表, 由调用方回退原键并标未翻译).
+static func SchemaLabels() -> Dictionary:
+	if not schemaLabelCache.is_empty():
+		return schemaLabelCache
+	var _out := {"emotion": {}, "event": {}}
+	if FileAccess.file_exists(PARAM_SCHEMA_PATH):
+		var _parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PARAM_SCHEMA_PATH))
+		if _parsed is Dictionary:
+			var _em: Variant = (_parsed as Dictionary).get("emotionNames", null)
+			if _em is Dictionary:
+				for _k in (_em as Dictionary).keys():
+					_out["emotion"][str(_k)] = str((_em as Dictionary)[_k])
+			var _ev: Variant = (_parsed as Dictionary).get("emotionEvents", null)
+			if _ev is Dictionary:
+				for _k in (_ev as Dictionary).keys():
+					_out["event"][str(_k)] = str((_ev as Dictionary)[_k])
+	# calm 是模型的默认档 (阈值以下), 不在通道表里, 单独补一条显示名.
+	if not (_out["emotion"] as Dictionary).has("calm"):
+		_out["emotion"]["calm"] = "平静"
+	schemaLabelCache = _out
+	return schemaLabelCache
+
+
+## 情绪通道中文表 (参数表 emotionNames + calm 默认档).
+static func EmotionLabels() -> Dictionary:
+	return SchemaLabels()["emotion"]
+
+
+## 情绪事件中文表 (参数表 emotionEvents).
+static func EventLabels() -> Dictionary:
+	return SchemaLabels()["event"]
 
 ## 数据文件路径, 探针/调试可指向临时副本, 默认真实 emotions.json.
 var dataPath := DEFAULT_DATA_PATH
@@ -219,7 +242,7 @@ func OnInjectPressed() -> void:
 	var _eventId := str(eventPicker.get_item_metadata(eventPicker.selected))
 	ApplyEvent(_eventId)
 	SetStatus("已注入事件 %s（性格 %s）" % [
-		Translated(_eventId, EVENT_LABELS), Translated(personality, PERSONALITY_LABELS)])
+		Translated(_eventId, EventLabels()), Translated(personality, PERSONALITY_LABELS)])
 
 
 ## 性格下拉选择回调, 把选中的英文性格键记录到当前状态.
@@ -369,7 +392,7 @@ func UpdateCurrentLabel() -> void:
 	if model == null:
 		currentLabel.text = "当前情绪：—"
 		return
-	currentLabel.text = "当前情绪：" + Translated(model.Current(ACTOR_KEY), EMOTION_LABELS)
+	currentLabel.text = "当前情绪：" + Translated(model.Current(ACTOR_KEY), EmotionLabels())
 
 
 ## 重建模拟相关的下拉, 图例, 字段区和曲线引用.
@@ -402,7 +425,7 @@ func FillPickers() -> void:
 	var _events: Dictionary = DictOf(rules, "events")
 	# 逐个事件添加中文显示名, 元数据保存英文事件键.
 	for _eventId in _events.keys():
-		eventPicker.add_item(Translated(str(_eventId), EVENT_LABELS))
+		eventPicker.add_item(Translated(str(_eventId), EventLabels()))
 		eventPicker.set_item_metadata(eventPicker.item_count - 1, str(_eventId))
 	PickSelection(eventPicker, _priorEvent, "")
 	personalityPicker.clear()
@@ -436,7 +459,7 @@ func RebuildLegend() -> void:
 		legend.add_child(_swatch)
 		# 通道名标签走情绪中文表翻译.
 		var _label := Label.new()
-		_label.text = Translated(str(_channel), EMOTION_LABELS)
+		_label.text = Translated(str(_channel), EmotionLabels())
 		legend.add_child(_label)
 
 
@@ -487,7 +510,7 @@ func BuildDictSection(parent: Control, key: String, dict: Dictionary, depth: int
 		# 逐个标量子键创建标签和数值输入框.
 		for _childKey in dict.keys():
 			# 子键 (阈值/冲量/系数里的情绪通道) 统一走情绪中文表.
-			_row.add_child(MakeDimLabel(Translated(str(_childKey), EMOTION_LABELS)))
+			_row.add_child(MakeDimLabel(Translated(str(_childKey), EmotionLabels())))
 			# 生成该子键的数值输入框.
 			var _spin := MakeScalarSpin(dict, str(_childKey), dict[_childKey])
 			_row.add_child(_spin)
@@ -525,7 +548,7 @@ func BuildDictSection(parent: Control, key: String, dict: Dictionary, depth: int
 		elif _child is Array:
 			BuildArrayRow(parent, str(_childKey), _child)
 		else:
-			BuildScalarRow(parent, Translated(str(_childKey), EMOTION_LABELS), dict, str(_childKey), false)
+			BuildScalarRow(parent, Translated(str(_childKey), EmotionLabels()), dict, str(_childKey), false)
 
 
 ## registerScalar, 只有顶层标量 (decayPerMinute / reunionDays 这类) 进 scalarSpins 桶,
@@ -552,7 +575,7 @@ func BuildArrayRow(parent: Control, key: String, value: Array) -> void:
 	# 逐个元素翻译成中文显示文本.
 	for _entry in value:
 		# 情绪通道数组 (emotions) 逐项翻译; 未知项回退原键并标未翻译.
-		_parts.append(Translated(str(_entry), EMOTION_LABELS))
+		_parts.append(Translated(str(_entry), EmotionLabels()))
 	# 只读标签显示字段名和拼接后的内容.
 	var _label := Label.new()
 	_label.text = "%s：%s（只读）" % [LabelFor(key), " / ".join(_parts)]
@@ -641,7 +664,7 @@ func Translated(key: String, table: Dictionary) -> String:
 func SectionLabel(sectionKey: String, key: String) -> String:
 	match sectionKey:
 		"events":
-			return Translated(key, EVENT_LABELS)
+			return Translated(key, EventLabels())
 		"personalities":
 			return Translated(key, PERSONALITY_LABELS)
 	return Translated(key, {})
@@ -887,3 +910,55 @@ class CurveView extends Control:
 		# 把数值限制在 0 到 1 之间, 避免画出绘图区.
 		var _ratio := clampf(value / topValue, 0.0, 1.0)
 		return plot.end.y - _ratio * plot.size.y
+
+
+## 汇总打分可用维度（性格轴 + 情绪通道）：key 为 personality.<轴id> / emotion.<情绪名>，供两个权重编辑器共用 .
+static func ScoreDimensions(personalityRules: Dictionary, emotionsRules: Dictionary) -> Array:
+	var _out: Array = []
+	for _rawAxis in personalityRules.get("axes", []):
+		if not (_rawAxis is Dictionary):
+			continue
+		var _axisId := int((_rawAxis as Dictionary).get("id", 0))
+		if _axisId <= 0:
+			continue
+		_out.append({"key": "personality." + str(_axisId),
+			"label": "%s（性格）" % str((_rawAxis as Dictionary).get("name", str(_axisId)))})
+	for _rawName in emotionsRules.get("emotions", []):
+		var _name := str(_rawName).strip_edges()
+		if _name.is_empty():
+			continue
+		var _cn := str(EmotionLabels().get(_name, _name))
+		_out.append({"key": "emotion." + _name, "label": "%s（情绪）" % _cn})
+	return _out
+
+
+## 构建权重数值框行（label + SpinBox），值变化回调 (dimKey: String, valueNow: float) .
+static func BuildScoreWeightsRows(parent: Control, dimensions: Array, current: Dictionary,
+		onValueChanged: Callable, namePrefix: String = "") -> void:
+	for _rawDim in dimensions:
+		if not (_rawDim is Dictionary):
+			continue
+		var _dim: Dictionary = _rawDim
+		var _dimKey := str(_dim.get("key", ""))
+		if _dimKey.is_empty():
+			continue
+		var _row := HBoxContainer.new()
+		_row.add_theme_constant_override("separation", 6)
+		var _label := Label.new()
+		_label.text = str(_dim.get("label", _dimKey))
+		_label.custom_minimum_size = Vector2(112, 0)
+		_label.clip_text = true
+		_row.add_child(_label)
+		var _spin := SpinBox.new()
+		if not namePrefix.is_empty():
+			_spin.name = namePrefix + "_" + _dimKey.replace(".", "_")
+		_spin.min_value = -5.0
+		_spin.max_value = 5.0
+		_spin.step = 0.1
+		_spin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_spin.value = float(current.get(_dimKey, 0.0))
+		_spin.value_changed.connect(func(valueNow: float) -> void:
+			if onValueChanged.is_valid():
+				onValueChanged.call(_dimKey, valueNow))
+		_row.add_child(_spin)
+		parent.add_child(_row)

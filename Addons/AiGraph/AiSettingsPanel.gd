@@ -23,6 +23,7 @@ const KEY_LABELS := {
 	"farDecisionInterval": "视野外决策间隔（秒）",
 	"viewHysteresisCells": "视野滞回边距（格）",
 	"perceiveRadiusCells": "感知半径（格）",
+	"worldActiveWindowBlocks": "活跃窗口块半径（块，每块 32 格）",
 	# 怪物和 NPC 行为参数, 包含思考预算, 寻路节点, 走路速度, 社交扫描和对话相关开关.
 	"monsterThinkBudgetMs": "怪物思考预算（毫秒/帧）",
 	"monsterPathNodeBudget": "怪物寻路节点预算",

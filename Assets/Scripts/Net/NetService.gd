@@ -193,6 +193,8 @@ func SessionShell(path: String, body: Dictionary, op: String) -> Dictionary:
 				"hasSave": bool(_shell.get("hasSave", false)),
 				# 实名信息和账号绑定情况。
 				"realnameVerified": bool(_shell.get("realnameVerified", false)),
+				"requireRealname": bool(_shell.get("requireRealname", true)) if _shell.has("requireRealname") else true,
+				"hasRequireRealname": _shell.has("requireRealname"),
 				"ageBand": str(_shell.get("ageBand", "")),
 				"identities": _shell.get("identities", []),
 			}
@@ -216,12 +218,17 @@ func GetSave() -> Dictionary:
 			if not (_data is Dictionary):
 				return {"ok": false, "error": "badPayload", "code": int(_res.get("code", 0))}
 			NoteResult(_res)
-			return {"ok": true, "saveRev": int(_shell.get("saveRev", 0)), "data": _data}
+			return {
+				"ok": true,
+				"saveRev": int(_shell.get("saveRev", 0)),
+				"lastRequestId": str(_shell.get("lastRequestId", "")),
+				"data": _data,
+			}
 	return Failure("getSave", _res)
 
 
-## 上传存档。成功返回 {ok, saveRev}，版本冲突返回 {ok=false, error="revConflict", saveRev}。
-func PutSave(rev: int, data: Dictionary) -> Dictionary:
+## 上传存档。成功返回 {ok, saveRev}，版本冲突返回 {ok=false, error="revConflict", saveRev}。requestId 非空时附带幂等请求号。
+func PutSave(rev: int, data: Dictionary, requestId: String = "") -> Dictionary:
 	if not IsAuthed():
 		return NotAuthed("putSave")
 	# 上传存档的请求体，带版本号，修订号，分区和存档数据。
@@ -231,6 +238,8 @@ func PutSave(rev: int, data: Dictionary) -> Dictionary:
 		"zoneId": zoneId,
 		"data": data,
 	}
+	if not requestId.is_empty():
+		_payload["requestId"] = requestId
 	if JSON.stringify(_payload).to_utf8_buffer().size() > ConstDefine.SAVE_BODY_LIMIT:
 		EmitError("putSave", "tooLarge", 413)
 		return {"ok": false, "error": "tooLarge", "code": 413}
@@ -243,6 +252,91 @@ func PutSave(rev: int, data: Dictionary) -> Dictionary:
 			NoteResult(_res)
 			return {"ok": true, "saveRev": int(_shell.get("saveRev", rev + 1))}
 	return Failure("putSave", _res)
+
+
+## 续期令牌（要登录），轮换 sessionId 并更新本地 token。
+func RefreshToken() -> Dictionary:
+	if not IsAuthed():
+		return NotAuthed("refreshToken")
+	var _res: Dictionary = await Request(HTTPClient.METHOD_POST, NET_MODEL.PATH_TOKEN_REFRESH, {})
+	if bool(_res.get("ok", false)):
+		var _shell: Dictionary = _res.get("data", {})
+		if bool(_shell.get("ok", false)):
+			var _newToken := str(_shell.get("token", ""))
+			if not _newToken.is_empty():
+				token = _newToken
+				if transport != null and transport.has_method("SetToken"):
+					transport.SetToken(token)
+				return {"ok": true, "uid": int(_shell.get("uid", uid)), "token": token, "expiresInMs": int(_shell.get("expiresInMs", 0))}
+	return Failure("refreshToken", _res)
+
+
+## 主动登出（要登录），吊销服务端会话并清空本地 token。
+func Logout() -> Dictionary:
+	var _res: Dictionary = {"ok": true}
+	if IsAuthed():
+		_res = await Request(HTTPClient.METHOD_POST, NET_MODEL.PATH_LOGOUT, {})
+	ClearAuth()
+	return _res
+
+
+## 查询账号级羽毛钱包余额、复活档位与今日广告进度。
+func GetWallet() -> Dictionary:
+	if not IsAuthed():
+		return NotAuthed("getWallet")
+	var _res: Dictionary = await transport.Request(HTTPClient.METHOD_GET, NET_MODEL.PATH_WALLET)
+	if bool(_res.get("ok", false)):
+		var _shell: Variant = _res.get("data", {})
+		if _shell is Dictionary and bool((_shell as Dictionary).get("ok", false)):
+			NoteResult(_res)
+			return (_shell as Dictionary).duplicate(true)
+	return WalletFailure("getWallet", _res)
+
+
+## 申请激励视频羽毛奖励入账（服务端幂等、日限与冷却校验）。
+func ClaimFeatherAdReward(requestId: String) -> Dictionary:
+	if not IsAuthed():
+		return NotAuthed("claimFeatherAdReward")
+	var _res: Dictionary = await transport.Request(HTTPClient.METHOD_POST, NET_MODEL.PATH_WALLET_FEATHER_AD, {
+		"requestId": requestId,
+	})
+	if bool(_res.get("ok", false)):
+		var _shell: Variant = _res.get("data", {})
+		if _shell is Dictionary and bool((_shell as Dictionary).get("ok", false)):
+			NoteResult(_res)
+			return (_shell as Dictionary).duplicate(true)
+	return WalletFailure("claimFeatherAdReward", _res)
+
+
+## 发起羽毛消费意图事务（shopBuy / revive / talentReset，价格以服务端配置为准）。
+func SpendFeather(action: String, requestId: String, goodsId: String = "") -> Dictionary:
+	if not IsAuthed():
+		return NotAuthed("spendFeather")
+	var _payload := {
+		"action": action,
+		"requestId": requestId,
+	}
+	if not goodsId.is_empty():
+		_payload["goodsId"] = goodsId
+	var _res: Dictionary = await transport.Request(HTTPClient.METHOD_POST, NET_MODEL.PATH_WALLET_FEATHER_SPEND, _payload)
+	if bool(_res.get("ok", false)):
+		var _shell: Variant = _res.get("data", {})
+		if _shell is Dictionary and bool((_shell as Dictionary).get("ok", false)):
+			NoteResult(_res)
+			return (_shell as Dictionary).duplicate(true)
+	return WalletFailure("spendFeather", _res)
+
+
+## 解析钱包接口失败响应，保留 balance / required / retryAfterMs / reviveCost 等业务字段。
+func WalletFailure(op: String, res: Dictionary) -> Dictionary:
+	var _out: Dictionary = Failure(op, res)
+	var _data: Variant = res.get("data")
+	if _data is Dictionary:
+		var _dict := _data as Dictionary
+		for _k in ["balance", "required", "reviveCost", "retryAfterMs", "adCount", "adDailyLimit"]:
+			if _dict.has(_k):
+				_out[_k] = _dict[_k]
+	return _out
 
 
 ## 需要登录的通用请求入口。以后邮箱，排行，广播等接口都走这里，统一带 token 和重试。
@@ -289,6 +383,8 @@ func Failure(op: String, res: Dictionary) -> Dictionary:
 	var _data: Variant = res.get("data")
 	if _data is Dictionary and (_data as Dictionary).has("saveRev"):
 		_out["saveRev"] = int((_data as Dictionary)["saveRev"])
+	if _data is Dictionary and (_data as Dictionary).has("lastRequestId"):
+		_out["lastRequestId"] = str((_data as Dictionary)["lastRequestId"])
 	if not IsNormalOutcome(_error):
 		EmitError(op, _error, _code)
 	return _out
@@ -307,9 +403,9 @@ func EmitError(op: String, error: String, code: int) -> void:
 	kernel.Events.Dispatch(Topics.NETWORK_ERROR, {"op": op, "error": error, "code": code})
 
 
-## noSave（第一次登录没存档）和 revConflict（存档版本冲突）算正常情况，不算网络错误。
+## noSave（第一次登录没存档）、revConflict（存档版本冲突）与钱包业务拒单不算网络错误。
 func IsNormalOutcome(error: String) -> bool:
-	return error == "noSave" or error == "revConflict"
+	return error in ["noSave", "revConflict", "insufficientFunds", "adDailyLimit", "adCooldown", "invalidGoods"]
 
 
 ## 服务器有回应（哪怕是 4xx 或 5xx）就当在线；连不上（code=0）就当离线。状态真变了才切换。

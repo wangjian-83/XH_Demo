@@ -7,7 +7,7 @@ extends RefCounted
 # 知识库入口: 拔掉时空实现, 占位符原样保留
 const KNOWLEDGE_MGR := preload("res://Assets/Scripts/AI/libraries/knowledge/KnowledgeMgr.gd")
 # 性格库与关系库入口：对白候选按性格/心情打分、按关系值硬筛
-const PERSONALITY_MGR := preload("res://Assets/Scripts/AI/libraries/personality/PersonalityMgr.gd")
+const AIMGR := preload("res://Assets/Scripts/AI/AIMgr.gd")
 const RELATION_MGR := preload("res://Assets/Scripts/AI/libraries/relation/RelationMgr.gd")
 # 公共线性打分与取最高分纯计算
 const AILOGIC := preload("res://Assets/Scripts/AI/AILogic.gd")
@@ -387,8 +387,8 @@ func ScoreValuesOf(speakerId: String) -> Dictionary:
 			_emotionValues = _raw
 	var _personalityValues: Dictionary = {}
 	var _npcId := BlockKeyOf(speakerId)
-	if _npcId > 0:
-		_personalityValues = PERSONALITY_MGR.Instance.Scores(_npcId)
+	if _npcId > 0 and AIMGR.IsLive():
+		_personalityValues = AIMGR.Instance.PersonalityValues({"npcId": _npcId})
 	return AILOGIC.ScoreValuesOf(_emotionValues, _personalityValues)
 
 

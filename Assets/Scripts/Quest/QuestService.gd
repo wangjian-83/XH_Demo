@@ -24,6 +24,8 @@ var module: Node = null
 var detailQuestId := ""
 # 奖励爆率掷骰 .
 var rewardRng := RandomNumberGenerator.new()
+# 领奖在途防重入锁（questId -> true）.
+var claimInFlight: Dictionary = {}
 
 
 # 装配 .
@@ -370,11 +372,17 @@ func ClaimRewards(questId: String, rng: RandomNumberGenerator = null) -> Array:
 		return _lines
 	if not DataMgr.IsLive():
 		return _lines
+	if claimInFlight.has(questId):
+		return _lines
+	claimInFlight[questId] = true
 	# 本次奖励判定使用的随机数发生器 .
 	var _rollRng: RandomNumberGenerator = rng if rng != null else rewardRng
-	# 逐条处理任务奖励 .
+	# 收集本次命中的经济奖励，统一走单一意图事务 ClaimRewardAsync .
+	var _grants: Array = []
+	var _pendingTexts: Array = []
 	for _reward in questStore.RewardsOf(questId):
-		# 当前奖励条目 .
+		if not (_reward is Dictionary):
+			continue
 		var _row: Dictionary = _reward
 		# 奖励类型: 原样优先匹配驼峰写法, 全小写写法兜底 .
 		var _typeRaw := str(_row.get("type", "")).strip_edges()
@@ -389,23 +397,34 @@ func ClaimRewards(questId: String, rng: RandomNumberGenerator = null) -> Array:
 			continue
 		if _chance < 1.0 and _rollRng.randf() >= _chance:
 			continue
-		# 按奖励类型发放不同奖励 .
 		match _type:
 			"gold", "spirit", "talentPoint", "manualPoint":
-				DataMgr.Instance.AddCurrency(_type, _value)
-				_lines.append(questStore.RewardText({"type": _type, "value": _value}))
-			# 物品奖励直接加入背包 .
+				_grants.append({"type": "currency", "key": _type, "amount": _value})
+				_pendingTexts.append(questStore.RewardText({"type": _type, "value": _value}))
 			"item":
 				if not _target.is_empty() and _value > 0:
-					DataMgr.Instance.AddItem(_target, _value)
-					_lines.append(questStore.RewardText({"type": "item", "id": _target, "value": _value}))
-			# 角色等奖励目前只给文案提示 .
+					_grants.append({"type": "item", "id": _target, "qty": _value})
+					_pendingTexts.append(questStore.RewardText({"type": "item", "id": _target, "value": _value}))
 			"character", "skill", "talent", "manual":
 				_lines.append(questStore.RewardText(_row) + "（发放未接）")
+	if not _grants.is_empty():
+		var _claimRes: Dictionary = await DataMgr.Instance.ClaimRewardAsync(
+			"quest", questId, _grants, DataMgr.Instance.NextRequestId("questReward")
+		)
+		if not bool(_claimRes.get("ok", false)):
+			claimInFlight.erase(questId)
+			var _err := str(_claimRes.get("error", "grantFailed"))
+			if module != null and module.has_method("Events") and module.Events() != null:
+				var _msg := "背包及溢出栏已满，请清理后再领取奖励" if _err == "overflowFull" else "奖励领取失败，任务未消耗"
+				module.Events().Dispatch(Topics.UI_TOAST, {"text": _msg, "kind": "warn"})
+			return _lines
+		for _txt in _pendingTexts:
+			_lines.append(_txt)
+	claimInFlight.erase(questId)
 	# 更新界面 , 完成后推进任务状态并重新应用掉落加成 .
 	if not _lines.is_empty():
 		RefreshViews()
-	if questStore.IsComplete(questId) and questStore.Release(questId, false):
+	if questStore != null and questStore.IsAccepted(questId) and questStore.IsComplete(questId) and questStore.Release(questId, false):
 		PersistCharacterProgress()
 		ReapplyAllQuestBonus()
 	return _lines

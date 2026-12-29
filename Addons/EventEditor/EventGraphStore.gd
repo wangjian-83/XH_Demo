@@ -5,7 +5,7 @@ extends RefCounted
 ## 不继承 EditorPlugin, 也不使用编辑器专属 API, 因此可以在 headless 测试里直接实例化.
 ## 数据格式沿用主项目 mdgzfqcl gd 的对话 JSON, 并附加 EditorPos / EditorTriggers.
 
-const TRIGGER_TYPES := ["battle", "reward", "teleport", "imprison", "quest", "panel", "root"]
+const TRIGGER_TYPES := ["battle", "reward", "teleport", "imprison", "quest", "panel", "request", "root"]
 # 初始节点的类型标识
 const ROOT_TYPE := "root"
 # 禁锢模式允许的取值, 按时间或按回合
@@ -60,13 +60,15 @@ const REWARD_TABLES := {
 }
 
 # 事件图根对象的标准字段, 其余字段作为扩展保留
-const GRAPH_KEYS := ["Tag", "StartNodeId", "Nodes", "EditorTriggers"]
+const GRAPH_KEYS := ["Tag", "StartNodeId", "Nodes", "EditorTriggers", "EditorRoutes", "EditorAnchors"]
+# 连线端点锚点允许落在节点的四条边上
+const ANCHOR_SIDES := ["top", "right", "bottom", "left"]
 # 对话节点的标准字段
 const NODE_KEYS := ["Id", "SpeakerName", "Text", "PortraitPath", "UIType", "NextNodeId", "Options", "EditorPos"]
 # 对话选项的标准字段
 const OPTION_KEYS := ["Text", "NextNodeId", "TriggerEventId"]
 # 动作节点的标准字段
-const TRIGGER_KEYS := ["Id", "Type", "Name", "Gold", "Items", "Rewards", "Constraints", "Enemies", "Level", "Require", "MaxRounds", "X", "Y", "Mode", "Time", "Turns", "QuestId", "PanelId", "PanelArgs", "NextNodeId", "NextTriggerId", "EditorPos"]
+const TRIGGER_KEYS := ["Id", "Type", "Name", "Gold", "Items", "Rewards", "Constraints", "Enemies", "Level", "Require", "MaxRounds", "X", "Y", "Mode", "Time", "Turns", "QuestId", "ReqItems", "PoorNodeId", "DoneNodeId", "PanelId", "PanelArgs", "NextNodeId", "NextTriggerId", "EditorPos"]
 ## 战斗结局匹配规则, 统一 outcome 三个取值, Require 为空表示不要求.
 const BATTLE_REQUIRES := ["victory", "defeat", "timeout"]
 
@@ -146,6 +148,11 @@ func NewTrigger(id: String, type: String, displayName: String = "", pos: Array =
 		# 任务与功能面板节点的默认字段
 		"quest":
 			_trigger["QuestId"] = ""
+		"request":
+			_trigger["QuestId"] = ""
+			_trigger["ReqItems"] = []
+			_trigger["PoorNodeId"] = null
+			_trigger["DoneNodeId"] = null
 		"panel":
 			_trigger["PanelId"] = ""
 			_trigger["PanelArgs"] = {}
@@ -171,6 +178,8 @@ static func TriggerTypeName(type: String) -> String:
 			return "禁锢"
 		"quest":
 			return "任务"
+		"request":
+			return "交付请求"
 		# 功能面板与初始节点的名称
 		"panel":
 			return "打开功能面板"
@@ -317,8 +326,100 @@ func NormalizeGraph(raw: Variant) -> Dictionary:
 			if _rawKey != _keepRoot:
 				AsDict(_triggers[_rawKey])["Type"] = "constraint"
 	_graph["EditorTriggers"] = _triggers
+	# 手工调整过的连线走向, 空表不落盘
+	var _routes := NormalizeRoutes(_source.get("EditorRoutes", {}))
+	if not _routes.is_empty():
+		_graph["EditorRoutes"] = _routes
+	# 手工调整过的连线端点锚点, 空表不落盘
+	var _anchors := NormalizeAnchors(_source.get("EditorAnchors", {}))
+	if not _anchors.is_empty():
+		_graph["EditorAnchors"] = _anchors
 	AppendExtras(_graph, _source, GRAPH_KEYS)
 	return _graph
+
+
+# 生成连线走向表的稳定键, 两端用节点种类与编号加端口序号
+static func EdgeRouteKey(fromKind: String, fromId: String, fromPort: int, toKind: String, toId: String, toPort: int) -> String:
+	return "%s:%s:%d>%s:%s:%d" % [fromKind, fromId, fromPort, toKind, toId, toPort]
+
+
+# 规范化手工连线走向表: 键为连线键, 值为中间折点坐标数组
+func NormalizeRoutes(raw: Variant) -> Dictionary:
+	# 非字典按空表处理
+	var _routes: Dictionary = {}
+	if not (raw is Dictionary):
+		return _routes
+	# 原始走向表
+	var _source: Dictionary = raw
+	# 键排序保证写盘顺序稳定
+	var _keys: Array = _source.keys()
+	_keys.sort()
+	for _rawKey in _keys:
+		# 连线键去掉两端空白
+		var _edgeKey := str(_rawKey).strip_edges()
+		if _edgeKey.is_empty():
+			continue
+		# 原始折点数组
+		var _rawPoints: Variant = _source[_rawKey]
+		if not (_rawPoints is Array):
+			continue
+		# 规范化后的折点列表
+		var _points: Array = []
+		for _rawPoint in (_rawPoints as Array):
+			if _points.size() >= 128:
+				break
+			if not (_rawPoint is Array):
+				continue
+			# 单点坐标对
+			var _pair: Array = _rawPoint
+			if _pair.size() < 2:
+				continue
+			_points.append([
+				int(round(float(NumberOr(_pair[0], 0)))),
+				int(round(float(NumberOr(_pair[1], 0)))),
+			])
+		if not _points.is_empty():
+			_routes[_edgeKey] = _points
+	return _routes
+
+
+# 规范化连线端点锚点表: 键为连线键, 值为 from / to 两侧的 {side, t}
+func NormalizeAnchors(raw: Variant) -> Dictionary:
+	# 非字典按空表处理
+	var _anchors: Dictionary = {}
+	if not (raw is Dictionary):
+		return _anchors
+	# 原始锚点表
+	var _source: Dictionary = raw
+	# 键排序保证写盘顺序稳定
+	var _keys: Array = _source.keys()
+	_keys.sort()
+	for _rawKey in _keys:
+		# 连线键去掉两端空白
+		var _edgeKey := str(_rawKey).strip_edges()
+		if _edgeKey.is_empty():
+			continue
+		# 原始两端锚点字典
+		var _rawEnds: Variant = _source[_rawKey]
+		if not (_rawEnds is Dictionary):
+			continue
+		# 规范化后的两端锚点
+		var _ends: Dictionary = {}
+		for _endName in ["from", "to"]:
+			# 当前端的原始锚点
+			var _rawAnchor: Variant = AsDict(_rawEnds).get(_endName, null)
+			if not (_rawAnchor is Dictionary):
+				continue
+			# 原始锚点字典
+			var _rawSpec: Dictionary = _rawAnchor
+			var _side := str(_rawSpec.get("side", "")).strip_edges().to_lower()
+			if not ANCHOR_SIDES.has(_side):
+				continue
+			var _t := clampf(float(NumberOr(_rawSpec.get("t", 0.5), 0)), 0.0, 1.0)
+			_ends[_endName] = {"side": _side, "t": snappedf(_t, 0.0001)}
+		if not _ends.is_empty():
+			_anchors[_edgeKey] = _ends
+	return _anchors
 
 
 # 规范化单个对话节点, 保留扩展字段
@@ -407,6 +508,23 @@ func NormalizeTrigger(key: String, raw: Variant) -> Dictionary:
 			_trigger["Turns"] = ToInt(_source.get("Turns", 1), 1)
 		"quest":
 			_trigger["QuestId"] = str(_source.get("QuestId", "")).strip_edges()
+		"request":
+			_trigger["QuestId"] = str(_source.get("QuestId", "")).strip_edges()
+			# 需求物品列表统一为 Id / Value 结构
+			var _reqItems: Array = []
+			for _rawItem in AsArray(_source.get("ReqItems", [])):
+				# 当前需求条目
+				var _reqRow := AsDict(_rawItem)
+				var _reqId := str(_reqRow.get("Id", _reqRow.get("id", ""))).strip_edges()
+				if _reqId.is_empty():
+					continue
+				_reqItems.append({
+					"Id": _reqId,
+					"Value": maxi(1, ToInt(_reqRow.get("Value", _reqRow.get("count", 1)), 1)),
+				})
+			_trigger["ReqItems"] = _reqItems
+			_trigger["PoorNodeId"] = NullableId(_source.get("PoorNodeId", null))
+			_trigger["DoneNodeId"] = NullableId(_source.get("DoneNodeId", null))
 		"panel":
 			_trigger["PanelId"] = str(_source.get("PanelId", "")).strip_edges()
 			# 面板参数必须是字典, 否则清空
@@ -671,7 +789,7 @@ func Validate(graph: Dictionary) -> Array:
 		# 动作类型必须在已知列表内
 		var _typeText := TypeOf(_trigger.get("Type", ""))
 		if not TRIGGER_TYPES.has(_typeText):
-			_errors.append("动作节点 %s 的类型非法：%s（应为 战斗 / 奖励 / 传送 / 禁锢 / 任务 / 打开功能面板 / 初始）" % [_key, _typeText])
+			_errors.append("动作节点 %s 的类型非法：%s（应为 战斗 / 奖励 / 传送 / 禁锢 / 任务 / 交付请求 / 打开功能面板 / 初始）" % [_key, _typeText])
 		if _typeText == "battle" or _typeText == "reward":
 			# 战斗与奖励节点校验金币与物品
 			var _gold := ToInt(_trigger.get("Gold", 0), 0)
@@ -750,6 +868,23 @@ func Validate(graph: Dictionary) -> Array:
 		elif _typeText == "quest":
 			if str(_trigger.get("QuestId", "")).strip_edges().is_empty():
 				_errors.append("任务触发 %s 缺少任务编号" % _key)
+		elif _typeText == "request":
+			if str(_trigger.get("QuestId", "")).strip_edges().is_empty():
+				_errors.append("交付请求 %s 缺少任务编号" % _key)
+			# 需求物品逐条校验编号与数量
+			var _reqItems := AsArray(_trigger.get("ReqItems", []))
+			for _index in range(_reqItems.size()):
+				# 当前需求条目
+				var _reqRow := AsDict(_reqItems[_index])
+				if str(_reqRow.get("Id", "")).strip_edges().is_empty():
+					_errors.append("交付请求 %s 的第 %d 条需求缺少物品编号" % [_key, _index + 1])
+				if ToInt(_reqRow.get("Value", 0), 0) < 1:
+					_errors.append("交付请求 %s 的第 %d 条需求数量必须 >= 1" % [_key, _index + 1])
+			# 不足与完成分支指向的对话必须存在
+			for _branchField in ["PoorNodeId", "DoneNodeId"]:
+				var _branchId := IdOrEmpty(_trigger.get(_branchField, null))
+				if not _branchId.is_empty() and not _nodes.has(_branchId):
+					_errors.append("动作节点 %s 的交付分支对话不存在：%s" % [_key, _branchId])
 		elif _typeText == "root":
 			# 初始节点逐条校验约束
 			var _constraints := AsArray(_trigger.get("Constraints", []))
@@ -855,6 +990,12 @@ func CollectTrigger(triggerId: String, reachTriggers: Dictionary, nodes: Diction
 		var _nextTrigger := IdOrEmpty(_trigger.get("NextTriggerId", null))
 		if triggers.has(_nextTrigger):
 			_queue.append(_nextTrigger)
+		# 交付请求的不足分支与完成分支也算可达
+		if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+			for _branchField in ["PoorNodeId", "DoneNodeId"]:
+				var _branchId := IdOrEmpty(_trigger.get(_branchField, null))
+				if nodes.has(_branchId):
+					stackNodes.append(_branchId)
 
 
 # 判断是否存在可到达的结束路径
@@ -863,8 +1004,14 @@ func HasEndPath(reachNodes: Dictionary, nodes: Dictionary, reachTriggers: Dictio
 	for _rawKey in reachTriggers.keys():
 		# 取出动作节点字典
 		var _trigger := AsDict(triggers[_rawKey])
+		# 交付请求节点有不足或完成分支时不算结束
+		var _hasBranch := false
+		if str(_trigger.get("Type", "")).strip_edges().to_lower() == "request":
+			_hasBranch = not IdOrEmpty(_trigger.get("PoorNodeId", null)).is_empty() \
+				or not IdOrEmpty(_trigger.get("DoneNodeId", null)).is_empty()
 		if IdOrEmpty(_trigger.get("NextNodeId", null)).is_empty() \
-				and IdOrEmpty(_trigger.get("NextTriggerId", null)).is_empty():
+				and IdOrEmpty(_trigger.get("NextTriggerId", null)).is_empty() \
+				and not _hasBranch:
 			return true
 	# 再检查对话节点是否能走到结束
 	for _rawKey in reachNodes.keys():

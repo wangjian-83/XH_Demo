@@ -1,0 +1,33 @@
+Godot Engine v4.5.2.stable.official.6ce3de25a - https://godotengine.org
+
+PERF 记录器在无头模式不启用（不出帧，量不到东西）
+[INFO] Kernel ready | { "godot": "4.5.2-stable (official)", "content": "" }
+[INFO] Modules active | ["input", "data", "pool", "util", "clock", "meta", "ui", "ai", "battle", "adventure", "quest", "audio"]
+  PASS Kernel.boot 返回 true
+  PASS 模块已激活 input
+  PASS 模块已激活 data
+  PASS 模块已激活 pool
+  PASS 模块已激活 ui
+  PASS 模块已激活 ai
+  PASS 模块已激活 meta
+  PASS 模块已激活 battle
+  PASS data 服务存在
+  PASS meta 服务存在
+  PASS 英雄表 >= 3
+  PASS 技能表 >= 8
+  PASS 敌人表 >= 6
+  PASS skills 表可读取
+  PASS statuses 表可读取
+  PASS 战斗队伍 3 人（当前队伍全员 + 分离队员）
+  PASS 战场区域已排版 w=932
+  PASS 战场区域高度 h=522
+  PASS 侧栏已排版 w=310
+  PASS 战场与侧栏不重叠
+  PASS 侧栏在视口内
+  PASS 日志面板在视口内 y=712
+
+RESULT: 22 passed, 0 failed
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2514)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:804)
